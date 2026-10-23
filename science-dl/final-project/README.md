@@ -5,6 +5,8 @@ differentiable spectral gates for LASER. It preserves the proposed direction,
 hypotheses, methodological options, related work, and unresolved choices; it is
 not an approved experimental plan.
 
+[Review the research context as a PDF](RESEARCH_CONTEXT.pdf).
+
 Agent instructions are in [AGENTS.md](AGENTS.md).
 
 The [LASER paper archive](papers/laser/README.md) contains the original versioned
