@@ -52,18 +52,27 @@
 \@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
 \makeatother
 \hypersetup{
-  pdftitle={Final Project Proposal},
+  pdftitle={Science of Deep Learning Final Project Proposal},
   pdfauthor={Sunil Kumar},
   hidelinks,
   pdfcreator={LaTeX via pandoc}}
 
-\title{Final Project Proposal}
+\title{Science of Deep Learning Final Project Proposal}
 \author{Sunil Kumar}
 \date{October 23rd, 2026}
 
+% Compact title and headings; body remains 11pt with one-inch margins.
+\makeatletter
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}
+  {1.0ex plus .2ex minus .1ex}{.5ex plus .1ex}{\normalfont\normalsize\bfseries}}
+\makeatother
 \begin{document}
-\maketitle
-\vspace{-1.5em}
+\begin{center}
+{\large\bfseries Science of Deep Learning Final Project Proposal\par}
+\vspace{0.3em}
+{\normalsize Sunil Kumar \quad | \quad October 23rd, 2026\par}
+\end{center}
+\vspace{-0.5em}
 
 \subsection{1. The research question or application you plan to
 explore}\label{the-research-question-or-application-you-plan-to-explore}

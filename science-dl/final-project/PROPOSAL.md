@@ -1,4 +1,4 @@
-# Final Project Proposal
+# Science of Deep Learning Final Project Proposal
 
 <!-- Final submission: 1–2 PDF pages maximum. Draft in Markdown; typeset in LaTeX after the content is complete. -->
 Name: Sunil Kumar
