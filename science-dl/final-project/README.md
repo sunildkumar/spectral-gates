@@ -3,6 +3,18 @@
 [Proposal draft](PROPOSAL.md) — written by the owner; agents assist with advising,
 review, and administrative or formatting work.
 
+The current [LaTeX review copy](PROPOSAL.tex) and [rendered PDF](PROPOSAL.pdf)
+preserve the draft's substantive wording, with formatted citations. Markdown remains
+the editable draft; the LaTeX and PDF are snapshots and must be refreshed after
+subsequent edits. Methodology and evaluation are not yet written.
+
+Rebuild the review copy from its LaTeX source at the repository root:
+
+```sh
+make latex TEX_FILE=science-dl/final-project/PROPOSAL.tex
+cp .build/latex/science-dl/final-project/PROPOSAL.pdf science-dl/final-project/PROPOSAL.pdf
+```
+
 Start with [the research context](RESEARCH_CONTEXT.md), the owner's handoff on
 differentiable spectral gates for LASER. It preserves the proposed direction,
 hypotheses, methodological options, related work, and unresolved choices; it is
