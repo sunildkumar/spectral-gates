@@ -64,7 +64,7 @@ I will evaluate success using held-out task accuracy and cross-entropy loss, com
 
 
 ## AI Disclosure
-I worked with ~2 different OpenAI Codex agents which acted as research assistants when writing this proposal. I would approximate that >90% of the words above were written by me, but I used these tools to help identify places where I was imprecise or inconsistent with the literature and assist in improving clarity. Additionally, the agents helped me make my formulations of the learnable gates mathematically precise and produce the diagram I present for the first proposed gating mechanism. Additionally, I used one of these agents to typeset this document, which was originally written in Markdown.
+I worked with ~2 different OpenAI Codex agents which acted as research assistants when writing this proposal. I used these tools to help identify places where I was imprecise or inconsistent with the literature and assist in improving clarity. Additionally, the agents helped me make my formulations of the learnable gates mathematically precise. Also, I used one of these agents to typeset this document, which was originally written in Markdown.
 
 ## Works Cited
 1. Laser (Replace with proper citation)
