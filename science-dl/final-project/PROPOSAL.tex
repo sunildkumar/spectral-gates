@@ -69,10 +69,10 @@
 \begin{document}
 \begin{center}
 {\large\bfseries Science of Deep Learning Final Project Proposal\par}
-\vspace{0.3em}
-{\normalsize Sunil Kumar \quad | \quad October 23rd, 2026\par}
 \end{center}
-\vspace{-0.5em}
+\noindent Sunil Kumar\\
+October 23rd, 2026\par
+\vspace{\baselineskip}
 
 \subsection{1. The research question or application you plan to
 explore}\label{the-research-question-or-application-you-plan-to-explore}
@@ -128,7 +128,12 @@ inconsistent with the literature and assist in improving clarity.
 Additionally, I used one of these agents to typeset my draft that was
 originally written in markdown to LaTeX.
 
+\begingroup
+\small
+\renewcommand{\refname}{\normalsize References}
 \begin{thebibliography}{9}
+\setlength{\itemsep}{0pt}
+\setlength{\parskip}{0pt}
 \bibitem{sharma2024laser}
 Pratyusha Sharma, Jordan T. Ash, and Dipendra Misra.
 \newblock The Truth is in There: Improving Reasoning in Language Models with Layer-Selective Rank Reduction.
@@ -140,5 +145,6 @@ Shiva Sreeram, Alaa Maalouf, Pratyusha Sharma, and Daniela Rus.
 \newblock \emph{Advances in Neural Information Processing Systems}, 2025.
 \newblock \url{https://arxiv.org/abs/2510.20800}.
 \end{thebibliography}
+\endgroup
 
 \end{document}
