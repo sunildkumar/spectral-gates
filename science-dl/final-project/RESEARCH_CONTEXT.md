@@ -1,5 +1,10 @@
 # Research context: Differentiable spectral gates for LASER
 
+**Historical discussion note:** This document records a single discussion with
+another agent on October 22, 2026 (10/22/26). Plans and decisions may have changed
+since that discussion; consult subsequent project decisions and the owner's latest
+instructions for the current direction.
+
 **Status:** Context and ideas for research agents; not an approved proposal or experimental plan. No new experimental results are reported here.  
 **Working question:** What do the spectral components removed by LASER actually do?
 
