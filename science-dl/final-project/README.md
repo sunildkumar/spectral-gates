@@ -1,5 +1,8 @@
 # Science of Deep Learning final project
 
+[Proposal draft](PROPOSAL.md) — written by the owner; agents assist with advising,
+review, and administrative or formatting work.
+
 Start with [the research context](RESEARCH_CONTEXT.md), the owner's handoff on
 differentiable spectral gates for LASER. It preserves the proposed direction,
 hypotheses, methodological options, related work, and unresolved choices; it is
