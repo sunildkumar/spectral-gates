@@ -11,3 +11,7 @@ Agent instructions are in [AGENTS.md](AGENTS.md).
 
 The [LASER paper archive](papers/laser/README.md) contains the original versioned
 PDF and a page-marked text extraction for agent reading and search.
+
+The [Qwen3 gate-scaling analysis](analysis/gate-scaling/README.md) plots the number
+of spectral gate parameters against model size, with exact counts and reproducible
+calculations from official configurations.
