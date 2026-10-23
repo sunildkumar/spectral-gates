@@ -10,3 +10,7 @@ authorization to run experiments. Follow the owner's subsequent instructions and
 record agreed decisions separately, with links from the README, as the project develops.
 
 Root repository instructions also apply.
+
+For LASER source evidence, use the local [paper archive](papers/laser/README.md).
+Search its page-marked text to find passages, and verify equations, figures, and
+numerical or tabular claims against the corresponding original PDF pages.

@@ -6,3 +6,6 @@ hypotheses, methodological options, related work, and unresolved choices; it is
 not an approved experimental plan.
 
 Agent instructions are in [AGENTS.md](AGENTS.md).
+
+The [LASER paper archive](papers/laser/README.md) contains the original versioned
+PDF and a page-marked text extraction for agent reading and search.
