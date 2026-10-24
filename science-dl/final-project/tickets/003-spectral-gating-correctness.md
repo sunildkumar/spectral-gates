@@ -1,6 +1,6 @@
 # 003: Verify spectral gates in isolation
 
-**Status:** Draft. **Dependencies:** Interface and implementation from 002.
+**Status:** Implemented; awaiting PR review. **Dependencies:** Interface and implementation from 002.
 
 ## Goal
 

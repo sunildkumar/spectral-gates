@@ -1,8 +1,8 @@
 # Science of Deep Learning final project
 
 [Spectral-gating module interface, checkpoints, tests, and CI](SPECTRAL_GATING.md)
-document the implementation of ticket 002. Ticket 003 remains a separate
-independent numerical audit.
+document the implementation of ticket 002 and the ticket-003 independent
+numerical audit of the spectral-gating module.
 
 [Proposal draft](PROPOSAL.md) — written by the owner; agents assist with advising,
 review, and administrative or formatting work.
