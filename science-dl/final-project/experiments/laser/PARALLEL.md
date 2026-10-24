@@ -26,7 +26,10 @@ then commit that file to record the command you used:
 
 The script resolves the repository root from its own location, so it can also
 be invoked by absolute path from another working directory. It uses `uv run
---locked` to prepare the project environment if needed. For an interrupted run,
+--locked --no-default-groups --group laser` to prepare the validated CUDA
+environment in its own `.venv-laser`, even if the project's separate `.venv`
+was last used for default CPU tests.
+For an interrupted run,
 edit the command to add `--resume` while keeping the scientific settings and
 output path unchanged.
 
@@ -35,7 +38,8 @@ cache/environment exports in [README.md](README.md#commands). For five GPUs:
 
 ```sh
 CUDA_VISIBLE_DEVICES=0,1,2,3,4 \
-uv run --project science-dl/final-project --locked --no-sync python \
+UV_PROJECT_ENVIRONMENT="$PWD/science-dl/final-project/.venv-laser" \
+uv run --project science-dl/final-project --locked --no-default-groups --group laser --no-sync python \
   science-dl/final-project/experiments/laser/parallel_search.py \
   --data .build/laser/counterfact.json \
   --output .build/laser/parallel-sweep \
@@ -56,6 +60,11 @@ Full-calibration validation at 128 passed, peaking at about 14.76 GiB allocated
 on the 24 GB RTX 4090; the longest-batch stress check reserved up to 22.01 GiB.
 See the [memory fix and updated search estimates](review-fixes/REPORT.md).
 Historical tuning tolerances and results remain unchanged.
+The launcher also defaults `PYTORCH_CUDA_ALLOC_CONF` to
+`expandable_segments:True` before importing CUDA in workers to avoid cold-start
+fragmentation across different padded sequence lengths. The Bash script sets
+this explicitly. The run manifest and worker metadata record the allocator
+configuration.
 The launcher records the chosen size and does not change it after
 an out-of-memory error. Each worker needs enough VRAM for its own model, SVD, and
 evaluation batch. Throughput on five 3090s has not been measured.
@@ -73,7 +82,8 @@ when executing. A bounded smoke run can use:
 
 ```sh
 CUDA_VISIBLE_DEVICES=0 \
-uv run --project science-dl/final-project --locked --no-sync python \
+UV_PROJECT_ENVIRONMENT="$PWD/science-dl/final-project/.venv-laser" \
+uv run --project science-dl/final-project --locked --no-default-groups --group laser --no-sync python \
   science-dl/final-project/experiments/laser/parallel_search.py \
   --data .build/laser/counterfact.json \
   --output .build/laser/parallel-smoke \

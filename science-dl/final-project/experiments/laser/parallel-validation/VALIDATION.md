@@ -51,7 +51,7 @@ suite exercises real subprocesses using fake evaluators, without GPU allocation:
 Actual concurrent GPU execution, five 3090s, and a full calibration run remain
 unmeasured. CPU dispatch checks do not establish multi-GPU throughput.
 
-The PR still has the previously documented dependency integration conflict with
-subsequently merged project work. This validation uses the branch's locked
-PyTorch 2.8.0+cu126 environment. Integrating a different runtime requires separate
-validation before treating these measurements as representative.
+The dependency integration conflict noted at this checkpoint is now resolved
+through separate CPU and LASER groups in the shared lockfile. The LASER group
+preserves this validation's PyTorch 2.8.0+cu126 runtime. A different runtime still
+requires separate validation before treating these measurements as representative.

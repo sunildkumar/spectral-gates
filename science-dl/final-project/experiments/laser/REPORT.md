@@ -64,7 +64,9 @@ evaluated. The complete measurements and per-example outputs are in
 [batch-tuning/](batch-tuning/), with a concise [audit](batch-tuning/audit.json).
 The bounded runner is [tune_batch_size.py](tune_batch_size.py); commands are in
 the [protocol](README.md). The full sweep remains paused. The previously noted
-PR dependency integration conflict also remains unresolved.
+PR dependency integration conflict was still unresolved at this checkpoint.
+It is now resolved through the default CPU and explicit LASER dependency groups,
+preserving the benchmarked CUDA runtime; see the [current commands](README.md#commands).
 
 ## Earlier checkpoint: batched FP32 at size 32
 
@@ -121,9 +123,9 @@ sweep and test evaluation remain paused for review.
 
 PR integration note: `main` subsequently acquired ticket 002 with a different
 PyTorch dependency requirement and CPU package source. This follow-up deliberately
-retains the original runtime for the controlled comparison; draft PR 53 currently
-has dependency/lockfile integration conflicts with that work. Resolving them must
-preserve both projects' requirements and revalidate any runtime change.
+retained the original runtime for the controlled comparison. The subsequent merge
+resolution preserves main's default CPU workflow and this exact CUDA runtime
+through mutually exclusive uv dependency groups in the shared lockfile.
 
 ## Original batch-size-1 checkpoint
 

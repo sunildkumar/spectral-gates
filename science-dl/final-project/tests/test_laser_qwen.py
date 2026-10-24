@@ -4,24 +4,30 @@ import hashlib
 import io
 import json
 import pickle
-from contextlib import redirect_stderr
-from pathlib import Path
-from types import SimpleNamespace
+import runpy
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stderr
+from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
-import runpy
 
 import torch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "vendor/laser/src"))
-import intervention_qwen3_counterfact as runner  # noqa: E402
-from intervention_qwen3_counterfact import (  # noqa: E402
-    answer_nll, answer_tokens, evaluate, matches, padded_inputs, preprocess, split_manifest,
+import intervention_qwen3_counterfact as runner
+from intervention_qwen3_counterfact import (
+    answer_nll,
+    answer_tokens,
+    evaluate,
+    matches,
+    padded_inputs,
+    preprocess,
+    split_manifest,
 )
-from laser.qwen3_laser import Qwen3SVD  # noqa: E402
+from laser.qwen3_laser import Qwen3SVD
 
 
 class TinyModel(torch.nn.Module):
@@ -60,21 +66,36 @@ class LaserChecks(unittest.TestCase):
         torch.manual_seed(7)
 
     def test_preprocessing_and_literal_split(self):
-        raw = [{"case_id": 100 + i, "requested_rewrite": {"subject": f"S{i}",
-                "prompt": "{} speaks", "target_true": {"str": "French"},
-                "target_new": {"str": "WRONG"}},
-                "paraphrase_prompts": [f"P{i}a", f"P{i}b"]} for i in range(6)]
+        raw = [
+            {
+                "case_id": 100 + i,
+                "requested_rewrite": {
+                    "subject": f"S{i}",
+                    "prompt": "{} speaks",
+                    "target_true": {"str": "French"},
+                    "target_new": {"str": "WRONG"},
+                },
+                "paraphrase_prompts": [f"P{i}a", f"P{i}b"],
+            }
+            for i in range(6)
+        ]
         examples = preprocess(raw)
         self.assertEqual([x["question"] for x in examples[:3]], ["S0 speaks", "P0a", "P0b"])
         self.assertTrue(all(x["answer"] == " French" for x in examples))
         # Execute the unmodified upstream preprocessing offline and compare every pair.
         with tempfile.TemporaryDirectory() as directory:
             destination = Path(directory) / "upstream.p"
-            with patch.object(sys, "argv", ["get_counterfact.py", "--path", str(destination)]), \
-                 patch("urllib.request.urlopen", return_value=io.BytesIO(json.dumps(raw).encode())):
-                runpy.run_path(str(ROOT / "vendor/laser/scripts/get_counterfact.py"), run_name="__main__")
+            with (
+                patch.object(sys, "argv", ["get_counterfact.py", "--path", str(destination)]),
+                patch("urllib.request.urlopen", return_value=io.BytesIO(json.dumps(raw).encode())),
+            ):
+                runpy.run_path(
+                    str(ROOT / "vendor/laser/scripts/get_counterfact.py"), run_name="__main__"
+                )
             upstream = pickle.loads(destination.read_bytes())
-        self.assertEqual(upstream, [{"question": x["question"], "gold-answer": x["answer"]} for x in examples])
+        self.assertEqual(
+            upstream, [{"question": x["question"], "gold-answer": x["answer"]} for x in examples]
+        )
         split = split_manifest(raw, examples, "digest")
         self.assertEqual(split["calibration_range"], [0, 3])
         self.assertEqual(split["test_range"], [3, 18])
@@ -91,8 +112,10 @@ class LaserChecks(unittest.TestCase):
         self.assertTrue(matches("  The answer is PARIS. ", " Paris "))
 
     def test_multitoken_answer_and_boundary_fallback(self):
-        for tokenizer, mode in [(CharacterTokenizer(), "joint-prefix"),
-                                (BoundaryTokenizer(), "separate-continuation")]:
+        for tokenizer, mode in [
+            (CharacterTokenizer(), "joint-prefix"),
+            (BoundaryTokenizer(), "separate-continuation"),
+        ]:
             prompt, answer, actual_mode = answer_tokens(tokenizer, "q", " answer")
             self.assertEqual(prompt, [ord("q")])
             self.assertEqual(len(answer), 7)
@@ -133,7 +156,11 @@ class LaserChecks(unittest.TestCase):
         self.assertEqual(metrics["accuracy"], 0)
         self.assertEqual(metrics["prompt_plus_completion_accuracy_diagnostic"], 1)
         self.assertEqual(metrics["multi_token_answers"], 1)
-        self.assertAlmostEqual(metrics["answer_cross_entropy_token_mean"], float(torch.log(torch.tensor(128.))), places=5)
+        self.assertAlmostEqual(
+            metrics["answer_cross_entropy_token_mean"],
+            float(torch.log(torch.tensor(128.0))),
+            places=5,
+        )
         self.assertFalse(model.generation_config_used.do_sample)
         self.assertEqual(model.generation_config_used.max_new_tokens, 10)
         self.assertIs(model.loss_use_cache, False)
@@ -143,18 +170,34 @@ class LaserChecks(unittest.TestCase):
         for kind in ("baseline", "intervention"):
             with self.subTest(kind=kind), tempfile.TemporaryDirectory() as directory:
                 selection = Path(directory) / "selection.json"
-                selection.write_text(json.dumps({"full_calibration": False,
-                                                  "selected": {"kind": kind}}))
+                selection.write_text(
+                    json.dumps({"full_calibration": False, "selected": {"kind": kind}})
+                )
                 errors = io.StringIO()
-                with patch.object(sys, "argv", ["runner", "test", "--data", "unused",
-                         "--output", str(Path(directory) / "output"), "--selection", str(selection)]), \
-                     patch.object(runner, "load_data") as data, \
-                     patch.object(runner.AutoModelForCausalLM, "from_pretrained") as model, \
-                     patch.object(runner.AutoTokenizer, "from_pretrained") as tokenizer, \
-                     patch.object(runner.torch.cuda, "is_available") as cuda, \
-                     patch.object(runner, "evaluate") as evaluate_test, redirect_stderr(errors):
-                    with self.assertRaises(SystemExit) as error:
-                        runner.main()
+                with (
+                    patch.object(
+                        sys,
+                        "argv",
+                        [
+                            "runner",
+                            "test",
+                            "--data",
+                            "unused",
+                            "--output",
+                            str(Path(directory) / "output"),
+                            "--selection",
+                            str(selection),
+                        ],
+                    ),
+                    patch.object(runner, "load_data") as data,
+                    patch.object(runner.AutoModelForCausalLM, "from_pretrained") as model,
+                    patch.object(runner.AutoTokenizer, "from_pretrained") as tokenizer,
+                    patch.object(runner.torch.cuda, "is_available") as cuda,
+                    patch.object(runner, "evaluate") as evaluate_test,
+                    redirect_stderr(errors),
+                    self.assertRaises(SystemExit) as error,
+                ):
+                    runner.main()
                 self.assertEqual(error.exception.code, 2)
                 self.assertIn("full calibration selection", errors.getvalue())
                 for unused in (data, model, tokenizer, cuda, evaluate_test):
@@ -173,22 +216,42 @@ class LaserChecks(unittest.TestCase):
     def test_batched_qwen_matches_single_with_variable_lengths_and_partial_batch(self):
         from transformers import Qwen3Config, Qwen3ForCausalLM
 
-        config = Qwen3Config(vocab_size=128, hidden_size=16, intermediate_size=32,
-                            num_hidden_layers=1, num_attention_heads=4, num_key_value_heads=2,
-                            head_dim=4, eos_token_id=0, pad_token_id=0, attention_dropout=0.)
+        config = Qwen3Config(
+            vocab_size=128,
+            hidden_size=16,
+            intermediate_size=32,
+            num_hidden_layers=1,
+            num_attention_heads=4,
+            num_key_value_heads=2,
+            head_dim=4,
+            eos_token_id=0,
+            pad_token_id=0,
+            attention_dropout=0.0,
+        )
         config._attn_implementation = "eager"
         model = Qwen3ForCausalLM(config).eval().requires_grad_(False)
-        examples = [{"question": q, "answer": a, "example_id": str(i)} for i, (q, a) in
-                    enumerate([("q", " aa"), ("longer question", " b"), ("short", " ccc")])]
+        examples = [
+            {"question": q, "answer": a, "example_id": str(i)}
+            for i, (q, a) in enumerate([("q", " aa"), ("longer question", " b"), ("short", " ccc")])
+        ]
         with tempfile.TemporaryDirectory() as directory:
             single = Path(directory) / "single.jsonl"
             batched = Path(directory) / "batched.jsonl"
             evaluate(model, CharacterTokenizer(), examples, single, batch_size=1)
             evaluate(model, CharacterTokenizer(), examples, batched, batch_size=2)
-            for original, actual in zip(map(json.loads, single.read_text().splitlines()),
-                                        map(json.loads, batched.read_text().splitlines())):
-                for key in ("completion", "correct", "prompt_plus_completion_correct", "example_id",
-                            "generated_tokens", "answer_tokens", "boundary_encoding"):
+            for original, actual in zip(
+                map(json.loads, single.read_text().splitlines()),
+                map(json.loads, batched.read_text().splitlines()),
+            ):
+                for key in (
+                    "completion",
+                    "correct",
+                    "prompt_plus_completion_correct",
+                    "example_id",
+                    "generated_tokens",
+                    "answer_tokens",
+                    "boundary_encoding",
+                ):
                     self.assertEqual(original[key], actual[key], key)
                 self.assertAlmostEqual(original["answer_nll"], actual["answer_nll"], places=5)
 
@@ -207,9 +270,13 @@ class LaserChecks(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "rows.jsonl"
-            evaluate(FinishedRows(), CharacterTokenizer(),
-                     [{"question": "a", "answer": " b"}, {"question": "long", "answer": " bb"}],
-                     path, batch_size=2)
+            evaluate(
+                FinishedRows(),
+                CharacterTokenizer(),
+                [{"question": "a", "answer": " b"}, {"question": "long", "answer": " bb"}],
+                path,
+                batch_size=2,
+            )
             rows = list(map(json.loads, path.read_text().splitlines()))
         self.assertEqual([x["generated_tokens"] for x in rows], [2, 3])
         self.assertEqual([x["completion"] for x in rows], ["b", "bb"])
@@ -225,11 +292,15 @@ class LaserChecks(unittest.TestCase):
                     self.assertTrue(torch.equal(adapter.parameter, adapter.original))
                 with adapter.candidate(0.5) as rank:
                     self.assertEqual(rank, 2)
-                    changed = [n for n, p in model.named_parameters() if not torch.equal(p, original[n])]
+                    changed = [
+                        n for n, p in model.named_parameters() if not torch.equal(p, original[n])
+                    ]
                     self.assertEqual(changed, [f"model.layers.1.mlp.{projection}.weight"])
                     expected = (adapter.u[:, :rank] * adapter.s[:rank]) @ adapter.vh[:rank]
                     torch.testing.assert_close(adapter.parameter, expected)
-                self.assertTrue(all(torch.equal(p, original[n]) for n, p in model.named_parameters()))
+                self.assertTrue(
+                    all(torch.equal(p, original[n]) for n, p in model.named_parameters())
+                )
                 # The second candidate must derive from the original fixed decomposition.
                 with adapter.candidate(0.75):
                     expected = (adapter.u[:, :3] * adapter.s[:3]) @ adapter.vh[:3]
@@ -238,15 +309,13 @@ class LaserChecks(unittest.TestCase):
 
     def test_restoration_after_exception(self):
         adapter = Qwen3SVD(TinyModel(), 0, "gate_proj")
-        with self.assertRaisesRegex(RuntimeError, "deliberate"):
-            with adapter.candidate(0.5):
-                raise RuntimeError("deliberate")
+        with self.assertRaisesRegex(RuntimeError, "deliberate"), adapter.candidate(0.5):
+            raise RuntimeError("deliberate")
         self.assertTrue(torch.equal(adapter.parameter, adapter.original))
         with torch.no_grad():
             adapter.parameter.add_(1)
-        with self.assertRaisesRegex(RuntimeError, "original matrix"):
-            with adapter.candidate(0.5):
-                pass
+        with self.assertRaisesRegex(RuntimeError, "original matrix"), adapter.candidate(0.5):
+            pass
 
     def test_invalid_matrix_and_rank(self):
         with self.assertRaises(ValueError):
@@ -255,9 +324,8 @@ class LaserChecks(unittest.TestCase):
             Qwen3SVD(TinyModel(), 0, "q_proj")
         adapter = Qwen3SVD(TinyModel(), 0, "down_proj")
         for fraction in (0, -1, 1.1, 0.01):
-            with self.assertRaises(ValueError):
-                with adapter.candidate(fraction):
-                    pass
+            with self.assertRaises(ValueError), adapter.candidate(fraction):
+                pass
 
     def test_vendored_original_file_hashes(self):
         root = ROOT / "vendor/laser"

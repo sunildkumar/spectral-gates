@@ -213,6 +213,7 @@ def main():
     selection = json.loads(args.selection.read_text()) if args.selection else None
     if selection is not None and selection.get("full_calibration") is False:
         parser.error("Test mode requires a full calibration selection; partial/smoke selections are not eligible")
+    os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
     if os.environ.get("CUDA_VISIBLE_DEVICES") != "0":
         parser.error("Set CUDA_VISIBLE_DEVICES=0 to use only the authorized first physical GPU")
     if not torch.cuda.is_available() or torch.cuda.device_count() != 1:
@@ -240,6 +241,7 @@ def main():
               "svd": "torch.linalg.svd, full_matrices=False; reused across ranks",
               "cuda_svd_driver": "gesvd",
               "tf32": False, "deterministic_algorithms": True,
+              "cuda_allocator_config": os.environ["PYTORCH_CUDA_ALLOC_CONF"],
               "physical_gpu": 0, "device": torch.cuda.get_device_name(0),
               "gpu_memory_bytes": torch.cuda.get_device_properties(0).total_memory,
               "driver_version": subprocess.check_output(

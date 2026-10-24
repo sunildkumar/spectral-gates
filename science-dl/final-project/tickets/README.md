@@ -5,10 +5,10 @@ Keep the initial scope small; add later experiments after reviewing the first re
 
 | Ticket | Status | Purpose |
 | --- | --- | --- |
-| [001: LASER on Qwen3-0.6B Base](001-laser-qwen-counterfact.md) | Smoke passed; paused for review | Port LASER and evaluate single-matrix rank reductions on CounterFact. |
-| [002: Spectral-gating modules](002-spectral-gating-modules.md) | Draft | Implement both gate formulations as reusable PyTorch linear modules. |
-| [003: Isolated correctness checks](003-spectral-gating-correctness.md) | Draft | Verify reconstruction, gradients, constraints, and parameter freezing. |
-| [004: MNIST reference MLP](004-mnist-reference-mlp.md) | Draft | Train and save a small reproducible reference network. |
+| [001: LASER on Qwen3-0.6B Base](001-laser-qwen-counterfact.md) | Validated; search pending | Port LASER and evaluate single-matrix rank reductions on CounterFact. |
+| [002: Spectral-gating modules](002-spectral-gating-modules.md) | Implemented | Implement both gate formulations as reusable PyTorch linear modules. |
+| [003: Isolated correctness checks](003-spectral-gating-correctness.md) | Implemented | Verify reconstruction, gradients, constraints, and parameter freezing. |
+| [004: MNIST reference MLP](004-mnist-reference-mlp.md) | Implemented | Train and save a small reproducible reference network. |
 | [005: Controlled gate recovery](005-controlled-gate-recovery.md) | Draft | Recover known, representable gate targets with a frozen backbone. |
 
 ## Dependencies and parallel work
@@ -23,7 +23,9 @@ parallel implementation. Keep dependencies explicit instead of building a
 general experiment framework. These tickets validate the first experiment's
 machinery; they do not plan later research experiments.
 
-Tickets describe planned work, not necessarily completed experiments. Ticket 001
-has a [bounded calibration smoke-test report](../experiments/laser/REPORT.md);
-its full sweep and test evaluation remain unrun. No learned-gate training or
-MNIST experiments have been run as part of these tickets.
+Implementation status does not imply completed research experiments. Ticket 002
+adds module smoke checks; no model training or evaluation was run for that ticket.
+Ticket 004 has a completed reference training run; see its linked report for
+settings, validation results, and the W&B runs.
+Ticket 001 has [validated calibration and memory checks](../experiments/laser/review-fixes/REPORT.md);
+its full rank search and held-out evaluation remain unrun.

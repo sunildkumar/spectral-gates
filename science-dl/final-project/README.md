@@ -1,5 +1,9 @@
 # Science of Deep Learning final project
 
+[Spectral-gating module interface, checkpoints, tests, and CI](SPECTRAL_GATING.md)
+document the implementation of ticket 002 and the ticket-003 independent
+numerical audit of the spectral-gating module.
+
 [Proposal draft](PROPOSAL.md) — written by the owner; agents assist with advising,
 review, and administrative or formatting work.
 
@@ -24,6 +28,22 @@ not an approved experimental plan.
 
 Agent instructions are in [AGENTS.md](AGENTS.md).
 
+## Python environments
+
+The shared uv lockfile contains two mutually exclusive PyTorch groups. Ordinary
+`uv sync --locked` / `uv run --locked ...` use the default `cpu` and `dev` groups,
+preserving the spectral-gating, MNIST, and CI workflows. Linux/Windows CPU builds
+come from the official PyTorch CPU index; macOS uses PyPI.
+
+The default environment is `.venv`. LASER has its own `.venv-laser`, selected
+with `UV_PROJECT_ENVIRONMENT` and `--no-default-groups --group laser`, containing
+the validated PyTorch 2.8.0+cu126 runtime. The no-argument search script selects
+both automatically; the [LASER commands](experiments/laser/README.md#commands)
+show the equivalent invocation. Add `--group dev` when running pytest or Ruff
+in the LASER environment. Both environments are ignored by Git and share the
+lockfile; project commands and search commands do not replace each other's
+PyTorch installation. Do not select both PyTorch groups in one environment.
+
 The [LASER baseline protocol and commands](experiments/laser/README.md) record
 the agreed Qwen port, original ordered 20%/80% split, and smoke-test checkpoint.
 The full sweep remains pending owner review of the smoke test.
@@ -37,3 +57,6 @@ PDF and a page-marked text extraction for agent reading and search.
 The [Qwen3 gate-scaling analysis](analysis/gate-scaling/README.md) plots the number
 of spectral gate parameters against model size, with exact counts and reproducible
 calculations from official configurations.
+
+[MNIST trained reference](MNIST_REFERENCE.md) documents ticket 004, its reproducible
+CPU runner, best validation checkpoint, and the loading interface for ticket 005.

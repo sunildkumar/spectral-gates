@@ -11,6 +11,7 @@ fi
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../../../.."
 
 export CUDA_VISIBLE_DEVICES=0,1,2,3,4
+export UV_PROJECT_ENVIRONMENT="$PWD/science-dl/final-project/.venv-laser"
 export UV_CACHE_DIR="${TMPDIR:-/tmp}/nyu-final-project-uv-cache"
 export UV_LINK_MODE=symlink
 export PYTHONPYCACHEPREFIX="${TMPDIR:-/tmp}/nyu-final-project-pycache"
@@ -18,12 +19,13 @@ export HF_HOME="$PWD/.build/huggingface"
 export HF_HUB_DISABLE_XET=1
 export MPLCONFIGDIR="${TMPDIR:-/tmp}/nyu-final-project-matplotlib"
 export CUBLAS_WORKSPACE_CONFIG=:4096:8
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 export OMP_NUM_THREADS=4
 export TOKENIZERS_PARALLELISM=false
 
 # Use a new output directory for a new run.
 # To continue the same run, add --resume to the command below.
-exec uv run --project science-dl/final-project --locked python \
+exec uv run --project science-dl/final-project --locked --no-default-groups --group laser python \
   science-dl/final-project/experiments/laser/parallel_search.py \
   --data .build/laser/counterfact.json \
   --output .build/laser/parallel-sweep \

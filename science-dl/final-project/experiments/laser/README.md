@@ -72,7 +72,15 @@ its small boundary excerpt is metadata, not a test evaluation.
 
 Run from the repository root. Use the committed project-local uv environment.
 The original vendored requirements file remains unchanged as historical context;
-the parent `pyproject.toml`/`uv.lock` define the Qwen-compatible runtime.
+the parent `pyproject.toml`/`uv.lock` define the Qwen-compatible runtime in the
+`laser` dependency group. Always select `--no-default-groups --group laser`
+for LASER: the project's default `cpu` group preserves the separate module,
+MNIST, and CI workflows. The two PyTorch groups are mutually exclusive. Append
+`--group dev` to a LASER command when pytest or Ruff is needed.
+LASER uses its own ignored `.venv-laser`, while ordinary project commands use
+`.venv`. The environment prefixes below apply only to each command; they do not
+change the parent shell's environment. `run_search.sh` selects both the LASER
+environment and group automatically.
 
 ```sh
 export UV_CACHE_DIR="${TMPDIR:-/tmp}/nyu-final-project-uv-cache"
@@ -83,11 +91,15 @@ export HF_HUB_DISABLE_XET=1
 export MPLCONFIGDIR="${TMPDIR:-/tmp}/nyu-final-project-matplotlib"
 export CUDA_VISIBLE_DEVICES=0
 export CUBLAS_WORKSPACE_CONFIG=:4096:8
-uv sync --project science-dl/final-project --locked
-uv run --project science-dl/final-project --locked python -m unittest discover \
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+UV_PROJECT_ENVIRONMENT="$PWD/science-dl/final-project/.venv-laser" \
+uv sync --project science-dl/final-project --locked --no-default-groups --group laser
+UV_PROJECT_ENVIRONMENT="$PWD/science-dl/final-project/.venv-laser" \
+uv run --project science-dl/final-project --locked --no-default-groups --group laser python -m unittest discover \
   -s science-dl/final-project/tests -p 'test_laser_qwen.py' -v
 
-uv run --project science-dl/final-project --locked python \
+UV_PROJECT_ENVIRONMENT="$PWD/science-dl/final-project/.venv-laser" \
+uv run --project science-dl/final-project --locked --no-default-groups --group laser python \
   science-dl/final-project/vendor/laser/src/intervention_qwen3_counterfact.py smoke \
   --data .build/laser/counterfact.json \
   --output .build/laser/smoke-batch32 --smoke-examples 32 --batch-size 32 \
@@ -107,15 +119,17 @@ different output directory. GPU access requires running outside the app sandbox
 on this host. Never expose GPU 1.
 
 The package cache uses local temporary storage because extraction on this host's
-shared filesystem is slow. The project-local `.venv` links to that cache; keep it
-available while using the environment, or recreate the environment with `uv sync`.
+shared filesystem is slow. The project-local `.venv-laser` links to that cache; keep it
+available while using the environment, or recreate it with the group-specific
+`uv sync` command above.
 
 For the bounded batch-size tuning follow-up, use the same environment exports:
 
 ```sh
 export OMP_NUM_THREADS=4
 export TOKENIZERS_PARALLELISM=false
-uv run --project science-dl/final-project --locked --no-sync python \
+UV_PROJECT_ENVIRONMENT="$PWD/science-dl/final-project/.venv-laser" \
+uv run --project science-dl/final-project --locked --no-default-groups --group laser --no-sync python \
   science-dl/final-project/experiments/laser/tune_batch_size.py \
   --data .build/laser/counterfact.json --output .build/laser/batch-tuning \
   --examples 512 --repeats 2
@@ -137,7 +151,8 @@ only scalar collection changes. To reproduce the bounded comparison, use the
 same environment exports, including `CUDA_VISIBLE_DEVICES=0`:
 
 ```sh
-uv run --project science-dl/final-project --locked --no-sync python \
+UV_PROJECT_ENVIRONMENT="$PWD/science-dl/final-project/.venv-laser" \
+uv run --project science-dl/final-project --locked --no-default-groups --group laser --no-sync python \
   science-dl/final-project/experiments/laser/benchmark_loss_collection.py \
   --data .build/laser/counterfact.json --output .build/laser/loss-collection \
   --reference-revision d612f01 --examples 513 --batch-size 32 --repeats 4
@@ -152,7 +167,8 @@ estimates, see the [review-fix report](review-fixes/REPORT.md). Reproduce that
 bounded validation using the same environment exports:
 
 ```sh
-uv run --project science-dl/final-project --locked --no-sync python \
+UV_PROJECT_ENVIRONMENT="$PWD/science-dl/final-project/.venv-laser" \
+uv run --project science-dl/final-project --locked --no-default-groups --group laser --no-sync python \
   science-dl/final-project/experiments/laser/validate_search_memory.py \
   --data .build/laser/counterfact.json --output .build/laser/review-fixes \
   --reference-revision d6c154e --batch-size 128
@@ -169,12 +185,14 @@ reproduce the earlier two-projection procedure. Substitute the reviewed immutabl
 revision. The runner never starts these modes automatically.
 
 ```sh
-uv run --project science-dl/final-project --locked python \
+UV_PROJECT_ENVIRONMENT="$PWD/science-dl/final-project/.venv-laser" \
+uv run --project science-dl/final-project --locked --no-default-groups --group laser python \
   science-dl/final-project/vendor/laser/src/intervention_qwen3_counterfact.py sweep \
   --data .build/laser/counterfact.json --output .build/laser/sweep \
   --revision REVIEWED_MODEL_COMMIT --batch-size 32
 
-uv run --project science-dl/final-project --locked python \
+UV_PROJECT_ENVIRONMENT="$PWD/science-dl/final-project/.venv-laser" \
+uv run --project science-dl/final-project --locked --no-default-groups --group laser python \
   science-dl/final-project/vendor/laser/src/intervention_qwen3_counterfact.py test \
   --data .build/laser/counterfact.json --output .build/laser/test \
   --selection .build/laser/sweep/selection.json --batch-size 32

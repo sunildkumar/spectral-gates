@@ -78,7 +78,8 @@ requires cached checkpoint files, and fails on any output/metric discrepancy.
 The isolated diagnostic can then be rerun from the repository root:
 
 ```sh
-uv run --project science-dl/final-project --locked --no-sync python \
+UV_PROJECT_ENVIRONMENT="$PWD/science-dl/final-project/.venv-laser" \
+uv run --project science-dl/final-project --locked --no-default-groups --group laser --no-sync python \
   science-dl/final-project/experiments/laser/loss-collection/isolated_benchmark.py
 ```
 

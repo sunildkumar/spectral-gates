@@ -2,11 +2,11 @@
 
 import csv
 import json
-from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import unittest
+from pathlib import Path
 
 EXPERIMENTS = Path(__file__).resolve().parents[1] / "experiments/laser"
 sys.path.insert(0, str(EXPERIMENTS))
@@ -14,8 +14,14 @@ import parallel_search as search
 
 
 def manifest(jobs):
-    return {"manifest_id": "test-run", "jobs": jobs, "calibration_examples": 2,
-            "revision": "pinned", "data_sha256": "data", "full_calibration": False}
+    return {
+        "manifest_id": "test-run",
+        "jobs": jobs,
+        "calibration_examples": 2,
+        "revision": "pinned",
+        "data_sha256": "data",
+        "full_calibration": False,
+    }
 
 
 def publish(root, config, identity, *, accuracy=0.5, loss=2.0, directory=None):
@@ -24,12 +30,21 @@ def publish(root, config, identity, *, accuracy=0.5, loss=2.0, directory=None):
     directory.mkdir(parents=True, exist_ok=True)
     rows = directory / (name + ".jsonl")
     rows.write_text('{"example_id":"0:0"}\n{"example_id":"0:1"}\n')
-    record = {**identity, "kind": "baseline" if name == "baseline" else "intervention",
-              "manifest_id": config["manifest_id"], "restoration_exact": True,
-              "metrics": {"examples": 2, "accuracy": accuracy,
-                          "answer_cross_entropy_token_mean": loss,
-                          "prompt_plus_completion_accuracy_diagnostic": 1.0, "seconds": 0.1},
-              "examples_file": str(rows.relative_to(root)), "examples_sha256": search.digest(rows)}
+    record = {
+        **identity,
+        "kind": "baseline" if name == "baseline" else "intervention",
+        "manifest_id": config["manifest_id"],
+        "restoration_exact": True,
+        "metrics": {
+            "examples": 2,
+            "accuracy": accuracy,
+            "answer_cross_entropy_token_mean": loss,
+            "prompt_plus_completion_accuracy_diagnostic": 1.0,
+            "seconds": 0.1,
+        },
+        "examples_file": str(rows.relative_to(root)),
+        "examples_sha256": search.digest(rows),
+    }
     search.atomic_json(directory / (name + ".json"), record)
     return record
 
@@ -45,21 +60,37 @@ class ParallelSearchChecks(unittest.TestCase):
             self.assertEqual(len({(j["layer"], j["projection"]) for j in assigned}), 84)
             self.assertEqual(sum(len(j["ranks"]) for j in assigned), 588)
             self.assertTrue(all(j["ranks"] == list(search.RANKS) for j in assigned))
-        self.assertEqual([len(p["jobs"]) for p in search.partition(jobs, list("01234"))],
-                         [17, 17, 17, 17, 16])
+        self.assertEqual(
+            [len(p["jobs"]) for p in search.partition(jobs, list("01234"))], [17, 17, 17, 17, 16]
+        )
 
     def test_device_masks_preserve_indices_and_uuids(self):
         self.assertEqual(search.visible_masks("2, 5,GPU-abc", 3), ["2", "5", "GPU-abc"])
         self.assertEqual(search.visible_masks(None, 2), ["0", "1"])
-        for value, count in [("", None), ("-1", None), ("0,0", None), ("0,,1", None),
-                             ("0,1", 1), (None, 0)]:
+        for value, count in [
+            ("", None),
+            ("-1", None),
+            ("0,0", None),
+            ("0,,1", None),
+            ("0,1", 1),
+            (None, 0),
+        ]:
             with self.assertRaises(ValueError):
                 search.visible_masks(value, count)
 
     def test_plan_only_needs_no_gpu_or_checkpoint(self):
-        result = subprocess.run([sys.executable, str(EXPERIMENTS / "parallel_search.py"),
-                                 "--devices", "0,2,4,6,8", "--plan-only"],
-                                check=True, capture_output=True, text=True)
+        result = subprocess.run(
+            [
+                sys.executable,
+                str(EXPERIMENTS / "parallel_search.py"),
+                "--devices",
+                "0,2,4,6,8",
+                "--plan-only",
+            ],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
         plan = json.loads(result.stdout)
         self.assertEqual(plan["candidates"], 588)
         self.assertEqual([p["device_mask"] for p in plan["workers"]], ["0", "2", "4", "6", "8"])
@@ -105,7 +136,9 @@ class ParallelSearchChecks(unittest.TestCase):
             root = Path(directory)
             first, second = search.expected_candidates(config)
             record = publish(root, config, first)
-            (root / "candidates" / (second["candidate_id"] + ".jsonl.partial")).write_text("partial")
+            (root / "candidates" / (second["candidate_id"] + ".jsonl.partial")).write_text(
+                "partial"
+            )
             pending = search.remaining_jobs(root, config)
             self.assertEqual(pending[0]["ranks"], [0.01])
             record["manifest_id"] = "other-run"
@@ -147,12 +180,14 @@ class ParallelSearchChecks(unittest.TestCase):
                 "    publish(root, config, {'candidate_id':'baseline'}, directory=root)\n"
                 "for job in plan['jobs']:\n"
                 "    for x in s.expected_candidates({'jobs':[job]}):\n"
-                "        publish(root, config, x)\n")
+                "        publish(root, config, x)\n"
+            )
             plans = []
             for assignment in search.partition(config["jobs"], ["2", "5", "GPU-fake"]):
                 path = root / "workers/attempt000" / f"slot{assignment['slot']:03d}/plan.json"
-                search.atomic_json(path, {**assignment, "root": str(root),
-                                          "worker_id": str(assignment["slot"])})
+                search.atomic_json(
+                    path, {**assignment, "root": str(root), "worker_id": str(assignment["slot"])}
+                )
                 plans.append(path)
             search.launch_workers(plans, worker_command=[sys.executable, str(fake)])
             self.assertEqual(search.remaining_jobs(root, config), [])
@@ -163,7 +198,7 @@ class ParallelSearchChecks(unittest.TestCase):
             (root / "candidates" / (missing["candidate_id"] + ".json")).unlink()
             pending = search.remaining_jobs(root, config)
             self.assertEqual(sum(len(j["ranks"]) for j in pending), 1)
-            assignment, = search.partition(pending, ["7"])
+            (assignment,) = search.partition(pending, ["7"])
             path = root / "workers/attempt001/slot000/plan.json"
             search.atomic_json(path, {**assignment, "root": str(root), "worker_id": "resume"})
             search.launch_workers([path], worker_command=[sys.executable, str(fake)])
@@ -175,14 +210,18 @@ class ParallelSearchChecks(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             fake = root / "fail_worker.py"
-            fake.write_text("import json, sys, time\n"
-                            "p = json.load(open(sys.argv[1]))\n"
-                            "if p['slot'] == 0: sys.exit(3)\n"
-                            "time.sleep(30)\n")
+            fake.write_text(
+                "import json, sys, time\n"
+                "p = json.load(open(sys.argv[1]))\n"
+                "if p['slot'] == 0: sys.exit(3)\n"
+                "time.sleep(30)\n"
+            )
             plans = []
             for slot in range(2):
                 path = root / f"slot{slot}/plan.json"
-                search.atomic_json(path, {"slot": slot, "device_mask": str(slot), "worker_id": str(slot)})
+                search.atomic_json(
+                    path, {"slot": slot, "device_mask": str(slot), "worker_id": str(slot)}
+                )
                 plans.append(path)
             with self.assertRaises(RuntimeError):
                 search.launch_workers(plans, worker_command=[sys.executable, str(fake)])

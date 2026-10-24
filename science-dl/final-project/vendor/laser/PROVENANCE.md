@@ -26,6 +26,9 @@ Local changes:
   vocabulary logits are released after loss collection before the next batch.
   Generation retains its cache. Test mode rejects explicitly partial calibration
   selections before data/model loading or CUDA access.
+  The launchers select expandable CUDA allocator segments before initialization
+  and record the setting, avoiding fragmentation from variable padded lengths
+  without changing model arithmetic.
 - All existing upstream files are unchanged. The new runner calls the Qwen adapter
   directly, leaving the legacy wrapper and its model dispatch untouched.
 

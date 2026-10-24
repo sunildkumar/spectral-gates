@@ -21,6 +21,7 @@ MODEL = "Qwen/Qwen3-0.6B-Base"
 REVISION = "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
 PROJECTIONS = ("gate_proj", "up_proj", "down_proj")
 RANKS = (0.9, 0.8, 0.6, 0.2, 0.1, 0.05, 0.01)
+CUDA_ALLOCATOR_CONFIG = "expandable_segments:True"
 
 
 def read_json(path):
@@ -178,6 +179,7 @@ def launch_workers(plans, worker_command=None):
             plan = read_json(path)
             env = dict(os.environ, CUDA_VISIBLE_DEVICES=plan["device_mask"])
             env.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
+            env.setdefault("PYTORCH_CUDA_ALLOC_CONF", CUDA_ALLOCATOR_CONFIG)
             env.setdefault("OMP_NUM_THREADS", "4")
             env.setdefault("TOKENIZERS_PARALLELISM", "false")
             command = worker_command or [sys.executable, str(Path(__file__).resolve()), "--worker-plan"]
@@ -240,6 +242,7 @@ def worker(plan_path):
         raise RuntimeError("Unexpected Qwen3-0.6B architecture")
     metadata = {"worker_id": plan["worker_id"], "device_mask": plan["device_mask"],
                 "gpu": torch.cuda.get_device_name(0), "cuda": torch.version.cuda,
+                "cuda_allocator_config": os.environ["PYTORCH_CUDA_ALLOC_CONF"],
                 "driver": subprocess.check_output(["nvidia-smi", "--query-gpu=uuid,name,driver_version",
                                                    "--format=csv,noheader"], text=True).strip(),
                 "software": versions, "manifest_id": manifest["manifest_id"]}
@@ -320,6 +323,7 @@ def main():
     parser.add_argument("--plan-only", action="store_true", help="Print assignments; no models, data, or GPU allocations")
     parser.add_argument("--worker-plan", type=Path, help=argparse.SUPPRESS)
     args = parser.parse_args()
+    os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", CUDA_ALLOCATOR_CONFIG)
     if args.worker_plan:
         worker(args.worker_plan)
         return
@@ -361,6 +365,7 @@ def main():
                   "calibration_indices": [0, count], "full_calibration": count == split["calibration_range"][1],
                   "batch_size": args.batch_size, "jobs": jobs, "dtype": "float32", "svd_dtype": "float32",
                   "attention": "eager", "tf32": False, "seed": 0,
+                  "cuda_allocator_config": os.environ["PYTORCH_CUDA_ALLOC_CONF"],
                   "deterministic_algorithms": True, "svd_driver": "gesvd",
                   "generation": {"do_sample": False, "max_new_tokens": 10, "min_new_tokens": 1},
                   "selection_rule": "max completion-only accuracy; min token-mean answer CE; stable grid order",
