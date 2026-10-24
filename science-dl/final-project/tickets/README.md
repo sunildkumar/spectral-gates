@@ -10,6 +10,13 @@ Keep the initial scope small; add later experiments after reviewing the first re
 | [003: Isolated correctness checks](003-spectral-gating-correctness.md) | Implemented | Verify reconstruction, gradients, constraints, and parameter freezing. |
 | [004: MNIST reference MLP](004-mnist-reference-mlp.md) | Implemented | Train and save a small reproducible reference network. |
 | [005: Controlled gate recovery](005-controlled-gate-recovery.md) | Implemented | Recover known, representable gate targets with a frozen backbone. |
+| [006: Configurable Qwen gates](006-configurable-qwen-gates.md) | Planned | Declare and validate gate targets; verify faithful Qwen integration. |
+| [007: Reproducible training data](007-reproducible-training-data.md) | Planned | Share seeded split manifests and correct answer-only batches. |
+| [008: Gate-training runner](008-gate-training-runner.md) | Planned | Train only gates with HF Trainer, logging, and checkpoint/resume. |
+| [009: Shared evaluation](009-shared-gate-evaluation.md) | Planned | Evaluate base, LASER, and learned gates with identical scoring. |
+| [010: Qwen controlled recovery](010-qwen-controlled-recovery.md) | Planned | Recover known targets on a fixed FineWeb sample. |
+| [011: One-batch task learning](011-one-batch-task-learning.md) | Planned | Diagnose answer-only fitting on 16–32 CounterFact examples. |
+| [012: Bounded training pilot](012-bounded-gate-training-pilot.md) | Planned | Assess validation performance and cost before scaling up. |
 
 ## Dependencies and parallel work
 
@@ -20,8 +27,26 @@ Keep the initial scope small; add later experiments after reviewing the first re
 
 Agree on the small module interface and reference-checkpoint format before
 parallel implementation. Keep dependencies explicit instead of building a
-general experiment framework. These tickets validate the first experiment's
-machinery; they do not plan later research experiments.
+general experiment framework.
+
+## Next experiment: Qwen gate learning
+
+Tickets 006–012 record the owner's agreed direction on October 24, 2026.
+They extend the completed standalone machinery to one Qwen3-0.6B Base matrix
+with both gate formulations. Configurable placement supports multiple targets
+from the start, while initial learning runs remain single-matrix experiments.
+
+- 006 and 007 can begin independently.
+- 008 uses their integration/data interfaces. 009 can proceed alongside 008
+  once target loading and partition interfaces are agreed.
+- 010 uses 006/008 plus shared manifest conventions from 007. Its implementation
+  can proceed alongside 009; both must be ready before the task-learning check.
+- Review faithful integration first, controlled recovery second, and one-batch
+  task learning third. The bounded pilot follows review of these results.
+- Use explicit data-split manifests across methods, separate split and training
+  seeds, and keep the original LASER baseline partition unchanged.
+- No gate regularization, larger-model runs, or broad hyperparameter sweeps are
+  included. These tickets document work; creating them launches no experiments.
 
 Implementation status does not imply completed research experiments. Ticket 002
 adds module smoke checks; no model training or evaluation was run for that ticket.
