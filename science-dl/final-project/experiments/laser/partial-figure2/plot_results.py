@@ -60,6 +60,130 @@ def snapshot(run, output):
     (output / "snapshot.json").write_text(json.dumps(metadata, indent=2) + "\n")
 
 
+def scatter(output, rows, metadata, fractions, colors):
+    """Compare changes against baseline; positive means improvement on either axis."""
+    baseline = metadata["baseline_metrics"]
+    points = []
+    for row in rows:
+        point = dict(row)
+        point["loss_improvement"] = baseline["answer_cross_entropy_token_mean"] - float(
+            row["answer_cross_entropy_token_mean"]
+        )
+        point["accuracy_improvement_pp"] = 100 * (float(row["accuracy"]) - baseline["accuracy"])
+        points.append(point)
+    with (output / "loss-vs-accuracy.csv").open("w", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(points[0]), lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(points)
+    fig, ax = plt.subplots(figsize=(11, 7.7))
+    for projection, marker in zip(PROJECTIONS, ("o", "s", "^")):
+        for fraction, color in zip(fractions, colors):
+            subset = [
+                p
+                for p in points
+                if p["projection"] == projection and float(p["fraction"]) == fraction
+            ]
+            ax.scatter(
+                [p["loss_improvement"] for p in subset],
+                [p["accuracy_improvement_pp"] for p in subset],
+                color=color,
+                marker=marker,
+                s=36,
+                alpha=0.7,
+                edgecolors="white",
+                linewidths=0.35,
+            )
+    ax.set_xscale("asinh", linear_width=0.1)
+    ax.set_yscale("asinh", linear_width=0.5)
+    for axis, limits, candidates in (
+        (ax.xaxis, ax.get_xlim(), [-5, -2, -1, -0.5, -0.2, -0.1, 0, 0.1, 0.2, 0.5]),
+        (ax.yaxis, ax.get_ylim(), [-20, -10, -5, -2, -1, 0, 1, 2, 5]),
+    ):
+        axis.set_ticks([value for value in candidates if limits[0] <= value <= limits[1]])
+        axis.set_major_formatter(FormatStrFormatter("%g"))
+    ax.axhline(0, color="#374151", linestyle="--", linewidth=1)
+    ax.axvline(0, color="#374151", linestyle="--", linewidth=1)
+    ax.scatter([0], [0], marker="*", color="#111827", s=170, zorder=5)
+    ax.set(
+        xlabel="Loss improvement (baseline − intervention; nats) →",
+        ylabel="Accuracy improvement (percentage points) →",
+    )
+    ax.grid(alpha=0.15)
+    quadrant_specs = [
+        (-1, 1, "Higher accuracy, worse loss", 0.02, 0.98, "left", "top"),
+        (1, 1, "BOTH IMPROVE", 0.98, 0.98, "right", "top"),
+        (-1, -1, "Both worse", 0.02, 0.02, "left", "bottom"),
+        (1, -1, "Lower loss, worse accuracy", 0.98, 0.02, "right", "bottom"),
+    ]
+    for xsign, ysign, label, x, y, ha, va in quadrant_specs:
+        count = sum(
+            p["loss_improvement"] * xsign > 0 and p["accuracy_improvement_pp"] * ysign > 0
+            for p in points
+        )
+        ax.text(
+            x,
+            y,
+            f"{label}\n{count} interventions",
+            transform=ax.transAxes,
+            ha=ha,
+            va=va,
+            fontsize=10,
+            bbox={"facecolor": "white", "edgecolor": "none", "alpha": 0.85},
+        )
+    best_accuracy = max(points, key=lambda p: p["accuracy_improvement_pp"])
+    best_loss = max(points, key=lambda p: p["loss_improvement"])
+    for point, offset in ((best_accuracy, (-130, -35)), (best_loss, (-180, 20))):
+        label = (
+            f"L{point['layer']} {point['projection']}, "
+            f"{100 * (1 - float(point['fraction'])):g}% removed"
+        )
+        ax.annotate(
+            label,
+            (point["loss_improvement"], point["accuracy_improvement_pp"]),
+            xytext=offset,
+            textcoords="offset points",
+            fontsize=9,
+            arrowprops={"arrowstyle": "->", "color": "#374151"},
+            bbox={"facecolor": "white", "edgecolor": "#d1d5db", "alpha": 0.9},
+        )
+    rank_handles = [
+        Line2D([], [], color=color, marker="o", linestyle="", label=f"{100 * (1 - fraction):g}%")
+        for fraction, color in zip(fractions, colors)
+    ]
+    projection_handles = [
+        Line2D([], [], color="#475569", marker=marker, linestyle="", label=projection)
+        for projection, marker in zip(PROJECTIONS, ("o", "s", "^"))
+    ]
+    fig.legend(
+        handles=rank_handles + projection_handles,
+        loc="lower center",
+        ncol=5,
+        frameon=False,
+        bbox_to_anchor=(0.5, 0.045),
+        title="Color: rank removed · Shape: projection",
+    )
+    ties = sum(p["loss_improvement"] == 0 or p["accuracy_improvement_pp"] == 0 for p in points)
+    fig.suptitle(
+        f"Loss versus accuracy · Qwen3-0.6B Base · "
+        f"{len(points)}/{metadata['expected_candidates']} interventions",
+        y=0.98,
+    )
+    fig.text(
+        0.5,
+        0.012,
+        f"Calibration only · Star: unchanged baseline · "
+        f"{ties} points on baseline boundaries\n"
+        "Both axes use nonlinear asinh scaling; all completed points retained",
+        ha="center",
+        fontsize=9,
+        color="#4b5563",
+    )
+    fig.tight_layout(rect=(0, 0.17, 1, 0.95))
+    for extension in ("png", "pdf"):
+        fig.savefig(output / f"loss-vs-accuracy.{extension}", dpi=180)
+    plt.close(fig)
+
+
 def render(output):
     metadata = json.loads((output / "snapshot.json").read_text())
     with (output / "metrics.csv").open() as stream:
@@ -192,6 +316,7 @@ def render(output):
         for extension in ("png", "pdf"):
             fig.savefig(output / f"{filename}.{extension}", dpi=180)
         plt.close(fig)
+    scatter(output, rows, metadata, fractions, colors)
     print(json.dumps({"completed": len(rows), "output": str(output.resolve())}))
 
 

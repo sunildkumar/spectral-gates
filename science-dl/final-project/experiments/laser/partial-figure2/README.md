@@ -8,6 +8,9 @@ The search continues independently; these files are a fixed snapshot.
   with a separate panel per Qwen MLP projection.
 - [Accuracy plot](accuracy.png) / [PDF](accuracy.pdf): completion-only answer
   accuracy, the actual search selection metric.
+- [Loss-versus-accuracy scatter](loss-vs-accuracy.png) / [PDF](loss-vs-accuracy.pdf):
+  changes from baseline, positive meaning improvement on both axes.
+- [Scatter data](loss-vs-accuracy.csv): candidate IDs, original metrics, and changes.
 - [Metrics](metrics.csv) and [provenance/baseline](snapshot.json).
 
 The dashed line is the unchanged model; colors show **rank removed**, so
@@ -21,6 +24,16 @@ accuracy. Axis labels retain the original metric values; all completed points
 remain within the displayed limits. No observations are clipped or filtered.
 This expands small improvements without letting large regressions dominate
 the vertical range. The nonlinear scale is labeled on each figure.
+
+The scatter uses the same 412-result snapshot as the layer plots. Each point is
+one layer/projection/rank setting; color identifies rank removal and shape
+identifies projection. The upper-right quadrant contains **54 interventions
+across 20 distinct matrices that improve both accuracy and loss**. There are
+25 accuracy-only improvements, 100 loss-only improvements, 229 regressions on
+both, and 4 points tied with baseline on at least one metric.
+Counts describe strict observed calibration differences, not significance tests.
+The best-accuracy and best-loss candidates are annotated. Both axes use asinh
+scaling, with zero marking the unchanged baseline; all points remain visible.
 
 This adapts the organization of LASER's Figure 2 (archived paper, PDF page 5),
 which plots GPT-J/CounterFact loss by layer, matrix type, and reduction.
