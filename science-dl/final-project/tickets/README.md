@@ -8,7 +8,7 @@ Keep the initial scope small; add later experiments after reviewing the first re
 | [001: LASER on Qwen3-0.6B Base](001-laser-qwen-counterfact.md) | Draft | Port LASER and evaluate single-matrix rank reductions on CounterFact. |
 | [002: Spectral-gating modules](002-spectral-gating-modules.md) | Draft | Implement both gate formulations as reusable PyTorch linear modules. |
 | [003: Isolated correctness checks](003-spectral-gating-correctness.md) | Draft | Verify reconstruction, gradients, constraints, and parameter freezing. |
-| [004: MNIST reference MLP](004-mnist-reference-mlp.md) | Draft | Train and save a small reproducible reference network. |
+| [004: MNIST reference MLP](004-mnist-reference-mlp.md) | Implemented | Train and save a small reproducible reference network. |
 | [005: Controlled gate recovery](005-controlled-gate-recovery.md) | Draft | Recover known, representable gate targets with a frozen backbone. |
 
 ## Dependencies and parallel work
@@ -23,5 +23,5 @@ parallel implementation. Keep dependencies explicit instead of building a
 general experiment framework. These tickets validate the first experiment's
 machinery; they do not plan later research experiments.
 
-Tickets describe planned work, not completed experiments. No model training or
-evaluation has been run as part of writing these tickets.
+Draft tickets describe planned work. Ticket 004 now has a completed reference
+training run; see its linked report for settings, validation results, and artifacts.
