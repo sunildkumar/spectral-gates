@@ -20,6 +20,8 @@ Local changes:
   prompt-plus-completion matching is diagnostic only.
   The batched FP32 follow-up adds explicit generation/loss padding masks and
   per-example answer-loss slicing, preserving order and early-EOS token counts.
+  Loss scalars are collected with one device-to-host transfer per batch;
+  per-example cross-entropy kernels and reductions are unchanged.
 - All existing upstream files are unchanged. The new runner calls the Qwen adapter
   directly, leaving the legacy wrapper and its model dispatch untouched.
 

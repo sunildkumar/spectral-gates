@@ -124,6 +124,23 @@ a projected or measured memory allocation would consume its 4 GiB reserve, or
 after a CUDA out-of-memory error. Recommendations require both output agreement
 and measured memory headroom. Test data and the full search remain unevaluated.
 
+The [loss-collection follow-up](loss-collection/REPORT.md) measures tokenization
+of the entire calibration partition and compares per-batch loss transfers with
+the original per-example transfers. The CE kernels and reductions are preserved;
+only scalar collection changes. To reproduce the bounded comparison, use the
+same environment exports, including `CUDA_VISIBLE_DEVICES=0`:
+
+```sh
+uv run --project science-dl/final-project --locked --no-sync python \
+  science-dl/final-project/experiments/laser/benchmark_loss_collection.py \
+  --data .build/laser/counterfact.json --output .build/laser/loss-collection \
+  --reference-revision d612f01 --examples 513 --batch-size 32 --repeats 4
+```
+
+The reference evaluator is loaded from the recorded Git commit. The benchmark
+requires locally cached checkpoint files, alternates old/new timing order, and
+fails if any per-example output or non-timing aggregate metric differs.
+
 After review and authorization, use the [parallel runner commands](PARALLEL.md)
 for the current three-projection search. The following historical commands
 reproduce the earlier two-projection procedure. Substitute the reviewed immutable

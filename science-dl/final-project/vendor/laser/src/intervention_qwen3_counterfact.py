@@ -130,7 +130,15 @@ def evaluate(model, tokenizer, examples, output, batch_size=1):
             joint, joint_mask = padded_inputs([p + t for p, t, _ in encoded],
                                               tokenizer.eos_token_id, device, left=False)
             logits = model(joint, attention_mask=joint_mask).logits
-            for index, (example, (prompt, target, mode), continuation) in enumerate(zip(batch, encoded, continuations)):
+            # Keep the existing per-example CE kernels/reductions, but collect
+            # their scalars in one device-to-host transfer instead of one per row.
+            losses = []
+            for index, (prompt, target, _) in enumerate(encoded):
+                length = len(prompt) + len(target)
+                losses.append(answer_nll(logits[index:index + 1, :length],
+                                         joint[index:index + 1, :length], len(prompt)))
+            nlls = torch.stack(losses).tolist()
+            for example, (prompt, target, mode), continuation, nll in zip(batch, encoded, continuations, nlls):
                 # Finished rows receive padding until the longest generation ends.
                 # Count only tokens through the row's first EOS, matching batch size 1.
                 if tokenizer.eos_token_id in continuation:
@@ -139,9 +147,6 @@ def evaluate(model, tokenizer, examples, output, batch_size=1):
                                               clean_up_tokenization_spaces=False)
                 full_text = tokenizer.decode(prompt + continuation, skip_special_tokens=True,
                                              clean_up_tokenization_spaces=False)
-                length = len(prompt) + len(target)
-                nll = float(answer_nll(logits[index:index + 1, :length],
-                                       joint[index:index + 1, :length], len(prompt)))
                 row = dict(example, completion=completion,
                            correct=matches(completion, example["answer"]),
                            prompt_plus_completion_correct=matches(full_text, example["answer"]),

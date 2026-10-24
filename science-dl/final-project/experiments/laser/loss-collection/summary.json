@@ -1,0 +1,64 @@
+{
+  "config": {
+    "model": "Qwen/Qwen3-0.6B-Base",
+    "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+    "reference_revision": "d612f0199038751ec125b5c7677b63c21864aecc",
+    "reference_source_sha256": "def1d65f9d95afea8bfc74d0e885960f05d20f397b588f1ceeca25469e24638c",
+    "candidate_source_sha256": "f2d00676013b5b6699d04363165a38e656c166bbc5107231c1cc5c177f297336",
+    "data_sha256": "d017056125178a13728594e66a801357a8db9ed7973a7425554bb4271de9fc6f",
+    "calibration_indices": [
+      0,
+      513
+    ],
+    "examples": 513,
+    "batch_size": 32,
+    "repeats": 4,
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "cuda": "12.6",
+    "software": {
+      "torch": "2.8.0+cu126",
+      "transformers": "4.57.6",
+      "tokenizers": "0.22.2",
+      "huggingface-hub": "0.36.2",
+      "numpy": "2.5.4"
+    },
+    "dtype": "float32",
+    "tf32": false,
+    "attention": "eager",
+    "seed": 0,
+    "test_evaluated": false
+  },
+  "tokenization": {
+    "examples": 13151,
+    "repeats": 3,
+    "seconds": [
+      1.8946246849372983,
+      1.8402785016223788,
+      1.7944764094427228
+    ],
+    "median_seconds": 1.8402785016223788,
+    "encoded_sha256": "5a8ac826b3442ec1ecb27a5f386bf195c8bca0861466ef6d26bab3b73f542bb3",
+    "prompt_tokens": 208797,
+    "answer_tokens": 13304,
+    "boundary_fallbacks": 0,
+    "hypothetical_588_candidate_retokenization_seconds": 1082.0837589539587,
+    "scope": "First 20% calibration only; exact per-example encode and round-trip routine; excludes loading, padding, GPU work and hashing."
+  },
+  "median_seconds": {
+    "baseline": {
+      "reference": 8.850254775490612,
+      "candidate": 8.66004008287564,
+      "speedup": 1.0219646434421363
+    },
+    "intervention": {
+      "reference": 8.42737347772345,
+      "candidate": 8.559747827239335,
+      "speedup": 0.9845352512495011
+    }
+  },
+  "compared_rows": 4104,
+  "all_rows_and_metrics_exact": true,
+  "restoration_exact": true,
+  "all_parameters_frozen": true,
+  "test_evaluated": false
+}

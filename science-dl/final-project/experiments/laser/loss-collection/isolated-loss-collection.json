@@ -1,0 +1,96 @@
+{
+  "scope": "Isolated CE and scalar collection only; synthetic FP32 logits with the real first 32 calibration token shapes; excludes model forward/generation/tokenization/IO",
+  "batch_size": 32,
+  "vocab_size": 151669,
+  "sequence_width": 32,
+  "repeats": 8,
+  "iterations_per_repeat": 100,
+  "all_loss_values_exact": true,
+  "median_seconds": {
+    "reference": 0.002102168812416494,
+    "candidate": 0.0011997970240190626
+  },
+  "speedup": 1.752103706154129,
+  "runs": [
+    {
+      "batched_transfer": false,
+      "repeat": 0,
+      "seconds_per_collection": 0.0022272659372538327
+    },
+    {
+      "batched_transfer": true,
+      "repeat": 0,
+      "seconds_per_collection": 0.00120292941108346
+    },
+    {
+      "batched_transfer": true,
+      "repeat": 1,
+      "seconds_per_collection": 0.0012312799599021674
+    },
+    {
+      "batched_transfer": false,
+      "repeat": 1,
+      "seconds_per_collection": 0.0021055424213409423
+    },
+    {
+      "batched_transfer": false,
+      "repeat": 2,
+      "seconds_per_collection": 0.002106392402201891
+    },
+    {
+      "batched_transfer": true,
+      "repeat": 2,
+      "seconds_per_collection": 0.0011982044484466314
+    },
+    {
+      "batched_transfer": true,
+      "repeat": 3,
+      "seconds_per_collection": 0.0011980163864791394
+    },
+    {
+      "batched_transfer": false,
+      "repeat": 3,
+      "seconds_per_collection": 0.00208129083737731
+    },
+    {
+      "batched_transfer": false,
+      "repeat": 4,
+      "seconds_per_collection": 0.0020987952034920454
+    },
+    {
+      "batched_transfer": true,
+      "repeat": 4,
+      "seconds_per_collection": 0.0012002278957515954
+    },
+    {
+      "batched_transfer": true,
+      "repeat": 5,
+      "seconds_per_collection": 0.0012098505906760692
+    },
+    {
+      "batched_transfer": false,
+      "repeat": 5,
+      "seconds_per_collection": 0.0021092869341373444
+    },
+    {
+      "batched_transfer": false,
+      "repeat": 6,
+      "seconds_per_collection": 0.0020830649789422753
+    },
+    {
+      "batched_transfer": true,
+      "repeat": 6,
+      "seconds_per_collection": 0.0011993661522865296
+    },
+    {
+      "batched_transfer": true,
+      "repeat": 7,
+      "seconds_per_collection": 0.0011987930256873369
+    },
+    {
+      "batched_transfer": false,
+      "repeat": 7,
+      "seconds_per_collection": 0.002083578538149595
+    }
+  ]
+}
