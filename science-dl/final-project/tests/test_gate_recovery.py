@@ -8,6 +8,8 @@ from torch.nn import functional as F
 
 from gate_recovery import (
     CONFIG,
+    backbone_snapshot,
+    backbone_unchanged,
     build_gated_model,
     cutoff_module,
     cutoff_target_gates,
@@ -122,6 +124,14 @@ def test_build_gated_model_trains_only_gates():
         U1, s1, Vh1 = torch.linalg.svd(weight, full_matrices=False)
     module = doubled_module(U1, s1, Vh1, b1, 0.3, torch.float32)
     gated = build_gated_model(model, module)
+    snapshot = backbone_snapshot(gated)
+    assert "fc1.gate_logits" not in snapshot
+    assert "fc2.weight" in snapshot and "fc1.U" in snapshot
+    torch.optim.Adam(module.parameters(), lr=0.1).step()  # moves only gate_logits
+    assert backbone_unchanged(gated, snapshot)
+    with torch.no_grad():
+        gated.fc2.weight.add_(1.0)
+    assert not backbone_unchanged(gated, snapshot)
     trainable = [name for name, p in gated.named_parameters() if p.requires_grad]
     assert trainable == ["fc1.gate_logits"]
     x = torch.randn(4, 1, 28, 28)

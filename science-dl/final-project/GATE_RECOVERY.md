@@ -1,10 +1,12 @@
 # Controlled gate recovery (ticket 005)
 
 W&B owns all metrics and recovery curves: run
-[ticket-005-all](https://forge.coreweave.com/wandb/sunildkumar-nyu/mnist-gate-recovery/runs/cpf585rz),
+[ticket-005-all](https://forge.coreweave.com/wandb/sunildkumar-nyu/mnist-gate-recovery/runs/tfgivivg),
 group `gate-recovery`, project `mnist-gate-recovery`. Every optimization run logs
 loss, the full gate vector (`<run>/gate/<index>`), gate error against the known
-target, and the cutoff (cutoff formulation) at each logged step. Runs also
+target, and the cutoff (cutoff formulation) at each logged step, each plotted
+against the run's own optimizer-step axis and including the final converged
+state even when convergence falls between log intervals. Runs also
 write gate checkpoints (`*.pt`, standalone ticket-002 checkpoints with
 protocol and result metadata) plus a small `report.json` verification copy to
 the local, Git-ignored `results/gate-recovery/` directory; these regenerate on
@@ -55,8 +57,8 @@ CPU-only; about 90 seconds for all 14 runs.
 | independent-mnist | 0.8 | 396 | gate error 2.8e-6; held-out output rel. error 8.5e-7 | 97.14% (97.14%) |
 | independent-mnist-ce | 0.2 | 1500 | mean gate 0.589 (nonunique; CE does not pin exact gates) | 97.10% (97.14%) |
 | independent-mnist-ce | 0.8 | 1500 | mean gate 0.590 | 97.00% (97.14%) |
-| cutoff-mnist | 0.15*(r+1) | 1047 | cutoff error 1.4e-5 (77.39999 vs 77.4) | 97.06% (97.14%) |
-| cutoff-mnist | 0.9*(r+1) | 253 | cutoff error 2.5e-4 | 97.06% (97.14%) |
+| cutoff-mnist | 0.15*(r+1) | 1046 | cutoff error 1.4e-5 (77.39999 vs 77.4); held-out output rel. error 4.4e-7 | 97.06% (97.14%) |
+| cutoff-mnist | 0.9*(r+1) | 252 | cutoff error 1.9e-4; held-out output rel. error 7.5e-7 | 97.06% (97.14%) |
 
 Reading:
 
@@ -69,7 +71,7 @@ Reading:
   but recovery is not guaranteed in general because MNIST inputs are collinear;
   the CE runs illustrate the nonunique regime: behavior is recovered (accuracy
   within about 0.1 points of base) without recovering the exact gate vector.
-- Frozen factors, biases, and backbone weights were verified bitwise unchanged
-  after every run (`frozen_unchanged: true`).
+- Frozen factors, biases, and all backbone weights (including `fc2`) were
+  verified bitwise unchanged after every run (`frozen_unchanged: true`).
 - These runs validate the ticket-002 optimization machinery; they are not
   evidence about learned suppression versus LASER.

@@ -33,6 +33,7 @@ from importlib.metadata import version
 from pathlib import Path
 
 import torch
+from torch import nn
 from torch.nn import functional as F
 
 from mnist_reference import (
@@ -47,6 +48,7 @@ from spectral_gating import SpectralLinear
 
 WANDB_PROJECT = "mnist-gate-recovery"
 WANDB_GROUP = "gate-recovery"
+_DEFINED_METRIC_NAMESPACES: set[str] = set()
 
 CONFIG = {
     "format_version": 1,
@@ -182,6 +184,39 @@ def frozen_unchanged(module: SpectralLinear, snapshot: dict) -> bool:
     return all(torch.equal(tensor, snapshot[name]) for name, tensor in module.named_buffers())
 
 
+def backbone_snapshot(model: nn.Module, trainable: str = "fc1.gate_logits") -> dict:
+    """Frozen state of the whole model, excluding the trainable gate parameter."""
+    return {
+        name: tensor.clone() for name, tensor in model.state_dict().items() if name != trainable
+    }
+
+
+def backbone_unchanged(
+    model: nn.Module, snapshot: dict, trainable: str = "fc1.gate_logits"
+) -> bool:
+    state = model.state_dict()
+    return all(
+        torch.equal(state[name], tensor) for name, tensor in snapshot.items() if name != trainable
+    )
+
+
+def log_record(run, run_name: str, record: dict) -> None:
+    """Log one recovery record against the run's own optimizer-step axis."""
+    if run_name not in _DEFINED_METRIC_NAMESPACES:
+        run.define_metric(f"{run_name}/step", hidden=True)
+        run.define_metric(f"{run_name}/*", step_metric=f"{run_name}/step")
+        _DEFINED_METRIC_NAMESPACES.add(run_name)
+    metrics = {f"{run_name}/step": record["step"], f"{run_name}/loss": record["loss"]}
+    metrics.update(
+        {f"{run_name}/gate/{index}": gate for index, gate in enumerate(record["gates"].tolist())}
+    )
+    if "gate_error_inf" in record:
+        metrics[f"{run_name}/gate_error_inf"] = record["gate_error_inf"]
+    if "cutoff" in record:
+        metrics[f"{run_name}/cutoff"] = record["cutoff"].item()
+    run.log(metrics)
+
+
 def optimize(
     module: SpectralLinear,
     loss_fn,
@@ -195,47 +230,48 @@ def optimize(
     run=None,
     run_name: str = "",
 ) -> list[dict]:
-    """Full-batch Adam on gate parameters only; return the recovery history."""
+    """Full-batch Adam on gate parameters only; return the recovery history.
+
+    Every record pairs one optimizer state with the loss evaluated at those
+    same parameters: the loss and gate snapshot are taken before each update,
+    so the final record matches the saved checkpoint.
+    """
     optimizer = torch.optim.Adam(module.parameters(), lr=lr)
     history: list[dict] = []
     best = float("inf")
     stale = 0
+    last_logged = -1
     for step in range(max_steps + 1):
         loss = loss_fn()
-        if step:
-            optimizer.zero_grad(set_to_none=True)
-            loss.backward()
-            optimizer.step()
-        record = {
+        current = {
             "step": step,
             "loss": loss.item(),
             "gates": module.gates.detach().clone(),
         }
         if target_gates is not None:
-            record["gate_error_inf"] = (record["gates"] - target_gates).abs().max().item()
+            current["gate_error_inf"] = (current["gates"] - target_gates).abs().max().item()
         if module.formulation == "cutoff":
-            record["cutoff"] = module.cutoff.detach().clone()
-        history.append(record)
+            current["cutoff"] = module.cutoff.detach().clone()
+        history.append(current)
         if run is not None and step % log_every == 0:
-            metrics = {f"{run_name}/loss": record["loss"], f"{run_name}/step": step}
-            metrics.update(
-                {
-                    f"{run_name}/gate/{index}": gate
-                    for index, gate in enumerate(record["gates"].tolist())
-                }
-            )
-            if "gate_error_inf" in record:
-                metrics[f"{run_name}/gate_error_inf"] = record["gate_error_inf"]
-            if "cutoff" in record:
-                metrics[f"{run_name}/cutoff"] = record["cutoff"].item()
-            run.log(metrics)
-        value = record["loss"]
+            log_record(run, run_name, current)
+            last_logged = step
+        value = current["loss"]
         if value < best * (1 - convergence_rtol):
             best, stale = value, 0
         else:
             stale += 1
             if stale >= convergence_window and step >= convergence_window:
                 break
+        if step < max_steps:
+            optimizer.zero_grad(set_to_none=True)
+            loss.backward()
+            optimizer.step()
+    # The last in-loop record already pairs the final parameters with their
+    # own loss; if the loop broke between log intervals, log it now so W&B
+    # always holds the converged gate vector.
+    if run is not None and last_logged != history[-1]["step"]:
+        log_record(run, run_name, history[-1])
     return history
 
 
@@ -413,7 +449,7 @@ def run_independent_mnist(
             name = f"independent-mnist-seed{seed}-init{initial}"
             module = doubled_module(U, s, Vh, bias, initial, dtype)
             gated = build_gated_model(model, module)
-            snapshot = frozen_snapshot(module)
+            snapshot = backbone_snapshot(gated)
             history = optimize(
                 module,
                 lambda m=module, x=fit_inputs, t=fit_targets: F.mse_loss(m(x), t),
@@ -452,7 +488,7 @@ def run_independent_mnist(
                     "heldout_loss": gated_metrics["loss"],
                     "base_heldout_accuracy": base_metrics["accuracy"],
                     "base_heldout_loss": base_metrics["loss"],
-                    "frozen_unchanged": frozen_unchanged(module, snapshot),
+                    "frozen_unchanged": backbone_unchanged(gated, snapshot),
                     "identifiability_note": (
                         "MNIST inputs are lower-dimensional and collinear; gate recovery "
                         "can be nonunique even when outputs recover. Report, don't conceal."
@@ -490,7 +526,7 @@ def run_independent_mnist_ce(
             name = f"independent-mnist-ce-seed{seed}-init{initial}"
             module = doubled_module(U, s, Vh, bias, initial, dtype)
             gated = build_gated_model(model, module)
-            snapshot = frozen_snapshot(module)
+            snapshot = backbone_snapshot(gated)
             history = optimize(
                 module,
                 lambda m=module, g=gated, x=fit_inputs, y=fit_labels: F.cross_entropy(
@@ -519,7 +555,7 @@ def run_independent_mnist_ce(
                     "heldout_loss": gated_metrics["loss"],
                     "base_heldout_accuracy": base_metrics["accuracy"],
                     "base_heldout_loss": base_metrics["loss"],
-                    "frozen_unchanged": frozen_unchanged(module, snapshot),
+                    "frozen_unchanged": backbone_unchanged(gated, snapshot),
                     "history": {
                         "step": [h["step"] for h in history[::10]],
                         "loss": [h["loss"] for h in history[::10]],
@@ -555,7 +591,7 @@ def run_cutoff_mnist(
             name = f"cutoff-mnist-seed{seed}-init{fraction}"
             module = cutoff_module(U, s, Vh, bias, initial_cutoff, temperature, dtype)
             gated = build_gated_model(model, module)
-            snapshot = frozen_snapshot(module)
+            snapshot = backbone_snapshot(gated)
             history = optimize(
                 module,
                 lambda m=module, x=fit_inputs, t=fit_targets: F.mse_loss(m(x), t),
@@ -570,6 +606,10 @@ def run_cutoff_mnist(
             )
             final = history[-1]
             gated_metrics = evaluate(gated, loaders["heldout"])
+            with torch.inference_mode():
+                held_inputs, _ = layer_io(model, dataset.tensors[0][partitions["heldout"]])
+                held_targets = F.linear(held_inputs, (U * (s * target_gates)) @ Vh, bias)
+                heldout_rel = relative_error(module(held_inputs), held_targets)
             results.append(
                 {
                     "experiment": "cutoff-mnist-reconstruction",
@@ -581,9 +621,10 @@ def run_cutoff_mnist(
                     "final_loss": final["loss"],
                     "cutoff_error": abs(final["cutoff"].item() - target_cutoff),
                     "final_cutoff": final["cutoff"].item(),
+                    "heldout_output_rel_error": heldout_rel,
                     "heldout_accuracy": gated_metrics["accuracy"],
                     "base_heldout_accuracy": base_metrics["accuracy"],
-                    "frozen_unchanged": frozen_unchanged(module, snapshot),
+                    "frozen_unchanged": backbone_unchanged(gated, snapshot),
                     "note": (
                         "Target is the known cutoff-modified network, not the original "
                         "accuracy; the cutoff construction intentionally perturbs predictions."
