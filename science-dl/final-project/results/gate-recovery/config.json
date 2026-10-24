@@ -1,0 +1,75 @@
+{
+  "format_version": 1,
+  "experiment": "ticket-005-controlled-gate-recovery",
+  "reference": {
+    "run_dir": "results/mnist-reference",
+    "target_layer": "fc1",
+    "spectrum_scale": 2.0,
+    "target_gates": 0.5
+  },
+  "partition": {
+    "source": "reference validation split (10,000 images)",
+    "fit_size": 5000,
+    "heldout_size": 5000,
+    "seed": 20261024,
+    "official_test_accessed": false
+  },
+  "synthetic": {
+    "out_features": 24,
+    "in_features": 32,
+    "n_inputs": 4096,
+    "dtype": "float64",
+    "seeds": [
+      0,
+      1
+    ],
+    "initializations": {
+      "gates": [
+        0.2,
+        0.8
+      ],
+      "cutoff_fraction": [
+        0.15,
+        0.9
+      ]
+    }
+  },
+  "mnist": {
+    "seeds": [
+      0
+    ],
+    "initializations": {
+      "gates": [
+        0.2,
+        0.8
+      ],
+      "cutoff_fraction": [
+        0.15,
+        0.9
+      ]
+    },
+    "temperature": 2.0
+  },
+  "optimization": {
+    "optimizer": "Adam",
+    "reconstruction_lr": 0.05,
+    "cutoff_lr": 0.02,
+    "cross_entropy_lr": 0.01,
+    "max_steps": 1500,
+    "log_every": 25,
+    "convergence_window": 50,
+    "convergence_rtol": 1e-09,
+    "gate_recovery_atol": 0.001,
+    "cutoff_recovery_atol": 0.05,
+    "output_recovery_rtol": 1e-06
+  },
+  "device": "cpu",
+  "threads": 1,
+  "software": {
+    "python": "3.13.1",
+    "torch": "2.14.1+cpu",
+    "wandb": "0.31.0",
+    "platform": "Linux-5.15.0-190-generic-x86_64-with-glibc2.35",
+    "cpu": "x86_64"
+  }
+}
