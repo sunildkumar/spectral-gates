@@ -182,8 +182,8 @@ and installed SDK version without credentials.
 
 [Run `1u8s0inr`](https://forge.coreweave.com/wandb/sunildkumar-nyu/mnist-gate-recovery/runs/1u8s0inr)
 finished successfully with W&B SDK 0.31.0. The SDK reported syncing history steps
-0–5, summaries, and console logs, with zero artifact/media uploads. User review
-of the dashboard is pending.
+0–5, summaries, and console logs, with zero artifact/media uploads. The owner confirmed
+that the run and logged results look correct in the dashboard.
 
 Local records are in [`results/mnist-reference-wandb/`](results/mnist-reference-wandb/).
 This second completed five-epoch run reproduced every checkpoint tensor, split
