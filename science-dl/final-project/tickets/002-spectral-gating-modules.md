@@ -1,6 +1,11 @@
 # 002: Implement reusable spectral-gating modules
 
-**Status:** Draft. **Dependencies:** None; agree on the interface before parallel work.
+**Status:** Implemented; awaiting PR review. **Dependencies:** None.
+
+The owner approved the interface and explicit initialization in chat on October
+23, 2026. See [the module documentation](../SPECTRAL_GATING.md) for constructors,
+checkpoint convention, and smoke-test command. Ticket 003's independent numerical
+audit and ticket 005's recovery experiments remain separate work.
 
 ## Goal
 
