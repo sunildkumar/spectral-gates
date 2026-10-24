@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import argparse
-import csv
 import gzip
 import hashlib
 import json
@@ -13,7 +12,6 @@ import random
 import struct
 import time
 import urllib.request
-from contextlib import nullcontext
 from importlib.metadata import version
 from pathlib import Path
 
@@ -160,46 +158,10 @@ def write_json(path: Path, value: dict) -> None:
     path.write_text(json.dumps(value, indent=2, allow_nan=False) + "\n")
 
 
-def write_curves(path: Path, history: list[dict]) -> None:
-    """Dependency-free SVG with separate panels for loss and accuracy."""
-    parts = [
-        '<svg xmlns="http://www.w3.org/2000/svg" width="900" height="340" viewBox="0 0 900 340">',
-        '<rect width="900" height="340" fill="white"/>',
-        '<g font-family="sans-serif" font-size="13">',
-    ]
-    for panel, metric in enumerate(("loss", "accuracy")):
-        left = 65 + panel * 450
-        values = [row[f"{split}_{metric}"] for row in history for split in ("train", "validation")]
-        low, high = (0, max(values) * 1.1) if metric == "loss" else (0, 1)
-        parts.append(f'<text x="{left}" y="25">{metric} (post-epoch evaluation)</text>')
-        parts.append(f'<path d="M {left} 45 V 270 H {left + 355}" fill="none" stroke="black"/>')
-        for tick in range(6):
-            value = low + (high - low) * tick / 5
-            y = 270 - tick * 225 / 5
-            parts.append(f'<text x="{left - 8}" y="{y + 4}" text-anchor="end">{value:.2f}</text>')
-        for epoch in range(len(history)):
-            x = left + epoch * 355 / max(1, len(history) - 1)
-            parts.append(f'<text x="{x}" y="290" text-anchor="middle">{epoch}</text>')
-        parts.append(f'<text x="{left + 150}" y="312">Epoch</text>')
-        for split, color in (("train", "#1664b4"), ("validation", "#c84e00")):
-            points = " ".join(
-                f"{left + i * 355 / max(1, len(history) - 1):.2f},"
-                f"{270 - (row[f'{split}_{metric}'] - low) * 225 / (high - low):.2f}"
-                for i, row in enumerate(history)
-            )
-            parts.append(
-                f'<polyline points="{points}" fill="none" stroke="{color}" stroke-width="2"/>'
-            )
-            offset = 0 if split == "train" else 140
-            parts.append(f'<text x="{left + offset}" y="332" fill="{color}">{split}</text>')
-    parts.append("</g></svg>\n")
-    path.write_text("\n".join(parts))
-
-
 WANDB_PROJECT = "mnist-gate-recovery"
 
 
-def start_tracking(project: str, name: str):
+def start_tracking(project: str, name: str, config: dict, job_type: str = "train-reference"):
     """Authenticate via environment only; never upload environment or credential files."""
     import wandb
 
@@ -212,20 +174,34 @@ def start_tracking(project: str, name: str):
         entity=os.environ["WANDB_ENTITY"],
         name=name,
         group="mnist-reference",
-        job_type="train-reference",
-        config=CONFIG,
+        job_type=job_type,
+        config={
+            **config,
+            "software": {
+                "python": platform.python_version(),
+                "torch": str(torch.__version__),
+                "wandb": version("wandb"),
+                "platform": platform.platform(),
+                "cpu": platform.processor(),
+                "torch_build": torch.__config__.show(),
+            },
+            "dataset": {
+                name: {"url": BASE_URL + name, "md5": checksum} for name, checksum in FILES.items()
+            },
+        },
         mode="online",
         dir=str(local_logs),
         settings=wandb.Settings(disable_code=True),
     )
-    run.define_metric("epoch")
-    run.define_metric("train/*", step_metric="epoch")
-    run.define_metric("validation/*", step_metric="epoch")
+    if job_type == "train-reference":
+        run.define_metric("epoch")
+        run.define_metric("train/*", step_metric="epoch")
+        run.define_metric("validation/*", step_metric="epoch")
     return run
 
 
-def train(data_dir: Path, run_dir: Path, run=None) -> None:
-    # Refuse overwriting an existing run, including a partially completed one.
+def train(data_dir: Path, run_dir: Path, run) -> None:
+    # Only the reloadable reference bundle is local; all metrics go to W&B.
     run_dir.mkdir(parents=True, exist_ok=False)
     config = CONFIG.copy()
     configure_runtime(config)
@@ -239,7 +215,7 @@ def train(data_dir: Path, run_dir: Path, run=None) -> None:
     val_loader = make_loader(dataset, splits["validation"], config)
     model = ReferenceMLP(**config["architecture"])
     optimizer = torch.optim.Adam(model.parameters(), lr=config["learning_rate"])
-    history, best_accuracy, best_epoch = [], -1.0, None
+    best_accuracy, best_epoch = -1.0, None
     training_started = time.perf_counter()
     for epoch in range(config["epochs"] + 1):
         if epoch:
@@ -249,86 +225,38 @@ def train(data_dir: Path, run_dir: Path, run=None) -> None:
                 F.cross_entropy(model(x), y).backward()
                 optimizer.step()
         train_metrics, val_metrics = evaluate(model, train_eval), evaluate(model, val_loader)
-        row = {
-            "epoch": epoch,
-            **{f"train_{k}": v for k, v in train_metrics.items()},
-            **{f"validation_{k}": v for k, v in val_metrics.items()},
-        }
-        history.append(row)
-        print(json.dumps(row), flush=True)
-        if run is not None:
-            run.log(
-                {
-                    "epoch": epoch,
-                    **{
-                        key.replace("_", "/", 1): value
-                        for key, value in row.items()
-                        if key != "epoch"
-                    },
-                }
-            )
+        run.log(
+            {
+                "epoch": epoch,
+                **{f"train/{key}": value for key, value in train_metrics.items()},
+                **{f"validation/{key}": value for key, value in val_metrics.items()},
+            }
+        )
         if epoch and val_metrics["accuracy"] > best_accuracy:
             best_accuracy, best_epoch = val_metrics["accuracy"], epoch
             torch.save(model.state_dict(), run_dir / "reference.pt")
     training_seconds = time.perf_counter() - training_started
-    with (run_dir / "learning_curves.csv").open("w", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=list(history[0]), lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(history)
-    write_curves(run_dir / "learning_curves.svg", history)
     frozen, _, _ = load_reference(run_dir)
     sample = dataset.tensors[0][splits["validation"][:128]]
     with torch.inference_mode():
         deterministic = torch.equal(frozen(sample), frozen(sample))
-    result = {
-        "best_epoch": best_epoch,
-        "validation": evaluate(frozen, val_loader),
-        "adequacy_met": best_accuracy >= config["adequacy_accuracy"],
-        "repeated_inference_bitwise_equal": deterministic,
-        "training_and_epoch_evaluation_seconds": training_seconds,
-        "total_seconds_including_data_and_reload": time.perf_counter() - started,
-        "software": {
-            "python": platform.python_version(),
-            "torch": str(torch.__version__),
-            "platform": platform.platform(),
-            "cpu": platform.processor(),
-            "torch_build": torch.__config__.show(),
-        },
-        "dataset": {
-            name: {"url": BASE_URL + name, "md5": checksum} for name, checksum in FILES.items()
-        },
-        "official_test_accessed": False,
-    }
-    write_json(run_dir / "metrics.json", result)
-    print(json.dumps(result, indent=2), flush=True)
-    if run is not None:
-        write_json(
-            run_dir / "tracking.json",
-            {
-                "project": run.project,
-                "run_id": run.id,
-                "url": run.url,
-                "wandb_version": version("wandb"),
-                "group": "mnist-reference",
-            },
-        )
-        run.summary.update(
-            {
-                "best_epoch": best_epoch,
-                "best_validation_accuracy": result["validation"]["accuracy"],
-                "best_validation_loss": result["validation"]["loss"],
-                "adequacy_met": result["adequacy_met"],
-                "repeated_inference_bitwise_equal": deterministic,
-                "training_and_epoch_evaluation_seconds": training_seconds,
-                "total_seconds_including_data_and_reload": result[
-                    "total_seconds_including_data_and_reload"
-                ],
-                "official_test_accessed": False,
-            }
-        )
+    best_metrics = evaluate(frozen, val_loader)
+    adequate = best_accuracy >= config["adequacy_accuracy"]
+    run.summary.update(
+        {
+            "best_epoch": best_epoch,
+            "best_validation_accuracy": best_metrics["accuracy"],
+            "best_validation_loss": best_metrics["loss"],
+            "adequacy_met": adequate,
+            "repeated_inference_bitwise_equal": deterministic,
+            "training_and_epoch_evaluation_seconds": training_seconds,
+            "total_seconds_including_data_and_reload": time.perf_counter() - started,
+            "official_test_accessed": False,
+        }
+    )
     if not deterministic:
         raise RuntimeError("Repeated inference was not bitwise equal")
-    if not result["adequacy_met"]:
+    if not adequate:
         raise SystemExit("Adequacy threshold missed; report before extending the fixed budget.")
 
 
@@ -337,29 +265,24 @@ def main() -> None:
     parser.add_argument("command", choices=("train", "evaluate"))
     parser.add_argument("--data-dir", type=Path, required=True)
     parser.add_argument("--run-dir", type=Path, required=True)
-    parser.add_argument("--wandb", action="store_true", help="Log an online W&B training run")
     parser.add_argument("--wandb-project", default=WANDB_PROJECT)
     parser.add_argument("--wandb-name", default="mnist-reference-seed42")
     args = parser.parse_args()
-    if args.wandb and args.command != "train":
-        parser.error("--wandb is supported only for training")
     if args.command == "train":
         if args.run_dir.exists():
             parser.error("Training requires a new --run-dir")
-        context = (
-            start_tracking(args.wandb_project, args.wandb_name) if args.wandb else nullcontext()
-        )
-        with context as run:
-            train(args.data_dir, args.run_dir, run=run)
+        with start_tracking(args.wandb_project, args.wandb_name, CONFIG) as run:
+            train(args.data_dir, args.run_dir, run)
     else:
         model, config, splits = load_reference(args.run_dir)
         configure_runtime(config)
-        dataset = training_data(args.data_dir, config["normalization"])
-        print(
-            json.dumps(
-                evaluate(model, make_loader(dataset, splits["validation"], config)), indent=2
-            )
-        )
+        with start_tracking(
+            args.wandb_project, args.wandb_name, config, job_type="evaluate-reference"
+        ) as run:
+            dataset = training_data(args.data_dir, config["normalization"])
+            metrics = evaluate(model, make_loader(dataset, splits["validation"], config))
+            run.log({f"validation/{key}": value for key, value in metrics.items()})
+            run.summary["official_test_accessed"] = False
 
 
 if __name__ == "__main__":

@@ -62,12 +62,54 @@ def test_tracking_uses_explicit_config_without_secrets(monkeypatch):
     monkeypatch.setitem(sys.modules, "wandb", fake_wandb)
     monkeypatch.setenv("WANDB_API_KEY", "test-key-never-log")
     monkeypatch.setenv("WANDB_ENTITY", "test-entity")
-    assert start_tracking(WANDB_PROJECT, "test-run") is fake_run
+    assert start_tracking(WANDB_PROJECT, "test-run", CONFIG) is fake_run
     kwargs = fake_wandb.init.call_args.kwargs
     assert kwargs["project"] == "mnist-gate-recovery"
     assert kwargs["entity"] == "test-entity"
     assert kwargs["mode"] == "online"
-    assert kwargs["config"] == CONFIG
+    assert all(kwargs["config"][key] == value for key, value in CONFIG.items())
+    assert "software" in kwargs["config"] and "dataset" in kwargs["config"]
     assert "test-key-never-log" not in repr(kwargs)
     fake_wandb.Settings.assert_called_once_with(disable_code=True)
     fake_run.define_metric.assert_any_call("validation/*", step_metric="epoch")
+    fake_run.reset_mock()
+    start_tracking(WANDB_PROJECT, "reload", CONFIG, job_type="evaluate-reference")
+    fake_run.define_metric.assert_not_called()
+
+
+def test_training_logs_to_wandb_and_saves_only_reload_bundle(monkeypatch, tmp_path):
+    from types import SimpleNamespace
+    from unittest.mock import Mock
+
+    import mnist_reference as reference
+
+    config = {
+        **CONFIG,
+        "train_size": 12,
+        "validation_size": 4,
+        "epochs": 1,
+        "batch_size": 4,
+        "adequacy_accuracy": 0.0,
+    }
+    monkeypatch.setattr(reference, "CONFIG", config)
+    generator = torch.Generator().manual_seed(9)
+    dataset = torch.utils.data.TensorDataset(
+        torch.randn(16, 1, 28, 28, generator=generator), torch.arange(16) % 10
+    )
+    monkeypatch.setattr(reference, "training_data", lambda *_: dataset)
+    run = SimpleNamespace(log=Mock(), summary={})
+    bundle = tmp_path / "reference"
+    reference.train(tmp_path / "unused-data", bundle, run)
+    assert {p.name for p in bundle.iterdir()} == {"reference.pt", "split_indices.pt", "config.json"}
+    rows = [call.args[0] for call in run.log.call_args_list]
+    assert [row["epoch"] for row in rows] == [0, 1]
+    assert all(row["train/examples"] == 12 and row["validation/examples"] == 4 for row in rows)
+    assert run.summary["best_epoch"] == 1
+    assert run.summary["official_test_accessed"] is False
+    assert run.summary["repeated_inference_bitwise_equal"] is True
+    loaded, loaded_config, splits = reference.load_reference(bundle)
+    metrics = reference.evaluate(
+        loaded, reference.make_loader(dataset, splits["validation"], loaded_config)
+    )
+    assert metrics["accuracy"] == run.summary["best_validation_accuracy"]
+    assert metrics["loss"] == run.summary["best_validation_loss"]
