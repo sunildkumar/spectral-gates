@@ -1,11 +1,11 @@
 {
-  "snapshot_utc": "2026-10-24T19:41:12.480579+00:00",
+  "snapshot_utc": "2026-10-24T20:42:38.185880+00:00",
   "manifest_id": "17a28194d038edaaff2a66a33a0eae9790ffddb8cac9f337df96fead25d9b38a",
   "model": "Qwen/Qwen3-0.6B-Base",
   "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
   "data_sha256": "d017056125178a13728594e66a801357a8db9ed7973a7425554bb4271de9fc6f",
   "calibration_examples": 13151,
-  "completed_candidates": 195,
+  "completed_candidates": 265,
   "expected_candidates": 588,
   "layers": [
     0,
