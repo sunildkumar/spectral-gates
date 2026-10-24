@@ -100,6 +100,26 @@ The package cache uses local temporary storage because extraction on this host's
 shared filesystem is slow. The project-local `.venv` links to that cache; keep it
 available while using the environment, or recreate the environment with `uv sync`.
 
+For the bounded batch-size tuning follow-up, use the same environment exports:
+
+```sh
+export OMP_NUM_THREADS=4
+export TOKENIZERS_PARALLELISM=false
+uv run --project science-dl/final-project --locked --no-sync python \
+  science-dl/final-project/experiments/laser/tune_batch_size.py \
+  --data .build/laser/counterfact.json --output .build/laser/batch-tuning \
+  --examples 512 --repeats 2
+```
+
+The tuning script reuses the evaluator without changing precision, attention,
+tokenization, scoring, or projection/rank selection. It compares 32/64/128/256/512
+on the first 512 calibration examples, with two repeats for the unchanged model
+and fixed final-block gate intervention. It checks output agreement against the
+batch-32 reference and retains the previous FP32 loss tolerances. It stops before
+a projected or measured memory allocation would consume its 4 GiB reserve, or
+after a CUDA out-of-memory error. Recommendations require both output agreement
+and measured memory headroom. Test data and the full search remain unevaluated.
+
 After the smoke-test review and explicit authorization, the following commands
 reproduce the full procedure. Substitute the reviewed immutable revision. The
 runner never starts these modes automatically.

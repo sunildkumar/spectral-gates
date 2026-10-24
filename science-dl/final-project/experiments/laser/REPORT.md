@@ -4,7 +4,69 @@ The bounded smoke test passed on physical GPU 0, a 24 GB RTX 4090. Stop here for
 owner review. No full sweep, selected configuration, learned gates, or test-set
 evaluation has been run. Ticket 001 is not complete.
 
-## Current checkpoint: batched FP32
+## Current checkpoint: batch-size tuning
+
+The owner authorized tuning batch size on GPU 0. The same first 512 calibration
+examples were used at sizes 32, 64, and 128, with two timed repeats for both the
+unchanged model and the same fixed block-27 rank-10 intervention. This is enough
+data to fill the larger batches; the original 32-example smoke could not do so.
+All runtime versions, FP32 settings, eager attention, SVD, scoring, ordering, and
+intervention remain fixed. The evaluator itself was not changed in this step.
+
+| Batch size | Baseline median, 512 prompts | Intervention median, 512 prompts | Peak allocated / reserved | Estimated calibration sweep |
+| --- | --- | --- | --- | --- |
+| 32 | 8.133 s | 8.017 s | 4.44 / 5.68 GiB | 24.10 h |
+| 64 | 5.094 s | 5.064 s | 7.54 / 10.28 GiB | 15.75 h |
+| 128 | **4.102 s** | **4.042 s** | **13.05 / 18.04 GiB** | **12.83 h** |
+
+Batch 128 is the fastest tested performance candidate: about 1.98× faster
+evaluation than 32 on the same sample and a 1.88× reduction in estimated sweep
+time including unchanged integrity checks. Final test evaluation would add about
+0.23 hours at 128, giving roughly 13.06 hours for calibration plus final testing
+under the same assumptions. These are two-repeat, prefix-sample extrapolations,
+not guarantees for all calibration prompt lengths or interventions.
+
+Larger batches were stopped before an out-of-memory attempt. Extrapolating the
+measured allocation to 256 gave 25,568,334,336 bytes (about 23.81 GiB), exceeding
+the budget with a 4 GiB reserve. Size 512 was therefore not attempted either.
+Allocated memory alone understates the practical footprint: PyTorch reserved
+18.04 GiB at 128, plus driver/context allocations outside those counters. The
+larger sample also raises batch-32 allocation from the prior smoke's 3.09 GiB to
+4.44 GiB, showing why a short-smoke memory figure is not a capacity guarantee.
+
+### Numerical agreement and the remaining decision
+
+All 1,024 primary and diagnostic correctness flags agree across the three sizes.
+At 128, all 1,024 generated completions also agree exactly with 32. At 64, one
+intervention completion differs (`1:1`), but neither version contains the true
+answer and its correctness flag remains false. All per-example outputs and losses
+repeat byte-for-byte between the two trials at each fixed batch size.
+
+| Size | Maximum baseline answer-NLL difference from 32 | Maximum intervention difference | Original strict guard |
+| --- | --- | --- | --- |
+| 32 | 0 | 0 | Pass |
+| 64 | 4.244e-5 | 6.485e-5 | Fail |
+| 128 | 6.294e-5 | 7.486e-5 | Fail |
+
+Mean token-weighted answer CE changes by less than `1e-6` nats across sizes,
+but some per-example differences exceed our predefined absolute `2e-5` /
+relative `1e-5` checks. Those tolerances were not relaxed after seeing the data.
+The script's `recommended_batch_size` consequently remains **32 under the
+original strict guard**. **128 is the fastest memory-safe candidate if a suitably
+documented numerical tolerance is accepted and independently validated.** It has
+not been silently promoted to the default or authorized for the full sweep.
+
+The three real multi-token answers in this 512-example sample are retained.
+Single-matrix targeting, reconstruction, frozen parameters, and exact restoration
+passed. All 12 CPU checks passed. All archived metrics, row ordering, timing
+medians, and repeat agreement were independently audited. No test examples were
+evaluated. The complete measurements and per-example outputs are in
+[batch-tuning/](batch-tuning/), with a concise [audit](batch-tuning/audit.json).
+The bounded runner is [tune_batch_size.py](tune_batch_size.py); commands are in
+the [protocol](README.md). The full sweep remains paused. The previously noted
+PR dependency integration conflict also remains unresolved.
+
+## Earlier checkpoint: batched FP32 at size 32
 
 The owner authorized one performance change: batching, followed by the same smoke
 test and an updated estimate. Batch size 32 now evaluates the same first 32

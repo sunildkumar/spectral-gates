@@ -1,0 +1,116 @@
+{
+  "rows": [
+    {
+      "batch_size": 32,
+      "median_seconds": {
+        "baseline": 8.132986487820745,
+        "intervention": 8.01692894520238
+      },
+      "peak_allocated_gib": 4.440176963806152,
+      "peak_reserved_gib": 5.67578125,
+      "strict_guard_passed": true,
+      "estimated_sweep_hours": 24.09814698416618,
+      "estimated_final_test_hours": 0.46092797920443496,
+      "configurations": [
+        {
+          "configuration": "baseline",
+          "completion_differences": 0,
+          "correctness_differences": 0,
+          "diagnostic_correctness_differences": 0,
+          "max_answer_nll_difference": 0.0,
+          "identical_repeats": true,
+          "multi_token_answers": 3,
+          "answer_ce": 6.343859012902362
+        },
+        {
+          "configuration": "intervention",
+          "completion_differences": 0,
+          "correctness_differences": 0,
+          "diagnostic_correctness_differences": 0,
+          "max_answer_nll_difference": 0.0,
+          "identical_repeats": true,
+          "multi_token_answers": 3,
+          "answer_ce": 7.056487638642559
+        }
+      ]
+    },
+    {
+      "batch_size": 64,
+      "median_seconds": {
+        "baseline": 5.094120807945728,
+        "intervention": 5.064152138307691
+      },
+      "peak_allocated_gib": 7.537229537963867,
+      "peak_reserved_gib": 10.275390625,
+      "strict_guard_passed": false,
+      "estimated_sweep_hours": 15.747131590207593,
+      "estimated_final_test_hours": 0.28992301790940067,
+      "configurations": [
+        {
+          "configuration": "baseline",
+          "completion_differences": 0,
+          "correctness_differences": 0,
+          "diagnostic_correctness_differences": 0,
+          "max_answer_nll_difference": 4.2438507080078125e-05,
+          "identical_repeats": true,
+          "multi_token_answers": 3,
+          "answer_ce": 6.343858298702726
+        },
+        {
+          "configuration": "intervention",
+          "completion_differences": 1,
+          "correctness_differences": 0,
+          "diagnostic_correctness_differences": 0,
+          "max_answer_nll_difference": 6.4849853515625e-05,
+          "identical_repeats": true,
+          "multi_token_answers": 3,
+          "answer_ce": 7.0564881240967114
+        }
+      ]
+    },
+    {
+      "batch_size": 128,
+      "median_seconds": {
+        "baseline": 4.102383935358375,
+        "intervention": 4.041564743034542
+      },
+      "peak_allocated_gib": 13.045956134796143,
+      "peak_reserved_gib": 18.0390625,
+      "strict_guard_passed": false,
+      "estimated_sweep_hours": 12.825135353238617,
+      "estimated_final_test_hours": 0.2324330317792631,
+      "configurations": [
+        {
+          "configuration": "baseline",
+          "completion_differences": 0,
+          "correctness_differences": 0,
+          "diagnostic_correctness_differences": 0,
+          "max_answer_nll_difference": 6.29425048828125e-05,
+          "identical_repeats": true,
+          "multi_token_answers": 3,
+          "answer_ce": 6.3438587915116145
+        },
+        {
+          "configuration": "intervention",
+          "completion_differences": 0,
+          "correctness_differences": 0,
+          "diagnostic_correctness_differences": 0,
+          "max_answer_nll_difference": 7.486343383789062e-05,
+          "identical_repeats": true,
+          "multi_token_answers": 3,
+          "answer_ce": 7.0564879398340885
+        }
+      ]
+    }
+  ],
+  "skipped": [
+    {
+      "batch_size": 256,
+      "reason": "projected allocation exceeds 4 GiB headroom limit",
+      "projected_peak_bytes": 25568334336
+    }
+  ],
+  "fastest_tested_batch": 128,
+  "strictly_qualified_batch": 32,
+  "test_evaluated": false
+}
