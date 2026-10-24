@@ -5,11 +5,11 @@ Keep the initial scope small; add later experiments after reviewing the first re
 
 | Ticket | Status | Purpose |
 | --- | --- | --- |
-| [001: LASER on Qwen3-0.6B Base](001-laser-qwen-counterfact.md) | Validated; search pending | Port LASER and evaluate single-matrix rank reductions on CounterFact. |
-| [002: Spectral-gating modules](002-spectral-gating-modules.md) | Implemented | Implement both gate formulations as reusable PyTorch linear modules. |
-| [003: Isolated correctness checks](003-spectral-gating-correctness.md) | Implemented | Verify reconstruction, gradients, constraints, and parameter freezing. |
-| [004: MNIST reference MLP](004-mnist-reference-mlp.md) | Implemented | Train and save a small reproducible reference network. |
-| [005: Controlled gate recovery](005-controlled-gate-recovery.md) | Implemented | Recover known, representable gate targets with a frozen backbone. |
+| [001: LASER on Qwen3-0.6B Base](001-laser-qwen-counterfact.md) | In progress; port/validation merged, search running | Port LASER and evaluate single-matrix rank reductions on CounterFact. |
+| [002: Spectral-gating modules](002-spectral-gating-modules.md) | Complete; merged | Implement both gate formulations as reusable PyTorch linear modules. |
+| [003: Isolated correctness checks](003-spectral-gating-correctness.md) | Complete; merged | Verify reconstruction, gradients, constraints, and parameter freezing. |
+| [004: MNIST reference MLP](004-mnist-reference-mlp.md) | Complete; merged | Train and save a small reproducible reference network. |
+| [005: Controlled gate recovery](005-controlled-gate-recovery.md) | Complete; merged | Recover known, representable gate targets with a frozen backbone. |
 | [006: Configurable Qwen gates](006-configurable-qwen-gates.md) | Planned | Declare and validate gate targets; verify faithful Qwen integration. |
 | [007: Reproducible training data](007-reproducible-training-data.md) | Planned | Share seeded split manifests and correct answer-only batches. |
 | [008: Gate-training runner](008-gate-training-runner.md) | Planned | Train only gates with HF Trainer, logging, and checkpoint/resume. |
@@ -18,16 +18,14 @@ Keep the initial scope small; add later experiments after reviewing the first re
 | [011: One-batch task learning](011-one-batch-task-learning.md) | Planned | Diagnose answer-only fitting on 16–32 CounterFact examples. |
 | [012: Bounded training pilot](012-bounded-gate-training-pilot.md) | Planned | Assess validation performance and cost before scaling up. |
 
-## Dependencies and parallel work
+## Completed foundation: dependencies
 
-- 001 (LASER), 002 (modules), and 004 (MNIST reference) can proceed independently.
-- 003 requires the module interface from 002; its test cases can be designed in
-  parallel, then run against the implementation.
-- 005 requires 002, passing checks from 003, and the checkpoint from 004.
+- 001 (LASER), 002 (modules), and 004 (MNIST reference) were independent workstreams.
+- 003 audits the module interface from 002.
+- 005 uses 002, passing checks from 003, and the checkpoint from 004.
 
-Agree on the small module interface and reference-checkpoint format before
-parallel implementation. Keep dependencies explicit instead of building a
-general experiment framework.
+The module and reference-checkpoint interfaces are implemented and documented.
+Reuse them for the next phase rather than designing a general experiment framework.
 
 ## Next experiment: Qwen gate learning
 
@@ -52,5 +50,9 @@ Implementation status does not imply completed research experiments. Ticket 002
 adds module smoke checks; no model training or evaluation was run for that ticket.
 Ticket 004 has a completed reference training run; see its linked report for
 settings, validation results, and the W&B runs.
-Ticket 001 has [validated calibration and memory checks](../experiments/laser/review-fixes/REPORT.md);
-its full rank search and held-out evaluation remain unrun.
+Ticket 005 has completed synthetic and MNIST recovery runs; see
+[the recovery report](../GATE_RECOVERY.md).
+Ticket 001 has [validated calibration and memory checks](../experiments/laser/review-fixes/REPORT.md).
+As of the owner's October 24, 2026 update, its full calibration search is running;
+final selection and held-out results are not yet documented here. This status is
+owner-reported, not a live GPU/process check.
