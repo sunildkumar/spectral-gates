@@ -4,11 +4,11 @@ W&B owns all metrics and recovery curves: run
 [ticket-005-all](https://forge.coreweave.com/wandb/sunildkumar-nyu/mnist-gate-recovery/runs/cpf585rz),
 group `gate-recovery`, project `mnist-gate-recovery`. Every optimization run logs
 loss, the full gate vector (`<run>/gate/<index>`), gate error against the known
-target, and the cutoff (cutoff formulation) at each logged step. The local
-`results/gate-recovery/` directory holds only the protocol `config.json`, a
-small `report.json` verification copy of final metrics, and per-run gate
-checkpoints (`*.pt`, each a standalone ticket-002 checkpoint with protocol and
-result metadata).
+target, and the cutoff (cutoff formulation) at each logged step. Runs also
+write gate checkpoints (`*.pt`, standalone ticket-002 checkpoints with
+protocol and result metadata) plus a small `report.json` verification copy to
+the local, Git-ignored `results/gate-recovery/` directory; these regenerate on
+every run and are not committed.
 
 ## Protocol
 
