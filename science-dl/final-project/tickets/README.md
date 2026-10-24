@@ -5,7 +5,7 @@ Keep the initial scope small; add later experiments after reviewing the first re
 
 | Ticket | Status | Purpose |
 | --- | --- | --- |
-| [001: LASER on Qwen3-0.6B Base](001-laser-qwen-counterfact.md) | Draft | Port LASER and evaluate single-matrix rank reductions on CounterFact. |
+| [001: LASER on Qwen3-0.6B Base](001-laser-qwen-counterfact.md) | Smoke passed; paused for review | Port LASER and evaluate single-matrix rank reductions on CounterFact. |
 | [002: Spectral-gating modules](002-spectral-gating-modules.md) | Draft | Implement both gate formulations as reusable PyTorch linear modules. |
 | [003: Isolated correctness checks](003-spectral-gating-correctness.md) | Draft | Verify reconstruction, gradients, constraints, and parameter freezing. |
 | [004: MNIST reference MLP](004-mnist-reference-mlp.md) | Draft | Train and save a small reproducible reference network. |
@@ -23,5 +23,7 @@ parallel implementation. Keep dependencies explicit instead of building a
 general experiment framework. These tickets validate the first experiment's
 machinery; they do not plan later research experiments.
 
-Tickets describe planned work, not completed experiments. No model training or
-evaluation has been run as part of writing these tickets.
+Tickets describe planned work, not necessarily completed experiments. Ticket 001
+has a [bounded calibration smoke-test report](../experiments/laser/REPORT.md);
+its full sweep and test evaluation remain unrun. No learned-gate training or
+MNIST experiments have been run as part of these tickets.

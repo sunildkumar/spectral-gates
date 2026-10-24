@@ -1,0 +1,24 @@
+# Vendored LASER
+
+Upstream: https://github.com/pratyushasharma/laser
+
+Revision: `d391375b0e49f9ed0133bed38f36570c2d1d2043`.
+
+The entire source archive at that revision is copied as ordinary files, including
+the upstream README, dependency declarations, scripts, and MIT license. Git metadata
+is excluded. The original dependency pin is retained for provenance; use the
+parent project's uv environment for Qwen3, which requires newer Transformers.
+
+Local changes:
+
+- Added `src/laser/qwen3_laser.py`, extending the upstream Llama projection
+  mappings and AbstractLaser update helpers. It uses one FP32 full reduced SVD
+  per matrix, reused across ranks, instead of upstream randomized SVD.
+- Added `src/intervention_qwen3_counterfact.py`, adapting the upstream CounterFact
+  preprocessing/evaluation procedure with fact IDs, an explicit ordered split,
+  multi-token answer loss, and completion-only primary matching. Legacy
+  prompt-plus-completion matching is diagnostic only.
+- All existing upstream files are unchanged. The new runner calls the Qwen adapter
+  directly, leaving the legacy wrapper and its model dispatch untouched.
+
+See `../../experiments/laser/README.md` for decisions, commands, and results.

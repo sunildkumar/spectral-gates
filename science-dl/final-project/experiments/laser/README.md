@@ -1,0 +1,137 @@
+# LASER on Qwen3-0.6B Base
+
+The [smoke-test report](REPORT.md) records results, numerical checks, and the
+full-sweep cost estimate. Execution is paused for owner review.
+
+This implements ticket 001 up to the agreed smoke-test checkpoint. The full
+calibration sweep and final held-out evaluation require owner review of that
+checkpoint before execution. No gain is assumed.
+
+## Agreed protocol
+
+- Model: `Qwen/Qwen3-0.6B-Base`, with the model and tokenizer pinned to the
+  same immutable Hugging Face revision in each run's `config.json`.
+- Data: the authors' CounterFact source and preprocessing: original JSON order,
+  original prompt then its two paraphrases, true target prefixed by one space.
+  No filtering, shuffling, or regrouping. Retain `case_id` and variant IDs.
+- Split: first `int(0.2 * N)` processed examples for calibration, remaining
+  examples for testing. Preserve and report any fact crossing that boundary.
+  There is no gate-fitting split in this baseline. A crossing fact means the
+  test partition is not fully independent at the fact level; this is retained
+  deliberately for upstream fidelity, not concealed as a grouped split.
+- Search: every layer, individually targeting `gate_proj` or `down_proj`, using
+  retained fractions `{0.9, 0.8, 0.6, 0.2, 0.1, 0.05, 0.01}`. These are Table 5's
+  `U_in` and `U_out`, mapped by upstream `LLAMA2Laser.convert_name`.
+  `up_proj` is explicitly mapped and tested but excluded from this search.
+- Each candidate starts from exactly unchanged weights. Rank is
+  `int(min(weight.shape) * fraction)`, following upstream integer conversion.
+- SVD: full reduced FP32 decomposition once per matrix, reused across ranks.
+  On CUDA, explicitly use the QR-based `gesvd` driver.
+  This deliberately replaces upstream randomized `torch.svd_lowrank(niter=2)`.
+  Check relative Frobenius reconstruction error <= `1e-5` before use.
+- Execution: FP32 weights and activations, eager attention, TF32 disabled,
+  deterministic algorithms, seed 0. Only physical GPU 0 is visible.
+- Primary accuracy: greedy raw-prompt completion, at most 10 new tokens,
+  at least one new token as in the released Llama evaluator; lowercase and strip
+  both strings, then check whether the answer occurs anywhere in completion-only
+  text. No chat template, answer aliases, or word-boundary checks are added.
+- Diagnostic only: apply the same matching to decoded prompt plus completion.
+  This reproduces the upstream Llama evaluator's inclusion of prompt text and
+  never participates in selection. Save all completions to audit substring matches.
+- Loss: teacher-forced answer cross-entropy, excluding prompt tokens. Report
+  both token-weighted and example-weighted means. Multi-token answers are retained.
+  Joint tokenization is used when it preserves the generation prefix; if a BPE
+  merge crosses that boundary, append separately encoded continuation tokens and
+  require an exact decoded-text round trip. Record every fallback.
+- Selection: highest calibration primary accuracy, then lowest token-mean answer
+  cross-entropy. Remaining ties use stable enumeration order, with the unchanged
+  baseline first. Retain the unchanged model if it wins this rule.
+
+The first smoke test is bounded to the first 32 calibration prompts and one
+intervention: the final block's `gate_proj`, retaining 1% rank. This is a numerical
+and runtime check, not a selected configuration or evidence of held-out benefit.
+No test examples are evaluated during smoke or sweep. The split manifest records
+the ordered fact IDs and deterministic expansion rule, identifying every example;
+its small boundary excerpt is metadata, not a test evaluation.
+
+## Commands
+
+Run from the repository root. Use the committed project-local uv environment.
+The original vendored requirements file remains unchanged as historical context;
+the parent `pyproject.toml`/`uv.lock` define the Qwen-compatible runtime.
+
+```sh
+export UV_CACHE_DIR="${TMPDIR:-/tmp}/nyu-final-project-uv-cache"
+export UV_LINK_MODE=symlink
+export PYTHONPYCACHEPREFIX="${TMPDIR:-/tmp}/nyu-final-project-pycache"
+export HF_HOME="$PWD/.build/huggingface"
+export HF_HUB_DISABLE_XET=1
+export MPLCONFIGDIR="${TMPDIR:-/tmp}/nyu-final-project-matplotlib"
+export CUDA_VISIBLE_DEVICES=0
+export CUBLAS_WORKSPACE_CONFIG=:4096:8
+uv sync --project science-dl/final-project --locked
+uv run --project science-dl/final-project --locked python -m unittest discover \
+  -s science-dl/final-project/tests -p 'test_laser_qwen.py' -v
+
+uv run --project science-dl/final-project --locked python \
+  science-dl/final-project/vendor/laser/src/intervention_qwen3_counterfact.py smoke \
+  --data .build/laser/counterfact.json \
+  --output .build/laser/smoke --smoke-examples 32
+```
+
+Output directories must be new, preventing accidental overwrites. Model weights
+and raw data remain under ignored `.build/`; only intentional small result
+artifacts are copied into this directory for review. The raw dataset's SHA-256 is
+recorded; a fresh download must match it before treating a rerun as a reproduction.
+For an exact smoke rerun, pass `--revision` from the saved configuration and use a
+different output directory. GPU access requires running outside the app sandbox
+on this host. Never expose GPU 1.
+
+The package cache uses local temporary storage because extraction on this host's
+shared filesystem is slow. The project-local `.venv` links to that cache; keep it
+available while using the environment, or recreate the environment with `uv sync`.
+
+After the smoke-test review and explicit authorization, the following commands
+reproduce the full procedure. Substitute the reviewed immutable revision. The
+runner never starts these modes automatically.
+
+```sh
+uv run --project science-dl/final-project --locked python \
+  science-dl/final-project/vendor/laser/src/intervention_qwen3_counterfact.py sweep \
+  --data .build/laser/counterfact.json --output .build/laser/sweep \
+  --revision REVIEWED_MODEL_COMMIT
+
+uv run --project science-dl/final-project --locked python \
+  science-dl/final-project/vendor/laser/src/intervention_qwen3_counterfact.py test \
+  --data .build/laser/counterfact.json --output .build/laser/test \
+  --selection .build/laser/sweep/selection.json
+```
+
+The sweep saves per-candidate calibration generations/metrics and a selection file;
+the separate test command evaluates only the unchanged model and selected
+configuration. It checks that dataset digest and model revision match the sweep.
+If the baseline is selected, the test command evaluates it only once.
+
+The runtime estimate extrapolates the observed 32-example evaluation cost across
+all candidates and calibration prompts. Generation lengths and data ordering can
+change runtime, so this is not a guaranteed bound. SVD time and measured editing/
+integrity-check overhead are estimated separately. Startup, tokenization preflight,
+summary IO, and final testing are additional costs.
+
+## Evidence and departures
+
+- [LASER archived PDF](../../papers/laser/laser-arxiv-2312.13558v1.pdf),
+  Appendix E.1–E.4 and Table 5: ordered 20%/80% validation/test proportion,
+  generation scoring, rank grid, and MLP search. Ordering specifically comes from
+  the upstream README; the paper itself states the proportions.
+- [Vendored upstream README](../../vendor/laser/README.md): first-20% selection.
+- [Upstream preprocessing](../../vendor/laser/scripts/get_counterfact.py).
+- [Upstream Llama evaluator](../../vendor/laser/src/intervention_llama2_counterfact.py).
+- [Upstream Llama mapping](../../vendor/laser/src/laser/llama2_laser.py).
+- [Vendoring provenance](../../vendor/laser/PROVENANCE.md): all 54 upstream files
+  retained byte-for-byte; hashes checked in the CPU test suite.
+
+This reproduces LASER's procedure on a new checkpoint, with agreed corrections
+and adaptations. It cannot reproduce GPT-J or Llama2 numeric scores on Qwen.
+The full search is needed before deciding whether this baseline helps Qwen and
+whether to reconsider the chosen model. A smoke-test gain or loss is insufficient.

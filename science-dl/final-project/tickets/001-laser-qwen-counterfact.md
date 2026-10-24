@@ -1,6 +1,8 @@
 # 001: Reproduce the LASER procedure on Qwen3-0.6B Base
 
-**Status:** Draft; high-level scope, to be refined before execution.
+**Status:** Port implemented; bounded smoke test passed. Paused for owner review
+before the full sweep. See the [report](../experiments/laser/REPORT.md) and
+[agreed protocol](../experiments/laser/README.md). This ticket is not complete.
 
 ## Goal
 
@@ -17,7 +19,10 @@ point for later gate comparisons. Use the original true factual targets, not the
 counterfactual replacement targets supplied for model-editing experiments.
 
 The authors' preprocessing produces an original prompt and two paraphrases per
-fact. Keep these related prompts together when partitioning data. CounterFact is
+fact. Preserve the original ordering and split the first 20% of processed
+examples for calibration and the remaining 80% for testing, as instructed by
+the owner. Preserve fact IDs and report any paraphrase group crossing the
+boundary; do not regroup these examples for this baseline. CounterFact is
 a starting benchmark, not a commitment to a factuality-only research direction.
 
 ## Scope
@@ -33,8 +38,9 @@ a starting benchmark, not a commitment to a factuality-only research direction.
   local modifications as the Qwen port is developed. Adapt this copied
   implementation rather than building a new training framework.
 - Map Qwen's MLP projections (`gate_proj`, `up_proj`, and `down_proj`) explicitly.
-  Apply one matrix intervention at a time; decide the layer/projection search
-  scope and retained-rank candidates before the full evaluation.
+  Apply one matrix intervention at a time. Follow paper Table 5 and the upstream
+  Llama mapping: search all layers' `gate_proj` and `down_proj`, excluding `up_proj`,
+  at retained fractions 0.9, 0.8, 0.6, 0.2, 0.1, 0.05, and 0.01.
 - Evaluate the unchanged model and candidate truncations with the same prompts
   and scoring. Select the intervention using calibration data; report its result
   on an untouched test partition. Record the split policy and example IDs.
@@ -58,12 +64,16 @@ a starting benchmark, not a commitment to a factuality-only research direction.
 - A short report states whether LASER helps, by how much, and any departures
   from the authors' preprocessing, scoring, split, or decomposition procedure.
 
-## Decisions to refine next
+## Agreed execution checkpoint
 
-Calibration/test sizes, grouping and ordering policy, initial smoke-test budget,
-matrix search scope, rank grid, generation/scoring rules, and execution hardware.
-Plan the split so a later learned-gate comparison can reserve fitting and
-validation data without consuming the test partition.
+Use only physical GPU 0 (24 GB RTX 4090). Run the unchanged model and one
+late-layer intervention on the first 32 calibration examples, then report
+correctness, runtime, memory, and estimated sweep cost before further evaluation.
+Do not evaluate test examples during the smoke test. Use the agreed full reduced
+FP32 SVD, reused across ranks. Primary scoring is greedy completion-only normalized
+answer matching with at most 10 new tokens; prompt-plus-completion matching is
+diagnostic only. Select by calibration accuracy with answer CE as tie-breaker.
+Learned-gate fitting data will be decided separately; do not create a 60/20/20 split.
 
 ## Out of scope
 

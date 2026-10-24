@@ -1,0 +1,12 @@
+[
+  {
+    "matrix": "model.layers.27.mlp.gate_proj.weight",
+    "reconstruction_relative_error": 5.4386914598580915e-06,
+    "svd_seconds": 0.15790206752717495,
+    "driver": "gesvd",
+    "shape": [
+      3072,
+      1024
+    ]
+  }
+]
