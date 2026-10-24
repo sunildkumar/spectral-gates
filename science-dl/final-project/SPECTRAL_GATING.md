@@ -106,8 +106,17 @@ matching formulation and dimensions; use the envelope for standalone restoration
 The ticket-002 smoke suite covers both formulations and dtypes, tall/wide
 matrices, bias/no bias, batched inputs, backward propagation, an optimizer step,
 unchanged frozen/source tensors, controlled factor construction, input rejection,
-dtype movement, and file checkpoint round trips. It is not ticket 003's independent
-finite-difference and mathematical audit.
+dtype movement, and file checkpoint round trips.
+
+The ticket-003 audit suite (`tests/test_spectral_gating_correctness.py`) adds the
+independent numerical checks: explicit all-one-gate reconstruction of the original
+outputs within documented per-dtype tolerance, a fixed interior-cutoff fixture
+against the closed-form gate vector, gate-logit gradients against an explicit
+reconstructed-weight reference and against central finite differences on tiny
+float64 problems, gate bounds, cutoff monotonicity and verbatim preservation of
+non-monotone independent gates, and optimizer steps that move only gate
+parameters. All fixtures are full-rank and well-conditioned so every gate is
+identifiable; tolerances are explicit per check.
 
 The `Final project` GitHub Actions workflow runs locked CPU tests, lint, and
 format checks for pull requests targeting `main` and pushes to `main` that change

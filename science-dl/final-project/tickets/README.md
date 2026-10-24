@@ -7,7 +7,7 @@ Keep the initial scope small; add later experiments after reviewing the first re
 | --- | --- | --- |
 | [001: LASER on Qwen3-0.6B Base](001-laser-qwen-counterfact.md) | Draft | Port LASER and evaluate single-matrix rank reductions on CounterFact. |
 | [002: Spectral-gating modules](002-spectral-gating-modules.md) | Implemented | Implement both gate formulations as reusable PyTorch linear modules. |
-| [003: Isolated correctness checks](003-spectral-gating-correctness.md) | Draft | Verify reconstruction, gradients, constraints, and parameter freezing. |
+| [003: Isolated correctness checks](003-spectral-gating-correctness.md) | Implemented | Verify reconstruction, gradients, constraints, and parameter freezing. |
 | [004: MNIST reference MLP](004-mnist-reference-mlp.md) | Implemented | Train and save a small reproducible reference network. |
 | [005: Controlled gate recovery](005-controlled-gate-recovery.md) | Draft | Recover known, representable gate targets with a frozen backbone. |
 
