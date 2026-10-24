@@ -60,3 +60,7 @@ calculations from official configurations.
 
 [MNIST trained reference](MNIST_REFERENCE.md) documents ticket 004, its reproducible
 CPU runner, best validation checkpoint, and the loading interface for ticket 005.
+
+[Controlled gate recovery](GATE_RECOVERY.md) documents ticket 005: the
+frozen-backbone protocol that recovers known independent and cutoff gate targets
+on synthetic fixtures and inside the MNIST reference, with W&B recovery curves.
