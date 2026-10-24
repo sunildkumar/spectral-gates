@@ -19,10 +19,13 @@ checkpoint before execution. No gain is assumed.
   There is no gate-fitting split in this baseline. A crossing fact means the
   test partition is not fully independent at the fact level; this is retained
   deliberately for upstream fidelity, not concealed as a grouped split.
-- Search: every layer, individually targeting `gate_proj` or `down_proj`, using
-  retained fractions `{0.9, 0.8, 0.6, 0.2, 0.1, 0.05, 0.01}`. These are Table 5's
-  `U_in` and `U_out`, mapped by upstream `LLAMA2Laser.convert_name`.
-  `up_proj` is explicitly mapped and tested but excluded from this search.
+- Search: every layer, individually targeting `gate_proj`, `up_proj`, or
+  `down_proj`, using retained fractions `{0.9, 0.8, 0.6, 0.2, 0.1, 0.05, 0.01}`:
+  **588 interventions**, plus the unchanged baseline. The owner's follow-up adds
+  Qwen's separate `up_proj` for MLP coverage. The earlier 392-candidate scope and
+  timing estimates cover only `gate_proj`/`down_proj`, following Table 5's
+  `U_in`/`U_out` and the upstream Llama mapping. The historical single-GPU runner
+  retains that earlier grid; use the [parallel runner](PARALLEL.md) for the current grid.
 - Each candidate starts from exactly unchanged weights. Rank is
   `int(min(weight.shape) * fraction)`, following upstream integer conversion.
 - SVD: full reduced FP32 decomposition once per matrix, reused across ranks.
@@ -30,7 +33,8 @@ checkpoint before execution. No gain is assumed.
   This deliberately replaces upstream randomized `torch.svd_lowrank(niter=2)`.
   Check relative Frobenius reconstruction error <= `1e-5` before use.
 - Execution: FP32 weights and activations, eager attention, TF32 disabled,
-  deterministic algorithms, seed 0. Only physical GPU 0 is visible.
+  deterministic algorithms, seed 0. Local validation uses only physical GPU 0.
+  The parallel runner can distribute the search over devices specified at invocation.
   Batched evaluation uses left-padded generation with attention masks and
   right-padded answer-loss inputs, excluding padding from each answer's loss.
   The measured follow-up uses batch size 32. CLI default 1 preserves the original
@@ -120,9 +124,10 @@ a projected or measured memory allocation would consume its 4 GiB reserve, or
 after a CUDA out-of-memory error. Recommendations require both output agreement
 and measured memory headroom. Test data and the full search remain unevaluated.
 
-After the smoke-test review and explicit authorization, the following commands
-reproduce the full procedure. Substitute the reviewed immutable revision. The
-runner never starts these modes automatically.
+After review and authorization, use the [parallel runner commands](PARALLEL.md)
+for the current three-projection search. The following historical commands
+reproduce the earlier two-projection procedure. Substitute the reviewed immutable
+revision. The runner never starts these modes automatically.
 
 ```sh
 uv run --project science-dl/final-project --locked python \

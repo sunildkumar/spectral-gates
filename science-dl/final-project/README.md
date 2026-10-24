@@ -27,6 +27,9 @@ Agent instructions are in [AGENTS.md](AGENTS.md).
 The [LASER baseline protocol and commands](experiments/laser/README.md) record
 the agreed Qwen port, original ordered 20%/80% split, and smoke-test checkpoint.
 The full sweep remains pending owner review of the smoke test.
+The [parallel search runner](experiments/laser/PARALLEL.md) distributes the
+588-candidate MLP grid across the GPUs visible at invocation and supports resuming
+completed candidates with a different device count.
 
 The [LASER paper archive](papers/laser/README.md) contains the original versioned
 PDF and a page-marked text extraction for agent reading and search.

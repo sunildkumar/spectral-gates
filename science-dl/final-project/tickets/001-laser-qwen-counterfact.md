@@ -38,9 +38,13 @@ a starting benchmark, not a commitment to a factuality-only research direction.
   local modifications as the Qwen port is developed. Adapt this copied
   implementation rather than building a new training framework.
 - Map Qwen's MLP projections (`gate_proj`, `up_proj`, and `down_proj`) explicitly.
-  Apply one matrix intervention at a time. Follow paper Table 5 and the upstream
-  Llama mapping: search all layers' `gate_proj` and `down_proj`, excluding `up_proj`,
-  at retained fractions 0.9, 0.8, 0.6, 0.2, 0.1, 0.05, and 0.01.
+  Apply one matrix intervention at a time. The owner's follow-up includes all
+  three projections at every layer, at retained fractions 0.9, 0.8, 0.6, 0.2,
+  0.1, 0.05, and 0.01 (588 interventions). The earlier Table 5/upstream Llama
+  mapping searched `gate_proj` and `down_proj` only (392 interventions).
+  The [parallel runner](../experiments/laser/PARALLEL.md) implements the current grid
+  with one independent process per specified visible GPU, reusing each matrix's
+  SVD across ranks. Writing this runner does not authorize launching the full sweep.
 - Evaluate the unchanged model and candidate truncations with the same prompts
   and scoring. Select the intervention using calibration data; report its result
   on an untouched test partition. Record the split policy and example IDs.

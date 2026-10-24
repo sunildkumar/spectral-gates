@@ -1,0 +1,63 @@
+{
+  "model": "Qwen/Qwen3-0.6B-Base",
+  "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+  "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+  "data_sha256": "d017056125178a13728594e66a801357a8db9ed7973a7425554bb4271de9fc6f",
+  "calibration_examples": 8,
+  "calibration_indices": [
+    0,
+    8
+  ],
+  "full_calibration": false,
+  "batch_size": 8,
+  "jobs": [
+    {
+      "layer": 27,
+      "projection": "gate_proj",
+      "ranks": [
+        0.01
+      ]
+    },
+    {
+      "layer": 27,
+      "projection": "up_proj",
+      "ranks": [
+        0.01
+      ]
+    },
+    {
+      "layer": 27,
+      "projection": "down_proj",
+      "ranks": [
+        0.01
+      ]
+    }
+  ],
+  "dtype": "float32",
+  "svd_dtype": "float32",
+  "attention": "eager",
+  "tf32": false,
+  "seed": 0,
+  "deterministic_algorithms": true,
+  "svd_driver": "gesvd",
+  "generation": {
+    "do_sample": false,
+    "max_new_tokens": 10,
+    "min_new_tokens": 1
+  },
+  "selection_rule": "max completion-only accuracy; min token-mean answer CE; stable grid order",
+  "python": "3.13.1",
+  "software": {
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.6",
+    "tokenizers": "0.22.2",
+    "huggingface-hub": "0.36.2",
+    "numpy": "2.5.4"
+  },
+  "source_sha256": {
+    "experiments/laser/parallel_search.py": "f5fff731242b9c1480badac32fad61f6b6867d3e278c07d3e6c9aa837a9afdcb",
+    "vendor/laser/src/intervention_qwen3_counterfact.py": "def1d65f9d95afea8bfc74d0e885960f05d20f397b588f1ceeca25469e24638c",
+    "vendor/laser/src/laser/qwen3_laser.py": "1ba5050dfbb83427ec4fc839048f91e008b23a6eca78f5ed9b14e24e1bbe2dc9"
+  },
+  "manifest_id": "59e05f3b6fa30ea18eb4b5815d916a049930af3e1ded1839636df4421a38f127"
+}

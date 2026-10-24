@@ -1,0 +1,8 @@
+{
+  "state": "complete",
+  "worker_attempts_after_resume": 1,
+  "candidate_records": 3,
+  "all_candidates_restored": true,
+  "test_evaluated": false,
+  "resume_launched_new_workers": false
+}
