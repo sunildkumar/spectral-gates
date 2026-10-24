@@ -48,3 +48,26 @@ def test_frozen_checkpoint_and_replacement_target_round_trip(tmp_path):
     replacement.load_state_dict(loaded.fc1.state_dict())
     loaded.fc1 = replacement
     assert torch.equal(loaded(inputs), expected)
+
+
+def test_tracking_uses_explicit_config_without_secrets(monkeypatch):
+    import sys
+    from types import SimpleNamespace
+    from unittest.mock import Mock
+
+    from mnist_reference import WANDB_PROJECT, start_tracking
+
+    fake_run = Mock()
+    fake_wandb = SimpleNamespace(init=Mock(return_value=fake_run), Settings=Mock())
+    monkeypatch.setitem(sys.modules, "wandb", fake_wandb)
+    monkeypatch.setenv("WANDB_API_KEY", "test-key-never-log")
+    monkeypatch.setenv("WANDB_ENTITY", "test-entity")
+    assert start_tracking(WANDB_PROJECT, "test-run") is fake_run
+    kwargs = fake_wandb.init.call_args.kwargs
+    assert kwargs["project"] == "mnist-gate-recovery"
+    assert kwargs["entity"] == "test-entity"
+    assert kwargs["mode"] == "online"
+    assert kwargs["config"] == CONFIG
+    assert "test-key-never-log" not in repr(kwargs)
+    fake_wandb.Settings.assert_called_once_with(disable_code=True)
+    fake_run.define_metric.assert_any_call("validation/*", step_metric="epoch")

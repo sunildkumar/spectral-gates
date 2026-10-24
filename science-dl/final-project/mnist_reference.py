@@ -7,11 +7,14 @@ import csv
 import gzip
 import hashlib
 import json
+import os
 import platform
 import random
 import struct
 import time
 import urllib.request
+from contextlib import nullcontext
+from importlib.metadata import version
 from pathlib import Path
 
 import torch
@@ -193,7 +196,35 @@ def write_curves(path: Path, history: list[dict]) -> None:
     path.write_text("\n".join(parts))
 
 
-def train(data_dir: Path, run_dir: Path) -> None:
+WANDB_PROJECT = "mnist-gate-recovery"
+
+
+def start_tracking(project: str, name: str):
+    """Authenticate via environment only; never upload environment or credential files."""
+    import wandb
+
+    if not os.environ.get("WANDB_API_KEY") or not os.environ.get("WANDB_ENTITY"):
+        raise ValueError("W&B logging requires WANDB_API_KEY and WANDB_ENTITY in the environment")
+    local_logs = Path(__file__).resolve().parents[2] / ".build" / "wandb"
+    local_logs.mkdir(parents=True, exist_ok=True)
+    run = wandb.init(
+        project=project,
+        entity=os.environ["WANDB_ENTITY"],
+        name=name,
+        group="mnist-reference",
+        job_type="train-reference",
+        config=CONFIG,
+        mode="online",
+        dir=str(local_logs),
+        settings=wandb.Settings(disable_code=True),
+    )
+    run.define_metric("epoch")
+    run.define_metric("train/*", step_metric="epoch")
+    run.define_metric("validation/*", step_metric="epoch")
+    return run
+
+
+def train(data_dir: Path, run_dir: Path, run=None) -> None:
     # Refuse overwriting an existing run, including a partially completed one.
     run_dir.mkdir(parents=True, exist_ok=False)
     config = CONFIG.copy()
@@ -225,6 +256,17 @@ def train(data_dir: Path, run_dir: Path) -> None:
         }
         history.append(row)
         print(json.dumps(row), flush=True)
+        if run is not None:
+            run.log(
+                {
+                    "epoch": epoch,
+                    **{
+                        key.replace("_", "/", 1): value
+                        for key, value in row.items()
+                        if key != "epoch"
+                    },
+                }
+            )
         if epoch and val_metrics["accuracy"] > best_accuracy:
             best_accuracy, best_epoch = val_metrics["accuracy"], epoch
             torch.save(model.state_dict(), run_dir / "reference.pt")
@@ -259,6 +301,31 @@ def train(data_dir: Path, run_dir: Path) -> None:
     }
     write_json(run_dir / "metrics.json", result)
     print(json.dumps(result, indent=2), flush=True)
+    if run is not None:
+        write_json(
+            run_dir / "tracking.json",
+            {
+                "project": run.project,
+                "run_id": run.id,
+                "url": run.url,
+                "wandb_version": version("wandb"),
+                "group": "mnist-reference",
+            },
+        )
+        run.summary.update(
+            {
+                "best_epoch": best_epoch,
+                "best_validation_accuracy": result["validation"]["accuracy"],
+                "best_validation_loss": result["validation"]["loss"],
+                "adequacy_met": result["adequacy_met"],
+                "repeated_inference_bitwise_equal": deterministic,
+                "training_and_epoch_evaluation_seconds": training_seconds,
+                "total_seconds_including_data_and_reload": result[
+                    "total_seconds_including_data_and_reload"
+                ],
+                "official_test_accessed": False,
+            }
+        )
     if not deterministic:
         raise RuntimeError("Repeated inference was not bitwise equal")
     if not result["adequacy_met"]:
@@ -270,9 +337,20 @@ def main() -> None:
     parser.add_argument("command", choices=("train", "evaluate"))
     parser.add_argument("--data-dir", type=Path, required=True)
     parser.add_argument("--run-dir", type=Path, required=True)
+    parser.add_argument("--wandb", action="store_true", help="Log an online W&B training run")
+    parser.add_argument("--wandb-project", default=WANDB_PROJECT)
+    parser.add_argument("--wandb-name", default="mnist-reference-seed42")
     args = parser.parse_args()
+    if args.wandb and args.command != "train":
+        parser.error("--wandb is supported only for training")
     if args.command == "train":
-        train(args.data_dir, args.run_dir)
+        if args.run_dir.exists():
+            parser.error("Training requires a new --run-dir")
+        context = (
+            start_tracking(args.wandb_project, args.wandb_name) if args.wandb else nullcontext()
+        )
+        with context as run:
+            train(args.data_dir, args.run_dir, run=run)
     else:
         model, config, splits = load_reference(args.run_dir)
         configure_runtime(config)

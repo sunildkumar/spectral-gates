@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="340" viewBox="0 0 900 340">
+<rect width="900" height="340" fill="white"/>
+<g font-family="sans-serif" font-size="13">
+<text x="65" y="25">loss (post-epoch evaluation)</text>
+<path d="M 65 45 V 270 H 420" fill="none" stroke="black"/>
+<text x="57" y="274.0" text-anchor="end">0.00</text>
+<text x="57" y="229.0" text-anchor="end">0.50</text>
+<text x="57" y="184.0" text-anchor="end">1.00</text>
+<text x="57" y="139.0" text-anchor="end">1.51</text>
+<text x="57" y="94.0" text-anchor="end">2.01</text>
+<text x="57" y="49.0" text-anchor="end">2.51</text>
+<text x="65.0" y="290" text-anchor="middle">0</text>
+<text x="136.0" y="290" text-anchor="middle">1</text>
+<text x="207.0" y="290" text-anchor="middle">2</text>
+<text x="278.0" y="290" text-anchor="middle">3</text>
+<text x="349.0" y="290" text-anchor="middle">4</text>
+<text x="420.0" y="290" text-anchor="middle">5</text>
+<text x="215" y="312">Epoch</text>
+<polyline points="65.00,65.45 136.00,254.20 207.00,260.43 278.00,263.09 349.00,265.08 420.00,265.88" fill="none" stroke="#1664b4" stroke-width="2"/>
+<text x="65" y="332" fill="#1664b4">train</text>
+<polyline points="65.00,65.56 136.00,252.20 207.00,257.73 278.00,259.42 349.00,261.16 420.00,261.06" fill="none" stroke="#c84e00" stroke-width="2"/>
+<text x="205" y="332" fill="#c84e00">validation</text>
+<text x="515" y="25">accuracy (post-epoch evaluation)</text>
+<path d="M 515 45 V 270 H 870" fill="none" stroke="black"/>
+<text x="507" y="274.0" text-anchor="end">0.00</text>
+<text x="507" y="229.0" text-anchor="end">0.20</text>
+<text x="507" y="184.0" text-anchor="end">0.40</text>
+<text x="507" y="139.0" text-anchor="end">0.60</text>
+<text x="507" y="94.0" text-anchor="end">0.80</text>
+<text x="507" y="49.0" text-anchor="end">1.00</text>
+<text x="515.0" y="290" text-anchor="middle">0</text>
+<text x="586.0" y="290" text-anchor="middle">1</text>
+<text x="657.0" y="290" text-anchor="middle">2</text>
+<text x="728.0" y="290" text-anchor="middle">3</text>
+<text x="799.0" y="290" text-anchor="middle">4</text>
+<text x="870.0" y="290" text-anchor="middle">5</text>
+<text x="665" y="312">Epoch</text>
+<polyline points="515.00,245.04 586.00,56.40 657.00,51.85 728.00,50.14 799.00,48.59 870.00,47.97" fill="none" stroke="#1664b4" stroke-width="2"/>
+<text x="515" y="332" fill="#1664b4">train</text>
+<polyline points="515.00,244.73 586.00,58.79 657.00,54.20 728.00,52.78 799.00,51.53 870.00,51.64" fill="none" stroke="#c84e00" stroke-width="2"/>
+<text x="655" y="332" fill="#c84e00">validation</text>
+</g></svg>
