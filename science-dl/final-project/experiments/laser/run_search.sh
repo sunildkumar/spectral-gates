@@ -10,7 +10,7 @@ fi
 # Resolve paths from this file so it can be invoked from any working directory.
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../../../.."
 
-export CUDA_VISIBLE_DEVICES=0,1,2,3,4
+export CUDA_VISIBLE_DEVICES=0,1
 export UV_PROJECT_ENVIRONMENT="$PWD/science-dl/final-project/.venv-laser"
 export UV_CACHE_DIR="${TMPDIR:-/tmp}/nyu-final-project-uv-cache"
 export UV_LINK_MODE=symlink
@@ -24,11 +24,12 @@ export OMP_NUM_THREADS=4
 export TOKENIZERS_PARALLELISM=false
 
 # Use a new output directory for a new run.
-# To continue the same run, add --resume to the command below.
+# Resume the existing two-GPU run, evaluating the latest pending layers first.
 exec uv run --project science-dl/final-project --locked --no-default-groups --group laser python \
   science-dl/final-project/experiments/laser/parallel_search.py \
   --data .build/laser/counterfact.json \
   --output .build/laser/parallel-sweep \
+  --resume --layer-order descending \
   --batch-size 128 \
   --layers {0..27} \
   --projections gate_proj up_proj down_proj \

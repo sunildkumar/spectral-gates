@@ -50,6 +50,46 @@ def publish(root, config, identity, *, accuracy=0.5, loss=2.0, directory=None):
 
 
 class ParallelSearchChecks(unittest.TestCase):
+    def test_reverse_resume_preserves_completed_results_and_selection_order(self):
+        jobs = search.matrix_jobs([0, 1, 27], ["gate_proj", "up_proj"], [0.1, 0.01])
+        config = manifest(jobs)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            publish(root, config, search.expected_candidates(config)[0])
+            pending = search.schedule_jobs(search.remaining_jobs(root, config), "descending")
+            self.assertEqual([job["layer"] for job in pending], [27, 27, 1, 1, 0, 0])
+            self.assertEqual(pending[-2]["ranks"], [0.01])
+            self.assertEqual(config["jobs"], jobs)
+            self.assertEqual(search.expected_candidates(config)[0]["layer"], 0)
+            assigned = search.partition(pending, ["0", "1"])
+            self.assertTrue(all(plan["jobs"][0]["layer"] == 27 for plan in assigned))
+
+    def test_resume_accepts_only_known_dispatcher_upgrade(self):
+        saved = {
+            "manifest_id": "original-id",
+            "batch_size": 128,
+            "source_sha256": {
+                search.DISPATCHER_PATH: search.PREVIOUS_DISPATCHER_SHA256,
+                "evaluator": "unchanged",
+            },
+        }
+        current = json.loads(json.dumps(saved))
+        current["manifest_id"] = "updated-id"
+        current["source_sha256"][search.DISPATCHER_PATH] = "new-dispatcher"
+        self.assertEqual(search.resume_manifest(saved, current), saved)
+        self.assertEqual(search.resume_manifest(current, current), current)
+        for field in ("batch_size", "evaluator", "unknown_predecessor"):
+            changed = json.loads(json.dumps(current))
+            previous = json.loads(json.dumps(saved))
+            if field == "batch_size":
+                changed["batch_size"] = 32
+            elif field == "evaluator":
+                changed["source_sha256"]["evaluator"] = "different"
+            else:
+                previous["source_sha256"][search.DISPATCHER_PATH] = "unknown"
+            with self.assertRaises(ValueError):
+                search.resume_manifest(previous, changed)
+
     def test_full_grid_is_disjoint_and_keeps_all_ranks_on_one_worker(self):
         jobs = search.matrix_jobs(list(range(28)), search.PROJECTIONS, search.RANKS)
         for count in (1, 2, 5, 100):
