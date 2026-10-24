@@ -1,0 +1,46 @@
+name: Final project
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'science-dl/final-project/**'
+      - '.github/workflows/final-project.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'science-dl/final-project/**'
+      - '.github/workflows/final-project.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: final-project-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  cpu-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: science-dl/final-project
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
+        with:
+          version: '0.9.22'
+          enable-cache: true
+          cache-dependency-glob: science-dl/final-project/uv.lock
+      - name: Install Python and locked CPU dependencies
+        run: uv sync --locked --group dev
+      - name: Lint maintained module and tests
+        run: uv run --locked ruff check spectral_gating.py mnist_reference.py tests
+      - name: Check formatting
+        run: uv run --locked ruff format --check spectral_gating.py mnist_reference.py tests
+      - name: Run project tests without models or datasets
+        run: uv run --locked pytest -q
