@@ -22,6 +22,10 @@ Local changes:
   per-example answer-loss slicing, preserving order and early-EOS token counts.
   Loss scalars are collected with one device-to-host transfer per batch;
   per-example cross-entropy kernels and reductions are unchanged.
+  The full-sequence teacher-forced pass disables its unused KV cache, and
+  vocabulary logits are released after loss collection before the next batch.
+  Generation retains its cache. Test mode rejects explicitly partial calibration
+  selections before data/model loading or CUDA access.
 - All existing upstream files are unchanged. The new runner calls the Qwen adapter
   directly, leaving the legacy wrapper and its model dispatch untouched.
 

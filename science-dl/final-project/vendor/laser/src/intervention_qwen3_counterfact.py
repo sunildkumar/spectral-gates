@@ -129,7 +129,8 @@ def evaluate(model, tokenizer, examples, output, batch_size=1):
             continuations = generated[:, inputs.shape[1]:].tolist()
             joint, joint_mask = padded_inputs([p + t for p, t, _ in encoded],
                                               tokenizer.eos_token_id, device, left=False)
-            logits = model(joint, attention_mask=joint_mask).logits
+            # This full-sequence loss pass never consumes a generation KV cache.
+            logits = model(joint, attention_mask=joint_mask, use_cache=False).logits
             # Keep the existing per-example CE kernels/reductions, but collect
             # their scalars in one device-to-host transfer instead of one per row.
             losses = []
@@ -138,6 +139,8 @@ def evaluate(model, tokenizer, examples, output, batch_size=1):
                 losses.append(answer_nll(logits[index:index + 1, :length],
                                          joint[index:index + 1, :length], len(prompt)))
             nlls = torch.stack(losses).tolist()
+            # Release the vocabulary-sized output before the next model call.
+            del logits, losses
             for example, (prompt, target, mode), continuation, nll in zip(batch, encoded, continuations, nlls):
                 # Finished rows receive padding until the longest generation ends.
                 # Count only tokens through the row's first EOS, matching batch size 1.
@@ -199,10 +202,6 @@ def main():
     parser.add_argument("--batch-size", type=int, default=1)
     parser.add_argument("--selection", type=Path, help="sweep/selection.json, required for test mode")
     args = parser.parse_args()
-    if os.environ.get("CUDA_VISIBLE_DEVICES") != "0":
-        parser.error("Set CUDA_VISIBLE_DEVICES=0 to use only the authorized first physical GPU")
-    if not torch.cuda.is_available() or torch.cuda.device_count() != 1:
-        parser.error("Exactly one visible CUDA GPU is required")
     if args.smoke_examples < 1:
         parser.error("Smoke example count must be positive")
     if args.batch_size < 1:
@@ -211,6 +210,13 @@ def main():
         parser.error("Test mode requires --selection from a completed sweep")
     if args.mode != "test" and args.selection:
         parser.error("--selection is only valid in test mode")
+    selection = json.loads(args.selection.read_text()) if args.selection else None
+    if selection is not None and selection.get("full_calibration") is False:
+        parser.error("Test mode requires a full calibration selection; partial/smoke selections are not eligible")
+    if os.environ.get("CUDA_VISIBLE_DEVICES") != "0":
+        parser.error("Set CUDA_VISIBLE_DEVICES=0 to use only the authorized first physical GPU")
+    if not torch.cuda.is_available() or torch.cuda.device_count() != 1:
+        parser.error("Exactly one visible CUDA GPU is required")
     os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
     random.seed(0)
     torch.manual_seed(0)
@@ -220,7 +226,6 @@ def main():
     args.output.mkdir(parents=True, exist_ok=False)
     examples, manifest = load_data(args.data)
     boundary = manifest["calibration_range"][1]
-    selection = json.loads(args.selection.read_text()) if args.selection else None
     if selection and selection["data_sha256"] != manifest["sha256"]:
         raise ValueError("Test data does not match sweep dataset digest")
     if selection and args.revision and args.revision != selection["revision"]:

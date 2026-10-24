@@ -37,6 +37,8 @@ checkpoint before execution. No gain is assumed.
   The parallel runner can distribute the search over devices specified at invocation.
   Batched evaluation uses left-padded generation with attention masks and
   right-padded answer-loss inputs, excluding padding from each answer's loss.
+  The teacher-forced loss pass does not create an unused KV cache, and full
+  vocabulary logits are released before the next batch. Generation keeps its cache.
   The current parallel search defaults to batch size 128 following owner review
   of the measured memory headroom and small batch-dependent CE differences.
   Historical follow-ups at batch 32 and the original single-GPU CLI default 1
@@ -56,6 +58,8 @@ checkpoint before execution. No gain is assumed.
 - Selection: highest calibration primary accuracy, then lowest token-mean answer
   cross-entropy. Remaining ties use stable enumeration order, with the unchanged
   baseline first. Retain the unchanged model if it wins this rule.
+  Test mode rejects selections explicitly marked `full_calibration: false`
+  before loading data/models or accessing CUDA.
 
 The first smoke test is bounded to the first 32 calibration prompts and one
 intervention: the final block's `gate_proj`, retaining 1% rank. This is a numerical
@@ -142,6 +146,22 @@ uv run --project science-dl/final-project --locked --no-sync python \
 The reference evaluator is loaded from the recorded Git commit. The benchmark
 requires locally cached checkpoint files, alternates old/new timing order, and
 fails if any per-example output or non-timing aggregate metric differs.
+
+For the memory fix, full-calibration timing, and updated one/two/five-4090 search
+estimates, see the [review-fix report](review-fixes/REPORT.md). Reproduce that
+bounded validation using the same environment exports:
+
+```sh
+uv run --project science-dl/final-project --locked --no-sync python \
+  science-dl/final-project/experiments/laser/validate_search_memory.py \
+  --data .build/laser/counterfact.json --output .build/laser/review-fixes \
+  --reference-revision d6c154e --batch-size 128
+```
+
+This compares old/new batch-128 outputs, exercises the longest calibration
+batches and all three late-layer MLP projections, then times the entire
+calibration partition for the unchanged model and one fixed intervention.
+It does not run the full grid or evaluate test examples.
 
 After review and authorization, use the [parallel runner commands](PARALLEL.md)
 for the current three-projection search. The following historical commands

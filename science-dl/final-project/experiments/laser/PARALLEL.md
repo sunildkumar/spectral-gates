@@ -48,11 +48,14 @@ device as `cuda:0`. Alternatively pass `--devices 0,1,2,3,4`, which overrides th
 environment mask. Without either mask the launcher uses all devices CUDA exposes.
 On this host, current execution authorization remains GPU 0 only.
 
-The default batch size is **128**, following the owner's review of the measured
-speed, memory headroom, and small answer-loss differences from batch 32. On the
-512-prompt benchmark, this used about 13.05 GiB allocated and 18.04 GiB reserved
-on the 24 GB RTX 4090. The historical tuning report retains its original strict
-loss tolerances and results; those checks are not weakened by this choice.
+The default batch size is **128**, following owner review of its speed and
+small answer-loss differences from batch 32. The initial 512-prompt benchmark
+missed a longer calibration sequence that caused OOM. The evaluator now disables
+the loss pass's unused KV cache and releases logits before the next batch.
+Full-calibration validation at 128 passed, peaking at about 14.76 GiB allocated
+on the 24 GB RTX 4090; the longest-batch stress check reserved up to 22.01 GiB.
+See the [memory fix and updated search estimates](review-fixes/REPORT.md).
+Historical tuning tolerances and results remain unchanged.
 The launcher records the chosen size and does not change it after
 an out-of-memory error. Each worker needs enough VRAM for its own model, SVD, and
 evaluation batch. Throughput on five 3090s has not been measured.
@@ -118,7 +121,9 @@ Full runs evaluate only the original first 20% calibration partition. Selection
 uses completion-only accuracy, then token-mean answer cross-entropy, then stable
 grid order with the baseline first. Prompt-plus-completion accuracy is diagnostic.
 `--calibration-limit` marks the selection as a bounded validation result; it is
-not a full calibration search. Test data is never evaluated by this script.
+not a full calibration search. The separate test command rejects selections
+explicitly marked `full_calibration: false` before loading data/models or
+accessing CUDA. Test data is never evaluated by this script.
 The full sweep still awaits the owner's go-ahead.
 
 ## Validation

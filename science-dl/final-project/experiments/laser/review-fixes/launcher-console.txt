@@ -1,0 +1,3 @@
+Started workers/attempt000/slot000 on visible device 0
+Complete: 3 candidates. Results: /millcreek/home/sunil/.codex/worktrees/7f40/nyu/.build/laser/review-fixes-launcher/results.csv
+Calibration selection: layer27-up_proj-rho0.9; no test evaluation performed.

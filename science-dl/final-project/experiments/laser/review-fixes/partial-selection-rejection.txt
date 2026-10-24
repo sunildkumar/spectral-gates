@@ -1,0 +1,7 @@
+usage: intervention_qwen3_counterfact.py [-h] --data DATA --output OUTPUT
+                                         [--revision REVISION]
+                                         [--smoke-examples SMOKE_EXAMPLES]
+                                         [--batch-size BATCH_SIZE]
+                                         [--selection SELECTION]
+                                         {smoke,sweep,test}
+intervention_qwen3_counterfact.py: error: Test mode requires a full calibration selection; partial/smoke selections are not eligible

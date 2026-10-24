@@ -4,6 +4,7 @@ import hashlib
 import io
 import json
 import pickle
+from contextlib import redirect_stderr
 from pathlib import Path
 from types import SimpleNamespace
 import sys
@@ -16,6 +17,7 @@ import torch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "vendor/laser/src"))
+import intervention_qwen3_counterfact as runner  # noqa: E402
 from intervention_qwen3_counterfact import (  # noqa: E402
     answer_nll, answer_tokens, evaluate, matches, padded_inputs, preprocess, split_manifest,
 )
@@ -118,7 +120,8 @@ class LaserChecks(unittest.TestCase):
                 self.generation_config_used = kwargs["generation_config"]
                 return torch.cat([input_ids, torch.tensor([[ord("b")]])], dim=1)
 
-            def forward(self, ids, attention_mask=None):
+            def forward(self, ids, attention_mask=None, use_cache=None):
+                self.loss_use_cache = use_cache
                 return SimpleNamespace(logits=torch.zeros(1, ids.shape[1], 128))
 
         model = ToyModel()
@@ -133,6 +136,30 @@ class LaserChecks(unittest.TestCase):
         self.assertAlmostEqual(metrics["answer_cross_entropy_token_mean"], float(torch.log(torch.tensor(128.))), places=5)
         self.assertFalse(model.generation_config_used.do_sample)
         self.assertEqual(model.generation_config_used.max_new_tokens, 10)
+        self.assertIs(model.loss_use_cache, False)
+        self.assertTrue(model.generation_config_used.use_cache)
+
+    def test_partial_selection_rejected_before_data_model_or_cuda_access(self):
+        for kind in ("baseline", "intervention"):
+            with self.subTest(kind=kind), tempfile.TemporaryDirectory() as directory:
+                selection = Path(directory) / "selection.json"
+                selection.write_text(json.dumps({"full_calibration": False,
+                                                  "selected": {"kind": kind}}))
+                errors = io.StringIO()
+                with patch.object(sys, "argv", ["runner", "test", "--data", "unused",
+                         "--output", str(Path(directory) / "output"), "--selection", str(selection)]), \
+                     patch.object(runner, "load_data") as data, \
+                     patch.object(runner.AutoModelForCausalLM, "from_pretrained") as model, \
+                     patch.object(runner.AutoTokenizer, "from_pretrained") as tokenizer, \
+                     patch.object(runner.torch.cuda, "is_available") as cuda, \
+                     patch.object(runner, "evaluate") as evaluate_test, redirect_stderr(errors):
+                    with self.assertRaises(SystemExit) as error:
+                        runner.main()
+                self.assertEqual(error.exception.code, 2)
+                self.assertIn("full calibration selection", errors.getvalue())
+                for unused in (data, model, tokenizer, cuda, evaluate_test):
+                    unused.assert_not_called()
+                self.assertFalse((Path(directory) / "output").exists())
 
     def test_batched_padding_masks(self):
         for left, expected_ids, expected_mask in [
@@ -175,7 +202,7 @@ class LaserChecks(unittest.TestCase):
                 suffixes = [[ord("b"), 0, 0], [ord("b"), ord("b"), 0]]
                 return torch.cat([input_ids, torch.tensor(suffixes)], dim=1)
 
-            def forward(self, ids, attention_mask=None):
+            def forward(self, ids, attention_mask=None, use_cache=None):
                 return SimpleNamespace(logits=torch.zeros(ids.shape[0], ids.shape[1], 128))
 
         with tempfile.TemporaryDirectory() as directory:
