@@ -1,6 +1,6 @@
 # Partial Figure-2-style LASER results
 
-Snapshot: **October 24, 2026, 4:42 PM Eastern** (20:42 UTC), **265/588**
+Snapshot: **October 24, 2026, 6:53 PM Eastern** (22:53 UTC), **412/588**
 completed interventions, each scored on all **13,151 calibration prompts**.
 The search continues independently; these files are a fixed snapshot.
 
