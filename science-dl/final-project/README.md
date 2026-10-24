@@ -34,3 +34,6 @@ PDF and a page-marked text extraction for agent reading and search.
 The [Qwen3 gate-scaling analysis](analysis/gate-scaling/README.md) plots the number
 of spectral gate parameters against model size, with exact counts and reproducible
 calculations from official configurations.
+
+[MNIST trained reference](MNIST_REFERENCE.md) documents ticket 004, its reproducible
+CPU runner, best validation checkpoint, and the loading interface for ticket 005.

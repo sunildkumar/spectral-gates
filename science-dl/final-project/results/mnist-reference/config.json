@@ -1,0 +1,30 @@
+{
+  "format_version": 1,
+  "architecture": {
+    "input_dim": 784,
+    "hidden_dim": 128,
+    "classes": 10
+  },
+  "target_layer": "fc1",
+  "normalization": {
+    "mean": 0.1307,
+    "std": 0.3081,
+    "pixel_divisor": 255.0
+  },
+  "train_size": 50000,
+  "validation_size": 10000,
+  "split_seed": 20261023,
+  "model_seed": 42,
+  "shuffle_seed": 43,
+  "epochs": 5,
+  "batch_size": 128,
+  "optimizer": "Adam",
+  "learning_rate": 0.001,
+  "adequacy_accuracy": 0.95,
+  "selection": "highest validation accuracy; earliest epoch wins ties",
+  "device": "cpu",
+  "dtype": "float32",
+  "threads": 1,
+  "deterministic_algorithms": true,
+  "num_workers": 0
+}
