@@ -14,6 +14,22 @@ from the unchanged model. Each worker also measures an unchanged baseline.
 
 ## Invocation
 
+For an editable record of a run, use the no-argument Bash script
+[`run_search.sh`](run_search.sh). It explicitly sets five visible GPUs, batch
+size 32, all 28 layers, all three MLP projections, the seven rank fractions,
+and the data/output paths. Edit those settings in the file before running it,
+then commit that file to record the command you used:
+
+```sh
+./science-dl/final-project/experiments/laser/run_search.sh
+```
+
+The script resolves the repository root from its own location, so it can also
+be invoked by absolute path from another working directory. It uses `uv run
+--locked` to prepare the project environment if needed. For an interrupted run,
+edit the command to add `--resume` while keeping the scientific settings and
+output path unchanged.
+
 Run from the repository root with the project-local uv environment and the
 cache/environment exports in [README.md](README.md#commands). For five GPUs:
 
