@@ -23,8 +23,15 @@ a starting benchmark, not a commitment to a factuality-only research direction.
 ## Scope
 
 - Use `Qwen/Qwen3-0.6B-Base`; record the exact checkpoint and tokenizer revisions.
-- Adapt the original LASER implementation rather than building a new training
-  framework. Preserve attribution and record any reused code and modifications.
+- Copy the full original LASER source tree into
+  `science-dl/final-project/vendor/laser/` as ordinary tracked files, including
+  its README, dependency declarations, scripts, and license. Do not cherry-pick
+  only the functions needed for Qwen. Exclude Git metadata (`.git`); do not create
+  a nested repository, submodule, or external-checkout dependency.
+- Record the upstream URL and exact commit in a provenance file alongside the
+  copied code. Preserve upstream attribution and license notices, then document
+  local modifications as the Qwen port is developed. Adapt this copied
+  implementation rather than building a new training framework.
 - Map Qwen's MLP projections (`gate_proj`, `up_proj`, and `down_proj`) explicitly.
   Apply one matrix intervention at a time; decide the layer/projection search
   scope and retained-rank candidates before the full evaluation.
@@ -38,6 +45,9 @@ a starting benchmark, not a commitment to a factuality-only research direction.
 
 ## Completion criteria
 
+- The full upstream source tree is present as ordinary files in the NYU
+  repository, with its license and recorded revision; a normal clone requires
+  no submodule initialization or separate LASER checkout.
 - A documented command reproduces the baseline, rank sweep, and selected result.
 - Sanity checks verify matrix targeting, numerical reconstruction, and that each
   candidate starts from the unchanged model rather than accumulating edits.
