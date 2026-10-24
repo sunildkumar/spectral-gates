@@ -16,9 +16,10 @@ uv run --locked ruff format --check spectral_gating.py tests
 ```
 
 Linux and Windows use the explicit official PyTorch CPU index; macOS uses PyPI.
-This keeps the initial environment and CI CPU-only. GPU dependencies can be
-agreed separately when integration requires them. Dependencies are managed by
-the project's `pyproject.toml` and `uv.lock`.
+The default `cpu` dependency group keeps this environment and CI CPU-only.
+The separate, mutually exclusive `laser` group supplies the validated CUDA
+runtime for the LASER runner; its script selects that group explicitly.
+Dependencies share the project's `pyproject.toml` and `uv.lock`.
 
 ## Construction and inspection
 

@@ -1,0 +1,33 @@
+{
+  "candidate_id": "layer27-down_proj-rho0.01",
+  "kind": "intervention",
+  "layer": 27,
+  "projection": "down_proj",
+  "fraction": 0.01,
+  "manifest_id": "59e05f3b6fa30ea18eb4b5815d916a049930af3e1ded1839636df4421a38f127",
+  "worker_id": "workers/attempt000/slot000",
+  "device_mask": "0",
+  "metrics": {
+    "examples": 8,
+    "accuracy": 0.125,
+    "prompt_plus_completion_accuracy_diagnostic": 0.125,
+    "answer_cross_entropy_token_mean": 8.558896635659039,
+    "answer_cross_entropy_example_mean": 8.558896635659039,
+    "multi_token_answers": 0,
+    "boundary_fallbacks": 0,
+    "generated_tokens": 80,
+    "seconds": 0.500673427246511
+  },
+  "peak_cuda_allocated_bytes": 2615017984,
+  "examples_file": "candidates/layer27-down_proj-rho0.01.jsonl",
+  "examples_sha256": "081dec8c2056af216c4edd2df5f0bdb90a223cedc2148c8bbecc56c9150c91f7",
+  "evaluation_and_publication_seconds": 0.545640978962183,
+  "retained_rank": 10,
+  "matrix": "model.layers.27.mlp.down_proj.weight",
+  "svd_seconds": 0.10108787938952446,
+  "svd_driver": "gesvd",
+  "reconstruction_relative_error": 6.325598860712489e-06,
+  "edit_seconds": 0.001389041543006897,
+  "integrity_seconds": 13.227278841659427,
+  "restoration_exact": true
+}

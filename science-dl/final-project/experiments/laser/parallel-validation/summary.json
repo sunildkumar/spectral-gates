@@ -1,0 +1,33 @@
+{
+  "manifest_id": "59e05f3b6fa30ea18eb4b5815d916a049930af3e1ded1839636df4421a38f127",
+  "expected_candidates": 3,
+  "completed_candidates": 3,
+  "full_calibration": false,
+  "test_evaluated": false,
+  "worker_baselines": [
+    {
+      "candidate_id": "baseline",
+      "kind": "baseline",
+      "manifest_id": "59e05f3b6fa30ea18eb4b5815d916a049930af3e1ded1839636df4421a38f127",
+      "worker_id": "workers/attempt000/slot000",
+      "device_mask": "0",
+      "metrics": {
+        "examples": 8,
+        "accuracy": 0.25,
+        "prompt_plus_completion_accuracy_diagnostic": 0.25,
+        "answer_cross_entropy_token_mean": 5.696908310055733,
+        "answer_cross_entropy_example_mean": 5.696908310055733,
+        "multi_token_answers": 0,
+        "boundary_fallbacks": 0,
+        "generated_tokens": 80,
+        "seconds": 0.5766749596223235
+      },
+      "peak_cuda_allocated_bytes": 2573070848,
+      "examples_file": "workers/attempt000/slot000/baseline.jsonl",
+      "examples_sha256": "06bfa2feedf3a7ec58d93bd16a3b5dc834c784158c38832782c5188792a794d9",
+      "evaluation_and_publication_seconds": 0.5838650586083531
+    }
+  ],
+  "worker_baseline_accuracy_agreement": true,
+  "selected_candidate_id": "layer27-gate_proj-rho0.01"
+}

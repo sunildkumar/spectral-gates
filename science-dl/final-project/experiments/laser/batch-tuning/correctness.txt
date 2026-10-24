@@ -1,0 +1,21 @@
+test_batched_eos_padding_is_excluded (test_laser_qwen.LaserChecks.test_batched_eos_padding_is_excluded) ... ok
+test_batched_padding_masks (test_laser_qwen.LaserChecks.test_batched_padding_masks) ... ok
+test_batched_qwen_matches_single_with_variable_lengths_and_partial_batch (test_laser_qwen.LaserChecks.test_batched_qwen_matches_single_with_variable_lengths_and_partial_batch) ... ok
+test_causal_answer_loss_excludes_prompt_tokens (test_laser_qwen.LaserChecks.test_causal_answer_loss_excludes_prompt_tokens) ... ok
+test_completion_and_diagnostic_are_distinct (test_laser_qwen.LaserChecks.test_completion_and_diagnostic_are_distinct) ... ok
+test_evaluator_primary_and_diagnostic_outputs (test_laser_qwen.LaserChecks.test_evaluator_primary_and_diagnostic_outputs) ... ok
+test_invalid_matrix_and_rank (test_laser_qwen.LaserChecks.test_invalid_matrix_and_rank) ... ok
+test_multitoken_answer_and_boundary_fallback (test_laser_qwen.LaserChecks.test_multitoken_answer_and_boundary_fallback) ... ok
+test_preprocessing_and_literal_split (test_laser_qwen.LaserChecks.test_preprocessing_and_literal_split) ... ok
+test_restoration_after_exception (test_laser_qwen.LaserChecks.test_restoration_after_exception) ... ok
+test_targeting_rectangular_reconstruction_and_restoration (test_laser_qwen.LaserChecks.test_targeting_rectangular_reconstruction_and_restoration) ... ok
+test_vendored_original_file_hashes (test_laser_qwen.LaserChecks.test_vendored_original_file_hashes) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.499s
+
+OK
+Fetching Counterfact data from https://rome.baulab.info/data/dsets/counterfact.json
+Dataset fetched in 0.000 seconds.
+The original dataset has 6 many datapoints.
+After processing, the new dataset has 18 many datapoints.

@@ -1,0 +1,33 @@
+{
+  "candidate_id": "layer27-gate_proj-rho0.01",
+  "kind": "intervention",
+  "layer": 27,
+  "projection": "gate_proj",
+  "fraction": 0.01,
+  "manifest_id": "59e05f3b6fa30ea18eb4b5815d916a049930af3e1ded1839636df4421a38f127",
+  "worker_id": "workers/attempt000/slot000",
+  "device_mask": "0",
+  "metrics": {
+    "examples": 8,
+    "accuracy": 0.375,
+    "prompt_plus_completion_accuracy_diagnostic": 0.375,
+    "answer_cross_entropy_token_mean": 6.139232653193176,
+    "answer_cross_entropy_example_mean": 6.139232653193176,
+    "multi_token_answers": 0,
+    "boundary_fallbacks": 0,
+    "generated_tokens": 80,
+    "seconds": 0.4904713463038206
+  },
+  "peak_cuda_allocated_bytes": 2615017984,
+  "examples_file": "candidates/layer27-gate_proj-rho0.01.jsonl",
+  "examples_sha256": "b72c99d9bc3841e0a4cfc8351bf303299d6cb79d9cca8e59b56a8b0b75045e62",
+  "evaluation_and_publication_seconds": 0.505612906999886,
+  "retained_rank": 10,
+  "matrix": "model.layers.27.mlp.gate_proj.weight",
+  "svd_seconds": 0.15595020540058613,
+  "svd_driver": "gesvd",
+  "reconstruction_relative_error": 5.4386914598580915e-06,
+  "edit_seconds": 0.0016214624047279358,
+  "integrity_seconds": 13.709767828695476,
+  "restoration_exact": true
+}

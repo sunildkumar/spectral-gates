@@ -1,0 +1,18 @@
+{
+  "source_output_directory": ".build/laser/review-fixes-launcher",
+  "state": "complete",
+  "manifest_id": "f2a68c2d1ed77ad32b1e3194caa610198d514d7fc2230c7ce1e78cfde146cfb3",
+  "batch_size": 128,
+  "calibration_examples": 4608,
+  "full_calibration": false,
+  "completed_candidates": 3,
+  "projections": [
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "all_restoration_exact": true,
+  "all_rows_checksums_verified": true,
+  "peak_allocated_bytes": 15853062656,
+  "test_evaluated": false
+}

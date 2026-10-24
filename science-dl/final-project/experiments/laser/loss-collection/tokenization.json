@@ -1,0 +1,16 @@
+{
+  "examples": 13151,
+  "repeats": 3,
+  "seconds": [
+    1.8946246849372983,
+    1.8402785016223788,
+    1.7944764094427228
+  ],
+  "median_seconds": 1.8402785016223788,
+  "encoded_sha256": "5a8ac826b3442ec1ecb27a5f386bf195c8bca0861466ef6d26bab3b73f542bb3",
+  "prompt_tokens": 208797,
+  "answer_tokens": 13304,
+  "boundary_fallbacks": 0,
+  "hypothetical_588_candidate_retokenization_seconds": 1082.0837589539587,
+  "scope": "First 20% calibration only; exact per-example encode and round-trip routine; excludes loading, padding, GPU work and hashing."
+}

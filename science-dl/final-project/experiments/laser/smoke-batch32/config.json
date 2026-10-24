@@ -1,0 +1,53 @@
+{
+  "mode": "smoke",
+  "model": "Qwen/Qwen3-0.6B-Base",
+  "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+  "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+  "upstream_commit": "d391375b0e49f9ed0133bed38f36570c2d1d2043",
+  "seed": 0,
+  "dtype": "float32",
+  "svd_dtype": "float32",
+  "svd": "torch.linalg.svd, full_matrices=False; reused across ranks",
+  "cuda_svd_driver": "gesvd",
+  "tf32": false,
+  "deterministic_algorithms": true,
+  "physical_gpu": 0,
+  "device": "NVIDIA GeForce RTX 4090",
+  "gpu_memory_bytes": 25282281472,
+  "driver_version": "560.35.05",
+  "python": "3.13.1",
+  "cuda_runtime": "12.6",
+  "software": {
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.6",
+    "tokenizers": "0.22.2",
+    "huggingface-hub": "0.36.2",
+    "numpy": "2.5.4"
+  },
+  "ranks": [
+    0.9,
+    0.8,
+    0.6,
+    0.2,
+    0.1,
+    0.05,
+    0.01
+  ],
+  "projections": [
+    "gate_proj",
+    "down_proj"
+  ],
+  "generation": {
+    "do_sample": false,
+    "max_new_tokens": 10,
+    "min_new_tokens": 1
+  },
+  "selection_rule": "max completion accuracy; min token-mean answer CE; stable candidate order",
+  "data_sha256": "d017056125178a13728594e66a801357a8db9ed7973a7425554bb4271de9fc6f",
+  "smoke_examples": 32,
+  "batch_size": 32,
+  "test_evaluated": false,
+  "num_hidden_layers": 28,
+  "hidden_size": 1024,
+  "intermediate_size": 3072
+}

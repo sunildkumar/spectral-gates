@@ -1,0 +1,47 @@
+{
+  "environment": "science-dl/final-project/.venv-laser",
+  "software": {
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.6",
+    "tokenizers": "0.22.2",
+    "huggingface-hub": "0.36.2",
+    "numpy": "2.5.4"
+  },
+  "versions_match_validated_runtime": true,
+  "cuda_allocator_config": "expandable_segments:True",
+  "calibration_indices": [
+    4352,
+    4608
+  ],
+  "batch_size": 128,
+  "baseline": {
+    "examples": 256,
+    "accuracy": 0.1640625,
+    "prompt_plus_completion_accuracy_diagnostic": 0.20703125,
+    "answer_cross_entropy_token_mean": 6.2153709742972865,
+    "answer_cross_entropy_example_mean": 6.242626007471699,
+    "multi_token_answers": 6,
+    "boundary_fallbacks": 0,
+    "generated_tokens": 2529,
+    "seconds": 3.807804921641946
+  },
+  "intervention": {
+    "examples": 256,
+    "accuracy": 0.13671875,
+    "prompt_plus_completion_accuracy_diagnostic": 0.1953125,
+    "answer_cross_entropy_token_mean": 6.5583208613382045,
+    "answer_cross_entropy_example_mean": 6.588581388408784,
+    "multi_token_answers": 6,
+    "boundary_fallbacks": 0,
+    "generated_tokens": 2527,
+    "seconds": 3.3555118422955275
+  },
+  "all_rows_and_losses_exact": true,
+  "restoration_exact": true,
+  "peak_allocated_bytes": 15852538368,
+  "peak_reserved_bytes": 16074670080,
+  "test_evaluated": false,
+  "baseline_rows_sha256": "1f1c33b2218bc68ce1fbe7988d590d5856b9ed0beb79df7de3a53832f9036579",
+  "intervention_rows_sha256": "b64fbe13d8c5de6dd4ce428dfc3e48e7d6e158c3184f3318a346e7724d3cada2",
+  "evaluator_source_sha256": "bb3d99919bd322a6e39553708c73561507a09e38b14462a71acaf959ea40dc1f"
+}

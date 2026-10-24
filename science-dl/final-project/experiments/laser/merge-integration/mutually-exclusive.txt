@@ -1,0 +1,3 @@
+Would use project environment at: .build/final-project-cpu
+Resolved 85 packages in 1ms
+error: Groups `cpu` and `laser` are incompatible with the conflicts: {`final-project:cpu`, `final-project:laser`}

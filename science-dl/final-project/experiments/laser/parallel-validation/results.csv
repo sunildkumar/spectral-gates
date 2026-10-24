@@ -1,0 +1,5 @@
+candidate_id,kind,layer,projection,fraction,retained_rank,accuracy,answer_cross_entropy_token_mean,prompt_plus_completion_accuracy_diagnostic,examples,seconds,worker_id,device_mask
+baseline,baseline,,,,,0.25,5.696908310055733,0.25,8,0.5766749596223235,workers/attempt000/slot000,0
+layer27-gate_proj-rho0.01,intervention,27,gate_proj,0.01,10,0.375,6.139232653193176,0.375,8,0.4904713463038206,workers/attempt000/slot000,0
+layer27-up_proj-rho0.01,intervention,27,up_proj,0.01,10,0.375,6.945092635694891,0.375,8,0.49366267677396536,workers/attempt000/slot000,0
+layer27-down_proj-rho0.01,intervention,27,down_proj,0.01,10,0.125,8.558896635659039,0.125,8,0.500673427246511,workers/attempt000/slot000,0

@@ -1,18 +1,34 @@
 [project]
 name = "final-project"
 version = "0.1.0"
-description = "Add your description here"
+description = "Frozen-model spectral interventions for the SDL final project"
 readme = "README.md"
 requires-python = ">=3.13"
-dependencies = ["torch>=2.9,<3", "wandb>=0.23,<1"]
+dependencies = [
+    "transformers>=4.51,<5",
+    "matplotlib>=3.10,<4",
+    "wandb>=0.23,<1",
+]
 
 [dependency-groups]
+cpu = ["torch>=2.9,<3"]
+laser = ["torch==2.8.0"]
 dev = ["pytest>=8,<10", "ruff>=0.14,<1"]
+
+[tool.uv]
+default-groups = ["cpu", "dev"]
+conflicts = [[{ group = "cpu" }, { group = "laser" }]]
 
 [tool.uv.sources]
 torch = [
-  { index = "pytorch-cpu", marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
+  { index = "pytorch-cpu", group = "cpu", marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
+  { index = "pytorch-cu126", group = "laser", marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
 ]
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
 
 [[tool.uv.index]]
 name = "pytorch-cpu"

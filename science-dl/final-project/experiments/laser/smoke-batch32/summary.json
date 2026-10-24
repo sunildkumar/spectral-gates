@@ -1,0 +1,61 @@
+{
+  "baseline": {
+    "examples": 32,
+    "accuracy": 0.3125,
+    "prompt_plus_completion_accuracy_diagnostic": 0.375,
+    "answer_cross_entropy_token_mean": 5.990718452259898,
+    "answer_cross_entropy_example_mean": 5.990718452259898,
+    "multi_token_answers": 0,
+    "boundary_fallbacks": 0,
+    "generated_tokens": 320,
+    "seconds": 0.5940414918586612
+  },
+  "candidates": [
+    {
+      "layer": 27,
+      "projection": "gate_proj",
+      "fraction": 0.01,
+      "kind": "intervention",
+      "retained_rank": 10,
+      "metrics": {
+        "examples": 32,
+        "accuracy": 0.34375,
+        "prompt_plus_completion_accuracy_diagnostic": 0.46875,
+        "answer_cross_entropy_token_mean": 6.616801479249261,
+        "answer_cross_entropy_example_mean": 6.616801479249261,
+        "multi_token_answers": 0,
+        "boundary_fallbacks": 0,
+        "generated_tokens": 320,
+        "seconds": 0.5060178060084581
+      },
+      "edit_seconds": 0.0013390928506851196,
+      "integrity_seconds": 13.157168832607567,
+      "matrix": "model.layers.27.mlp.gate_proj.weight"
+    }
+  ],
+  "checks": [
+    {
+      "matrix": "model.layers.27.mlp.gate_proj.weight",
+      "reconstruction_relative_error": 5.4386914598580915e-06,
+      "svd_seconds": 0.15646484214812517,
+      "driver": "gesvd",
+      "shape": [
+        3072,
+        1024
+      ]
+    }
+  ],
+  "model_load_seconds": 2.95493103004992,
+  "peak_cuda_allocated_bytes": 3322199040,
+  "restoration_exact": true,
+  "all_parameters_frozen": true,
+  "test_evaluated": false,
+  "sweep_estimate": {
+    "candidates": 392,
+    "calibration_examples": 13151,
+    "evaluation_hours": 22.71207625913011,
+    "svd_hours": 0.0024338975445263914,
+    "editing_and_integrity_hours": 1.4328153074387875,
+    "caveat": "Linear extrapolation from first calibration examples and one late-layer intervention; not a budget guarantee. Excludes startup, preflight, summary IO, and final test."
+  }
+}

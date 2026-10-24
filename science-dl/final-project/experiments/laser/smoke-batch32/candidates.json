@@ -1,0 +1,23 @@
+[
+  {
+    "layer": 27,
+    "projection": "gate_proj",
+    "fraction": 0.01,
+    "kind": "intervention",
+    "retained_rank": 10,
+    "metrics": {
+      "examples": 32,
+      "accuracy": 0.34375,
+      "prompt_plus_completion_accuracy_diagnostic": 0.46875,
+      "answer_cross_entropy_token_mean": 6.616801479249261,
+      "answer_cross_entropy_example_mean": 6.616801479249261,
+      "multi_token_answers": 0,
+      "boundary_fallbacks": 0,
+      "generated_tokens": 320,
+      "seconds": 0.5060178060084581
+    },
+    "edit_seconds": 0.0013390928506851196,
+    "integrity_seconds": 13.157168832607567,
+    "matrix": "model.layers.27.mlp.gate_proj.weight"
+  }
+]

@@ -5,7 +5,7 @@ Keep the initial scope small; add later experiments after reviewing the first re
 
 | Ticket | Status | Purpose |
 | --- | --- | --- |
-| [001: LASER on Qwen3-0.6B Base](001-laser-qwen-counterfact.md) | Draft | Port LASER and evaluate single-matrix rank reductions on CounterFact. |
+| [001: LASER on Qwen3-0.6B Base](001-laser-qwen-counterfact.md) | Validated; search pending | Port LASER and evaluate single-matrix rank reductions on CounterFact. |
 | [002: Spectral-gating modules](002-spectral-gating-modules.md) | Implemented | Implement both gate formulations as reusable PyTorch linear modules. |
 | [003: Isolated correctness checks](003-spectral-gating-correctness.md) | Implemented | Verify reconstruction, gradients, constraints, and parameter freezing. |
 | [004: MNIST reference MLP](004-mnist-reference-mlp.md) | Implemented | Train and save a small reproducible reference network. |
@@ -27,3 +27,5 @@ Implementation status does not imply completed research experiments. Ticket 002
 adds module smoke checks; no model training or evaluation was run for that ticket.
 Ticket 004 has a completed reference training run; see its linked report for
 settings, validation results, and the W&B runs.
+Ticket 001 has [validated calibration and memory checks](../experiments/laser/review-fixes/REPORT.md);
+its full rank search and held-out evaluation remain unrun.

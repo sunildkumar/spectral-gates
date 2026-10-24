@@ -28,6 +28,29 @@ not an approved experimental plan.
 
 Agent instructions are in [AGENTS.md](AGENTS.md).
 
+## Python environments
+
+The shared uv lockfile contains two mutually exclusive PyTorch groups. Ordinary
+`uv sync --locked` / `uv run --locked ...` use the default `cpu` and `dev` groups,
+preserving the spectral-gating, MNIST, and CI workflows. Linux/Windows CPU builds
+come from the official PyTorch CPU index; macOS uses PyPI.
+
+The default environment is `.venv`. LASER has its own `.venv-laser`, selected
+with `UV_PROJECT_ENVIRONMENT` and `--no-default-groups --group laser`, containing
+the validated PyTorch 2.8.0+cu126 runtime. The no-argument search script selects
+both automatically; the [LASER commands](experiments/laser/README.md#commands)
+show the equivalent invocation. Add `--group dev` when running pytest or Ruff
+in the LASER environment. Both environments are ignored by Git and share the
+lockfile; project commands and search commands do not replace each other's
+PyTorch installation. Do not select both PyTorch groups in one environment.
+
+The [LASER baseline protocol and commands](experiments/laser/README.md) record
+the agreed Qwen port, original ordered 20%/80% split, and smoke-test checkpoint.
+The full sweep remains pending owner review of the smoke test.
+The [parallel search runner](experiments/laser/PARALLEL.md) distributes the
+588-candidate MLP grid across the GPUs visible at invocation and supports resuming
+completed candidates with a different device count.
+
 The [LASER paper archive](papers/laser/README.md) contains the original versioned
 PDF and a page-marked text extraction for agent reading and search.
 

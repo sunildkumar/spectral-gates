@@ -1,0 +1,10 @@
+{"baseline": {"examples": 32, "accuracy": 0.3125, "prompt_plus_completion_accuracy_diagnostic": 0.375, "answer_cross_entropy_token_mean": 5.990717535838485, "answer_cross_entropy_example_mean": 5.990717535838485, "multi_token_answers": 0, "boundary_fallbacks": 0, "generated_tokens": 320, "seconds": 14.290788032114506}}
+Traceback (most recent call last):
+  File "/millcreek/home/sunil/.codex/worktrees/7f40/nyu/science-dl/final-project/vendor/laser/src/intervention_qwen3_counterfact.py", line 308, in <module>
+    main()
+    ~~~~^^
+  File "/millcreek/home/sunil/.codex/worktrees/7f40/nyu/science-dl/final-project/vendor/laser/src/intervention_qwen3_counterfact.py", line 256, in main
+    adapter = Qwen3SVD(model, *key)
+  File "/millcreek/home/sunil/.codex/worktrees/7f40/nyu/science-dl/final-project/vendor/laser/src/laser/qwen3_laser.py", line 43, in __init__
+    raise RuntimeError(f"SVD reconstruction error too high: {self.relative_error}")
+RuntimeError: SVD reconstruction error too high: 0.0003024637699127197

@@ -1,0 +1,5 @@
+{
+  "environment": "science-dl/final-project/.venv",
+  "torch": "2.14.1+cpu",
+  "cuda_build": null
+}
