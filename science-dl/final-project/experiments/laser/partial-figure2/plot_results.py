@@ -12,6 +12,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.lines import Line2D
+from matplotlib.ticker import FormatStrFormatter, MaxNLocator
 
 HERE = Path(__file__).resolve().parent
 PROJECTIONS = ("gate_proj", "up_proj", "down_proj")
@@ -87,6 +88,36 @@ def render(output):
         ("accuracy", "Completion accuracy (%; higher is better)", "accuracy", 100),
     ]
     for metric, ylabel, filename, scale in metrics:
+        baseline = metadata["baseline_metrics"][metric] * scale
+        # Asinh is approximately linear near baseline and compresses the tails.
+        # Preserve original metric units and include every observation in the limits.
+        width = 0.1 if filename == "loss" else 0.5
+
+        def forward(values, baseline=baseline, width=width):
+            return np.arcsinh((np.asarray(values) - baseline) / width)
+
+        def inverse(values, baseline=baseline, width=width):
+            return baseline + width * np.sinh(values)
+
+        observed_values = [float(row[metric]) * scale for row in rows] + [baseline]
+        lower, upper = min(observed_values), max(observed_values)
+        transformed = forward(np.array([lower, upper]))
+        padding = max(float(transformed[1] - transformed[0]) * 0.04, 0.1)
+        limits = inverse(transformed + np.array([-padding, padding]))
+        step = 0.1 if filename == "loss" else 1
+        fine_lower = lower if filename == "loss" else baseline - step
+        fine_upper = baseline + step if filename == "loss" else upper
+        ticks = list(
+            np.arange(
+                np.floor(fine_lower / step) * step,
+                np.ceil(fine_upper / step) * step + step / 2,
+                step,
+            )
+        )
+        for tick in MaxNLocator(nbins=6).tick_values(lower, upper):
+            if all(abs(float(forward(tick) - forward(other))) > 0.55 for other in ticks):
+                ticks.append(tick)
+        ticks = sorted(tick for tick in ticks if limits[0] <= tick <= limits[1])
         fig, axes = plt.subplots(1, 3, figsize=(13.8, 4.7), sharex=True, sharey=True)
         for ax, projection in zip(axes, PROJECTIONS):
             subset = [r for r in rows if r["projection"] == projection]
@@ -121,6 +152,10 @@ def render(output):
                 xlim=(layers[0] - 0.5, layers[-1] + 0.5),
                 xticks=[0, 5, 10, 15, 20, 25, 27],
             )
+            ax.set_yscale("function", functions=(forward, inverse))
+            ax.set_ylim(*limits)
+            ax.set_yticks(ticks)
+            ax.yaxis.set_major_formatter(FormatStrFormatter("%.1f"))
             ax.grid(axis="y", alpha=0.2)
         axes[0].set_ylabel(ylabel)
         handles = [
@@ -147,7 +182,8 @@ def render(output):
             0.012,
             f"{metadata['calibration_examples']:,} calibration prompts · "
             "Gray bands: no completed candidates · Missing rank settings omitted · "
-            "Partial snapshot; test untouched",
+            "Partial snapshot; test untouched\n"
+            "Nonlinear asinh y-axis: expanded near baseline; all completed points retained",
             ha="center",
             fontsize=9,
             color="#4b5563",

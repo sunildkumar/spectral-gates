@@ -14,7 +14,13 @@ The dashed line is the unchanged model; colors show **rank removed**, so
 `rho=0.01` means 99% removed. Gray bands mark layers with no completed
 candidates in that projection. Missing individual rank settings are omitted,
 and curves never bridge unfinished layers. Shared vertical scales allow
-comparison across panels.
+comparison across panels. Both plots use a baseline-centered **asinh y-scale**:
+approximately linear close to baseline, with large deviations compressed.
+The transition widths are 0.1 nats for loss and 0.5 percentage points for
+accuracy. Axis labels retain the original metric values; all completed points
+remain within the displayed limits. No observations are clipped or filtered.
+This expands small improvements without letting large regressions dominate
+the vertical range. The nonlinear scale is labeled on each figure.
 
 This adapts the organization of LASER's Figure 2 (archived paper, PDF page 5),
 which plots GPT-J/CounterFact loss by layer, matrix type, and reduction.
