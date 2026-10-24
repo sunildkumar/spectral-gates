@@ -96,8 +96,21 @@ def synchronize(device):
         torch.cuda.synchronize(device)
 
 
+def padded_inputs(sequences, pad_id, device, *, left):
+    """Left padding for decoder generation; right padding for answer loss."""
+    width = max(map(len, sequences))
+    ids, masks = [], []
+    for sequence in sequences:
+        padding = width - len(sequence)
+        ids.append(([pad_id] * padding + sequence) if left else (sequence + [pad_id] * padding))
+        masks.append(([0] * padding + [1] * len(sequence)) if left else ([1] * len(sequence) + [0] * padding))
+    return torch.tensor(ids, device=device), torch.tensor(masks, device=device)
+
+
 @torch.inference_mode()
-def evaluate(model, tokenizer, examples, output):
+def evaluate(model, tokenizer, examples, output, batch_size=1):
+    if batch_size < 1:
+        raise ValueError("Batch size must be positive")
     device = next(model.parameters()).device
     config = GenerationConfig(do_sample=False, max_new_tokens=10, min_new_tokens=1,
                               eos_token_id=tokenizer.eos_token_id,
@@ -106,25 +119,37 @@ def evaluate(model, tokenizer, examples, output):
     started = time.perf_counter()
     rows = []
     with Path(output).open("w") as stream:
-        for example in examples:
-            prompt, target, mode = answer_tokens(tokenizer, example["question"], example["answer"])
-            inputs = torch.tensor([prompt], device=device)
-            generated = model.generate(input_ids=inputs, attention_mask=torch.ones_like(inputs),
+        for start in range(0, len(examples), batch_size):
+            batch = examples[start:start + batch_size]
+            encoded = [answer_tokens(tokenizer, ex["question"], ex["answer"]) for ex in batch]
+            inputs, mask = padded_inputs([p for p, _, _ in encoded], tokenizer.eos_token_id,
+                                         device, left=True)
+            generated = model.generate(input_ids=inputs, attention_mask=mask,
                                        generation_config=config)
-            completion = tokenizer.decode(generated[0, len(prompt):], skip_special_tokens=True,
-                                          clean_up_tokenization_spaces=False)
-            full_text = tokenizer.decode(generated[0], skip_special_tokens=True,
-                                         clean_up_tokenization_spaces=False)
-            joint = torch.tensor([prompt + target], device=device)
-            nll = float(answer_nll(model(joint).logits, joint, len(prompt)))
-            row = dict(example, completion=completion,
-                       correct=matches(completion, example["answer"]),
-                       prompt_plus_completion_correct=matches(full_text, example["answer"]),
-                       answer_nll=nll, answer_tokens=len(target),
-                       answer_mean_nll=nll / len(target), boundary_encoding=mode,
-                       generated_tokens=int(generated.shape[1] - len(prompt)))
-            stream.write(json.dumps(row, allow_nan=False) + "\n")
-            rows.append(row)
+            continuations = generated[:, inputs.shape[1]:].tolist()
+            joint, joint_mask = padded_inputs([p + t for p, t, _ in encoded],
+                                              tokenizer.eos_token_id, device, left=False)
+            logits = model(joint, attention_mask=joint_mask).logits
+            for index, (example, (prompt, target, mode), continuation) in enumerate(zip(batch, encoded, continuations)):
+                # Finished rows receive padding until the longest generation ends.
+                # Count only tokens through the row's first EOS, matching batch size 1.
+                if tokenizer.eos_token_id in continuation:
+                    continuation = continuation[:continuation.index(tokenizer.eos_token_id) + 1]
+                completion = tokenizer.decode(continuation, skip_special_tokens=True,
+                                              clean_up_tokenization_spaces=False)
+                full_text = tokenizer.decode(prompt + continuation, skip_special_tokens=True,
+                                             clean_up_tokenization_spaces=False)
+                length = len(prompt) + len(target)
+                nll = float(answer_nll(logits[index:index + 1, :length],
+                                       joint[index:index + 1, :length], len(prompt)))
+                row = dict(example, completion=completion,
+                           correct=matches(completion, example["answer"]),
+                           prompt_plus_completion_correct=matches(full_text, example["answer"]),
+                           answer_nll=nll, answer_tokens=len(target),
+                           answer_mean_nll=nll / len(target), boundary_encoding=mode,
+                           generated_tokens=len(continuation))
+                stream.write(json.dumps(row, allow_nan=False) + "\n")
+                rows.append(row)
     synchronize(device)
     n = len(rows)
     return {"examples": n, "accuracy": sum(x["correct"] for x in rows) / n,
@@ -166,6 +191,7 @@ def main():
     parser.add_argument("--output", type=Path, required=True, help="New result directory; never overwritten")
     parser.add_argument("--revision", help="Immutable HF model/tokenizer commit; resolved once if omitted")
     parser.add_argument("--smoke-examples", type=int, default=32)
+    parser.add_argument("--batch-size", type=int, default=1)
     parser.add_argument("--selection", type=Path, help="sweep/selection.json, required for test mode")
     args = parser.parse_args()
     if os.environ.get("CUDA_VISIBLE_DEVICES") != "0":
@@ -174,6 +200,8 @@ def main():
         parser.error("Exactly one visible CUDA GPU is required")
     if args.smoke_examples < 1:
         parser.error("Smoke example count must be positive")
+    if args.batch_size < 1:
+        parser.error("Batch size must be positive")
     if args.mode == "test" and not args.selection:
         parser.error("Test mode requires --selection from a completed sweep")
     if args.mode != "test" and args.selection:
@@ -214,6 +242,7 @@ def main():
               "generation": {"do_sample": False, "max_new_tokens": 10, "min_new_tokens": 1},
               "selection_rule": "max completion accuracy; min token-mean answer CE; stable candidate order",
               "data_sha256": manifest["sha256"], "smoke_examples": args.smoke_examples,
+              "batch_size": args.batch_size,
               "test_evaluated": args.mode == "test"}
     write_json(args.output / "config.json", config)
     started = time.perf_counter()
@@ -238,7 +267,7 @@ def main():
     with torch.inference_mode():
         model(torch.tensor([[tokenizer.eos_token_id]], device="cuda:0"))
     torch.cuda.reset_peak_memory_stats()
-    baseline = evaluate(model, tokenizer, chosen_examples, args.output / "baseline.jsonl")
+    baseline = evaluate(model, tokenizer, chosen_examples, args.output / "baseline.jsonl", args.batch_size)
     print(json.dumps({"baseline": baseline}), flush=True)
     results, checks = [], []
     if args.mode == "test":
@@ -270,7 +299,7 @@ def main():
             if changed != [adapter.name]:
                 raise RuntimeError(f"Expected exactly one changed matrix: {changed}")
             integrity_seconds = time.perf_counter() - integrity_started
-            metrics = evaluate(model, tokenizer, chosen_examples, args.output / f"{label}.jsonl")
+            metrics = evaluate(model, tokenizer, chosen_examples, args.output / f"{label}.jsonl", args.batch_size)
         integrity_started = time.perf_counter()
         if fingerprints(model) != original_hashes:
             raise RuntimeError("Model not exactly restored after candidate")

@@ -1,0 +1,27 @@
+{
+  "reference_batch_size": 1,
+  "batch_size": 32,
+  "absolute_nll_tolerance": 2e-05,
+  "relative_nll_tolerance": 1e-05,
+  "comparisons": [
+    {
+      "configuration": "baseline",
+      "examples": 32,
+      "all_completions_and_discrete_fields_equal": true,
+      "max_answer_loss_absolute_difference": 2.574920654296875e-05
+    },
+    {
+      "configuration": "layer27-gate_proj-rho0.01",
+      "examples": 32,
+      "all_completions_and_discrete_fields_equal": true,
+      "max_answer_loss_absolute_difference": 2.3365020751953125e-05
+    }
+  ],
+  "configuration_and_split_unchanged": true,
+  "baseline_evaluation_speedup": 23.861676373759078,
+  "intervention_evaluation_speedup": 27.447422812096846,
+  "reference_sweep_hours": 624.5745943542076,
+  "batched_sweep_hours": 24.147325464113425,
+  "estimated_sweep_speedup": 25.865166528790937,
+  "peak_cuda_allocated_gib": 3.094038963317871
+}

@@ -17,7 +17,7 @@ import torch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "vendor/laser/src"))
 from intervention_qwen3_counterfact import (  # noqa: E402
-    answer_nll, answer_tokens, evaluate, matches, preprocess, split_manifest,
+    answer_nll, answer_tokens, evaluate, matches, padded_inputs, preprocess, split_manifest,
 )
 from laser.qwen3_laser import Qwen3SVD  # noqa: E402
 
@@ -45,7 +45,7 @@ class CharacterTokenizer:
         return [ord(c) for c in text]
 
     def decode(self, ids, **kwargs):
-        return "".join(chr(i) for i in ids)
+        return "".join(chr(i) for i in ids if not (kwargs.get("skip_special_tokens") and i == 0))
 
 
 class BoundaryTokenizer(CharacterTokenizer):
@@ -118,7 +118,7 @@ class LaserChecks(unittest.TestCase):
                 self.generation_config_used = kwargs["generation_config"]
                 return torch.cat([input_ids, torch.tensor([[ord("b")]])], dim=1)
 
-            def forward(self, ids):
+            def forward(self, ids, attention_mask=None):
                 return SimpleNamespace(logits=torch.zeros(1, ids.shape[1], 128))
 
         model = ToyModel()
@@ -133,6 +133,59 @@ class LaserChecks(unittest.TestCase):
         self.assertAlmostEqual(metrics["answer_cross_entropy_token_mean"], float(torch.log(torch.tensor(128.))), places=5)
         self.assertFalse(model.generation_config_used.do_sample)
         self.assertEqual(model.generation_config_used.max_new_tokens, 10)
+
+    def test_batched_padding_masks(self):
+        for left, expected_ids, expected_mask in [
+            (True, [[0, 0, 7], [8, 9, 10]], [[0, 0, 1], [1, 1, 1]]),
+            (False, [[7, 0, 0], [8, 9, 10]], [[1, 0, 0], [1, 1, 1]]),
+        ]:
+            ids, mask = padded_inputs([[7], [8, 9, 10]], 0, torch.device("cpu"), left=left)
+            self.assertEqual(ids.tolist(), expected_ids)
+            self.assertEqual(mask.tolist(), expected_mask)
+
+    def test_batched_qwen_matches_single_with_variable_lengths_and_partial_batch(self):
+        from transformers import Qwen3Config, Qwen3ForCausalLM
+
+        config = Qwen3Config(vocab_size=128, hidden_size=16, intermediate_size=32,
+                            num_hidden_layers=1, num_attention_heads=4, num_key_value_heads=2,
+                            head_dim=4, eos_token_id=0, pad_token_id=0, attention_dropout=0.)
+        config._attn_implementation = "eager"
+        model = Qwen3ForCausalLM(config).eval().requires_grad_(False)
+        examples = [{"question": q, "answer": a, "example_id": str(i)} for i, (q, a) in
+                    enumerate([("q", " aa"), ("longer question", " b"), ("short", " ccc")])]
+        with tempfile.TemporaryDirectory() as directory:
+            single = Path(directory) / "single.jsonl"
+            batched = Path(directory) / "batched.jsonl"
+            evaluate(model, CharacterTokenizer(), examples, single, batch_size=1)
+            evaluate(model, CharacterTokenizer(), examples, batched, batch_size=2)
+            for original, actual in zip(map(json.loads, single.read_text().splitlines()),
+                                        map(json.loads, batched.read_text().splitlines())):
+                for key in ("completion", "correct", "prompt_plus_completion_correct", "example_id",
+                            "generated_tokens", "answer_tokens", "boundary_encoding"):
+                    self.assertEqual(original[key], actual[key], key)
+                self.assertAlmostEqual(original["answer_nll"], actual["answer_nll"], places=5)
+
+    def test_batched_eos_padding_is_excluded(self):
+        class FinishedRows(torch.nn.Module):
+            def __init__(self):
+                super().__init__()
+                self.weight = torch.nn.Parameter(torch.zeros(1), requires_grad=False)
+
+            def generate(self, input_ids, **kwargs):
+                suffixes = [[ord("b"), 0, 0], [ord("b"), ord("b"), 0]]
+                return torch.cat([input_ids, torch.tensor(suffixes)], dim=1)
+
+            def forward(self, ids, attention_mask=None):
+                return SimpleNamespace(logits=torch.zeros(ids.shape[0], ids.shape[1], 128))
+
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "rows.jsonl"
+            evaluate(FinishedRows(), CharacterTokenizer(),
+                     [{"question": "a", "answer": " b"}, {"question": "long", "answer": " bb"}],
+                     path, batch_size=2)
+            rows = list(map(json.loads, path.read_text().splitlines()))
+        self.assertEqual([x["generated_tokens"] for x in rows], [2, 3])
+        self.assertEqual([x["completion"] for x in rows], ["b", "bb"])
 
     def test_targeting_rectangular_reconstruction_and_restoration(self):
         for projection in Qwen3SVD.PROJECTIONS:

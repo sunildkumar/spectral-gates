@@ -4,6 +4,67 @@ The bounded smoke test passed on physical GPU 0, a 24 GB RTX 4090. Stop here for
 owner review. No full sweep, selected configuration, learned gates, or test-set
 evaluation has been run. Ticket 001 is not complete.
 
+## Current checkpoint: batched FP32
+
+The owner authorized one performance change: batching, followed by the same smoke
+test and an updated estimate. Batch size 32 now evaluates the same first 32
+calibration prompts on both configurations. FP32 execution/SVD, eager attention,
+TF32-disabled settings, checkpoint revision, hardware, software versions, split,
+generation limit, scoring, intervention, and whole-model integrity checks remain
+unchanged. No tokenization cache, reduced precision, faster attention backend,
+generation-score reuse, or search reduction was introduced.
+
+Generation uses left padding and an explicit attention mask. Answer-loss forwards
+use right padding; each row's loss excludes prompt and padding tokens. Padding
+after an early EOS is excluded from that row's generated-token count. Output order
+remains the original dataset order. `--batch-size` defaults to 1 for compatibility;
+the measured run explicitly passed `--batch-size 32`.
+
+| Measurement | Batch size 1 reference | Batch size 32 |
+| --- | --- | --- |
+| Baseline evaluation, 32 prompts | 14.175 s | 0.594 s |
+| Intervention evaluation, 32 prompts | 13.889 s | 0.506 s |
+| Baseline primary accuracy | 10/32 | 10/32 |
+| Intervention primary accuracy | 11/32 | 11/32 |
+| Peak PyTorch CUDA allocation | 2.344 GiB | 3.094 GiB |
+| Estimated full calibration sweep, including measured integrity overhead | 624.575 h | **24.147 h** |
+
+Evaluation throughput improved 23.86× for the baseline and 27.45× for the
+intervention. The estimated sweep speedup is 25.87× after retaining the roughly
+1.43-hour extrapolated integrity-check overhead. The batched estimate consists of
+22.712 hours for evaluation, 0.0024 hours for SVD, and 1.433 hours for editing and
+integrity checks. Under the same timing assumptions, final baseline/intervention
+evaluation on the test partition would add about 0.50 hours; it has not been run.
+Startup, preflight, and summary IO remain excluded.
+
+All 64 completions and all discrete per-example fields match the original run
+exactly, including primary and diagnostic correctness, IDs, ordering, and token
+counts. Loss tolerances were fixed before inspecting the results: absolute
+`2e-5`, relative `1e-5`, using `math.isclose`. Maximum per-example loss differences
+were `2.575e-5` for the baseline and `2.337e-5` for the intervention, within those
+combined absolute/relative criteria. Mean answer CE remains 5.990718 and 6.616801.
+Configuration and split equality, saved metric consistency, frozen parameters,
+single-matrix targeting, and exact restoration all passed.
+
+All 12 CPU checks passed, including actual tiny-Qwen comparisons between batch
+sizes 1 and 2 with mixed prompt/answer lengths, a partial final batch, and explicit
+tests for early EOS. The real smoke still contains only single-token answers.
+Artifacts are in [smoke-batch32/](smoke-batch32/); the repeatable comparison is
+[compare_smoke.py](compare_smoke.py). The original artifacts below are preserved.
+
+This is one timing sample per configuration on 32 short prompts, not a guaranteed
+full-corpus runtime. Larger or more variable prompt lengths can increase padding
+cost and memory use. Batch size 32 was not tuned for maximum throughput. The full
+sweep and test evaluation remain paused for review.
+
+PR integration note: `main` subsequently acquired ticket 002 with a different
+PyTorch dependency requirement and CPU package source. This follow-up deliberately
+retains the original runtime for the controlled comparison; draft PR 53 currently
+has dependency/lockfile integration conflicts with that work. Resolving them must
+preserve both projects' requirements and revalidate any runtime change.
+
+## Original batch-size-1 checkpoint
+
 ## What ran
 
 - Qwen3-0.6B Base, model and tokenizer revision
@@ -102,8 +163,7 @@ examples and one intervention. Startup, tokenization preflight, summary IO, and
 final evaluation on 52,606 test examples are additional costs. GPU-side SVD is
 not the bottleneck; generation dominates.
 
-**Recommendation for review:** validate batched evaluation against the saved
-reference outputs and remeasure throughput before authorizing the full sweep.
-Keep the paper's split, search grid, and scoring fixed. Any precision or attention
-backend changes should be separately checked and recorded. No such optimization
-or further evaluation has been performed at this checkpoint.
+The original recommendation was to validate batching before scheduling the full
+sweep. That follow-up is recorded above. The paper's split, search grid, and
+scoring remain fixed. Precision and attention-backend changes have not been made;
+any such change should be separately checked and recorded.

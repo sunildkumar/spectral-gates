@@ -31,6 +31,10 @@ checkpoint before execution. No gain is assumed.
   Check relative Frobenius reconstruction error <= `1e-5` before use.
 - Execution: FP32 weights and activations, eager attention, TF32 disabled,
   deterministic algorithms, seed 0. Only physical GPU 0 is visible.
+  Batched evaluation uses left-padded generation with attention masks and
+  right-padded answer-loss inputs, excluding padding from each answer's loss.
+  The measured follow-up uses batch size 32. CLI default 1 preserves the original
+  reference mode. No sorting or regrouping changes the dataset order.
 - Primary accuracy: greedy raw-prompt completion, at most 10 new tokens,
   at least one new token as in the released Llama evaluator; lowercase and strip
   both strings, then check whether the answer occurs anywhere in completion-only
@@ -76,7 +80,12 @@ uv run --project science-dl/final-project --locked python -m unittest discover \
 uv run --project science-dl/final-project --locked python \
   science-dl/final-project/vendor/laser/src/intervention_qwen3_counterfact.py smoke \
   --data .build/laser/counterfact.json \
-  --output .build/laser/smoke --smoke-examples 32
+  --output .build/laser/smoke-batch32 --smoke-examples 32 --batch-size 32 \
+  --revision da87bfb608c14b7cf20ba1ce41287e8de496c0cd
+
+python science-dl/final-project/experiments/laser/compare_smoke.py \
+  science-dl/final-project/experiments/laser/smoke .build/laser/smoke-batch32 \
+  --output .build/laser/batched-comparison.json
 ```
 
 Output directories must be new, preventing accidental overwrites. Model weights
@@ -99,12 +108,12 @@ runner never starts these modes automatically.
 uv run --project science-dl/final-project --locked python \
   science-dl/final-project/vendor/laser/src/intervention_qwen3_counterfact.py sweep \
   --data .build/laser/counterfact.json --output .build/laser/sweep \
-  --revision REVIEWED_MODEL_COMMIT
+  --revision REVIEWED_MODEL_COMMIT --batch-size 32
 
 uv run --project science-dl/final-project --locked python \
   science-dl/final-project/vendor/laser/src/intervention_qwen3_counterfact.py test \
   --data .build/laser/counterfact.json --output .build/laser/test \
-  --selection .build/laser/sweep/selection.json
+  --selection .build/laser/sweep/selection.json --batch-size 32
 ```
 
 The sweep saves per-candidate calibration generations/metrics and a selection file;

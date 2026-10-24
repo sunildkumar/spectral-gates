@@ -18,6 +18,8 @@ Local changes:
   preprocessing/evaluation procedure with fact IDs, an explicit ordered split,
   multi-token answer loss, and completion-only primary matching. Legacy
   prompt-plus-completion matching is diagnostic only.
+  The batched FP32 follow-up adds explicit generation/loss padding masks and
+  per-example answer-loss slicing, preserving order and early-EOS token counts.
 - All existing upstream files are unchanged. The new runner calls the Qwen adapter
   directly, leaving the legacy wrapper and its model dispatch untouched.
 
