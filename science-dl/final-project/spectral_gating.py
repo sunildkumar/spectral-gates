@@ -31,6 +31,35 @@ class SpectralLinear(nn.Module):
         initial_cutoff: float | None = None,
         temperature: float | None = None,
     ):
+        """Initialize frozen factors and the selected gate parameterization.
+
+        Args:
+            U: Left singular vectors, shape (out_features, r), with orthonormal
+                columns. Supplied bases are assumed orthonormal, not checked.
+            s: Nonnegative, descending singular values, shape (r,), where
+                r = min(out_features, in_features) must be positive.
+            Vh: Transposed right singular vectors, shape (r, in_features),
+                with orthonormal rows. The weight orientation is U diag(s) Vh.
+            bias: Optional original bias, shape (out_features,), kept frozen.
+                Factors and bias must be finite float32/float64 tensors sharing
+                a dtype and device; each is copied and detached.
+            formulation: Either "independent" (one logit per component) or
+                "cutoff" (one logit controlling a smooth spectral prefix).
+            initial_gates: Independent-only scalar or rank-length vector of
+                finite values strictly inside (0, 1), converted to logits.
+                Required for independent gates; omit for cutoff gates.
+            initial_cutoff: Cutoff-only finite scalar strictly inside (0, r + 1),
+                converted to the logit determining c = (r + 1) sigmoid(b).
+                Required for cutoff gates; omit for independent gates.
+            temperature: Cutoff-only finite positive scalar T in
+                g_i = sigmoid((c - i) / T), with i indexed from 1 through r.
+                Required for cutoff gates and stored as a frozen buffer.
+
+        Raises:
+            ValueError: If dimensions, tensor values, formulation, or gate
+                initialization violate the requirements above. Values are
+                validated in the factors' dtype and are never clipped.
+        """
         super().__init__()
         if U.ndim != 2 or s.ndim != 1 or Vh.ndim != 2:
             raise ValueError("Expected matrix U, vector s, and matrix Vh")
@@ -106,11 +135,11 @@ class SpectralLinear(nn.Module):
         return cls(U, s, Vh, bias, **kwargs)
 
     @property
-    def cutoff(self) -> Tensor | None:
-        """Differentiable cutoff position, or None for independent gates."""
-        if self.formulation == "cutoff":
-            return (self.s.numel() + 1) * self.gate_logits.sigmoid()
-        return None
+    def cutoff(self) -> Tensor:
+        """Return the differentiable cutoff; raise ValueError for independent gates."""
+        if self.formulation != "cutoff":
+            raise ValueError("cutoff is only defined for the cutoff formulation")
+        return (self.s.numel() + 1) * self.gate_logits.sigmoid()
 
     @property
     def gates(self) -> Tensor:

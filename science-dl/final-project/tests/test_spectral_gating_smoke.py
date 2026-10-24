@@ -95,6 +95,16 @@ def test_vector_initialization_and_snapshot_independence():
     torch.testing.assert_close(restored.gates, initial)
 
 
+def test_independent_cutoff_access_raises_after_checkpoint_restore():
+    module = SpectralLinear.from_linear(
+        nn.Linear(4, 3), formulation="independent", initial_gates=0.5
+    )
+    restored = SpectralLinear.from_checkpoint(module.checkpoint())
+    for independent in (module, restored):
+        with pytest.raises(ValueError, match="only defined for the cutoff formulation"):
+            _ = independent.cutoff
+
+
 @pytest.mark.parametrize(
     "options",
     [

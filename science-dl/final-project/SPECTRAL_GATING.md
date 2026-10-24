@@ -36,7 +36,7 @@ cutoff = SpectralLinear.from_linear(
 x = torch.randn(2, 7, 5, dtype=torch.float64)
 y = independent(x)  # (2, 7, 3)
 print(independent.gates)  # differentiable vector
-print(cutoff.cutoff)      # differentiable scalar; None for independent gates
+print(cutoff.cutoff)      # differentiable scalar; raises for independent gates
 weight = independent.effective_weight()  # optional full-matrix reconstruction
 optimizer = torch.optim.Adam(independent.parameters(), lr=0.01)
 ```
@@ -47,6 +47,9 @@ detaches the factors and original bias; it never modifies the source layer.
 temperature (cutoff only) are buffers. The bias is added once, after the two
 factorized projections. The module preserves arbitrary leading input dimensions.
 Freezing other layers in a containing model remains the caller's responsibility.
+Accessing `.cutoff` on an independent-gate module raises `ValueError`, including
+after checkpoint restoration, so accidental use of the wrong formulation fails
+explicitly.
 
 Independent initialization accepts a scalar or a rank-length gate vector,
 strictly inside `(0, 1)`, converted to logits. Cutoff initialization requires
