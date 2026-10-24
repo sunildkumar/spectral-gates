@@ -22,6 +22,26 @@ REVISION = "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
 PROJECTIONS = ("gate_proj", "up_proj", "down_proj")
 RANKS = (0.9, 0.8, 0.6, 0.2, 0.1, 0.05, 0.01)
 CUDA_ALLOCATOR_CONFIG = "expandable_segments:True"
+# PR 53 dispatcher: only scheduling/resume bookkeeping changed in this update.
+PREVIOUS_DISPATCHER_SHA256 = "5bcb7072dd64232aefdff5fb9ed43be13ae4993d9a3f823fd8c22a489fffec97"
+DISPATCHER_PATH = "experiments/laser/parallel_search.py"
+
+
+def schedule_jobs(jobs, layer_order):
+    """Change execution order without changing grid identity or selection ties."""
+    return sorted(jobs, key=lambda job: job["layer"], reverse=layer_order == "descending")
+
+
+def resume_manifest(saved, current):
+    """Keep existing record IDs for the known scheduling-only dispatcher upgrade."""
+    compatible = json.loads(json.dumps(current))
+    old_sources = saved.get("source_sha256", {})
+    if old_sources.get(DISPATCHER_PATH) == PREVIOUS_DISPATCHER_SHA256:
+        compatible["source_sha256"][DISPATCHER_PATH] = PREVIOUS_DISPATCHER_SHA256
+        compatible["manifest_id"] = saved["manifest_id"]
+    if saved != compatible:
+        raise ValueError("Resume configuration/code/data differs from this run")
+    return saved
 
 
 def read_json(path):
@@ -319,6 +339,8 @@ def main():
     parser.add_argument("--ranks", nargs="+", type=float, default=list(RANKS))
     parser.add_argument("--calibration-limit", type=int, help="Bounded validation only; omitted means full calibration")
     parser.add_argument("--resume", action="store_true")
+    parser.add_argument("--layer-order", choices=("ascending", "descending"), default="ascending",
+                        help="Execution order only; resume and selection order remain unchanged")
     parser.add_argument("--offline", action="store_true", help="Require the pinned checkpoint in the local HF cache")
     parser.add_argument("--plan-only", action="store_true", help="Print assignments; no models, data, or GPU allocations")
     parser.add_argument("--worker-plan", type=Path, help=argparse.SUPPRESS)
@@ -339,7 +361,7 @@ def main():
     else:
         import torch
         masks = visible_masks(mask, torch.cuda.device_count())
-    assignments = partition(jobs, masks)
+    assignments = partition(schedule_jobs(jobs, args.layer_order), masks)
     if args.plan_only:
         print(json.dumps({"devices_unverified": True, "workers": assignments,
                           "matrices": len(jobs), "candidates": sum(len(j["ranks"]) for j in jobs)}, indent=2))
@@ -378,12 +400,11 @@ def main():
         config["manifest_id"] = hashlib.sha256(json.dumps(config, sort_keys=True).encode()).hexdigest()
         manifest_path = root / "run.json"
         if manifest_path.exists():
-            if read_json(manifest_path) != config:
-                raise ValueError("Resume configuration/code/data differs from this run")
+            config = resume_manifest(read_json(manifest_path), config)
         else:
             atomic_json(manifest_path, config)
             atomic_json(root / "split.json", split)
-        pending = remaining_jobs(root, config)
+        pending = schedule_jobs(remaining_jobs(root, config), args.layer_order)
         if pending:
             model_path = snapshot_download(MODEL, revision=REVISION, local_files_only=args.offline,
                         allow_patterns=["*.json", "*.safetensors", "*.txt", "*.model"])
@@ -398,7 +419,8 @@ def main():
                 path = directory / "plan.json"
                 atomic_json(path, {**assignment, "worker_id": str(directory.relative_to(root)),
                                   "root": str(root), "data": str(args.data.resolve()),
-                                  "model_path": model_path})
+                                  "model_path": model_path, "layer_order": args.layer_order,
+                                  "dispatcher_sha256": digest(Path(__file__))})
                 plans.append(path)
             def interrupted(signum, frame):
                 raise KeyboardInterrupt(f"Signal {signum}")

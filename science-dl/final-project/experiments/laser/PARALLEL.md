@@ -15,7 +15,7 @@ from the unchanged model. Each worker also measures an unchanged baseline.
 ## Invocation
 
 For an editable record of a run, use the no-argument Bash script
-[`run_search.sh`](run_search.sh). It explicitly sets five visible GPUs, batch
+[`run_search.sh`](run_search.sh). It currently sets two visible GPUs, batch
 size 128, all 28 layers, all three MLP projections, the seven rank fractions,
 and the data/output paths. Edit those settings in the file before running it,
 then commit that file to record the command you used:
@@ -31,7 +31,19 @@ environment in its own `.venv-laser`, even if the project's separate `.venv`
 was last used for default CPU tests.
 For an interrupted run,
 edit the command to add `--resume` while keeping the scientific settings and
-output path unchanged.
+output path unchanged. The checked-in command now resumes the owner's interrupted
+two-GPU run with `--resume --layer-order descending`. For a new run, remove
+`--resume` and choose a new output path.
+
+`--layer-order descending` schedules pending matrices from layer 27 downward.
+This affects execution only: keep `--layers` unchanged so the grid identity and
+stable selection tie order are preserved. Completed candidates are verified and
+skipped. An interrupted candidate is repeated, and fresh workers rerun baseline
+checks. Each attempt's plans record its scheduling order and dispatcher checksum.
+Resume accepts the specific PR-53 dispatcher as a compatible predecessor of this
+scheduling-only update, retaining the existing manifest and candidate IDs.
+Evaluator/adapter code, data, software, grid, and result checksum checks remain
+unchanged.
 
 Run from the repository root with the project-local uv environment and the
 cache/environment exports in [README.md](README.md#commands). For five GPUs:
