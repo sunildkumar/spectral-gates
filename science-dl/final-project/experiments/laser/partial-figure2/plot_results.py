@@ -37,7 +37,7 @@ def snapshot(run, output):
         assert record["metrics"]["examples"] == manifest["calibration_examples"]
     assert all(r["restoration_exact"] for r in records)
     with (output / "metrics.csv").open("w", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=FIELDS)
+        writer = csv.DictWriter(stream, fieldnames=FIELDS, lineterminator="\n")
         writer.writeheader()
         for record in records:
             row = {**record, **record["metrics"]}
