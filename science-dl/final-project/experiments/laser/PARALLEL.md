@@ -16,7 +16,7 @@ from the unchanged model. Each worker also measures an unchanged baseline.
 
 For an editable record of a run, use the no-argument Bash script
 [`run_search.sh`](run_search.sh). It explicitly sets five visible GPUs, batch
-size 32, all 28 layers, all three MLP projections, the seven rank fractions,
+size 128, all 28 layers, all three MLP projections, the seven rank fractions,
 and the data/output paths. Edit those settings in the file before running it,
 then commit that file to record the command you used:
 
@@ -39,7 +39,7 @@ uv run --project science-dl/final-project --locked --no-sync python \
   science-dl/final-project/experiments/laser/parallel_search.py \
   --data .build/laser/counterfact.json \
   --output .build/laser/parallel-sweep \
-  --batch-size 32
+  --batch-size 128
 ```
 
 Change only `CUDA_VISIBLE_DEVICES` to use a different number of devices. Numeric
@@ -48,9 +48,12 @@ device as `cuda:0`. Alternatively pass `--devices 0,1,2,3,4`, which overrides th
 environment mask. Without either mask the launcher uses all devices CUDA exposes.
 On this host, current execution authorization remains GPU 0 only.
 
-The default batch size is 32. Pass `--batch-size 128` to use the faster measured
-configuration; the prior tuning report records its small answer-loss differences
-from batch 32. The launcher records the chosen size and does not change it after
+The default batch size is **128**, following the owner's review of the measured
+speed, memory headroom, and small answer-loss differences from batch 32. On the
+512-prompt benchmark, this used about 13.05 GiB allocated and 18.04 GiB reserved
+on the 24 GB RTX 4090. The historical tuning report retains its original strict
+loss tolerances and results; those checks are not weakened by this choice.
+The launcher records the chosen size and does not change it after
 an out-of-memory error. Each worker needs enough VRAM for its own model, SVD, and
 evaluation batch. Throughput on five 3090s has not been measured.
 

@@ -27,7 +27,7 @@ exec uv run --project science-dl/final-project --locked python \
   science-dl/final-project/experiments/laser/parallel_search.py \
   --data .build/laser/counterfact.json \
   --output .build/laser/parallel-sweep \
-  --batch-size 32 \
+  --batch-size 128 \
   --layers {0..27} \
   --projections gate_proj up_proj down_proj \
   --ranks 0.9 0.8 0.6 0.2 0.1 0.05 0.01

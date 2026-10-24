@@ -37,8 +37,10 @@ checkpoint before execution. No gain is assumed.
   The parallel runner can distribute the search over devices specified at invocation.
   Batched evaluation uses left-padded generation with attention masks and
   right-padded answer-loss inputs, excluding padding from each answer's loss.
-  The measured follow-up uses batch size 32. CLI default 1 preserves the original
-  reference mode. No sorting or regrouping changes the dataset order.
+  The current parallel search defaults to batch size 128 following owner review
+  of the measured memory headroom and small batch-dependent CE differences.
+  Historical follow-ups at batch 32 and the original single-GPU CLI default 1
+  remain documented as reference modes. No sorting or regrouping changes order.
 - Primary accuracy: greedy raw-prompt completion, at most 10 new tokens,
   at least one new token as in the released Llama evaluator; lowercase and strip
   both strings, then check whether the answer occurs anywhere in completion-only

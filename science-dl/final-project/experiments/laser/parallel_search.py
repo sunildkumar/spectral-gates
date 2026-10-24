@@ -310,7 +310,7 @@ def main():
     parser.add_argument("--devices", help="CUDA indices/UUIDs; overrides CUDA_VISIBLE_DEVICES")
     parser.add_argument("--data", type=Path)
     parser.add_argument("--output", type=Path)
-    parser.add_argument("--batch-size", type=int, default=32)
+    parser.add_argument("--batch-size", type=int, default=128)
     parser.add_argument("--layers", nargs="+", type=int, default=list(range(28)))
     parser.add_argument("--projections", nargs="+", default=list(PROJECTIONS))
     parser.add_argument("--ranks", nargs="+", type=float, default=list(RANKS))
