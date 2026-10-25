@@ -1,6 +1,6 @@
 # 007: Reproducible data splits and answer-only batches
 
-**Status:** Implemented; awaiting PR review. **Dependencies:** Existing CounterFact preprocessing from 001.
+**Status:** Complete; implementation and validation merged. **Dependencies:** Existing CounterFact preprocessing from 001.
 
 Implementation, exact partition sizes, API examples, and validation are recorded
 in the [data handoff](../experiments/gates/README.md).
