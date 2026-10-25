@@ -85,6 +85,7 @@ on synthetic fixtures and inside the MNIST reference, with W&B recovery curves.
 [Configurable Qwen gates](QWEN_GATES.md) documents ticket 006's target
 configuration, factor reuse, gate-only checkpoints, and construction/restoration
 interfaces for tickets 008–010. The owner-authorized pretrained GPU-0 check passed
-on valid tokens but failed the strict all-position logit tolerance at right-padding
-positions; numerical review remains open. The integration also includes CPU
-checks with a tiny randomly initialized Qwen model.
+on valid tokens. Its right-padding-only logit discrepancy is accepted as
+nonblocking because the current objectives exclude those positions; the measured
+strict failure remains documented. The integration also includes CPU checks with
+a tiny randomly initialized Qwen model.

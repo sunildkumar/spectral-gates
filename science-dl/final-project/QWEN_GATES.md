@@ -4,9 +4,10 @@ CPU implementation and automated checks are provided. After explicit owner
 permission, pretrained verification ran on **physical GPU 0 only** using the cached
 checkpoint. Weight, projection-output, ordinary-input and valid-token checks
 passed. **The strict all-position logit check failed at right-padding positions;
-numerical review remains open.** Tolerances are unchanged. No pretrained weights
-or new datasets were downloaded, and the LASER search was not changed. This
-integration makes no claim about task improvement. Initial learning experiments
+the owner accepts this discrepancy as nonblocking for masked objectives**, as
+explained in the acceptance decision below. Numerical thresholds are unchanged.
+No pretrained weights or new datasets were downloaded, and the LASER search was
+not changed. This integration makes no claim about task improvement. Initial learning experiments
 remain single-matrix runs; multiple targets here establish the interface and
 numerical checks.
 
@@ -190,8 +191,8 @@ ordinary input, left padding, and right padding with attention masks. It saves
 precision, revision, SVD errors, factor provenance, tolerances and measured output
 errors as JSON, exits unsuccessfully on a tolerance failure, and restores the
 base modules. It performs no generation, optimization, dataset loading or search.
-The measured strict failure below must be reviewed before declaring numerical
-Qwen verification complete. CPU coverage includes a tiny randomly initialized
+The measured strict failure and masking-based acceptance decision below qualify
+the numerical verification. CPU coverage includes a tiny randomly initialized
 real `Qwen3ForCausalLM` to exercise attention, masks, both gate families, forward,
 backward, and frozen-state integrity without pretrained artifacts.
 
@@ -270,8 +271,9 @@ was `1.53e-5`.
 For right padding, 881 of 2,430,976 logit elements violated the elementwise
 `1e-4 + 1e-4*abs(reference)` threshold. Every violation was at an excluded padding
 position; no valid-token element violated the threshold. Full-tensor relative
-logit error was `4.24e-6`. The strict report retains `passed: false`; passing
-valid-token checks does not satisfy the current all-position acceptance rule.
+logit error was `4.24e-6`. The strict report retains `passed: false` as the record
+of the original all-position check. The owner-approved acceptance decision below
+treats these excluded padding positions as nonblocking.
 
 The [bounded isolation report](experiments/qwen-gates/numerical-isolation-gpu0.json)
 compares the unmodified model, ordinary dense linear layers reconstructed from
@@ -302,6 +304,26 @@ no generation, optimization, dataset loading or tolerance adjustment. Raw output
 under `results/qwen-gates/` regenerate locally; intentional snapshots are tracked
 beside the diagnostic source.
 
-**Ticket 006 remains open for numerical review.** No new thresholds, altered SVD
-procedure, valid-token-only acceptance rule, learning experiment or full LASER
-search was introduced to convert this failure into a pass.
+## Acceptance decision: masked padding
+
+Following review, the owner accepts this padding-only discrepancy as nonblocking
+for the current objectives. **Valid-token logit fidelity is the acceptance
+criterion**, using the original numerical threshold. Weight and projection-output
+checks still apply; all-position errors remain reported diagnostics.
+
+The current [answer-only data path](gate_data.py) labels padding with `-100` and
+reduces loss over actual answer tokens. The [LASER evaluator](vendor/laser/src/intervention_qwen3_counterfact.py)
+crops its answer-loss inputs/logits to each real sequence length and uses left
+padding for generation, whose reconstruction check passed. Consequently the
+observed failing right-padding logits are excluded from the intended objective
+and generation selection. Ticket 010's logit-MSE must also mask padding before
+reduction. Attention masks alone do not zero padding-query outputs.
+
+The raw reports and CLI retain the original strict failure; this documentation
+records an explicit refinement of ticket acceptance rather than changing the
+measurement or increasing a tolerance. A valid-token discrepancy outside the
+threshold remains blocking. Future objectives, padding changes or generation
+paths that consume these excluded logits require fresh review.
+
+Ticket 006 is prepared for PR review with this numerical limitation documented;
+acceptance of the padding rationale does not approve merging the PR.
