@@ -45,21 +45,42 @@ experiment. Preliminary calibration improvements are not held-out results.
 [CounterFact fitting/validation data and answer-only batches](experiments/gates/README.md)
 provide the ticket-007 shared manifest and interfaces for 008–012.
 
+[Gate training](GATE_TRAINING.md) documents ticket 008's Trainer objectives,
+token-weighted accumulation, gate-only checkpoint/resume and validation hook.
+
 ## Python environments
 
-The shared uv lockfile contains two mutually exclusive PyTorch groups. Ordinary
-`uv sync --locked` / `uv run --locked ...` use the default `cpu` and `dev` groups,
-preserving the spectral-gating, MNIST, and CI workflows. Linux/Windows CPU builds
-come from the official PyTorch CPU index; macOS uses PyPI.
+Maintain **two environments**: `.venv` for all general work, including gate
+training, and `.venv-laser` for the original LASER implementation. Both are
+ignored by Git and share one uv lockfile. Do not create ticket-specific
+environments or synchronize another experiment's environment.
 
-The default environment is `.venv`. LASER has its own `.venv-laser`, selected
-with `UV_PROJECT_ENVIRONMENT` and `--no-default-groups --group laser`, containing
-the validated PyTorch 2.8.0+cu126 runtime. The no-argument search script selects
-both automatically; the [LASER commands](experiments/laser/README.md#commands)
-show the equivalent invocation. Add `--group dev` when running pytest or Ruff
-in the LASER environment. Both environments are ignored by Git and share the
-lockfile; project commands and search commands do not replace each other's
-PyTorch installation. Do not select both PyTorch groups in one environment.
+Ordinary `uv sync --locked` / `uv run --locked ...` select `cuda` and `dev`:
+PyTorch **2.14.1+cu126** and Transformers **5.20.2** on Linux/Windows (PyPI Torch
+on macOS). The owner approved updating the general environment independently of
+LASER. The CUDA 12.6 build preserves compatibility with this host's driver.
+Hide GPUs for CPU fixture tests with `CUDA_VISIBLE_DEVICES=''`.
+
+CPU-only CI uses the alternative `cpu` group (PyTorch **2.14.1+cpu**, same
+Transformers) in its ordinary `.venv`:
+
+```sh
+uv sync --locked --no-default-groups --group cpu --group dev
+CUDA_VISIBLE_DEVICES='' uv run --locked --no-default-groups --group cpu --group dev pytest -q
+```
+
+Repeat those flags for commands in a CPU-only installation. Do not switch
+dependency groups while a process is using the environment.
+
+LASER uses `UV_PROJECT_ENVIRONMENT="$PWD/.venv-laser"` and
+`--no-default-groups --group laser`, retaining PyTorch **2.8.0+cu126**,
+Transformers **4.57.6**, and their compatible dependencies. Its existing
+environment is untouched. The no-argument search script selects this environment
+and group automatically; [LASER commands](experiments/laser/README.md#commands)
+show the equivalent invocation. Add `--group dev` for LASER pytest/Ruff.
+The `cpu`, `cuda`, and `laser` groups are mutually exclusive installation choices,
+not three environments. GPU access still requires authorization; ticket 008 uses
+physical GPU 1 only.
 
 The [LASER baseline protocol and commands](experiments/laser/README.md) record
 the agreed Qwen port, original ordered 20%/80% split, and smoke-test checkpoint.

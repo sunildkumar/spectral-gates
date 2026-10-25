@@ -17,13 +17,24 @@ uv is already installed. Use `uv run`, not bare system `python` or standalone
 `pip`, for project scripts and checks. A missing import may mean the command used
 the wrong environment, not that the project lacks the dependency.
 
-From `science-dl/final-project`, the default `.venv` uses the locked `cpu` and
-`dev` groups:
+Maintain two environment roles: `.venv` for general work and `.venv-laser` for
+the original LASER implementation. Do not create ticket-specific environments.
+The owner approved current PyTorch/Transformers for general work while preserving
+LASER's validated versions.
+
+From `science-dl/final-project`, the default `.venv` uses the locked `cuda` and
+`dev` groups (PyTorch 2.14.1+cu126 on Linux, Transformers 5.20.2):
 
 ```sh
 uv run --locked python -c "import torch; print(torch.__version__)"
-uv run --locked pytest -q
+CUDA_VISIBLE_DEVICES='' uv run --locked pytest -q
 ```
+
+CPU-only CI uses the same `.venv` role with
+`uv sync --locked --no-default-groups --group cpu --group dev`; subsequent
+commands must repeat those group flags. CPU/CUDA groups are alternative installs,
+not extra environments. Never switch groups while an environment is in use.
+GPU permission is separate; ticket 008 may use physical GPU 1 only.
 
 For a one-off script that needs an additional package, use `--with` to supply it
 for that invocation without editing `pyproject.toml` or `uv.lock`. Replace
@@ -48,8 +59,9 @@ uv run --locked --no-default-groups --group laser python your_script.py
 ```
 
 Add `--group dev` for CUDA-environment tests, or `--with <package>` for a one-off
-extra. Never synchronize the default CPU groups into `.venv-laser` or select
-both PyTorch groups together. From the repository root, use
+extra. Never synchronize the default general groups into `.venv-laser` or select
+multiple PyTorch groups together. LASER retains PyTorch 2.8.0+cu126 and Transformers
+4.57.6. From the repository root, use
 `--project science-dl/final-project` and adjust script/environment paths.
 See [the environment overview](README.md#python-environments) and
 [LASER commands](experiments/laser/README.md#commands) for full setup.
