@@ -1,4 +1,12 @@
-"""Single-device FP32 gate training with Trainer. See GATE_TRAINING.md."""
+"""Train spectral gates while keeping a causal language model's backbone frozen.
+
+Hugging Face Trainer performs single-device FP32 updates using answer-token
+cross-entropy or masked output-matching losses normalized over complete
+accumulation windows. Deterministic sampling, gate diagnostics, validation
+selection and gate-only checkpoints support reproducible interruption/resume
+without serializing the frozen backbone. Model construction and answer batches
+come from qwen_gates and gate_data; see GATE_TRAINING.md for their integration.
+"""
 
 from __future__ import annotations
 

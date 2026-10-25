@@ -65,7 +65,8 @@ preserved; the failed preflight above used a distinct directory.
 
 - [Raw report](report.json): unchanged process-generated numerical results.
 - [Context](context.json): separately captured runtime, settings and source
-  hashes; explicitly marked as captured after process exit.
+  hashes; explicitly marked as captured after process exit. Hashes identify the
+  executed source; later opening-docstring edits do not constitute a new run.
 - [Console](console.txt): run output and failure traceback, without credentials;
   line endings and trailing whitespace normalized for review.
 - W&B run: `sunildkumar-nyu/qwen-gate-training/1vdas21s`,

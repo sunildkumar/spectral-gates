@@ -1,7 +1,13 @@
-"""Owner-approved ticket-008 verification: GPU 1, <=20 updates, <=30 minutes.
+"""Check pretrained Qwen spectral reconstruction and gate-training reproducibility.
 
-Run from final-project with the general .venv; see GATE_TRAINING.md.
-This command never runs the LASER search or accesses the test partition.
+Load a pinned Qwen checkpoint and CounterFact fitting/validation examples, compare
+original and all-open factorized projections/logits, then compare uninterrupted
+training, checkpoint reload/resume and equivalent accumulated/unsplit updates for
+both gate families. Write numerical discrepancies, data order, memory, timing
+and failure status as JSON and log metrics to W&B. Stop at the first failure,
+20 update attempts or 1,800 seconds from GPU setup. Requires physical GPU 1 alone;
+no test partition, generation scoring or LASER search is used. See GATE_TRAINING.md
+for invocation and the numerical acceptance definitions.
 """
 
 import argparse

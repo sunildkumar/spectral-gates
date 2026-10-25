@@ -1,4 +1,10 @@
-"""Actual Trainer checks on CPU fixtures; no pretrained models or datasets."""
+"""Check gate-only Trainer optimization and persistence on small CPU Qwen fixtures.
+
+Compare accumulated and unsplit gradients/updates, verify masked objective
+reductions and frozen state, and exercise checkpoint reload, interrupted resume,
+data order and validation selection. Random models and synthetic examples keep
+these checks independent of pretrained downloads and task-performance results.
+"""
 
 import json
 import random
