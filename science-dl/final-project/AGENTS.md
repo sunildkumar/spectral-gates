@@ -55,6 +55,33 @@ See [the environment overview](README.md#python-environments) and
 [LASER commands](experiments/laser/README.md#commands) for full setup.
 These examples explain environment selection; they do not authorize GPU runs.
 
+## Durable code documentation
+
+Write module and script docstrings for a future reader who has not seen the
+agent conversation or ticket history. Start with what the file does and why it
+exists. For diagnostic or experiment scripts, identify what is compared or
+measured, what question that answers, and the main inputs and outputs. Scale
+the detail to the file; a clear short paragraph is usually enough.
+
+- Describe concrete behavior rather than repeating a vague filename. For
+  example, explain which dense and factorized computations are compared and
+  which discrepancies the script measures, rather than saying only
+  "diagnose reconstruction" or "replay the bounded comparison."
+- Do not use docstrings as handoff notes or execution diaries. Phrases such as
+  "after verification," "the primary command," "authorized GPU," and
+  "tolerances remain unchanged" depend on missing conversational context.
+  Put temporary execution status, approvals, run chronology, and comparisons
+  with previous runs in the relevant run report, ticket, or PR description.
+- Include enduring assumptions or limitations when they explain the code.
+  State the actual constraint or link to its maintained definition; do not
+  imply the reader already knows a previous setting or result.
+- Keep reproducible invocation details in CLI help or a linked README when
+  lengthy. A useful command example can supplement the purpose description,
+  but must not replace it.
+
+Before finishing, check that the opening docstring lets someone explain the
+file's purpose and behavior without reconstructing the agent's work session.
+
 ## Proposal authorship
 
 The owner writes the proposal's substantive content in [PROPOSAL.md](PROPOSAL.md).
