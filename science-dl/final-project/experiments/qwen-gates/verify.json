@@ -1,0 +1,17 @@
+{
+  "targets": [
+    {
+      "layer": 0,
+      "projection": "gate_proj",
+      "formulation": "independent",
+      "initial_gates": 0.9
+    },
+    {
+      "layer": 1,
+      "projection": "down_proj",
+      "formulation": "cutoff",
+      "initial_cutoff": 512.0,
+      "temperature": 2.0
+    }
+  ]
+}

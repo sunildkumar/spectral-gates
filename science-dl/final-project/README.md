@@ -39,7 +39,7 @@ are complete, with [three reproducible figures](experiments/laser/figures/README
 Held-out evaluation remains unrun.
 
 The [ticket index](tickets/README.md) records status, evidence, and dependencies,
-including planned tickets 006–012 for Qwen integration and the first gate-training
+including tickets 006–012 for Qwen integration and the first gate-training
 experiment. Preliminary calibration improvements are not held-out results.
 
 [CounterFact fitting/validation data and answer-only batches](experiments/gates/README.md)
@@ -82,3 +82,9 @@ CPU runner, best validation checkpoint, and the loading interface for ticket 005
 [Controlled gate recovery](GATE_RECOVERY.md) documents ticket 005: the
 frozen-backbone protocol that recovers known independent and cutoff gate targets
 on synthetic fixtures and inside the MNIST reference, with W&B recovery curves.
+
+[Qwen spectral gates](QWEN_GATES.md) explains how to select MLP projections, train
+their gate parameters, reuse SVD factors, save checkpoints, and restore the base
+model. The [reconstruction report](experiments/qwen-gates/README.md) records CPU
+and pretrained GPU checks. Valid-token outputs passed; the padding-only logit
+discrepancy is accepted for objectives that exclude those positions.
