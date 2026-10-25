@@ -10,7 +10,13 @@
  "preprocessing": {
   "module": "vendor/laser/src/intervention_qwen3_counterfact.py",
   "upstream_commit": "d391375b0e49f9ed0133bed38f36570c2d1d2043",
-  "source_sha256": "bb3d99919bd322a6e39553708c73561507a09e38b14462a71acaf959ea40dc1f",
+  "version": "counterfact-ordered-three-prompts-v1",
+  "source_scope": [
+   "preprocess",
+   "split_manifest"
+  ],
+  "source_hash_method": "ast.dump(include_attributes=False)",
+  "source_sha256": "8e91b42caddf293f8cc4b408c9cfc187a1d1cea6273f50f8cca09c40fa8c16ec",
   "example_id_rule": "case_id:variant, variants 0/1/2; no shuffle or filtering",
   "ordering": "original JSON order; original prompt, paraphrase 0, paraphrase 1"
  },

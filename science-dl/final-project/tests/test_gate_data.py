@@ -171,6 +171,40 @@ class SplitManifestChecks(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     gate_data.validate_manifest(raw, digest, changed)
 
+    def test_provenance_ignores_unrelated_evaluator_edits(self):
+        from unittest.mock import patch
+
+        source = (gate_data._VENDOR_SRC / "intervention_qwen3_counterfact.py").read_text()
+        changed = source.replace('reduction="sum"', 'reduction="mean"')
+        self.assertNotEqual(source, changed)
+        self.assertEqual(
+            gate_data.preprocessing_source_digest(source),
+            gate_data.preprocessing_source_digest(changed),
+        )
+        self.assertEqual(
+            gate_data.preprocessing_source_digest(source),
+            gate_data.preprocessing_source_digest("# unrelated comment\n" + source),
+        )
+        raw, digest, manifest = make_examples(50)
+        with patch.object(Path, "read_text", return_value=changed):
+            gate_data.validate_manifest(raw, digest, manifest)
+
+    def test_provenance_rejects_preprocessing_and_split_edits(self):
+        from unittest.mock import patch
+
+        source = (gate_data._VENDOR_SRC / "intervention_qwen3_counterfact.py").read_text()
+        raw, digest, manifest = make_examples(50)
+        for changed in (
+            source.replace('" " + rewrite', '"  " + rewrite'),
+            source.replace("int(0.2 * len(examples))", "int(0.3 * len(examples))"),
+        ):
+            self.assertNotEqual(source, changed)
+            with (
+                patch.object(Path, "read_text", return_value=changed),
+                self.assertRaises(ValueError),
+            ):
+                gate_data.validate_manifest(raw, digest, manifest)
+
     def test_integer_fact_ids_survive_json_roundtrip(self):
         raw = make_raw(50)
         for i, fact in enumerate(raw):

@@ -8,6 +8,7 @@ partitions are defined inside the calibration-only portion, grouped by fact.
 """
 
 import argparse
+import ast
 import hashlib
 import json
 import random
@@ -38,6 +39,8 @@ SPLIT_SEED = 7  # Dataset-split seed; never reuse for training or shuffle seeds.
 FITTING_FRACTION = 0.8
 VALIDATION_FRACTION = 0.2
 DIAGNOSTICS_SIZE = 24
+PREPROCESSING_VERSION = "counterfact-ordered-three-prompts-v1"
+PREPROCESSING_FUNCTIONS = ("preprocess", "split_manifest")
 # Immutable Qwen3-0.6B Base revision recorded for the LASER runs
 # (experiments/laser/*/config.json). Explicit configuration value: never
 # silently substitute the latest revision.
@@ -159,8 +162,11 @@ def build_manifest(
         "preprocessing": {
             "module": "vendor/laser/src/intervention_qwen3_counterfact.py",
             "upstream_commit": UPSTREAM,
-            "source_sha256": raw_dataset_digest(
-                (_VENDOR_SRC / "intervention_qwen3_counterfact.py").read_bytes()
+            "version": PREPROCESSING_VERSION,
+            "source_scope": list(PREPROCESSING_FUNCTIONS),
+            "source_hash_method": "ast.dump(include_attributes=False)",
+            "source_sha256": preprocessing_source_digest(
+                (_VENDOR_SRC / "intervention_qwen3_counterfact.py").read_text()
             ),
             "example_id_rule": baseline["example_id_rule"],
             "ordering": baseline["ordering"],
@@ -230,6 +236,22 @@ def validate_manifest(raw, digest, manifest):
     if mismatched:
         raise ValueError(f"Manifest does not match dataset contents/settings: {mismatched}")
     return True
+
+
+def preprocessing_source_digest(source):
+    """Hash only the preprocessing/split ASTs, ignoring comments and other evaluator code.
+
+    These two functions currently depend only on builtins and their arguments.
+    If preprocessing gains module-level constants or helpers, extend this scope
+    and increment PREPROCESSING_VERSION in the same reviewed change.
+    """
+    definitions = {
+        node.name: node for node in ast.parse(source).body if isinstance(node, ast.FunctionDef)
+    }
+    if any(name not in definitions for name in PREPROCESSING_FUNCTIONS):
+        raise ValueError("Missing expected preprocessing/split function")
+    tree = ast.Module(body=[definitions[name] for name in PREPROCESSING_FUNCTIONS], type_ignores=[])
+    return raw_dataset_digest(ast.dump(tree, include_attributes=False).encode("utf-8"))
 
 
 def canonical_dataset_digest(raw):

@@ -65,10 +65,14 @@ No running search configuration or process is consulted.
 `load_manifest_and_validate(path, raw, digest)` also hashes canonical JSON, so
 changed question/answer text is rejected even if a caller supplies a stale byte
 digest. It rebuilds and compares every recorded field, including baseline ranges,
-assignments, IDs, exclusions, and preprocessing source hash. The source hash pins
-the current preprocessing implementation; a future change to that source requires
-an explicit provenance review and manifest refresh. JSON assignment-map keys are
-strings, including when CounterFact's original `case_id` values are integers.
+assignments, IDs, exclusions, and preprocessing provenance. A named preprocessing
+version and scoped AST hash pin only `preprocess` and `split_manifest`; comments,
+formatting, and unrelated evaluator changes do not invalidate the manifest.
+Changes to either function require explicit provenance review and manifest refresh.
+These functions currently depend only on builtins and their arguments; any new
+helpers or module-level dependencies must enter the hash scope, with a version
+bump. JSON assignment-map keys are strings, including when CounterFact's original
+`case_id` values are integers.
 
 `load_manifest(path)` alone only checks schema version; consumers should use the
 validated loader or `load_partition`:
@@ -140,11 +144,12 @@ uv run --locked ruff check gate_data.py tests/test_gate_data.py
 uv run --locked ruff format --check gate_data.py tests/test_gate_data.py
 ```
 
-The local CPU suite passed **105 tests and 9 subtests**, including **22 data and
+The local CPU suite passed **107 tests and 9 subtests**, including **24 data and
 collator tests** (4 subtests). Fixtures exercise aligned and crossing boundaries,
 integer IDs after JSON round trips, fact grouping/test exclusion, reproducibility,
-changed text and tampered metadata rejection, named partition loading, multi-token
-answers, boundary fallback, positional EOS/padding masks, causal shifting,
+changed text and tampered metadata rejection, scoped preprocessing provenance,
+named partition loading, multi-token answers, boundary fallback, positional
+EOS/padding masks, causal shifting,
 unequal-length loss and gradient agreement, and context-limit rejection.
 Manifest regeneration from the downloaded dataset is checked byte for byte.
 The reused CPU environment has the same dependency declarations and lockfile as
