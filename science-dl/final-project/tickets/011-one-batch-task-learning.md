@@ -7,14 +7,22 @@
 Exercise the intended answer-only task objective on a fixed tiny batch after
 known-target recovery works. Diagnose whether gates in one selected matrix can
 reduce task loss; do not demand unconstrained model memorization.
+Start where the completed LASER calibration search has already demonstrated
+a useful rank reduction, so the learning check has a concrete reference.
 
 ## Scope
 
 - Use 007's saved 16–32-example fitting subset. Repeat this same batch rather
   than sampling new examples at every step; use accumulation if memory requires.
-- Select a single matrix using calibration evidence, never test performance.
-  Record how it was selected and whether its selection used the later
-  validation examples. Prefer a promising matrix from the current LASER search.
+- Use zero-based layer 26 `down_proj` as the initial task-learning target.
+  Its LASER reference retains 60% rank (`layer26-down_proj-rho0.6`): calibration
+  answer CE falls from 6.394129 to 6.124202 and accuracy rises from 19.8844%
+  to 20.4851%. See the [completed search report](../experiments/laser/runs/2026-10-24-qwen3-0.6b-counterfact/README.md).
+  This target aligns with the training loss; it is not the sweep's
+  accuracy-selected winner. Record selection provenance and calibration access.
+- Evaluate the base model and that fixed LASER intervention on the diagnostic
+  subset alongside learned gates. The aggregate calibration gain need not
+  recur on 24 examples; this is a fitting diagnostic, not a generalization test.
 - Train each formulation separately with a frozen backbone, original (not
   doubled) singular values, and explicit nonsaturated initialization and
   temperature. Record all seeds and initialization settings.
@@ -28,6 +36,10 @@ reduce task loss; do not demand unconstrained model memorization.
 
 - Provide reproducible commands, initial/final metrics, curves, configurations,
   and checkpoints for both formulations.
+- Ask whether the learned cutoff discovers useful attenuation and whether
+  independent gates can match or improve on the fixed rank-cutoff reference.
+  Report gate patterns alongside behavior, but do not require recovering the
+  exact LASER cutoff or gate vector. A different pattern may be equally useful.
 - Show whether fitting loss decreases beyond numerical noise, with finite
   gradients and gate updates and unchanged frozen parameters.
 - Zero cross-entropy or perfect accuracy is not required: bounded gates in a
@@ -42,3 +54,5 @@ reduce task loss; do not demand unconstrained model memorization.
 
 Dataset-wide training, large hyperparameter sweeps, test-set selection,
 regularization, and multi-matrix optimization experiments.
+This target choice does not change ticket 010's known-target recovery fixtures
+or ticket 008's integration smoke target.
