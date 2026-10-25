@@ -1,10 +1,15 @@
 # Ticket 001 smoke-test checkpoint
 
+**Historical checkpoint report.** The pause statements and execution status
+below describe the smoke/tuning stages. As of the owner's October 24, 2026
+update, the full calibration search is running; see the
+[current protocol/status](README.md). Numerical results below are unchanged.
+
 The bounded smoke test passed on physical GPU 0, a 24 GB RTX 4090. Stop here for
 owner review. No full sweep, selected configuration, learned gates, or test-set
 evaluation has been run. Ticket 001 is not complete.
 
-## Current checkpoint: batch-size tuning
+## Historical checkpoint: batch-size tuning
 
 The owner authorized tuning batch size on GPU 0. The same first 512 calibration
 examples were used at sizes 32, 64, and 128, with two timed repeats for both the

@@ -1,11 +1,14 @@
 # LASER on Qwen3-0.6B Base
 
-The [smoke-test report](REPORT.md) records results, numerical checks, and the
-full-sweep cost estimate. Execution is paused for owner review.
+The port, smoke checks, and subsequent validation are merged. As of October 24,
+2026, the owner reports that the full calibration search is running using the
+[parallel runner](PARALLEL.md). Final selection and held-out results have not
+been recorded here. This is an owner-reported status, not live process monitoring.
 
-This implements ticket 001 up to the agreed smoke-test checkpoint. The full
-calibration sweep and final held-out evaluation require owner review of that
-checkpoint before execution. No gain is assumed.
+The [historical smoke-test report](REPORT.md) records earlier numerical checks
+and cost estimates; the [validation follow-up](review-fixes/REPORT.md) records
+the memory fix and full-calibration timing. Older pause statements in those
+reports describe their original checkpoints, not the current search status.
 
 ## Agreed protocol
 
@@ -116,7 +119,8 @@ artifacts are copied into this directory for review. The raw dataset's SHA-256 i
 recorded; a fresh download must match it before treating a rerun as a reproduction.
 For an exact smoke rerun, pass `--revision` from the saved configuration and use a
 different output directory. GPU access requires running outside the app sandbox
-on this host. Never expose GPU 1.
+on this host. The GPU-0 mask above reproduces the historical bounded checks;
+use only the owner's agreed devices for the ongoing parallel search.
 
 The package cache uses local temporary storage because extraction on this host's
 shared filesystem is slow. The project-local `.venv-laser` links to that cache; keep it
@@ -142,7 +146,8 @@ and fixed final-block gate intervention. It checks output agreement against the
 batch-32 reference and retains the previous FP32 loss tolerances. It stops before
 a projected or measured memory allocation would consume its 4 GiB reserve, or
 after a CUDA out-of-memory error. Recommendations require both output agreement
-and measured memory headroom. Test data and the full search remain unevaluated.
+and measured memory headroom. That tuning check did not evaluate test data or
+run the full search.
 
 The [loss-collection follow-up](loss-collection/REPORT.md) measures tokenization
 of the entire calibration partition and compares per-batch loss transfers with
@@ -179,7 +184,7 @@ batches and all three late-layer MLP projections, then times the entire
 calibration partition for the unchanged model and one fixed intervention.
 It does not run the full grid or evaluate test examples.
 
-After review and authorization, use the [parallel runner commands](PARALLEL.md)
+For the owner-authorized search, use the [parallel runner commands](PARALLEL.md)
 for the current three-projection search. The following historical commands
 reproduce the earlier two-projection procedure. Substitute the reviewed immutable
 revision. The runner never starts these modes automatically.

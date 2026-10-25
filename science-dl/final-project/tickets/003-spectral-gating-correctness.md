@@ -1,6 +1,10 @@
 # 003: Verify spectral gates in isolation
 
-**Status:** Implemented; awaiting PR review. **Dependencies:** Interface and implementation from 002.
+**Status:** Complete; independent correctness checks merged.
+**Dependencies:** Interface and implementation from 002.
+
+See [the module validation documentation](../SPECTRAL_GATING.md#validation-and-ci)
+and `tests/test_spectral_gating_correctness.py` for the implemented audit.
 
 ## Goal
 

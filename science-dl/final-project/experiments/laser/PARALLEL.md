@@ -62,7 +62,9 @@ Change only `CUDA_VISIBLE_DEVICES` to use a different number of devices. Numeric
 indices and GPU UUIDs are accepted; each fresh worker sees only its assigned
 device as `cuda:0`. Alternatively pass `--devices 0,1,2,3,4`, which overrides the
 environment mask. Without either mask the launcher uses all devices CUDA exposes.
-On this host, current execution authorization remains GPU 0 only.
+The earlier bounded validation used GPU 0 only. The owner has since started
+the multi-GPU search; use the devices agreed for that run rather than treating
+these example device lists as authorization to consume additional GPUs.
 
 The default batch size is **128**, following owner review of its speed and
 small answer-loss differences from batch 32. The initial 512-prompt benchmark
