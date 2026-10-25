@@ -82,10 +82,8 @@ CPU runner, best validation checkpoint, and the loading interface for ticket 005
 frozen-backbone protocol that recovers known independent and cutoff gate targets
 on synthetic fixtures and inside the MNIST reference, with W&B recovery curves.
 
-[Configurable Qwen gates](QWEN_GATES.md) documents ticket 006's target
-configuration, factor reuse, gate-only checkpoints, and construction/restoration
-interfaces for tickets 008–010. The owner-authorized pretrained GPU-0 check passed
-on valid tokens. Its right-padding-only logit discrepancy is accepted as
-nonblocking because the current objectives exclude those positions; the measured
-strict failure remains documented. The integration also includes CPU checks with
-a tiny randomly initialized Qwen model.
+[Qwen spectral gates](QWEN_GATES.md) explains how to select MLP projections, train
+their gate parameters, reuse SVD factors, save checkpoints, and restore the base
+model. The [reconstruction report](experiments/qwen-gates/README.md) records CPU
+and pretrained GPU checks. Valid-token outputs passed; the padding-only logit
+discrepancy is accepted for objectives that exclude those positions.

@@ -1,4 +1,10 @@
-"""CPU-only ticket-006 checks. No pretrained weights, downloads or CUDA access."""
+"""Test Qwen spectral-gate configuration, numerical fidelity, and model restoration.
+
+CPU fixtures cover target validation, frozen-backbone optimization, checkpoint
+loading, factor reuse, and cleanup after failures. A small randomly initialized
+Qwen3 model exercises attention masks and padding; pretrained loaders and device
+transfers are replaced with CPU stand-ins when testing the command line.
+"""
 
 import json
 from copy import deepcopy
@@ -14,7 +20,11 @@ from spectral_gating import SpectralLinear
 
 
 class TinyModel(nn.Module):
-    """Fast Qwen-shaped fixture; actual Qwen attention is tested separately below."""
+    """Two-layer MLP model with Qwen projection paths for target and checkpoint tests.
+
+    Omits attention; test_real_random_qwen_masking_padding_and_factorized_logits
+    covers the causal-attention model.
+    """
 
     def __init__(self):
         super().__init__()
@@ -527,7 +537,7 @@ def test_load_construction_failure_preserves_fresh_base(monkeypatch):
 
 @pytest.mark.parametrize("passes", [True, False])
 def test_pretrained_command_contract_using_only_cpu_mocks(tmp_path, monkeypatch, passes):
-    """Exercise the CLI/report path, replacing every pretrained/device operation."""
+    """Check CLI loading options, JSON reports, failure exits, and restoration with CPU mocks."""
     from transformers import AutoModelForCausalLM, AutoTokenizer
     from transformers.models.auto import tokenization_auto
 

@@ -155,11 +155,12 @@ class SpectralLinear(nn.Module):
 
     @contextmanager
     def all_open(self):
-        """Run the factorized forward path with every gate exactly one.
+        """Temporarily set every gate to one to check reconstruction of the source layer.
 
-        This is a fixed reconstruction diagnostic, not an initialization: exact
-        all-one gates cannot be produced by sigmoid logits, and this context
-        never modifies ``gate_logits``. Nested use is rejected.
+        Forward still uses the SVD factors, but gate logits do not affect its
+        output inside this context. Exiting restores the learned gate values,
+        including after an exception. Logit parameters are never modified.
+        Nesting this context on the same layer raises RuntimeError.
         """
         if self._all_open:
             raise RuntimeError("all_open is already active")

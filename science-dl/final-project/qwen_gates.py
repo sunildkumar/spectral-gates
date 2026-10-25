@@ -1,4 +1,17 @@
-"""Configurable FP32 Qwen spectral gates; see QWEN_GATES.md for the contract."""
+"""Add trainable spectral gates to selected Qwen3 MLP projections.
+
+Each selected weight matrix W is replaced by U diag(s * g) Vh, where U, s,
+and Vh are fixed singular value decomposition (SVD) factors and g contains
+learned attenuation values.
+The rest of the model stays frozen. Targets can use independent component
+gates or a smooth spectral cutoff, with separate settings for each matrix.
+
+This module validates target configurations, installs and restores gated
+layers, and saves their factors and learned parameters for reuse. Its command
+line interface checks reconstruction of a pretrained model on ordinary and
+padded token sequences and writes a JSON report. See QWEN_GATES.md for API
+examples, commands, and interpretation of the numerical results.
+"""
 
 from __future__ import annotations
 
@@ -24,12 +37,20 @@ REVISION = "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
 PROJECTIONS = ("gate_proj", "up_proj", "down_proj")
 SVD_RELATIVE_ERROR_TOLERANCE = 1e-5
 CHECKPOINT_VERSION = 1
-# Declared before pretrained verification. Never enlarged automatically on failure.
+# Weight errors use a relative Frobenius norm; output errors use atol + rtol * abs(reference).
 DIAGNOSTIC_TOLERANCES = {"weight_relative": 1e-5, "output_atol": 1e-4, "output_rtol": 1e-4}
 
 
 @dataclass(frozen=True)
 class GateTarget:
+    """Select one MLP matrix and specify how its spectral gates are initialized.
+
+    ``layer`` is a zero-based transformer layer index. ``projection`` is
+    gate_proj, up_proj, or down_proj. Independent gates require initial_gates
+    in (0, 1); cutoff gates require an interior initial_cutoff measured in
+    singular-component positions and a positive temperature.
+    """
+
     layer: int
     projection: str
     formulation: Formulation
@@ -40,6 +61,8 @@ class GateTarget:
 
 @dataclass(frozen=True)
 class ResolvedTarget:
+    """Pair a validated gate configuration with its exact model module path."""
+
     target: GateTarget
     module_path: str
 
@@ -120,7 +143,11 @@ def _gate_kwargs(target: GateTarget, rank: int) -> dict:
 
 
 def resolve_targets(model: nn.Module, targets: list[GateTarget]) -> list[ResolvedTarget]:
-    """Resolve and validate every setting before decomposition or model mutation."""
+    """Return target module paths in configuration order without changing the model.
+
+    Reject empty selections, invalid layers or projections, shared weights,
+    non-linear modules, and gate settings outside their supported ranges.
+    """
     if not isinstance(targets, list) or not targets:
         raise ValueError("Gate configuration must be a nonempty list; selects no targets")
     layers = getattr(getattr(model, "config", None), "num_hidden_layers", None)
@@ -154,7 +181,14 @@ def resolve_targets(model: nn.Module, targets: list[GateTarget]) -> list[Resolve
 
 
 def decompose(weight: Tensor) -> tuple[Tensor, Tensor, Tensor, dict]:
-    """LASER procedure: one full reduced FP32 SVD, gesvd on CUDA, <=1e-5 error."""
+    """Return reduced FP32 SVD factors and their reconstruction metadata.
+
+    Returns (U, s, Vh, provenance), with rank min(weight.shape) and
+    weight approximately equal to U diag(s) Vh.
+    Uses the QR-based gesvd driver on CUDA, matching the Qwen LASER adapter.
+    Raise RuntimeError if the relative Frobenius reconstruction error exceeds
+    SVD_RELATIVE_ERROR_TOLERANCE or is nonfinite.
+    """
     if weight.dtype != torch.float32 or not torch.isfinite(weight).all():
         raise ValueError("SVD input must be finite FP32")
     driver = "gesvd" if weight.device.type == "cuda" else None
@@ -182,7 +216,13 @@ def decompose(weight: Tensor) -> tuple[Tensor, Tensor, Tensor, dict]:
 
 
 def scale_factor_artifact(artifact: dict, scale: float) -> dict:
-    """Explicit controlled-recovery spectrum scaling, without another SVD."""
+    """Copy saved factors and multiply their singular values by a positive scale.
+
+    Update the recorded scale and factor hashes so the result can be validated
+    against the same original matrix. For example, doubling the spectrum makes
+    independent gates of 0.5 reproduce the original weight, providing a known
+    target for testing gate optimization.
+    """
     _finite_number(scale, "spectrum scale")
     if scale <= 0:
         raise ValueError("Spectrum scale must be positive")
@@ -227,7 +267,7 @@ def _validate_artifact(original: nn.Linear, artifact: dict) -> None:
     scale = _finite_number(provenance["spectrum_scale"], "spectrum scale")
     if scale <= 0:
         raise ValueError("Spectrum scale must be positive")
-    # Reuse the exact saved coordinates; verify compatibility without decomposing.
+    # Divide out recovery scaling to compare the saved basis with its source weight.
     with torch.no_grad():
         u, s, vh = (state[name].to(original.weight.device) for name in ("U", "s", "Vh"))
         error = float(
@@ -239,7 +279,13 @@ def _validate_artifact(original: nn.Linear, artifact: dict) -> None:
 
 
 class GatedModelHandle:
-    """Own replacements and original modules until restore(); snapshots are standalone."""
+    """Manage a model's gated layers, checkpoints, and original linear modules.
+
+    Retains the original module objects and parameter trainability flags so
+    restore() can undo the integration. Checkpoints copy factors and gate
+    parameters; they can be loaded into another copy of the base model without
+    retaining this handle.
+    """
 
     def __init__(self, model, resolved, originals, replacements, trainability, manifest):
         self.model = model
@@ -252,9 +298,11 @@ class GatedModelHandle:
 
     @property
     def module_paths(self) -> list[str]:
+        """Return selected module paths in configuration order."""
         return [entry.module_path for entry in self.resolved]
 
     def gated_modules(self) -> dict[str, SpectralLinear]:
+        """Return the active gated layers, checking that none was replaced externally."""
         if not self._active:
             raise RuntimeError("Gated model handle has been restored")
         if any(
@@ -264,14 +312,18 @@ class GatedModelHandle:
         return dict(self._replacements)
 
     def gate_parameters(self) -> list[tuple[str, nn.Parameter]]:
-        """Only declared gate logits, suitable for explicit optimizer parameter groups."""
+        """Return ordered (full name, parameter) pairs for the selected gate logits."""
         return [
             (f"{path}.gate_logits", module.gate_logits)
             for path, module in self.gated_modules().items()
         ]
 
     def restore(self) -> nn.Module:
-        """Restore original module objects and every original requires_grad flag; idempotent."""
+        """Restore original linear modules and requires_grad flags, and return the model.
+
+        Repeated calls are harmless. After restoration, this handle can no
+        longer provide gated modules or create gate checkpoints.
+        """
         if self._active:
             self.gated_modules()
             for path, module in self.originals.items():
@@ -282,7 +334,11 @@ class GatedModelHandle:
         return self.model
 
     def checkpoint(self) -> dict:
-        """One manifest plus existing standalone SpectralLinear envelopes, no backbone."""
+        """Copy the manifest, frozen factors, and learned gate state into a checkpoint.
+
+        The checkpoint contains one SpectralLinear checkpoint per target.
+        Unselected backbone weights are supplied by the base model on loading.
+        """
         return {
             "version": CHECKPOINT_VERSION,
             "manifest": deepcopy(self.manifest),
@@ -290,10 +346,15 @@ class GatedModelHandle:
         }
 
     def save(self, path: str | Path) -> None:
+        """Write checkpoint() to a file with torch.save."""
         torch.save(self.checkpoint(), path)
 
     def factor_artifacts(self) -> dict[str, dict]:
-        """Reusable frozen coordinates for ticket 010, independent of learned gate values."""
+        """Copy each target's frozen factors, bias, and provenance, keyed by module path.
+
+        Pass these artifacts to apply_gates to compare different gate settings
+        in the same spectral basis without recomputing the SVD.
+        """
         modules = self.gated_modules()
         return {
             entry["module_path"]: {
@@ -314,7 +375,7 @@ def _install(model, resolved, replacements, manifest) -> GatedModelHandle:
     trainability = [(parameter, parameter.requires_grad) for parameter in model.parameters()]
     swapped = []
     try:
-        # Include the original selected parameters retained outside the patched tree.
+        # Freeze originals before removing them from the registered model parameters.
         model.requires_grad_(False)
         for path, module in replacements.items():
             module.train(originals[path].training)
@@ -349,10 +410,16 @@ def apply_gates(
     model_revision: str = REVISION,
     factor_artifacts: dict[str, dict] | None = None,
 ) -> GatedModelHandle:
-    """Prepare all replacements first, then atomically install and freeze the backbone.
+    """Replace the configured linear layers with spectral gates and return their handle.
 
-    Supplied factor artifacts (optionally explicitly scaled for recovery) bypass
-    SVD entirely; their base identity, shapes, hashes and reconstruction are checked.
+    The base model must be FP32 and match model_revision. Each target uses one
+    reduced SVD unless factor_artifacts supplies saved factors for every target.
+    Supplied factors are checked against the source weights and recorded hashes;
+    their spectrum may have been scaled with scale_factor_artifact.
+
+    All replacements are constructed before installation. Only their gate
+    logits remain trainable. A failure during installation restores the original
+    modules and requires_grad flags.
     """
     _validate_model(model, model_revision)
     resolved = resolve_targets(model, targets)
@@ -394,10 +461,15 @@ def apply_gates(
 def load_gates(
     model: nn.Module, checkpoint: dict, *, expected_revision: str = REVISION
 ) -> GatedModelHandle:
-    """Load saved envelopes directly into a fresh FP32 model, without an SVD.
+    """Install saved factors and learned gates into an ungated copy of the base model.
 
-    Read files with torch.load(..., weights_only=True, map_location='cpu'). Each
-    restored module is moved to its destination linear's device automatically.
+    ``checkpoint`` is a dictionary returned by GatedModelHandle.checkpoint().
+    Load a file with torch.load(..., weights_only=True, map_location='cpu').
+    The base model must match expected_revision and the recorded source weights.
+    Each restored layer is moved to its destination linear's device.
+
+    Validate and construct every replacement before changing the model. Loading
+    reuses the exact saved factors and does not compute an SVD.
     """
     _validate_model(model, expected_revision)
     if checkpoint.get("version") != CHECKPOINT_VERSION:
@@ -483,10 +555,17 @@ def _output_comparison(actual, reference, mask):
 def verify_all_open(
     handle: GatedModelHandle, input_ids: Tensor, attention_mask: Tensor | None = None
 ) -> dict:
-    """Compare original and actual all-open factorized paths; restore modes/hooks on error.
+    """Measure reconstruction errors with all selected gates set to one.
 
-    Both all positions and valid-token positions are reported, so padding does
-    not hide a numerical failure. All targets are open simultaneously.
+    Run the original linear modules and the gated modules on identical inputs.
+    Return per-target weight/output errors and full-model logit errors. The
+    aggregate ``passed`` flag checks every output position, including padding;
+    ``valid_logits`` and ``valid_layer_output`` separately report positions
+    selected by attention_mask.
+
+    All selected gates are open simultaneously. Restore the patched modules,
+    individual training modes, hooks, and learned gate values after the check,
+    including when a forward pass fails.
     """
     if attention_mask is not None and (
         attention_mask.shape != input_ids.shape
@@ -545,6 +624,7 @@ def verify_all_open(
 
 
 def load_config(path: str | Path) -> list[GateTarget]:
+    """Read a JSON object containing a targets list of GateTarget field dictionaries."""
     data = json.loads(Path(path).read_text())
     if (
         not isinstance(data, dict)
@@ -559,15 +639,36 @@ def load_config(path: str | Path) -> list[GateTarget]:
 
 
 def main(argv=None) -> None:
-    """Bounded verification only; no dataset access, generation, optimization or LASER search."""
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--config", type=Path, required=True)
-    parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--device", default="cuda:0", choices=("cuda:0", "cuda:1"))
+    """Write pretrained reconstruction measurements for one or two selected matrices.
+
+    Evaluate a fixed ordinary sequence and two masked batches with left and
+    right padding. The JSON report includes token IDs, SVD provenance, numerical
+    settings, and reconstruction errors. Exit unsuccessfully if the all-position
+    check fails; valid-token results are recorded separately.
+    """
+    parser = argparse.ArgumentParser(
+        description="Measure how closely all-open spectral gates reproduce pretrained Qwen outputs.",
+        epilog="The JSON report includes weight, projection-output, and logit errors for ordinary and padded inputs.",
+    )
+    parser.add_argument(
+        "--config",
+        type=Path,
+        required=True,
+        help="JSON file selecting MLP matrices and gate settings",
+    )
+    parser.add_argument(
+        "--output", type=Path, required=True, help="Destination JSON reconstruction report"
+    )
+    parser.add_argument(
+        "--device",
+        default="cuda:0",
+        choices=("cuda:0", "cuda:1"),
+        help="Logical device index within CUDA_VISIBLE_DEVICES",
+    )
     parser.add_argument(
         "--allow-pretrained-cuda",
         action="store_true",
-        help="Explicitly enable the authorized verification",
+        help="Load the pretrained model and run the reconstruction checks on CUDA",
     )
     parser.add_argument(
         "--allow-download",

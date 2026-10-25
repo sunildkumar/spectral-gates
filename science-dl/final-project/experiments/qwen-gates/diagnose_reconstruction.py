@@ -1,8 +1,20 @@
-"""Replay the bounded dense/factorized comparison after qwen_gates.py verification.
+"""Identify the source of numerical error in Qwen spectral reconstruction.
 
-Run from science-dl/final-project with only the authorized GPU visible and the
-same cache-only environment as the primary command. This is a numerical check,
-not task evaluation or training. Tolerances remain unchanged.
+Compare pretrained-model logits with two implementations of its selected MLP
+weights: dense linear layers reconstructed as U diag(s) Vh, and spectral layers
+that multiply by the SVD factors separately with every gate set to one. Comparing
+these paths separates SVD reconstruction error from differences introduced by
+the factorized forward pass. Repeated original-model passes also check whether
+the reference outputs are deterministic.
+
+Read token IDs, attention masks, target settings, and thresholds from
+results/qwen-gates/verification.json, produced by qwen_gates.py. Write errors
+for all positions and valid tokens to results/qwen-gates/numerical-isolation.json,
+including counts and examples of threshold violations.
+
+Run from science-dl/final-project. The script loads cached Qwen3-0.6B Base weights
+on logical cuda:0 and checks three input cases with at most 64 input tokens.
+See QWEN_GATES.md for environment setup, commands, and interpretation.
 """
 
 import argparse
@@ -17,11 +29,18 @@ from torch import nn
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--allow-pretrained-cuda", action="store_true")
+    """Compare original, dense-reconstructed, and factorized model outputs on saved inputs."""
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
+    parser.add_argument(
+        "--allow-pretrained-cuda",
+        action="store_true",
+        help="Load cached pretrained weights and run comparisons on logical cuda:0",
+    )
     args = parser.parse_args()
     if not args.allow_pretrained_cuda:
-        parser.error("Requires explicit --allow-pretrained-cuda; expose only the authorized GPU")
+        parser.error("Pass --allow-pretrained-cuda to load cached weights and run CUDA comparisons")
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     from transformers import AutoModelForCausalLM
 
@@ -39,13 +58,13 @@ def main():
     ):
         raise ValueError("Expected the three bounded verification cases, at most 64 input tokens")
     if any(case["tolerances"] != qg.DIAGNOSTIC_TOLERANCES for case in recorded_cases.values()):
-        raise ValueError("Replay tolerances disagree with the recorded primary run")
+        raise ValueError("verification.json uses different numerical thresholds")
     manifest = original_report["manifest"]
     if manifest["model"] != qg.MODEL or manifest["model_revision"] != qg.REVISION:
-        raise ValueError("Primary report has a different base model/revision")
+        raise ValueError("verification.json targets a different base model or revision")
     targets = [qg.GateTarget(**entry["target"]) for entry in manifest["targets"]]
     if not 1 <= len(targets) <= 2:
-        raise ValueError("Replay requires one or two recorded targets")
+        raise ValueError("verification.json must select one or two projections")
     model = (
         AutoModelForCausalLM.from_pretrained(
             qg.MODEL,
@@ -66,6 +85,7 @@ def main():
     }
 
     def run_all():
+        """Return logits for each saved input case using the model's current projections."""
         with torch.no_grad():
             return {
                 name: model(input_ids=ids, attention_mask=mask, use_cache=False).logits.detach()
@@ -73,6 +93,7 @@ def main():
             }
 
     def compare(actual, reference, mask):
+        """Summarize logit differences and locate elements exceeding atol + rtol * abs(reference)."""
         diff = (actual - reference).abs()
         threshold = (
             qg.DIAGNOSTIC_TOLERANCES["output_atol"]
@@ -105,7 +126,7 @@ def main():
     base = run_all()
     repeated = run_all()
     report = {
-        "purpose": "Bounded isolation of strict all-position reconstruction failure; no tolerance change",
+        "purpose": "Compare pretrained logits with dense SVD reconstruction and factorized projections",
         "cuda_visible_devices": os.environ.get("CUDA_VISIBLE_DEVICES"),
         "base_repeat_max_abs_diff": {n: float((base[n] - repeated[n]).abs().max()) for n in cases},
         "comparisons": {},

@@ -1,10 +1,9 @@
 # 006: Configurable spectral-gate integration in Qwen
 
-**Status:** Implementation prepared for PR review. Pretrained GPU-0 verification
-passed valid-token checks; the measured right-padding-only logit discrepancy is
-accepted as nonblocking for the current masked objectives, with the justification
-below. Numerical thresholds are unchanged. See
-[interface and validation](../QWEN_GATES.md). The PR remains unmerged.
+**Status:** Implementation ready for review. Pretrained valid-token checks passed;
+the padding-only logit discrepancy is accepted for the masked objectives described
+below. See the [usage guide](../QWEN_GATES.md) and
+[reconstruction results](../experiments/qwen-gates/README.md).
 **Dependencies:** 002 and passing 003.
 
 ## Goal
@@ -53,8 +52,8 @@ configuration now, while keeping the first learning experiment to one matrix.
 
 ## Accepted numerical limitation: masked right-padding logits
 
-The owner accepts the observed padding-only discrepancy as nonblocking for the
-current training and evaluation paths. The pretrained check found 881 logit
+The padding-only discrepancy is nonblocking for the current training and
+evaluation paths. The pretrained check found 881 logit
 elements outside the original all-position threshold, with maximum absolute
 difference `2.89e-4`. Every violation occurred at a right-padding position;
 all valid-token logits, selected weights, and projection outputs passed.
