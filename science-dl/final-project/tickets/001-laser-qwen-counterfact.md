@@ -1,8 +1,11 @@
 # 001: Reproduce the LASER procedure on Qwen3-0.6B Base
 
-**Status:** Port implemented; bounded smoke test passed. Paused for owner review
-before the full sweep. See the [report](../experiments/laser/REPORT.md) and
-[agreed protocol](../experiments/laser/README.md). This ticket is not complete.
+**Status:** Implementation and validation merged; calibration search in progress
+per the owner's October 24, 2026 update. Final selection and held-out evaluation
+are not yet documented, so this ticket is not complete. See the
+[historical smoke report](../experiments/laser/REPORT.md),
+[validation follow-up](../experiments/laser/review-fixes/REPORT.md), and
+[agreed protocol](../experiments/laser/README.md).
 
 ## Goal
 
@@ -68,7 +71,7 @@ a starting benchmark, not a commitment to a factuality-only research direction.
 - A short report states whether LASER helps, by how much, and any departures
   from the authors' preprocessing, scoring, split, or decomposition procedure.
 
-## Agreed execution checkpoint
+## Historical smoke-test checkpoint (completed)
 
 Use only physical GPU 0 (24 GB RTX 4090). Run the unchanged model and one
 late-layer intervention on the first 32 calibration examples, then report
@@ -79,11 +82,17 @@ answer matching with at most 10 new tokens; prompt-plus-completion matching is
 diagnostic only. Select by calibration accuracy with answer CE as tie-breaker.
 Learned-gate fitting data will be decided separately; do not create a 60/20/20 split.
 
+The owner subsequently authorized and started the full calibration search.
+The [parallel runner](../experiments/laser/PARALLEL.md) and checked-in run script
+record its expanded execution configuration; the GPU-0 smoke restriction above
+describes that earlier bounded check. Learned-gate fitting/validation preparation
+is now specified separately in [ticket 007](007-reproducible-training-data.md).
+
 ## Out of scope
 
 Learned gates, greedy multi-matrix composition, block splitting, other model
 sizes, and additional datasets. This ticket creates the first LASER baseline;
-it does not authorize a large unattended sweep.
+execution must follow the owner's separately agreed devices and budget.
 
 ## Sources
 

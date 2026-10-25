@@ -1,6 +1,7 @@
 # 004: Train a small MNIST reference MLP
 
-**Status:** Implemented; see [run report and agreed settings](../MNIST_REFERENCE.md). **Dependencies:** None; can proceed alongside 001/002.
+**Status:** Complete; implementation and reference training run merged. See
+[run report and agreed settings](../MNIST_REFERENCE.md). **Dependencies:** None.
 
 ## Goal
 

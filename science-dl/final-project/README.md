@@ -4,15 +4,16 @@
 document the implementation of ticket 002 and the ticket-003 independent
 numerical audit of the spectral-gating module.
 
-[Proposal draft](PROPOSAL.md) — written by the owner; agents assist with advising,
+[Proposal Markdown](PROPOSAL.md) — written by the owner; agents assist with advising,
 review, and administrative or formatting work.
 
-The current [LaTeX review copy](PROPOSAL.tex) and [rendered PDF](PROPOSAL.pdf)
-preserve the draft's substantive wording, with formatted citations. Markdown remains
-the editable draft; the LaTeX and PDF are snapshots and must be refreshed after
-subsequent edits. Methodology and evaluation are not yet written.
+The owner has submitted the proposal, including methodology and evaluation.
+The [LaTeX source](PROPOSAL.tex) and [rendered PDF](PROPOSAL.pdf) contain its
+submission layout and formatted citations. Markdown remains editable; later
+edits require explicitly refreshing the LaTeX/PDF. The visualization was
+intentionally removed from the LaTeX submission version.
 
-Rebuild the review copy from its LaTeX source at the repository root:
+Rebuild the PDF from its LaTeX source at the repository root:
 
 ```sh
 make latex TEX_FILE=science-dl/final-project/PROPOSAL.tex
@@ -27,6 +28,18 @@ not an approved experimental plan.
 [Review the research context as a PDF](RESEARCH_CONTEXT.pdf).
 
 Agent instructions are in [AGENTS.md](AGENTS.md).
+
+## Implementation status
+
+As of October 24, 2026, tickets 002–005 are complete and merged: reusable gate
+modules, their independent numerical audit, the trained MNIST reference, and
+controlled gate-recovery checks. Ticket 001's LASER port and validation are
+merged; the owner reports that the full calibration search is running.
+Final selection and held-out results have not been recorded here.
+
+The [ticket index](tickets/README.md) records status, evidence, and dependencies,
+including planned tickets 006–012 for Qwen integration and the first gate-training
+experiment. Preliminary calibration improvements are not held-out results.
 
 ## Python environments
 
@@ -46,7 +59,8 @@ PyTorch installation. Do not select both PyTorch groups in one environment.
 
 The [LASER baseline protocol and commands](experiments/laser/README.md) record
 the agreed Qwen port, original ordered 20%/80% split, and smoke-test checkpoint.
-The full sweep remains pending owner review of the smoke test.
+The owner has proceeded beyond the smoke-test checkpoint and is running the
+calibration sweep; older smoke reports describe the earlier execution stage.
 The [parallel search runner](experiments/laser/PARALLEL.md) distributes the
 588-candidate MLP grid across the GPUs visible at invocation and supports resuming
 completed candidates with a different device count.

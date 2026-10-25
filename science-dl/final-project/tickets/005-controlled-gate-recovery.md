@@ -1,6 +1,8 @@
 # 005: Recover known spectral gate targets
 
-**Status:** Implemented; see [the run report and protocol](../GATE_RECOVERY.md). **Dependencies:** 002, passing 003, and the reference from 004.
+**Status:** Complete; implementation and controlled recovery results merged. See
+[the run report and protocol](../GATE_RECOVERY.md).
+**Dependencies:** 002, passing 003, and the reference from 004.
 
 ## Goal
 
