@@ -1,9 +1,10 @@
 # LASER on Qwen3-0.6B Base
 
-The port, smoke checks, and subsequent validation are merged. As of October 24,
-2026, the owner reports that the full calibration search is running using the
-[parallel runner](PARALLEL.md). Final selection and held-out results have not
-been recorded here. This is an owner-reported status, not live process monitoring.
+The port, smoke checks, and subsequent validation are merged. The complete
+588-intervention calibration search finished on October 24, 2026 using the
+[parallel runner](PARALLEL.md). The [run report and saved results](runs/2026-10-24-qwen3-0.6b-counterfact/README.md)
+record selection and outcomes; [three programmatic figures](figures/README.md)
+read those results directly. Held-out evaluation remains unrun.
 
 The [historical smoke-test report](REPORT.md) records earlier numerical checks
 and cost estimates; the [validation follow-up](review-fixes/REPORT.md) records

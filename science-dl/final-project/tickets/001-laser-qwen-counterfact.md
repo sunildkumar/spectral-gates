@@ -1,8 +1,9 @@
 # 001: Reproduce the LASER procedure on Qwen3-0.6B Base
 
-**Status:** Implementation and validation merged; calibration search in progress
-per the owner's October 24, 2026 update. Final selection and held-out evaluation
-are not yet documented, so this ticket is not complete. See the
+**Status:** Implementation and validation merged; the full calibration search
+and selection are complete. Held-out evaluation remains unrun, so this ticket
+is not complete. See the [completed run report and results](../experiments/laser/runs/2026-10-24-qwen3-0.6b-counterfact/README.md),
+the
 [historical smoke report](../experiments/laser/REPORT.md),
 [validation follow-up](../experiments/laser/review-fixes/REPORT.md), and
 [agreed protocol](../experiments/laser/README.md).
