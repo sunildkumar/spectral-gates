@@ -326,6 +326,49 @@ class AnswerOnlyCollatorChecks(unittest.TestCase):
         self.assertGreater(token_mean, 0)
         self.assertNotAlmostEqual(token_mean, example_mean)  # unequal answer lengths
 
+    def test_low_precision_loss_avoids_full_context_cast_and_preserves_gradients(self):
+        from unittest.mock import patch
+
+        collator, examples = self.examples()
+        examples[0]["question"] = "q" * 64
+        batch = collator(examples)
+        shared_nll = gate_data.answer_nll
+        for dtype in (torch.float16, torch.bfloat16):
+            with self.subTest(dtype=dtype):
+                logits = torch.randn(
+                    3, batch["input_ids"].shape[1], 130, dtype=dtype, requires_grad=True
+                )
+
+                def checked_nll(
+                    view, ids, prompt_length, expected_dtype=dtype, source_logits=logits
+                ):
+                    self.assertEqual(view.dtype, expected_dtype)
+                    self.assertEqual(
+                        view.untyped_storage().data_ptr(),
+                        source_logits.untyped_storage().data_ptr(),
+                    )
+                    return shared_nll(view, ids, prompt_length)
+
+                with patch.object(gate_data, "answer_nll", side_effect=checked_nll) as checked:
+                    actual = gate_data.answer_loss(logits, batch)["per_example_sum"]
+                self.assertEqual(checked.call_count, len(examples))
+                # Independent, shifted masked-CE reference. Full-context conversion
+                # is intentionally limited to this small CPU fixture.
+                expected = (
+                    torch.nn.functional.cross_entropy(
+                        logits[:, :-1].float().reshape(-1, 130),
+                        batch["labels"][:, 1:].reshape(-1),
+                        reduction="none",
+                    )
+                    .reshape(3, -1)
+                    .sum(1)
+                )
+                self.assertEqual(actual.dtype, torch.float32)
+                torch.testing.assert_close(actual, expected)
+                actual_grad = torch.autograd.grad(actual.sum(), logits, retain_graph=True)[0]
+                expected_grad = torch.autograd.grad(expected.sum(), logits)[0]
+                torch.testing.assert_close(actual_grad, expected_grad)
+
     def test_causal_shift_first_label_predicted_from_last_prompt_position(self):
         collator, examples = self.examples()
         batch = collator(examples[:1])

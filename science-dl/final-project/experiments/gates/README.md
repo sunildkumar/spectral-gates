@@ -144,13 +144,14 @@ uv run --locked ruff check gate_data.py tests/test_gate_data.py
 uv run --locked ruff format --check gate_data.py tests/test_gate_data.py
 ```
 
-The local CPU suite passed **107 tests and 9 subtests**, including **24 data and
-collator tests** (4 subtests). Fixtures exercise aligned and crossing boundaries,
+The local CPU suite passed **108 tests and 11 subtests**, including **25 data and
+collator tests** (6 subtests). Fixtures exercise aligned and crossing boundaries,
 integer IDs after JSON round trips, fact grouping/test exclusion, reproducibility,
 changed text and tampered metadata rejection, scoped preprocessing provenance,
 named partition loading, multi-token answers, boundary fallback, positional
 EOS/padding masks, causal shifting,
-unequal-length loss and gradient agreement, and context-limit rejection.
+unequal-length loss and gradient agreement, FP16/BF16 loss and gradient parity
+without a full-context FP32 copy, and context-limit rejection.
 Manifest regeneration from the downloaded dataset is checked byte for byte.
 The reused CPU environment has the same dependency declarations and lockfile as
 this branch. No model weights, GPU experiments, test-set performance evaluation,

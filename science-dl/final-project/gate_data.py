@@ -386,7 +386,7 @@ def answer_loss(logits, batch):
             raise ValueError(f"Row {index}: labels/answer-length metadata mismatch")
         per_example_sum.append(
             answer_nll(
-                logits[index : index + 1, :length].float(),
+                logits[index : index + 1, :length],
                 batch["input_ids"][index : index + 1, :length],
                 prompt_length,
             )
