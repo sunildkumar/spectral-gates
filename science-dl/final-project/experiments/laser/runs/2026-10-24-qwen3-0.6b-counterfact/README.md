@@ -78,19 +78,19 @@ full calibration, worker baseline accuracy agreement, and `test_evaluated=false`
   checksums, and the CSV line-ending normalization.
 - [`worker-plans/`](worker-plans): original disjoint assignments and execution order.
 - [`worker-metadata/`](worker-metadata): original GPU, driver, CUDA, and software records.
-- [`VALIDATION.md`](VALIDATION.md): archive parity, plot regeneration, PDF review,
+- [`VALIDATION.md`](VALIDATION.md): archive parity, plot regeneration, visual review,
   and project-check results.
 
 Per-example JSONL generations, dataset, model files, and caches remain outside
 Git at their recorded paths. Their checksums are retained; their absence from a
 normal clone does not prevent reading results or regenerating figures.
 
-The [three figures and plotting script](../../partial-figure2/README.md) read this
+The [three figures and plotting script](../../figures/README.md) read this
 run's collected JSON directly. Run from the repository root:
 
 ```bash
 uv run --project science-dl/final-project --locked python \
-  science-dl/final-project/experiments/laser/partial-figure2/plot_results.py
+  science-dl/final-project/experiments/laser/figures/plot_results.py
 ```
 
 The script computes every plotted metric, baseline, annotation, outcome count,

@@ -226,8 +226,7 @@ def scatter(output, rows, metadata, fractions, colors):
         color="#4b5563",
     )
     fig.tight_layout(rect=(0, 0.17, 1, 0.95))
-    for extension in ("png", "pdf"):
-        fig.savefig(output / f"loss-vs-accuracy.{extension}", dpi=180)
+    fig.savefig(output / "loss-vs-accuracy.png", dpi=180)
     plt.close(fig)
 
 
@@ -243,7 +242,6 @@ def render(output, run=DEFAULT_RUN):
             "font.size": 10,
             "axes.spines.top": False,
             "axes.spines.right": False,
-            "pdf.fonttype": 42,
             "savefig.facecolor": "white",
         }
     )
@@ -358,8 +356,7 @@ def render(output, run=DEFAULT_RUN):
             color="#4b5563",
         )
         fig.tight_layout(rect=(0, 0.20, 1, 0.91))
-        for extension in ("png", "pdf"):
-            fig.savefig(output / f"{filename}.{extension}", dpi=180)
+        fig.savefig(output / f"{filename}.png", dpi=180)
         plt.close(fig)
     scatter(output, rows, metadata, fractions, colors)
     print(json.dumps({"completed": len(rows), "output": str(output.resolve())}))

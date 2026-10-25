@@ -1,13 +1,11 @@
 # Completed LASER calibration figures
 
-All **588 interventions** are complete. The directory keeps its original
-`partial-figure2` name for link continuity; its figures now cover the full grid.
-Each intervention uses the same **13,151 calibration prompts**. Test data remains
-untouched.
+All **588 interventions** are complete. Each intervention uses the same
+**13,151 calibration prompts**. Test data remains untouched.
 
-- [Loss by layer](loss.png) / [PDF](loss.pdf).
-- [Accuracy by layer](accuracy.png) / [PDF](accuracy.pdf).
-- [Loss versus accuracy](loss-vs-accuracy.png) / [PDF](loss-vs-accuracy.pdf).
+- [Loss by layer](loss.png).
+- [Accuracy by layer](accuracy.png).
+- [Loss versus accuracy](loss-vs-accuracy.png).
 - [Scatter data](loss-vs-accuracy.csv) and [computed analysis](analysis.json).
 - [Run report and original aggregate files](../runs/2026-10-24-qwen3-0.6b-counterfact/README.md).
 
@@ -19,7 +17,7 @@ From the repository root:
 UV_CACHE_DIR=/tmp/nyu-final-project-uv-cache \
 MPLCONFIGDIR=/tmp/nyu-final-project-matplotlib \
 uv run --project science-dl/final-project --locked python \
-  science-dl/final-project/experiments/laser/partial-figure2/plot_results.py
+  science-dl/final-project/experiments/laser/figures/plot_results.py
 ```
 
 The checked-in Python script reads `results.json`, `run.json`, and `summary.json`
@@ -31,7 +29,7 @@ computed from the run results. Earlier partial CSV/JSON inputs were removed.
 
 Use `--run PATH` to render another collected run and `--output PATH` for a
 separate output directory. This command requires no GPU, model weights, raw
-dataset, or per-example generations. It regenerates all three PNG/PDF figures,
+dataset, or per-example generations. It regenerates all three PNG figures,
 the derived scatter CSV, and `analysis.json`.
 
 ## Reading the figures

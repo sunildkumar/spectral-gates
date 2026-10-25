@@ -35,7 +35,7 @@ As of October 24, 2026, tickets 002–005 are complete and merged: reusable gate
 modules, their independent numerical audit, the trained MNIST reference, and
 controlled gate-recovery checks. Ticket 001's LASER port and validation are
 merged; its [588-candidate calibration search and selection](experiments/laser/runs/2026-10-24-qwen3-0.6b-counterfact/README.md)
-are complete, with [three reproducible figures](experiments/laser/partial-figure2/README.md).
+are complete, with [three reproducible figures](experiments/laser/figures/README.md).
 Held-out evaluation remains unrun.
 
 The [ticket index](tickets/README.md) records status, evidence, and dependencies,

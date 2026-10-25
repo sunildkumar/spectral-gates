@@ -3,7 +3,7 @@
 The port, smoke checks, and subsequent validation are merged. The complete
 588-intervention calibration search finished on October 24, 2026 using the
 [parallel runner](PARALLEL.md). The [run report and saved results](runs/2026-10-24-qwen3-0.6b-counterfact/README.md)
-record selection and outcomes; [three programmatic figures](partial-figure2/README.md)
+record selection and outcomes; [three programmatic figures](figures/README.md)
 read those results directly. Held-out evaluation remains unrun.
 
 The [historical smoke-test report](REPORT.md) records earlier numerical checks

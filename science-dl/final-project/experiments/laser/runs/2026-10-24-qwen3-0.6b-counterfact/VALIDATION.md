@@ -16,12 +16,10 @@ these artifacts.
   calculated from those records.
 - Regeneration to `/tmp/laser-final-reproduction`, using only the committed run
   files, produced byte-identical versions of **all three PNGs**, the scatter CSV,
-  and `analysis.json`. PDF creation timestamps are not used as reproducibility
-  checks.
-- All three PDFs contain one page and the `588/588` heading. Their pages were
-  rendered with a temporary uv-managed PyMuPDF 2.0 environment and visually
-  inspected: labels, legends, nonlinear scales, full point coverage, and
-  annotations are readable.
+  and `analysis.json`.
+- All three PNG figures were visually inspected: labels, legends, nonlinear
+  scales, full point coverage, and annotations are readable. The plotting
+  script generates PNG figures only.
 - Ruff checks and formatting pass for the plotting script. The combined project
   suite passes: **83 tests and 5 subtests** (11.98 seconds in the CPU environment).
 - Staged whitespace checks pass.
@@ -30,10 +28,10 @@ From the repository root, regenerate the figures and run the relevant checks:
 
 ```bash
 uv run --project science-dl/final-project --locked python \
-  science-dl/final-project/experiments/laser/partial-figure2/plot_results.py
+  science-dl/final-project/experiments/laser/figures/plot_results.py
 
 uv run --project science-dl/final-project --locked ruff check \
-  science-dl/final-project/experiments/laser/partial-figure2/plot_results.py
+  science-dl/final-project/experiments/laser/figures/plot_results.py
 
 OMP_NUM_THREADS=4 uv run --project science-dl/final-project --locked pytest -q \
   science-dl/final-project/tests
