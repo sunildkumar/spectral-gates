@@ -1,0 +1,99 @@
+{
+  "manifest_id": "17a28194d038edaaff2a66a33a0eae9790ffddb8cac9f337df96fead25d9b38a",
+  "expected_candidates": 588,
+  "completed_candidates": 588,
+  "full_calibration": true,
+  "test_evaluated": false,
+  "worker_baselines": [
+    {
+      "candidate_id": "baseline",
+      "kind": "baseline",
+      "manifest_id": "17a28194d038edaaff2a66a33a0eae9790ffddb8cac9f337df96fead25d9b38a",
+      "worker_id": "workers/attempt000/slot000",
+      "device_mask": "0",
+      "metrics": {
+        "examples": 13151,
+        "accuracy": 0.1988441943578435,
+        "prompt_plus_completion_accuracy_diagnostic": 0.2352672800547487,
+        "answer_cross_entropy_token_mean": 6.394128773463019,
+        "answer_cross_entropy_example_mean": 6.413041632358968,
+        "multi_token_answers": 153,
+        "boundary_fallbacks": 0,
+        "generated_tokens": 130674,
+        "seconds": 91.92977432254702
+      },
+      "peak_cuda_allocated_bytes": 15810591232,
+      "examples_file": "workers/attempt000/slot000/baseline.jsonl",
+      "examples_sha256": "988825c9c911bbf7d4d71218eb6687ac2eb7855f85b5cd11ff3f5e5ce7e61a62",
+      "evaluation_and_publication_seconds": 92.0082255890593
+    },
+    {
+      "candidate_id": "baseline",
+      "kind": "baseline",
+      "manifest_id": "17a28194d038edaaff2a66a33a0eae9790ffddb8cac9f337df96fead25d9b38a",
+      "worker_id": "workers/attempt000/slot001",
+      "device_mask": "1",
+      "metrics": {
+        "examples": 13151,
+        "accuracy": 0.1988441943578435,
+        "prompt_plus_completion_accuracy_diagnostic": 0.2352672800547487,
+        "answer_cross_entropy_token_mean": 6.394128773463019,
+        "answer_cross_entropy_example_mean": 6.413041632358968,
+        "multi_token_answers": 153,
+        "boundary_fallbacks": 0,
+        "generated_tokens": 130674,
+        "seconds": 92.48009470291436
+      },
+      "peak_cuda_allocated_bytes": 15810591232,
+      "examples_file": "workers/attempt000/slot001/baseline.jsonl",
+      "examples_sha256": "988825c9c911bbf7d4d71218eb6687ac2eb7855f85b5cd11ff3f5e5ce7e61a62",
+      "evaluation_and_publication_seconds": 92.5590683342889
+    },
+    {
+      "candidate_id": "baseline",
+      "kind": "baseline",
+      "manifest_id": "17a28194d038edaaff2a66a33a0eae9790ffddb8cac9f337df96fead25d9b38a",
+      "worker_id": "workers/attempt001/slot000",
+      "device_mask": "0",
+      "metrics": {
+        "examples": 13151,
+        "accuracy": 0.1988441943578435,
+        "prompt_plus_completion_accuracy_diagnostic": 0.2352672800547487,
+        "answer_cross_entropy_token_mean": 6.394128773463019,
+        "answer_cross_entropy_example_mean": 6.413041632358968,
+        "multi_token_answers": 153,
+        "boundary_fallbacks": 0,
+        "generated_tokens": 130674,
+        "seconds": 92.98956213425845
+      },
+      "peak_cuda_allocated_bytes": 15810591232,
+      "examples_file": "workers/attempt001/slot000/baseline.jsonl",
+      "examples_sha256": "988825c9c911bbf7d4d71218eb6687ac2eb7855f85b5cd11ff3f5e5ce7e61a62",
+      "evaluation_and_publication_seconds": 93.07611659821123
+    },
+    {
+      "candidate_id": "baseline",
+      "kind": "baseline",
+      "manifest_id": "17a28194d038edaaff2a66a33a0eae9790ffddb8cac9f337df96fead25d9b38a",
+      "worker_id": "workers/attempt001/slot001",
+      "device_mask": "1",
+      "metrics": {
+        "examples": 13151,
+        "accuracy": 0.1988441943578435,
+        "prompt_plus_completion_accuracy_diagnostic": 0.2352672800547487,
+        "answer_cross_entropy_token_mean": 6.394128773463019,
+        "answer_cross_entropy_example_mean": 6.413041632358968,
+        "multi_token_answers": 153,
+        "boundary_fallbacks": 0,
+        "generated_tokens": 130674,
+        "seconds": 101.72035180777311
+      },
+      "peak_cuda_allocated_bytes": 15810591232,
+      "examples_file": "workers/attempt001/slot001/baseline.jsonl",
+      "examples_sha256": "988825c9c911bbf7d4d71218eb6687ac2eb7855f85b5cd11ff3f5e5ce7e61a62",
+      "evaluation_and_publication_seconds": 101.80147201195359
+    }
+  ],
+  "worker_baseline_accuracy_agreement": true,
+  "selected_candidate_id": "layer27-up_proj-rho0.8"
+}

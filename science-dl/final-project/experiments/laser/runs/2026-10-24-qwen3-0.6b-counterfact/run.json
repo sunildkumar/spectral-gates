@@ -1,0 +1,1135 @@
+{
+  "model": "Qwen/Qwen3-0.6B-Base",
+  "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+  "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+  "data_sha256": "d017056125178a13728594e66a801357a8db9ed7973a7425554bb4271de9fc6f",
+  "calibration_examples": 13151,
+  "calibration_indices": [
+    0,
+    13151
+  ],
+  "full_calibration": true,
+  "batch_size": 128,
+  "jobs": [
+    {
+      "layer": 0,
+      "projection": "gate_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 0,
+      "projection": "up_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 0,
+      "projection": "down_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 1,
+      "projection": "gate_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 1,
+      "projection": "up_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 1,
+      "projection": "down_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 2,
+      "projection": "gate_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 2,
+      "projection": "up_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 2,
+      "projection": "down_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 3,
+      "projection": "gate_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 3,
+      "projection": "up_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 3,
+      "projection": "down_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 4,
+      "projection": "gate_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 4,
+      "projection": "up_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 4,
+      "projection": "down_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 5,
+      "projection": "gate_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 5,
+      "projection": "up_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 5,
+      "projection": "down_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 6,
+      "projection": "gate_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 6,
+      "projection": "up_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 6,
+      "projection": "down_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 7,
+      "projection": "gate_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 7,
+      "projection": "up_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 7,
+      "projection": "down_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 8,
+      "projection": "gate_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 8,
+      "projection": "up_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 8,
+      "projection": "down_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 9,
+      "projection": "gate_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 9,
+      "projection": "up_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 9,
+      "projection": "down_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 10,
+      "projection": "gate_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 10,
+      "projection": "up_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 10,
+      "projection": "down_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 11,
+      "projection": "gate_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 11,
+      "projection": "up_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 11,
+      "projection": "down_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 12,
+      "projection": "gate_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 12,
+      "projection": "up_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 12,
+      "projection": "down_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 13,
+      "projection": "gate_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 13,
+      "projection": "up_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 13,
+      "projection": "down_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 14,
+      "projection": "gate_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 14,
+      "projection": "up_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 14,
+      "projection": "down_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 15,
+      "projection": "gate_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 15,
+      "projection": "up_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 15,
+      "projection": "down_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 16,
+      "projection": "gate_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 16,
+      "projection": "up_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 16,
+      "projection": "down_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 17,
+      "projection": "gate_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 17,
+      "projection": "up_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 17,
+      "projection": "down_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 18,
+      "projection": "gate_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 18,
+      "projection": "up_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 18,
+      "projection": "down_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 19,
+      "projection": "gate_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 19,
+      "projection": "up_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 19,
+      "projection": "down_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 20,
+      "projection": "gate_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 20,
+      "projection": "up_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 20,
+      "projection": "down_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 21,
+      "projection": "gate_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 21,
+      "projection": "up_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 21,
+      "projection": "down_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 22,
+      "projection": "gate_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 22,
+      "projection": "up_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 22,
+      "projection": "down_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 23,
+      "projection": "gate_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 23,
+      "projection": "up_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 23,
+      "projection": "down_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 24,
+      "projection": "gate_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 24,
+      "projection": "up_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 24,
+      "projection": "down_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 25,
+      "projection": "gate_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 25,
+      "projection": "up_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 25,
+      "projection": "down_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 26,
+      "projection": "gate_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 26,
+      "projection": "up_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 26,
+      "projection": "down_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 27,
+      "projection": "gate_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 27,
+      "projection": "up_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    },
+    {
+      "layer": 27,
+      "projection": "down_proj",
+      "ranks": [
+        0.9,
+        0.8,
+        0.6,
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ]
+    }
+  ],
+  "dtype": "float32",
+  "svd_dtype": "float32",
+  "attention": "eager",
+  "tf32": false,
+  "seed": 0,
+  "cuda_allocator_config": "expandable_segments:True",
+  "deterministic_algorithms": true,
+  "svd_driver": "gesvd",
+  "generation": {
+    "do_sample": false,
+    "max_new_tokens": 10,
+    "min_new_tokens": 1
+  },
+  "selection_rule": "max completion-only accuracy; min token-mean answer CE; stable grid order",
+  "python": "3.13.1",
+  "software": {
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.6",
+    "tokenizers": "0.22.2",
+    "huggingface-hub": "0.36.2",
+    "numpy": "2.5.4"
+  },
+  "source_sha256": {
+    "experiments/laser/parallel_search.py": "5bcb7072dd64232aefdff5fb9ed43be13ae4993d9a3f823fd8c22a489fffec97",
+    "vendor/laser/src/intervention_qwen3_counterfact.py": "bb3d99919bd322a6e39553708c73561507a09e38b14462a71acaf959ea40dc1f",
+    "vendor/laser/src/laser/qwen3_laser.py": "1ba5050dfbb83427ec4fc839048f91e008b23a6eca78f5ed9b14e24e1bbe2dc9"
+  },
+  "manifest_id": "17a28194d038edaaff2a66a33a0eae9790ffddb8cac9f337df96fead25d9b38a"
+}

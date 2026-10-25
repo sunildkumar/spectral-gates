@@ -1,0 +1,39 @@
+{
+  "source_directory": ".build/laser/parallel-sweep",
+  "contents": "Aggregate result files and worker plans; per-example generations remain outside Git.",
+  "sha256": {
+    "baseline.json": "f0cba359a5b6d7f0e3ca51b1a99565caa526a607f8f33aaad68c516db7c30ac0",
+    "results.csv": "d05e8ed75f64f9376916875eb138ff5cf3f55a7c62f969b058ff68d2a311982a",
+    "results.json": "81f482e217268aab764ea88af2e50b532f6ac36476f3f69e5798b9c87304ce59",
+    "run.json": "fccfa1aaa5ca4a6046f3ac8616b5a859873a1faa9d98d63a00bc3b8cf0e76919",
+    "selection.json": "2f711501fd88294b386bb96f477c5958ad8d4e111d14989438598a83e1a5c963",
+    "status.json": "4a8ab34787f3696feb391eab697e6d2f6e013c39b073aa73a40cab6220950e43",
+    "summary.json": "28f3cb2320adfcb88814b136d3b50c2be38071dd5fd4da3781a6c8a2beca54eb",
+    "worker-plans/attempt000-slot000.json": "4a0d2c159a503c275396acdc3e92523cefea3bdefd123a1e317636108a857f9e",
+    "worker-plans/attempt000-slot001.json": "68ab3462073422517ef289708ace4c358a973ab58560f6ca51d3b5e693f30233",
+    "worker-plans/attempt001-slot000.json": "97b405121b9daaaf3894ddced994b7fc216e5e518f76b0a1d42b1b13c900fe81",
+    "worker-plans/attempt001-slot001.json": "f5288bb1ec0d1d6db68e72a7a9d5ccac31d6bc3b6ede7c45ed256f618c9dc1ee",
+    "worker-metadata/attempt000-slot000.json": "39d1e6fee97c7a055c73d8d6eabcd47c34fd5e6583288dce92bb9f087747c975",
+    "worker-metadata/attempt000-slot001.json": "fe719364716ccfe024357590f0d3f37403c3edec5cd7d883adf29faf48366d96",
+    "worker-metadata/attempt001-slot000.json": "fddcd6fc4dd1f8f5c038bd2020417cb6cf701cfc1733f13d86495e364e13e901",
+    "worker-metadata/attempt001-slot001.json": "dd719451811f16774404dd237126d1dbf63cdf9b688c355de9dfab16d069d75b"
+  },
+  "normalization": {
+    "results.csv": "CRLF to LF only; CSV field values unchanged."
+  },
+  "source_sha256": {
+    "run.json": "fccfa1aaa5ca4a6046f3ac8616b5a859873a1faa9d98d63a00bc3b8cf0e76919",
+    "results.json": "81f482e217268aab764ea88af2e50b532f6ac36476f3f69e5798b9c87304ce59",
+    "results.csv": "413d42f68bb1c268115b1be76f6a8e3651f5faca33925308a1272b53a5ca7e1d",
+    "baseline.json": "f0cba359a5b6d7f0e3ca51b1a99565caa526a607f8f33aaad68c516db7c30ac0",
+    "summary.json": "28f3cb2320adfcb88814b136d3b50c2be38071dd5fd4da3781a6c8a2beca54eb",
+    "selection.json": "2f711501fd88294b386bb96f477c5958ad8d4e111d14989438598a83e1a5c963",
+    "status.json": "4a8ab34787f3696feb391eab697e6d2f6e013c39b073aa73a40cab6220950e43"
+  },
+  "source_timing": {
+    "basis": "Original run.json and final status.json modification times; includes restart downtime.",
+    "run_created_utc": "2026-10-24T16:35:01.144707+00:00",
+    "completed_utc": "2026-10-25T01:34:40.951105+00:00",
+    "elapsed_seconds": 32379.806398391724
+  }
+}

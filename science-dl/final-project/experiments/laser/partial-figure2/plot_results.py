@@ -1,9 +1,9 @@
-"""Snapshot completed calibration metrics and render partial Figure-2-style plots."""
+"""Render all three LASER figures directly from collected run-specific results."""
 
 import argparse
 import csv
+import hashlib
 import json
-from datetime import UTC, datetime
 from pathlib import Path
 
 import matplotlib
@@ -15,6 +15,7 @@ from matplotlib.lines import Line2D
 from matplotlib.ticker import FormatStrFormatter, MaxNLocator
 
 HERE = Path(__file__).resolve().parent
+DEFAULT_RUN = HERE.parent / "runs/2026-10-24-qwen3-0.6b-counterfact"
 PROJECTIONS = ("gate_proj", "up_proj", "down_proj")
 FIELDS = (
     "candidate_id",
@@ -27,24 +28,32 @@ FIELDS = (
 )
 
 
-def snapshot(run, output):
+def read_results(run):
+    """Read the collected run, without a hand-maintained intermediate metric table."""
     manifest = json.loads((run / "run.json").read_text())
-    baseline = json.loads((run / "baseline.json").read_text())
-    # Candidate JSONs are atomic completion markers; partial JSONL files are excluded.
-    records = [json.loads(p.read_text()) for p in sorted((run / "candidates").glob("*.json"))]
-    assert records, "No completed candidates"
+    summary = json.loads((run / "summary.json").read_text())
+    collected = json.loads((run / "results.json").read_text())
+    baseline = next(record for record in collected if record["kind"] == "baseline")
+    records = [record for record in collected if record["kind"] == "intervention"]
+    expected = {
+        f"layer{job['layer']:02d}-{job['projection']}-rho{fraction}"
+        for job in manifest["jobs"]
+        for fraction in job["ranks"]
+    }
+    assert summary["manifest_id"] == manifest["manifest_id"]
+    assert summary["completed_candidates"] == summary["expected_candidates"] == len(expected)
+    assert len(records) == len(expected)
+    assert {r["candidate_id"] for r in records} == expected
     for record in [baseline, *records]:
         assert record["manifest_id"] == manifest["manifest_id"]
         assert record["metrics"]["examples"] == manifest["calibration_examples"]
     assert all(r["restoration_exact"] for r in records)
-    with (output / "metrics.csv").open("w", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=FIELDS, lineterminator="\n")
-        writer.writeheader()
-        for record in records:
-            row = {**record, **record["metrics"]}
-            writer.writerow({key: row[key] for key in FIELDS})
+    if (run / "archive.json").exists():
+        archive = json.loads((run / "archive.json").read_text())
+        for name, checksum in archive["sha256"].items():
+            assert hashlib.sha256((run / name).read_bytes()).hexdigest() == checksum, name
+    rows = [{key: {**record, **record["metrics"]}[key] for key in FIELDS} for record in records]
     metadata = {
-        "snapshot_utc": datetime.now(UTC).isoformat(),
         "manifest_id": manifest["manifest_id"],
         "model": manifest["model"],
         "revision": manifest["revision"],
@@ -55,9 +64,9 @@ def snapshot(run, output):
         "layers": sorted({j["layer"] for j in manifest["jobs"]}),
         "fractions": sorted({f for j in manifest["jobs"] for f in j["ranks"]}, reverse=True),
         "baseline_metrics": baseline["metrics"],
-        "test_evaluated": False,
+        "test_evaluated": summary["test_evaluated"],
     }
-    (output / "snapshot.json").write_text(json.dumps(metadata, indent=2) + "\n")
+    return rows, metadata
 
 
 def scatter(output, rows, metadata, fractions, colors):
@@ -70,6 +79,18 @@ def scatter(output, rows, metadata, fractions, colors):
             row["answer_cross_entropy_token_mean"]
         )
         point["accuracy_improvement_pp"] = 100 * (float(row["accuracy"]) - baseline["accuracy"])
+        loss_gain, accuracy_gain = point["loss_improvement"], point["accuracy_improvement_pp"]
+        point["outcome"] = (
+            "baseline_boundary"
+            if loss_gain == 0 or accuracy_gain == 0
+            else "both_improve"
+            if loss_gain > 0 and accuracy_gain > 0
+            else "accuracy_only"
+            if accuracy_gain > 0
+            else "loss_only"
+            if loss_gain > 0
+            else "both_worse"
+        )
         points.append(point)
     with (output / "loss-vs-accuracy.csv").open("w", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=list(points[0]), lineterminator="\n")
@@ -132,6 +153,32 @@ def scatter(output, rows, metadata, fractions, colors):
         )
     best_accuracy = max(points, key=lambda p: p["accuracy_improvement_pp"])
     best_loss = max(points, key=lambda p: p["loss_improvement"])
+    counts = {
+        name: sum(p["outcome"] == name for p in points)
+        for name in (
+            "both_improve",
+            "accuracy_only",
+            "loss_only",
+            "both_worse",
+            "baseline_boundary",
+        )
+    }
+    both_matrices = sorted(
+        {(int(p["layer"]), p["projection"]) for p in points if p["outcome"] == "both_improve"}
+    )
+    analysis = {
+        "manifest_id": metadata["manifest_id"],
+        "completed_candidates": len(points),
+        "test_evaluated": metadata["test_evaluated"],
+        "baseline_metrics": baseline,
+        "best_accuracy": best_accuracy,
+        "best_loss": best_loss,
+        "outcome_counts": counts,
+        "both_improve_unique_matrices": [
+            {"layer": layer, "projection": projection} for layer, projection in both_matrices
+        ],
+    }
+    (output / "analysis.json").write_text(json.dumps(analysis, indent=2) + "\n")
     for point, offset in ((best_accuracy, (-130, -35)), (best_loss, (-180, 20))):
         label = (
             f"L{point['layer']} {point['projection']}, "
@@ -184,10 +231,8 @@ def scatter(output, rows, metadata, fractions, colors):
     plt.close(fig)
 
 
-def render(output):
-    metadata = json.loads((output / "snapshot.json").read_text())
-    with (output / "metrics.csv").open() as stream:
-        rows = list(csv.DictReader(stream))
+def render(output, run=DEFAULT_RUN):
+    rows, metadata = read_results(run)
     assert len(rows) == metadata["completed_candidates"]
     layers = metadata["layers"]
     fractions = metadata["fractions"]
@@ -306,7 +351,7 @@ def render(output):
             0.012,
             f"{metadata['calibration_examples']:,} calibration prompts · "
             "Gray bands: no completed candidates · Missing rank settings omitted · "
-            "Partial snapshot; test untouched\n"
+            "Complete calibration search; test untouched\n"
             "Nonlinear asinh y-axis: expanded near baseline; all completed points retained",
             ha="center",
             fontsize=9,
@@ -322,13 +367,16 @@ def render(output):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--run", type=Path, help="Read-only snapshot of a live search directory")
+    parser.add_argument(
+        "--run",
+        type=Path,
+        default=DEFAULT_RUN,
+        help="Collected results directory; defaults to the committed completed run",
+    )
     parser.add_argument("--output", type=Path, default=HERE)
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
-    if args.run:
-        snapshot(args.run, args.output)
-    render(args.output)
+    render(args.output, args.run)
 
 
 if __name__ == "__main__":

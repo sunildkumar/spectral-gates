@@ -5,7 +5,7 @@ Keep the initial scope small; add later experiments after reviewing the first re
 
 | Ticket | Status | Purpose |
 | --- | --- | --- |
-| [001: LASER on Qwen3-0.6B Base](001-laser-qwen-counterfact.md) | In progress; port/validation merged, search running | Port LASER and evaluate single-matrix rank reductions on CounterFact. |
+| [001: LASER on Qwen3-0.6B Base](001-laser-qwen-counterfact.md) | Calibration search complete; held-out evaluation pending | Port LASER and evaluate single-matrix rank reductions on CounterFact. |
 | [002: Spectral-gating modules](002-spectral-gating-modules.md) | Complete; merged | Implement both gate formulations as reusable PyTorch linear modules. |
 | [003: Isolated correctness checks](003-spectral-gating-correctness.md) | Complete; merged | Verify reconstruction, gradients, constraints, and parameter freezing. |
 | [004: MNIST reference MLP](004-mnist-reference-mlp.md) | Complete; merged | Train and save a small reproducible reference network. |
@@ -53,6 +53,6 @@ settings, validation results, and the W&B runs.
 Ticket 005 has completed synthetic and MNIST recovery runs; see
 [the recovery report](../GATE_RECOVERY.md).
 Ticket 001 has [validated calibration and memory checks](../experiments/laser/review-fixes/REPORT.md).
-As of the owner's October 24, 2026 update, its full calibration search is running;
-final selection and held-out results are not yet documented here. This status is
-owner-reported, not a live GPU/process check.
+Its full 588-candidate calibration search and final selection are documented in
+the [completed run report](../experiments/laser/runs/2026-10-24-qwen3-0.6b-counterfact/README.md).
+Held-out evaluation remains unrun.
