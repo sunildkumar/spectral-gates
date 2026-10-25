@@ -46,6 +46,14 @@ from the start, while initial learning runs remain single-matrix experiments.
 - No gate regularization, larger-model runs, or broad hyperparameter sweeps are
   included. These tickets document work; creating them launches no experiments.
 
+Following review of the completed LASER calibration search, tickets 011/012
+start with layer 26 `down_proj` and its beneficial 60%-retained-rank reference.
+The first task experiment tests whether a learned cutoff can discover useful
+attenuation and whether independent gates can match or improve on that
+same-matrix LASER reference. Behavioral improvement, not exact gate recovery,
+is the research question; ticket 010 retains its separate controlled-recovery
+purpose. Layer 27 `up_proj` is a possible later accuracy-focused comparison.
+
 Implementation status does not imply completed research experiments. Ticket 002
 adds module smoke checks; no model training or evaluation was run for that ticket.
 Ticket 004 has a completed reference training run; see its linked report for
