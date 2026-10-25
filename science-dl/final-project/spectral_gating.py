@@ -1,6 +1,7 @@
 """Frozen-basis spectral linear layers; only gate logits are trainable."""
 
 from collections.abc import Mapping
+from contextlib import contextmanager
 from typing import Literal
 
 import torch
@@ -86,6 +87,7 @@ class SpectralLinear(nn.Module):
         self.register_buffer("s", s.detach().clone())
         self.register_buffer("Vh", Vh.detach().clone())
         self.register_buffer("bias", None if bias is None else bias.detach().clone())
+        self._all_open = False
 
         if formulation == "independent":
             if initial_gates is None or initial_cutoff is not None or temperature is not None:
@@ -144,10 +146,28 @@ class SpectralLinear(nn.Module):
     @property
     def gates(self) -> Tensor:
         """Differentiable vector in original singular-value order."""
+        if self._all_open:
+            return torch.ones(self.s.numel(), dtype=self.s.dtype, device=self.s.device)
         if self.formulation == "independent":
             return self.gate_logits.sigmoid()
         indices = torch.arange(1, self.s.numel() + 1, device=self.s.device, dtype=self.s.dtype)
         return torch.sigmoid((self.cutoff - indices) / self.temperature)
+
+    @contextmanager
+    def all_open(self):
+        """Run the factorized forward path with every gate exactly one.
+
+        This is a fixed reconstruction diagnostic, not an initialization: exact
+        all-one gates cannot be produced by sigmoid logits, and this context
+        never modifies ``gate_logits``. Nested use is rejected.
+        """
+        if self._all_open:
+            raise RuntimeError("all_open is already active")
+        self._all_open = True
+        try:
+            yield self
+        finally:
+            self._all_open = False
 
     def effective_weight(self) -> Tensor:
         """Materialize the gated weight for optional inspection/reference use."""

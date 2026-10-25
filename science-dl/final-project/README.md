@@ -78,3 +78,9 @@ CPU runner, best validation checkpoint, and the loading interface for ticket 005
 [Controlled gate recovery](GATE_RECOVERY.md) documents ticket 005: the
 frozen-backbone protocol that recovers known independent and cutoff gate targets
 on synthetic fixtures and inside the MNIST reference, with W&B recovery curves.
+
+[Configurable Qwen gates](QWEN_GATES.md) documents ticket 006's target
+configuration, factor reuse, gate-only checkpoints, and construction/restoration
+interfaces for tickets 008–010. Pretrained CUDA verification remains pending
+explicit owner permission; the integration includes CPU checks with a tiny
+randomly initialized Qwen model.
