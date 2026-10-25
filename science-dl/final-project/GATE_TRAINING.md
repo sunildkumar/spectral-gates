@@ -6,13 +6,15 @@ to ticket 006; CounterFact manifests, tokenization and loss primitives belong to
 ticket 007. Generation scoring belongs to ticket 009. No test partition is exposed
 by the training CLI.
 
-**Implementation prepared; ticket incomplete.** CPU fixture checks pass, but the
+**Implemented and verified; awaiting PR review.** The
 [bounded pretrained check](experiments/gates/verification-ticket008/README.md)
-failed its integration preflight before any optimization. No GPU training,
-throughput or resume result is claimed.
+passed on the approved layer-0 fixture for both formulations: 20 updates,
+checkpoint/reload/resume, accumulation comparisons and frozen-state checks.
+CPU verification passed 193 tests and 11 subtests. Layer-27 fidelity remains
+unresolved; the earlier failure is preserved with the passing fixture results.
 
 Tickets 006 and 007 are merged. This runner is rebased on
-`70bd5a7543049a185d1f9e75e24a9f46c029cd9b` and uses their modules directly.
+`f35a4ef20a025a6f6e566a611e5d0b2e6f4aee54` and uses their modules directly.
 Standalone tests and CI no longer need a temporary source dependency.
 The earlier fixture/pretrained reports retain the exact pre-merge source
 revisions they tested; merging the dependencies does not turn a failed numerical

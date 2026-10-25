@@ -1,4 +1,94 @@
-# Ticket 008 bounded verification: stopped before training
+# Ticket 008 bounded verification
+
+**Current status: passed on the owner-approved layer-0 infrastructure fixture;
+awaiting PR review.** Tickets 006/007 are merged. The runner is rebased on
+`f35a4ef20a025a6f6e566a611e5d0b2e6f4aee54`; the tested executable sources match
+commit `bce189b928889fba4a6312267456117ce54d9b3a` after that documentation-only
+rebase (full source hashes are in the raw report). Neither tolerances nor
+precision were changed.
+
+## Passing layer-0 check, October 25, 2026
+
+The physical GPU 1 RTX 4090 check used the same immutable Qwen revision,
+general `.venv`, seeds, initializations and optimizer settings described below.
+After the layer-27 failure, the owner explicitly approved zero-based layer 0
+`gate_proj` as the runner fixture, conditional on passing reconstruction first.
+This does not resolve layer-27 fidelity, establish general target fidelity, or
+change the layer-26 `down_proj` research target in 011/012.
+
+Both independent and cutoff formulations passed all-open weight/projection and
+valid-logit checks for ordinary, left-padded and right-padded inputs using 006's
+existing thresholds and masked-objective acceptance rule. The largest valid-logit
+absolute difference was **8.91685e-5**. Original all-position strict flags remain
+in [the raw report](layer0-report.json).
+
+Exactly **20 optimizer updates** ran: per formulation, four continuous updates,
+two interrupted plus two resumed updates, and one accumulated plus one equivalent
+unsplit update. Sixteen diagnostic fitting examples were used; validation made
+16 example forward passes. No test partition or generation evaluator ran.
+All frozen parameters and factors remained bitwise unchanged.
+
+| Comparison | Independent max abs. difference | Cutoff max abs. difference |
+| --- | ---: | ---: |
+| Checkpoint reload logits | 0 | 0 |
+| Resumed final gate parameters | 0 | 0 |
+| Resumed gradients, both steps | 0 | 0 |
+| Accumulated versus unsplit gate parameters | 1.19209e-7 | 0 |
+| Accumulated versus unsplit gradients | 3.93018e-7 | 4.76837e-7 |
+
+Accumulated-gradient relative L2 differences were **5.28763e-6** and
+**2.54677e-7**, respectively. All comparisons passed the unchanged elementwise
+`atol=1e-5, rtol=1e-4` criterion. Resume data order matched exactly.
+Checkpoint directories contain gates/factors, optimizer, scheduler, RNG,
+identity, runner position and Trainer state, with no frozen-backbone model file.
+
+The run took **112.28 seconds** from GPU setup, including factorization, snapshots,
+comparisons, checkpoint IO and validation. Peak allocated memory was
+**2,978,460,160 bytes (2.77 GiB)**; reserved memory was
+**3,061,841,920 bytes (2.85 GiB)**. Continuous-run diagnostic throughput at step 4
+was **1.20 examples/s, 20.11 input tokens/s** (independent) and
+**2.86 examples/s, 47.72 input tokens/s** (cutoff). These tiny-run, session-level
+figures include diagnostic overhead and are not scaling recommendations.
+
+The two preceding failed/diagnostic preflights consumed about 3.94 seconds and
+zero updates. Total measured GPU time across the checks was about **116.22 seconds**,
+within the original 1,800-second cap. This successful invocation reduced its cap
+to 1,796 seconds to account for those checks. GPU 1 was released after exit
+(2 MiB used, 0% utilization).
+
+- [Raw report](layer0-report.json): per-stage results, settings, runtime, immutable
+  revision, source hashes, manifests, measured discrepancies, throughput and VRAM.
+- [Budget ledger](layer0-budget.json): persisted update attempts.
+- [Console](layer0-console.txt): output with whitespace normalized.
+- W&B: `sunildkumar-nyu/qwen-gate-training/gu6rk4hx`, status `passed`.
+
+The repository suite passed **193 tests and 11 subtests**, with CUDA hidden.
+Actual Trainer-path fixtures cover unequal answer lengths, partial accumulation,
+epoch boundaries, SGD/Adam updates, recovery-objective reductions, scheduler/RNG/
+optimizer/data-order resume, validation selection, and relocation of a selected
+checkpoint without its original run directory. Lint, formatting and lock checks
+also pass. GPU validation exercised the loss-only callable; selection uses fixture
+metrics in CPU tests. Ticket 009's generation evaluator and ticket 010's recovery
+experiments remain separate work.
+
+The command was the documented verification invocation with `--layer 0
+--gpu-seconds 1796`, cached-only loading, and an outer `timeout --signal=TERM 1796`.
+Source/data cache paths and output location are local; no weights, factors or
+raw dataset are committed here.
+
+## Layer-27 diagnostic on merged interfaces
+
+[The merged-interface diagnostic](merged-main-diagnostic.json) uses one ordinary
+diagnostic example and zero optimizer updates. A baseline repeat was exact.
+Factorized versus original logits differed by **1.40762e-3**; dense reconstructed
+SVD weight versus original differed by **1.48964e-3**; both failed the original
+elementwise reconstruction threshold. Factorized versus dense SVD differed by
+**1.99318e-4** and passed that same elementwise threshold. This localizes this
+case's discrepancy to FP32 reconstruction propagated through the model rather
+than the Trainer path; it does not establish an explanation for every target.
+The original matrix was restored exactly. Runtime was **1.95 seconds**.
+
+## Historical initial attempt: stopped before training
 
 **Status: incomplete.** This is a provisional downstream check against the
 in-progress ticket-006 interface at

@@ -1,0 +1,1697 @@
+{
+  "status": "passed",
+  "physical_gpu": 1,
+  "gpu_name": "NVIDIA GeForce RTX 4090",
+  "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+  "dependency_commit": "70bd5a7543049a185d1f9e75e24a9f46c029cd9b",
+  "fixture": {
+    "layer": 0,
+    "projection": "gate_proj"
+  },
+  "gpu_seconds_limit": 1796,
+  "software": {
+    "torch": "2.14.1+cu126",
+    "transformers": "5.20.2",
+    "accelerate": "1.11.0",
+    "wandb": "0.31.0"
+  },
+  "source_sha256": {
+    "verification": "b3cff39d5c4e96b6abd07d19b75939490813c4cf988596915d0af6965e210f58",
+    "runner": "75d9900b075ba10f0de9df6004b22f25ab622ae19acff5b99388fb2dc4aa29a9",
+    "integration": "02a63465ef14f92f91c5592883c4a03b6bc276fcec481be216b50a40d1771218"
+  },
+  "wandb_url": "https://forge.coreweave.com/wandb/sunildkumar-nyu/qwen-gate-training/runs/gu6rk4hx",
+  "manifest_sha256": "07ea67ce53c56acd76101494c389b622a55bc0742b28a459e13f9e33cf5cdb65",
+  "fitting_example_ids": [
+    "0:0",
+    "0:1",
+    "0:2",
+    "2:0",
+    "2:1",
+    "2:2",
+    "3:0",
+    "3:1",
+    "3:2",
+    "5:0",
+    "5:1",
+    "5:2",
+    "6:0",
+    "6:1",
+    "6:2",
+    "8:0"
+  ],
+  "validation_example_ids": [
+    "1:0",
+    "1:1",
+    "1:2",
+    "4:0"
+  ],
+  "comparison_tolerances": {
+    "rtol": 0.0001,
+    "atol": 1e-05
+  },
+  "formulations": {
+    "independent": {
+      "faithful_integration": {
+        "right": {
+          "tolerances": {
+            "weight_relative": 1e-05,
+            "output_atol": 0.0001,
+            "output_rtol": 0.0001
+          },
+          "per_target": {
+            "model.layers.0.mlp.gate_proj": {
+              "weight_relative_error": 5.049698302173056e-06,
+              "weight_passed": true,
+              "layer_output": {
+                "max_abs_diff": 1.7404556274414062e-05,
+                "relative_error": 2.6449113192938967e-06,
+                "passed": true
+              },
+              "valid_layer_output": {
+                "max_abs_diff": 1.7404556274414062e-05,
+                "relative_error": 2.9402212931017857e-06,
+                "passed": true
+              }
+            }
+          },
+          "logits": {
+            "max_abs_diff": 0.0002346038818359375,
+            "relative_error": 3.93914342566859e-06,
+            "passed": false
+          },
+          "valid_logits": {
+            "max_abs_diff": 8.916854858398438e-05,
+            "relative_error": 2.0360062080726493e-06,
+            "passed": true
+          },
+          "passed": false,
+          "accepted_for_masked_objectives": true
+        },
+        "left": {
+          "tolerances": {
+            "weight_relative": 1e-05,
+            "output_atol": 0.0001,
+            "output_rtol": 0.0001
+          },
+          "per_target": {
+            "model.layers.0.mlp.gate_proj": {
+              "weight_relative_error": 5.049698302173056e-06,
+              "weight_passed": true,
+              "layer_output": {
+                "max_abs_diff": 1.7404556274414062e-05,
+                "relative_error": 2.73746150014631e-06,
+                "passed": true
+              },
+              "valid_layer_output": {
+                "max_abs_diff": 1.7404556274414062e-05,
+                "relative_error": 2.939894102382823e-06,
+                "passed": true
+              }
+            }
+          },
+          "logits": {
+            "max_abs_diff": 0.0001195371150970459,
+            "relative_error": 3.162332859574235e-06,
+            "passed": true
+          },
+          "valid_logits": {
+            "max_abs_diff": 8.916854858398438e-05,
+            "relative_error": 2.051642468359205e-06,
+            "passed": true
+          },
+          "passed": true,
+          "accepted_for_masked_objectives": true
+        },
+        "ordinary": {
+          "tolerances": {
+            "weight_relative": 1e-05,
+            "output_atol": 0.0001,
+            "output_rtol": 0.0001
+          },
+          "per_target": {
+            "model.layers.0.mlp.gate_proj": {
+              "weight_relative_error": 5.049698302173056e-06,
+              "weight_passed": true,
+              "layer_output": {
+                "max_abs_diff": 1.4066696166992188e-05,
+                "relative_error": 2.977107442347915e-06,
+                "passed": true
+              },
+              "valid_layer_output": {
+                "max_abs_diff": 1.4066696166992188e-05,
+                "relative_error": 2.977107442347915e-06,
+                "passed": true
+              }
+            }
+          },
+          "logits": {
+            "max_abs_diff": 4.00543212890625e-05,
+            "relative_error": 1.4438195421462297e-06,
+            "passed": true
+          },
+          "valid_logits": {
+            "max_abs_diff": 4.00543212890625e-05,
+            "relative_error": 1.4438195421462297e-06,
+            "passed": true
+          },
+          "passed": true,
+          "accepted_for_masked_objectives": true
+        }
+      },
+      "continuous": {
+        "steps": 4,
+        "last_metrics": {
+          "train/step": 4,
+          "train/loss": 8.10542631149292,
+          "train/learning_rate": 0.001,
+          "train/gradient_norm": 0.10912293940782547,
+          "train/examples_seen": 16,
+          "model.layers.0.mlp.gate_proj/gate_mean": 0.7999696731567383,
+          "model.layers.0.mlp.gate_proj/gate_min": 0.7993649244308472,
+          "model.layers.0.mlp.gate_proj/gate_max": 0.8006371259689331,
+          "model.layers.0.mlp.gate_proj/gate_mass": 819.1689453125,
+          "model.layers.0.mlp.gate_proj/update_norm": 0.015946034342050552,
+          "train/examples_per_second": 1.2049058068026488,
+          "train/input_tokens_per_second": 20.106865651019202,
+          "train/answer_tokens_per_second": 1.2049058068026488,
+          "train/peak_allocated_bytes": 2614835200,
+          "train/peak_reserved_bytes": 2667577344
+        },
+        "data_position": {
+          "epoch": 1,
+          "cursor": 0,
+          "order": [
+            4,
+            0,
+            6,
+            11,
+            2,
+            9,
+            14,
+            8,
+            12,
+            13,
+            3,
+            15,
+            7,
+            10,
+            1,
+            5
+          ],
+          "committed_examples": 16
+        },
+        "data_trace": [
+          "3:0",
+          "5:1",
+          "6:2",
+          "5:0",
+          "2:0",
+          "3:1",
+          "0:0",
+          "0:1",
+          "5:2",
+          "3:2",
+          "0:2",
+          "8:0",
+          "2:2",
+          "2:1",
+          "6:0",
+          "6:1"
+        ],
+        "frozen_unchanged": true,
+        "checkpoint_files": [
+          "gates.pt",
+          "optimizer.pt",
+          "rng_state.pth",
+          "run.json",
+          "runner.json",
+          "scheduler.pt",
+          "trainer_state.json"
+        ],
+        "reload_logits": {
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "passed": true
+        }
+      },
+      "resumed": {
+        "steps": 4,
+        "last_metrics": {
+          "train/step": 4,
+          "train/loss": 8.10542631149292,
+          "train/learning_rate": 0.001,
+          "train/gradient_norm": 0.10912293940782547,
+          "train/examples_seen": 16,
+          "model.layers.0.mlp.gate_proj/gate_mean": 0.7999696731567383,
+          "model.layers.0.mlp.gate_proj/gate_min": 0.7993649244308472,
+          "model.layers.0.mlp.gate_proj/gate_max": 0.8006371259689331,
+          "model.layers.0.mlp.gate_proj/gate_mass": 819.1689453125,
+          "model.layers.0.mlp.gate_proj/update_norm": 0.015946034342050552,
+          "train/examples_per_second": 3.724951967430212,
+          "train/input_tokens_per_second": 60.06485047481216,
+          "train/answer_tokens_per_second": 3.724951967430212,
+          "train/peak_allocated_bytes": 2603250688,
+          "train/peak_reserved_bytes": 2684354560
+        },
+        "data_position": {
+          "epoch": 1,
+          "cursor": 0,
+          "order": [
+            4,
+            0,
+            6,
+            11,
+            2,
+            9,
+            14,
+            8,
+            12,
+            13,
+            3,
+            15,
+            7,
+            10,
+            1,
+            5
+          ],
+          "committed_examples": 16
+        },
+        "data_trace": [
+          "5:2",
+          "3:2",
+          "0:2",
+          "8:0",
+          "2:2",
+          "2:1",
+          "6:0",
+          "6:1"
+        ],
+        "frozen_unchanged": true,
+        "checkpoint_files": [
+          "gates.pt",
+          "optimizer.pt",
+          "rng_state.pth",
+          "run.json",
+          "runner.json",
+          "scheduler.pt",
+          "trainer_state.json"
+        ],
+        "reload_logits": {
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "passed": true
+        },
+        "gate_comparison": {
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "passed": true
+        },
+        "gradient_comparisons": [
+          {
+            "max_abs": 0.0,
+            "relative_l2": 0.0,
+            "passed": true
+          },
+          {
+            "max_abs": 0.0,
+            "relative_l2": 0.0,
+            "passed": true
+          }
+        ]
+      },
+      "split": {
+        "steps": 1,
+        "last_metrics": {
+          "train/step": 1,
+          "train/loss": 5.282171368598938,
+          "train/learning_rate": 0.001,
+          "train/gradient_norm": 0.14989909529685974,
+          "train/examples_seen": 4,
+          "model.layers.0.mlp.gate_proj/gate_mean": 0.7999874353408813,
+          "model.layers.0.mlp.gate_proj/gate_min": 0.799839973449707,
+          "model.layers.0.mlp.gate_proj/gate_max": 0.8001599311828613,
+          "model.layers.0.mlp.gate_proj/gate_mass": 819.1871337890625,
+          "model.layers.0.mlp.gate_proj/update_norm": 0.03200036659836769,
+          "train/examples_per_second": 4.473693876092145,
+          "train/input_tokens_per_second": 92.82914792891202,
+          "train/answer_tokens_per_second": 4.473693876092145,
+          "train/peak_allocated_bytes": 2614835200,
+          "train/peak_reserved_bytes": 2688548864
+        },
+        "data_position": {
+          "epoch": 0,
+          "cursor": 4,
+          "order": [
+            6,
+            10,
+            14,
+            9,
+            3,
+            7,
+            0,
+            1,
+            11,
+            8,
+            2,
+            15,
+            5,
+            4,
+            12,
+            13
+          ],
+          "committed_examples": 4
+        },
+        "data_trace": [
+          "3:0",
+          "5:1",
+          "6:2",
+          "5:0"
+        ],
+        "frozen_unchanged": true,
+        "checkpoint_files": [
+          "gates.pt",
+          "optimizer.pt",
+          "rng_state.pth",
+          "run.json",
+          "runner.json",
+          "scheduler.pt",
+          "trainer_state.json"
+        ],
+        "reload_logits": {
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "passed": true
+        }
+      },
+      "unsplit": {
+        "steps": 1,
+        "last_metrics": {
+          "train/step": 1,
+          "train/loss": 5.2821574211120605,
+          "train/learning_rate": 0.001,
+          "train/gradient_norm": 0.14989887177944183,
+          "train/examples_seen": 4,
+          "model.layers.0.mlp.gate_proj/gate_mean": 0.7999874353408813,
+          "model.layers.0.mlp.gate_proj/gate_min": 0.799839973449707,
+          "model.layers.0.mlp.gate_proj/gate_max": 0.8001599311828613,
+          "model.layers.0.mlp.gate_proj/gate_mass": 819.1871337890625,
+          "model.layers.0.mlp.gate_proj/update_norm": 0.03200036287307739,
+          "train/examples_per_second": 6.066597138649522,
+          "train/input_tokens_per_second": 125.88189062697758,
+          "train/answer_tokens_per_second": 6.066597138649522,
+          "train/peak_allocated_bytes": 2977417216,
+          "train/peak_reserved_bytes": 3057647616
+        },
+        "data_position": {
+          "epoch": 0,
+          "cursor": 4,
+          "order": [
+            6,
+            10,
+            14,
+            9,
+            3,
+            7,
+            0,
+            1,
+            11,
+            8,
+            2,
+            15,
+            5,
+            4,
+            12,
+            13
+          ],
+          "committed_examples": 4
+        },
+        "data_trace": [
+          "3:0",
+          "5:1",
+          "6:2",
+          "5:0"
+        ],
+        "frozen_unchanged": true,
+        "checkpoint_files": [
+          "gates.pt",
+          "optimizer.pt",
+          "rng_state.pth",
+          "run.json",
+          "runner.json",
+          "scheduler.pt",
+          "trainer_state.json"
+        ],
+        "reload_logits": {
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "passed": true
+        }
+      },
+      "accumulation_gate_comparison": {
+        "max_abs": 1.1920928955078125e-07,
+        "relative_l2": 2.6873796521442728e-09,
+        "passed": true
+      },
+      "accumulation_gradient_comparison": {
+        "max_abs": 3.9301812648773193e-07,
+        "relative_l2": 5.287625754135661e-06,
+        "passed": true
+      }
+    },
+    "cutoff": {
+      "faithful_integration": {
+        "right": {
+          "tolerances": {
+            "weight_relative": 1e-05,
+            "output_atol": 0.0001,
+            "output_rtol": 0.0001
+          },
+          "per_target": {
+            "model.layers.0.mlp.gate_proj": {
+              "weight_relative_error": 5.049698302173056e-06,
+              "weight_passed": true,
+              "layer_output": {
+                "max_abs_diff": 1.7404556274414062e-05,
+                "relative_error": 2.6449113192938967e-06,
+                "passed": true
+              },
+              "valid_layer_output": {
+                "max_abs_diff": 1.7404556274414062e-05,
+                "relative_error": 2.9402212931017857e-06,
+                "passed": true
+              }
+            }
+          },
+          "logits": {
+            "max_abs_diff": 0.0002346038818359375,
+            "relative_error": 3.93914342566859e-06,
+            "passed": false
+          },
+          "valid_logits": {
+            "max_abs_diff": 8.916854858398438e-05,
+            "relative_error": 2.0360062080726493e-06,
+            "passed": true
+          },
+          "passed": false,
+          "accepted_for_masked_objectives": true
+        },
+        "left": {
+          "tolerances": {
+            "weight_relative": 1e-05,
+            "output_atol": 0.0001,
+            "output_rtol": 0.0001
+          },
+          "per_target": {
+            "model.layers.0.mlp.gate_proj": {
+              "weight_relative_error": 5.049698302173056e-06,
+              "weight_passed": true,
+              "layer_output": {
+                "max_abs_diff": 1.7404556274414062e-05,
+                "relative_error": 2.73746150014631e-06,
+                "passed": true
+              },
+              "valid_layer_output": {
+                "max_abs_diff": 1.7404556274414062e-05,
+                "relative_error": 2.939894102382823e-06,
+                "passed": true
+              }
+            }
+          },
+          "logits": {
+            "max_abs_diff": 0.0001195371150970459,
+            "relative_error": 3.162332859574235e-06,
+            "passed": true
+          },
+          "valid_logits": {
+            "max_abs_diff": 8.916854858398438e-05,
+            "relative_error": 2.051642468359205e-06,
+            "passed": true
+          },
+          "passed": true,
+          "accepted_for_masked_objectives": true
+        },
+        "ordinary": {
+          "tolerances": {
+            "weight_relative": 1e-05,
+            "output_atol": 0.0001,
+            "output_rtol": 0.0001
+          },
+          "per_target": {
+            "model.layers.0.mlp.gate_proj": {
+              "weight_relative_error": 5.049698302173056e-06,
+              "weight_passed": true,
+              "layer_output": {
+                "max_abs_diff": 1.4066696166992188e-05,
+                "relative_error": 2.977107442347915e-06,
+                "passed": true
+              },
+              "valid_layer_output": {
+                "max_abs_diff": 1.4066696166992188e-05,
+                "relative_error": 2.977107442347915e-06,
+                "passed": true
+              }
+            }
+          },
+          "logits": {
+            "max_abs_diff": 4.00543212890625e-05,
+            "relative_error": 1.4438195421462297e-06,
+            "passed": true
+          },
+          "valid_logits": {
+            "max_abs_diff": 4.00543212890625e-05,
+            "relative_error": 1.4438195421462297e-06,
+            "passed": true
+          },
+          "passed": true,
+          "accepted_for_masked_objectives": true
+        }
+      },
+      "continuous": {
+        "steps": 4,
+        "last_metrics": {
+          "train/step": 4,
+          "train/loss": 8.041338562965393,
+          "train/learning_rate": 0.001,
+          "train/gradient_norm": 0.7512113451957703,
+          "train/examples_seen": 16,
+          "model.layers.0.mlp.gate_proj/gate_mean": 0.5998295545578003,
+          "model.layers.0.mlp.gate_proj/gate_min": 0.0,
+          "model.layers.0.mlp.gate_proj/gate_max": 1.0,
+          "model.layers.0.mlp.gate_proj/gate_mass": 614.2254638671875,
+          "model.layers.0.mlp.gate_proj/update_norm": 1.84476375579834e-05,
+          "model.layers.0.mlp.gate_proj/cutoff": 614.7254638671875,
+          "train/examples_per_second": 2.859647745685423,
+          "train/input_tokens_per_second": 47.720371756125495,
+          "train/answer_tokens_per_second": 2.859647745685423,
+          "train/peak_allocated_bytes": 2614825984,
+          "train/peak_reserved_bytes": 3057647616
+        },
+        "data_position": {
+          "epoch": 1,
+          "cursor": 0,
+          "order": [
+            4,
+            0,
+            6,
+            11,
+            2,
+            9,
+            14,
+            8,
+            12,
+            13,
+            3,
+            15,
+            7,
+            10,
+            1,
+            5
+          ],
+          "committed_examples": 16
+        },
+        "data_trace": [
+          "3:0",
+          "5:1",
+          "6:2",
+          "5:0",
+          "2:0",
+          "3:1",
+          "0:0",
+          "0:1",
+          "5:2",
+          "3:2",
+          "0:2",
+          "8:0",
+          "2:2",
+          "2:1",
+          "6:0",
+          "6:1"
+        ],
+        "frozen_unchanged": true,
+        "checkpoint_files": [
+          "gates.pt",
+          "optimizer.pt",
+          "rng_state.pth",
+          "run.json",
+          "runner.json",
+          "scheduler.pt",
+          "trainer_state.json"
+        ],
+        "reload_logits": {
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "passed": true
+        }
+      },
+      "resumed": {
+        "steps": 4,
+        "last_metrics": {
+          "train/step": 4,
+          "train/loss": 8.041338562965393,
+          "train/learning_rate": 0.001,
+          "train/gradient_norm": 0.7512113451957703,
+          "train/examples_seen": 16,
+          "model.layers.0.mlp.gate_proj/gate_mean": 0.5998295545578003,
+          "model.layers.0.mlp.gate_proj/gate_min": 0.0,
+          "model.layers.0.mlp.gate_proj/gate_max": 1.0,
+          "model.layers.0.mlp.gate_proj/gate_mass": 614.2254638671875,
+          "model.layers.0.mlp.gate_proj/update_norm": 1.84476375579834e-05,
+          "model.layers.0.mlp.gate_proj/cutoff": 614.7254638671875,
+          "train/examples_per_second": 1.9931258686106934,
+          "train/input_tokens_per_second": 32.13915463134743,
+          "train/answer_tokens_per_second": 1.9931258686106934,
+          "train/peak_allocated_bytes": 2603227648,
+          "train/peak_reserved_bytes": 2671771648
+        },
+        "data_position": {
+          "epoch": 1,
+          "cursor": 0,
+          "order": [
+            4,
+            0,
+            6,
+            11,
+            2,
+            9,
+            14,
+            8,
+            12,
+            13,
+            3,
+            15,
+            7,
+            10,
+            1,
+            5
+          ],
+          "committed_examples": 16
+        },
+        "data_trace": [
+          "5:2",
+          "3:2",
+          "0:2",
+          "8:0",
+          "2:2",
+          "2:1",
+          "6:0",
+          "6:1"
+        ],
+        "frozen_unchanged": true,
+        "checkpoint_files": [
+          "gates.pt",
+          "optimizer.pt",
+          "rng_state.pth",
+          "run.json",
+          "runner.json",
+          "scheduler.pt",
+          "trainer_state.json"
+        ],
+        "reload_logits": {
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "passed": true
+        },
+        "gate_comparison": {
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "passed": true
+        },
+        "gradient_comparisons": [
+          {
+            "max_abs": 0.0,
+            "relative_l2": 0.0,
+            "passed": true
+          },
+          {
+            "max_abs": 0.0,
+            "relative_l2": 0.0,
+            "passed": true
+          }
+        ]
+      },
+      "split": {
+        "steps": 1,
+        "last_metrics": {
+          "train/step": 1,
+          "train/loss": 5.541654527187347,
+          "train/learning_rate": 0.001,
+          "train/gradient_norm": 1.8723218441009521,
+          "train/examples_seen": 4,
+          "model.layers.0.mlp.gate_proj/gate_mean": 0.5998573899269104,
+          "model.layers.0.mlp.gate_proj/gate_min": 0.0,
+          "model.layers.0.mlp.gate_proj/gate_max": 1.0,
+          "model.layers.0.mlp.gate_proj/gate_mass": 614.2539672851562,
+          "model.layers.0.mlp.gate_proj/update_norm": 0.0009999871253967285,
+          "model.layers.0.mlp.gate_proj/cutoff": 614.7539672851562,
+          "train/examples_per_second": 3.5280130794913935,
+          "train/input_tokens_per_second": 73.20627139944641,
+          "train/answer_tokens_per_second": 3.5280130794913935,
+          "train/peak_allocated_bytes": 2614825984,
+          "train/peak_reserved_bytes": 2696937472
+        },
+        "data_position": {
+          "epoch": 0,
+          "cursor": 4,
+          "order": [
+            6,
+            10,
+            14,
+            9,
+            3,
+            7,
+            0,
+            1,
+            11,
+            8,
+            2,
+            15,
+            5,
+            4,
+            12,
+            13
+          ],
+          "committed_examples": 4
+        },
+        "data_trace": [
+          "3:0",
+          "5:1",
+          "6:2",
+          "5:0"
+        ],
+        "frozen_unchanged": true,
+        "checkpoint_files": [
+          "gates.pt",
+          "optimizer.pt",
+          "rng_state.pth",
+          "run.json",
+          "runner.json",
+          "scheduler.pt",
+          "trainer_state.json"
+        ],
+        "reload_logits": {
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "passed": true
+        }
+      },
+      "unsplit": {
+        "steps": 1,
+        "last_metrics": {
+          "train/step": 1,
+          "train/loss": 5.541650295257568,
+          "train/learning_rate": 0.001,
+          "train/gradient_norm": 1.8723223209381104,
+          "train/examples_seen": 4,
+          "model.layers.0.mlp.gate_proj/gate_mean": 0.5998573899269104,
+          "model.layers.0.mlp.gate_proj/gate_min": 0.0,
+          "model.layers.0.mlp.gate_proj/gate_max": 1.0,
+          "model.layers.0.mlp.gate_proj/gate_mass": 614.2539672851562,
+          "model.layers.0.mlp.gate_proj/update_norm": 0.0009999871253967285,
+          "model.layers.0.mlp.gate_proj/cutoff": 614.7539672851562,
+          "train/examples_per_second": 4.205829669591217,
+          "train/input_tokens_per_second": 87.27096564401775,
+          "train/answer_tokens_per_second": 4.205829669591217,
+          "train/peak_allocated_bytes": 2978460160,
+          "train/peak_reserved_bytes": 3061841920
+        },
+        "data_position": {
+          "epoch": 0,
+          "cursor": 4,
+          "order": [
+            6,
+            10,
+            14,
+            9,
+            3,
+            7,
+            0,
+            1,
+            11,
+            8,
+            2,
+            15,
+            5,
+            4,
+            12,
+            13
+          ],
+          "committed_examples": 4
+        },
+        "data_trace": [
+          "3:0",
+          "5:1",
+          "6:2",
+          "5:0"
+        ],
+        "frozen_unchanged": true,
+        "checkpoint_files": [
+          "gates.pt",
+          "optimizer.pt",
+          "rng_state.pth",
+          "run.json",
+          "runner.json",
+          "scheduler.pt",
+          "trainer_state.json"
+        ],
+        "reload_logits": {
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "passed": true
+        }
+      },
+      "accumulation_gate_comparison": {
+        "max_abs": 0.0,
+        "relative_l2": 0.0,
+        "passed": true
+      },
+      "accumulation_gradient_comparison": {
+        "max_abs": 4.76837158203125e-07,
+        "relative_l2": 2.546768484990025e-07,
+        "passed": true
+      }
+    }
+  },
+  "stages": {
+    "independent-continuous:initial": {
+      "steps": 4,
+      "last_metrics": {
+        "train/step": 4,
+        "train/loss": 8.10542631149292,
+        "train/learning_rate": 0.001,
+        "train/gradient_norm": 0.10912293940782547,
+        "train/examples_seen": 16,
+        "model.layers.0.mlp.gate_proj/gate_mean": 0.7999696731567383,
+        "model.layers.0.mlp.gate_proj/gate_min": 0.7993649244308472,
+        "model.layers.0.mlp.gate_proj/gate_max": 0.8006371259689331,
+        "model.layers.0.mlp.gate_proj/gate_mass": 819.1689453125,
+        "model.layers.0.mlp.gate_proj/update_norm": 0.015946034342050552,
+        "train/examples_per_second": 1.2049058068026488,
+        "train/input_tokens_per_second": 20.106865651019202,
+        "train/answer_tokens_per_second": 1.2049058068026488,
+        "train/peak_allocated_bytes": 2614835200,
+        "train/peak_reserved_bytes": 2667577344
+      },
+      "data_position": {
+        "epoch": 1,
+        "cursor": 0,
+        "order": [
+          4,
+          0,
+          6,
+          11,
+          2,
+          9,
+          14,
+          8,
+          12,
+          13,
+          3,
+          15,
+          7,
+          10,
+          1,
+          5
+        ],
+        "committed_examples": 16
+      },
+      "data_trace": [
+        "3:0",
+        "5:1",
+        "6:2",
+        "5:0",
+        "2:0",
+        "3:1",
+        "0:0",
+        "0:1",
+        "5:2",
+        "3:2",
+        "0:2",
+        "8:0",
+        "2:2",
+        "2:1",
+        "6:0",
+        "6:1"
+      ],
+      "frozen_unchanged": true,
+      "checkpoint_files": [
+        "gates.pt",
+        "optimizer.pt",
+        "rng_state.pth",
+        "run.json",
+        "runner.json",
+        "scheduler.pt",
+        "trainer_state.json"
+      ],
+      "reload_logits": {
+        "max_abs": 0.0,
+        "relative_l2": 0.0,
+        "passed": true
+      }
+    },
+    "independent-restart:initial": {
+      "steps": 2,
+      "last_metrics": {
+        "train/step": 2,
+        "train/loss": 4.551035761833191,
+        "train/learning_rate": 0.001,
+        "train/gradient_norm": 0.16004370152950287,
+        "train/examples_seen": 8,
+        "model.layers.0.mlp.gate_proj/gate_mean": 0.7999832630157471,
+        "model.layers.0.mlp.gate_proj/gate_min": 0.7996796369552612,
+        "model.layers.0.mlp.gate_proj/gate_max": 0.800320029258728,
+        "model.layers.0.mlp.gate_proj/gate_mass": 819.182861328125,
+        "model.layers.0.mlp.gate_proj/update_norm": 0.022559931501746178,
+        "train/examples_per_second": 3.4554696754938448,
+        "train/input_tokens_per_second": 59.60685190226882,
+        "train/answer_tokens_per_second": 3.4554696754938448,
+        "train/peak_allocated_bytes": 2614835200,
+        "train/peak_reserved_bytes": 2709520384
+      },
+      "data_position": {
+        "epoch": 0,
+        "cursor": 8,
+        "order": [
+          6,
+          10,
+          14,
+          9,
+          3,
+          7,
+          0,
+          1,
+          11,
+          8,
+          2,
+          15,
+          5,
+          4,
+          12,
+          13
+        ],
+        "committed_examples": 8
+      },
+      "data_trace": [
+        "3:0",
+        "5:1",
+        "6:2",
+        "5:0",
+        "2:0",
+        "3:1",
+        "0:0",
+        "0:1"
+      ],
+      "frozen_unchanged": true,
+      "checkpoint_files": [
+        "gates.pt",
+        "optimizer.pt",
+        "rng_state.pth",
+        "run.json",
+        "runner.json",
+        "scheduler.pt",
+        "trainer_state.json"
+      ],
+      "reload_logits": {
+        "max_abs": 0.0,
+        "relative_l2": 0.0,
+        "passed": true
+      }
+    },
+    "independent-restart:resume": {
+      "steps": 4,
+      "last_metrics": {
+        "train/step": 4,
+        "train/loss": 8.10542631149292,
+        "train/learning_rate": 0.001,
+        "train/gradient_norm": 0.10912293940782547,
+        "train/examples_seen": 16,
+        "model.layers.0.mlp.gate_proj/gate_mean": 0.7999696731567383,
+        "model.layers.0.mlp.gate_proj/gate_min": 0.7993649244308472,
+        "model.layers.0.mlp.gate_proj/gate_max": 0.8006371259689331,
+        "model.layers.0.mlp.gate_proj/gate_mass": 819.1689453125,
+        "model.layers.0.mlp.gate_proj/update_norm": 0.015946034342050552,
+        "train/examples_per_second": 3.724951967430212,
+        "train/input_tokens_per_second": 60.06485047481216,
+        "train/answer_tokens_per_second": 3.724951967430212,
+        "train/peak_allocated_bytes": 2603250688,
+        "train/peak_reserved_bytes": 2684354560
+      },
+      "data_position": {
+        "epoch": 1,
+        "cursor": 0,
+        "order": [
+          4,
+          0,
+          6,
+          11,
+          2,
+          9,
+          14,
+          8,
+          12,
+          13,
+          3,
+          15,
+          7,
+          10,
+          1,
+          5
+        ],
+        "committed_examples": 16
+      },
+      "data_trace": [
+        "5:2",
+        "3:2",
+        "0:2",
+        "8:0",
+        "2:2",
+        "2:1",
+        "6:0",
+        "6:1"
+      ],
+      "frozen_unchanged": true,
+      "checkpoint_files": [
+        "gates.pt",
+        "optimizer.pt",
+        "rng_state.pth",
+        "run.json",
+        "runner.json",
+        "scheduler.pt",
+        "trainer_state.json"
+      ],
+      "reload_logits": {
+        "max_abs": 0.0,
+        "relative_l2": 0.0,
+        "passed": true
+      },
+      "gate_comparison": {
+        "max_abs": 0.0,
+        "relative_l2": 0.0,
+        "passed": true
+      },
+      "gradient_comparisons": [
+        {
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "passed": true
+        },
+        {
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "passed": true
+        }
+      ]
+    },
+    "independent-split:initial": {
+      "steps": 1,
+      "last_metrics": {
+        "train/step": 1,
+        "train/loss": 5.282171368598938,
+        "train/learning_rate": 0.001,
+        "train/gradient_norm": 0.14989909529685974,
+        "train/examples_seen": 4,
+        "model.layers.0.mlp.gate_proj/gate_mean": 0.7999874353408813,
+        "model.layers.0.mlp.gate_proj/gate_min": 0.799839973449707,
+        "model.layers.0.mlp.gate_proj/gate_max": 0.8001599311828613,
+        "model.layers.0.mlp.gate_proj/gate_mass": 819.1871337890625,
+        "model.layers.0.mlp.gate_proj/update_norm": 0.03200036659836769,
+        "train/examples_per_second": 4.473693876092145,
+        "train/input_tokens_per_second": 92.82914792891202,
+        "train/answer_tokens_per_second": 4.473693876092145,
+        "train/peak_allocated_bytes": 2614835200,
+        "train/peak_reserved_bytes": 2688548864
+      },
+      "data_position": {
+        "epoch": 0,
+        "cursor": 4,
+        "order": [
+          6,
+          10,
+          14,
+          9,
+          3,
+          7,
+          0,
+          1,
+          11,
+          8,
+          2,
+          15,
+          5,
+          4,
+          12,
+          13
+        ],
+        "committed_examples": 4
+      },
+      "data_trace": [
+        "3:0",
+        "5:1",
+        "6:2",
+        "5:0"
+      ],
+      "frozen_unchanged": true,
+      "checkpoint_files": [
+        "gates.pt",
+        "optimizer.pt",
+        "rng_state.pth",
+        "run.json",
+        "runner.json",
+        "scheduler.pt",
+        "trainer_state.json"
+      ],
+      "reload_logits": {
+        "max_abs": 0.0,
+        "relative_l2": 0.0,
+        "passed": true
+      }
+    },
+    "independent-unsplit:initial": {
+      "steps": 1,
+      "last_metrics": {
+        "train/step": 1,
+        "train/loss": 5.2821574211120605,
+        "train/learning_rate": 0.001,
+        "train/gradient_norm": 0.14989887177944183,
+        "train/examples_seen": 4,
+        "model.layers.0.mlp.gate_proj/gate_mean": 0.7999874353408813,
+        "model.layers.0.mlp.gate_proj/gate_min": 0.799839973449707,
+        "model.layers.0.mlp.gate_proj/gate_max": 0.8001599311828613,
+        "model.layers.0.mlp.gate_proj/gate_mass": 819.1871337890625,
+        "model.layers.0.mlp.gate_proj/update_norm": 0.03200036287307739,
+        "train/examples_per_second": 6.066597138649522,
+        "train/input_tokens_per_second": 125.88189062697758,
+        "train/answer_tokens_per_second": 6.066597138649522,
+        "train/peak_allocated_bytes": 2977417216,
+        "train/peak_reserved_bytes": 3057647616
+      },
+      "data_position": {
+        "epoch": 0,
+        "cursor": 4,
+        "order": [
+          6,
+          10,
+          14,
+          9,
+          3,
+          7,
+          0,
+          1,
+          11,
+          8,
+          2,
+          15,
+          5,
+          4,
+          12,
+          13
+        ],
+        "committed_examples": 4
+      },
+      "data_trace": [
+        "3:0",
+        "5:1",
+        "6:2",
+        "5:0"
+      ],
+      "frozen_unchanged": true,
+      "checkpoint_files": [
+        "gates.pt",
+        "optimizer.pt",
+        "rng_state.pth",
+        "run.json",
+        "runner.json",
+        "scheduler.pt",
+        "trainer_state.json"
+      ],
+      "reload_logits": {
+        "max_abs": 0.0,
+        "relative_l2": 0.0,
+        "passed": true
+      }
+    },
+    "cutoff-continuous:initial": {
+      "steps": 4,
+      "last_metrics": {
+        "train/step": 4,
+        "train/loss": 8.041338562965393,
+        "train/learning_rate": 0.001,
+        "train/gradient_norm": 0.7512113451957703,
+        "train/examples_seen": 16,
+        "model.layers.0.mlp.gate_proj/gate_mean": 0.5998295545578003,
+        "model.layers.0.mlp.gate_proj/gate_min": 0.0,
+        "model.layers.0.mlp.gate_proj/gate_max": 1.0,
+        "model.layers.0.mlp.gate_proj/gate_mass": 614.2254638671875,
+        "model.layers.0.mlp.gate_proj/update_norm": 1.84476375579834e-05,
+        "model.layers.0.mlp.gate_proj/cutoff": 614.7254638671875,
+        "train/examples_per_second": 2.859647745685423,
+        "train/input_tokens_per_second": 47.720371756125495,
+        "train/answer_tokens_per_second": 2.859647745685423,
+        "train/peak_allocated_bytes": 2614825984,
+        "train/peak_reserved_bytes": 3057647616
+      },
+      "data_position": {
+        "epoch": 1,
+        "cursor": 0,
+        "order": [
+          4,
+          0,
+          6,
+          11,
+          2,
+          9,
+          14,
+          8,
+          12,
+          13,
+          3,
+          15,
+          7,
+          10,
+          1,
+          5
+        ],
+        "committed_examples": 16
+      },
+      "data_trace": [
+        "3:0",
+        "5:1",
+        "6:2",
+        "5:0",
+        "2:0",
+        "3:1",
+        "0:0",
+        "0:1",
+        "5:2",
+        "3:2",
+        "0:2",
+        "8:0",
+        "2:2",
+        "2:1",
+        "6:0",
+        "6:1"
+      ],
+      "frozen_unchanged": true,
+      "checkpoint_files": [
+        "gates.pt",
+        "optimizer.pt",
+        "rng_state.pth",
+        "run.json",
+        "runner.json",
+        "scheduler.pt",
+        "trainer_state.json"
+      ],
+      "reload_logits": {
+        "max_abs": 0.0,
+        "relative_l2": 0.0,
+        "passed": true
+      }
+    },
+    "cutoff-restart:initial": {
+      "steps": 2,
+      "last_metrics": {
+        "train/step": 2,
+        "train/loss": 4.699449837207794,
+        "train/learning_rate": 0.001,
+        "train/gradient_norm": 1.8143562078475952,
+        "train/examples_seen": 8,
+        "model.layers.0.mlp.gate_proj/gate_mean": 0.5998662710189819,
+        "model.layers.0.mlp.gate_proj/gate_min": 0.0,
+        "model.layers.0.mlp.gate_proj/gate_max": 1.0,
+        "model.layers.0.mlp.gate_proj/gate_mass": 614.2630615234375,
+        "model.layers.0.mlp.gate_proj/update_norm": 3.68952751159668e-05,
+        "model.layers.0.mlp.gate_proj/cutoff": 614.7630615234375,
+        "train/examples_per_second": 3.7770416279805143,
+        "train/input_tokens_per_second": 65.15396808266387,
+        "train/answer_tokens_per_second": 3.7770416279805143,
+        "train/peak_allocated_bytes": 2614825984,
+        "train/peak_reserved_bytes": 2713714688
+      },
+      "data_position": {
+        "epoch": 0,
+        "cursor": 8,
+        "order": [
+          6,
+          10,
+          14,
+          9,
+          3,
+          7,
+          0,
+          1,
+          11,
+          8,
+          2,
+          15,
+          5,
+          4,
+          12,
+          13
+        ],
+        "committed_examples": 8
+      },
+      "data_trace": [
+        "3:0",
+        "5:1",
+        "6:2",
+        "5:0",
+        "2:0",
+        "3:1",
+        "0:0",
+        "0:1"
+      ],
+      "frozen_unchanged": true,
+      "checkpoint_files": [
+        "gates.pt",
+        "optimizer.pt",
+        "rng_state.pth",
+        "run.json",
+        "runner.json",
+        "scheduler.pt",
+        "trainer_state.json"
+      ],
+      "reload_logits": {
+        "max_abs": 0.0,
+        "relative_l2": 0.0,
+        "passed": true
+      }
+    },
+    "cutoff-restart:resume": {
+      "steps": 4,
+      "last_metrics": {
+        "train/step": 4,
+        "train/loss": 8.041338562965393,
+        "train/learning_rate": 0.001,
+        "train/gradient_norm": 0.7512113451957703,
+        "train/examples_seen": 16,
+        "model.layers.0.mlp.gate_proj/gate_mean": 0.5998295545578003,
+        "model.layers.0.mlp.gate_proj/gate_min": 0.0,
+        "model.layers.0.mlp.gate_proj/gate_max": 1.0,
+        "model.layers.0.mlp.gate_proj/gate_mass": 614.2254638671875,
+        "model.layers.0.mlp.gate_proj/update_norm": 1.84476375579834e-05,
+        "model.layers.0.mlp.gate_proj/cutoff": 614.7254638671875,
+        "train/examples_per_second": 1.9931258686106934,
+        "train/input_tokens_per_second": 32.13915463134743,
+        "train/answer_tokens_per_second": 1.9931258686106934,
+        "train/peak_allocated_bytes": 2603227648,
+        "train/peak_reserved_bytes": 2671771648
+      },
+      "data_position": {
+        "epoch": 1,
+        "cursor": 0,
+        "order": [
+          4,
+          0,
+          6,
+          11,
+          2,
+          9,
+          14,
+          8,
+          12,
+          13,
+          3,
+          15,
+          7,
+          10,
+          1,
+          5
+        ],
+        "committed_examples": 16
+      },
+      "data_trace": [
+        "5:2",
+        "3:2",
+        "0:2",
+        "8:0",
+        "2:2",
+        "2:1",
+        "6:0",
+        "6:1"
+      ],
+      "frozen_unchanged": true,
+      "checkpoint_files": [
+        "gates.pt",
+        "optimizer.pt",
+        "rng_state.pth",
+        "run.json",
+        "runner.json",
+        "scheduler.pt",
+        "trainer_state.json"
+      ],
+      "reload_logits": {
+        "max_abs": 0.0,
+        "relative_l2": 0.0,
+        "passed": true
+      },
+      "gate_comparison": {
+        "max_abs": 0.0,
+        "relative_l2": 0.0,
+        "passed": true
+      },
+      "gradient_comparisons": [
+        {
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "passed": true
+        },
+        {
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "passed": true
+        }
+      ]
+    },
+    "cutoff-split:initial": {
+      "steps": 1,
+      "last_metrics": {
+        "train/step": 1,
+        "train/loss": 5.541654527187347,
+        "train/learning_rate": 0.001,
+        "train/gradient_norm": 1.8723218441009521,
+        "train/examples_seen": 4,
+        "model.layers.0.mlp.gate_proj/gate_mean": 0.5998573899269104,
+        "model.layers.0.mlp.gate_proj/gate_min": 0.0,
+        "model.layers.0.mlp.gate_proj/gate_max": 1.0,
+        "model.layers.0.mlp.gate_proj/gate_mass": 614.2539672851562,
+        "model.layers.0.mlp.gate_proj/update_norm": 0.0009999871253967285,
+        "model.layers.0.mlp.gate_proj/cutoff": 614.7539672851562,
+        "train/examples_per_second": 3.5280130794913935,
+        "train/input_tokens_per_second": 73.20627139944641,
+        "train/answer_tokens_per_second": 3.5280130794913935,
+        "train/peak_allocated_bytes": 2614825984,
+        "train/peak_reserved_bytes": 2696937472
+      },
+      "data_position": {
+        "epoch": 0,
+        "cursor": 4,
+        "order": [
+          6,
+          10,
+          14,
+          9,
+          3,
+          7,
+          0,
+          1,
+          11,
+          8,
+          2,
+          15,
+          5,
+          4,
+          12,
+          13
+        ],
+        "committed_examples": 4
+      },
+      "data_trace": [
+        "3:0",
+        "5:1",
+        "6:2",
+        "5:0"
+      ],
+      "frozen_unchanged": true,
+      "checkpoint_files": [
+        "gates.pt",
+        "optimizer.pt",
+        "rng_state.pth",
+        "run.json",
+        "runner.json",
+        "scheduler.pt",
+        "trainer_state.json"
+      ],
+      "reload_logits": {
+        "max_abs": 0.0,
+        "relative_l2": 0.0,
+        "passed": true
+      }
+    },
+    "cutoff-unsplit:initial": {
+      "steps": 1,
+      "last_metrics": {
+        "train/step": 1,
+        "train/loss": 5.541650295257568,
+        "train/learning_rate": 0.001,
+        "train/gradient_norm": 1.8723223209381104,
+        "train/examples_seen": 4,
+        "model.layers.0.mlp.gate_proj/gate_mean": 0.5998573899269104,
+        "model.layers.0.mlp.gate_proj/gate_min": 0.0,
+        "model.layers.0.mlp.gate_proj/gate_max": 1.0,
+        "model.layers.0.mlp.gate_proj/gate_mass": 614.2539672851562,
+        "model.layers.0.mlp.gate_proj/update_norm": 0.0009999871253967285,
+        "model.layers.0.mlp.gate_proj/cutoff": 614.7539672851562,
+        "train/examples_per_second": 4.205829669591217,
+        "train/input_tokens_per_second": 87.27096564401775,
+        "train/answer_tokens_per_second": 4.205829669591217,
+        "train/peak_allocated_bytes": 2978460160,
+        "train/peak_reserved_bytes": 3061841920
+      },
+      "data_position": {
+        "epoch": 0,
+        "cursor": 4,
+        "order": [
+          6,
+          10,
+          14,
+          9,
+          3,
+          7,
+          0,
+          1,
+          11,
+          8,
+          2,
+          15,
+          5,
+          4,
+          12,
+          13
+        ],
+        "committed_examples": 4
+      },
+      "data_trace": [
+        "3:0",
+        "5:1",
+        "6:2",
+        "5:0"
+      ],
+      "frozen_unchanged": true,
+      "checkpoint_files": [
+        "gates.pt",
+        "optimizer.pt",
+        "rng_state.pth",
+        "run.json",
+        "runner.json",
+        "scheduler.pt",
+        "trainer_state.json"
+      ],
+      "reload_logits": {
+        "max_abs": 0.0,
+        "relative_l2": 0.0,
+        "passed": true
+      }
+    }
+  },
+  "target_manifests": {
+    "independent": {
+      "format_version": 1,
+      "model": "Qwen/Qwen3-0.6B-Base",
+      "model_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+      "tokenizer": "Qwen/Qwen3-0.6B-Base",
+      "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+      "dtype": "float32",
+      "module_paths": [
+        "model.layers.0.mlp.gate_proj"
+      ],
+      "targets": [
+        {
+          "module_path": "model.layers.0.mlp.gate_proj",
+          "shape": [
+            3072,
+            1024
+          ],
+          "target": {
+            "layer": 0,
+            "projection": "gate_proj",
+            "formulation": "independent",
+            "initial_gates": 0.8,
+            "initial_cutoff": null,
+            "temperature": null
+          },
+          "formulation": "independent",
+          "trainable_gate_parameters": 1024,
+          "provenance": {
+            "driver": "gesvd",
+            "relative_error": 5.049698302173056e-06,
+            "dtype": "float32",
+            "device": "cuda:0",
+            "torch_version": "2.14.1+cu126",
+            "spectrum_scale": 1.0,
+            "source_weight_sha256": "e86a9021ae18abc09aaf24817690b750141aa79eac0a0d8e07a5efc93bb038d9",
+            "source_bias_sha256": null,
+            "factor_sha256": {
+              "U": "e1e44e454db8a06b053296b76c9b8e6bb3b498953bfc059f8d49846736efc7cd",
+              "s": "795a01006077d6a768fab16d7ffe0eb5ec839e96d377e20acef8828c99f409d3",
+              "Vh": "443fd9e3d8cba9bfed4c213f41bf155688b9751e92110d0b9127c049f43beb57",
+              "bias": null
+            }
+          }
+        }
+      ],
+      "trainable_gate_parameters": 1024
+    },
+    "cutoff": {
+      "format_version": 1,
+      "model": "Qwen/Qwen3-0.6B-Base",
+      "model_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+      "tokenizer": "Qwen/Qwen3-0.6B-Base",
+      "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+      "dtype": "float32",
+      "module_paths": [
+        "model.layers.0.mlp.gate_proj"
+      ],
+      "targets": [
+        {
+          "module_path": "model.layers.0.mlp.gate_proj",
+          "shape": [
+            3072,
+            1024
+          ],
+          "target": {
+            "layer": 0,
+            "projection": "gate_proj",
+            "formulation": "cutoff",
+            "initial_gates": null,
+            "initial_cutoff": 615.0,
+            "temperature": 2
+          },
+          "formulation": "cutoff",
+          "trainable_gate_parameters": 1,
+          "provenance": {
+            "driver": "gesvd",
+            "relative_error": 5.049698302173056e-06,
+            "dtype": "float32",
+            "device": "cuda:0",
+            "torch_version": "2.14.1+cu126",
+            "spectrum_scale": 1.0,
+            "source_weight_sha256": "e86a9021ae18abc09aaf24817690b750141aa79eac0a0d8e07a5efc93bb038d9",
+            "source_bias_sha256": null,
+            "factor_sha256": {
+              "U": "e1e44e454db8a06b053296b76c9b8e6bb3b498953bfc059f8d49846736efc7cd",
+              "s": "795a01006077d6a768fab16d7ffe0eb5ec839e96d377e20acef8828c99f409d3",
+              "Vh": "443fd9e3d8cba9bfed4c213f41bf155688b9751e92110d0b9127c049f43beb57",
+              "bias": null
+            }
+          }
+        }
+      ],
+      "trainable_gate_parameters": 1
+    }
+  },
+  "attempted_updates": 20,
+  "validation_example_passes": 16,
+  "elapsed_seconds": 112.27692866232246,
+  "peak_allocated_bytes": 2978460160,
+  "peak_reserved_bytes": 3061841920
+}

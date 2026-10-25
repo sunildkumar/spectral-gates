@@ -1,11 +1,12 @@
 # 008: Build the gate-training runner
 
-**Status:** Implementation prepared; incomplete. CPU fixture checks pass.
-The bounded pretrained check failed before optimization; see the
+**Status:** Implemented and verified; awaiting PR review. CPU checks and the
+approved layer-0 pretrained fixture pass; layer-27 fidelity remains unresolved.
+See the
 [runner interface](../GATE_TRAINING.md) and
 [downstream verification report](../experiments/gates/verification-ticket008/README.md).
 **Dependencies:** Merged 006 and 007. The runner is rebased on their merged
-interfaces; the remaining blocker is the bounded pretrained verification.
+interfaces. The runner's bounded verification is complete; this PR is not merged.
 
 ## Goal
 
