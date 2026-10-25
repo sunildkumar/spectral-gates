@@ -52,16 +52,6 @@ EXCLUDED_TEST = "excluded_test_fact"
 EXCLUDED_CROSSING = "excluded_boundary_crossing"
 ASSIGNMENTS = (FITTING, VALIDATION, EXCLUDED_TEST, EXCLUDED_CROSSING)
 
-LASER_SELECTION_CAVEAT = (
-    "The historical LASER search selected its intervention using the whole "
-    "calibration partition. Learned gates are optimized on fitting data and "
-    "selected using validation data, but that validation data was part of the "
-    "calibration partition the LASER search saw. These procedures use calibration data "
-    "differently; both can be compared on the unchanged held-out test partition. "
-    "Resubsetting saved scores does not undo the original LASER selection or "
-    "make validation scores independent of that selection."
-)
-
 
 def assign_partitions(
     fact_ids,
@@ -193,7 +183,6 @@ def build_manifest(
         "assignments": assignments,
         "partition_example_ids": partitions,
         "diagnostics_example_ids": diagnostics_ids,
-        "laser_selection_caveat": LASER_SELECTION_CAVEAT,
     }
 
 

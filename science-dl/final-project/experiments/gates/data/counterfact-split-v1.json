@@ -122828,6 +122828,5 @@
   "10:0",
   "10:1",
   "10:2"
- ],
- "laser_selection_caveat": "The historical LASER search selected its intervention using the whole calibration partition. Learned gates are optimized on fitting data and selected using validation data, but that validation data was part of the calibration partition the LASER search saw. These procedures use calibration data differently; both can be compared on the unchanged held-out test partition. Resubsetting saved scores does not undo the original LASER selection or make validation scores independent of that selection."
+ ]
 }

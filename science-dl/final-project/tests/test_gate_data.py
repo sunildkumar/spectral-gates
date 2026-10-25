@@ -145,10 +145,8 @@ class SplitManifestChecks(unittest.TestCase):
         self.assertEqual(len(ids), 24)
         self.assertEqual(ids, manifest["partition_example_ids"]["fitting"][:24])
 
-    def test_caveat_and_revision_recorded(self):
+    def test_revision_recorded(self):
         _, _, manifest = make_examples(5)
-        self.assertIn("whole calibration partition", manifest["laser_selection_caveat"])
-        self.assertIn("optimized on fitting data", manifest["laser_selection_caveat"])
         self.assertEqual(manifest["model"]["revision"], gate_data.MODEL_REVISION)
 
     def test_changed_text_rejected_even_with_stale_digest(self):
