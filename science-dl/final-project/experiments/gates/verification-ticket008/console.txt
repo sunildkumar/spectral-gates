@@ -1,4 +1,7 @@
-Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   0%|          | 1/310 [00:00<02:43,  1.89it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 571.59it/s]
+
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/310 [00:00<02:43,  1.89it/s]
+Loading weights: 100%|██████████| 310/310 [00:00<00:00, 571.59it/s]
 wandb: [wandb.login()] Loaded credentials for https://api.forge.coreweave.com from WANDB_API_KEY.
 wandb: Currently logged in as: sunildkumar (sunildkumar-nyu) to https://api.forge.coreweave.com. Use `wandb login --relogin` to force relogin
 wandb: Tracking run with wandb version 0.31.0
@@ -9,11 +12,11 @@ wandb: ⭐️ View project at https://forge.coreweave.com/wandb/sunildkumar-nyu/
 wandb: 🚀 View run at https://forge.coreweave.com/wandb/sunildkumar-nyu/qwen-gate-training/runs/1vdas21s
 wandb: updating run metadata
 wandb: uploading wandb-summary.json; uploading wandb-metadata.json
-wandb: 
+wandb:
 wandb: Run summary:
 wandb:   attempted_updates 0
 wandb: verification_status failed
-wandb: 
+wandb:
 wandb: 🚀 View run ticket-008-bounded at: https://forge.coreweave.com/wandb/sunildkumar-nyu/qwen-gate-training/runs/1vdas21s
 wandb: ⭐️ View project at: https://forge.coreweave.com/wandb/sunildkumar-nyu/qwen-gate-training
 wandb: Synced 4 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)

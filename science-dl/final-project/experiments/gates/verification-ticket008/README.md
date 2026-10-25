@@ -66,7 +66,8 @@ preserved; the failed preflight above used a distinct directory.
 - [Raw report](report.json): unchanged process-generated numerical results.
 - [Context](context.json): separately captured runtime, settings and source
   hashes; explicitly marked as captured after process exit.
-- [Console](console.txt): run output and failure traceback, without credentials.
+- [Console](console.txt): run output and failure traceback, without credentials;
+  line endings and trailing whitespace normalized for review.
 - W&B run: `sunildkumar-nyu/qwen-gate-training/1vdas21s`,
   status summary `failed`, attempted updates `0`.
 
@@ -74,6 +75,14 @@ The combined development tree passed **184 tests and 11 subtests** on CPU with
 CUDA hidden, including 20 ticket-008 tests and the in-progress 006 tests.
 These prove fixture behavior, not pretrained numerical fidelity. Ticket 009's
 real generation evaluator and ticket 010's FineWeb recovery were not run.
+
+After separating the main-based 008 review branch from 006's work, the branch's
+own suite passed **128 tests and 11 subtests**, including all 20 training tests,
+with the two pinned 006 modules supplied from a temporary source directory.
+The [runner instructions](../../../GATE_TRAINING.md#environments-and-commands)
+record that command. No extra environment was created. Standalone CI remains
+blocked until 006's required modules reach main; this PR does not skip that
+missing dependency or upstream 006's files to manufacture a passing check.
 
 Resolve the downstream numerical criterion/interface with ticket 006 before
 another GPU attempt. Additional GPU diagnosis or changed tolerances require

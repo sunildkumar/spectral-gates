@@ -11,7 +11,7 @@ by the training CLI.
 failed its integration preflight before any optimization. No GPU training,
 throughput or resume result is claimed.
 
-Development initially incorporates ticket 006 PR #61 at
+Local combined-tree development used ticket 006 PR #61 at
 `dc15f08c1fb099b6d59d3f2c47fba845c6a2a907`. Ticket 008 must not merge before ticket
 006 is merged and its required faithful-integration checks pass. The numerical
 verification below also exercises that interface on the pinned pretrained model.
@@ -194,6 +194,32 @@ target-resolution or factor/checkpoint convention. CLI resume constructs gates
 directly from the saved envelope instead of running a throwaway SVD.
 
 From `science-dl/final-project`:
+
+The main-based 008 branch deliberately excludes the in-progress 006 source.
+Until 006 merges, ordinary standalone test collection is blocked by that missing
+dependency. No CI skip masks it. To reproduce local fixture checks without
+copying 006 into this PR, first fetch its Git objects and temporarily supply the
+two pinned source modules:
+
+```sh
+git fetch origin refs/pull/61/head
+export TICKET006_SOURCE=/tmp/nyu-ticket008-dependency
+mkdir -p "$TICKET006_SOURCE"
+git show dc15f08:science-dl/final-project/qwen_gates.py > "$TICKET006_SOURCE/qwen_gates.py"
+git show dc15f08:science-dl/final-project/spectral_gating.py > "$TICKET006_SOURCE/spectral_gating.py"
+CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  uv run --locked python - <<'PY'
+import os, sys
+sys.path.insert(0, os.environ["TICKET006_SOURCE"])
+import spectral_gating
+import pytest
+raise SystemExit(pytest.main(["-q"]))
+PY
+```
+
+This is a temporary source dependency, not another environment, an upstream
+ticket-006 change, or a final integration contract. Once 006 is merged, run the
+normal commands:
 
 ```sh
 UV_CACHE_DIR=/tmp/nyu-final-project-uv-cache UV_LINK_MODE=symlink uv sync --locked
