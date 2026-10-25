@@ -1,6 +1,9 @@
 # 007: Reproducible data splits and answer-only batches
 
-**Status:** Planned. **Dependencies:** Existing CounterFact preprocessing from 001.
+**Status:** Implemented; awaiting PR review. **Dependencies:** Existing CounterFact preprocessing from 001.
+
+Implementation, exact partition sizes, API examples, and validation are recorded
+in the [data handoff](../experiments/gates/README.md).
 
 ## Goal
 
@@ -47,7 +50,9 @@ The existing LASER search selected interventions using its whole calibration
 partition. Record that information access when comparing against learned gates;
 the new validation subset is not independent of the historical LASER selection.
 Ticket 009 may rescore saved calibration predictions on shared subsets, but
-must not relabel the historical selection as validation-independent.
+must not relabel the historical selection as validation-independent. Keep this
+explanation in the handoff documentation and comparison reports, rather than
+embedding explanatory prose in the data manifest.
 
 Ticket 010 additionally needs document-grouped FineWeb sampling manifests; share
 the small manifest/seed conventions without forcing plain text through the
