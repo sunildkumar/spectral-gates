@@ -41,6 +41,9 @@ The [ticket index](tickets/README.md) records status, evidence, and dependencies
 including planned tickets 006–012 for Qwen integration and the first gate-training
 experiment. Preliminary calibration improvements are not held-out results.
 
+[CounterFact fitting/validation data and answer-only batches](experiments/gates/README.md)
+provide the ticket-007 shared manifest and interfaces for 008–012.
+
 ## Python environments
 
 The shared uv lockfile contains two mutually exclusive PyTorch groups. Ordinary
