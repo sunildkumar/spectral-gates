@@ -1,0 +1,350 @@
+{
+  "status": "completed",
+  "manifest": {
+    "format_version": 1,
+    "model": "Qwen/Qwen3-0.6B-Base",
+    "model_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+    "tokenizer": "Qwen/Qwen3-0.6B-Base",
+    "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+    "dtype": "float32",
+    "module_paths": [
+      "model.layers.0.mlp.gate_proj",
+      "model.layers.1.mlp.down_proj"
+    ],
+    "targets": [
+      {
+        "module_path": "model.layers.0.mlp.gate_proj",
+        "shape": [
+          3072,
+          1024
+        ],
+        "target": {
+          "layer": 0,
+          "projection": "gate_proj",
+          "formulation": "independent",
+          "initial_gates": 0.9,
+          "initial_cutoff": null,
+          "temperature": null
+        },
+        "formulation": "independent",
+        "trainable_gate_parameters": 1024,
+        "provenance": {
+          "driver": "gesvd",
+          "relative_error": 5.049698302173056e-06,
+          "dtype": "float32",
+          "device": "cuda:0",
+          "torch_version": "2.8.0+cu126",
+          "spectrum_scale": 1.0,
+          "source_weight_sha256": "e86a9021ae18abc09aaf24817690b750141aa79eac0a0d8e07a5efc93bb038d9",
+          "source_bias_sha256": null,
+          "factor_sha256": {
+            "U": "e1e44e454db8a06b053296b76c9b8e6bb3b498953bfc059f8d49846736efc7cd",
+            "s": "795a01006077d6a768fab16d7ffe0eb5ec839e96d377e20acef8828c99f409d3",
+            "Vh": "443fd9e3d8cba9bfed4c213f41bf155688b9751e92110d0b9127c049f43beb57",
+            "bias": null
+          }
+        }
+      },
+      {
+        "module_path": "model.layers.1.mlp.down_proj",
+        "shape": [
+          1024,
+          3072
+        ],
+        "target": {
+          "layer": 1,
+          "projection": "down_proj",
+          "formulation": "cutoff",
+          "initial_gates": null,
+          "initial_cutoff": 512.0,
+          "temperature": 2.0
+        },
+        "formulation": "cutoff",
+        "trainable_gate_parameters": 1,
+        "provenance": {
+          "driver": "gesvd",
+          "relative_error": 5.686173608410172e-06,
+          "dtype": "float32",
+          "device": "cuda:0",
+          "torch_version": "2.8.0+cu126",
+          "spectrum_scale": 1.0,
+          "source_weight_sha256": "1a8906e55e48721c875becae02e3504fea683470ce8fc8d81974bafefabbe1de",
+          "source_bias_sha256": null,
+          "factor_sha256": {
+            "U": "a64feb4345a53a98957f110d3ef9a35e075c969e64122393c6b6ae414308a53b",
+            "s": "7a9c2a924ca9d730cdde7a0b8829518bd39c9c00db0816c885918f714f516a23",
+            "Vh": "1e3cff78f2d071288b4083fc03c224f03d3ce6300e4a696e36bbcc0ab5d9d59e",
+            "bias": null
+          }
+        }
+      }
+    ],
+    "trainable_gate_parameters": 1025
+  },
+  "torch_version": "2.8.0+cu126",
+  "transformers_version": "4.57.6",
+  "cuda_runtime": "12.6",
+  "numerical_settings": {
+    "dtype": "float32",
+    "attention_implementation": "eager",
+    "seed": 0,
+    "deterministic_algorithms": true,
+    "tf32": false,
+    "cublas_workspace_config": ":4096:8"
+  },
+  "device": "cuda:0",
+  "allow_download": false,
+  "cases": {
+    "left_padding": {
+      "tolerances": {
+        "weight_relative": 1e-05,
+        "output_atol": 0.0001,
+        "output_rtol": 0.0001
+      },
+      "per_target": {
+        "model.layers.0.mlp.gate_proj": {
+          "weight_relative_error": 5.049698302173056e-06,
+          "weight_passed": true,
+          "layer_output": {
+            "max_abs_diff": 1.5020370483398438e-05,
+            "relative_error": 2.7981686798739247e-06,
+            "passed": true
+          },
+          "valid_layer_output": {
+            "max_abs_diff": 1.5020370483398438e-05,
+            "relative_error": 2.903412450905307e-06,
+            "passed": true
+          }
+        },
+        "model.layers.1.mlp.down_proj": {
+          "weight_relative_error": 5.686173608410172e-06,
+          "weight_passed": true,
+          "layer_output": {
+            "max_abs_diff": 9.194016456604004e-06,
+            "relative_error": 5.407543994806474e-06,
+            "passed": true
+          },
+          "valid_layer_output": {
+            "max_abs_diff": 9.194016456604004e-06,
+            "relative_error": 5.336354661267251e-06,
+            "passed": true
+          }
+        }
+      },
+      "logits": {
+        "max_abs_diff": 9.34600830078125e-05,
+        "relative_error": 2.9593506951641757e-06,
+        "passed": true
+      },
+      "valid_logits": {
+        "max_abs_diff": 9.34600830078125e-05,
+        "relative_error": 2.305866019014502e-06,
+        "passed": true
+      },
+      "passed": true,
+      "input_ids": [
+        [
+          151643,
+          151643,
+          151643,
+          785,
+          6722,
+          315,
+          9625,
+          374
+        ],
+        [
+          32,
+          2613,
+          8356,
+          1946,
+          369,
+          55977,
+          42638,
+          13
+        ]
+      ],
+      "attention_mask": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    "right_padding": {
+      "tolerances": {
+        "weight_relative": 1e-05,
+        "output_atol": 0.0001,
+        "output_rtol": 0.0001
+      },
+      "per_target": {
+        "model.layers.0.mlp.gate_proj": {
+          "weight_relative_error": 5.049698302173056e-06,
+          "weight_passed": true,
+          "layer_output": {
+            "max_abs_diff": 1.5020370483398438e-05,
+            "relative_error": 2.8426195513020502e-06,
+            "passed": true
+          },
+          "valid_layer_output": {
+            "max_abs_diff": 1.5020370483398438e-05,
+            "relative_error": 2.9052962418063544e-06,
+            "passed": true
+          }
+        },
+        "model.layers.1.mlp.down_proj": {
+          "weight_relative_error": 5.686173608410172e-06,
+          "weight_passed": true,
+          "layer_output": {
+            "max_abs_diff": 9.194016456604004e-06,
+            "relative_error": 5.32237027073279e-06,
+            "passed": true
+          },
+          "valid_layer_output": {
+            "max_abs_diff": 9.194016456604004e-06,
+            "relative_error": 5.330811291059945e-06,
+            "passed": true
+          }
+        }
+      },
+      "logits": {
+        "max_abs_diff": 0.0002894401550292969,
+        "relative_error": 4.236456334183458e-06,
+        "passed": false
+      },
+      "valid_logits": {
+        "max_abs_diff": 9.34600830078125e-05,
+        "relative_error": 2.315302026545396e-06,
+        "passed": true
+      },
+      "passed": false,
+      "input_ids": [
+        [
+          785,
+          6722,
+          315,
+          9625,
+          374,
+          151643,
+          151643,
+          151643
+        ],
+        [
+          32,
+          2613,
+          8356,
+          1946,
+          369,
+          55977,
+          42638,
+          13
+        ]
+      ],
+      "attention_mask": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    "ordinary": {
+      "tolerances": {
+        "weight_relative": 1e-05,
+        "output_atol": 0.0001,
+        "output_rtol": 0.0001
+      },
+      "per_target": {
+        "model.layers.0.mlp.gate_proj": {
+          "weight_relative_error": 5.049698302173056e-06,
+          "weight_passed": true,
+          "layer_output": {
+            "max_abs_diff": 1.52587890625e-05,
+            "relative_error": 2.8992003535677213e-06,
+            "passed": true
+          },
+          "valid_layer_output": {
+            "max_abs_diff": 1.52587890625e-05,
+            "relative_error": 2.8992003535677213e-06,
+            "passed": true
+          }
+        },
+        "model.layers.1.mlp.down_proj": {
+          "weight_relative_error": 5.686173608410172e-06,
+          "weight_passed": true,
+          "layer_output": {
+            "max_abs_diff": 8.545815944671631e-06,
+            "relative_error": 5.222739673627075e-06,
+            "passed": true
+          },
+          "valid_layer_output": {
+            "max_abs_diff": 8.545815944671631e-06,
+            "relative_error": 5.222739673627075e-06,
+            "passed": true
+          }
+        }
+      },
+      "logits": {
+        "max_abs_diff": 4.482269287109375e-05,
+        "relative_error": 2.375822077738121e-06,
+        "passed": true
+      },
+      "valid_logits": {
+        "max_abs_diff": 4.482269287109375e-05,
+        "relative_error": 2.375822077738121e-06,
+        "passed": true
+      },
+      "passed": true,
+      "input_ids": [
+        [
+          785,
+          6722,
+          315,
+          9625,
+          374
+        ]
+      ],
+      "attention_mask": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "passed": false
+}

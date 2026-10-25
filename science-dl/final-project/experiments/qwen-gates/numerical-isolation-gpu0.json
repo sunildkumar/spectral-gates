@@ -1,0 +1,318 @@
+{
+  "purpose": "Bounded isolation of strict all-position reconstruction failure; no tolerance change",
+  "cuda_visible_devices": "GPU-e2e1e952-fb87-773e-ce18-ef4b1fe0acb6",
+  "base_repeat_max_abs_diff": {
+    "left_padding": 0.0,
+    "right_padding": 0.0,
+    "ordinary": 0.0
+  },
+  "comparisons": {
+    "left_padding": {
+      "factorized_vs_original": {
+        "all_positions": {
+          "max_abs_diff": 9.34600830078125e-05,
+          "relative_error": 2.9593506951641757e-06,
+          "passed": true
+        },
+        "valid_tokens": {
+          "max_abs_diff": 9.34600830078125e-05,
+          "relative_error": 2.305866019014502e-06,
+          "passed": true
+        },
+        "failing_elements": 0,
+        "failing_valid_elements": 0,
+        "total_elements": 2430976,
+        "max_error_over_tolerance": 0.5114033222198486,
+        "first_failures": []
+      },
+      "dense_reconstruction_vs_original": {
+        "all_positions": {
+          "max_abs_diff": 8.392333984375e-05,
+          "relative_error": 2.3699747089267476e-06,
+          "passed": true
+        },
+        "valid_tokens": {
+          "max_abs_diff": 8.392333984375e-05,
+          "relative_error": 2.2802046260039788e-06,
+          "passed": true
+        },
+        "failing_elements": 0,
+        "failing_valid_elements": 0,
+        "total_elements": 2430976,
+        "max_error_over_tolerance": 0.4088299870491028,
+        "first_failures": []
+      },
+      "factorized_vs_dense_reconstruction": {
+        "all_positions": {
+          "max_abs_diff": 8.344650268554688e-05,
+          "relative_error": 3.0112303193163825e-06,
+          "passed": true
+        },
+        "valid_tokens": {
+          "max_abs_diff": 3.0040740966796875e-05,
+          "relative_error": 8.793837764642376e-07,
+          "passed": true
+        },
+        "failing_elements": 0,
+        "failing_valid_elements": 0,
+        "total_elements": 2430976,
+        "max_error_over_tolerance": 0.6460489630699158,
+        "first_failures": []
+      }
+    },
+    "right_padding": {
+      "factorized_vs_original": {
+        "all_positions": {
+          "max_abs_diff": 0.0002894401550292969,
+          "relative_error": 4.236456334183458e-06,
+          "passed": false
+        },
+        "valid_tokens": {
+          "max_abs_diff": 9.34600830078125e-05,
+          "relative_error": 2.315302026545396e-06,
+          "passed": true
+        },
+        "failing_elements": 881,
+        "failing_valid_elements": 0,
+        "total_elements": 2430976,
+        "max_error_over_tolerance": 2.259312152862549,
+        "first_failures": [
+          {
+            "batch": 0,
+            "position": 5,
+            "vocabulary_index": 1407,
+            "valid_token": false,
+            "reference_logit": -0.3552544116973877,
+            "absolute_difference": 0.0001575946807861328,
+            "tolerance": 0.00013552543532568961
+          },
+          {
+            "batch": 0,
+            "position": 5,
+            "vocabulary_index": 1434,
+            "valid_token": false,
+            "reference_logit": -0.16486668586730957,
+            "absolute_difference": 0.00011706352233886719,
+            "tolerance": 0.0001164866698672995
+          },
+          {
+            "batch": 0,
+            "position": 5,
+            "vocabulary_index": 1722,
+            "valid_token": false,
+            "reference_logit": 0.050013065338134766,
+            "absolute_difference": 0.00012826919555664062,
+            "tolerance": 0.00010500130156287923
+          },
+          {
+            "batch": 0,
+            "position": 5,
+            "vocabulary_index": 2314,
+            "valid_token": false,
+            "reference_logit": 0.03785175085067749,
+            "absolute_difference": 0.00011658668518066406,
+            "tolerance": 0.00010378517617937177
+          },
+          {
+            "batch": 0,
+            "position": 5,
+            "vocabulary_index": 2349,
+            "valid_token": false,
+            "reference_logit": -0.11348292231559753,
+            "absolute_difference": 0.00012281537055969238,
+            "tolerance": 0.00011134828673675656
+          },
+          {
+            "batch": 0,
+            "position": 5,
+            "vocabulary_index": 2934,
+            "valid_token": false,
+            "reference_logit": -0.04942798614501953,
+            "absolute_difference": 0.000110626220703125,
+            "tolerance": 0.00010494279558770359
+          },
+          {
+            "batch": 0,
+            "position": 5,
+            "vocabulary_index": 2941,
+            "valid_token": false,
+            "reference_logit": -0.4565277099609375,
+            "absolute_difference": 0.00018095970153808594,
+            "tolerance": 0.00014565276796929538
+          },
+          {
+            "batch": 0,
+            "position": 5,
+            "vocabulary_index": 3469,
+            "valid_token": false,
+            "reference_logit": 0.08779144287109375,
+            "absolute_difference": 0.00012826919555664062,
+            "tolerance": 0.00010877913882723078
+          }
+        ]
+      },
+      "dense_reconstruction_vs_original": {
+        "all_positions": {
+          "max_abs_diff": 0.00033545494079589844,
+          "relative_error": 4.66452183900401e-06,
+          "passed": false
+        },
+        "valid_tokens": {
+          "max_abs_diff": 8.392333984375e-05,
+          "relative_error": 2.271537368869758e-06,
+          "passed": true
+        },
+        "failing_elements": 1651,
+        "failing_valid_elements": 0,
+        "total_elements": 2430976,
+        "max_error_over_tolerance": 2.6676485538482666,
+        "first_failures": [
+          {
+            "batch": 0,
+            "position": 5,
+            "vocabulary_index": 1275,
+            "valid_token": false,
+            "reference_logit": -0.34776949882507324,
+            "absolute_difference": 0.0001442432403564453,
+            "tolerance": 0.00013477694301400334
+          },
+          {
+            "batch": 0,
+            "position": 5,
+            "vocabulary_index": 1407,
+            "valid_token": false,
+            "reference_logit": -0.3552544116973877,
+            "absolute_difference": 0.00017714500427246094,
+            "tolerance": 0.00013552543532568961
+          },
+          {
+            "batch": 0,
+            "position": 5,
+            "vocabulary_index": 1434,
+            "valid_token": false,
+            "reference_logit": -0.16486668586730957,
+            "absolute_difference": 0.000141143798828125,
+            "tolerance": 0.0001164866698672995
+          },
+          {
+            "batch": 0,
+            "position": 5,
+            "vocabulary_index": 1556,
+            "valid_token": false,
+            "reference_logit": 0.30127042531967163,
+            "absolute_difference": 0.00014656782150268555,
+            "tolerance": 0.00013012703857384622
+          },
+          {
+            "batch": 0,
+            "position": 5,
+            "vocabulary_index": 1722,
+            "valid_token": false,
+            "reference_logit": 0.050013065338134766,
+            "absolute_difference": 0.00014650821685791016,
+            "tolerance": 0.00010500130156287923
+          },
+          {
+            "batch": 0,
+            "position": 5,
+            "vocabulary_index": 1888,
+            "valid_token": false,
+            "reference_logit": 0.5685253143310547,
+            "absolute_difference": 0.00016021728515625,
+            "tolerance": 0.0001568525331094861
+          },
+          {
+            "batch": 0,
+            "position": 5,
+            "vocabulary_index": 2314,
+            "valid_token": false,
+            "reference_logit": 0.03785175085067749,
+            "absolute_difference": 0.00012540817260742188,
+            "tolerance": 0.00010378517617937177
+          },
+          {
+            "batch": 0,
+            "position": 5,
+            "vocabulary_index": 2349,
+            "valid_token": false,
+            "reference_logit": -0.11348292231559753,
+            "absolute_difference": 0.00014403462409973145,
+            "tolerance": 0.00011134828673675656
+          }
+        ]
+      },
+      "factorized_vs_dense_reconstruction": {
+        "all_positions": {
+          "max_abs_diff": 5.8650970458984375e-05,
+          "relative_error": 1.347015427199949e-06,
+          "passed": true
+        },
+        "valid_tokens": {
+          "max_abs_diff": 3.0040740966796875e-05,
+          "relative_error": 9.273817909161153e-07,
+          "passed": true
+        },
+        "failing_elements": 0,
+        "failing_valid_elements": 0,
+        "total_elements": 2430976,
+        "max_error_over_tolerance": 0.47700589895248413,
+        "first_failures": []
+      }
+    },
+    "ordinary": {
+      "factorized_vs_original": {
+        "all_positions": {
+          "max_abs_diff": 4.482269287109375e-05,
+          "relative_error": 2.375822077738121e-06,
+          "passed": true
+        },
+        "valid_tokens": {
+          "max_abs_diff": 4.482269287109375e-05,
+          "relative_error": 2.375822077738121e-06,
+          "passed": true
+        },
+        "failing_elements": 0,
+        "failing_valid_elements": 0,
+        "total_elements": 759680,
+        "max_error_over_tolerance": 0.33650749921798706,
+        "first_failures": []
+      },
+      "dense_reconstruction_vs_original": {
+        "all_positions": {
+          "max_abs_diff": 6.866455078125e-05,
+          "relative_error": 2.7648484319797717e-06,
+          "passed": true
+        },
+        "valid_tokens": {
+          "max_abs_diff": 6.866455078125e-05,
+          "relative_error": 2.7648484319797717e-06,
+          "passed": true
+        },
+        "failing_elements": 0,
+        "failing_valid_elements": 0,
+        "total_elements": 759680,
+        "max_error_over_tolerance": 0.39480215311050415,
+        "first_failures": []
+      },
+      "factorized_vs_dense_reconstruction": {
+        "all_positions": {
+          "max_abs_diff": 3.528594970703125e-05,
+          "relative_error": 1.303470980928978e-06,
+          "passed": true
+        },
+        "valid_tokens": {
+          "max_abs_diff": 3.528594970703125e-05,
+          "relative_error": 1.303470980928978e-06,
+          "passed": true
+        },
+        "failing_elements": 0,
+        "failing_valid_elements": 0,
+        "total_elements": 759680,
+        "max_error_over_tolerance": 0.14721716940402985,
+        "first_failures": []
+      }
+    }
+  },
+  "factor_hashes_match_first_run": true,
+  "selected_weights_restored": true
+}

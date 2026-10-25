@@ -1,11 +1,14 @@
 # Configurable Qwen spectral gates (ticket 006)
 
-CPU implementation and automated checks are provided. **Pretrained CUDA
-verification is pending explicit owner permission.** No pretrained weights or
-new datasets were downloaded, no GPU work was run, and the ongoing LASER search
-was not inspected or changed for this ticket. This integration makes no claim
-about task improvement. Initial learning experiments remain single-matrix runs;
-multiple targets here establish the interface and numerical checks.
+CPU implementation and automated checks are provided. After explicit owner
+permission, pretrained verification ran on **physical GPU 0 only** using the cached
+checkpoint. Weight, projection-output, ordinary-input and valid-token checks
+passed. **The strict all-position logit check failed at right-padding positions;
+numerical review remains open.** Tolerances are unchanged. No pretrained weights
+or new datasets were downloaded, and the LASER search was not changed. This
+integration makes no claim about task improvement. Initial learning experiments
+remain single-matrix runs; multiple targets here establish the interface and
+numerical checks.
 
 ## Configuration and construction: tickets 008–009
 
@@ -158,11 +161,16 @@ error `<=1e-5`; every output/logit element must satisfy
 finite. No automatic tolerance adjustment occurs. These are numerical integration
 checks, not task metric tolerances or evidence of pretrained validation.
 
-**Prepared command, not executed.** Only after explicit GPU permission, from
-`science-dl/final-project`, with an otherwise available device:
+The following bounded command was executed after explicit owner permission.
+Run from `science-dl/final-project` only on an authorized available device.
+Set `HF_HOME` to the existing cache that contains the pinned snapshot; the actual
+execution reused the previously cached LASER checkpoint without changing it.
 
 ```sh
+CUDA_VISIBLE_DEVICES=GPU-e2e1e952-fb87-773e-ce18-ef4b1fe0acb6 \
+CUDA_DEVICE_ORDER=PCI_BUS_ID \
 CUBLAS_WORKSPACE_CONFIG=:4096:8 \
+HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
 UV_PROJECT_ENVIRONMENT="$PWD/.venv-qwen-verify" \
 uv run --locked --no-default-groups --group laser \
   python qwen_gates.py \
@@ -182,7 +190,7 @@ ordinary input, left padding, and right padding with attention masks. It saves
 precision, revision, SVD errors, factor provenance, tolerances and measured output
 errors as JSON, exits unsuccessfully on a tolerance failure, and restores the
 base modules. It performs no generation, optimization, dataset loading or search.
-The full pretrained result must still be reviewed before declaring numerical
+The measured strict failure below must be reviewed before declaring numerical
 Qwen verification complete. CPU coverage includes a tiny randomly initialized
 real `Qwen3ForCausalLM` to exercise attention, masks, both gate families, forward,
 backward, and frozen-state integrity without pretrained artifacts.
@@ -193,8 +201,8 @@ Run from the project directory with GPUs hidden:
 
 ```sh
 CUDA_VISIBLE_DEVICES='' uv run --locked pytest -q
-uv run --locked ruff check spectral_gating.py qwen_gates.py mnist_reference.py tests
-uv run --locked ruff format --check spectral_gating.py qwen_gates.py mnist_reference.py tests
+uv run --locked ruff check spectral_gating.py qwen_gates.py mnist_reference.py gate_data.py experiments/qwen-gates tests
+uv run --locked ruff format --check spectral_gating.py qwen_gates.py mnist_reference.py gate_data.py experiments/qwen-gates tests
 ```
 
 Completed CPU checks: **139 tests and 5 subtests passed**; Ruff lint and formatting
@@ -223,5 +231,77 @@ measured errors were:
 | Left padding with mask | 4.23e-7 | 7.45e-8 | 7.45e-9 |
 
 Every case passed the declared tolerances. This fixture uses randomly initialized
-weights; its results do not verify the pretrained Qwen checkpoint. **Pretrained
-CUDA verification remains pending explicit owner permission.**
+weights; its results do not verify the pretrained Qwen checkpoint. After merging
+the current `origin/main` containing ticket 007 into this feature branch, the
+combined CPU suite passed **164 tests and 11 subtests**, with lint and formatting
+checks passing for both modules.
+
+## Pretrained GPU-0 verification: strict failure recorded
+
+The [primary report](experiments/qwen-gates/verification-gpu0.json) records the
+actual pretrained run, including exact token IDs/masks, immutable model/tokenizer
+revision, both target configurations, factor hashes, SVD errors and tolerances.
+Physical GPU 0 was an RTX 4090, UUID
+`GPU-e2e1e952-fb87-773e-ce18-ef4b1fe0acb6`. Only that UUID was exposed; it mapped to
+logical `cuda:0`. Execution used PyTorch `2.8.0+cu126`, CUDA 12.6, Transformers
+`4.57.6`, eager FP32, deterministic algorithms, seed 0, disabled TF32 and
+`CUBLAS_WORKSPACE_CONFIG=:4096:8`.
+
+The isolated CUDA environment was synchronized offline from the existing cache:
+`UV_CACHE_DIR=/tmp/nyu-final-project-uv-cache`,
+`UV_PROJECT_ENVIRONMENT=/tmp/nyu-ticket006-cuda`, `UV_LINK_MODE=symlink`,
+`uv sync --locked --offline --no-default-groups --group laser --group dev`.
+Execution used that environment with `uv run --locked --offline --no-sync
+--no-default-groups --group laser --group dev`, both Hugging Face offline flags,
+the GPU visibility settings above, and `OMP_NUM_THREADS=1 MKL_NUM_THREADS=1`.
+The primary command exited unsuccessfully, as required on a strict failure.
+
+Both selected matrices passed the `1e-5` relative reconstruction guard:
+layer 0 `gate_proj` error `5.05e-6`, layer 1 `down_proj` error `5.69e-6`.
+Every selected projection-output comparison passed; maximum absolute difference
+was `1.53e-5`.
+
+| Input case | Maximum absolute logit difference, all positions | Maximum absolute logit difference, valid tokens | Strict all-position result |
+| --- | --- | --- | --- |
+| Ordinary | 4.48e-5 | 4.48e-5 | Pass |
+| Left padding with mask | 9.35e-5 | 9.35e-5 | Pass |
+| Right padding with mask | 2.89e-4 | 9.35e-5 | **Fail** |
+
+For right padding, 881 of 2,430,976 logit elements violated the elementwise
+`1e-4 + 1e-4*abs(reference)` threshold. Every violation was at an excluded padding
+position; no valid-token element violated the threshold. Full-tensor relative
+logit error was `4.24e-6`. The strict report retains `passed: false`; passing
+valid-token checks does not satisfy the current all-position acceptance rule.
+
+The [bounded isolation report](experiments/qwen-gates/numerical-isolation-gpu0.json)
+compares the unmodified model, ordinary dense linear layers reconstructed from
+the saved SVD factors, and the all-open factorized execution on the same inputs.
+The second run produced identical factor hashes; repeated unmodified passes
+were bitwise identical on every input case.
+
+Dense reconstruction also failed only at right-padding positions: maximum
+absolute logit difference `3.35e-4`, 1,651 violating elements, zero violations
+on valid tokens. Factorized versus dense reconstruction passed the unchanged
+elementwise criterion in every case (right-padding maximum difference `5.87e-5`).
+This supports amplification of small FP32 SVD reconstruction errors at padded
+positions rather than a failure unique to the factorized path; it does not prove
+that all numerical issues are resolved. The diagnostic restored the selected
+original weights exactly.
+
+For a bounded replay after the primary command creates
+`results/qwen-gates/verification.json`, use the same authorized GPU/cache
+environment and run:
+
+```sh
+uv run --locked --no-default-groups --group laser \
+  python experiments/qwen-gates/diagnose_reconstruction.py --allow-pretrained-cuda
+```
+
+The replay is capped at the three original cases and 64 input tokens. It performs
+no generation, optimization, dataset loading or tolerance adjustment. Raw outputs
+under `results/qwen-gates/` regenerate locally; intentional snapshots are tracked
+beside the diagnostic source.
+
+**Ticket 006 remains open for numerical review.** No new thresholds, altered SVD
+procedure, valid-token-only acceptance rule, learning experiment or full LASER
+search was introduced to convert this failure into a pass.

@@ -1,7 +1,9 @@
 # 006: Configurable spectral-gate integration in Qwen
 
-**Status:** Implementation prepared for review; pretrained CUDA verification pending
-explicit owner permission. See [interface and validation](../QWEN_GATES.md).
+**Status:** Implementation prepared for review; owner-authorized pretrained GPU-0
+verification passed valid-token checks but failed the strict all-position logit
+tolerance at right-padding positions. Numerical review remains open; tolerances
+are unchanged. See [interface and validation](../QWEN_GATES.md).
 **Dependencies:** 002 and passing 003.
 
 ## Goal

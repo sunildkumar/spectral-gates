@@ -38,7 +38,7 @@ merged; the owner reports that the full calibration search is running.
 Final selection and held-out results have not been recorded here.
 
 The [ticket index](tickets/README.md) records status, evidence, and dependencies,
-including planned tickets 006–012 for Qwen integration and the first gate-training
+including tickets 006–012 for Qwen integration and the first gate-training
 experiment. Preliminary calibration improvements are not held-out results.
 
 [CounterFact fitting/validation data and answer-only batches](experiments/gates/README.md)
@@ -84,6 +84,7 @@ on synthetic fixtures and inside the MNIST reference, with W&B recovery curves.
 
 [Configurable Qwen gates](QWEN_GATES.md) documents ticket 006's target
 configuration, factor reuse, gate-only checkpoints, and construction/restoration
-interfaces for tickets 008–010. Pretrained CUDA verification remains pending
-explicit owner permission; the integration includes CPU checks with a tiny
-randomly initialized Qwen model.
+interfaces for tickets 008–010. The owner-authorized pretrained GPU-0 check passed
+on valid tokens but failed the strict all-position logit tolerance at right-padding
+positions; numerical review remains open. The integration also includes CPU
+checks with a tiny randomly initialized Qwen model.
