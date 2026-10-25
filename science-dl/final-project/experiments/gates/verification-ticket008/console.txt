@@ -1,0 +1,27 @@
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   0%|          | 1/310 [00:00<02:43,  1.89it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 571.59it/s]
+wandb: [wandb.login()] Loaded credentials for https://api.forge.coreweave.com from WANDB_API_KEY.
+wandb: Currently logged in as: sunildkumar (sunildkumar-nyu) to https://api.forge.coreweave.com. Use `wandb login --relogin` to force relogin
+wandb: Tracking run with wandb version 0.31.0
+wandb: Run data is saved locally in ../../.build/gate-training/ticket008-gpu1-final/wandb/wandb/run-20261025_021801-1vdas21s
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run ticket-008-bounded
+wandb: ⭐️ View project at https://forge.coreweave.com/wandb/sunildkumar-nyu/qwen-gate-training
+wandb: 🚀 View run at https://forge.coreweave.com/wandb/sunildkumar-nyu/qwen-gate-training/runs/1vdas21s
+wandb: updating run metadata
+wandb: uploading wandb-summary.json; uploading wandb-metadata.json
+wandb: 
+wandb: Run summary:
+wandb:   attempted_updates 0
+wandb: verification_status failed
+wandb: 
+wandb: 🚀 View run ticket-008-bounded at: https://forge.coreweave.com/wandb/sunildkumar-nyu/qwen-gate-training/runs/1vdas21s
+wandb: ⭐️ View project at: https://forge.coreweave.com/wandb/sunildkumar-nyu/qwen-gate-training
+wandb: Synced 4 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ../../.build/gate-training/ticket008-gpu1-final/wandb/wandb/run-20261025_021801-1vdas21s/logs
+Traceback (most recent call last):
+  File "/millcreek/home/sunil/.codex/worktrees/fb56/nyu/science-dl/final-project/experiments/gates/verify_training.py", line 352, in <module>
+    run(parser.parse_args())
+    ~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/millcreek/home/sunil/.codex/worktrees/fb56/nyu/science-dl/final-project/experiments/gates/verify_training.py", line 288, in run
+    raise RuntimeError("Ticket 006 faithful integration tolerance failed")
+RuntimeError: Ticket 006 faithful integration tolerance failed

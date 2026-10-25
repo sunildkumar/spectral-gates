@@ -148,7 +148,7 @@ def run(args):
         "physical_gpu": 1,
         "gpu_name": torch.cuda.get_device_name(0),
         "revision": REVISION,
-        "dependency_commit": "4d4c37593f6bb8a5643e6a7801cdb9298c4159cb",
+        "dependency_commit": "dc15f08c1fb099b6d59d3f2c47fba845c6a2a907",
         "wandb_url": wandb_run.url,
         "manifest_sha256": file_digest(args.manifest),
         "fitting_example_ids": [x["example_id"] for x in examples[:16]],
@@ -274,9 +274,17 @@ def run(args):
             cases["left"] = verify_all_open(handle, left_ids, left_mask)
             length = int(mask[0].sum())
             cases["ordinary"] = verify_all_open(handle, ids[:1, :length], mask[:1, :length])
+            # 006's owner-reviewed decision in dc15f08 keeps all original
+            # thresholds and raw strict reports, but excludes padding-query
+            # logits from acceptance for these masked objectives.
+            for case in cases.values():
+                case["accepted_for_masked_objectives"] = case["valid_logits"]["passed"] and all(
+                    entry["weight_passed"] and entry["layer_output"]["passed"]
+                    for entry in case["per_target"].values()
+                )
             report["formulations"][formulation] = {"faithful_integration": cases}
             write_json(args.output / "report.json", report)
-            if not all(case["passed"] for case in cases.values()):
+            if not all(case["accepted_for_masked_objectives"] for case in cases.values()):
                 raise RuntimeError("Ticket 006 faithful integration tolerance failed")
             handle.restore()
             prefix = formulation
@@ -323,6 +331,8 @@ def run(args):
             error=f"{type(error).__name__}: {error}",
             attempted_updates=budget.attempted,
             elapsed_seconds=time.monotonic() - started,
+            peak_allocated_bytes=torch.cuda.max_memory_allocated(0),
+            peak_reserved_bytes=torch.cuda.max_memory_reserved(0),
         )
         write_json(args.output / "report.json", report)
         raise

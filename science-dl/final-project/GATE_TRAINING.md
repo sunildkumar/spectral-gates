@@ -6,10 +6,18 @@ to ticket 006; CounterFact manifests, tokenization and loss primitives belong to
 ticket 007. Generation scoring belongs to ticket 009. No test partition is exposed
 by the training CLI.
 
+**Implementation prepared; ticket incomplete.** CPU fixture checks pass, but the
+[bounded pretrained check](experiments/gates/verification-ticket008/README.md)
+failed its integration preflight before any optimization. No GPU training,
+throughput or resume result is claimed.
+
 Development initially incorporates ticket 006 PR #61 at
-`4d4c37593f6bb8a5643e6a7801cdb9298c4159cb`. Ticket 008 must not merge before ticket
+`dc15f08c1fb099b6d59d3f2c47fba845c6a2a907`. Ticket 008 must not merge before ticket
 006 is merged and its required faithful-integration checks pass. The numerical
 verification below also exercises that interface on the pinned pretrained model.
+This is an in-progress development dependency, not an approved final contract.
+Ticket-006-owned source and results are excluded from the ticket-008 PR; local
+combined-tree checks are identified separately from this PR's own changes.
 
 ## Training interface
 
@@ -160,7 +168,10 @@ existing output directories cannot reset the budget. Failures stop execution and
 write a failed report rather than automatically retrying. Use an outer process
 timeout as well. Cached model/data acquisition occurs before the GPU-time clock.
 
-Reconstruction uses ticket 006's predefined tolerances. Other FP32 comparisons
+Reconstruction uses ticket 006's predefined tolerances and its owner-reviewed
+masked-padding acceptance decision in `dc15f08`: weights, projection outputs,
+and valid-token logits must pass. All-position logit differences and the
+original strict pass/fail are retained as diagnostics. Other FP32 comparisons
 use `rtol=1e-4`, `atol=1e-5`, and report measured absolute/relative discrepancies.
 Checks cover gradients, updates, frozen-state integrity, reload logits, resume,
 data order, checkpoint files, throughput and peak VRAM. These are machinery

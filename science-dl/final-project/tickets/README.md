@@ -12,7 +12,7 @@ Keep the initial scope small; add later experiments after reviewing the first re
 | [005: Controlled gate recovery](005-controlled-gate-recovery.md) | Complete; merged | Recover known, representable gate targets with a frozen backbone. |
 | [006: Configurable Qwen gates](006-configurable-qwen-gates.md) | Implementation prepared for PR review; padding-only discrepancy accepted for masked objectives | Declare and validate gate targets; verify faithful Qwen integration. |
 | [007: Reproducible training data](007-reproducible-training-data.md) | Complete; merged | Share seeded split manifests and correct answer-only batches. |
-| [008: Gate-training runner](008-gate-training-runner.md) | Planned | Train only gates with HF Trainer, logging, and checkpoint/resume. |
+| [008: Gate-training runner](008-gate-training-runner.md) | Implementation prepared; pretrained integration preflight failed before optimization | Train only gates with HF Trainer, logging, and checkpoint/resume. |
 | [009: Shared evaluation](009-shared-gate-evaluation.md) | Planned | Evaluate base, LASER, and learned gates with identical scoring. |
 | [010: Qwen controlled recovery](010-qwen-controlled-recovery.md) | Planned | Recover known targets on a fixed FineWeb sample. |
 | [011: One-batch task learning](011-one-batch-task-learning.md) | Planned | Diagnose answer-only fitting on 16–32 CounterFact examples. |

@@ -1,0 +1,50 @@
+{
+  "captured_after_run": true,
+  "software": {
+    "torch": "2.14.1+cu126",
+    "transformers": "5.20.2",
+    "accelerate": "1.11.0",
+    "wandb": "0.31.0"
+  },
+  "python": "3.13.1",
+  "tested_tree_head": "57e9253e931de6a62bb7e7f622acadf0d6708bcd",
+  "source_sha256": {
+    "gate_training.py": "71059d2ca84e9137f7229c51920eb59d50730b481befe55153b59d46f9b19173",
+    "experiments/gates/verify_training.py": "d180c676070534036724428015f131e628bddd8cbcc80e52371c51254157bbbf",
+    "qwen_gates.py": "29bfa4781f59b2d027538d3bbeb7fd8d6f05c96506f728fe42677ec9822093fd",
+    "spectral_gating.py": "c52b4fcf5ad1e44fe88345a608516603bdbfaad24962a374469cef002749831c"
+  },
+  "numerics": {
+    "dtype": "float32",
+    "attention": "eager",
+    "tf32": false,
+    "deterministic": true,
+    "svd_driver": "gesvd",
+    "cublas_workspace_config": ":4096:8"
+  },
+  "fixture": {
+    "layer": 27,
+    "projection": "gate_proj",
+    "independent_initial_gates": 0.8,
+    "cutoff_initial_fraction": 0.6,
+    "cutoff_temperature": 2,
+    "initialization_seed": 11,
+    "training_seed": 13,
+    "shuffle_seed": 17,
+    "microbatch_size": 1,
+    "accumulation_steps": 4,
+    "learning_rate": 0.001,
+    "scheduler": "constant",
+    "optimizer": "Adam",
+    "max_steps_per_continuous_run": 4,
+    "max_attempted_updates_total": 20,
+    "gpu_time_cap_seconds": 1800,
+    "max_length": 2048
+  },
+  "notes": [
+    "Verification stopped at faithful-integration checks before Trainer construction. No optimizer updates, gate-training throughput, or GPU resume results exist.",
+    "A preceding startup was stopped before the GPU-time clock to incorporate updated dependency dc15f08. No updates ran in that startup.",
+    "This downstream check does not establish ticket 006 correctness/completion or attribute the discrepancy to Torch, Transformers, SVD, or target choice.",
+    "The raw report is preserved unchanged. Runtime/source context was captured separately after process exit."
+  ]
+}

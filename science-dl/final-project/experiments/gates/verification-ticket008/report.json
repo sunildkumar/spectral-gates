@@ -1,0 +1,153 @@
+{
+  "status": "failed",
+  "physical_gpu": 1,
+  "gpu_name": "NVIDIA GeForce RTX 4090",
+  "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+  "dependency_commit": "dc15f08c1fb099b6d59d3f2c47fba845c6a2a907",
+  "wandb_url": "https://forge.coreweave.com/wandb/sunildkumar-nyu/qwen-gate-training/runs/1vdas21s",
+  "manifest_sha256": "07ea67ce53c56acd76101494c389b622a55bc0742b28a459e13f9e33cf5cdb65",
+  "fitting_example_ids": [
+    "0:0",
+    "0:1",
+    "0:2",
+    "2:0",
+    "2:1",
+    "2:2",
+    "3:0",
+    "3:1",
+    "3:2",
+    "5:0",
+    "5:1",
+    "5:2",
+    "6:0",
+    "6:1",
+    "6:2",
+    "8:0"
+  ],
+  "validation_example_ids": [
+    "1:0",
+    "1:1",
+    "1:2",
+    "4:0"
+  ],
+  "comparison_tolerances": {
+    "rtol": 0.0001,
+    "atol": 1e-05
+  },
+  "formulations": {
+    "independent": {
+      "faithful_integration": {
+        "right": {
+          "tolerances": {
+            "weight_relative": 1e-05,
+            "output_atol": 0.0001,
+            "output_rtol": 0.0001
+          },
+          "per_target": {
+            "model.layers.27.mlp.gate_proj": {
+              "weight_relative_error": 5.4386919146054424e-06,
+              "weight_passed": true,
+              "layer_output": {
+                "max_abs_diff": 0.0002593994140625,
+                "relative_error": 3.0253015665948624e-06,
+                "passed": false
+              },
+              "valid_layer_output": {
+                "max_abs_diff": 0.0002593994140625,
+                "relative_error": 3.0884500574757112e-06,
+                "passed": false
+              }
+            }
+          },
+          "logits": {
+            "max_abs_diff": 0.0015039443969726562,
+            "relative_error": 1.3758376553596463e-05,
+            "passed": false
+          },
+          "valid_logits": {
+            "max_abs_diff": 0.0015039443969726562,
+            "relative_error": 1.5864761735429056e-05,
+            "passed": false
+          },
+          "passed": false,
+          "accepted_for_masked_objectives": false
+        },
+        "left": {
+          "tolerances": {
+            "weight_relative": 1e-05,
+            "output_atol": 0.0001,
+            "output_rtol": 0.0001
+          },
+          "per_target": {
+            "model.layers.27.mlp.gate_proj": {
+              "weight_relative_error": 5.4386919146054424e-06,
+              "weight_passed": true,
+              "layer_output": {
+                "max_abs_diff": 0.0002899169921875,
+                "relative_error": 3.823704446404008e-06,
+                "passed": false
+              },
+              "valid_layer_output": {
+                "max_abs_diff": 0.0002593994140625,
+                "relative_error": 3.0863654956192477e-06,
+                "passed": false
+              }
+            }
+          },
+          "logits": {
+            "max_abs_diff": 0.0015039443969726562,
+            "relative_error": 1.3102975572110154e-05,
+            "passed": false
+          },
+          "valid_logits": {
+            "max_abs_diff": 0.0015039443969726562,
+            "relative_error": 1.58659131557215e-05,
+            "passed": false
+          },
+          "passed": false,
+          "accepted_for_masked_objectives": false
+        },
+        "ordinary": {
+          "tolerances": {
+            "weight_relative": 1e-05,
+            "output_atol": 0.0001,
+            "output_rtol": 0.0001
+          },
+          "per_target": {
+            "model.layers.27.mlp.gate_proj": {
+              "weight_relative_error": 5.4386919146054424e-06,
+              "weight_passed": true,
+              "layer_output": {
+                "max_abs_diff": 0.000335693359375,
+                "relative_error": 3.2899461075430736e-06,
+                "passed": false
+              },
+              "valid_layer_output": {
+                "max_abs_diff": 0.000335693359375,
+                "relative_error": 3.2899461075430736e-06,
+                "passed": false
+              }
+            }
+          },
+          "logits": {
+            "max_abs_diff": 0.001407623291015625,
+            "relative_error": 2.0136270904913545e-05,
+            "passed": false
+          },
+          "valid_logits": {
+            "max_abs_diff": 0.001407623291015625,
+            "relative_error": 2.0136270904913545e-05,
+            "passed": false
+          },
+          "passed": false,
+          "accepted_for_masked_objectives": false
+        }
+      }
+    }
+  },
+  "error": "RuntimeError: Ticket 006 faithful integration tolerance failed",
+  "attempted_updates": 0,
+  "elapsed_seconds": 1.9808160085231066,
+  "peak_allocated_bytes": 2604694528,
+  "peak_reserved_bytes": 2667577344
+}
