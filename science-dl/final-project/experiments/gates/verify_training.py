@@ -14,6 +14,7 @@ import argparse
 import os
 import sys
 import time
+from importlib.metadata import version
 from pathlib import Path
 
 # CUDA visibility must be constrained before importing torch.
@@ -32,13 +33,14 @@ from qwen_gates import MODEL, REVISION, GateTarget, apply_gates, verify_all_open
 
 
 class Budget(TrainerCallback):
-    def __init__(self, output, started):
+    def __init__(self, output, started, seconds):
         self.output, self.started = output, started
+        self.seconds = seconds
         self.attempted = 0
 
     def check(self):
-        if time.monotonic() - self.started >= 1800:
-            raise RuntimeError("30-minute GPU verification budget exhausted")
+        if time.monotonic() - self.started >= self.seconds:
+            raise RuntimeError(f"{self.seconds}-second GPU verification budget exhausted")
 
     def on_pre_optimizer_step(self, args, state, control, **kwargs):
         self.check()
@@ -136,12 +138,13 @@ def run(args):
             "revision": REVISION,
             "physical_gpu": 1,
             "max_updates": 20,
-            "gpu_seconds": 1800,
+            "gpu_seconds": args.gpu_seconds,
+            "layer": args.layer,
         },
         settings=wandb.Settings(disable_code=True),
     )
     started = time.monotonic()
-    budget = Budget(args.output, started)
+    budget = Budget(args.output, started, args.gpu_seconds)
     set_seed(11)
     torch.use_deterministic_algorithms(True)
     torch.backends.cuda.matmul.allow_tf32 = False
@@ -154,13 +157,24 @@ def run(args):
         "physical_gpu": 1,
         "gpu_name": torch.cuda.get_device_name(0),
         "revision": REVISION,
-        "dependency_commit": "dc15f08c1fb099b6d59d3f2c47fba845c6a2a907",
+        "dependency_commit": "70bd5a7543049a185d1f9e75e24a9f46c029cd9b",
+        "fixture": {"layer": args.layer, "projection": "gate_proj"},
+        "gpu_seconds_limit": args.gpu_seconds,
+        "software": {
+            name: version(name) for name in ("torch", "transformers", "accelerate", "wandb")
+        },
+        "source_sha256": {
+            "verification": file_digest(__file__),
+            "runner": file_digest(Path(__file__).resolve().parents[2] / "gate_training.py"),
+            "integration": file_digest(Path(__file__).resolve().parents[2] / "qwen_gates.py"),
+        },
         "wandb_url": wandb_run.url,
         "manifest_sha256": file_digest(args.manifest),
         "fitting_example_ids": [x["example_id"] for x in examples[:16]],
         "validation_example_ids": [x["example_id"] for x in validation],
         "comparison_tolerances": {"rtol": 1e-4, "atol": 1e-5},
         "formulations": {},
+        "stages": {},
     }
     write_json(args.output / "report.json", report)
     factor_artifacts = None
@@ -255,19 +269,27 @@ def run(args):
                 model(**inputs, use_cache=False).logits.cpu(), logits
             )
         reloaded.restore()
+        report["stages"][f"{name}:{'resume' if resume else 'initial'}"] = summary
+        write_json(args.output / "report.json", report)
         return result, capture.gradients, summary
 
     try:
         for formulation in ("independent", "cutoff"):
             target = (
-                GateTarget(27, "gate_proj", formulation, initial_gates=0.8)
+                GateTarget(args.layer, "gate_proj", formulation, initial_gates=0.8)
                 if formulation == "independent"
                 else GateTarget(
-                    27, "gate_proj", formulation, initial_cutoff=0.6 * 1025, temperature=2
+                    args.layer,
+                    "gate_proj",
+                    formulation,
+                    initial_cutoff=0.6
+                    * (min(model.config.hidden_size, model.config.intermediate_size) + 1),
+                    temperature=2,
                 )
             )
             budget.check()
             handle = apply_gates(model, [target], factor_artifacts=factor_artifacts)
+            report.setdefault("target_manifests", {})[formulation] = handle.manifest
             factor_artifacts = handle.factor_artifacts()
             batch = collator(examples[:2])
             ids, mask = batch["input_ids"].cuda(), batch["attention_mask"].cuda()
@@ -354,5 +376,10 @@ if __name__ == "__main__":
     parser.add_argument("--dataset", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--allow-download", action="store_true")
+    parser.add_argument("--layer", type=int, choices=(0, 27), required=True)
+    parser.add_argument("--gpu-seconds", type=int, default=1800)
     parser.add_argument("--wandb-mode", choices=("online", "offline", "disabled"), default="online")
-    run(parser.parse_args())
+    arguments = parser.parse_args()
+    if not 1 <= arguments.gpu_seconds <= 1800:
+        parser.error("--gpu-seconds must be between 1 and 1800")
+    run(arguments)

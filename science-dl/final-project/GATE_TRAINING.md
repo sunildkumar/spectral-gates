@@ -11,13 +11,12 @@ by the training CLI.
 failed its integration preflight before any optimization. No GPU training,
 throughput or resume result is claimed.
 
-Local combined-tree development used ticket 006 PR #61 at
-`dc15f08c1fb099b6d59d3f2c47fba845c6a2a907`. Ticket 008 must not merge before ticket
-006 is merged and its required faithful-integration checks pass. The numerical
-verification below also exercises that interface on the pinned pretrained model.
-This is an in-progress development dependency, not an approved final contract.
-Ticket-006-owned source and results are excluded from the ticket-008 PR; local
-combined-tree checks are identified separately from this PR's own changes.
+Tickets 006 and 007 are merged. This runner is rebased on
+`70bd5a7543049a185d1f9e75e24a9f46c029cd9b` and uses their modules directly.
+Standalone tests and CI no longer need a temporary source dependency.
+The earlier fixture/pretrained reports retain the exact pre-merge source
+revisions they tested; merging the dependencies does not turn a failed numerical
+measurement into a pass.
 
 ## Training interface
 
@@ -28,6 +27,13 @@ hook/metric sink. The model must already be on its intended device. Only
 an error. FP32 is required. The runner uses ordinary autograd through frozen
 layers, no regularization or weight decay, eager attention in the pretrained CLI,
 disabled TF32, no gradient checkpointing and no training KV cache.
+
+The reusable Trainer accepts any one explicitly selected CUDA device, exposed
+as process-local `cuda:0`; it rejects missing/ambiguous selections and multiple
+processes/devices. Allocation belongs to the caller and requires its own
+authorization. The ticket-008 CLI and verification launcher remain restricted
+to physical GPU 1. CPU/mock tests cover a caller selecting a different device;
+they do not initialize or use that GPU.
 
 `RunConfig` requires initialization, training and shuffle seeds, learning rate,
 scheduler, microbatch size, accumulation and optimizer-step budget. Initialization
@@ -97,7 +103,7 @@ evaluation vocabulary logits itself.
 
 When `primary_accuracy` and `token_mean_answer_loss` are both supplied, selection
 uses highest accuracy, lowest loss, then earliest optimizer step. An improved
-candidate writes a gate artifact under `best/`. Hooks returning only diagnostic
+candidate writes a gate artifact and `selection.json` under `best/`. Hooks returning only diagnostic
 metrics do not select a checkpoint. Ticket 009 will supply real generation
 metrics; fixture metrics validate only the hook/selection contract.
 
@@ -125,6 +131,8 @@ Trainer checkpoint directories contain:
   objective, target settings and supplied provenance metadata.
 - `runner.json`: committed data position, explicit current permutation and
   lexicographic validation-selection state.
+- `selected_gates.pt`, when validation has selected a model: the actual selected
+  gate envelope, which can differ from the checkpoint's current training state.
 
 No frozen backbone state or `save_pretrained` artifact is written. Factors are
 included in each small gate checkpoint; they are necessary to preserve spectral
@@ -132,6 +140,13 @@ coordinates. Restoration validates base identity and factors through ticket 006,
 then rebuilds optimizer parameter groups against the restored gates. It performs
 no SVD. Default Trainer model loading and best-model loading cannot bypass this
 contract.
+
+Runner metadata uses format version 2. A relocated checkpoint preserves both the
+current training state and the selected weights, without depending on the old
+run directory. Resume validates both envelopes with ticket 006 and recreates
+`best/` from the saved selection. Older version-1 runner checkpoints are rejected
+instead of silently losing their selected model. Existing output metadata cannot
+be overwritten by a different run configuration.
 
 Save only at completed optimizer steps. An interruption inside accumulation
 discards that unfinished window and replays it from the latest checkpoint.
@@ -151,7 +166,12 @@ skip-wrapper resetting the sampler epoch when resuming in later epochs.
 The approved script is `experiments/gates/verify_training.py`. It exposes only
 physical GPU 1 as local `cuda:0`, loads
 `Qwen/Qwen3-0.6B-Base@da87bfb608c14b7cf20ba1ce41287e8de496c0cd`,
-and uses layer 27 `gate_proj` as a fixture, not a selected task intervention.
+and requires an explicit `--layer` choice for its `gate_proj` fixture. The
+initial layer-27 fixture failed reconstruction; its report and the subsequent
+dense-versus-factorized diagnostic are preserved. The owner approved layer 0
+as the infrastructure fixture, with unchanged thresholds and initialization.
+This does not resolve layer-27 fidelity or change the layer-26 `down_proj`
+research target in tickets 011/012.
 
 Each formulation uses four uninterrupted updates, two interrupted plus two resumed
 updates, and two one-update split/unsplit comparisons: **20 updates total**.
@@ -187,7 +207,7 @@ The CUDA 12.6 wheel remains compatible with the host driver. There is no third
 ticket-specific environment.
 
 Transformers 5 removed the automatically populated `config._commit_hash` metadata
-that ticket 006 validates. The shared `load_pretrained` helper verifies both
+that ticket 006 validates. The shared `qwen_gates.load_pretrained` helper verifies both
 resolved configuration files against the immutable snapshot SHA, loads that
 same explicit revision, and supplies the verified marker to 006. It changes no
 target-resolution or factor/checkpoint convention. CLI resume constructs gates
@@ -195,31 +215,7 @@ directly from the saved envelope instead of running a throwaway SVD.
 
 From `science-dl/final-project`:
 
-The main-based 008 branch deliberately excludes the in-progress 006 source.
-Until 006 merges, ordinary standalone test collection is blocked by that missing
-dependency. No CI skip masks it. To reproduce local fixture checks without
-copying 006 into this PR, first fetch its Git objects and temporarily supply the
-two pinned source modules:
-
-```sh
-git fetch origin refs/pull/61/head
-export TICKET006_SOURCE=/tmp/nyu-ticket008-dependency
-mkdir -p "$TICKET006_SOURCE"
-git show dc15f08:science-dl/final-project/qwen_gates.py > "$TICKET006_SOURCE/qwen_gates.py"
-git show dc15f08:science-dl/final-project/spectral_gating.py > "$TICKET006_SOURCE/spectral_gating.py"
-CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 \
-  uv run --locked python - <<'PY'
-import os, sys
-sys.path.insert(0, os.environ["TICKET006_SOURCE"])
-import spectral_gating
-import pytest
-raise SystemExit(pytest.main(["-q"]))
-PY
-```
-
-This is a temporary source dependency, not another environment, an upstream
-ticket-006 change, or a final integration contract. Once 006 is merged, run the
-normal commands:
+Use the merged modules directly:
 
 ```sh
 UV_CACHE_DIR=/tmp/nyu-final-project-uv-cache UV_LINK_MODE=symlink uv sync --locked
@@ -237,7 +233,7 @@ or uv's `--env-file`, never command-line tokens.
 CUDA_VISIBLE_DEVICES=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 \
   OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 \
   timeout --signal=TERM 1800 \
-  uv run --locked python experiments/gates/verify_training.py \
+  uv run --locked python experiments/gates/verify_training.py --layer 0 \
     --manifest experiments/gates/data/counterfact-split-v1.json \
     --dataset "$COUNTERFACT_PATH" --output "$VERIFY_OUTPUT"
 ```
@@ -247,6 +243,8 @@ model/tokenizer and original CounterFact source if missing, but cached artifacts
 are preferred. The outer timeout is conservative: it includes Python startup
 and acquisition time too. The internal report separately measures GPU setup
 onward. All numerical tolerances remain fixed after a failure.
+`--gpu-seconds` can reduce the internal cap below 1800 to account for time
+already spent in the shared verification budget. It cannot increase that cap.
 
 For a custom bounded command, write an explicit `RunConfig` JSON and target
 JSON using ticket 006's schema, then call:

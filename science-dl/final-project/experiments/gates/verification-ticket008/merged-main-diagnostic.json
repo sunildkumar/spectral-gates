@@ -1,0 +1,134 @@
+{
+  "status": "fidelity_failed",
+  "purpose": "Separate FP32 SVD reconstruction discrepancy from factorized-forward discrepancy on merged interfaces",
+  "main_commit": "70bd5a7543049a185d1f9e75e24a9f46c029cd9b",
+  "tested_head": "9c02947e4dea755e3c24a8f216e9df27fd24ff31",
+  "software": {
+    "torch": "2.14.1+cu126",
+    "transformers": "5.20.2",
+    "accelerate": "1.11.0"
+  },
+  "physical_gpu": 1,
+  "process_device": "cuda:0",
+  "optimizer_updates": 0,
+  "model": "Qwen/Qwen3-0.6B-Base",
+  "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+  "manifest_sha256": "07ea67ce53c56acd76101494c389b622a55bc0742b28a459e13f9e33cf5cdb65",
+  "example_ids": [
+    "0:0"
+  ],
+  "input_ids": [
+    [
+      785,
+      6554,
+      24459,
+      315,
+      71616,
+      15017,
+      7231,
+      2200,
+      374,
+      8585
+    ]
+  ],
+  "attention_mask": [
+    [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  ],
+  "factor_manifest": {
+    "format_version": 1,
+    "model": "Qwen/Qwen3-0.6B-Base",
+    "model_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+    "tokenizer": "Qwen/Qwen3-0.6B-Base",
+    "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+    "dtype": "float32",
+    "module_paths": [
+      "model.layers.27.mlp.gate_proj"
+    ],
+    "targets": [
+      {
+        "module_path": "model.layers.27.mlp.gate_proj",
+        "shape": [
+          3072,
+          1024
+        ],
+        "target": {
+          "layer": 27,
+          "projection": "gate_proj",
+          "formulation": "independent",
+          "initial_gates": 0.8,
+          "initial_cutoff": null,
+          "temperature": null
+        },
+        "formulation": "independent",
+        "trainable_gate_parameters": 1024,
+        "provenance": {
+          "driver": "gesvd",
+          "relative_error": 5.4386919146054424e-06,
+          "dtype": "float32",
+          "device": "cuda:0",
+          "torch_version": "2.14.1+cu126",
+          "spectrum_scale": 1.0,
+          "source_weight_sha256": "effa46c6b2995f267ffb8b8867d7665e475fb977443a43227092e0a18ab768b6",
+          "source_bias_sha256": null,
+          "factor_sha256": {
+            "U": "5160eec65c8f8627f6ff153baf8e48234f3c0b9682671d186ab713e8fba67c6c",
+            "s": "1b6bc597d823b59c75b43be6bf5f55afa6e77013da28f52bd846d88c172253d8",
+            "Vh": "ec5faf87ae6f0956b836f4b46e7782a9cac4a967f01347a185a5cf77b168ac28",
+            "bias": null
+          }
+        }
+      }
+    ],
+    "trainable_gate_parameters": 1024
+  },
+  "tolerances": {
+    "weight_relative": 1e-05,
+    "output_atol": 0.0001,
+    "output_rtol": 0.0001
+  },
+  "comparisons": {
+    "baseline_repeat": {
+      "max_abs_diff": 0.0,
+      "relative_error": 0.0,
+      "passed": true,
+      "violating_elements": 0,
+      "maximum_error_over_threshold": 0.0
+    },
+    "factorized_vs_original": {
+      "max_abs_diff": 0.001407623291015625,
+      "relative_error": 2.0136270904913545e-05,
+      "passed": false,
+      "violating_elements": 23527,
+      "maximum_error_over_threshold": 9.138525009155273
+    },
+    "dense_svd_vs_original": {
+      "max_abs_diff": 0.0014896392822265625,
+      "relative_error": 2.2262815036810935e-05,
+      "passed": false,
+      "violating_elements": 27275,
+      "maximum_error_over_threshold": 10.119497299194336
+    },
+    "factorized_vs_dense_svd": {
+      "max_abs_diff": 0.00019931793212890625,
+      "relative_error": 3.1212168778438354e-06,
+      "passed": true,
+      "violating_elements": 0,
+      "maximum_error_over_threshold": 0.979979932308197
+    }
+  },
+  "original_weight_restored": true,
+  "elapsed_gpu_setup_seconds": 1.9542475249618292,
+  "peak_allocated_bytes": 2516855296,
+  "peak_reserved_bytes": 2529165312
+}

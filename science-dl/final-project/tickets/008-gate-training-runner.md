@@ -4,8 +4,8 @@
 The bounded pretrained check failed before optimization; see the
 [runner interface](../GATE_TRAINING.md) and
 [downstream verification report](../experiments/gates/verification-ticket008/README.md).
-**Dependencies:** Final interfaces and required checks from in-progress 006,
-and merged 007. The 008 PR must not merge before 006 is merged.
+**Dependencies:** Merged 006 and 007. The runner is rebased on their merged
+interfaces; the remaining blocker is the bounded pretrained verification.
 
 ## Goal
 

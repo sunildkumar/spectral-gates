@@ -44,7 +44,9 @@ including any full-calibration evidence used to choose the matrix for gates.
 
 ## Rebuild and validate
 
-Run from `science-dl/final-project` using the existing locked CPU environment.
+Run from `science-dl/final-project` using the general locked `.venv`.
+Use `CUDA_VISIBLE_DEVICES=''` for CPU-only checks; selecting the general CUDA
+build of PyTorch does not itself authorize a GPU experiment.
 Download the [original CounterFact JSON](https://rome.baulab.info/data/dsets/counterfact.json)
 to a location outside Git, then generate the manifest:
 

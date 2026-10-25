@@ -1,6 +1,6 @@
 # 006: Configurable spectral-gate integration in Qwen
 
-**Status:** Implementation ready for review. Pretrained valid-token checks passed;
+**Status:** Merged. Pretrained valid-token checks passed on the recorded targets;
 the padding-only logit discrepancy is accepted for the masked objectives described
 below. See the [usage guide](../QWEN_GATES.md) and
 [reconstruction results](../experiments/qwen-gates/README.md).

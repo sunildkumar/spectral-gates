@@ -6,9 +6,12 @@ data order and validation selection. Random models and synthetic examples keep
 these checks independent of pretrained downloads and task-performance results.
 """
 
+import importlib.util
 import json
 import random
+import shutil
 from dataclasses import replace
+from pathlib import Path
 
 import pytest
 import torch
@@ -210,6 +213,7 @@ def test_resume_optimizer_scheduler_rng_order_selection_and_gate_reload(
         "scheduler.pt",
         "rng_state.pth",
         "trainer_state.json",
+        "selected_gates.pt",
     }
     restored = make_handle(formulation)
     restored.restore()
@@ -447,3 +451,88 @@ def test_validation_selection_accuracy_then_loss_then_earliest_step(tmp_path):
         t.state.global_step = step
         t.validate()
     assert t.selection == {"step": 3, "primary_accuracy": 0.6, "token_mean_answer_loss": 3}
+
+
+def test_resume_preserves_selected_gates_when_only_checkpoint_is_relocated(tmp_path):
+    original = trainer(tmp_path / "source", capture=Capture(stop=3))
+    original.train()
+    expected = torch.load(tmp_path / "source/best/gates.pt", weights_only=True)
+    checkpoint = tmp_path / "relocated-checkpoint"
+    shutil.copytree(tmp_path / "source/checkpoint-3", checkpoint)
+    shutil.rmtree(tmp_path / "source")
+    resumed = trainer(tmp_path / "new-run")
+    resumed.train(resume_from_checkpoint=str(checkpoint))
+    actual = torch.load(tmp_path / "new-run/best/gates.pt", weights_only=True)
+    assert resumed.selection["step"] == 2
+    assert json.loads((tmp_path / "new-run/best/selection.json").read_text()) == resumed.selection
+    for path, envelope in expected["targets"].items():
+        for name, value in envelope["state_dict"].items():
+            assert torch.equal(actual["targets"][path]["state_dict"][name], value)
+
+
+def test_training_disables_existing_checkpointing_and_preserves_existing_run_metadata(tmp_path):
+    handle = make_handle()
+    handle.model.gradient_checkpointing_enable()
+    assert handle.model.is_gradient_checkpointing
+    t = trainer(tmp_path / "run", handle)
+    assert not t.model.is_gradient_checkpointing
+    assert not t.model.config.use_cache
+    original = (tmp_path / "run/run.json").read_bytes()
+    with pytest.raises(ValueError, match="different run identity"):
+        trainer(tmp_path / "run", cfg=config(shuffle_seed=18))
+    assert (tmp_path / "run/run.json").read_bytes() == original
+
+
+def test_verification_update_and_time_budgets_stop_without_cuda_access(tmp_path, monkeypatch):
+    monkeypatch.setenv("CUDA_VISIBLE_DEVICES", "1")
+    monkeypatch.setattr(torch.cuda, "is_available", lambda: pytest.fail("CUDA queried"))
+    source = Path(__file__).resolve().parents[1] / "experiments/gates/verify_training.py"
+    spec = importlib.util.spec_from_file_location("bounded_verification", source)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    monkeypatch.setattr(module.time, "monotonic", lambda: 0)
+    budget = module.Budget(tmp_path, started=0, seconds=300)
+    for _ in range(20):
+        budget.on_pre_optimizer_step(None, None, None)
+    with pytest.raises(RuntimeError, match="20-update"):
+        budget.on_pre_optimizer_step(None, None, None)
+    assert json.loads((tmp_path / "budget.json").read_text())["attempted_updates"] == 20
+    monkeypatch.setattr(module.time, "monotonic", lambda: 300)
+    with pytest.raises(RuntimeError, match="300-second"):
+        budget.check()
+
+
+@pytest.mark.parametrize("visible", ["0", "3", "GPU-single-device"])
+def test_reusable_trainer_accepts_caller_selected_single_device_with_cpu_mock(
+    tmp_path, monkeypatch, visible
+):
+    monkeypatch.setenv("CUDA_VISIBLE_DEVICES", visible)
+    arguments = RunConfig.arguments
+    monkeypatch.setattr(
+        RunConfig, "arguments", lambda cfg, output_dir, cpu: arguments(cfg, output_dir, cpu=True)
+    )
+    monkeypatch.setattr(torch.cuda, "is_available", lambda: False)
+    monkeypatch.setattr(torch.cuda, "set_device", lambda *a: pytest.fail("GPU device selected"))
+    t = GateTrainer(
+        handle=make_handle(),
+        run_config=config(),
+        train_dataset=examples(),
+        data_collator=AnswerOnlyCollator(CharacterTokenizer()),
+        output_dir=tmp_path,
+        cpu=False,
+    )
+    assert t.args.use_cpu
+
+
+@pytest.mark.parametrize("visible", ["", "-1", "0,1"])
+def test_reusable_trainer_rejects_ambiguous_device_selection(tmp_path, monkeypatch, visible):
+    monkeypatch.setenv("CUDA_VISIBLE_DEVICES", visible)
+    with pytest.raises(ValueError, match="exactly one"):
+        GateTrainer(
+            handle=make_handle(),
+            run_config=config(),
+            train_dataset=examples(),
+            data_collator=AnswerOnlyCollator(CharacterTokenizer()),
+            output_dir=tmp_path,
+            cpu=False,
+        )

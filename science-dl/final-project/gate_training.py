@@ -27,7 +27,7 @@ from torch.utils.data import DataLoader, Sampler
 from transformers import Trainer, TrainerCallback, TrainingArguments, set_seed
 
 from gate_data import AnswerOnlyCollator, answer_loss, load_manifest, load_partition
-from qwen_gates import MODEL, REVISION, apply_gates, load_config, load_gates
+from qwen_gates import MODEL, REVISION, apply_gates, load_config, load_gates, load_pretrained
 
 
 def write_json(path, value):
@@ -36,6 +36,14 @@ def write_json(path, value):
 
 def file_digest(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def require_single_device():
+    """Require one explicitly exposed CUDA device; allocation is the caller's policy."""
+    value = os.environ.get("CUDA_VISIBLE_DEVICES", "").strip()
+    if not value or "," in value or not (value.isdecimal() or value.startswith(("GPU-", "MIG-"))):
+        raise ValueError("Select exactly one CUDA device with CUDA_VISIBLE_DEVICES")
+    return value
 
 
 def content_digest(value):
@@ -57,32 +65,6 @@ def content_digest(value):
 
     data = json.dumps(encode(value), sort_keys=True, allow_nan=False).encode()
     return hashlib.sha256(data).hexdigest()
-
-
-def load_pretrained(*, allow_download=False):
-    """Pinned CPU loading plus the verified revision marker required by 006.
-
-    Transformers 5 no longer stores config._commit_hash. Verify the resolved
-    cached configuration paths before adapting that metadata to 006's contract.
-    Target resolution, factors and checkpoints remain entirely owned by 006.
-    """
-    from transformers import AutoModelForCausalLM, AutoTokenizer
-    from transformers.utils.hub import cached_file, extract_commit_hash
-
-    options = {"revision": REVISION, "local_files_only": not allow_download}
-    for filename in ("config.json", "tokenizer_config.json"):
-        path = cached_file(MODEL, filename, **options)
-        if extract_commit_hash(path, None) != REVISION:
-            raise ValueError(f"Resolved {filename} does not match immutable revision")
-    tokenizer = AutoTokenizer.from_pretrained(MODEL, **options)
-    model = AutoModelForCausalLM.from_pretrained(
-        MODEL, dtype=torch.float32, attn_implementation="eager", **options
-    )
-    if model.config._name_or_path != MODEL or model.config.model_type != "qwen3":
-        raise ValueError("Loaded model identity disagrees with the pinned checkpoint")
-    model.config._commit_hash = REVISION
-    model.config.use_cache = False
-    return model, tokenizer
 
 
 @dataclass(frozen=True)
@@ -354,8 +336,8 @@ class GateTrainer(Trainer):
         cpu=False,
         callbacks=None,
     ):
-        if not cpu and os.environ.get("CUDA_VISIBLE_DEVICES") != "1":
-            raise ValueError("Expose only physical GPU 1: CUDA_VISIBLE_DEVICES=1")
+        if not cpu:
+            require_single_device()
         if not train_dataset:
             raise ValueError("Training data must be nonempty")
         self.handle = handle
@@ -364,6 +346,7 @@ class GateTrainer(Trainer):
         self.metadata = metadata or {}
         self.validation_hook, self.metric_sink = validation_hook, metric_sink
         self.selection = None
+        self.selection_gates = None
         self.committed_examples = 0
         self.data_trace, self.pending_ids = [], []
         self.session_examples = self.input_tokens = self.answer_tokens = 0
@@ -376,6 +359,10 @@ class GateTrainer(Trainer):
         if len(set(self.example_ids)) != len(self.example_ids):
             raise ValueError("Training example IDs must be unique")
         self._assert_trainability()
+        # Honor the declared numerical mode even for a caller-supplied model.
+        if getattr(handle.model, "is_gradient_checkpointing", False):
+            handle.model.gradient_checkpointing_disable()
+        handle.model.config.use_cache = False
         super().__init__(
             model=handle.model,
             args=run_config.arguments(output_dir, cpu=cpu),
@@ -393,7 +380,12 @@ class GateTrainer(Trainer):
             raise ValueError("Unexpected Accelerate loss scaling")
         self.add_callback(TrainingDiagnostics(self))
         Path(output_dir).mkdir(parents=True, exist_ok=True)
-        write_json(Path(output_dir) / "run.json", self.identity())
+        run_path = Path(output_dir) / "run.json"
+        if run_path.exists():
+            if json.loads(run_path.read_text()) != self.identity():
+                raise ValueError("Existing output directory has a different run identity")
+        else:
+            write_json(run_path, self.identity())
         if self.args.device.type == "cuda":
             torch.cuda.reset_peak_memory_stats(self.args.device)
 
@@ -402,7 +394,7 @@ class GateTrainer(Trainer):
         if isinstance(self.objective, LayerOutputMSE):
             objective["module_path"] = self.objective.module_path
         return {
-            "version": 1,
+            "version": 2,
             "config": asdict(self.run_config),
             "objective": objective,
             "metadata": self.metadata,
@@ -533,11 +525,24 @@ class GateTrainer(Trainer):
                 )
                 if self.selection is None or key(candidate) < key(self.selection):
                     self.selection = candidate
-                    self.save_model(Path(self.args.output_dir) / "best")
+                    self.selection_gates = self.handle.checkpoint()
+                    for envelope in self.selection_gates["targets"].values():
+                        envelope["state_dict"] = {
+                            name: tensor.cpu() for name, tensor in envelope["state_dict"].items()
+                        }
+                    self._save_selection()
         finally:
             for module, training in modes:
                 module.training = training
         return metrics
+
+    def _save_selection(self):
+        """Publish the selected gate artifact independently of the current step."""
+        path = Path(self.args.output_dir) / "best"
+        path.mkdir(parents=True, exist_ok=True)
+        torch.save(self.selection_gates, path / "gates.pt")
+        write_json(path / "selection.json", self.selection)
+        write_json(path / "run.json", self.identity())
 
     def data_position(self):
         epoch, cursor = divmod(self.committed_examples, len(self.example_ids))
@@ -555,6 +560,8 @@ class GateTrainer(Trainer):
         path = Path(output_dir or self.args.output_dir)
         path.mkdir(parents=True, exist_ok=True)
         torch.save(self.handle.checkpoint(), path / "gates.pt")
+        if self.selection is not None:
+            torch.save(self.selection_gates, path / "selected_gates.pt")
         write_json(path / "run.json", self.identity())
         write_json(
             path / "runner.json",
@@ -581,6 +588,11 @@ class GateTrainer(Trainer):
         if json.loads((path / "run.json").read_text()) != self.identity():
             raise ValueError("Resume settings, objective, data, metadata or software mismatch")
         saved = json.loads((path / "runner.json").read_text())
+        selected = None
+        if saved["selection"] is not None:
+            if not (path / "selected_gates.pt").is_file():
+                raise ValueError("Incomplete training checkpoint; selected gates are missing")
+            selected = torch.load(path / "selected_gates.pt", weights_only=True, map_location="cpu")
         if (
             saved["global_step"]
             != json.loads((path / "trainer_state.json").read_text())["global_step"]
@@ -599,10 +611,18 @@ class GateTrainer(Trainer):
         if expected_examples != self.committed_examples:
             raise ValueError("Data position does not match Trainer's resume skip position")
         self.handle.restore()
+        if selected is not None:
+            # Validate the selected snapshot through the same base/factor
+            # contract as the current model, without recomputing an SVD.
+            selected_handle = load_gates(self.model, selected)
+            selected_handle.restore()
         self.handle = load_gates(
             self.model, torch.load(path / "gates.pt", weights_only=True, map_location="cpu")
         )
         self.selection = saved["selection"]
+        self.selection_gates = selected
+        if self.selection is not None:
+            self._save_selection()
         self.optimizer = self.lr_scheduler = None
         self._assert_trainability()
 
