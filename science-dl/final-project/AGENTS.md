@@ -11,6 +11,50 @@ record agreed decisions separately, with links from the README, as the project d
 
 Root repository instructions also apply.
 
+## Python execution and one-off dependencies
+
+uv is already installed. Use `uv run`, not bare system `python` or standalone
+`pip`, for project scripts and checks. A missing import may mean the command used
+the wrong environment, not that the project lacks the dependency.
+
+From `science-dl/final-project`, the default `.venv` uses the locked `cpu` and
+`dev` groups:
+
+```sh
+uv run --locked python -c "import torch; print(torch.__version__)"
+uv run --locked pytest -q
+```
+
+For a one-off script that needs an additional package, use `--with` to supply it
+for that invocation without editing `pyproject.toml` or `uv.lock`. Replace
+`your_script.py` with the actual script path:
+
+```sh
+uv run --locked --with pypdf python your_script.py
+uv run --locked --with "pypdf==6.1.1" python your_script.py
+```
+
+Record the package/version in reproducible commands. For maintained project
+code, declare required dependencies with `uv add` (or `uv add --group dev` for
+development tools) and commit both dependency files. Do not use `--with` to
+silently override the project's validated PyTorch/Transformers versions.
+
+LASER's CUDA runtime uses the separate `.venv-laser` and mutually exclusive
+`laser` group. From the project directory:
+
+```sh
+UV_PROJECT_ENVIRONMENT="$PWD/.venv-laser" \
+uv run --locked --no-default-groups --group laser python your_script.py
+```
+
+Add `--group dev` for CUDA-environment tests, or `--with <package>` for a one-off
+extra. Never synchronize the default CPU groups into `.venv-laser` or select
+both PyTorch groups together. From the repository root, use
+`--project science-dl/final-project` and adjust script/environment paths.
+See [the environment overview](README.md#python-environments) and
+[LASER commands](experiments/laser/README.md#commands) for full setup.
+These examples explain environment selection; they do not authorize GPU runs.
+
 ## Proposal authorship
 
 The owner writes the proposal's substantive content in [PROPOSAL.md](PROPOSAL.md).
