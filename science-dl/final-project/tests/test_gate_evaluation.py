@@ -327,3 +327,84 @@ def test_base_and_laser_schema_match(inputs, tmp_path):
     assert base["metrics"].keys() == laser["metrics"].keys()
     assert base["rows"][0].keys() == laser["rows"][0].keys()
     assert base["metadata"]["example_ids"] == laser["metadata"]["example_ids"]
+
+
+@pytest.mark.parametrize("formulation", ["independent", "cutoff"])
+def test_merged_runner_validation_resume_and_selected_checkpoint(inputs, tmp_path, formulation):
+    pytest.importorskip("accelerate")
+    from test_gate_training import Capture, config, gate_vector, make_handle
+
+    from gate_data import AnswerOnlyCollator, load_partition
+    from gate_training import GateTrainer
+
+    tokenizer = Tokenizer()
+    training = load_partition(inputs["manifest_path"], inputs["dataset_path"], "diagnostics")
+    run_config = config(max_steps=2, microbatch_size=2, accumulation_steps=1, save_steps=1)
+    settings = {key: value for key, value in inputs.items() if key != "partition"}
+
+    def trainer(path, *, stop=False):
+        instance = GateTrainer(
+            handle=make_handle(formulation),
+            run_config=run_config,
+            train_dataset=training,
+            data_collator=AnswerOnlyCollator(tokenizer),
+            output_dir=path,
+            callbacks=[Capture(stop=1)] if stop else [],
+            cpu=True,
+        )
+        instance.validation_hook = ge.ValidationEvaluator(
+            tokenizer,
+            handle=lambda: instance.handle,
+            output_dir=path / "validation",
+            **settings,
+        )
+        return instance
+
+    reference = trainer(tmp_path / "reference")
+    reference.train()
+    interrupted = trainer(tmp_path / "restart", stop=True)
+    interrupted.train()
+    partial = tmp_path / "restart/validation/step-2/attempt-000"
+    partial.mkdir(parents=True)
+    (partial / "examples.jsonl").write_text("interrupted validation\n")
+    resumed = trainer(tmp_path / "restart")
+    resumed.train(resume_from_checkpoint=str(tmp_path / "restart/checkpoint-1"))
+    torch.testing.assert_close(
+        gate_vector(resumed.handle), gate_vector(reference.handle), rtol=1e-4, atol=1e-5
+    )
+    assert resumed.selection == reference.selection
+    assert (partial / "examples.jsonl").read_text() == "interrupted validation\n"
+    assert not (partial / "result.json").exists()
+    repeated = partial.parent / "attempt-001"
+    expected = json.loads(
+        (tmp_path / "reference/validation/step-2/attempt-000/result.json").read_text()
+    )
+    actual = json.loads((repeated / "result.json").read_text())
+    assert {key: value for key, value in actual["metrics"].items() if key != "seconds"} == {
+        key: value for key, value in expected["metrics"].items() if key != "seconds"
+    }
+
+    resumed.model.train()
+    resumed.model.model.layers[0].mlp.eval()
+    before = snapshot(resumed.model)
+    resumed.validate()
+    assert_unchanged(resumed.model, before)
+
+    selected_step = resumed.selection["step"]
+    selected_attempt = next(
+        (tmp_path / f"restart/validation/step-{selected_step}").glob("attempt-*/result.json")
+    ).parent
+    selected_rows = [
+        json.loads(line) for line in (selected_attempt / "examples.jsonl").read_text().splitlines()
+    ]
+    resumed.handle.restore()
+    restored = ge.evaluate_partition(
+        resumed.model,
+        tokenizer,
+        **settings,
+        partition="validation",
+        method="learned",
+        checkpoint=tmp_path / "restart/best",
+        output_dir=tmp_path / "selected-reloaded",
+    )
+    assert restored["rows"] == selected_rows

@@ -1,0 +1,41 @@
+{
+  "integrated_main_commit": "d1ef451fb345321b7a525da6444c8692f1edf75f",
+  "device": "cpu",
+  "cuda_visible_devices": "",
+  "lockfile_sha256": "522f7e6456beac44b74f58e336d00c214f703c9775256286bb28876372e209bf",
+  "source_sha256": {
+    "gate_evaluation.py": "a0874618dd486c8fac14fac2b8990415781459ce284c6377e6078920ced0cc71",
+    "gate_training.py": "e7dcc4bce49f7dcb5858f30094fe00122ff2ae17494002c35d6cf44c58012dc7",
+    "qwen_gates.py": "02a63465ef14f92f91c5592883c4a03b6bc276fcec481be216b50a40d1771218",
+    "spectral_gating.py": "0ce10e3157830efefb9c0548344a73de84c72f024333541fa630ddfeb3488c1c",
+    "gate_data.py": "e3ab73419afed7e00fd93eebd9ec11d2e2d5ed173a99240b78bcbfa1ba6d2544",
+    "tests/test_gate_evaluation.py": "df6e7503d3c7122083922e9e6e9aa284938daaa760dfa77f2d5ec23701cc8dc4",
+    "tests/test_gate_training.py": "3741a5867917ed968e80f866b86fb6cb1181d42b17050a82c7c0ea3466cdd24c"
+  },
+  "general": {
+    "environment": "science-dl/final-project/.venv",
+    "software": {
+      "torch": "2.14.1+cu126",
+      "transformers": "5.20.2",
+      "accelerate": "1.11.0",
+      "tokenizers": "0.23.3",
+      "huggingface-hub": "2.3.0",
+      "pytest": "9.1.1"
+    },
+    "command": "CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 uv run --locked pytest -q",
+    "output": "cpu-tests.txt"
+  },
+  "laser": {
+    "environment": "science-dl/final-project/.venv-laser",
+    "software": {
+      "torch": "2.8.0+cu126",
+      "transformers": "4.57.6",
+      "tokenizers": "0.22.2",
+      "huggingface-hub": "0.36.2",
+      "pytest": "9.1.1"
+    },
+    "command": "CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 UV_PROJECT_ENVIRONMENT=\"$PWD/.venv-laser\" uv run --locked --no-default-groups --group laser --group dev pytest -q tests/test_gate_evaluation.py tests/test_gate_data.py tests/test_qwen_gates.py tests/test_laser_qwen.py",
+    "output": "laser-cpu-tests.txt",
+    "expected_skips": "Two merged-runner integration cases require Accelerate, which is absent from the LASER dependency group."
+  }
+}

@@ -50,11 +50,12 @@ gate parameters, gradients, and caller-owned handles are not updated.
 
 ## Commands
 
-Run from `science-dl/final-project`. Use the locked LASER runtime in a private
-environment; do not synchronize CPU groups into it:
+Run from `science-dl/final-project`. Use the standard `.venv-laser` for standalone
+comparisons against the original LASER runtime, and the general `.venv` for the
+training callback. Do not synchronize general groups into `.venv-laser`:
 
 ```sh
-export UV_PROJECT_ENVIRONMENT="$PWD/.build/evaluation-env"
+export UV_PROJECT_ENVIRONMENT="$PWD/.venv-laser"
 uv sync --locked --no-default-groups --group laser --group dev
 export CUDA_VISIBLE_DEVICES=0
 export CUBLAS_WORKSPACE_CONFIG=:4096:8
@@ -150,12 +151,31 @@ access cannot be undone by resubsetting predictions.
 CPU fixtures require no model/dataset downloads:
 
 ```sh
-UV_PROJECT_ENVIRONMENT="$PWD/.build/evaluation-env" \
-uv run --locked --no-default-groups --group laser --group dev pytest -q
-UV_PROJECT_ENVIRONMENT="$PWD/.build/evaluation-env" \
-uv run --locked --no-default-groups --group laser --group dev ruff check \
+UV_PROJECT_ENVIRONMENT="$PWD/.venv" \
+  CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  uv run --locked pytest -q
+UV_PROJECT_ENVIRONMENT="$PWD/.venv" uv run --locked ruff check \
   gate_evaluation.py tests/test_gate_evaluation.py experiments/gate-evaluation/verify.py
 ```
+
+These commands select the general environment explicitly, even if the standalone
+commands above were run in the same shell. The integration cases use the merged
+training runner and a tiny random Qwen
+model to compare uninterrupted and resumed updates, validation metrics, selected
+gate checkpoints, and restoration of mixed module modes. They execute on CPU.
+
+The legacy evaluator subset can also run without GPUs in `.venv-laser`:
+
+```sh
+CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  UV_PROJECT_ENVIRONMENT="$PWD/.venv-laser" \
+  uv run --locked --no-default-groups --group laser --group dev pytest -q \
+  tests/test_gate_evaluation.py tests/test_gate_data.py \
+  tests/test_qwen_gates.py tests/test_laser_qwen.py
+```
+
+Runner integration cases skip in that environment because its LASER group does
+not install the training dependency Accelerate.
 
 The bounded model check uses 24 saved diagnostic fitting examples and the first
 24 validation examples, identical across base, fixed layer-26 LASER, independent
@@ -168,7 +188,7 @@ the check and requires review.
 
 ```sh
 timeout 1800s env CUDA_VISIBLE_DEVICES=0 CUBLAS_WORKSPACE_CONFIG=:4096:8 \
-  UV_PROJECT_ENVIRONMENT="$PWD/.build/evaluation-env" \
+  UV_PROJECT_ENVIRONMENT="$PWD/.venv-laser" \
   uv run --locked --no-default-groups --group laser \
   python experiments/gate-evaluation/verify.py \
   --dataset /path/to/counterfact.json \
