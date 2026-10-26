@@ -41,7 +41,6 @@
   "evaluator_sha256": "5ec1105b927f77ed484a2479ee0f7785bc0011880c44fc67ad0d38231844eda1",
   "evaluation_entry_sha256": "cfee23d2691e3ac1f4f7eea6639aa7ea9b5d2494237426073627aa669f5641c0",
   "verification_source_sha256": "43babd6fff8c063fc269efb1ee18c49930d1933254ba91da08919056927d4477",
-  "inspected_ticket008_contract_commit": "b8ad81f73f7539d2efefb28aef97ff9e3ddf7a3f",
   "gpu": {
     "physical_index": 0,
     "name": "NVIDIA GeForce RTX 4090",
@@ -62,12 +61,7 @@
     "projection": "down_proj",
     "fraction": 0.6
   },
-  "reconstruction_acceptance": "Previously accepted ticket-006 valid-token rule; strict all-position failures remain unmodified in verification.json",
-  "gpu_released": {
-    "memory_used_mib": 2,
-    "utilization_percent": 0,
-    "compute_processes": []
-  },
+  "reconstruction_acceptance": "Valid-token weight, projection-output and logit checks must pass the recorded FP32 tolerances; strict all-position failures are retained in verification.json",
   "artifacts_sha256": {
     "diagnostics/base/examples.jsonl": "6b439d50e08a0a4d0418d97cba809254f46dbc7939b6fdc6f3b86c337116d600",
     "diagnostics/base/result.json": "7261c6804d08ef37b9caed12002a033b42d137c9402608c2ed9436d18f88307c",

@@ -88,13 +88,12 @@ Generation must also fit the model context.
 
 Final test scoring requires the separate `test` command with `--partition test`.
 The ordinary `evaluate` command rejects test before loading a model; neither
-validation nor checkpoint selection invokes it. Final test evaluation remains
-an owner-directed decision after configurations are fixed. No test evaluation
-is authorized by the examples above.
+validation nor checkpoint selection invokes it. Fix configurations before
+running the final comparison.
 
 ## Training callable and checkpoint ownership
 
-Ticket 008's inspected interface is
+The training callback interface is
 `validation_hook(model, optimizer_step) -> dict[str, finite scalar]`.
 Its saved `gates.pt` is exactly the ticket-006 handle checkpoint; passing either
 that file or its containing directory to the evaluator works. No import of the
@@ -177,7 +176,6 @@ timeout 1800s env CUDA_VISIBLE_DEVICES=0 CUBLAS_WORKSPACE_CONFIG=:4096:8 \
   --output /tmp/gate-evaluation-verification
 ```
 
-The [verification record](experiments/gate-evaluation/README.md) records the
-actual environment, commands, outcomes, numerical checks, and remaining limits.
-Check that GPU 0 is idle before execution; GPU 1 belongs to ticket 008.
+The [verification report](experiments/gate-evaluation/README.md) explains the
+expected behavior, method, measured results, and limits, with links to raw evidence.
 Keep regenerable checkpoints, raw predictions, and large artifacts outside Git.
