@@ -117,7 +117,11 @@ The recorded GPU run used the executable sources at
   [console](console.txt); W&B run `qwen-gate-training/1vdas21s`.
 - Layer-27 dense/factorized comparison: [report](merged-main-diagnostic.json).
 
-The raw reports preserve settings, manifests, source hashes and discrepancies.
+The reports preserve settings, manifests, source hashes and discrepancies.
+In the layer-0 report, each `*_stage` value refers to a record in `stages`;
+duplicate copies of those records have been removed without dropping measurements.
+The original generated layout is also available in commit
+`b8ad81f73f7539d2efefb28aef97ff9e3ddf7a3f`.
 Validation here checks a loss-only hook; CPU fixtures check selection using
 synthetic metrics. Generation evaluation and recovery experiments are separate
 tests. These results support the runner's mechanics on the tested fixture, not

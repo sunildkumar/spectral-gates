@@ -330,16 +330,16 @@ def run(args):
                 != whole_report["data_trace"]
             ):
                 raise RuntimeError("Resumed data order mismatch")
-            split, split_grads, split_report = execute(f"{prefix}-split", target, steps=1)
-            unsplit, unsplit_grads, unsplit_report = execute(
+            split, split_grads, _ = execute(f"{prefix}-split", target, steps=1)
+            unsplit, unsplit_grads, _ = execute(
                 f"{prefix}-unsplit", target, micro=4, accum=1, steps=1
             )
             report["formulations"][formulation] = {
                 "faithful_integration": cases,
-                "continuous": whole_report,
-                "resumed": resumed_report,
-                "split": split_report,
-                "unsplit": unsplit_report,
+                "continuous_stage": f"{prefix}-continuous:initial",
+                "resumed_stage": f"{prefix}-restart:resume",
+                "split_stage": f"{prefix}-split:initial",
+                "unsplit_stage": f"{prefix}-unsplit:initial",
                 "accumulation_gate_comparison": compare(split, unsplit),
                 "accumulation_gradient_comparison": compare(split_grads[0], unsplit_grads[0]),
             }
