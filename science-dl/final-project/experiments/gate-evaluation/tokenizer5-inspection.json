@@ -1,0 +1,49 @@
+{
+  "software": {
+    "transformers": "5.20.2",
+    "tokenizers": "0.23.3",
+    "huggingface-hub": "2.3.0"
+  },
+  "cuda_visible_devices": "",
+  "model_loaded": false,
+  "load_options": {
+    "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+    "local_files_only": true
+  },
+  "verified_configuration_paths": {
+    "config.json": "/millcreek/home/sunil/.codex/worktrees/7f40/nyu/.build/huggingface/hub/models--Qwen--Qwen3-0.6B-Base/snapshots/da87bfb608c14b7cf20ba1ce41287e8de496c0cd/config.json",
+    "tokenizer_config.json": "/millcreek/home/sunil/.codex/worktrees/7f40/nyu/.build/huggingface/hub/models--Qwen--Qwen3-0.6B-Base/snapshots/da87bfb608c14b7cf20ba1ce41287e8de496c0cd/tokenizer_config.json"
+  },
+  "tokenizer_class": "Qwen2Tokenizer",
+  "name_or_path": "Qwen/Qwen3-0.6B-Base",
+  "commit_marker": null,
+  "vocabulary_paths": {
+    "vocab_file": "/millcreek/home/sunil/.codex/worktrees/7f40/nyu/.build/huggingface/hub/models--Qwen--Qwen3-0.6B-Base/snapshots/da87bfb608c14b7cf20ba1ce41287e8de496c0cd/vocab.json",
+    "merges_file": "/millcreek/home/sunil/.codex/worktrees/7f40/nyu/.build/huggingface/hub/models--Qwen--Qwen3-0.6B-Base/snapshots/da87bfb608c14b7cf20ba1ce41287e8de496c0cd/merges.txt",
+    "tokenizer_file": null
+  },
+  "vocabulary_path_revisions": [
+    "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
+  ],
+  "init_kwargs_keys": [
+    "add_prefix_space",
+    "added_tokens_decoder",
+    "backend",
+    "bos_token",
+    "chat_template",
+    "clean_up_tokenization_spaces",
+    "eos_token",
+    "errors",
+    "extra_special_tokens",
+    "is_local",
+    "local_files_only",
+    "merges_file",
+    "model_max_length",
+    "name_or_path",
+    "pad_token",
+    "split_special_tokens",
+    "unk_token",
+    "vocab_file"
+  ],
+  "evaluator_tokenizer_identity_accepted": true
+}

@@ -1,0 +1,262 @@
+{
+  "partitions": {
+    "diagnostics": {
+      "example_ids": [
+        "0:0",
+        "0:1",
+        "0:2",
+        "2:0",
+        "2:1",
+        "2:2",
+        "3:0",
+        "3:1",
+        "3:2",
+        "5:0",
+        "5:1",
+        "5:2",
+        "6:0",
+        "6:1",
+        "6:2",
+        "8:0",
+        "8:1",
+        "8:2",
+        "9:0",
+        "9:1",
+        "9:2",
+        "10:0",
+        "10:1",
+        "10:2"
+      ],
+      "base": {
+        "examples": 24,
+        "accuracy": 0.3333333333333333,
+        "prompt_plus_completion_accuracy_diagnostic": 0.375,
+        "answer_cross_entropy_token_mean": 5.816842416922252,
+        "answer_cross_entropy_example_mean": 5.816842416922252,
+        "multi_token_answers": 0,
+        "boundary_fallbacks": 0,
+        "generated_tokens": 240,
+        "seconds": 3.0252839596942067,
+        "answer_tokens": 24,
+        "primary_accuracy": 0.3333333333333333,
+        "token_mean_answer_loss": 5.816842416922252
+      },
+      "base_original_exact": true,
+      "laser": {
+        "examples": 24,
+        "accuracy": 0.4166666666666667,
+        "prompt_plus_completion_accuracy_diagnostic": 0.4166666666666667,
+        "answer_cross_entropy_token_mean": 5.489833911259969,
+        "answer_cross_entropy_example_mean": 5.489833911259969,
+        "multi_token_answers": 0,
+        "boundary_fallbacks": 0,
+        "generated_tokens": 240,
+        "seconds": 2.804632216691971,
+        "answer_tokens": 24,
+        "primary_accuracy": 0.4166666666666667,
+        "token_mean_answer_loss": 5.489833911259969
+      },
+      "laser_original_exact": true,
+      "independent": {
+        "examples": 24,
+        "accuracy": 0.3333333333333333,
+        "prompt_plus_completion_accuracy_diagnostic": 0.375,
+        "answer_cross_entropy_token_mean": 5.764268080393474,
+        "answer_cross_entropy_example_mean": 5.764268080393474,
+        "multi_token_answers": 0,
+        "boundary_fallbacks": 0,
+        "generated_tokens": 240,
+        "seconds": 2.8499293345957994,
+        "answer_tokens": 24,
+        "primary_accuracy": 0.3333333333333333,
+        "token_mean_answer_loss": 5.764268080393474
+      },
+      "independent_reload_exact": true,
+      "independent_ids_match": true,
+      "cutoff": {
+        "examples": 24,
+        "accuracy": 0.3333333333333333,
+        "prompt_plus_completion_accuracy_diagnostic": 0.375,
+        "answer_cross_entropy_token_mean": 5.795443162322044,
+        "answer_cross_entropy_example_mean": 5.795443162322044,
+        "multi_token_answers": 0,
+        "boundary_fallbacks": 0,
+        "generated_tokens": 240,
+        "seconds": 2.7456117905676365,
+        "answer_tokens": 24,
+        "primary_accuracy": 0.3333333333333333,
+        "token_mean_answer_loss": 5.795443162322044
+      },
+      "cutoff_reload_exact": true,
+      "cutoff_ids_match": true
+    },
+    "validation": {
+      "example_ids": [
+        "1:0",
+        "1:1",
+        "1:2",
+        "4:0",
+        "4:1",
+        "4:2",
+        "7:0",
+        "7:1",
+        "7:2",
+        "13:0",
+        "13:1",
+        "13:2",
+        "14:0",
+        "14:1",
+        "14:2",
+        "15:0",
+        "15:1",
+        "15:2",
+        "20:0",
+        "20:1",
+        "20:2",
+        "32:0",
+        "32:1",
+        "32:2"
+      ],
+      "base": {
+        "examples": 24,
+        "accuracy": 0.25,
+        "prompt_plus_completion_accuracy_diagnostic": 0.375,
+        "answer_cross_entropy_token_mean": 7.018105048375825,
+        "answer_cross_entropy_example_mean": 7.018105048375825,
+        "multi_token_answers": 0,
+        "boundary_fallbacks": 0,
+        "generated_tokens": 240,
+        "seconds": 2.770864160731435,
+        "answer_tokens": 24,
+        "primary_accuracy": 0.25,
+        "token_mean_answer_loss": 7.018105048375825
+      },
+      "base_original_exact": true,
+      "laser": {
+        "examples": 24,
+        "accuracy": 0.2916666666666667,
+        "prompt_plus_completion_accuracy_diagnostic": 0.375,
+        "answer_cross_entropy_token_mean": 6.541082631175716,
+        "answer_cross_entropy_example_mean": 6.541082631175716,
+        "multi_token_answers": 0,
+        "boundary_fallbacks": 0,
+        "generated_tokens": 233,
+        "seconds": 2.7697401521727443,
+        "answer_tokens": 24,
+        "primary_accuracy": 0.2916666666666667,
+        "token_mean_answer_loss": 6.541082631175716
+      },
+      "laser_original_exact": true,
+      "independent": {
+        "examples": 24,
+        "accuracy": 0.20833333333333334,
+        "prompt_plus_completion_accuracy_diagnostic": 0.3333333333333333,
+        "answer_cross_entropy_token_mean": 7.006148130632937,
+        "answer_cross_entropy_example_mean": 7.006148130632937,
+        "multi_token_answers": 0,
+        "boundary_fallbacks": 0,
+        "generated_tokens": 240,
+        "seconds": 2.831034280359745,
+        "answer_tokens": 24,
+        "primary_accuracy": 0.20833333333333334,
+        "token_mean_answer_loss": 7.006148130632937
+      },
+      "independent_reload_exact": true,
+      "independent_ids_match": true,
+      "cutoff": {
+        "examples": 24,
+        "accuracy": 0.25,
+        "prompt_plus_completion_accuracy_diagnostic": 0.375,
+        "answer_cross_entropy_token_mean": 6.996915334525208,
+        "answer_cross_entropy_example_mean": 6.996915334525208,
+        "multi_token_answers": 0,
+        "boundary_fallbacks": 0,
+        "generated_tokens": 240,
+        "seconds": 2.7766828825697303,
+        "answer_tokens": 24,
+        "primary_accuracy": 0.25,
+        "token_mean_answer_loss": 6.996915334525208
+      },
+      "cutoff_reload_exact": true,
+      "cutoff_ids_match": true
+    }
+  },
+  "all_open": {
+    "independent": {
+      "tolerances": {
+        "weight_relative": 1e-05,
+        "output_atol": 0.0001,
+        "output_rtol": 0.0001
+      },
+      "per_target": {
+        "model.layers.0.mlp.gate_proj": {
+          "weight_relative_error": 5.049698302173056e-06,
+          "weight_passed": true,
+          "layer_output": {
+            "max_abs_diff": 1.9073486328125e-05,
+            "relative_error": 2.7209903237235267e-06,
+            "passed": true
+          },
+          "valid_layer_output": {
+            "max_abs_diff": 1.9073486328125e-05,
+            "relative_error": 2.9738887405983405e-06,
+            "passed": true
+          }
+        }
+      },
+      "logits": {
+        "max_abs_diff": 0.0003914833068847656,
+        "relative_error": 4.7438370529562235e-06,
+        "passed": false
+      },
+      "valid_logits": {
+        "max_abs_diff": 0.000102996826171875,
+        "relative_error": 2.1949374513496878e-06,
+        "passed": true
+      },
+      "passed": false
+    },
+    "cutoff": {
+      "tolerances": {
+        "weight_relative": 1e-05,
+        "output_atol": 0.0001,
+        "output_rtol": 0.0001
+      },
+      "per_target": {
+        "model.layers.0.mlp.gate_proj": {
+          "weight_relative_error": 5.049698302173056e-06,
+          "weight_passed": true,
+          "layer_output": {
+            "max_abs_diff": 1.9073486328125e-05,
+            "relative_error": 2.7209903237235267e-06,
+            "passed": true
+          },
+          "valid_layer_output": {
+            "max_abs_diff": 1.9073486328125e-05,
+            "relative_error": 2.9738887405983405e-06,
+            "passed": true
+          }
+        }
+      },
+      "logits": {
+        "max_abs_diff": 0.0003914833068847656,
+        "relative_error": 4.7438370529562235e-06,
+        "passed": false
+      },
+      "valid_logits": {
+        "max_abs_diff": 0.000102996826171875,
+        "relative_error": 2.1949374513496878e-06,
+        "passed": true
+      },
+      "passed": false
+    }
+  },
+  "test_evaluated": false,
+  "optimization_steps": 0,
+  "physical_gpu": 0,
+  "parity_rule": "every row including NLL exactly equal; aggregate metrics except seconds exact",
+  "seconds": 72.4830050189048,
+  "peak_allocated_bytes": 2689128960,
+  "peak_reserved_bytes": 2805989376,
+  "passed": true
+}
