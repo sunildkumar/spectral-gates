@@ -1,0 +1,268 @@
+"""Plot fitting trajectories and separate check endpoints for Qwen gate recovery.
+
+Read the experiment report and each student's metrics.jsonl without loading model
+weights or teacher caches. Four panels compare the two formulations and two
+objectives. Check inputs appear only as initial/final markers because they did
+not supply intermediate curves or checkpoint selection.
+"""
+
+import argparse
+import json
+from pathlib import Path
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+
+
+def plot(run_dir, output):
+    report = json.loads((run_dir / "report.json").read_text())
+    fig, axes = plt.subplots(2, 2, figsize=(11, 7.2), constrained_layout=True)
+    colors = ["#1565c0", "#d55e00"]
+    for i, formulation in enumerate(("independent", "cutoff")):
+        for j, objective in enumerate(("layer", "full")):
+            axis = axes[i, j]
+            selected = [
+                (key, result)
+                for key, result in report["recoveries"].items()
+                if key.startswith(f"{formulation}-{objective}-")
+            ]
+            for color, (key, result) in zip(colors[: len(selected)], selected, strict=True):
+                step = result["steps"]
+                xs, ys = [0], [result["initial"]["fitting"]["nmse"]]
+                for line in (run_dir / key / "metrics.jsonl").read_text().splitlines():
+                    metric = json.loads(line)
+                    if "validation/recovery/fitting_nmse" in metric:
+                        xs.append(metric["validation/step"])
+                        ys.append(metric["validation/recovery/fitting_nmse"])
+                if xs[-1] == step:
+                    ys[-1] = result["final"]["fitting"]["nmse"]
+                else:
+                    xs.append(step)
+                    ys.append(result["final"]["fitting"]["nmse"])
+                label = f"init {key.rsplit('-', 1)[-1]}"
+                axis.semilogy(
+                    xs, [max(value, 1e-15) for value in ys], color=color, label=f"{label}: fitting"
+                )
+                axis.scatter(
+                    [0, step],
+                    [max(result[state]["check"]["nmse"], 1e-15) for state in ("initial", "final")],
+                    color=color,
+                    marker="x",
+                    s=60,
+                    zorder=3,
+                    label=f"{label}: check endpoints",
+                )
+            threshold = report["protocol"][f"{objective}_final_nmse"]
+            axis.axhline(
+                threshold,
+                color="#555555",
+                linestyle="--",
+                linewidth=1,
+                label="absolute NMSE requirement",
+            )
+            axis.set_title(f"{formulation.capitalize()} · {'projection' if j == 0 else 'logits'}")
+            axis.set_xlabel("Optimizer updates")
+            axis.set_ylabel("Squared-error sum / teacher energy")
+            axis.grid(True, alpha=0.2)
+            axis.legend(fontsize=7)
+    fig.suptitle(
+        "Known-target recovery on fixed FineWeb prefixes\n"
+        "Both the absolute bound and ≥100× initial-error reduction are required"
+    )
+    fig.savefig(output, dpi=170)
+    plt.close(fig)
+
+
+def plot_case(run_dir, output, key):
+    """Show noisy update-window loss separately from full-fitting evaluations."""
+    report = json.loads((run_dir / "report.json").read_text())
+    result = report["recoveries"][key]
+    records = [
+        json.loads(line) for line in (run_dir / key / "metrics.jsonl").read_text().splitlines()
+    ]
+    train = [row for row in records if "train/loss" in row]
+    validation = [row for row in records if "validation/recovery/fitting_nmse" in row]
+    xs = [0] + [row["validation/step"] for row in validation]
+    mse = [result["initial"]["fitting"]["mse"]] + [
+        row["validation/recovery/fitting_mse"] for row in validation
+    ]
+    nmse = [result["initial"]["fitting"]["nmse"]] + [
+        row["validation/recovery/fitting_nmse"] for row in validation
+    ]
+    objective = "full" if "-full-" in key else "layer"
+    requirement = min(
+        report["protocol"][f"{objective}_final_nmse"],
+        result["initial"]["fitting"]["nmse"] / report["protocol"]["minimum_error_reduction"],
+    )
+    fig, (left, right) = plt.subplots(1, 2, figsize=(11, 4.4), constrained_layout=True)
+    left.semilogy(
+        [row["train/step"] for row in train],
+        [row["train/loss"] for row in train],
+        color="#90caf9",
+        linewidth=1.2,
+        label="Training window: 8 documents",
+    )
+    left.semilogy(xs, mse, "o-", color="#1565c0", label="Full fitting split: 32 documents")
+    left.set_ylabel("Mean squared error over valid logits")
+    left.set_title("Raw objective")
+    right.semilogy(xs, nmse, "o-", color="#1565c0", label="Fitting NMSE")
+    right.scatter(
+        [0, result["steps"]],
+        [result[state]["check"]["nmse"] for state in ("initial", "final")],
+        marker="x",
+        s=70,
+        color="#d55e00",
+        zorder=3,
+        label="Check: initial and final only",
+    )
+    right.axhline(
+        requirement,
+        color="#b2182b",
+        linestyle="--",
+        label=f"Fitting recovery target: {requirement:.2g}",
+    )
+    right.set_ylabel("Squared-error sum / teacher logit energy")
+    right.set_title("Normalized error and recovery requirement")
+    for axis in (left, right):
+        axis.set_xlabel("Optimizer updates")
+        axis.grid(True, alpha=0.2)
+        axis.legend(fontsize=8)
+    fig.suptitle(
+        f"{key} · final fitting improvement "
+        f"{result['acceptance']['fitting']['reduction_factor']:.1f}×; required ≥100×"
+    )
+    fig.savefig(output, dpi=170)
+    plt.close(fig)
+
+
+def plot_parameters(run_dir, output, continuation=None):
+    """Compare actual parameter trajectories against their known target values."""
+    from math import fabs
+
+    report = json.loads((run_dir / "report.json").read_text())
+    fig, axes = plt.subplots(2, 2, figsize=(11, 7.4), constrained_layout=True)
+    colors = ["#1565c0", "#d55e00"]
+    prefix = "model.layers.0.mlp.gate_proj/"
+    for column, formulation in enumerate(("cutoff", "independent")):
+        selected = [
+            (key, value)
+            for key, value in report["recoveries"].items()
+            if key.startswith(f"{formulation}-full-")
+        ]
+        for color, (key, result) in zip(colors, selected, strict=True):
+            initial = result["initial_parameters"]
+            parameters = [initial]
+            steps = [0]
+            for directory in [run_dir] + ([continuation] if continuation else []):
+                path = directory / key / "metrics.jsonl"
+                if not path.exists():
+                    continue
+                for line in path.read_text().splitlines():
+                    row = json.loads(line)
+                    if "train/step" not in row:
+                        continue
+                    steps.append(row["train/step"])
+                    parameters.append(
+                        {
+                            "gate_mean": row[prefix + "gate_mean"],
+                            "gate_min": row[prefix + "gate_min"],
+                            "gate_max": row[prefix + "gate_max"],
+                            **(
+                                {"cutoff": row[prefix + "cutoff"]}
+                                if formulation == "cutoff"
+                                else {}
+                            ),
+                        }
+                    )
+            label = (
+                f"start {initial['cutoff']:.2f}"
+                if column == 0
+                else (f"start {initial['gate_mean']:.2f}")
+            )
+            upper, lower = axes[0, column], axes[1, column]
+            if column == 0:
+                values = [row["cutoff"] for row in parameters]
+                errors = [fabs(value - 615) for value in values]
+                upper.plot(steps, values, color=color, label=label)
+                lower.semilogy(
+                    steps, [max(value, 1e-8) for value in errors], color=color, label=label
+                )
+            else:
+                upper.plot(
+                    steps,
+                    [row["gate_mean"] for row in parameters],
+                    color=color,
+                    label=f"{label}: mean",
+                )
+                upper.fill_between(
+                    steps,
+                    [row["gate_min"] for row in parameters],
+                    [row["gate_max"] for row in parameters],
+                    color=color,
+                    alpha=0.15,
+                    label=f"{label}: min–max",
+                )
+                errors = [
+                    max(fabs(row["gate_min"] - 0.5), fabs(row["gate_max"] - 0.5))
+                    for row in parameters
+                ]
+                lower.semilogy(
+                    steps, [max(value, 1e-8) for value in errors], color=color, label=label
+                )
+        target, tolerance = (615, 1) if column == 0 else (0.5, 0.01)
+        axes[0, column].axhline(
+            target, color="#333333", linestyle="--", label=f"Known target: {target}"
+        )
+        axes[0, column].axhspan(target - tolerance, target + tolerance, color="#009e73", alpha=0.18)
+        axes[1, column].axhline(
+            tolerance,
+            color="#009e73",
+            linestyle="--",
+            label=f"Absolute error requirement: {tolerance}",
+        )
+    axes[0, 0].set_title("Single cutoff")
+    axes[0, 0].set_ylabel("Cutoff in component units")
+    axes[0, 1].set_title("1,024 independent gates")
+    axes[0, 1].set_ylabel("Gate values (mean and full range)")
+    axes[1, 0].set_ylabel("|cutoff − 615|")
+    axes[1, 1].set_ylabel("Maximum |gate − 0.5| across all gates")
+    for axis in axes.flat:
+        axis.set_xlabel("Total optimizer updates")
+        axis.grid(True, alpha=0.2)
+        axis.legend(fontsize=7)
+        if continuation:
+            axis.axvline(200, color="#777777", linestyle=":", linewidth=1)
+    fig.suptitle(
+        "Recovery measured against known parameter values\n"
+        "Dotted line: original 200-step budget; shading: parameter tolerance"
+    )
+    fig.savefig(output, dpi=170)
+    plt.close(fig)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--run-dir", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument(
+        "--case", help="Plot one completed case instead of the four-panel comparison"
+    )
+    parser.add_argument(
+        "--parameters",
+        action="store_true",
+        help="Plot parameter values and absolute errors against known targets",
+    )
+    parser.add_argument("--continuation-dir", type=Path)
+    args = parser.parse_args()
+    if args.parameters:
+        plot_parameters(args.run_dir, args.output, args.continuation_dir)
+    elif args.case:
+        plot_case(args.run_dir, args.output, args.case)
+    else:
+        plot(args.run_dir, args.output)
+
+
+if __name__ == "__main__":
+    main()

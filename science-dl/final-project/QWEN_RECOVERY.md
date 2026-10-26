@@ -144,6 +144,60 @@ and cutoff error are separate diagnostics. Behavioral recovery need not identify
 every weak or unobserved component. No component index is interpreted as a
 semantic feature.
 
+### Parameter recovery and longer training
+
+The original version-2 results retain their loss-based acceptance flags. For
+continued controlled recovery, the primary question is whether training recovers
+the known parameter values, independent of the initial output error:
+
+| Formulation | Known parameter | Absolute recovery criterion |
+| --- | --- | --- |
+| Cutoff | `615 = .6*(1024+1)` | `abs(cutoff - 615) <= 1` component |
+| Independent | All 1,024 gates equal `.5` | Every gate has absolute error `<=.01` |
+
+These are operational parameter tolerances, not numerical floating-point floors.
+Reports also show gate RMSE/mean/max error, matrix relative error and fitting/check
+logit NMSE. Logit NMSE remains a behavioral diagnostic; a multiple of initial
+loss does not determine parameter recovery. Small output error alone cannot
+establish unique parameter identification on a finite activation sample.
+
+`continue_qwen_recovery.py` extends the three original full-logit cases that
+missed the recovery target: cutoff `.3` and independent `.2`/`.8`. It copies
+their completed step-200 checkpoints and changes only the declared maximum to
+400. Constant schedules with zero warmup have no horizon-dependent learning
+rate; other schedules are rejected. The shared runner still validates saved
+settings, software, objective, data, target hashes, optimizer, RNG and cursor.
+Original metadata describes the original run; a separate migration file records
+the new horizon. The original checkpoints are unchanged.
+
+The extension permits at most 600 additional updates and uses the remaining
+1,425 seconds of the original cumulative 3,600-second GPU budget. It reserves
+time to save and evaluate a final optimizer-boundary state if the budget becomes
+tight. A budget-limited run is reported as such.
+
+If longer training remains insufficient, fitting data will be expanded in
+stages from 32 to 320 and then 3,200 documents, preserving the original eight
+check documents and known targets. Each stage needs a persisted source manifest,
+explicit compute/storage limits and a separate result; it cannot relabel the
+original experiment. Teacher-target storage must remain bounded.
+
+`scaled_recovery.py` implements those stages, with an additional 32,000-document
+option. Each stage uses 400 new updates per unresolved case and fresh Adam state;
+changing the dataset starts a new experiment rather than a fake exact resume.
+Starting gate values come from the preceding stage. All source text, prefix
+tokens and original check assignments are revalidated. The first expanded stage
+also includes independent projection-matching cases that matched outputs but
+failed to identify all gates.
+
+Expanded stages have no GPU wall-time cap. A scalar cutoff already within one
+component is not retrained. `OnlineTeacherCollator` temporarily substitutes
+frozen known gates, runs a detached teacher forward and restores the original
+student Parameter object before backpropagation. It preserves optimizer
+references and module modes even on failure. Targets occupy only the accumulation
+window in RAM; full-vocabulary targets are not persisted to disk. Small-model
+tests compare its targets and gradients with the original cache for both
+objectives and both gate families.
+
 Frozen backbone/factors/bias hashes must match before and after each run, with
 an additional original-backbone check across constructions. Hashing uses small
 CPU slices rather than another full backbone snapshot. Checkpoints use 006/008's
@@ -220,6 +274,39 @@ CUDA_VISIBLE_DEVICES=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 \
 The documented 3,586-second cap leaves room for the 13.85209 setup/run seconds
 recorded in the initial zero-update attempts, within the 3,600-second cumulative
 limit.
+
+To continue completed cases, with the same CUDA/cache settings and a fresh
+external output directory:
+
+```sh
+timeout --signal=TERM 1425 uv run --locked python continue_qwen_recovery.py \
+  --original-run /tmp/nyu-ticket010-recovery-calibrated \
+  --output /tmp/nyu-ticket010-recovery-extended --gpu-seconds 1420
+```
+
+Prepare a new expanded dataset without synchronizing a running CUDA environment:
+
+```sh
+CUDA_VISIBLE_DEVICES='' uv run --no-sync --with pyarrow==19.0.1 \
+  python scaled_recovery.py prepare \
+  --original-data /tmp/nyu-ticket010-fineweb \
+  --output /tmp/nyu-ticket010-fineweb-10x --fitting 320
+```
+
+With the same CUDA/cache settings as the original run, execute a new stage:
+
+```sh
+uv run --locked python scaled_recovery.py train \
+  --data-dir /tmp/nyu-ticket010-fineweb-10x \
+  --original-run /tmp/nyu-ticket010-recovery-calibrated \
+  --previous-run /tmp/nyu-ticket010-recovery-extended \
+  --output /tmp/nyu-ticket010-recovery-10x --steps 400
+```
+
+For the next stage, prepare 3,200 fitting documents and use the 10× result as
+`--previous-run`. Stage reports preserve source hashes, checkpoint provenance,
+actual updates/time and frozen-state checks. Cases meeting the parameter
+criterion drop out of subsequent stages.
 
 `report.json` preserves preflight results, floors, initial/final errors, numerical
 failures, software and budget usage. Per-run `metrics.jsonl`, `recovery.json`,
