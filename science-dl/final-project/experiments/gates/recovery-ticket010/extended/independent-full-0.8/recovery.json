@@ -1,0 +1,102 @@
+{
+  "migration": {
+    "source_checkpoint": "/tmp/nyu-ticket010-recovery-calibrated/independent-full-0.8/checkpoint-200",
+    "source_file_sha256": {
+      "gates.pt": "879969c7806c80db6c48e9c708cd9c159691127b0444ba9f735aa7fbc4d96fc6",
+      "trainer_state.json": "c15c8f7b0a354735e07886bcb76c71fdaa97a4794824095a1537a8d642e26ccb",
+      "run.json": "154e633fe5185b81d2cf4aa41665fa8ae123018fd971263f49bcccb5e9bf8e13",
+      "runner.json": "3bbcfa157b79d78cf10f5ead1e6f51ff3464c5b12846c59edfbc6de135a3e57b",
+      "rng_state.pth": "22b8a4b191ffa5a1ac9f69c5e2328ef310b36d6989485a482ce816e3a78fd465",
+      "scheduler.pt": "153548c59b362019503fbcc5068079722e16706b7146ad3164a901adfbd23188",
+      "optimizer.pt": "c08e0da457553e8ce99a9824541a1505f80ed5772133a2af2e7e8f0b58b91f6c"
+    },
+    "old_max_steps": 200,
+    "new_max_steps": 400,
+    "changed_identity_fields": [
+      "config.max_steps"
+    ],
+    "schedule": "constant, zero warmup; horizon independent"
+  },
+  "initial": {
+    "fitting": {
+      "mse": 0.5129046213154845,
+      "nmse": 0.02297935499841856,
+      "elements": 311164928
+    },
+    "check": {
+      "mse": 0.42271818949981405,
+      "nmse": 0.018511646660389982,
+      "elements": 77791232
+    }
+  },
+  "before_continuation": {
+    "fitting": {
+      "mse": 0.06058176571115688,
+      "nmse": 0.0027142081448539032,
+      "elements": 311164928
+    },
+    "check": {
+      "mse": 0.09473175227190128,
+      "nmse": 0.004148486554723484,
+      "elements": 77791232
+    }
+  },
+  "final": {
+    "fitting": {
+      "mse": 0.015588283011565816,
+      "nmse": 0.0006983923993897027,
+      "elements": 311164928
+    },
+    "check": {
+      "mse": 0.034963781429923874,
+      "nmse": 0.0015311315761162444,
+      "elements": 77791232
+    }
+  },
+  "original_protocol_acceptance": {
+    "fitting": {
+      "nmse_threshold": 0.001,
+      "reduction_factor": 32.903214609006774,
+      "passed": false
+    },
+    "check": {
+      "nmse_threshold": 0.001,
+      "reduction_factor": 12.090173665770294,
+      "passed": false
+    }
+  },
+  "before_parameters": {
+    "gate_max_abs_error": 0.40562278032302856,
+    "gate_mean_abs_error": 0.18495434522628784,
+    "spectrum_weighted_matrix_relative_error": 0.34837138652801514,
+    "gate_min": 0.44059717655181885,
+    "gate_max": 0.9056227803230286,
+    "gate_mean": 0.6842746734619141,
+    "weak_components": 0,
+    "strong_component_gate_mean_abs_error": 0.18495434522628784,
+    "gate_rmse": 0.20744052529335022,
+    "target_gate": 0.5,
+    "tolerance": 0.01,
+    "passed": false
+  },
+  "final_parameters": {
+    "gate_max_abs_error": 0.4168027639389038,
+    "gate_mean_abs_error": 0.12937647104263306,
+    "spectrum_weighted_matrix_relative_error": 0.24493049085140228,
+    "gate_min": 0.3427063226699829,
+    "gate_max": 0.9168027639389038,
+    "gate_mean": 0.616957426071167,
+    "weak_components": 0,
+    "strong_component_gate_mean_abs_error": 0.12937647104263306,
+    "gate_rmse": 0.16241469979286194,
+    "target_gate": 0.5,
+    "tolerance": 0.01,
+    "passed": false
+  },
+  "frozen_sha256_before": "51c66a293d6c5a8b67f227576b6eb4f3164fee0e8dc8cec4816dab43247a5d04",
+  "frozen_sha256_after": "51c66a293d6c5a8b67f227576b6eb4f3164fee0e8dc8cec4816dab43247a5d04",
+  "steps": 350,
+  "additional_steps": 150,
+  "peak_allocated_bytes": 2835650048,
+  "peak_reserved_bytes": 3038773248
+}

@@ -436,8 +436,11 @@ def train_stage(data_dir, original_run, previous_run, output, steps=400):
         report["passed"] = all(
             result["final_parameters"]["passed"] for result in report["recoveries"].values()
         )
-    except Exception as error:
-        report.update(status="failed", error=f"{type(error).__name__}: {error}")
+    except BaseException as error:
+        report.update(
+            status="interrupted" if isinstance(error, KeyboardInterrupt) else "failed",
+            error=f"{type(error).__name__}: {error}",
+        )
         raise
     finally:
         report["elapsed_seconds"] = time.monotonic() - budget.started

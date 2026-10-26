@@ -69,6 +69,47 @@ component of 615, or every independent gate within `.01` of `.5`. These are
 operational tolerances, not floating-point floors. Initial-loss reduction does
 not determine that assessment. The original flags above remain unchanged.
 
+## Longer training on the original 32 fitting documents
+
+The [continuation report](extended/report.json) preserves exact checkpoint
+migrations, per-case curves and frozen-state hashes. Adam state, RNG and data
+order were resumed from the step-200 states; only the constant-schedule horizon
+was extended. All completed cases retained identical frozen-state hashes.
+
+| Case | Actual total steps | Final parameter values | Absolute parameter error | Parameter result |
+| --- | ---: | --- | ---: | --- |
+| Cutoff `.3` | 400 | `615.002075`, target `615` | `.002075` components | Pass |
+| Independent `.2` | 400 | mean `.325148`; range `.097072–.663913` | max `.402928`; RMSE `.203018` | **Fail** |
+| Independent `.8` | 350 | mean `.616957`; range `.342706–.916803` | max `.416803`; RMSE `.162415` | **Fail** |
+
+This continuation's original finite wall-time policy stopped the last case at
+350 steps. Its 550 additional updates used 1,384.111050 seconds, for
+3,558.148877 cumulative seconds including the original attempts. Its
+`budget_limited` status is retained; it is not a completed three-by-400-step run.
+Later expanded-data stages have no GPU wall-time cap.
+
+![Actual gate values and known-parameter errors](parameter-recovery.png)
+
+The scalar construction recovers its known cutoff with more steps. Independent
+gate means improve, while the worst gate errors remain large. This motivates
+testing more fitting inputs rather than declaring all gates recovered.
+
+## Expanded fitting inputs
+
+The [10× manifest](fineweb-10x-manifest.json) contains 320 fitting and the same
+eight check documents: 20,480 fitting and 512 check tokens. Source row/content
+hashes and all original token prefixes are unchanged. The bounded acquisition
+inspected 328 rows and transferred 5,957,620 bytes.
+
+Expanded stages start from preceding saved gate values, with fresh Adam state
+and 400 new updates per unresolved case. Their online frozen-teacher targets
+match the original cached-target objective, as checked on small CPU models.
+Targets occupy the accumulation window in memory; no full-vocabulary target
+files are written. Projection cases that missed full gate identification are
+included alongside unresolved full-logit cases.
+
+Expanded training is in progress. No expanded-data recovery claim is made here.
+
 ## Reconstruction and numerical floors
 
 Same-basis teacher/student error and reconstruction of the original dense model
