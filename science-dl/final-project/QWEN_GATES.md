@@ -24,14 +24,9 @@ its tokenizer at the same immutable revision. The default is
 
 ```python
 import torch
-from transformers import AutoModelForCausalLM
+from qwen_gates import GateTarget, apply_gates, load_pretrained
 
-from qwen_gates import MODEL, REVISION, GateTarget, apply_gates
-
-model = AutoModelForCausalLM.from_pretrained(
-    MODEL, revision=REVISION, torch_dtype=torch.float32,
-    attn_implementation="eager", local_files_only=True,
-)
+model, tokenizer = load_pretrained()
 # Move the base model to the training device before replacing its projections.
 targets = [GateTarget(0, "gate_proj", "independent", initial_gates=0.9)]
 handle = apply_gates(model, targets)
@@ -68,6 +63,13 @@ identity, and an immutable revision matching the Hugging Face config's
 `_commit_hash`. A different revision can be supplied with `model_revision`, but
 it must also match when loading the resulting checkpoint. The caller loads the
 tokenizer separately; the integration API does not inspect a tokenizer.
+
+`load_pretrained` loads the pinned model/tokenizer on CPU and verifies both
+configuration files against the immutable snapshot SHA. It supplies the verified
+revision marker required by the integration contract, including with Transformers
+5, which no longer populates that config field automatically. Loading is
+cache-only unless `allow_download=True` is supplied. Both the training runner and
+the reconstruction commands use this shared loader.
 
 Each target uses one full reduced FP32 SVD, with the `gesvd` driver on CUDA.
 Relative Frobenius reconstruction error must be finite and at most `1e-5`.
@@ -175,18 +177,19 @@ selected by the attention mask. The distinction matters for the documented
 From `science-dl/final-project`, select a GPU and run:
 
 ```sh
-CUDA_VISIBLE_DEVICES=0 CUDA_DEVICE_ORDER=PCI_BUS_ID \
+CUDA_VISIBLE_DEVICES=1 CUDA_DEVICE_ORDER=PCI_BUS_ID \
 CUBLAS_WORKSPACE_CONFIG=:4096:8 \
-UV_PROJECT_ENVIRONMENT="$PWD/.venv-qwen-verify" \
-uv run --locked --no-default-groups --group laser \
+uv run --locked \
   python qwen_gates.py \
   --config experiments/qwen-gates/verify.json \
   --output results/qwen-gates/verification.json \
   --device cuda:0 --allow-pretrained-cuda
 ```
 
-The `laser` dependency group supplies the pinned CUDA runtime in a separate
-environment. `CUDA_VISIBLE_DEVICES` restricts visible GPUs; `--device` selects a
+Use the general `.venv` for these commands; `.venv-laser` is reserved for the
+original LASER implementation. The recorded GPU-0 results used the older LASER
+runtime; new commands use the current general runtime and must be assessed
+separately. `CUDA_VISIBLE_DEVICES` restricts visible GPUs; `--device` selects a
 logical index within that set. The check uses eager FP32 execution, seed 0,
 deterministic algorithms, and disabled TF32.
 
@@ -213,10 +216,9 @@ The script reads `results/qwen-gates/verification.json` for its exact inputs and
 targets. After creating that report, run:
 
 ```sh
-CUDA_VISIBLE_DEVICES=0 CUDA_DEVICE_ORDER=PCI_BUS_ID \
+CUDA_VISIBLE_DEVICES=1 CUDA_DEVICE_ORDER=PCI_BUS_ID \
 CUBLAS_WORKSPACE_CONFIG=:4096:8 \
-UV_PROJECT_ENVIRONMENT="$PWD/.venv-qwen-verify" \
-uv run --locked --no-default-groups --group laser \
+uv run --locked \
   python experiments/qwen-gates/diagnose_reconstruction.py --allow-pretrained-cuda
 ```
 

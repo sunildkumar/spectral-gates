@@ -41,6 +41,33 @@ CHECKPOINT_VERSION = 1
 DIAGNOSTIC_TOLERANCES = {"weight_relative": 1e-5, "output_atol": 1e-4, "output_rtol": 1e-4}
 
 
+def load_pretrained(*, allow_download=False):
+    """Load the pinned FP32 Qwen model/tokenizer on CPU with verified provenance.
+
+    Verify both cached configuration paths against the immutable snapshot SHA.
+    Transformers 5 no longer populates config._commit_hash; supply the verified
+    marker used by the integration/checkpoint contract after loading that exact
+    revision. Loading is cache-only unless downloads are explicitly enabled.
+    """
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+    from transformers.utils.hub import cached_file, extract_commit_hash
+
+    options = {"revision": REVISION, "local_files_only": not allow_download}
+    for filename in ("config.json", "tokenizer_config.json"):
+        path = cached_file(MODEL, filename, **options)
+        if extract_commit_hash(path, None) != REVISION:
+            raise ValueError(f"Resolved {filename} does not match immutable revision")
+    tokenizer = AutoTokenizer.from_pretrained(MODEL, **options)
+    model = AutoModelForCausalLM.from_pretrained(
+        MODEL, dtype=torch.float32, attn_implementation="eager", **options
+    )
+    if model.config._name_or_path != MODEL or model.config.model_type != "qwen3":
+        raise ValueError("Loaded model identity disagrees with the pinned checkpoint")
+    model.config._commit_hash = REVISION
+    model.config.use_cache = False
+    return model, tokenizer
+
+
 @dataclass(frozen=True)
 class GateTarget:
     """Select one MLP matrix and specify how its spectral gates are initialized.
@@ -682,26 +709,14 @@ def main(argv=None) -> None:
     if not targets or len(targets) > 2:
         parser.error("Bounded verification requires one or two targets")
     import transformers
-    from transformers import AutoModelForCausalLM, AutoTokenizer
-    from transformers.models.auto.tokenization_auto import get_tokenizer_config
 
     os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
     torch.manual_seed(0)
     torch.use_deterministic_algorithms(True)
     torch.backends.cuda.matmul.allow_tf32 = False
     torch.backends.cudnn.allow_tf32 = False
-    options = {"revision": REVISION, "local_files_only": not args.allow_download}
-    tokenizer_config = get_tokenizer_config(MODEL, **options)
-    if tokenizer_config.get("_commit_hash") != REVISION:
-        raise ValueError("Tokenizer immutable revision could not be verified")
-    tokenizer = AutoTokenizer.from_pretrained(MODEL, **options)
-    model = (
-        AutoModelForCausalLM.from_pretrained(
-            MODEL, torch_dtype=torch.float32, attn_implementation="eager", **options
-        )
-        .to(args.device)
-        .eval()
-    )
+    model, tokenizer = load_pretrained(allow_download=args.allow_download)
+    model = model.to(args.device).eval()
     # Fixed small inputs; exercise ordinary, left-padded and right-padded batches.
     texts = ["The capital of France is", "A small fixed input for spectral reconstruction."]
     tokenizer.pad_token = tokenizer.eos_token

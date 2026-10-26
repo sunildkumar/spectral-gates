@@ -539,7 +539,7 @@ def test_load_construction_failure_preserves_fresh_base(monkeypatch):
 def test_pretrained_command_contract_using_only_cpu_mocks(tmp_path, monkeypatch, passes):
     """Check CLI loading options, JSON reports, failure exits, and restoration with CPU mocks."""
     from transformers import AutoModelForCausalLM, AutoTokenizer
-    from transformers.models.auto import tokenization_auto
+    from transformers.utils import hub
 
     model = TinyModel().eval()
     before = snapshot(model)
@@ -549,9 +549,9 @@ def test_pretrained_command_contract_using_only_cpu_mocks(tmp_path, monkeypatch,
         calls.append((name, kwargs))
         return model
 
-    def load_tokenizer_config(name, **kwargs):
+    def cached_config(name, filename, **kwargs):
         calls.append((name, kwargs))
-        return {"_commit_hash": qg.REVISION}
+        return f"/cache/models--Qwen/snapshots/{qg.REVISION}/{filename}"
 
     class Batch(SimpleNamespace):
         def to(self, device):
@@ -577,7 +577,7 @@ def test_pretrained_command_contract_using_only_cpu_mocks(tmp_path, monkeypatch,
 
     monkeypatch.setattr(AutoModelForCausalLM, "from_pretrained", load_model)
     monkeypatch.setattr(AutoTokenizer, "from_pretrained", load_tokenizer)
-    monkeypatch.setattr(tokenization_auto, "get_tokenizer_config", load_tokenizer_config)
+    monkeypatch.setattr(hub, "cached_file", cached_config)
     monkeypatch.setattr(model, "to", lambda device: model)
     monkeypatch.setattr(torch.cuda, "is_available", lambda: pytest.fail("unexpected CUDA query"))
     monkeypatch.setattr(torch, "use_deterministic_algorithms", lambda value: None)
@@ -611,7 +611,7 @@ def test_pretrained_command_contract_using_only_cpu_mocks(tmp_path, monkeypatch,
     assert all(
         "input_ids" in case and "attention_mask" in case for case in report["cases"].values()
     )
-    assert len(calls) == 3
+    assert len(calls) == 4
     for name, kwargs in calls:
         assert name == qg.MODEL
         assert kwargs["local_files_only"] is True

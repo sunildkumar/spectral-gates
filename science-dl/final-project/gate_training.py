@@ -1,0 +1,716 @@
+"""Train spectral gates while keeping a causal language model's backbone frozen.
+
+Hugging Face Trainer performs single-device FP32 updates using answer-token
+cross-entropy or masked output-matching losses normalized over complete
+accumulation windows. Deterministic sampling, gate diagnostics, validation
+selection and gate-only checkpoints support reproducible interruption/resume
+without serializing the frozen backbone. Model construction and answer batches
+come from qwen_gates and gate_data; see GATE_TRAINING.md for their integration.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+import os
+import platform
+import random
+import time
+from dataclasses import asdict, dataclass
+from importlib.metadata import version
+from pathlib import Path
+
+import torch
+from torch.utils.data import DataLoader, Sampler
+from transformers import Trainer, TrainerCallback, TrainingArguments, set_seed
+
+from gate_data import AnswerOnlyCollator, answer_loss, load_manifest, load_partition
+from qwen_gates import MODEL, REVISION, apply_gates, load_config, load_gates, load_pretrained
+
+
+def write_json(path, value):
+    Path(path).write_text(json.dumps(value, indent=2, allow_nan=False) + "\n")
+
+
+def file_digest(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def require_single_device():
+    """Require one explicitly exposed CUDA device; allocation is the caller's policy."""
+    value = os.environ.get("CUDA_VISIBLE_DEVICES", "").strip()
+    if not value or "," in value or not (value.isdecimal() or value.startswith(("GPU-", "MIG-"))):
+        raise ValueError("Select exactly one CUDA device with CUDA_VISIBLE_DEVICES")
+    return value
+
+
+def content_digest(value):
+    """Bind actual fitting contents, including cached recovery tensors."""
+
+    def encode(item):
+        if torch.is_tensor(item):
+            tensor = item.detach().cpu().contiguous()
+            return {
+                "dtype": str(tensor.dtype),
+                "shape": list(tensor.shape),
+                "sha256": hashlib.sha256(tensor.numpy().tobytes()).hexdigest(),
+            }
+        if isinstance(item, dict):
+            return {key: encode(val) for key, val in item.items()}
+        if isinstance(item, (tuple, list)):
+            return [encode(val) for val in item]
+        return item
+
+    data = json.dumps(encode(value), sort_keys=True, allow_nan=False).encode()
+    return hashlib.sha256(data).hexdigest()
+
+
+@dataclass(frozen=True)
+class RunConfig:
+    initialization_seed: int
+    training_seed: int
+    shuffle_seed: int
+    learning_rate: float
+    scheduler: str
+    microbatch_size: int
+    accumulation_steps: int
+    max_steps: int
+    optimizer: str = "adam"
+    warmup_steps: int = 0
+    max_grad_norm: float = 0.0
+    adam_beta1: float = 0.9
+    adam_beta2: float = 0.999
+    adam_epsilon: float = 1e-8
+    save_steps: int = 1
+    validation_steps: int = 0
+    logging_steps: int = 1
+
+    def __post_init__(self):
+        for name in (
+            "microbatch_size",
+            "accumulation_steps",
+            "max_steps",
+            "save_steps",
+            "logging_steps",
+        ):
+            if type(getattr(self, name)) is not int or getattr(self, name) < 1:
+                raise ValueError(f"{name} must be a positive integer")
+        for name in (
+            "initialization_seed",
+            "training_seed",
+            "shuffle_seed",
+            "warmup_steps",
+            "validation_steps",
+        ):
+            if type(getattr(self, name)) is not int or getattr(self, name) < 0:
+                raise ValueError(f"{name} must be a nonnegative integer")
+        if self.optimizer not in ("adam", "sgd"):
+            raise ValueError("optimizer must be adam or sgd")
+        if self.scheduler not in ("constant", "linear", "cosine"):
+            raise ValueError("scheduler must be constant, linear, or cosine")
+        if not math.isfinite(self.learning_rate) or self.learning_rate <= 0:
+            raise ValueError("learning_rate must be positive and finite")
+        if not math.isfinite(self.max_grad_norm) or self.max_grad_norm < 0:
+            raise ValueError("max_grad_norm must be nonnegative and finite")
+        if not (0 <= self.adam_beta1 < 1 and 0 <= self.adam_beta2 < 1):
+            raise ValueError("Adam betas must be in [0, 1)")
+        if not math.isfinite(self.adam_epsilon) or self.adam_epsilon <= 0:
+            raise ValueError("Adam epsilon must be positive and finite")
+
+    def arguments(self, output_dir, *, cpu=False):
+        return TrainingArguments(
+            output_dir=str(output_dir),
+            use_cpu=cpu,
+            per_device_train_batch_size=self.microbatch_size,
+            gradient_accumulation_steps=self.accumulation_steps,
+            max_steps=self.max_steps,
+            learning_rate=self.learning_rate,
+            lr_scheduler_type=self.scheduler,
+            warmup_steps=self.warmup_steps,
+            max_grad_norm=self.max_grad_norm,
+            weight_decay=0,
+            seed=self.training_seed,
+            data_seed=self.shuffle_seed,
+            save_strategy="steps",
+            save_steps=self.save_steps,
+            logging_steps=self.logging_steps,
+            report_to=[],
+            remove_unused_columns=False,
+            dataloader_num_workers=0,
+            dataloader_pin_memory=False,
+            gradient_checkpointing=False,
+            fp16=False,
+            bf16=False,
+            tf32=False,
+            full_determinism=True,
+            disable_tqdm=True,
+            # Selection is lexicographic and owned by the validation hook.
+            load_best_model_at_end=False,
+            accelerator_config={"use_seedable_sampler": False},
+        )
+
+
+class AnswerCrossEntropy:
+    """Sum answer-token NLL; divide by answer tokens across the update window."""
+
+    name = "answer_cross_entropy"
+
+    def count(self, batch):
+        return sum(batch["answer_lengths"])
+
+    def loss_sum(self, model, batch):
+        inputs = AnswerOnlyCollator.model_inputs(batch)
+        # Do not also compute the model's independently normalized built-in loss.
+        inputs.pop("labels")
+        logits = model(**inputs, use_cache=False).logits
+        return answer_loss(logits, batch)["per_example_sum"].sum()
+
+
+class LayerOutputMSE:
+    """Cached projection inputs/targets: mean over valid output scalar elements."""
+
+    name = "layer_output_mse"
+
+    def __init__(self, module_path):
+        self.module_path = module_path
+
+    def count(self, batch):
+        return int(batch["valid_mask"].sum()) * batch["target_outputs"].shape[-1]
+
+    def loss_sum(self, model, batch):
+        actual = model.get_submodule(self.module_path)(batch["layer_inputs"])
+        return masked_squared_error(actual, batch["target_outputs"], batch["valid_mask"])
+
+
+class FullModelOutputMSE:
+    """Precomputed teacher logits: mean over valid token/vocabulary elements."""
+
+    name = "full_model_output_mse"
+
+    def count(self, batch):
+        return int(batch["attention_mask"].sum()) * batch["target_logits"].shape[-1]
+
+    def loss_sum(self, model, batch):
+        actual = model(
+            input_ids=batch["input_ids"], attention_mask=batch["attention_mask"], use_cache=False
+        ).logits
+        return masked_squared_error(actual, batch["target_logits"], batch["attention_mask"])
+
+
+def masked_squared_error(actual, target, mask):
+    if actual.shape != target.shape or mask.shape != actual.shape[:-1]:
+        raise ValueError("Matching objective shapes disagree")
+    if target.requires_grad or not ((mask == 0) | (mask == 1)).all():
+        raise ValueError("Targets must be detached and masks binary")
+    # Select valid positions before reduction; padding cannot contribute NaNs.
+    return (actual[mask.bool()] - target[mask.bool()]).square().sum()
+
+
+class EpochSampler(Sampler):
+    """Independent persisted shuffle convention, without consuming training RNG."""
+
+    def __init__(self, size, seed):
+        self.size, self.seed, self.epoch = size, seed, 0
+
+    def order(self, epoch):
+        order = list(range(self.size))
+        random.Random(self.seed + epoch).shuffle(order)
+        return order
+
+    def set_epoch(self, epoch):
+        self.epoch = epoch
+
+    def __iter__(self):
+        return iter(self.order(self.epoch))
+
+    def __len__(self):
+        return self.size
+
+
+class EpochDataLoader(DataLoader):
+    def set_epoch(self, epoch):
+        self.sampler.set_epoch(epoch)
+
+
+class TrainingDiagnostics(TrainerCallback):
+    def __init__(self, trainer):
+        self.trainer = trainer
+        self.before = None
+        self.gradient_norm = None
+        self.learning_rate = None
+
+    def on_epoch_begin(self, args, state, control, **kwargs):
+        # In Transformers 5, a resumed plain loader is wrapped for skipping
+        # before set_epoch is considered. Set our owned sampler explicitly.
+        self.trainer.order_sampler.set_epoch(math.floor(state.epoch or 0))
+
+    def on_pre_optimizer_step(self, args, state, control, **kwargs):
+        self.learning_rate = self.trainer.optimizer.param_groups[0]["lr"]
+        parameters = self.trainer.handle.gate_parameters()
+        if any(p.grad is None or not torch.isfinite(p.grad).all() for _, p in parameters):
+            raise RuntimeError("Missing or nonfinite gate gradient")
+        self.before = {name: p.detach().clone() for name, p in parameters}
+        self.gradient_norm = float(
+            sum(p.grad.detach().square().sum() for _, p in parameters).sqrt()
+        )
+
+    def on_step_end(self, args, state, control, **kwargs):
+        trainer = self.trainer
+        trainer.committed_examples += len(trainer.pending_ids)
+        trainer.data_trace.extend(trainer.pending_ids)
+        trainer.pending_ids.clear()
+        record = {
+            "train/step": state.global_step,
+            "train/loss": trainer.window_sum / trainer.window_count,
+            "train/learning_rate": self.learning_rate,
+            "train/gradient_norm": self.gradient_norm,
+            "train/examples_seen": trainer.committed_examples,
+        }
+        for path, module in trainer.handle.gated_modules().items():
+            gates = module.gates.detach()
+            record.update(
+                {
+                    f"{path}/gate_mean": float(gates.mean()),
+                    f"{path}/gate_min": float(gates.min()),
+                    f"{path}/gate_max": float(gates.max()),
+                    f"{path}/gate_mass": float(gates.sum()),
+                    f"{path}/update_norm": float(
+                        (module.gate_logits.detach() - self.before[f"{path}.gate_logits"]).norm()
+                    ),
+                }
+            )
+            if module.formulation == "cutoff":
+                record[f"{path}/cutoff"] = float(module.cutoff.detach())
+        elapsed = time.perf_counter() - trainer.started
+        record.update(
+            {
+                "train/examples_per_second": trainer.session_examples / elapsed,
+                "train/input_tokens_per_second": trainer.input_tokens / elapsed,
+                "train/answer_tokens_per_second": trainer.answer_tokens / elapsed,
+            }
+        )
+        if args.device.type == "cuda":
+            record.update(
+                {
+                    "train/peak_allocated_bytes": torch.cuda.max_memory_allocated(args.device),
+                    "train/peak_reserved_bytes": torch.cuda.max_memory_reserved(args.device),
+                }
+            )
+        if state.global_step % trainer.run_config.logging_steps == 0:
+            trainer.emit(record)
+        trainer.last_record = record
+        trainer.window_sum, trainer.window_count = 0.0, 0
+        if (
+            trainer.validation_hook is not None
+            and trainer.run_config.validation_steps
+            and state.global_step % trainer.run_config.validation_steps == 0
+        ):
+            trainer.validate()
+
+    def on_train_end(self, args, state, control, **kwargs):
+        trainer = self.trainer
+        if state.global_step % trainer.run_config.logging_steps and trainer.last_record:
+            trainer.emit(trainer.last_record)
+
+
+class GateTrainer(Trainer):
+    """Trainer controls updates; small hooks own objectives and gate-only persistence.
+
+    Validation hook: callable(model, optimizer_step) -> metrics dictionary.
+    Selection requires primary_accuracy and token_mean_answer_loss. Hooks with
+    only diagnostic metrics run without selecting a checkpoint.
+    """
+
+    def __init__(
+        self,
+        *,
+        handle,
+        run_config,
+        train_dataset,
+        data_collator,
+        output_dir,
+        objective=None,
+        metadata=None,
+        validation_hook=None,
+        metric_sink=None,
+        cpu=False,
+        callbacks=None,
+    ):
+        if not cpu:
+            require_single_device()
+        if not train_dataset:
+            raise ValueError("Training data must be nonempty")
+        self.handle = handle
+        self.run_config = run_config
+        self.objective = objective or AnswerCrossEntropy()
+        self.metadata = metadata or {}
+        self.validation_hook, self.metric_sink = validation_hook, metric_sink
+        self.selection = None
+        self.selection_gates = None
+        self.committed_examples = 0
+        self.data_trace, self.pending_ids = [], []
+        self.session_examples = self.input_tokens = self.answer_tokens = 0
+        self.window_sum, self.window_count = 0.0, 0
+        self.last_record = None
+        self.started = time.perf_counter()
+        self.order_sampler = EpochSampler(len(train_dataset), run_config.shuffle_seed)
+        self.example_ids = [row["example_id"] for row in train_dataset]
+        self.data_digest = content_digest(list(train_dataset))
+        if len(set(self.example_ids)) != len(self.example_ids):
+            raise ValueError("Training example IDs must be unique")
+        self._assert_trainability()
+        # Honor the declared numerical mode even for a caller-supplied model.
+        if getattr(handle.model, "is_gradient_checkpointing", False):
+            handle.model.gradient_checkpointing_disable()
+        handle.model.config.use_cache = False
+        super().__init__(
+            model=handle.model,
+            args=run_config.arguments(output_dir, cpu=cpu),
+            train_dataset=train_dataset,
+            data_collator=data_collator,
+            callbacks=callbacks,
+        )
+        if self.args.world_size != 1 or self.args.n_gpu > 1:
+            raise ValueError("Only a single visible device is supported")
+        # compute_loss consumes an update-window denominator itself. Never pass
+        # num_items_in_batch to Qwen or let Trainer divide by accumulation again.
+        self.model_accepts_loss_kwargs = False
+        self.loss_is_scaled_for_ga = True
+        if self.accelerator.gradient_accumulation_steps != 1:
+            raise ValueError("Unexpected Accelerate loss scaling")
+        self.add_callback(TrainingDiagnostics(self))
+        Path(output_dir).mkdir(parents=True, exist_ok=True)
+        run_path = Path(output_dir) / "run.json"
+        if run_path.exists():
+            if json.loads(run_path.read_text()) != self.identity():
+                raise ValueError("Existing output directory has a different run identity")
+        else:
+            write_json(run_path, self.identity())
+        if self.args.device.type == "cuda":
+            torch.cuda.reset_peak_memory_stats(self.args.device)
+
+    def identity(self):
+        objective = {"name": self.objective.name}
+        if isinstance(self.objective, LayerOutputMSE):
+            objective["module_path"] = self.objective.module_path
+        return {
+            "version": 2,
+            "config": asdict(self.run_config),
+            "objective": objective,
+            "metadata": self.metadata,
+            "example_ids": self.example_ids,
+            "data_content_sha256": self.data_digest,
+            "targets": [
+                {key: entry[key] for key in ("module_path", "shape", "target")}
+                for entry in self.handle.manifest["targets"]
+            ],
+            "software": {
+                name: version(name) for name in ("torch", "transformers", "accelerate", "wandb")
+            }
+            | {"python": platform.python_version()},
+            "numerics": {
+                "dtype": "float32",
+                "use_cache": False,
+                "gradient_checkpointing": False,
+                "tf32": False,
+                "deterministic": True,
+            },
+        }
+
+    def _assert_trainability(self):
+        declared = {id(p) for _, p in self.handle.gate_parameters()}
+        actual = {id(p) for p in self.handle.model.parameters() if p.requires_grad}
+        if declared != actual or not declared:
+            raise ValueError("Trainable parameters must be exactly the declared gates")
+        if any(
+            t.is_floating_point() and t.dtype != torch.float32
+            for t in self.handle.model.state_dict().values()
+        ):
+            raise ValueError("Training requires FP32")
+
+    def create_optimizer(self):
+        if self.optimizer is None:
+            self._assert_trainability()
+            parameters = [p for _, p in self.handle.gate_parameters()]
+            c = self.run_config
+            if c.optimizer == "adam":
+                self.optimizer = torch.optim.Adam(
+                    parameters,
+                    lr=c.learning_rate,
+                    betas=(c.adam_beta1, c.adam_beta2),
+                    eps=c.adam_epsilon,
+                    weight_decay=0,
+                )
+            else:
+                self.optimizer = torch.optim.SGD(parameters, lr=c.learning_rate, weight_decay=0)
+        return self.optimizer
+
+    def get_train_dataloader(self):
+        # A dedicated generator prevents iterator creation from consuming the
+        # training RNG; sampler order is an explicit function of seed and epoch.
+        loader = EpochDataLoader(
+            self.train_dataset,
+            batch_size=self.run_config.microbatch_size,
+            sampler=self.order_sampler,
+            collate_fn=self.data_collator,
+            num_workers=0,
+            generator=torch.Generator().manual_seed(self.run_config.shuffle_seed),
+        )
+        # Single-device Trainer moves inputs in _prepare_inputs. Avoid wrapping
+        # in DataLoaderShard: Accelerate's skip_first_batches creates a new shard
+        # whose iteration defaults to zero and resets a resumed epoch's sampler.
+        return loader
+
+    def get_batch_samples(self, epoch_iterator, num_batches, device):
+        batches = []
+        for _ in range(num_batches):
+            try:
+                batches.append(next(epoch_iterator))
+            except StopIteration:
+                break
+        count = sum(self.objective.count(batch) for batch in batches)
+        if batches and count <= 0:
+            raise ValueError("Objective has no valid elements")
+        return batches, count
+
+    def compute_loss(self, model, inputs, return_outputs=False, num_items_in_batch=None):
+        if return_outputs:
+            raise ValueError("Use the validation hook; vocabulary logits are not collected")
+        count = self.objective.count(inputs)
+        denominator = num_items_in_batch if num_items_in_batch is not None else count
+        total = self.objective.loss_sum(model, inputs)
+        if total.ndim or not torch.isfinite(total):
+            raise RuntimeError("Objective must return a finite scalar sum")
+        self.window_sum += float(total.detach())
+        self.window_count += count
+        ids = inputs["example_ids"]
+        self.pending_ids.extend(ids)
+        self.session_examples += len(ids)
+        if "attention_mask" in inputs:
+            self.input_tokens += int(inputs["attention_mask"].sum())
+        if "answer_lengths" in inputs:
+            self.answer_tokens += sum(inputs["answer_lengths"])
+        return total / denominator
+
+    def emit(self, metrics):
+        with (Path(self.args.output_dir) / "metrics.jsonl").open("a") as stream:
+            stream.write(json.dumps(metrics, allow_nan=False) + "\n")
+        if self.metric_sink:
+            self.metric_sink(metrics)
+
+    def validate(self):
+        modes = [(module, module.training) for module in self.model.modules()]
+        try:
+            self.model.eval()
+            with torch.no_grad():
+                metrics = self.validation_hook(self.model, self.state.global_step)
+            if not isinstance(metrics, dict) or any(
+                not isinstance(v, (int, float)) or not math.isfinite(v) for v in metrics.values()
+            ):
+                raise ValueError("Validation hook must return finite scalar metrics")
+            self.emit(
+                {"validation/step": self.state.global_step}
+                | {f"validation/{key}": value for key, value in metrics.items()}
+            )
+            if {"primary_accuracy", "token_mean_answer_loss"} <= metrics.keys():
+                candidate = {
+                    "step": self.state.global_step,
+                    "primary_accuracy": metrics["primary_accuracy"],
+                    "token_mean_answer_loss": metrics["token_mean_answer_loss"],
+                }
+                key = lambda item: (
+                    -item["primary_accuracy"],
+                    item["token_mean_answer_loss"],
+                    item["step"],
+                )
+                if self.selection is None or key(candidate) < key(self.selection):
+                    self.selection = candidate
+                    self.selection_gates = self.handle.checkpoint()
+                    for envelope in self.selection_gates["targets"].values():
+                        envelope["state_dict"] = {
+                            name: tensor.cpu() for name, tensor in envelope["state_dict"].items()
+                        }
+                    self._save_selection()
+        finally:
+            for module, training in modes:
+                module.training = training
+        return metrics
+
+    def _save_selection(self):
+        """Publish the selected gate artifact independently of the current step."""
+        path = Path(self.args.output_dir) / "best"
+        path.mkdir(parents=True, exist_ok=True)
+        torch.save(self.selection_gates, path / "gates.pt")
+        write_json(path / "selection.json", self.selection)
+        write_json(path / "run.json", self.identity())
+
+    def data_position(self):
+        epoch, cursor = divmod(self.committed_examples, len(self.example_ids))
+        return {
+            "epoch": epoch,
+            "cursor": cursor,
+            "order": self.order_sampler.order(epoch),
+            "committed_examples": self.committed_examples,
+        }
+
+    def save_model(self, output_dir=None, _internal_call=False):
+        if self.pending_ids:
+            raise RuntimeError("Gate snapshots must be saved at an optimizer boundary")
+        # Trainer's checkpoint path calls this method instead of save_pretrained.
+        path = Path(output_dir or self.args.output_dir)
+        path.mkdir(parents=True, exist_ok=True)
+        torch.save(self.handle.checkpoint(), path / "gates.pt")
+        if self.selection is not None:
+            torch.save(self.selection_gates, path / "selected_gates.pt")
+        write_json(path / "run.json", self.identity())
+        write_json(
+            path / "runner.json",
+            {
+                "selection": self.selection,
+                "data_position": self.data_position(),
+                "global_step": self.state.global_step,
+            },
+        )
+
+    def _load_from_checkpoint(self, resume_from_checkpoint, model=None):
+        path = Path(resume_from_checkpoint)
+        required = (
+            "gates.pt",
+            "run.json",
+            "runner.json",
+            "optimizer.pt",
+            "scheduler.pt",
+            "rng_state.pth",
+            "trainer_state.json",
+        )
+        if any(not (path / name).is_file() for name in required):
+            raise ValueError("Incomplete training checkpoint; full resume state is required")
+        if json.loads((path / "run.json").read_text()) != self.identity():
+            raise ValueError("Resume settings, objective, data, metadata or software mismatch")
+        saved = json.loads((path / "runner.json").read_text())
+        selected = None
+        if saved["selection"] is not None:
+            if not (path / "selected_gates.pt").is_file():
+                raise ValueError("Incomplete training checkpoint; selected gates are missing")
+            selected = torch.load(path / "selected_gates.pt", weights_only=True, map_location="cpu")
+        if (
+            saved["global_step"]
+            != json.loads((path / "trainer_state.json").read_text())["global_step"]
+        ):
+            raise ValueError("Runner and Trainer checkpoint steps disagree")
+        if saved["global_step"] >= self.run_config.max_steps:
+            raise ValueError("Checkpoint has already reached the optimizer-step budget")
+        self.committed_examples = saved["data_position"]["committed_examples"]
+        if saved["data_position"] != self.data_position():
+            raise ValueError("Saved data permutation/cursor mismatch")
+        c = self.run_config
+        batches = math.ceil(len(self.example_ids) / c.microbatch_size)
+        updates = math.ceil(batches / c.accumulation_steps)
+        epochs, within = divmod(saved["global_step"], updates)
+        expected_examples = epochs * len(self.example_ids) + min(
+            within * c.accumulation_steps * c.microbatch_size, len(self.example_ids)
+        )
+        if expected_examples != self.committed_examples:
+            raise ValueError("Data position does not match Trainer's resume skip position")
+        self.handle.restore()
+        if selected is not None:
+            # Validate the selected snapshot through the same base/factor
+            # contract as the current model, without recomputing an SVD.
+            selected_handle = load_gates(self.model, selected)
+            selected_handle.restore()
+        self.handle = load_gates(
+            self.model, torch.load(path / "gates.pt", weights_only=True, map_location="cpu")
+        )
+        self.selection = saved["selection"]
+        self.selection_gates = selected
+        if self.selection is not None:
+            self._save_selection()
+        self.optimizer = self.lr_scheduler = None
+        self._assert_trainability()
+
+    def _load_best_model(self):
+        raise RuntimeError("Use load_gates on the explicit best gate artifact")
+
+    def evaluate(self, *args, **kwargs):
+        if self.validation_hook is None:
+            raise ValueError("No validation hook supplied")
+        return self.validate()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--targets", type=Path, required=True)
+    parser.add_argument("--run-config", type=Path, required=True)
+    parser.add_argument("--manifest", type=Path, required=True)
+    parser.add_argument("--dataset", type=Path, required=True)
+    parser.add_argument("--partition", choices=("fitting", "diagnostics"), required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--resume", type=Path)
+    parser.add_argument("--max-length", type=int, default=2048)
+    parser.add_argument("--allow-download", action="store_true")
+    parser.add_argument("--wandb-project", default="qwen-gate-training")
+    parser.add_argument("--wandb-mode", choices=("online", "offline", "disabled"), default="online")
+    args = parser.parse_args()
+    if os.environ.get("CUDA_VISIBLE_DEVICES") != "1":
+        parser.error("This execution requires physical GPU 1 only: CUDA_VISIBLE_DEVICES=1")
+    if args.output.exists() and not args.resume:
+        parser.error("Use a new output directory")
+    config = RunConfig(**json.loads(args.run_config.read_text()))
+    examples = load_partition(args.manifest, args.dataset, args.partition)
+    manifest = load_manifest(args.manifest)
+    if manifest["model"] != {"name": MODEL, "revision": REVISION, "tokenizer_revision": REVISION}:
+        parser.error("Dataset manifest does not match the agreed model/tokenizer revision")
+    import wandb
+
+    set_seed(config.initialization_seed)
+    model, tokenizer = load_pretrained(allow_download=args.allow_download)
+    model = model.to("cuda:0")
+    if args.resume:
+        handle = load_gates(
+            model, torch.load(args.resume / "gates.pt", weights_only=True, map_location="cpu")
+        )
+        if [entry.target for entry in handle.resolved] != load_config(args.targets):
+            raise ValueError("Requested targets disagree with the resume checkpoint")
+    else:
+        handle = apply_gates(model, load_config(args.targets))
+    collator = AnswerOnlyCollator(tokenizer, revision=REVISION, max_length=args.max_length)
+    metadata = {
+        "manifest_sha256": file_digest(args.manifest),
+        "dataset_sha256": manifest["dataset"]["sha256"],
+        "partition": args.partition,
+        "tokenization": collator.tokenization_metadata(),
+        "target_manifest": handle.manifest,
+    }
+    wandb_dir = Path(__file__).resolve().parents[2] / ".build" / "wandb"
+    wandb_dir.mkdir(parents=True, exist_ok=True)
+    run = wandb.init(
+        project=args.wandb_project,
+        group="gate-training",
+        job_type="gate-training",
+        config=asdict(config) | metadata,
+        mode=args.wandb_mode,
+        dir=str(wandb_dir),
+        settings=wandb.Settings(disable_code=True),
+    )
+    run.define_metric("train/step")
+    run.define_metric("*", step_metric="train/step")
+    try:
+        trainer = GateTrainer(
+            handle=handle,
+            run_config=config,
+            train_dataset=examples,
+            data_collator=collator,
+            output_dir=args.output,
+            metadata=metadata,
+            metric_sink=run.log,
+        )
+        trainer.train(resume_from_checkpoint=str(args.resume) if args.resume else None)
+        trainer.save_model(args.output / "final")
+    finally:
+        run.finish()
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,75 @@
+
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/310 [00:00<02:24,  2.14it/s]
+Loading weights: 100%|██████████| 310/310 [00:00<00:00, 649.71it/s]
+wandb: [wandb.login()] Loaded credentials for https://api.forge.coreweave.com from WANDB_API_KEY.
+wandb: Currently logged in as: sunildkumar (sunildkumar-nyu) to https://api.forge.coreweave.com. Use `wandb login --relogin` to force relogin
+wandb: Tracking run with wandb version 0.31.0
+wandb: Run data is saved locally in ../../.build/gate-training/ticket008-layer0-merged/wandb/wandb/run-20261025_190019-gu6rk4hx
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run ticket-008-bounded
+wandb: ⭐️ View project at https://forge.coreweave.com/wandb/sunildkumar-nyu/qwen-gate-training
+wandb: 🚀 View run at https://forge.coreweave.com/wandb/sunildkumar-nyu/qwen-gate-training/runs/gu6rk4hx
+wandb: updating run metadata
+wandb: uploading history steps 23-23, summary, console lines 28-29
+wandb:
+wandb: Run history:
+wandb:      cutoff-continuous/model.layers.0.mlp.gate_proj/cutoff ▆█▁▂
+wandb:   cutoff-continuous/model.layers.0.mlp.gate_proj/gate_mass ▆█▁▂
+wandb:    cutoff-continuous/model.layers.0.mlp.gate_proj/gate_max ▁▁▁▁
+wandb:   cutoff-continuous/model.layers.0.mlp.gate_proj/gate_mean ▆█▁▂
+wandb:    cutoff-continuous/model.layers.0.mlp.gate_proj/gate_min ▁▁▁▁
+wandb: cutoff-continuous/model.layers.0.mlp.gate_proj/update_norm █▁▂▁
+wandb:           cutoff-continuous/train/answer_tokens_per_second █▁▂▂
+wandb:                cutoff-continuous/train/examples_per_second █▁▂▂
+wandb:                      cutoff-continuous/train/examples_seen ▁▃▆█
+wandb:                      cutoff-continuous/train/gradient_norm ██▂▁
+wandb:                                                       +122 ...
+wandb:
+wandb: Run summary:
+wandb:                                          attempted_updates 20
+wandb:      cutoff-continuous/model.layers.0.mlp.gate_proj/cutoff 614.72546
+wandb:   cutoff-continuous/model.layers.0.mlp.gate_proj/gate_mass 614.22546
+wandb:    cutoff-continuous/model.layers.0.mlp.gate_proj/gate_max 1
+wandb:   cutoff-continuous/model.layers.0.mlp.gate_proj/gate_mean 0.59983
+wandb:    cutoff-continuous/model.layers.0.mlp.gate_proj/gate_min 0
+wandb: cutoff-continuous/model.layers.0.mlp.gate_proj/update_norm 2e-05
+wandb:           cutoff-continuous/train/answer_tokens_per_second 2.85965
+wandb:                cutoff-continuous/train/examples_per_second 2.85965
+wandb:                      cutoff-continuous/train/examples_seen 16
+wandb:                                                       +124 ...
+wandb:
+wandb: 🚀 View run ticket-008-bounded at: https://forge.coreweave.com/wandb/sunildkumar-nyu/qwen-gate-training/runs/gu6rk4hx
+wandb: ⭐️ View project at: https://forge.coreweave.com/wandb/sunildkumar-nyu/qwen-gate-training
+wandb: Synced 5 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ../../.build/gate-training/ticket008-layer0-merged/wandb/wandb/run-20261025_190019-gu6rk4hx/logs
+{'loss': '5.282', 'grad_norm': '0.1499', 'learning_rate': '0.001', 'epoch': '0.25'}
+{'loss': '4.551', 'grad_norm': '0.16', 'learning_rate': '0.001', 'epoch': '0.5'}
+{'loss': '6.247', 'grad_norm': '0.1008', 'learning_rate': '0.001', 'epoch': '0.75'}
+{'loss': '8.105', 'grad_norm': '0.1091', 'learning_rate': '0.001', 'epoch': '1'}
+{'train_runtime': '13.38', 'train_samples_per_second': '1.196', 'train_steps_per_second': '0.299', 'train_loss': '6.046', 'epoch': '1'}
+{'loss': '5.282', 'grad_norm': '0.1499', 'learning_rate': '0.001', 'epoch': '0.25'}
+{'loss': '4.551', 'grad_norm': '0.16', 'learning_rate': '0.001', 'epoch': '0.5'}
+{'train_runtime': '2.228', 'train_samples_per_second': '3.59', 'train_steps_per_second': '0.898', 'train_loss': '4.917', 'epoch': '0.5'}
+{'loss': '6.247', 'grad_norm': '0.1008', 'learning_rate': '0.001', 'epoch': '0.75'}
+{'loss': '8.105', 'grad_norm': '0.1091', 'learning_rate': '0.001', 'epoch': '1'}
+{'train_runtime': '2.232', 'train_samples_per_second': '3.585', 'train_steps_per_second': '0.896', 'train_loss': '7.176', 'epoch': '1'}
+{'loss': '5.282', 'grad_norm': '0.1499', 'learning_rate': '0.001', 'epoch': '0.25'}
+{'train_runtime': '0.8728', 'train_samples_per_second': '4.583', 'train_steps_per_second': '1.146', 'train_loss': '5.282', 'epoch': '0.25'}
+{'loss': '5.282', 'grad_norm': '0.1499', 'learning_rate': '0.001', 'epoch': '0.25'}
+{'train_runtime': '0.6351', 'train_samples_per_second': '6.298', 'train_steps_per_second': '1.574', 'train_loss': '5.282', 'epoch': '0.25'}
+{'loss': '5.542', 'grad_norm': '1.872', 'learning_rate': '0.001', 'epoch': '0.25'}
+{'loss': '4.699', 'grad_norm': '1.814', 'learning_rate': '0.001', 'epoch': '0.5'}
+{'loss': '6.251', 'grad_norm': '0.8508', 'learning_rate': '0.001', 'epoch': '0.75'}
+{'loss': '8.041', 'grad_norm': '0.7512', 'learning_rate': '0.001', 'epoch': '1'}
+{'train_runtime': '5.941', 'train_samples_per_second': '2.693', 'train_steps_per_second': '0.673', 'train_loss': '6.133', 'epoch': '1'}
+{'loss': '5.542', 'grad_norm': '1.872', 'learning_rate': '0.001', 'epoch': '0.25'}
+{'loss': '4.699', 'grad_norm': '1.814', 'learning_rate': '0.001', 'epoch': '0.5'}
+{'train_runtime': '2.304', 'train_samples_per_second': '3.472', 'train_steps_per_second': '0.868', 'train_loss': '5.121', 'epoch': '0.5'}
+{'loss': '6.251', 'grad_norm': '0.8508', 'learning_rate': '0.001', 'epoch': '0.75'}
+{'loss': '8.041', 'grad_norm': '0.7512', 'learning_rate': '0.001', 'epoch': '1'}
+{'train_runtime': '5.359', 'train_samples_per_second': '1.493', 'train_steps_per_second': '0.373', 'train_loss': '7.146', 'epoch': '1'}
+{'loss': '5.542', 'grad_norm': '1.872', 'learning_rate': '0.001', 'epoch': '0.25'}
+{'train_runtime': '1.484', 'train_samples_per_second': '2.695', 'train_steps_per_second': '0.674', 'train_loss': '5.542', 'epoch': '0.25'}
+{'loss': '5.542', 'grad_norm': '1.872', 'learning_rate': '0.001', 'epoch': '0.25'}
+{'train_runtime': '0.9028', 'train_samples_per_second': '4.431', 'train_steps_per_second': '1.108', 'train_loss': '5.542', 'epoch': '0.25'}

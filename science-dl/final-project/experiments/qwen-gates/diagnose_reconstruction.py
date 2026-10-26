@@ -42,8 +42,6 @@ def main():
     if not args.allow_pretrained_cuda:
         parser.error("Pass --allow-pretrained-cuda to load cached weights and run CUDA comparisons")
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-    from transformers import AutoModelForCausalLM
-
     import qwen_gates as qg
 
     torch.manual_seed(0)
@@ -65,17 +63,8 @@ def main():
     targets = [qg.GateTarget(**entry["target"]) for entry in manifest["targets"]]
     if not 1 <= len(targets) <= 2:
         raise ValueError("verification.json must select one or two projections")
-    model = (
-        AutoModelForCausalLM.from_pretrained(
-            qg.MODEL,
-            revision=qg.REVISION,
-            torch_dtype=torch.float32,
-            attn_implementation="eager",
-            local_files_only=True,
-        )
-        .to("cuda:0")
-        .eval()
-    )
+    model, _ = qg.load_pretrained()
+    model = model.to("cuda:0").eval()
     cases = {
         name: (
             torch.tensor(case["input_ids"], device="cuda:0"),
