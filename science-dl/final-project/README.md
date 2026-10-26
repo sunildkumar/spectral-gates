@@ -50,6 +50,11 @@ provide the ticket-007 shared manifest and interfaces for 008–012.
 [Gate training](GATE_TRAINING.md) documents ticket 008's Trainer objectives,
 token-weighted accumulation, gate-only checkpoint/resume and validation hook.
 
+[Shared CounterFact evaluation](GATE_EVALUATION.md) evaluates base, one fixed
+LASER matrix, and saved/in-memory gates on explicit validated partitions.
+Its validation callable returns scalar metrics to the training runner, which
+owns checkpoint selection. Final test evaluation uses a separate explicit command.
+
 ## Python environments
 
 Maintain **two environments**: `.venv` for all general work, including gate

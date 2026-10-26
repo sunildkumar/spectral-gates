@@ -1,0 +1,106 @@
+{
+  "environment": "science-dl/final-project/.build/evaluation-env",
+  "software": {
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.6",
+    "tokenizers": "0.22.2",
+    "huggingface-hub": "0.36.2",
+    "numpy": "2.5.4",
+    "python": "3.13.1",
+    "cuda_runtime": "12.6"
+  },
+  "model": {
+    "name": "Qwen/Qwen3-0.6B-Base",
+    "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+    "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
+  },
+  "numerics": {
+    "dtype": "float32",
+    "attention": "eager",
+    "tf32_matmul": false,
+    "tf32_cudnn": false,
+    "deterministic_algorithms": true,
+    "device": "cuda:0",
+    "cuda_visible_devices": "0"
+  },
+  "scoring": {
+    "primary": "matches(completion, answer): strip/lower substring",
+    "diagnostic": "matches(decoded prompt + completion, answer)",
+    "do_sample": false,
+    "max_new_tokens": 10,
+    "min_new_tokens": 1,
+    "add_special_tokens": false,
+    "generation_padding": "left, EOS",
+    "loss_padding": "right, EOS; crop to real sequence length",
+    "answer_loss": "shared answer_nll; summed CE over shifted answer tokens",
+    "generation_use_cache": true,
+    "loss_use_cache": false
+  },
+  "dataset_sha256": "d017056125178a13728594e66a801357a8db9ed7973a7425554bb4271de9fc6f",
+  "manifest_sha256": "07ea67ce53c56acd76101494c389b622a55bc0742b28a459e13f9e33cf5cdb65",
+  "evaluator_sha256": "5ec1105b927f77ed484a2479ee0f7785bc0011880c44fc67ad0d38231844eda1",
+  "evaluation_entry_sha256": "cfee23d2691e3ac1f4f7eea6639aa7ea9b5d2494237426073627aa669f5641c0",
+  "verification_source_sha256": "43babd6fff8c063fc269efb1ee18c49930d1933254ba91da08919056927d4477",
+  "inspected_ticket008_contract_commit": "b8ad81f73f7539d2efefb28aef97ff9e3ddf7a3f",
+  "gpu": {
+    "physical_index": 0,
+    "name": "NVIDIA GeForce RTX 4090",
+    "uuid": "GPU-e2e1e952-fb87-773e-ce18-ef4b1fe0acb6",
+    "driver_version": "560.35.05",
+    "total_memory_mib": 24564
+  },
+  "batch_size": 4,
+  "gate_fixture": {
+    "layer": 0,
+    "projection": "gate_proj",
+    "independent_initial_gates": 0.9,
+    "cutoff_initial_cutoff": 614.4,
+    "cutoff_temperature": 8.0
+  },
+  "laser_fixture": {
+    "layer": 26,
+    "projection": "down_proj",
+    "fraction": 0.6
+  },
+  "reconstruction_acceptance": "Previously accepted ticket-006 valid-token rule; strict all-position failures remain unmodified in verification.json",
+  "gpu_released": {
+    "memory_used_mib": 2,
+    "utilization_percent": 0,
+    "compute_processes": []
+  },
+  "artifacts_sha256": {
+    "diagnostics/base/examples.jsonl": "6b439d50e08a0a4d0418d97cba809254f46dbc7939b6fdc6f3b86c337116d600",
+    "diagnostics/base/result.json": "7261c6804d08ef37b9caed12002a033b42d137c9402608c2ed9436d18f88307c",
+    "diagnostics/base-original.jsonl": "6b439d50e08a0a4d0418d97cba809254f46dbc7939b6fdc6f3b86c337116d600",
+    "diagnostics/cutoff/examples.jsonl": "e78a60587dc96e814c73267cfa5f5333b42e908957cc640a4530582bf711154c",
+    "diagnostics/cutoff/result.json": "10a50a0ca67010ac6cde450e58ba20754ff6c8ab374fb1bb47d1c2cc99b0a98b",
+    "diagnostics/cutoff-reloaded/examples.jsonl": "e78a60587dc96e814c73267cfa5f5333b42e908957cc640a4530582bf711154c",
+    "diagnostics/cutoff-reloaded/result.json": "a18fd4e01f24ab22e2d47584b14ce37f80808b94768eeaa30743e9c2e74546ba",
+    "diagnostics/cutoff.pt": "1612cef650105edf3390c443627adc8c955eaebe0d448cc47bf0d54469a3c9b8",
+    "diagnostics/independent/examples.jsonl": "8f4c0a030755e14791084744960d95930b3d31fafc635890c19e7586f89125ad",
+    "diagnostics/independent/result.json": "caf95e65f51c8adbc567a8e7448465f010e8626c2be0627ed464f36a6fcc1c12",
+    "diagnostics/independent-reloaded/examples.jsonl": "8f4c0a030755e14791084744960d95930b3d31fafc635890c19e7586f89125ad",
+    "diagnostics/independent-reloaded/result.json": "5ea0acf30f10833b657642cf45c2bcf6c40f09a989c45c426f6bbada151b95c1",
+    "diagnostics/independent.pt": "4f11562e2d45f078ef7c4901ed9fd1c92c090309358e90ebad5b1a5a4ba2b585",
+    "diagnostics/laser/examples.jsonl": "49407b27403be95214e368bb56ab6792d33ae0198305e966c1d6963b96bc4482",
+    "diagnostics/laser/result.json": "f8e2bb0119c9adfdb0faee49ef6ff176bc22f1a6f8cc15aa1b253a259dfff0c9",
+    "diagnostics/laser-original.jsonl": "49407b27403be95214e368bb56ab6792d33ae0198305e966c1d6963b96bc4482",
+    "validation/base/examples.jsonl": "3fe94a6b135c8f3f0706b197b16a5b90031e095c8c1dd41a6d2b63c81f301299",
+    "validation/base/result.json": "847f97f271e3848637ca3b599d7b0460f41c205244055ed777c9cc9287426fc7",
+    "validation/base-original.jsonl": "3fe94a6b135c8f3f0706b197b16a5b90031e095c8c1dd41a6d2b63c81f301299",
+    "validation/cutoff/examples.jsonl": "77bcfb998c80b0efc897824484ea0c6baba12345c79c866b73fdcec3ee6ff66f",
+    "validation/cutoff/result.json": "ed00ffe14f9375cc179f1b8b033a0d43cf5851578ffc7ee4a5954ad177a0e8fc",
+    "validation/cutoff-reloaded/examples.jsonl": "77bcfb998c80b0efc897824484ea0c6baba12345c79c866b73fdcec3ee6ff66f",
+    "validation/cutoff-reloaded/result.json": "8d5b9f9f92758e1668411c347aa62b9e9614eb3910cf55ab9c6a4ce9b18ad60c",
+    "validation/cutoff.pt": "1612cef650105edf3390c443627adc8c955eaebe0d448cc47bf0d54469a3c9b8",
+    "validation/independent/examples.jsonl": "a1ae072896f1b5f8f482d8d80e1e31ae7e96ce83fd32f1f912bc4a0075340186",
+    "validation/independent/result.json": "a2a63915ba2e192354a6171549659e851e9421cab149260675723947c4ecafbc",
+    "validation/independent-reloaded/examples.jsonl": "a1ae072896f1b5f8f482d8d80e1e31ae7e96ce83fd32f1f912bc4a0075340186",
+    "validation/independent-reloaded/result.json": "dd66443345e30b04b9e69edc86b44a5008d92d1544e59517df994ea955ae5c56",
+    "validation/independent.pt": "4f11562e2d45f078ef7c4901ed9fd1c92c090309358e90ebad5b1a5a4ba2b585",
+    "validation/laser/examples.jsonl": "e4737401692c46a09a117e6f47263ac0aa5f3656819e9ab4d9b506b504e3769a",
+    "validation/laser/result.json": "06c385b728a2cf0b2033161a60479de7bce46ea29c31f428ee4e858794b14b82",
+    "validation/laser-original.jsonl": "e4737401692c46a09a117e6f47263ac0aa5f3656819e9ab4d9b506b504e3769a",
+    "verification.json": "f5ebbad1b829a280c47735279678d258670739c4d72008bad15b9458eda6d58d"
+  }
+}

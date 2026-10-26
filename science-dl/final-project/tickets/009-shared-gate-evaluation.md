@@ -1,6 +1,12 @@
 # 009: Shared evaluation for base, LASER, and learned gates
 
-**Status:** Planned. **Dependencies:** 006, 007, and the existing LASER evaluator.
+**Status:** Implemented; awaiting PR review. **Dependencies:** 006, 007, and the existing LASER evaluator.
+
+The [evaluation guide](../GATE_EVALUATION.md) documents the common API, output
+schema, standalone commands, and ticket-008 callable. The
+[verification record](../experiments/gate-evaluation/README.md) reports CPU
+fixtures, exact original-evaluator and saved-gate parity on 24 diagnostic plus
+24 validation examples, preserved padding-only numerical failures, and GPU release.
 
 ## Goal
 

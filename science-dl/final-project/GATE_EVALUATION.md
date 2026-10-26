@@ -1,0 +1,180 @@
+# Shared CounterFact evaluation
+
+`gate_evaluation.py` evaluates base Qwen, one fixed LASER matrix, and saved or
+in-memory spectral gates on the exact IDs of a validated ticket-007 partition.
+It calls the existing vendored LASER `evaluate` function, rather than copying its
+scoring implementation. It does not train gates, choose a matrix/rank, or run a
+search.
+
+## Protocol and outputs
+
+Raw prompts, leading answer spaces, and boundary-tokenization fallback are
+unchanged. Generation is greedy with `max_new_tokens=10`, `min_new_tokens=1`,
+left EOS padding, attention masks, and caching. Primary accuracy applies the
+original stripped, lowercased substring match to the completion only.
+Prompt-plus-completion accuracy is diagnostic. Answer CE comes from a separate
+teacher-forced, uncached pass with right padding and per-example cropping:
+
+- Token mean: sum of answer NLL / sum of answer-token counts.
+- Example mean: mean of each example's answer NLL / its answer-token count.
+
+The causal shift includes the final prompt position predicting the first answer
+token. Prompt and padding predictions do not enter answer loss. The scorer
+releases vocabulary logits each batch; returned objects contain JSON data only.
+
+Every new output directory contains `examples.jsonl` with the original evaluator
+rows (stable example/fact IDs, raw prompt/answer, completion, correctness,
+summed/mean NLL, answer-token count, generated-token count, boundary mode), and
+`result.json` with `schema_version`, `metadata`, and `metrics`. The Python return
+also includes `rows`. All methods have the same outer schema and metric keys;
+intervention-specific metadata identifies base, LASER, or learned gates.
+
+Metadata binds the dataset and manifest digests, ordered evaluated IDs and their
+digest, original scorer and entry-point source hashes, immutable model/tokenizer
+revision, tokenization/scoring settings, batch size, precision, eager attention,
+TF32/determinism settings, device, CUDA runtime, and package versions. LASER
+records its matrix, retained rank, and SVD checks. Learned evaluation records
+the checkpoint path/digest when supplied, target/factor manifest, gate-state
+digests, and gate/cutoff summaries. In-memory validation has no checkpoint file
+yet; its gate-state hashes identify the evaluated parameters.
+
+Only FP32/eager, a single device, the agreed immutable
+`Qwen/Qwen3-0.6B-Base@da87bfb608c14b7cf20ba1ce41287e8de496c0cd`,
+and disabled CUDA TF32 are accepted. The maintained loader verifies resolved
+immutable configuration paths before marking provenance. Externally loaded
+tokenizers must retain the matching commit marker or resolved immutable
+vocabulary paths; a caller-supplied revision string alone is insufficient.
+All module training modes, including mixed child modes, are restored on success
+or failure. Temporary LASER edits and checkpoint installations are also restored;
+gate parameters, gradients, and caller-owned handles are not updated.
+
+## Commands
+
+Run from `science-dl/final-project`. Use the locked LASER runtime in a private
+environment; do not synchronize CPU groups into it:
+
+```sh
+export UV_PROJECT_ENVIRONMENT="$PWD/.build/evaluation-env"
+uv sync --locked --no-default-groups --group laser --group dev
+export CUDA_VISIBLE_DEVICES=0
+export CUBLAS_WORKSPACE_CONFIG=:4096:8
+export HF_HOME="/path/to/immutable/model/cache"
+
+uv run --locked --no-default-groups --group laser python gate_evaluation.py evaluate \
+  --manifest experiments/gates/data/counterfact-split-v1.json \
+  --dataset /path/to/counterfact.json --partition diagnostics \
+  --method base --batch-size 4 --output /tmp/evaluation-base
+
+uv run --locked --no-default-groups --group laser python gate_evaluation.py evaluate \
+  --manifest experiments/gates/data/counterfact-split-v1.json \
+  --dataset /path/to/counterfact.json --partition diagnostics \
+  --method laser --layer 26 --projection down_proj --fraction 0.6 \
+  --batch-size 4 --output /tmp/evaluation-laser
+
+uv run --locked --no-default-groups --group laser python gate_evaluation.py evaluate \
+  --manifest experiments/gates/data/counterfact-split-v1.json \
+  --dataset /path/to/counterfact.json --partition validation --limit 24 \
+  --method learned --checkpoint /path/to/checkpoint-or-gates.pt \
+  --batch-size 4 --output /tmp/evaluation-learned
+```
+
+Model downloads require `--allow-download`; otherwise loading uses the local
+immutable cache only. Dataset download is separate. `--limit N` evaluates exactly
+the first N IDs in the named partition, records them, and rejects limits beyond
+the available examples. Match partitions, limits, batch sizes, token limits,
+and numerical settings across methods. `max_length` defaults to 2048 for the
+complete prompt plus answer; overlong examples raise instead of truncating.
+Generation must also fit the model context.
+
+Final test scoring requires the separate `test` command with `--partition test`.
+The ordinary `evaluate` command rejects test before loading a model; neither
+validation nor checkpoint selection invokes it. Final test evaluation remains
+an owner-directed decision after configurations are fixed. No test evaluation
+is authorized by the examples above.
+
+## Training callable and checkpoint ownership
+
+Ticket 008's inspected interface is
+`validation_hook(model, optimizer_step) -> dict[str, finite scalar]`.
+Its saved `gates.pt` is exactly the ticket-006 handle checkpoint; passing either
+that file or its containing directory to the evaluator works. No import of the
+training runner is required.
+
+```python
+from gate_evaluation import ValidationEvaluator
+
+trainer.validation_hook = ValidationEvaluator(
+    tokenizer,
+    handle=lambda: trainer.handle,
+    manifest_path=manifest_path,
+    dataset_path=dataset_path,
+    output_dir=run_dir / "validation",
+    batch_size=4,
+    max_length=2048,
+)
+```
+
+The lambda retrieves the current handle after the runner replaces it during
+resume. Each call writes `validation/step-N/` and returns scalar metrics including
+`primary_accuracy`, `token_mean_answer_loss`, example-mean loss, and counts.
+Use a fresh evaluation directory if intentionally rescoring an already recorded
+step; outputs are never silently overwritten. The hook accepts validation only;
+its settings cannot override the method or partition.
+
+The runner alone owns the selected checkpoint, saves it, and resumes selection
+state. Its rule maximizes primary accuracy, then minimizes token-mean answer CE,
+then selects the earliest optimizer step. `checkpoint_selection_key(metrics,
+step)` exposes the same stateless tuple for independent consumers/tests; the
+evaluator holds no best-checkpoint state and does not duplicate the runner.
+Do not pass a single composite metric to Trainer's ordinary best-model selector,
+which cannot represent the lexicographic rule.
+
+## Comparison limits
+
+The historical LASER search accessed the entire calibration partition, including
+the subsequently defined gate validation subset. Its layer-26 `down_proj`,
+60%-retained-rank candidate is the recorded loss-motivated reference, rather
+than the sweep's accuracy-selected winner. These evaluations use a fixed
+caller-specified intervention and do not make its selection validation-independent.
+The 24 diagnostic fitting examples are a machinery check, not a generalization
+estimate. No gate fitting or task improvement is demonstrated here.
+
+Saved calibration predictions are not reused by this entry point: every
+evaluation invokes the original scorer on validated IDs. Historical selection
+access cannot be undone by resubsetting predictions.
+
+## Verification
+
+CPU fixtures require no model/dataset downloads:
+
+```sh
+UV_PROJECT_ENVIRONMENT="$PWD/.build/evaluation-env" \
+uv run --locked --no-default-groups --group laser --group dev pytest -q
+UV_PROJECT_ENVIRONMENT="$PWD/.build/evaluation-env" \
+uv run --locked --no-default-groups --group laser --group dev ruff check \
+  gate_evaluation.py tests/test_gate_evaluation.py experiments/gate-evaluation/verify.py
+```
+
+The bounded model check uses 24 saved diagnostic fitting examples and the first
+24 validation examples, identical across base, fixed layer-26 LASER, independent
+layer-0 gates, and cutoff layer-0 gates. Both gate checkpoints are reloaded and
+rescored. No optimization occurs. Exact row/NLL and aggregate parity with the
+original evaluator is required for base and fixed LASER; timing is excluded.
+All-open reconstruction uses the unchanged ticket-006 tolerances and preserves
+both all-position and valid-position diagnostics. A valid-token failure stops
+the check and requires review.
+
+```sh
+timeout 1800s env CUDA_VISIBLE_DEVICES=0 CUBLAS_WORKSPACE_CONFIG=:4096:8 \
+  UV_PROJECT_ENVIRONMENT="$PWD/.build/evaluation-env" \
+  uv run --locked --no-default-groups --group laser \
+  python experiments/gate-evaluation/verify.py \
+  --dataset /path/to/counterfact.json \
+  --manifest experiments/gates/data/counterfact-split-v1.json \
+  --output /tmp/gate-evaluation-verification
+```
+
+The [verification record](experiments/gate-evaluation/README.md) records the
+actual environment, commands, outcomes, numerical checks, and remaining limits.
+Check that GPU 0 is idle before execution; GPU 1 belongs to ticket 008.
+Keep regenerable checkpoints, raw predictions, and large artifacts outside Git.
