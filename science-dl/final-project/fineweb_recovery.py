@@ -346,17 +346,19 @@ class CacheCollator:
 
 
 @torch.no_grad()
-def measure(model, descriptors, objective, collator):
+def measure(model, descriptors, objective, collator, *, batch_size=1):
     """Stream valid-position MSE and teacher-normalized MSE without retaining logits."""
+    if not isinstance(batch_size, int) or batch_size < 1:
+        raise ValueError("Measurement batch size must be a positive integer")
     device = next(model.parameters()).device
     modes = {module: module.training for module in model.modules()}
     error, energy, count = 0.0, 0.0, 0
     model.eval()
     try:
-        for row in descriptors:
+        for start in range(0, len(descriptors), batch_size):
             batch = {
                 key: value.to(device) if torch.is_tensor(value) else value
-                for key, value in collator([row]).items()
+                for key, value in collator(descriptors[start : start + batch_size]).items()
             }
             error += float(objective.loss_sum(model, batch))
             target_key, mask_key = (

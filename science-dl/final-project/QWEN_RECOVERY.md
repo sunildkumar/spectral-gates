@@ -207,6 +207,13 @@ window in RAM; full-vocabulary targets are not persisted to disk. Small-model
 tests compare its targets and gradients with the original cache for both
 objectives and both gate families.
 
+Current expanded-stage evaluation batches up to eight documents, while training
+remains microbatch 1 with accumulation 8. CPU tests compare batched and individual
+reductions on unequal-length inputs. Full-logit target payload per evaluation
+batch is at most 311,164,928 bytes; model, reduction temporaries and allocator
+overhead are additional. Reports record evaluation batch size and GPU peaks.
+Earlier recorded stages used one-document evaluation and retain that provenance.
+
 Frozen backbone/factors/bias hashes must match before and after each run, with
 an additional original-backbone check across constructions. Hashing uses small
 CPU slices rather than another full backbone snapshot. Checkpoints use 006/008's
@@ -326,6 +333,7 @@ monitor this adaptive procedure; they are not a new untouched test set.
 `report.json` preserves preflight results, floors, initial/final errors, numerical
 failures, software and budget usage. Per-run `metrics.jsonl`, `recovery.json`,
 `run.json` and final gate checkpoints preserve trajectories and reproduction
-metadata. An existing output directory cannot reset the budget; retries need
-explicit accounting against the cumulative cap. An outer timeout may leave
+metadata. Original capped attempts retain cumulative accounting; expanded stages
+record actual time without a GPU wall-time cap. An existing output directory
+cannot overwrite an earlier attempt. An outer timeout may leave
 `status: started`; treat that as incomplete, never as success.

@@ -332,6 +332,8 @@ def train_stage(data_dir, original_run, previous_run, output, steps=400, previou
         "manifest": manifest,
         "tokens_sha256": payload["rows_sha256"],
         "maximum_updates_per_case": steps,
+        "evaluation_batch_size": 8,
+        "evaluation_target_bytes_max": 8 * 64 * 151936 * 4,
         "gpu_seconds_limit": None,
         "optimizer": "fresh Adam; new dataset starts a new stage, not exact resume",
         "original_report_sha256": digest((original_run / "report.json").read_bytes()),
@@ -424,7 +426,7 @@ def train_stage(data_dir, original_run, previous_run, output, steps=400, previou
                     if previous_parts is not None:
                         prior_before = frozen_digest(model)
                         prior_final = {
-                            part: measure(model, rows, objective, collator)
+                            part: measure(model, rows, objective, collator, batch_size=8)
                             for part, rows in previous_parts.items()
                         }
                         prior_after = frozen_digest(model)
@@ -468,7 +470,13 @@ def train_stage(data_dir, original_run, previous_run, output, steps=400, previou
                         parameters = parameter_recovery(
                             current_model.get_submodule(MODULE_PATH), known
                         )
-                        values = measure(current_model, subset, current_objective, current_collator)
+                        values = measure(
+                            current_model,
+                            subset,
+                            current_objective,
+                            current_collator,
+                            batch_size=8,
+                        )
                         return {
                             **{
                                 f"parameters/{name}": value
@@ -503,12 +511,18 @@ def train_stage(data_dir, original_run, previous_run, output, steps=400, previou
                     result = {
                         "initial_parameters": initial,
                         "final_parameters": parameter_recovery(module, teacher),
-                        "fitting": measure(model, parts["fitting"], objective, collator),
-                        "check": measure(model, parts["check"], objective, collator),
-                        "original_fitting": measure(model, curve_rows, objective, collator),
+                        "fitting": measure(
+                            model, parts["fitting"], objective, collator, batch_size=8
+                        ),
+                        "check": measure(model, parts["check"], objective, collator, batch_size=8),
+                        "original_fitting": measure(
+                            model, curve_rows, objective, collator, batch_size=8
+                        ),
                         "steps": trainer.state.global_step,
                         "frozen_sha256_before": before,
                         "frozen_sha256_after": after,
+                        "peak_allocated_bytes": torch.cuda.max_memory_allocated(0),
+                        "peak_reserved_bytes": torch.cuda.max_memory_reserved(0),
                     }
                     result["behavioral_recovery"] = behavioral_recovery(key, result)
                     report["recoveries"][key] = result

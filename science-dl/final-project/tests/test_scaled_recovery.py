@@ -9,7 +9,7 @@ import pytest
 import torch
 from test_gate_training import make_handle
 
-from fineweb_recovery import CacheCollator, cache_teacher, make_manifest
+from fineweb_recovery import CacheCollator, cache_teacher, make_manifest, measure
 from gate_training import FullModelOutputMSE, LayerOutputMSE
 from qwen_recovery import MODULE_PATH
 from scaled_recovery import OnlineTeacherCollator, behavioral_recovery, expanded_manifest
@@ -112,6 +112,13 @@ def test_online_teacher_matches_cached_targets_gradients_and_restores_student(
         objective.loss_sum(model, batch).backward()
         gradients.append(original_parameter.grad.detach().clone())
     torch.testing.assert_close(*gradients, rtol=1e-5, atol=1e-6)
+    single = measure(model, rows, objective, OnlineTeacherCollator(model, objective_name))
+    batched = measure(
+        model, rows, objective, OnlineTeacherCollator(model, objective_name), batch_size=2
+    )
+    assert single["elements"] == batched["elements"]
+    for field in ("mse", "nmse"):
+        assert batched[field] == pytest.approx(single[field], rel=1e-5, abs=1e-10)
 
 
 def test_online_teacher_failure_restores_parameter_object_and_mode(monkeypatch):
