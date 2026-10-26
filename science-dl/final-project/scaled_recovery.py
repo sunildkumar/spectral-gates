@@ -304,6 +304,16 @@ def train_stage(data_dir, original_run, previous_run, output, steps=400, previou
     """Fit unresolved cases on expanded data with explicit fresh optimizer state."""
     if os.environ.get("CUDA_VISIBLE_DEVICES") != "1":
         raise ValueError("Expose physical GPU 1 only")
+    previous = json.loads((previous_run / "report.json").read_text())
+    if (
+        previous.get("status") != "completed"
+        or not isinstance(previous.get("recoveries"), dict)
+        or not previous["recoveries"]
+    ):
+        raise ValueError(
+            "Previous stage must be completed and contain recovery results; "
+            "incomplete predecessors can omit unresolved cases"
+        )
     manifest, payload = load_scaled_rows(data_dir)
     original_report = json.loads((original_run / "report.json").read_text())
     if (
@@ -355,7 +365,6 @@ def train_stage(data_dir, original_run, previous_run, output, steps=400, previou
         "previous_stage_assessment": {},
     }
     write_json(output / "report.json", report)
-    previous = json.loads((previous_run / "report.json").read_text())
     previous_parts = None
     if previous_data_dir is not None:
         _, previous_payload = load_scaled_rows(previous_data_dir)

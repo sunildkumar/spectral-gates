@@ -198,6 +198,12 @@ also included projection-matching cases to measure gate identification.
 Subsequent stages escalate only cases outside the behavioral bounds; a gate
 discrepancy alone is not a reason for more fitting data.
 
+The predecessor report must have status `completed` and a nonempty `recoveries`
+mapping. Interrupted, failed, started or budget-limited predecessors are rejected
+before loading data or creating output: their absent cases must not silently
+disappear from subsequent recovery checks. A completed run that failed the
+behavioral bound remains a valid predecessor.
+
 Expanded stages have no GPU wall-time cap. A scalar cutoff already within one
 component is not retrained. `OnlineTeacherCollator` temporarily substitutes
 frozen known gates, runs a detached teacher forward and restores the original
@@ -309,13 +315,14 @@ CUDA_VISIBLE_DEVICES='' uv run --no-sync --with pyarrow==19.0.1 \
   --output /tmp/nyu-ticket010-fineweb-10x --fitting 320
 ```
 
-With the same CUDA/cache settings as the original run, execute a new stage:
+With the same CUDA/cache settings as the original run, execute a new stage from
+the completed original run (or substitute a completed continuation):
 
 ```sh
 uv run --locked python scaled_recovery.py train \
   --data-dir /tmp/nyu-ticket010-fineweb-10x \
   --original-run /tmp/nyu-ticket010-recovery-calibrated \
-  --previous-run /tmp/nyu-ticket010-recovery-extended \
+  --previous-run /tmp/nyu-ticket010-recovery-calibrated \
   --output /tmp/nyu-ticket010-recovery-10x --steps 400
 ```
 

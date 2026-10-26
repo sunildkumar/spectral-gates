@@ -5,6 +5,8 @@ Small CPU Qwen fixtures compare online teacher targets and gradients with the
 existing per-document cache, including restoration after a failed teacher pass.
 """
 
+import json
+
 import pytest
 import torch
 from test_gate_training import make_handle
@@ -12,7 +14,62 @@ from test_gate_training import make_handle
 from fineweb_recovery import CacheCollator, cache_teacher, make_manifest, measure
 from gate_training import FullModelOutputMSE, LayerOutputMSE
 from qwen_recovery import MODULE_PATH
-from scaled_recovery import OnlineTeacherCollator, behavioral_recovery, expanded_manifest
+from scaled_recovery import (
+    OnlineTeacherCollator,
+    behavioral_recovery,
+    expanded_manifest,
+    train_stage,
+)
+
+
+@pytest.mark.parametrize(
+    ("status", "recoveries"),
+    [
+        ("started", {}),
+        ("interrupted", {}),
+        ("failed", {}),
+        ("budget_limited", {"independent-full-0.2": {}}),
+        ("interrupted", {"independent-full-0.2": {}}),
+        ("completed", {}),
+    ],
+)
+def test_stage_rejects_incomplete_predecessor_before_creating_output(
+    tmp_path, monkeypatch, status, recoveries
+):
+    previous = tmp_path / "previous"
+    previous.mkdir()
+    (previous / "report.json").write_text(json.dumps({"status": status, "recoveries": recoveries}))
+    output = tmp_path / "next"
+    monkeypatch.setenv("CUDA_VISIBLE_DEVICES", "1")
+
+    def unexpected(*args, **kwargs):
+        pytest.fail("Incomplete predecessor must be rejected before data or model loading")
+
+    monkeypatch.setattr("scaled_recovery.load_scaled_rows", unexpected)
+    monkeypatch.setattr("scaled_recovery.load_pretrained", unexpected)
+    with pytest.raises(ValueError, match="Previous stage must be completed"):
+        train_stage(tmp_path / "data", tmp_path / "original", previous, output)
+    assert not output.exists()
+
+
+def test_completed_predecessor_with_failed_recovery_can_continue(tmp_path, monkeypatch):
+    (tmp_path / "report.json").write_text(
+        json.dumps(
+            {
+                "status": "completed",
+                "passed": False,
+                "recoveries": {"independent-full-0.2": {"passed": False}},
+            }
+        )
+    )
+    monkeypatch.setenv("CUDA_VISIBLE_DEVICES", "1")
+
+    def reached_data_loading(*args, **kwargs):
+        raise RuntimeError("predecessor accepted")
+
+    monkeypatch.setattr("scaled_recovery.load_scaled_rows", reached_data_loading)
+    with pytest.raises(RuntimeError, match="predecessor accepted"):
+        train_stage(tmp_path / "data", tmp_path / "original", tmp_path, tmp_path / "next")
 
 
 def test_behavioral_recovery_accepts_different_gates_without_initial_loss_ratio():
