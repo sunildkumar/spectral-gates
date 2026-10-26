@@ -4,9 +4,9 @@
 execution has occurred for ticket 011.** The full ticket remains incomplete.
 The initial settings below require review against controlled recovery before use.
 
-`task_learning.py` writes the concrete proposal, ticket-008-compatible run JSONs
-and a ticket-006-compatible independent target JSON. The cutoff target stays
-unresolved until recovery evidence is reviewed. Its CLI has no training operation.
+`task_learning.py` writes the concrete provisional proposal, ticket-008-compatible
+run JSONs and ticket-006-compatible targets for both families. Its CLI has no
+training operation.
 `measure_fidelity(handle, batches)` supplies the numerical preflight for a future
 execution entry point.
 It receives answer-only batches from 007 and does not load weights or data.
@@ -43,10 +43,10 @@ full fitting/validation partition evaluation is included.
 | Setting | Proposed value |
 | --- | --- |
 | Independent initialization | Every gate 0.9; logit approximately 2.197; derivative 0.09 |
-| Cutoff initialization | Pending 010 review; must be interior and off the known LASER 0.6 fraction |
-| Cutoff temperature | Pending 010 review; explicit positive fixed temperature in component positions |
+| Cutoff initialization | `0.9*(rank+1) = 922.5`, interior and off the known LASER 0.6 fraction |
+| Cutoff temperature | 32 component positions, fixed |
 | Initialization / training / shuffle seeds | 11 / 13 / 17 |
-| Optimizer | Adam, lr 0.001, betas 0.9/0.999, epsilon 1e-8 |
+| Optimizer | Adam; independent lr 0.001, cutoff lr 0.01; betas 0.9/0.999, epsilon 1e-8 |
 | Scheduler / warmup / clipping | Constant / 0 / disabled |
 | Weight decay / gate regularization | 0 / none |
 | Optimizer steps | 200 per formulation, 400 total |
@@ -57,12 +57,16 @@ full fitting/validation partition evaluation is included.
 | Runtime | FP32, eager attention, TF32 off, deterministic algorithms, no KV cache or gradient checkpointing |
 | Proposed outer wall cap | 3600 seconds total including target preflight and comparisons |
 
-The primary cutoff run must start off the known LASER 0.6 fraction so that it
-tests discovery rather than starting at the reference intervention. Choose its
-interior nonsaturated scalar parameter and explicit temperature after reviewing
-010. Temperature is in component positions, not retained-rank fraction. Distant
-component gates may still be effectively zero/one. Different initialization
-shapes do not establish a matched-perturbation comparison.
+The orchestrator declared this provisional configuration after 009's GPU release;
+it still requires review against successful 010 evidence before execution.
+The primary cutoff run starts off the known LASER 0.6 fraction so that it tests
+discovery rather than starting at the reference intervention. Its scalar logit
+is approximately 2.197. The larger cutoff learning rate lets that single logit
+move through a meaningful rank range within 200 steps; this is one declared
+configuration per family, not a learning-rate sweep. Temperature is in component
+positions, not retained-rank fraction. Distant component gates may still be
+effectively zero/one. Different initialization shapes do not establish a
+matched-perturbation comparison.
 
 The budget entails 800 training-example presentations per formulation,
 18 learned-state evaluations plus two reference evaluations, or 480 evaluated
@@ -70,7 +74,7 @@ example presentations. Fidelity forward passes are additional and bounded to the
 same 24 examples. Use microbatch 1 in fidelity and evaluation to bound temporary
 vocabulary-logit storage. Review actual throughput before accepting the time cap.
 
-One learning rate is proposed. If loss stalls, inspect masks, the numerical
+One learning rate per family is proposed. If loss stalls, inspect masks, the numerical
 floor, gate gradients/updates, saturation and 010 evidence. Report the bounded
 negative result; propose any changed initialization, temperature or learning
 rate for review before another run. Do not silently retry or expand the budget.
@@ -85,8 +89,14 @@ It now incorporates the final published dependency
 `b8ad81f73f7539d2efefb28aef97ff9e3ddf7a3f` via merge commit `f9fd967`.
 008 rebased its branch onto merged 006/007; add/add conflicts were resolved
 using its exact final source, tests and reports. CI retains both modules'
-coverage. The 011 PR includes the unmerged 008 dependency and targets `main`;
-review/merge 008 first.
+coverage.
+
+009 PR #69 is incorporated at
+`f62500704cd2aee07f4ce5f0c8add802dabfe21b` via merge commit `331f77a`.
+Its ancestry includes current main
+`cbd85e82378d2c96dc281ac0f829eaf9c0c8a866`; reviewed 008 remains an ancestor.
+The 011 PR targets `main` and includes both unmerged dependencies. Review 008/009
+before this preparation PR; no merge is authorized by the coordination request.
 
 008's [passing verification](../verification-ticket008/README.md) reports
 20 optimizer updates on its approved layer-0 `gate_proj` infrastructure fixture,
@@ -97,10 +107,15 @@ evidence; this preparation changes neither that target nor its tolerances.
 The reusable runner now accepts an explicitly selected single visible CUDA
 device. Its CLI and own verification retain their physical-GPU-1 restriction.
 
+009's [standalone parity evidence](../../gate-evaluation/README.md) used
+Transformers 4.57.6/PyTorch 2.8.0+cu126. It does not establish compatibility or
+numerical parity with 008's Transformers 5.20.2 training runtime. GPU 0 has been
+explicitly released by 009; that is not a training handoff to 011.
+
 Current blockers:
 
-- 009 has no published shared-evaluator implementation in this branch yet.
-  Its real-model parity evidence and exact callable/loader schema must be reviewed.
+- The orchestrator is reviewing 009 integration; task scoring must use its shared
+  evaluator under the training runtime, not assume legacy-runtime parity.
 - 010 must demonstrate successful controlled recovery for both formulations and
   receive the orchestrator's review.
 - The orchestrator must approve the final configuration and explicitly hand off
@@ -131,6 +146,19 @@ not an independently validated model. Evaluate base and LASER once through 009 o
 the identical IDs, tokenizer revision and runtime. Use 009's common metadata,
 10-token greedy generation and primary completion-only scoring.
 
+`ValidationEvaluator` intentionally scores the validation partition only. The
+011 fitting hook must call shared `evaluate_partition` with
+`partition="diagnostics"`, `method="learned"` and the current `trainer.handle`.
+This reuses the same scorer and result schema without overriding the validation
+hook's partition guard. It must not score the held-out validation subset as a
+side effect of this diagnostic. Keep the resume-safe current-handle lookup.
+
+Report base, LASER, each family's initial state and each final state explicitly.
+For loss, positive reductions are `initial - final`, `base - final`, and
+`LASER - final`; for accuracy, gains are `final - initial`, `final - base`, and
+`final - LASER`. Report the initial state's difference from base as well.
+An initial-state advantage exists before optimization and is not a learned gain.
+
 Record finite gradients, update norms, gate/cutoff trajectories, frozen-state
 digests, ordered IDs, tokenization metadata, factor provenance, software/runtime,
 dependency commits and checkpoints. Compare final loss reduction with the
@@ -142,6 +170,47 @@ Publish only intentional small aggregate reports/curves and reproducible command
 Task fitting does not require zero CE, exact LASER gate-pattern recovery or perfect
 accuracy. A different gate pattern may have useful behavior. A positive result on
 these repeated examples does not establish generalization.
+
+## Combined CPU integration and compatibility
+
+`tests/test_task_learning_integration.py` exercises 008's real shared loader,
+gate installation and Trainer, plus 009's `ValidationEvaluator`, on a random
+small Qwen model and synthetic CounterFact fixtures. Only Hugging Face acquisition
+is replaced with CPU fixtures; immutable-path checks remain active. The fixture
+tokenizer represents the metadata returned by acquisition rather than manually
+stamping the object after loading. Both formulations exercise uninterrupted
+training, interruption/resume, validation selection and 009 reload of the actual
+008 `gates.pt` checkpoint envelope. The evaluator uses
+`handle=lambda: trainer.handle` and demonstrably follows the replacement handle
+on resume. These synthetic validation checks are unrelated to real task scores.
+
+Two tokenizer metadata shapes are tested:
+
+- Retained immutable vocabulary paths: 009 accepts the loader output, and
+  uninterrupted/resumed gate parameters, evaluation scores and checkpoint rows
+  agree exactly.
+- No `_commit_hash` and no immutable paths: the current shared loader's model
+  provenance adaptation succeeds, but 009 correctly rejects the tokenizer before
+  creating an evaluation output. The test expects the rejection; it does not
+  bypass or weaken identity checks.
+
+The cached pinned tokenizer was also loaded directly, CPU/cache-only, under
+Transformers 5.20.2. It lacks `_commit_hash` but retains `vocab_file` and
+`merges_file` paths whose extracted snapshot commits both equal the pinned
+revision. 009's existing immutable-path fallback therefore accepts its identity.
+No pretrained model was loaded for this metadata check, and no identity check
+was bypassed. Combined-runtime tokenizer identity is not a current blocker.
+The [metadata-check record](tokenizer-metadata.json) stores extracted commits,
+software versions and the identity-check result without local cache paths.
+
+Optional upstream hardening: after the shared `qwen_gates.load_pretrained`
+verifies both immutable cached configuration paths and loads the tokenizer using
+that same revision, preserve `tokenizer.init_kwargs["_commit_hash"] = REVISION`
+there. 009's own loader already performs this adaptation. A supplied revision
+string on an arbitrary tokenizer is not equivalent evidence. No shared-loader
+source change is required for the observed cached tokenizer, so 011 makes none.
+If a future tokenizer drops both path and commit metadata, preserve provenance
+in that verified loader rather than relaxing 009's rejection.
 
 ## Target-specific numerical preflight
 
@@ -162,11 +231,13 @@ before training. CPU fixtures do not establish pretrained layer-26 fidelity.
 
 ## Reproduce preparation
 
-CPU validation against the final pinned 008 dependency passed **199 tests and
-11 subtests**, including six new task-preparation cases. Ruff lint and formatting
-passed for the combined maintained modules, diagnostic scripts and tests.
-The proposal CLI produced the expected manifest-bound run JSONs and independent
-target JSON; the cutoff target was correctly withheld. Validation used
+The previous 008-only preparation passed **199 tests and 11 subtests**.
+After integrating 009 and updating the provisional settings, the focused
+preparation/integration suite passed **9 tests**, including both complete combined
+resume paths and the expected missing-provenance rejection. The full combined
+suite passed **219 tests and 11 subtests**. Combined lint and formatting passed.
+The proposal CLI emits both families' target/run files with the declared settings.
+Validation used
 PyTorch **2.14.1+cpu**, Transformers **5.20.2**, Accelerate **1.11.0** and
 Python **3.13.1**, with CUDA hidden and Hugging Face offline.
 
@@ -182,18 +253,17 @@ UV_CACHE_DIR=/tmp/nyu-ticket011-uv-cache UV_LINK_MODE=symlink \
   uv sync --locked --no-default-groups --group cpu --group dev
 CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 \
   uv run --locked --no-default-groups --group cpu --group dev \
-  python task_learning.py --output .build/task-learning/proposal-v1
+  python task_learning.py --output .build/task-learning/proposal-v2
 CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 \
   uv run --locked --no-default-groups --group cpu --group dev pytest -q
 uv run --locked --no-default-groups --group cpu --group dev \
-  ruff check task_learning.py tests/test_task_learning.py
+  ruff check task_learning.py tests/test_task_learning.py tests/test_task_learning_integration.py
 uv run --locked --no-default-groups --group cpu --group dev \
-  ruff format --check task_learning.py tests/test_task_learning.py
+  ruff format --check task_learning.py tests/test_task_learning.py tests/test_task_learning_integration.py
 ```
 
-The proposal directory must be new. The generated `independent-targets.json` and
-`*-run.json` use the existing runner contracts. No cutoff-target JSON is emitted
-while its initialization is pending review. These files are not training
+The proposal directory must be new. The generated `*-targets.json` and
+`*-run.json` use the existing runner contracts. These files are not training
 authorization; no runnable GPU command is published until the dependency and
 handoff gates are satisfied. The eventual execution command must switch this
 isolated environment to the locked CUDA group only while it is otherwise unused.

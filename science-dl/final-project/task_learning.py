@@ -13,7 +13,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from pathlib import Path
 
 MANIFEST_SHA256 = "07ea67ce53c56acd76101494c389b622a55bc0742b28a459e13f9e33cf5cdb65"
@@ -57,6 +57,7 @@ def build_proposal(manifest_path=MANIFEST):
     # the loaded matrix before constructing gates in a future execution command.
     rank = 1024
     independent = GateTarget(26, "down_proj", "independent", initial_gates=0.9)
+    cutoff = GateTarget(26, "down_proj", "cutoff", initial_cutoff=0.9 * (rank + 1), temperature=32)
     return {
         "schema_version": 1,
         "status": "proposal_only",
@@ -88,15 +89,25 @@ def build_proposal(manifest_path=MANIFEST):
             },
             {
                 "formulation": "cutoff",
-                "targets": None,
-                "initialization_status": "pending_010_review",
+                "targets": [asdict(cutoff)],
+                "initialization_status": "provisional",
                 "initialization_constraint": "interior cutoff off the known LASER 0.6 fraction",
-                "run": asdict(config),
+                "run": asdict(replace(config, learning_rate=0.01)),
             },
         ],
         "evaluation_steps": list(range(0, config.max_steps + 1, 25)),
         "evaluation_partition": "diagnostics",
         "checkpoint_report": "initial_and_final; periodic fitting diagnostics",
+        "comparison_report": {
+            "states": ["base", "laser", "initial", "final"],
+            "loss_reductions": ["initial_minus_final", "base_minus_final", "laser_minus_final"],
+            "accuracy_gains": ["final_minus_initial", "final_minus_base", "final_minus_laser"],
+            "initial_base_comparison": [
+                "base_loss_minus_initial_loss",
+                "initial_acc_minus_base_acc",
+            ],
+            "initial_advantage_is_learning": False,
+        },
         "runtime": {
             "dtype": "float32",
             "tf32": False,
@@ -116,7 +127,7 @@ def build_proposal(manifest_path=MANIFEST):
             "learning_rate_trials_per_formulation": 1,
         },
         "execution_blockers": [
-            "009 published evaluator API and real-model parity evidence",
+            "009 integration review and diagnostic-partition hook wiring",
             "010 reviewed successful recovery for both formulations",
             "orchestrator approval of settings and explicit GPU-0 handoff",
             "layer-26 fidelity on these exact tokens under the recorded runtime",

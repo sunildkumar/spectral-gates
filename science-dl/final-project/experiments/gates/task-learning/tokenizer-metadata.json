@@ -1,0 +1,17 @@
+{
+  "tokenizer_loaded_cache_only": true,
+  "pretrained_model_loaded": false,
+  "identity_validation_passed": true,
+  "model_identity_for_check": "random CPU fixture; metadata validation only",
+  "tokenizer_name": "Qwen/Qwen3-0.6B-Base",
+  "tokenizer_commit_marker": null,
+  "retained_path_revisions": {
+    "vocab_file": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+    "merges_file": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
+  },
+  "software": {
+    "transformers": "5.20.2",
+    "tokenizers": "0.23.3",
+    "huggingface-hub": "2.3.0"
+  }
+}

@@ -28,6 +28,7 @@ def test_proposal_writes_runner_and_target_contracts_without_model_loading(tmp_p
         config = RunConfig(**json.loads((output / f"{formulation}-run.json").read_text()))
         assert config.max_steps == 200
         assert config.microbatch_size * config.accumulation_steps == 4
+        assert config.learning_rate == (0.001 if formulation == "independent" else 0.01)
     target = qg.load_config(output / "independent-targets.json")
     assert len(target) == 1
     assert (target[0].layer, target[0].projection, target[0].formulation) == (
@@ -35,9 +36,11 @@ def test_proposal_writes_runner_and_target_contracts_without_model_loading(tmp_p
         "down_proj",
         "independent",
     )
-    assert plan["runs"][1]["targets"] is None
-    assert plan["runs"][1]["initialization_status"] == "pending_010_review"
-    assert not (output / "cutoff-targets.json").exists()
+    cutoff = qg.load_config(output / "cutoff-targets.json")[0]
+    assert cutoff.initial_cutoff == 0.9 * (1024 + 1)
+    assert cutoff.temperature == 32
+    assert plan["runs"][1]["initialization_status"] == "provisional"
+    assert not plan["comparison_report"]["initial_advantage_is_learning"]
     with pytest.raises(FileExistsError):
         main(["--output", str(output)])
 
