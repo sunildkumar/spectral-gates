@@ -116,7 +116,6 @@ def build_proposal(manifest_path=MANIFEST):
             "learning_rate_trials_per_formulation": 1,
         },
         "execution_blockers": [
-            "008 successful runner integration and explicit physical-GPU-0 support",
             "009 published evaluator API and real-model parity evidence",
             "010 reviewed successful recovery for both formulations",
             "orchestrator approval of settings and explicit GPU-0 handoff",

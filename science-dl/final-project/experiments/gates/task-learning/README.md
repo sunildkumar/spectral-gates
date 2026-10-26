@@ -7,8 +7,8 @@ The initial settings below require review against controlled recovery before use
 `task_learning.py` writes the concrete proposal, ticket-008-compatible run JSONs
 and a ticket-006-compatible independent target JSON. The cutoff target stays
 unresolved until recovery evidence is reviewed. Its CLI has no training operation.
-`measure_fidelity(handle,
-batches)` supplies the numerical preflight for a future execution entry point.
+`measure_fidelity(handle, batches)` supplies the numerical preflight for a future
+execution entry point.
 It receives answer-only batches from 007 and does not load weights or data.
 
 ## Research configuration
@@ -79,17 +79,26 @@ rate for review before another run. Do not silently retry or expand the budget.
 
 Preparation started from `origin/main` at
 `f35a4ef20a025a6f6e566a611e5d0b2e6f4aee54` (006/007 already merged).
-The feature branch incorporates ticket 008 PR #64 at
+The feature branch initially incorporated ticket 008 PR #64 at
 `8c09f5aea7b22338b84612f217fec556b527336d` via merge commit `8fc2e39`.
-That commit is an in-progress dependency, not successful GPU validation.
-Its preserved layer-27 `gate_proj` numerical failure remains evidence; this
-preparation changes neither that target nor its tolerances.
+It now incorporates the final published dependency
+`b8ad81f73f7539d2efefb28aef97ff9e3ddf7a3f` via merge commit `f9fd967`.
+008 rebased its branch onto merged 006/007; add/add conflicts were resolved
+using its exact final source, tests and reports. CI retains both modules'
+coverage. The 011 PR includes the unmerged 008 dependency and targets `main`;
+review/merge 008 first.
+
+008's [passing verification](../verification-ticket008/README.md) reports
+20 optimizer updates on its approved layer-0 `gate_proj` infrastructure fixture,
+including both formulations, frozen-state checks and exact reload/resume.
+It establishes runner readiness on that fixture, not successful recovery or
+layer-26 fidelity. The preserved layer-27 `gate_proj` numerical failure remains
+evidence; this preparation changes neither that target nor its tolerances.
+The reusable runner now accepts an explicitly selected single visible CUDA
+device. Its CLI and own verification retain their physical-GPU-1 restriction.
 
 Current blockers:
 
-- 008 still needs successful integration evidence. Its current `GateTrainer`
-  constructor and CLI require `CUDA_VISIBLE_DEVICES=1`. GPU 0 needs a published,
-  explicitly configured device interface from 008; 011 does not bypass the guard.
 - 009 has no published shared-evaluator implementation in this branch yet.
   Its real-model parity evidence and exact callable/loader schema must be reviewed.
 - 010 must demonstrate successful controlled recovery for both formulations and
@@ -106,10 +115,11 @@ The PR targets `main` and must remain unmerged pending owner approval.
 
 ## Planned integration
 
-Use 008's `load_pretrained`, `RunConfig`, `GateTrainer`, `AnswerCrossEntropy`,
-metrics, gate-only checkpoint and resume contracts. Use 006's `apply_gates`
-and `factor_artifacts` to reuse original factors. Do not introduce an optimizer,
-checkpoint format, tokenization implementation or scoring implementation here.
+Use 008's `RunConfig`, `GateTrainer`, `AnswerCrossEntropy`, metrics, gate-only
+checkpoint and resume contracts. Use 006's `load_pretrained`, `apply_gates` and
+`factor_artifacts` to reuse the pinned model and original factors. Do not introduce
+an optimizer, checkpoint format, tokenization implementation or scoring
+implementation here.
 
 For each formulation, the future entry point will construct a fresh frozen model
 with original factors, attach 009's evaluator to 008's `(model, optimizer_step)`
@@ -148,10 +158,21 @@ comparison, not a reason to relax the factorized/source threshold.
 The helper restores modules, gate values and module modes after success/failure.
 The future caller must enforce exact proposal IDs, one selected layer-26 matrix,
 FP32/no-TF32/eager runtime, record runtime metadata and reject any failed report
-before training. CPU fixtures do
-not establish pretrained layer-26 fidelity.
+before training. CPU fixtures do not establish pretrained layer-26 fidelity.
 
 ## Reproduce preparation
+
+CPU validation against the final pinned 008 dependency passed **199 tests and
+11 subtests**, including six new task-preparation cases. Ruff lint and formatting
+passed for the combined maintained modules, diagnostic scripts and tests.
+The proposal CLI produced the expected manifest-bound run JSONs and independent
+target JSON; the cutoff target was correctly withheld. Validation used
+PyTorch **2.14.1+cpu**, Transformers **5.20.2**, Accelerate **1.11.0** and
+Python **3.13.1**, with CUDA hidden and Hugging Face offline.
+
+Ticket-011 GPU status: **unrun**. There is no layer-26 pretrained fidelity result,
+task-training result, generation score, task curve or task checkpoint yet.
+008's linked GPU evidence belongs to that dependency's infrastructure fixture.
 
 From `science-dl/final-project`, use this worktree's `.venv` with the locked CPU
 and dev groups. This does not access a GPU or load pretrained weights:
