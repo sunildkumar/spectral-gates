@@ -78,8 +78,8 @@ the detail to the file; a clear short paragraph is usually enough.
 - Do not use docstrings as handoff notes or execution diaries. Phrases such as
   "after verification," "the primary command," "authorized GPU," and
   "tolerances remain unchanged" depend on missing conversational context.
-  Put temporary execution status, approvals, run chronology, and comparisons
-  with previous runs in the relevant run report, ticket, or PR description.
+  Keep temporary execution status and approvals in task discussion. Retain a
+  method change in a report only when it is needed to interpret the result.
 - Include enduring assumptions or limitations when they explain the code.
   State the actual constraint or link to its maintained definition; do not
   imply the reader already knows a previous setting or result.
@@ -89,6 +89,19 @@ the detail to the file; a clear short paragraph is usually enough.
 
 Before finishing, check that the opening docstring lets someone explain the
 file's purpose and behavior without reconstructing the agent's work session.
+
+## Verification and experiment reports
+
+Write for future researchers and maintainers. State the question, expected
+behavior and its rationale, method, measured result, and limits of the conclusion.
+For example, explain why all-open full-rank spectral gates should reproduce the
+base model before reporting whether the comparison passed.
+
+Preserve reproducible settings, acceptance criteria and links to raw evidence,
+including failures. Keep API contracts and usage in the maintained guide, results
+in the report, and a short problem/change/validation summary in the PR. Link
+between them instead of repeating the same narrative. Omit agent handoffs,
+permission history, obsolete blockers and intermediate test-count diaries.
 
 ## Proposal authorship
 
