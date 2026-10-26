@@ -1,0 +1,203 @@
+{
+  "criteria_revision": "post-experiment learnability assessment, protocol version 3",
+  "protocol_version": 3,
+  "historical_verdicts_modified": false,
+  "partial_training_curves_used_for_acceptance": false,
+  "source_sha256": {
+    "calibrated/report.json": "6befa3962fe90b06f80274b142a4003f63b9855d6624a4f84bcfd042247ced3c",
+    "extended/report.json": "8eefedfc5859de2a6eeb96715febd3319e91e62530c8caa0dab6708be54496ff",
+    "scaled-10x/full-fitting-assessment.json": "b9a6da2eafcad4afae5c5c7bce7bf37242b8e436a09fc3d9c53598b9f692b2d3",
+    "scaled-100x/report.json": "3a491323647a2a097ef071aa8bc6049e5c107da12cfe433ff08f55597e7f187d"
+  },
+  "assessment_code_sha256": {
+    "assess_results.py": "8494559a5d0e3322d8d1fc4cba1850c3303a06568b90680868c5e1d08ec58885",
+    "qwen_recovery.py": "386978c25448b8f552b0f146d7665b39857d6a867b515bd8eb8b0702f36ef75d"
+  },
+  "cases": {
+    "independent-layer-0.2": {
+      "source_report": "scaled-10x/full-fitting-assessment.json",
+      "final": {
+        "fitting": {
+          "mse": 4.277143571031668e-10,
+          "nmse": 5.331996823100166e-10,
+          "elements": 62914560
+        },
+        "check": {
+          "mse": 4.280575431151827e-10,
+          "nmse": 5.334473040895777e-10,
+          "elements": 1572864
+        }
+      },
+      "frozen_sha256_before": "51c66a293d6c5a8b67f227576b6eb4f3164fee0e8dc8cec4816dab43247a5d04",
+      "frozen_sha256_after": "51c66a293d6c5a8b67f227576b6eb4f3164fee0e8dc8cec4816dab43247a5d04"
+    },
+    "independent-layer-0.8": {
+      "source_report": "scaled-10x/full-fitting-assessment.json",
+      "final": {
+        "fitting": {
+          "mse": 4.2771126848584195e-10,
+          "nmse": 5.331958319604806e-10,
+          "elements": 62914560
+        },
+        "check": {
+          "mse": 4.2804795818973673e-10,
+          "nmse": 5.334353593108411e-10,
+          "elements": 1572864
+        }
+      },
+      "frozen_sha256_before": "51c66a293d6c5a8b67f227576b6eb4f3164fee0e8dc8cec4816dab43247a5d04",
+      "frozen_sha256_after": "51c66a293d6c5a8b67f227576b6eb4f3164fee0e8dc8cec4816dab43247a5d04"
+    },
+    "independent-full-0.2": {
+      "source_report": "scaled-100x/report.json",
+      "final": {
+        "fitting": {
+          "mse": 0.14158712599799153,
+          "nmse": 0.006263866395691735,
+          "elements": 31111326976
+        },
+        "check": {
+          "mse": 0.0991862163688319,
+          "nmse": 0.004343556148301522,
+          "elements": 77791232
+        }
+      },
+      "frozen_sha256_before": "51c66a293d6c5a8b67f227576b6eb4f3164fee0e8dc8cec4816dab43247a5d04",
+      "frozen_sha256_after": "51c66a293d6c5a8b67f227576b6eb4f3164fee0e8dc8cec4816dab43247a5d04"
+    },
+    "independent-full-0.8": {
+      "source_report": "scaled-10x/full-fitting-assessment.json",
+      "final": {
+        "fitting": {
+          "mse": 0.009084872611450768,
+          "nmse": 0.00040763017787003193,
+          "elements": 3111649280
+        },
+        "check": {
+          "mse": 0.00839857168326181,
+          "nmse": 0.00036778968900406814,
+          "elements": 77791232
+        }
+      },
+      "frozen_sha256_before": "51c66a293d6c5a8b67f227576b6eb4f3164fee0e8dc8cec4816dab43247a5d04",
+      "frozen_sha256_after": "51c66a293d6c5a8b67f227576b6eb4f3164fee0e8dc8cec4816dab43247a5d04"
+    },
+    "cutoff-layer-0.3": {
+      "source_report": "calibrated/report.json",
+      "final": {
+        "fitting": {
+          "mse": 3.527410821197197e-14,
+          "nmse": 4.580216732753218e-14,
+          "elements": 6291456
+        },
+        "check": {
+          "mse": 3.452079670747428e-14,
+          "nmse": 4.47237811759898e-14,
+          "elements": 1572864
+        }
+      },
+      "frozen_sha256_before": "d9b168bc425134912a86fc5ebe602ca6e45021acce2676a79729dacfc7df9ca4",
+      "frozen_sha256_after": "d9b168bc425134912a86fc5ebe602ca6e45021acce2676a79729dacfc7df9ca4"
+    },
+    "cutoff-layer-0.85": {
+      "source_report": "calibrated/report.json",
+      "final": {
+        "fitting": {
+          "mse": 0.0,
+          "nmse": 0.0,
+          "elements": 6291456
+        },
+        "check": {
+          "mse": 0.0,
+          "nmse": 0.0,
+          "elements": 1572864
+        }
+      },
+      "frozen_sha256_before": "d9b168bc425134912a86fc5ebe602ca6e45021acce2676a79729dacfc7df9ca4",
+      "frozen_sha256_after": "d9b168bc425134912a86fc5ebe602ca6e45021acce2676a79729dacfc7df9ca4"
+    },
+    "cutoff-full-0.3": {
+      "source_report": "extended/report.json",
+      "final": {
+        "fitting": {
+          "mse": 1.4156575808643048e-10,
+          "nmse": 6.351012587562812e-12,
+          "elements": 311164928
+        },
+        "check": {
+          "mse": 1.4618628127729636e-10,
+          "nmse": 6.376893281612686e-12,
+          "elements": 77791232
+        }
+      },
+      "frozen_sha256_before": "d9b168bc425134912a86fc5ebe602ca6e45021acce2676a79729dacfc7df9ca4",
+      "frozen_sha256_after": "d9b168bc425134912a86fc5ebe602ca6e45021acce2676a79729dacfc7df9ca4"
+    },
+    "cutoff-full-0.85": {
+      "source_report": "calibrated/report.json",
+      "final": {
+        "fitting": {
+          "mse": 1.3750613771128706e-05,
+          "nmse": 6.168887330355337e-07,
+          "elements": 311164928
+        },
+        "check": {
+          "mse": 1.5160347991752444e-05,
+          "nmse": 6.61320066498818e-07,
+          "elements": 77791232
+        }
+      },
+      "frozen_sha256_before": "d9b168bc425134912a86fc5ebe602ca6e45021acce2676a79729dacfc7df9ca4",
+      "frozen_sha256_after": "d9b168bc425134912a86fc5ebe602ca6e45021acce2676a79729dacfc7df9ca4"
+    }
+  },
+  "learnability": {
+    "scope": "at least one passing initialization per gate family and objective",
+    "initial_error_ratio_required": false,
+    "parameter_identification_required": false,
+    "groups": {
+      "independent-layer": {
+        "nmse_threshold": 0.0001,
+        "passing_cases": [
+          "independent-layer-0.2",
+          "independent-layer-0.8"
+        ],
+        "failed_cases": [],
+        "passed": true
+      },
+      "independent-full": {
+        "nmse_threshold": 0.001,
+        "passing_cases": [
+          "independent-full-0.8"
+        ],
+        "failed_cases": [
+          "independent-full-0.2"
+        ],
+        "passed": true
+      },
+      "cutoff-layer": {
+        "nmse_threshold": 0.0001,
+        "passing_cases": [
+          "cutoff-layer-0.3",
+          "cutoff-layer-0.85"
+        ],
+        "failed_cases": [],
+        "passed": true
+      },
+      "cutoff-full": {
+        "nmse_threshold": 0.001,
+        "passing_cases": [
+          "cutoff-full-0.3",
+          "cutoff-full-0.85"
+        ],
+        "failed_cases": [],
+        "passed": true
+      }
+    },
+    "passed": true,
+    "all_evaluated_cases_passed": false
+  },
+  "reconstruction_passed": true,
+  "frozen_state_unchanged": true,
+  "passed": true
+}

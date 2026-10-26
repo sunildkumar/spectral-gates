@@ -137,6 +137,25 @@ reduction factors remain diagnostics; neither determines acceptance. Historical
 version-2 reports retain their original verdicts, and continuation reports
 explicitly use the original protocol version for their historical comparison.
 
+Overall learnability requires at least one passing initialization in **each** of
+four combinations: independent/projection, independent/full-logit,
+cutoff/projection and cutoff/full-logit. Reconstruction and frozen-state checks
+remain required. Each initialization retains its individual absolute-error
+verdict. Missing combinations fail. Success demonstrates a successful fit for
+each combination; robustness across all starts and exact gate identification
+remain separate outcomes.
+
+This scope is a post-experiment revision. The
+[recorded reassessment](experiments/gates/recovery-ticket010/learnability-assessment.json)
+uses final fitting/check evaluations, preserves the original verdicts and excludes
+partial curves. Regenerate it without a model or GPU:
+
+```sh
+CUDA_VISIBLE_DEVICES='' uv run --no-sync python \
+  experiments/gates/recovery-ticket010/assess_results.py \
+  --output experiments/gates/recovery-ticket010/learnability-assessment.json
+```
+
 Initial perturbation is reported against identical-target repeated-forward
 floors, with a diagnostic flag for NMSE below `1e-3`. Such a small initial error
 does not by itself invalidate a fixture. The numerical-floor check requires

@@ -1,0 +1,105 @@
+{
+  "status": "started",
+  "parameter_criteria": {
+    "cutoff_absolute_error_max": 1.0,
+    "independent_gate_max_abs_error_max": 0.01,
+    "selection": "final budgeted state, no check-data selection or loss-ratio requirement"
+  },
+  "behavioral_criteria": {
+    "layer_nmse_max": 0.0001,
+    "full_nmse_max": 0.001,
+    "numerically_near_zero_nmse_max": 1e-08,
+    "initial_error_ratio_required": false,
+    "gate_coordinate_identification_required": false
+  },
+  "tokens_sha256": "00c4f49490ba26d3b736eb0df274826edbe84a454c2883e622ceb35138f58c29",
+  "maximum_updates_per_case": 4000,
+  "checkpoint_interval_updates": 1000,
+  "evaluation_batch_size": 8,
+  "evaluation_target_bytes_max": 311164928,
+  "gpu_seconds_limit": null,
+  "optimizer": "fresh Adam; new dataset starts a new stage, not exact resume",
+  "original_report_sha256": "6befa3962fe90b06f80274b142a4003f63b9855d6624a4f84bcfd042247ced3c",
+  "previous_report_sha256": "3a491323647a2a097ef071aa8bc6049e5c107da12cfe433ff08f55597e7f187d",
+  "source_sha256": {
+    "scaled_recovery.py": "ae30298cc02851c73330a80edca9eee9282d26f9794def6c961a1fa70723e299",
+    "continue_qwen_recovery.py": "a464c8f03aa09374a3813a05b6ef7332ace5e0c636c93fb1206b1b8ca8bb997d",
+    "qwen_recovery.py": "4fdfaf6b979baf334c830d9dd6df8968c4696bd735a32c864650089eba8f51a5",
+    "fineweb_recovery.py": "5165cc54ebebfcaea9cbd9b56d41869a83f3a55f3478f41056c66b3359f7e138",
+    "gate_training.py": "e7dcc4bce49f7dcb5858f30094fe00122ff2ae17494002c35d6cf44c58012dc7",
+    "qwen_gates.py": "02a63465ef14f92f91c5592883c4a03b6bc276fcec481be216b50a40d1771218",
+    "spectral_gating.py": "0ce10e3157830efefb9c0548344a73de84c72f024333541fa630ddfeb3488c1c"
+  },
+  "recoveries": {},
+  "previous_stage_assessment": {
+    "independent-full-0.2": {
+      "final": {
+        "fitting": {
+          "mse": 0.1415870870084741,
+          "nmse": 0.006263864930548556,
+          "elements": 31111326976
+        },
+        "check": {
+          "mse": 0.0991863967394166,
+          "nmse": 0.0043435637411079085,
+          "elements": 77791232
+        }
+      },
+      "behavioral_recovery": {
+        "partitions": {
+          "fitting": {
+            "nmse": 0.006263864930548556,
+            "threshold": 0.001,
+            "passed": false,
+            "numerically_near_zero": false
+          },
+          "check": {
+            "nmse": 0.0043435637411079085,
+            "threshold": 0.001,
+            "passed": false,
+            "numerically_near_zero": false
+          }
+        },
+        "passed": false,
+        "numerically_near_zero": false
+      },
+      "parameters": {
+        "gate_max_abs_error": 0.48663732409477234,
+        "gate_mean_abs_error": 0.1125861182808876,
+        "spectrum_weighted_matrix_relative_error": 0.25688543915748596,
+        "gate_min": 0.013362671248614788,
+        "gate_max": 0.9057885408401489,
+        "gate_mean": 0.422390341758728,
+        "weak_components": 0,
+        "strong_component_gate_mean_abs_error": 0.1125861182808876,
+        "gate_rmse": 0.14380650222301483,
+        "target_gate": 0.5,
+        "tolerance": 0.01,
+        "passed": false
+      },
+      "checkpoint_sha256": "36cfbb7dfa425ef678ce4e0c6d020b1951c05e1f4c042c22e0d38a32b87f74db",
+      "frozen_sha256_before": "51c66a293d6c5a8b67f227576b6eb4f3164fee0e8dc8cec4816dab43247a5d04",
+      "frozen_sha256_after": "51c66a293d6c5a8b67f227576b6eb4f3164fee0e8dc8cec4816dab43247a5d04"
+    }
+  },
+  "previous_data_tokens_sha256": "bde66ffd37867d476dabaee0bea4708ddbe06df4983b0e0861b21e86ab625a87",
+  "artifact_kind": "partial_report_snapshot",
+  "raw_report_sha256": "be03ab851ab97120b51f6d11a824c80eac067fef00bd79065efddabe683a014d",
+  "raw_report_path": "/tmp/nyu-ticket010-recovery-1000x/report.json",
+  "manifest_sha256": "ee794850bd129a782d8f230acd99af38b1c103060e36a8b8e9332ed0ea274599",
+  "partition_sizes": {
+    "fitting": 32000,
+    "check": 8
+  },
+  "source": {
+    "dataset": "HuggingFaceFW/fineweb",
+    "revision": "9bb295ddab0e05d785b879661af7260fed5140fc",
+    "shard": "sample/10BT/000_00000.parquet",
+    "selection": "first distinct nonempty text/id pairs in shard prefix; no replacement",
+    "rows_inspected": 32010,
+    "body_bytes_transferred": 69767082,
+    "transfer_cap_bytes": 1073741824,
+    "row_cap": 64016
+  },
+  "complete_final_evaluation": false
+}

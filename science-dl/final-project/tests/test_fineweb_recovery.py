@@ -255,6 +255,23 @@ def test_absolute_acceptance_ignores_initial_error_and_preserves_legacy_verdict(
         assert not recovery.acceptance(initial, final, "layer")["check"]["passed"]
 
 
+def test_learnability_requires_each_family_and_objective_but_not_every_start():
+    passing = {"final": {part: {"nmse": 1e-6} for part in ("fitting", "check")}}
+    cases = {
+        f"{family}-{objective}-0.2": passing
+        for family in ("independent", "cutoff")
+        for objective in ("layer", "full")
+    }
+    cases["independent-full-0.8"] = {"final": {"fitting": {"nmse": 0.01}, "check": {"nmse": 0.02}}}
+    result = recovery.assess_learnability(cases)
+    assert result["passed"]
+    assert not result["all_evaluated_cases_passed"]
+    assert result["groups"]["independent-full"]["failed_cases"] == ["independent-full-0.8"]
+    del cases["cutoff-full-0.2"]
+    assert not recovery.assess_learnability(cases)["passed"]
+    assert not recovery.assess_learnability({})["passed"]
+
+
 def test_saved_checkpoint_adapter_restores_model_and_reuses_factors(tmp_path, monkeypatch):
     handle = make_handle()
     path = tmp_path / "gates.pt"

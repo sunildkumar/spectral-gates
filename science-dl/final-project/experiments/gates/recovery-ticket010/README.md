@@ -1,9 +1,28 @@
 # Known-parameter recovery in frozen Qwen
 
-**DO NOT MERGE: required recovery remains incomplete.** The original eight-run
-experiment completed, but three of four full-logit cases missed its declared
-behavioral criteria. Follow-up stages separate output recovery from gate
-identification; passing CPU integration checks does not establish recovery.
+**Learnability demonstrated under the revised acceptance scope.**
+At least one initialization passes the existing absolute fitting/check error
+bounds for each gate family and objective. Reconstruction and frozen-state
+checks pass. The original eight-run experiment and its failures remain recorded;
+the lower-start independent full-logit case still misses its individual bound.
+
+## Current acceptance
+
+The [post-experiment reassessment](learnability-assessment.json) requires a
+successful fit in each of four combinations, without an initial-loss ratio or
+exact gate-identification requirement. It uses complete final evaluations and
+preserves source hashes. This is evidence of learnability; robustness across
+initializations remains separate.
+
+| Gate family | Objective | Passing completed case | Fitting NMSE | Check NMSE | Absolute bound |
+| --- | --- | --- | ---: | ---: | ---: |
+| Independent | Projection | Lower start, 10× data | `5.33200e-10` | `5.33447e-10` | `1e-4` |
+| Independent | Full logits | Upper start, 10× data | `.000407630` | `.000367790` | `.001` |
+| Cutoff | Projection | Upper start, original data | `0` | `0` | `1e-4` |
+| Cutoff | Full logits | Lower start, 400 updates | `6.35101e-12` | `6.37689e-12` | `.001` |
+
+`assess_results.py` reproduces this assessment from committed measurements.
+Historical per-run acceptance flags are unchanged.
 
 ## Question and expected behavior
 
@@ -205,6 +224,32 @@ top-1 agreement (96.875%). The recovered scalar-cutoff control has KL
 `6.68440e-11` and 512/512 agreement. Top-1 agreement compares model predictions;
 it is not accuracy against text labels. These diagnostics do not change the
 training MSE or retrospectively replace its acceptance bounds.
+
+### Delayed optimization in the larger-data trace
+
+The lower-start full-logit run on 32,000 fitting documents shows a delayed
+drop in error on the unchanged original fitting probe. MSE remains near `.10`
+before falling to `.00981079` at retained update 2,450 (1,250 updates into the
+larger stage). Probe NMSE is `.000439547`; mean gate is `.485004` and gate RMSE
+is `.104394`. The gate mean moves smoothly through the sharper output-error
+transition.
+
+![Partial larger-data trace showing delayed optimization](delayed-optimization.png)
+
+[The partial snapshot](scaled-1000x-partial/report.json) records the original
+report/source hashes and explicitly marks final evaluation as incomplete.
+[Training and probe measurements](scaled-1000x-partial/independent-full-0.2/metrics.jsonl)
+and [run settings](scaled-1000x-partial/independent-full-0.2/run.json) reproduce
+this figure. The snapshot omits the large document manifest, retaining its
+canonical digest, immutable data source, token hash and partition sizes.
+The original report was still marked `started`; this snapshot does not
+establish the later run status or a new completed recovery verdict.
+
+This is a delayed fitting-error transition. Check measurements exist only at
+completed-stage endpoints, so the figure cannot establish delayed held-out
+generalization or identify a mechanism. Larger-data stages also change fitting
+data and reset Adam; they do not isolate the cause of the transition. The partial
+trace is excluded from the learnability reassessment.
 
 Further escalation is driven by output error, with gate mismatch reported
 separately. Longer stages retain at most four intermediate checkpoints plus

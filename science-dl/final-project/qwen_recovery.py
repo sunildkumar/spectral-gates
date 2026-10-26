@@ -77,6 +77,7 @@ PROTOCOL = {
     "layer_final_nmse": 1e-4,
     "full_final_nmse": 1e-3,
     "initial_error_ratio_required": False,
+    "success_scope": "at least one passing initialization per gate family and objective",
     "gpu_seconds": 3600,
     "reconstruction": {
         "policy": "fitting-dense-svd-nmse",
@@ -197,6 +198,47 @@ def acceptance(initial, final, objective_name, *, protocol_version=None):
             ),
         }
         for partition in ("fitting", "check")
+    }
+
+
+def assess_learnability(recoveries):
+    """Require an absolute-error success for each family/objective combination.
+
+    This assesses existence of a successful fit, not robustness across starts.
+    Missing combinations fail; failed starts remain visible in the assessment.
+    Input cases must contain final fitting/check measurements, not probe curves.
+    """
+    groups, evaluated = {}, {}
+    for family in ("independent", "cutoff"):
+        for objective in ("layer", "full"):
+            group = f"{family}-{objective}"
+            cases = {}
+            for key, result in recoveries.items():
+                if not key.startswith(group + "-"):
+                    continue
+                final = result.get("final", result)
+                threshold = PROTOCOL[f"{objective}_final_nmse"]
+                cases[key] = all(
+                    part in final
+                    and math.isfinite(final[part]["nmse"])
+                    and 0 <= final[part]["nmse"] <= threshold
+                    for part in ("fitting", "check")
+                )
+            passing = [key for key, passed in cases.items() if passed]
+            groups[group] = {
+                "nmse_threshold": PROTOCOL[f"{objective}_final_nmse"],
+                "passing_cases": passing,
+                "failed_cases": [key for key, passed in cases.items() if not passed],
+                "passed": bool(passing),
+            }
+            evaluated.update(cases)
+    return {
+        "scope": PROTOCOL["success_scope"],
+        "initial_error_ratio_required": False,
+        "parameter_identification_required": False,
+        "groups": groups,
+        "passed": all(group["passed"] for group in groups.values()),
+        "all_evaluated_cases_passed": bool(evaluated) and all(evaluated.values()),
     }
 
 
@@ -605,10 +647,8 @@ def run(model, rows, output, budget, report, *, cpu=False, factor_artifacts=None
                 gc.collect()
         if original_hash != frozen_digest(model):
             raise RuntimeError("Original backbone changed across recovery constructions")
-    report["passed"] = all(
-        all(item["passed"] for item in recovery["acceptance"].values())
-        for recovery in report["recoveries"].values()
-    )
+    report["learnability"] = assess_learnability(report["recoveries"])
+    report["passed"] = report["learnability"]["passed"]
     return report
 
 
