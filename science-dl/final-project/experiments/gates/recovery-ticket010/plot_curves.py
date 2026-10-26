@@ -1,9 +1,9 @@
 """Plot fitting trajectories and separate check endpoints for Qwen gate recovery.
 
-Read the experiment report and each student's metrics.jsonl without loading model
-weights or teacher caches. Four panels compare the two formulations and two
-objectives. Check inputs appear only as initial/final markers because they did
-not supply intermediate curves or checkpoint selection.
+Read experiment reports and metrics for trajectories, or saved independent-gate
+checkpoints for profiles by singular-component rank against the all-.5 target. No backbone or teacher
+cache is loaded. Check inputs appear only as initial/final markers because they
+did not supply intermediate curves or checkpoint selection.
 """
 
 import argparse
@@ -345,6 +345,83 @@ def plot_followup_losses(run_dir, continuation, scaled, output, additional=()):
     plt.close(fig)
 
 
+def plot_gate_profiles(checkpoints, output):
+    """Plot saved gates in descending singular-value order and export their values."""
+    import hashlib
+
+    import torch
+
+    samples = []
+    for path in checkpoints:
+        saved = torch.load(path, map_location="cpu", weights_only=True)
+        targets = saved["targets"]
+        if len(targets) != 1:
+            raise ValueError("Expected one independently gated matrix")
+        name, envelope = next(iter(targets.items()))
+        if envelope["formulation"] != "independent":
+            raise ValueError("Profiles require independent gates")
+        gates = envelope["state_dict"]["gate_logits"].sigmoid().double()
+        if not torch.isfinite(gates).all():
+            raise ValueError("Expected finite gate values")
+        samples.append(
+            {
+                "checkpoint": str(path.resolve()),
+                "checkpoint_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+                "module": name,
+                "case": path.parents[1].name,
+                "stage": path.parents[2].name,
+                "values": gates.tolist(),
+                "count": gates.numel(),
+                "mean": gates.mean().item(),
+                "rmse_from_half": (gates - 0.5).square().mean().sqrt().item(),
+                "within_0.01_of_half": int(((gates - 0.5).abs() <= 0.01).sum()),
+            }
+        )
+    if len({sample["count"] for sample in samples}) != 1:
+        raise ValueError("Compare checkpoints with matching gate counts")
+    count = samples[0]["count"]
+    fig, axes = plt.subplots(
+        len(samples),
+        1,
+        figsize=(12, 3.3 * len(samples)),
+        sharex=True,
+        sharey=True,
+        squeeze=False,
+        constrained_layout=True,
+    )
+    for axis, sample, color in zip(
+        axes[:, 0],
+        samples,
+        plt.rcParams["axes.prop_cycle"].by_key()["color"],
+    ):
+        axis.scatter(
+            range(1, count + 1), sample["values"], color=color, s=8, alpha=0.7, label="Learned gᵢ"
+        )
+        start = sample["case"].rsplit("-", 1)[-1]
+        axis.set_title(
+            f"Start {start} — latest {sample['stage'].replace('nyu-ticket010-recovery-', '')} checkpoint"
+        )
+        axis.axhline(
+            0.5, color="black", linestyle="--", linewidth=1.3, label="Known correct gᵢ = 0.5"
+        )
+        axis.set_xlim(1, count)
+        axis.set_ylim(0, 1)
+        axis.set_ylabel("Effective gate gᵢ")
+        axis.grid(alpha=0.2)
+        axis.legend(fontsize=9, loc="upper left")
+    axes[-1, 0].set_xlabel("Singular-component rank i (largest singular value first)")
+    fig.suptitle("Learned gate values by singular-component rank")
+    fig.savefig(output, dpi=170)
+    plt.close(fig)
+    output.with_suffix(".json").write_text(
+        json.dumps(
+            {"known_value": 0.5, "rank_order": "descending singular value", "samples": samples},
+            indent=2,
+        )
+        + "\n"
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run-dir", type=Path, required=True)
@@ -361,8 +438,16 @@ def main():
     parser.add_argument("--scaled-dir", type=Path)
     parser.add_argument("--additional-scaled-dir", type=Path, action="append", default=[])
     parser.add_argument("--followup-losses", action="store_true")
+    parser.add_argument(
+        "--gate-profile-checkpoint",
+        type=Path,
+        action="append",
+        help="Independent-gate checkpoint; repeat to plot values by singular-component rank",
+    )
     args = parser.parse_args()
-    if args.followup_losses:
+    if args.gate_profile_checkpoint:
+        plot_gate_profiles(args.gate_profile_checkpoint, args.output)
+    elif args.followup_losses:
         if args.continuation_dir is None or args.scaled_dir is None:
             parser.error("--followup-losses requires --continuation-dir and --scaled-dir")
         plot_followup_losses(

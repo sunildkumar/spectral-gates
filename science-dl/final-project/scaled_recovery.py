@@ -332,6 +332,7 @@ def train_stage(data_dir, original_run, previous_run, output, steps=400, previou
         "manifest": manifest,
         "tokens_sha256": payload["rows_sha256"],
         "maximum_updates_per_case": steps,
+        "checkpoint_interval_updates": max(100, math.ceil(steps / 4)),
         "evaluation_batch_size": 8,
         "evaluation_target_bytes_max": 8 * 64 * 151936 * 4,
         "gpu_seconds_limit": None,
@@ -457,7 +458,12 @@ def train_stage(data_dir, original_run, previous_run, output, steps=400, previou
                             "config"
                         ]
                     )
-                    config = replace(config, max_steps=steps, validation_steps=50)
+                    config = replace(
+                        config,
+                        max_steps=steps,
+                        validation_steps=50,
+                        save_steps=max(100, math.ceil(steps / 4)),
+                    )
 
                     def fitting_curve(
                         current_model,
