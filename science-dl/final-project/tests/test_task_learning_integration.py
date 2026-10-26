@@ -148,8 +148,12 @@ def test_combined_trainer_evaluator_checkpoint_resume(
     torch.testing.assert_close(
         gate_vector(resumed.handle), gate_vector(continuous.handle), rtol=0, atol=0
     )
-    result = json.loads((tmp_path / "resumed/validation/step-2/result.json").read_text())
-    reference = json.loads((tmp_path / "continuous/validation/step-2/result.json").read_text())
+    result = json.loads(
+        (tmp_path / "resumed/validation/step-2/attempt-000/result.json").read_text()
+    )
+    reference = json.loads(
+        (tmp_path / "continuous/validation/step-2/attempt-000/result.json").read_text()
+    )
     assert result["metadata"]["partition"] == "validation"
     assert not result["metadata"]["test_evaluated"]
     assert (
@@ -176,7 +180,9 @@ def test_combined_trainer_evaluator_checkpoint_resume(
     )
     rows = [
         json.loads(line)
-        for line in (tmp_path / "resumed/validation/step-2/examples.jsonl").read_text().splitlines()
+        for line in (tmp_path / "resumed/validation/step-2/attempt-000/examples.jsonl")
+        .read_text()
+        .splitlines()
     ]
     assert reloaded["rows"] == rows
 
@@ -197,3 +203,43 @@ def test_combined_loader_missing_tokenizer_provenance_is_rejected(
             method="base",
         )
     assert not (tmp_path / "rejected").exists()
+
+
+@pytest.mark.parametrize("formulation", ["independent", "cutoff"])
+def test_validation_replay_after_crash_before_checkpoint(
+    monkeypatch, tmp_path, integration_data, formulation
+):
+    output = tmp_path / "same-run"
+    interrupted, _ = make_trainer(monkeypatch, formulation, integration_data, output)
+    hook = interrupted.validation_hook
+
+    def crash_after_validation(model, step):
+        metrics = hook(model, step)
+        if step == 2:
+            raise RuntimeError("crash after validation before checkpoint")
+        return metrics
+
+    interrupted.validation_hook = crash_after_validation
+    with pytest.raises(RuntimeError, match="crash after validation"):
+        interrupted.train()
+    checkpoint = output / "checkpoint-1"
+    assert checkpoint.is_dir()
+    assert not (output / "checkpoint-2").exists()
+    expected_gates = gate_vector(interrupted.handle).clone()
+    step_dir = output / "validation/step-2"
+    first_result = next(step_dir.rglob("result.json"))
+    first_bytes = first_result.read_bytes()
+    first_rows = first_result.with_name("examples.jsonl").read_bytes()
+
+    resumed, _ = make_trainer(monkeypatch, formulation, integration_data, output)
+    stale_handle = resumed.handle
+    resumed.train(resume_from_checkpoint=str(checkpoint))
+    assert resumed.handle is not stale_handle
+    assert resumed.validation_hook.handle() is resumed.handle
+    torch.testing.assert_close(gate_vector(resumed.handle), expected_gates, rtol=0, atol=0)
+    assert first_result.read_bytes() == first_bytes
+    assert first_result.with_name("examples.jsonl").read_bytes() == first_rows
+    attempts = sorted(step_dir.glob("attempt-*/result.json"))
+    assert len(attempts) == 2
+    assert attempts[1].with_name("examples.jsonl").read_bytes() == first_rows
+    assert (output / "checkpoint-2/gates.pt").is_file()

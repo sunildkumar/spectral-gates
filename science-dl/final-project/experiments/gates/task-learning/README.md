@@ -91,10 +91,12 @@ It now incorporates the final published dependency
 using its exact final source, tests and reports. CI retains both modules'
 coverage.
 
-009 PR #69 is incorporated at
+009 PR #69 was initially incorporated at
 `f62500704cd2aee07f4ce5f0c8add802dabfe21b` via merge commit `331f77a`.
-Its ancestry includes current main
+Its ancestry includes main at the original integration time,
 `cbd85e82378d2c96dc281ac0f829eaf9c0c8a866`; reviewed 008 remains an ancestor.
+The published validation-replay fix
+`1dd94fb0c1eb028401e01ca7c6f298ee63f8996f` is now incorporated via `c926bc8`.
 The 011 PR targets `main` and includes both unmerged dependencies. Review 008/009
 before this preparation PR; no merge is authorized by the coordination request.
 
@@ -184,6 +186,16 @@ training, interruption/resume, validation selection and 009 reload of the actual
 `handle=lambda: trainer.handle` and demonstrably follows the replacement handle
 on resume. These synthetic validation checks are unrelated to real task scores.
 
+An additional regression interrupts each formulation after step-2 validation
+finishes but before checkpoint 2 is saved, then resumes checkpoint 1 in the same
+run/output directory. Both formulations reproduced `FileExistsError` before the
+009 replay fix. Validation now records `step-2/attempt-000/` and
+`step-2/attempt-001/`, preserving the first result and raw rows byte for byte.
+The resumed gates must match the interrupted step-2 state exactly, and the
+replayed evaluation must emit identical rows before checkpoint 2 is saved.
+009's own tests additionally preserve partial attempts; standalone evaluation's
+existing-directory rejection remains unchanged.
+
 Two tokenizer metadata shapes are tested:
 
 - Retained immutable vocabulary paths: 009 accepts the loader output, and
@@ -231,11 +243,10 @@ before training. CPU fixtures do not establish pretrained layer-26 fidelity.
 
 ## Reproduce preparation
 
-The previous 008-only preparation passed **199 tests and 11 subtests**.
-After integrating 009 and updating the provisional settings, the focused
-preparation/integration suite passed **9 tests**, including both complete combined
-resume paths and the expected missing-provenance rejection. The full combined
-suite passed **219 tests and 11 subtests**. Combined lint and formatting passed.
+The full combined CPU suite passed **223 tests and 11 subtests**, including
+11 preparation/integration cases: both complete combined resume paths, the
+expected missing-provenance rejection, and both crash-before-checkpoint replay
+regressions. Combined lint and formatting passed.
 The proposal CLI emits both families' target/run files with the declared settings.
 Validation used
 PyTorch **2.14.1+cpu**, Transformers **5.20.2**, Accelerate **1.11.0** and
