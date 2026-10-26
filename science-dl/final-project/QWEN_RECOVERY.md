@@ -12,8 +12,11 @@ and full-model output matching. This is a machinery and optimization diagnostic;
 it does not measure task learning, generalization to a benchmark, or whether
 FineWeb matches Qwen's undisclosed pretraining mixture.
 
-The implementation is stacked on ticket 008, PR #64, commit
-`b8ad81f73f7539d2efefb28aef97ff9e3ddf7a3f`. Model patching, factor validation,
+The implementation is based on `main`, which now includes the ticket 008 runner
+and ticket 009 evaluator. The [integration verification](experiments/gates/recovery-ticket010/rebase-verification.md)
+records the checked base and scope. Earlier GPU evidence used ticket 008 commit
+`b8ad81f73f7539d2efefb28aef97ff9e3ddf7a3f`; its provenance remains historical.
+Model patching, factor validation,
 spectrum scaling and gate checkpoints belong to `qwen_gates.py`. Objectives,
 optimizer, normalization across accumulated microbatches, logging and resume
 checkpoints belong to `gate_training.py`. Recovery adds teacher construction,
