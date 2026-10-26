@@ -1,0 +1,14 @@
+
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/310 [00:00<02:55,  1.76it/s]
+Loading weights: 100%|██████████| 310/310 [00:00<00:00, 534.85it/s]
+Traceback (most recent call last):
+  File "/millcreek/home/sunil/.codex/worktrees/627c/nyu/science-dl/final-project/qwen_recovery.py", line 539, in <module>
+    main()
+    ~~~~^^
+  File "/millcreek/home/sunil/.codex/worktrees/627c/nyu/science-dl/final-project/qwen_recovery.py", line 502, in main
+    source = load_gates(model, args.factor_checkpoint)
+  File "/millcreek/home/sunil/.codex/worktrees/627c/nyu/science-dl/final-project/qwen_gates.py", line 502, in load_gates
+    if checkpoint.get("version") != CHECKPOINT_VERSION:
+       ^^^^^^^^^^^^^^
+AttributeError: 'PosixPath' object has no attribute 'get'

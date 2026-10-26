@@ -311,6 +311,26 @@ def load_tokens(data_dir):
     return manifest, payload
 
 
+def load_factor_checkpoint(model, path):
+    """Validate a gate checkpoint and copy its original-spectrum factors onto CPU."""
+    checkpoint = torch.load(path, map_location="cpu", weights_only=True)
+    source = load_gates(model, checkpoint)
+    try:
+        if source.module_paths != [MODULE_PATH]:
+            raise ValueError("Factor checkpoint must select only layer 0 gate_proj")
+        factors = source.factor_artifacts()
+        if factors[MODULE_PATH]["provenance"]["spectrum_scale"] != 1:
+            raise ValueError("Source checkpoint must contain the original unscaled spectrum")
+        for artifact in factors.values():
+            artifact["state_dict"] = {
+                name: tensor.cpu() if tensor is not None else None
+                for name, tensor in artifact["state_dict"].items()
+            }
+        return factors
+    finally:
+        source.restore()
+
+
 def run(model, rows, output, budget, report, *, cpu=False, factor_artifacts=None):
     """Construct teachers sequentially and fit eight fresh students in one saved basis."""
     device = next(model.parameters()).device
@@ -499,23 +519,9 @@ def main():
         torch.backends.cudnn.allow_tf32 = False
         model, _ = load_pretrained()
         model.to("cuda:0").eval()
-        source = load_gates(model, args.factor_checkpoint)
-        try:
-            if source.module_paths != [MODULE_PATH]:
-                raise ValueError("Factor checkpoint must select only layer 0 gate_proj")
-            factors = source.factor_artifacts()
-            if factors[MODULE_PATH]["provenance"]["spectrum_scale"] != 1:
-                raise ValueError("Source checkpoint must contain the original unscaled spectrum")
-            for artifact in factors.values():
-                artifact["state_dict"] = {
-                    name: tensor.cpu() if tensor is not None else None
-                    for name, tensor in artifact["state_dict"].items()
-                }
-            report["factor_checkpoint_sha256"] = digest(args.factor_checkpoint.read_bytes())
-            report["factor_provenance"] = factors[MODULE_PATH]["provenance"]
-        finally:
-            source.restore()
-        del source
+        factors = load_factor_checkpoint(model, args.factor_checkpoint)
+        report["factor_checkpoint_sha256"] = digest(args.factor_checkpoint.read_bytes())
+        report["factor_provenance"] = factors[MODULE_PATH]["provenance"]
         hook = model.register_forward_pre_hook(budget.check)
         try:
             run(model, payload["rows"], output, budget, report, factor_artifacts=factors)

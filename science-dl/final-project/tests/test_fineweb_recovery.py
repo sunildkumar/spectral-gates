@@ -233,3 +233,26 @@ def test_declared_acceptance_requires_both_absolute_and_relative_recovery():
     outcome = recovery.acceptance(initial, final, "layer")
     assert outcome["fitting"]["passed"]
     assert not outcome["check"]["passed"]
+
+
+def test_saved_checkpoint_adapter_restores_model_and_reuses_factors(tmp_path, monkeypatch):
+    handle = make_handle()
+    path = tmp_path / "gates.pt"
+    handle.save(path)
+    expected = handle.factor_artifacts()
+    original = handle.originals[recovery.MODULE_PATH]
+    model = handle.restore()
+
+    def no_svd(*args, **kwargs):
+        raise AssertionError("Loading a saved basis must not compute another SVD")
+
+    monkeypatch.setattr(torch.linalg, "svd", no_svd)
+    actual = recovery.load_factor_checkpoint(model, path)
+    assert model.get_submodule(recovery.MODULE_PATH) is original
+    assert (
+        actual[recovery.MODULE_PATH]["provenance"] == expected[recovery.MODULE_PATH]["provenance"]
+    )
+    for key, value in actual[recovery.MODULE_PATH]["state_dict"].items():
+        if value is not None:
+            assert value.device.type == "cpu"
+            assert torch.equal(value, expected[recovery.MODULE_PATH]["state_dict"][key])
