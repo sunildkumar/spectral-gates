@@ -1,6 +1,13 @@
 # 011: Demonstrate one-batch CounterFact learning
 
-**Status:** Planned. **Dependencies:** 007–009 implemented and 010 reviewed.
+**Status:** Proposal and CPU scaffolding prepared; GPU execution blocked on
+dependency validation and explicit handoff. **Dependencies:** 007–009 implemented
+and 010 reviewed.
+
+The [preparation report](../experiments/gates/task-learning/README.md) records the
+concrete proposed configuration, pinned dependency commits, CPU commands,
+target-specific numerical-preflight helper, and remaining execution gates.
+No pretrained task optimization or GPU check is claimed.
 
 ## Goal
 
