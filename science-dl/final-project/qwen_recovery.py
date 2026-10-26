@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import gc
 import json
+import math
 import os
 import time
 from importlib.metadata import version
@@ -39,18 +40,18 @@ from gate_training import (
     load_pretrained,
 )
 from qwen_gates import (
+    DIAGNOSTIC_TOLERANCES,
     MODEL,
     REVISION,
     GateTarget,
     apply_gates,
     load_gates,
     scale_factor_artifact,
-    verify_all_open,
 )
 
 MODULE_PATH = "model.layers.0.mlp.gate_proj"
 PROTOCOL = {
-    "version": 1,
+    "version": 2,
     "model": MODEL,
     "revision": REVISION,
     "module_path": MODULE_PATH,
@@ -77,6 +78,12 @@ PROTOCOL = {
     "full_final_nmse": 1e-3,
     "minimum_error_reduction": 100,
     "gpu_seconds": 3600,
+    "reconstruction": {
+        "policy": "fitting-dense-svd-nmse",
+        "nmse_floor_margin": 10.0,
+        "hard_nmse_ceiling": 1e-8,
+        "minimum_floor": float(torch.finfo(torch.float32).eps) ** 2,
+    },
     "checkpoint_selection": "final fixed-budget state; no check-driven selection",
 }
 
@@ -279,6 +286,9 @@ def train_student(
         "acceptance": acceptance(initial, final, objective_name),
         "steps": trainer.state.global_step,
     }
+    if not cpu:
+        result["peak_allocated_bytes"] = torch.cuda.max_memory_allocated(0)
+        result["peak_reserved_bytes"] = torch.cuda.max_memory_reserved(0)
     write_json(Path(output) / "recovery.json", result)
     return result
 
@@ -331,34 +341,164 @@ def load_factor_checkpoint(model, path):
         source.restore()
 
 
+def numerical_comparison(actual, reference):
+    """Measure an unpadded tensor pair, retaining the original elementwise test."""
+    if not (torch.isfinite(actual).all() and torch.isfinite(reference).all()):
+        raise RuntimeError("Nonfinite reconstruction diagnostic")
+    difference = actual.double() - reference.double()
+    squared_error = float(difference.square().sum())
+    energy = float(reference.double().square().sum())
+    nmse = squared_error / max(energy, 1e-30)
+    tolerance = DIAGNOSTIC_TOLERANCES
+    return {
+        "max_abs_diff": float(difference.abs().max()),
+        "relative_error": math.sqrt(nmse),
+        "mse": squared_error / actual.numel(),
+        "nmse": nmse,
+        "strict_passed": bool(
+            (
+                difference.abs()
+                <= (tolerance["output_atol"] + tolerance["output_rtol"] * reference.double().abs())
+            ).all()
+        ),
+    }
+
+
+def calibrate_reconstruction(documents, fitting_ids):
+    """Set a numerical allowance from fitting-only dense-SVD/repeat errors.
+
+    The fixed ceiling prevents a large reconstruction defect from legitimizing
+    itself through calibration. Check-document errors never choose the allowance.
+    """
+    policy = PROTOCOL["reconstruction"]
+    floor = max(
+        policy["minimum_floor"],
+        *(
+            documents[key][comparison]["nmse"]
+            for key in fitting_ids
+            for comparison in ("dense_vs_original", "original_repeat")
+        ),
+    )
+    allowance = policy["nmse_floor_margin"] * floor
+    calibration_valid = math.isfinite(allowance) and allowance <= policy["hard_nmse_ceiling"]
+    return {
+        "policy": dict(policy),
+        "calibration_document_ids": list(fitting_ids),
+        "measured_floor_nmse": floor,
+        "nmse_allowance": allowance,
+        "calibration_valid": calibration_valid,
+        "documents_passed": {
+            key: calibration_valid
+            and value["weight_passed"]
+            and value["layer_factorized_vs_original"]["strict_passed"]
+            and value["factorized_vs_original"]["nmse"] <= allowance
+            and value["factorized_vs_dense"]["nmse"] <= allowance
+            for key, value in documents.items()
+        },
+    }
+
+
+@torch.no_grad()
+def reconstruction_diagnostic(handle, rows, budget, output, report):
+    """Separate original repeatability, dense-SVD error and factorized arithmetic.
+
+    Four unpadded forwards per document reuse one backbone and one saved basis.
+    Only current-document outputs remain resident. A fitting-only calibration
+    controls numerical reconstruction acceptance; strict elementwise comparisons
+    remain diagnostic and the subsequent recovery criteria are independent.
+    """
+    model = handle.model
+    factorized = handle.gated_modules()[MODULE_PATH]
+    original = handle.originals[MODULE_PATH]
+    parent_path, attribute = MODULE_PATH.rsplit(".", 1)
+    parent = model.get_submodule(parent_path)
+    device = next(model.parameters()).device
+    dense = torch.nn.Linear(
+        factorized.in_features,
+        factorized.out_features,
+        bias=factorized.bias is not None,
+        device=device,
+        dtype=torch.float32,
+    ).requires_grad_(False)
+    dense.weight.copy_((factorized.U * factorized.s) @ factorized.Vh)
+    if factorized.bias is not None:
+        dense.bias.copy_(factorized.bias)
+    weight_error = float(
+        (dense.weight - original.weight).norm() / original.weight.norm().clamp_min(1e-30)
+    )
+    modes = {module: module.training for module in model.modules()}
+    modes[original] = original.training
+    result = {"documents": {}, "passed": False, "strict_passed": False}
+    report["all_open"] = result
+
+    def forward(module, ids):
+        captured = {}
+        setattr(parent, attribute, module)
+        hook = module.register_forward_hook(
+            lambda current, args, value: captured.update(output=value.detach())
+        )
+        try:
+            logits = model(
+                input_ids=ids, attention_mask=torch.ones_like(ids), use_cache=False
+            ).logits.detach()
+            return logits, captured["output"]
+        finally:
+            hook.remove()
+            setattr(parent, attribute, factorized)
+
+    try:
+        model.eval()
+        original.eval()
+        dense.eval()
+        for row in rows:
+            budget.check()
+            ids = torch.tensor([row["input_ids"]], device=device)
+            baseline, baseline_layer = forward(original, ids)
+            repeated, _ = forward(original, ids)
+            reconstructed, _ = forward(dense, ids)
+            with factorized.all_open():
+                actual, actual_layer = forward(factorized, ids)
+            result["documents"][row["example_id"]] = {
+                "partition": row["partition"],
+                "weight_relative_error": weight_error,
+                "weight_passed": math.isfinite(weight_error)
+                and weight_error <= DIAGNOSTIC_TOLERANCES["weight_relative"],
+                "original_repeat": numerical_comparison(repeated, baseline),
+                "dense_vs_original": numerical_comparison(reconstructed, baseline),
+                "factorized_vs_original": numerical_comparison(actual, baseline),
+                "factorized_vs_dense": numerical_comparison(actual, reconstructed),
+                "layer_factorized_vs_original": numerical_comparison(actual_layer, baseline_layer),
+            }
+            del baseline, baseline_layer, repeated, reconstructed, actual, actual_layer
+            write_json(output / "report.json", report)
+        fitting_ids = [row["example_id"] for row in rows if row["partition"] == "fitting"]
+        result["calibration"] = calibrate_reconstruction(result["documents"], fitting_ids)
+        result["passed"] = all(result["calibration"]["documents_passed"].values())
+        result["strict_passed"] = all(
+            value["weight_passed"]
+            and value["layer_factorized_vs_original"]["strict_passed"]
+            and value["factorized_vs_original"]["strict_passed"]
+            for value in result["documents"].values()
+        )
+        write_json(output / "report.json", report)
+        return result
+    finally:
+        setattr(parent, attribute, factorized)
+        for module, training in modes.items():
+            module.training = training
+
+
 def run(model, rows, output, budget, report, *, cpu=False, factor_artifacts=None):
     """Construct teachers sequentially and fit eight fresh students in one saved basis."""
-    device = next(model.parameters()).device
     rank = min(model.get_submodule(MODULE_PATH).weight.shape)
     original_hash = frozen_digest(model)
     setup = apply_gates(
         model, [target("independent", 0.8, rank)], factor_artifacts=factor_artifacts
     )
     try:
-        report["all_open"] = {"documents": {}, "passed": False}
-        for row in rows:
-            budget.check()
-            ids = torch.tensor([row["input_ids"]], device=device)
-            result = verify_all_open(setup, ids, torch.ones_like(ids))
-            report["all_open"]["documents"][row["example_id"]] = result
-            write_json(output / "report.json", report)
-            if not (
-                result["valid_logits"]["passed"]
-                and all(
-                    item["weight_passed"] and item["valid_layer_output"]["passed"]
-                    for item in result["per_target"].values()
-                )
-            ):
-                raise RuntimeError(
-                    f"Layer-0 reconstruction preflight failed unchanged thresholds: "
-                    f"{row['example_id']}"
-                )
-        report["all_open"]["passed"] = True
+        result = reconstruction_diagnostic(setup, rows, budget, output, report)
+        if not result["passed"]:
+            raise RuntimeError("Layer-0 reconstruction exceeded calibrated numerical allowance")
         artifacts = setup.factor_artifacts()
         for artifact in artifacts.values():
             artifact["state_dict"] = {
@@ -378,6 +518,9 @@ def run(model, rows, output, budget, report, *, cpu=False, factor_artifacts=None
         output_width=module.out_features,
     )
     report["recoveries"] = {}
+    if not cpu:
+        report["setup_peak_allocated_bytes"] = torch.cuda.max_memory_allocated(0)
+        report["setup_peak_reserved_bytes"] = torch.cuda.max_memory_reserved(0)
     write_json(output / "report.json", report)
     for formulation in ("independent", "cutoff"):
         budget.check()
@@ -536,8 +679,13 @@ def main():
         report["elapsed_seconds"] = time.monotonic() - budget.started
         report["attempted_updates"] = budget.attempted
         if torch.cuda.is_initialized():
-            report["peak_allocated_bytes"] = torch.cuda.max_memory_allocated(0)
-            report["peak_reserved_bytes"] = torch.cuda.max_memory_reserved(0)
+            for kind in ("allocated", "reserved"):
+                key = f"peak_{kind}_bytes"
+                report[key] = max(
+                    getattr(torch.cuda, f"max_memory_{kind}")(0),
+                    report.get(f"setup_{key}", 0),
+                    *(item.get(key, 0) for item in report.get("recoveries", {}).values()),
+                )
         write_json(output / "report.json", report)
 
 

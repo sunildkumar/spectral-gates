@@ -216,6 +216,11 @@ def test_complete_cpu_recovery_flow_records_bounded_failures_without_tuning(tmp_
     monkeypatch.setitem(recovery.PROTOCOL, "full_steps", 2)
     budget = recovery.Budget(tmp_path, 300)
     report = recovery.run(model, rows(), tmp_path, budget, {}, cpu=True)
+    assert report["all_open"]["passed"]
+    assert set(report["all_open"]["calibration"]["calibration_document_ids"]) == {"a", "b"}
+    assert all(
+        item["original_repeat"]["nmse"] == 0 for item in report["all_open"]["documents"].values()
+    )
     assert len(report["recoveries"]) == 8
     assert budget.attempted == 16
     assert not report["passed"]  # two updates are deliberately insufficient
@@ -256,3 +261,37 @@ def test_saved_checkpoint_adapter_restores_model_and_reuses_factors(tmp_path, mo
         if value is not None:
             assert value.device.type == "cpu"
             assert torch.equal(value, expected[recovery.MODULE_PATH]["state_dict"][key])
+
+
+def test_reconstruction_allowance_uses_fitting_only_and_enforces_fixed_ceiling():
+    def record(dense, factorized):
+        return {
+            "original_repeat": {"nmse": 0},
+            "dense_vs_original": {"nmse": dense},
+            "factorized_vs_original": {"nmse": factorized},
+            "factorized_vs_dense": {"nmse": 1e-12},
+            "layer_factorized_vs_original": {"strict_passed": True},
+            "weight_passed": True,
+        }
+
+    docs = {"fit": record(1e-11, 2e-11), "check": record(1e-6, 5e-11)}
+    decision = recovery.calibrate_reconstruction(docs, ["fit"])
+    assert decision["nmse_allowance"] == pytest.approx(1e-10)
+    assert decision["calibration_valid"]
+    assert all(decision["documents_passed"].values())
+    docs["check"]["factorized_vs_original"]["nmse"] = 1e-6
+    failed_check = recovery.calibrate_reconstruction(docs, ["fit"])
+    assert failed_check["nmse_allowance"] == decision["nmse_allowance"]
+    assert not failed_check["documents_passed"]["check"]
+    docs["fit"]["dense_vs_original"]["nmse"] = 1e-4
+    assert not recovery.calibrate_reconstruction(docs, ["fit"])["calibration_valid"]
+
+
+def test_numerical_comparison_preserves_strict_failure_despite_small_nmse():
+    reference = torch.tensor([0.0, 10.0])
+    actual = reference + torch.tensor([1.57e-4, 0.0])
+    result = recovery.numerical_comparison(actual, reference)
+    assert not result["strict_passed"]
+    assert result["nmse"] == pytest.approx(2.4649e-10, rel=1e-5)
+    with pytest.raises(RuntimeError, match="Nonfinite"):
+        recovery.numerical_comparison(torch.tensor([float("nan")]), torch.tensor([1.0]))

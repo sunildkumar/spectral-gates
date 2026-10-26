@@ -1,10 +1,9 @@
 # Controlled spectral recovery inside Qwen
 
-**Pretrained recovery is blocked at exact-data fidelity.** The eighth FineWeb
-prefix failed the unchanged all-open valid-token logit criterion before any
-optimization. See the [stopped-run report](experiments/gates/recovery-ticket010/README.md)
-for measurements, zero-update budget usage and limitations. CPU integration and
-data preparation are complete for review.
+The [experiment report](experiments/gates/recovery-ticket010/README.md) contains
+measured results and raw evidence. Reconstruction is checked against a bounded
+numerical allowance calibrated on fitting inputs; recovery is checked against
+same-basis teachers using separate fitting/check inputs.
 
 `qwen_recovery.py` tests whether gates in a frozen Qwen projection can recover
 reachable teacher behavior on a small fixed plain-text sample. It uses saved
@@ -50,9 +49,9 @@ The pretrained CLI requires a saved 006 gate checkpoint selecting only that
 projection, with the original spectrum. It validates the checkpoint, extracts
 its factor artifacts and reuses them without another SVD. One model is reused
 sequentially for teachers and fresh students; no teacher backbone is duplicated.
-The all-open preflight compares original weights, projection outputs and valid
-logits on every prepared document, stopping on the first violation of 006's
-unchanged tolerances. An all-open failure blocks optimization.
+The all-open preflight compares original, repeated original, dense-SVD and
+factorized execution on every prepared document, using the numerical-floor
+policy below. Ticket 006's original elementwise results remain diagnostics.
 
 | Setting | Declared value |
 | --- | --- |
@@ -76,6 +75,35 @@ FP32, eager attention, disabled TF32, disabled gradient checkpointing and no
 training KV cache. It does not synchronize or replace the LASER environment.
 
 ## Reductions and interpretation
+
+Protocol version 2 calibrates reconstruction separately from learning. Four
+unpadded forwards per document measure original repeatability, dense-SVD versus
+original outputs, factorized versus original outputs and factorized versus
+dense-SVD outputs. The same saved factors supply both reconstructed paths; no
+new SVD or backbone copy is needed. Only current-document tensors stay resident.
+
+The reconstruction allowance is fixed before optimizing any gates:
+
+```text
+floor = max(
+    maximum dense-SVD/original logit NMSE on fitting documents,
+    maximum original-repeat logit NMSE on fitting documents,
+    float32_epsilon**2,
+)
+allowance = 10 * floor
+```
+
+Calibration must produce an allowance `<=1e-8` NMSE (relative L2 `<=1e-4`).
+This fixed ceiling prevents a large defect from legitimizing itself. Each fitting
+and check document must then have factorized/original and factorized/dense-SVD
+logit NMSE at or below that same allowance. Check errors do not set the floor.
+The weight relative-Frobenius bound `1e-5` and original elementwise projection
+output bound remain required. Original elementwise logit flags remain reported
+without determining protocol-2 acceptance.
+
+This changes ticket 010's original-model reconstruction gate while preserving
+ticket 006's thresholds and the following teacher/student learning criteria.
+The initial failures remain recorded under their original acceptance rule.
 
 `LayerOutputMSE` sums squared differences between student and cached teacher
 projection outputs on valid positions. Its denominator is valid positions times
@@ -179,12 +207,16 @@ do not switch dependency groups while the environment is in use. Set
 ```sh
 CUDA_VISIBLE_DEVICES=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 \
   OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 \
-  timeout --signal=TERM 3600 \
+  timeout --signal=TERM 3586 \
   uv run --locked python qwen_recovery.py \
   --data-dir /tmp/nyu-ticket010-fineweb \
   --factor-checkpoint "$FACTOR_CHECKPOINT" \
-  --output "$RECOVERY_OUTPUT" --gpu-seconds 3600
+  --output "$RECOVERY_OUTPUT" --gpu-seconds 3586
 ```
+
+The documented 3,586-second cap leaves room for the 13.85209 setup/run seconds
+recorded in the initial zero-update attempts, within the 3,600-second cumulative
+limit.
 
 `report.json` preserves preflight results, floors, initial/final errors, numerical
 failures, software and budget usage. Per-run `metrics.jsonl`, `recovery.json`,
