@@ -242,6 +242,109 @@ def plot_parameters(run_dir, output, continuation=None):
     plt.close(fig)
 
 
+def plot_followup_losses(run_dir, continuation, scaled, output, additional=()):
+    """Compare fixed-input distillation error with gates during data expansion."""
+    original = json.loads((run_dir / "report.json").read_text())
+    continued = json.loads((continuation / "report.json").read_text())
+    fig, (loss_axis, gate_axis) = plt.subplots(1, 2, figsize=(12, 4.8), constrained_layout=True)
+    prefix = "model.layers.0.mlp.gate_proj/"
+    for color, initial in zip(("#1565c0", "#d55e00"), (0.2, 0.8), strict=True):
+        key = f"independent-full-{initial}"
+        source = original["recoveries"][key]
+        mse = {0: source["initial"]["fitting"]["mse"]}
+        check = {0: source["initial"]["check"]["mse"]}
+        gate_values = {0: (initial, initial, initial)}
+        phases = [(run_dir, 0), (continuation, 0)]
+        offset = continued["recoveries"][key]["steps"]
+        boundaries = []
+        for directory in (scaled, *additional):
+            next_report = json.loads((directory / "report.json").read_text())
+            next_result = next_report.get("recoveries", {}).get(key)
+            if (directory / key / "metrics.jsonl").exists():
+                boundaries.append(offset)
+                phases.append((directory, offset))
+            if next_result is not None:
+                offset += next_result["steps"]
+        for directory, offset in phases:
+            report_path = directory / "report.json"
+            report = json.loads(report_path.read_text())
+            result = report.get("recoveries", {}).get(key)
+            metrics = directory / key / "metrics.jsonl"
+            if metrics.exists():
+                for line in metrics.read_text().splitlines():
+                    row = json.loads(line)
+                    if "train/step" in row:
+                        gate_values[row["train/step"] + offset] = tuple(
+                            row[prefix + name] for name in ("gate_mean", "gate_min", "gate_max")
+                        )
+                    for field in (
+                        "validation/recovery/fitting_mse",
+                        "validation/original_fitting/mse",
+                    ):
+                        if field in row:
+                            mse[row["validation/step"] + offset] = row[field]
+            if result is not None:
+                final = result.get("final")
+                check[offset + result["steps"]] = (
+                    final["check"]["mse"] if final is not None else result["check"]["mse"]
+                )
+        xs = sorted(mse)
+        loss_axis.semilogy(
+            xs,
+            [mse[x] for x in xs],
+            "o-",
+            color=color,
+            markersize=4,
+            label=f"start {initial}: fitting",
+        )
+        loss_axis.scatter(
+            list(check),
+            list(check.values()),
+            marker="x",
+            s=50,
+            color=color,
+            label=f"start {initial}: check endpoints",
+        )
+        xs = sorted(gate_values)
+        gate_axis.plot(
+            xs, [gate_values[x][0] for x in xs], color=color, label=f"start {initial}: mean"
+        )
+        gate_axis.fill_between(
+            xs,
+            [gate_values[x][1] for x in xs],
+            [gate_values[x][2] for x in xs],
+            color=color,
+            alpha=0.15,
+            label=f"start {initial}: min–max",
+        )
+        for boundary in boundaries:
+            for axis in (loss_axis, gate_axis):
+                axis.axvline(boundary, color=color, linestyle=":", linewidth=1)
+    loss_axis.set_title("Distillation loss on unchanged inputs")
+    loss_axis.set_ylabel("Mean squared error over valid vocabulary logits")
+    loss_axis.text(
+        0.03,
+        0.04,
+        "Scalar cutoff control: fitting MSE ≈ 1.4×10⁻¹⁰",
+        transform=loss_axis.transAxes,
+        fontsize=8,
+        bbox={"facecolor": "white", "alpha": 0.9, "edgecolor": "#dddddd"},
+    )
+    gate_axis.set_title("Independent gate values: identification diagnostic")
+    gate_axis.set_ylabel("Gate values (mean and full range)")
+    gate_axis.axhline(0.5, color="#333333", linestyle="--", label="Known gates: all 0.5")
+    for axis in (loss_axis, gate_axis):
+        axis.set_xlabel("Updates on the retained training trajectory")
+        axis.grid(True, alpha=0.2)
+        axis.legend(fontsize=7, loc="upper right")
+    fig.suptitle(
+        "Independent-gate recovery: output error versus parameter values\n"
+        "Dotted lines: expanded fitting data and fresh Adam state"
+    )
+    fig.savefig(output, dpi=170)
+    plt.close(fig)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run-dir", type=Path, required=True)
@@ -255,8 +358,21 @@ def main():
         help="Plot parameter values and absolute errors against known targets",
     )
     parser.add_argument("--continuation-dir", type=Path)
+    parser.add_argument("--scaled-dir", type=Path)
+    parser.add_argument("--additional-scaled-dir", type=Path, action="append", default=[])
+    parser.add_argument("--followup-losses", action="store_true")
     args = parser.parse_args()
-    if args.parameters:
+    if args.followup_losses:
+        if args.continuation_dir is None or args.scaled_dir is None:
+            parser.error("--followup-losses requires --continuation-dir and --scaled-dir")
+        plot_followup_losses(
+            args.run_dir,
+            args.continuation_dir,
+            args.scaled_dir,
+            args.output,
+            args.additional_scaled_dir,
+        )
+    elif args.parameters:
         plot_parameters(args.run_dir, args.output, args.continuation_dir)
     elif args.case:
         plot_case(args.run_dir, args.output, args.case)

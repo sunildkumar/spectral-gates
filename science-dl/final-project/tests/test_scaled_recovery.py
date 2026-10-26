@@ -12,7 +12,30 @@ from test_gate_training import make_handle
 from fineweb_recovery import CacheCollator, cache_teacher, make_manifest
 from gate_training import FullModelOutputMSE, LayerOutputMSE
 from qwen_recovery import MODULE_PATH
-from scaled_recovery import OnlineTeacherCollator, expanded_manifest
+from scaled_recovery import OnlineTeacherCollator, behavioral_recovery, expanded_manifest
+
+
+def test_behavioral_recovery_accepts_different_gates_without_initial_loss_ratio():
+    result = {
+        "original_fitting": {"nmse": 1e-6},
+        "check": {"nmse": 2e-6},
+        "final_parameters": {"passed": False, "gate_max_abs_error": 0.4},
+    }
+    assessment = behavioral_recovery("independent-full-0.2", result)
+    assert assessment["passed"]
+    assert not assessment["numerically_near_zero"]
+    result["fitting"] = {"nmse": 0.003}
+    assert not behavioral_recovery("independent-full-0.2", result)["passed"]
+    del result["fitting"]
+    result["check"]["nmse"] = 0.002
+    assert not behavioral_recovery("independent-full-0.2", result)["passed"]
+
+
+def test_behavioral_recovery_supports_original_reports_and_separate_near_zero_flag():
+    result = {"final": {"fitting": {"nmse": 1e-10}, "check": {"nmse": 1e-10}}}
+    assert behavioral_recovery("independent-layer-0.2", result)["numerically_near_zero"]
+    result["final"]["check"]["nmse"] = float("nan")
+    assert not behavioral_recovery("independent-layer-0.2", result)["passed"]
 
 
 def documents(count):

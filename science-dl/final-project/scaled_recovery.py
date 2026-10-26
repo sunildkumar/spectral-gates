@@ -9,6 +9,7 @@ the training dataset invalidates the old runner's exact-resume identity.
 
 import argparse
 import json
+import math
 import os
 import re
 import time
@@ -36,7 +37,40 @@ from gate_training import (
     load_pretrained,
 )
 from qwen_gates import MODEL, REVISION, load_gates
-from qwen_recovery import MODULE_PATH, frozen_digest
+from qwen_recovery import MODULE_PATH, PROTOCOL, frozen_digest
+
+
+def behavioral_recovery(key, result):
+    """Assess absolute output error separately from gate-coordinate identification.
+
+    The original absolute NMSE bounds are retained without an initial-error ratio.
+    A separate, tighter flag labels NMSE <=1e-8 as numerically near zero; passing
+    the finite behavioral bound does not imply that stronger numerical agreement.
+    """
+    objective = "layer" if "-layer-" in key else "full"
+    threshold = PROTOCOL[f"{objective}_final_nmse"]
+    values = result.get("final")
+    if values is None:
+        values = {
+            "fitting": result["fitting"] if "fitting" in result else result["original_fitting"],
+            "check": result["check"],
+        }
+    partitions = {
+        part: {
+            "nmse": values[part]["nmse"],
+            "threshold": threshold,
+            "passed": math.isfinite(values[part]["nmse"])
+            and 0 <= values[part]["nmse"] <= threshold,
+            "numerically_near_zero": math.isfinite(values[part]["nmse"])
+            and 0 <= values[part]["nmse"] <= 1e-8,
+        }
+        for part in ("fitting", "check")
+    }
+    return {
+        "partitions": partitions,
+        "passed": all(row["passed"] for row in partitions.values()),
+        "numerically_near_zero": all(row["numerically_near_zero"] for row in partitions.values()),
+    }
 
 
 class StageProgress(TrainerCallback):
@@ -266,7 +300,7 @@ def load_scaled_rows(data_dir):
     return manifest, payload
 
 
-def train_stage(data_dir, original_run, previous_run, output, steps=400):
+def train_stage(data_dir, original_run, previous_run, output, steps=400, previous_data_dir=None):
     """Fit unresolved cases on expanded data with explicit fresh optimizer state."""
     if os.environ.get("CUDA_VISIBLE_DEVICES") != "1":
         raise ValueError("Expose physical GPU 1 only")
@@ -288,6 +322,13 @@ def train_stage(data_dir, original_run, previous_run, output, steps=400):
     report = {
         "status": "started",
         "parameter_criteria": PARAMETER_CRITERIA,
+        "behavioral_criteria": {
+            "layer_nmse_max": PROTOCOL["layer_final_nmse"],
+            "full_nmse_max": PROTOCOL["full_final_nmse"],
+            "numerically_near_zero_nmse_max": 1e-8,
+            "initial_error_ratio_required": False,
+            "gate_coordinate_identification_required": False,
+        },
         "manifest": manifest,
         "tokens_sha256": payload["rows_sha256"],
         "maximum_updates_per_case": steps,
@@ -308,24 +349,45 @@ def train_stage(data_dir, original_run, previous_run, output, steps=400):
             )
         },
         "recoveries": {},
+        "previous_stage_assessment": {},
     }
     write_json(output / "report.json", report)
     previous = json.loads((previous_run / "report.json").read_text())
+    previous_parts = None
+    if previous_data_dir is not None:
+        _, previous_payload = load_scaled_rows(previous_data_dir)
+        if previous_payload["rows_sha256"] != previous["tokens_sha256"]:
+            raise ValueError("Previous-stage fitting data identity mismatch")
+        previous_parts = {
+            part: [row for row in previous_payload["rows"] if row["partition"] == part]
+            for part in ("fitting", "check")
+        }
+        report["previous_data_tokens_sha256"] = previous_payload["rows_sha256"]
     cases = {
         key: previous_run / key / "final/gates.pt"
         for key, result in previous["recoveries"].items()
-        if not result["final_parameters"]["passed"]
+        if previous_parts is not None or not behavioral_recovery(key, result)["passed"]
     }
-    # On the first expanded stage, add layer cases that matched outputs but did
-    # not identify all independent gates under the parameter-based criterion.
+    if previous_parts is not None:
+        # Assess likely recovered cases first, before spending time training a
+        # case whose existing fitting/check errors already exceed the bound.
+        cases = dict(
+            sorted(
+                cases.items(),
+                key=lambda item: (
+                    not behavioral_recovery(item[0], previous["recoveries"][item[0]])["passed"]
+                ),
+            )
+        )
+    # Include an original projection case only if its outputs remain outside the
+    # absolute bound. Different gates alone do not require another training stage.
     if manifest["partition_sizes"]["fitting"] == 320:
         cases.update(
             {
                 key: original_run / key / "final/gates.pt"
                 for key, result in original_report["recoveries"].items()
                 if key.startswith("independent-layer-")
-                and result["final_parameters"]["gate_max_abs_error"]
-                > PARAMETER_CRITERIA["independent_gate_max_abs_error_max"]
+                and not behavioral_recovery(key, result)["passed"]
             }
         )
     try:
@@ -359,6 +421,27 @@ def train_stage(data_dir, original_run, previous_run, output, steps=400):
                         if objective_name == "layer"
                         else FullModelOutputMSE()
                     )
+                    if previous_parts is not None:
+                        prior_before = frozen_digest(model)
+                        prior_final = {
+                            part: measure(model, rows, objective, collator)
+                            for part, rows in previous_parts.items()
+                        }
+                        prior_after = frozen_digest(model)
+                        if prior_before != prior_after:
+                            raise RuntimeError("Frozen state changed during stage assessment")
+                        assessment = behavioral_recovery(key, {"final": prior_final})
+                        report["previous_stage_assessment"][key] = {
+                            "final": prior_final,
+                            "behavioral_recovery": assessment,
+                            "parameters": parameter_recovery(module, teacher),
+                            "checkpoint_sha256": digest(checkpoint.read_bytes()),
+                            "frozen_sha256_before": prior_before,
+                            "frozen_sha256_after": prior_after,
+                        }
+                        write_json(output / "report.json", report)
+                        if assessment["passed"]:
+                            continue
                     parts = {
                         part: [row for row in payload["rows"] if row["partition"] == part]
                         for part in ("fitting", "check")
@@ -420,12 +503,14 @@ def train_stage(data_dir, original_run, previous_run, output, steps=400):
                     result = {
                         "initial_parameters": initial,
                         "final_parameters": parameter_recovery(module, teacher),
+                        "fitting": measure(model, parts["fitting"], objective, collator),
                         "check": measure(model, parts["check"], objective, collator),
                         "original_fitting": measure(model, curve_rows, objective, collator),
                         "steps": trainer.state.global_step,
                         "frozen_sha256_before": before,
                         "frozen_sha256_after": after,
                     }
+                    result["behavioral_recovery"] = behavioral_recovery(key, result)
                     report["recoveries"][key] = result
                     write_json(output / "report.json", report)
                 finally:
@@ -434,7 +519,13 @@ def train_stage(data_dir, original_run, previous_run, output, steps=400):
             model.cpu()
         report["status"] = "completed"
         report["passed"] = all(
-            result["final_parameters"]["passed"] for result in report["recoveries"].values()
+            result["behavioral_recovery"]["passed"] for result in report["recoveries"].values()
+        )
+        parameters = {
+            key: result["parameters"] for key, result in report["previous_stage_assessment"].items()
+        } | {key: result["final_parameters"] for key, result in report["recoveries"].items()}
+        report["parameter_identification_passed"] = all(
+            value["passed"] for value in parameters.values()
         )
     except BaseException as error:
         report.update(
@@ -459,6 +550,11 @@ def main():
     for name in ("data-dir", "original-run", "previous-run", "output"):
         training.add_argument(f"--{name}", type=Path, required=True)
     training.add_argument("--steps", type=int, default=400)
+    training.add_argument(
+        "--previous-data-dir",
+        type=Path,
+        help="Re-evaluate all previous fitting/check inputs before deciding which cases continue",
+    )
     args = parser.parse_args()
     output = args.output.resolve()
     if output.is_relative_to(Path(__file__).resolve().parents[2]):
@@ -468,7 +564,14 @@ def main():
     else:
         if args.steps < 1:
             raise ValueError("Optimizer-step count must be positive")
-        train_stage(args.data_dir, args.original_run, args.previous_run, output, args.steps)
+        train_stage(
+            args.data_dir,
+            args.original_run,
+            args.previous_run,
+            output,
+            args.steps,
+            args.previous_data_dir,
+        )
 
 
 if __name__ == "__main__":

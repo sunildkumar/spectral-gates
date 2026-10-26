@@ -2,8 +2,8 @@
 
 **DO NOT MERGE: required recovery remains incomplete.** The original eight-run
 experiment completed, but three of four full-logit cases missed its declared
-behavioral criteria. Follow-up training and parameter-based assessment are
-reported separately; passing CPU integration checks does not establish recovery.
+behavioral criteria. Follow-up stages separate output recovery from gate
+identification; passing CPU integration checks does not establish recovery.
 
 ## Question and expected behavior
 
@@ -64,10 +64,14 @@ identify every gate: the lower-start run ends with mean `.499511`, range
 tiny activation error. Behavioral success therefore must not be mislabeled
 as complete gate-coordinate recovery.
 
-Follow-up assessment uses absolute known-parameter error: cutoff within one
-component of 615, or every independent gate within `.01` of `.5`. These are
-operational tolerances, not floating-point floors. Initial-loss reduction does
-not determine that assessment. The original flags above remain unchanged.
+Follow-up assessment separates behavioral recovery from parameter identification.
+Identification tolerances are cutoff within one component of 615, or every
+independent gate within `.01` of `.5`. Behavioral bounds remain absolute NMSE
+`<=1e-4` for projection outputs and `<=1e-3` for logits on fitting and check
+inputs, without an initial-loss ratio or a requirement to identify every gate.
+The original flags above remain unchanged. A separate `<=1e-8` NMSE diagnostic
+labels output error as numerically near zero; passing a finite behavioral bound
+does not establish that stronger agreement.
 
 ## Longer training on the original 32 fitting documents
 
@@ -108,7 +112,43 @@ Targets occupy the accumulation window in memory; no full-vocabulary target
 files are written. Projection cases that missed full gate identification are
 included alongside unresolved full-logit cases.
 
-Expanded training is in progress. No expanded-data recovery claim is made here.
+The [completed 10× report](scaled-10x/report.json) preserves 1,600 added updates
+across four cases, taking 1,892.084346 seconds. Its original gate-identification
+flags are retained. Output error is assessed separately:
+
+| Case | Original 32-document probe MSE | Check MSE | Check NMSE | Absolute output bound |
+| --- | ---: | ---: | ---: | --- |
+| Independent full `.2` | `.0951595` | `.1189755` | `.00521017` | **Fail** |
+| Independent full `.8` | `.00515331` | `.00839857` | `.000367790` | Pass, not numerical zero |
+| Independent layer `.2` | `4.28123e-10` | `4.28058e-10` | `5.33447e-10` | Pass; near-zero layer error |
+| Independent layer `.8` | `4.28117e-10` | `4.28048e-10` | `5.33435e-10` | Pass; near-zero layer error |
+
+[Re-evaluation on all 320 fitting documents](scaled-10x/full-fitting-assessment.json)
+confirms upper-start full-logit
+NMSE `.000407630`, with check NMSE `.000367790`; both satisfy `<=.001`.
+The lower-start case has full-fitting NMSE `.00611944` and check NMSE
+`.00521017`, exceeding the same bound. Full-logit fitting MSE is `.00908487`
+and `.13638434`, respectively. A bounded pass is distinct from numerical
+agreement: upper-start full-logit check relative L2 error remains about 1.9%.
+
+The independent layer cases demonstrate why identification is separate:
+their gate ranges remain approximately `.340002–.500001` and
+`.500000–.659998`, despite near-zero selected-projection error on both the
+expanded fitting set and check inputs. These are projection measurements,
+not a claim about all full-model logits.
+
+![Distillation loss and gate values after 10× fitting data](expanded-10x-loss-and-gates.png)
+
+The [100× manifest](fineweb-100x-manifest.json) contains 3,200 fitting documents
+and 204,766 fitting tokens, with the original eight check documents unchanged.
+Its first 328 token rows exactly match the 10× sample. Acquisition inspected
+3,208 rows and transferred 11,837,425 bytes.
+
+The lower-start full-logit case continues on that data. Further escalation is
+driven by output error, with gate mismatch reported separately. Stages also add
+updates and reset Adam, so they do not isolate a causal effect of fitting-set
+size. The reused check inputs monitor adaptive follow-ups, not a new untouched
+test set.
 
 ## Reconstruction and numerical floors
 

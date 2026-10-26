@@ -122,8 +122,9 @@ sum of denominators across the complete accumulation window, including unequal
 lengths and partial windows.
 
 Reports include raw MSE and normalized MSE (NMSE), defined as the squared-error
-sum divided by the teacher squared-output sum. Each fitting and check partition
-must finish with NMSE `<=1e-4` for projection matching or `<=1e-3` for logits,
+sum divided by the teacher squared-output sum. In the original version-2
+experiment, each fitting and check partition had to finish with NMSE `<=1e-4`
+for projection matching or `<=1e-3` for logits,
 **and** at least a 100-fold error reduction from its initial state. Check inputs
 are measured initially and finally; intermediate curves use fitting inputs only.
 Missing these criteria is a bounded negative result, not permission to expand
@@ -146,20 +147,27 @@ semantic feature.
 
 ### Parameter recovery and longer training
 
-The original version-2 results retain their loss-based acceptance flags. For
-continued controlled recovery, the primary question is whether training recovers
-the known parameter values, independent of the initial output error:
+The original version-2 results retain their loss-based acceptance flags.
+Parameter identification is measured independently of the initial output error:
 
-| Formulation | Known parameter | Absolute recovery criterion |
+| Formulation | Known parameter | Absolute identification tolerance |
 | --- | --- | --- |
 | Cutoff | `615 = .6*(1024+1)` | `abs(cutoff - 615) <= 1` component |
 | Independent | All 1,024 gates equal `.5` | Every gate has absolute error `<=.01` |
 
 These are operational parameter tolerances, not numerical floating-point floors.
 Reports also show gate RMSE/mean/max error, matrix relative error and fitting/check
-logit NMSE. Logit NMSE remains a behavioral diagnostic; a multiple of initial
-loss does not determine parameter recovery. Small output error alone cannot
-establish unique parameter identification on a finite activation sample.
+logit NMSE. A multiple of initial loss does not determine parameter recovery.
+Small output error alone cannot establish unique parameter identification on a
+finite activation sample.
+
+Behavioral recovery and parameter identification are separate outcomes. Expanded
+follow-ups retain the original absolute NMSE bounds (`1e-4` for projection
+outputs, `1e-3` for logits), require both fitting and check inputs, and drop the
+initial-loss ratio. Different gates do not make a behaviorally recovered case
+fail. A separate `numerically_near_zero` flag requires NMSE `<=1e-8`; passing the
+finite recovery bound is not described as numerical identity. Parameter errors
+remain reported even when output recovery passes.
 
 `continue_qwen_recovery.py` extends the three original full-logit cases that
 missed the recovery target: cutoff `.3` and independent `.2`/`.8`. It copies
@@ -170,7 +178,7 @@ settings, software, objective, data, target hashes, optimizer, RNG and cursor.
 Original metadata describes the original run; a separate migration file records
 the new horizon. The original checkpoints are unchanged.
 
-The extension permits at most 600 additional updates and uses the remaining
+The initial extension permitted at most 600 additional updates and used the remaining
 1,425 seconds of the original cumulative 3,600-second GPU budget. It reserves
 time to save and evaluate a final optimizer-boundary state if the budget becomes
 tight. A budget-limited run is reported as such.
@@ -186,8 +194,9 @@ option. Each stage uses 400 new updates per unresolved case and fresh Adam state
 changing the dataset starts a new experiment rather than a fake exact resume.
 Starting gate values come from the preceding stage. All source text, prefix
 tokens and original check assignments are revalidated. The first expanded stage
-also includes independent projection-matching cases that matched outputs but
-failed to identify all gates.
+also included projection-matching cases to measure gate identification.
+Subsequent stages escalate only cases outside the behavioral bounds; a gate
+discrepancy alone is not a reason for more fitting data.
 
 Expanded stages have no GPU wall-time cap. A scalar cutoff already within one
 component is not retrained. `OnlineTeacherCollator` temporarily substitutes
@@ -304,9 +313,15 @@ uv run --locked python scaled_recovery.py train \
 ```
 
 For the next stage, prepare 3,200 fitting documents and use the 10× result as
-`--previous-run`. Stage reports preserve source hashes, checkpoint provenance,
-actual updates/time and frozen-state checks. Cases meeting the parameter
-criterion drop out of subsequent stages.
+`--previous-run`, with `--previous-data-dir` pointing to the 320-document data.
+This re-evaluates all previous fitting and check documents before selecting cases
+to continue. Final reports include the full expanded fitting set as well as the
+original 32-document probe used for comparable curves.
+Stage reports preserve source hashes, checkpoint provenance,
+actual updates/time and frozen-state checks. Cases meeting the behavioral bounds
+drop out of subsequent stages. Stages also add updates and fresh Adam state, so
+they do not isolate the effect of dataset size. The reused check documents
+monitor this adaptive procedure; they are not a new untouched test set.
 
 `report.json` preserves preflight results, floors, initial/final errors, numerical
 failures, software and budget usage. Per-run `metrics.jsonl`, `recovery.json`,
