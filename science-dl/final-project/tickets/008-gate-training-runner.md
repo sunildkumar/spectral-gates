@@ -1,7 +1,8 @@
 # 008: Build the gate-training runner
 
-**Status:** Implemented and verified; awaiting PR review. CPU checks and the
-approved layer-0 pretrained fixture pass; layer-27 fidelity remains unresolved.
+**Status:** Runner checks pass; awaiting review. The layer-27 reconstruction
+discrepancy is diagnosed as finite-precision error with measured loss/prediction
+effects; original threshold failures remain recorded.
 See the
 [runner interface](../GATE_TRAINING.md) and
 [downstream verification report](../experiments/gates/verification-ticket008/README.md).

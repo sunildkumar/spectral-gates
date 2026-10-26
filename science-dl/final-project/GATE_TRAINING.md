@@ -7,7 +7,8 @@ cross-entropy and masked output-matching losses on one device in FP32.
 The [verification report](experiments/gates/verification-ticket008/README.md)
 tests whether all-open gates reproduce the original model, accumulated gradients
 match an unsplit batch, and checkpoint/resume reproduces uninterrupted training.
-It records both passing results and a target-dependent reconstruction failure.
+It records passing runner checks and a reconstruction discrepancy traced to
+finite-precision arithmetic, including measured answer-loss and prediction effects.
 
 ## Constructing a run
 

@@ -59,7 +59,7 @@ Peak VRAM was **2.77 GiB allocated / 2.85 GiB reserved**. Continuous-run through
 at step 4 was **1.20 examples/s** for independent gates and **2.86 examples/s** for
 cutoff gates. These short runs include substantial diagnostic overhead.
 
-The CPU suite passes **197 tests and 11 subtests**, including unequal-length
+The CPU suite passes **198 tests and 11 subtests**, including unequal-length
 answer normalization, partial accumulation windows, resume across epoch
 boundaries, and validation selection. Regression tests also confirm that
 completed checkpoints are rejected before an update and that linear/cosine
@@ -88,6 +88,49 @@ numerical cause. Layer 0 was subsequently used as the runner fixture. Its pass
 does **not** establish fidelity at layer 27 or the layer-26 `down_proj` research
 target. Thresholds were not relaxed.
 
+### Does the discrepancy behave like floating-point error?
+
+We repeated layer 27 using the same CUDA `gesvd` driver in FP32 and FP64, then
+kept every model forward in FP32. If decomposition and reassociation explain the
+error, greater construction precision should reduce it; reconstructing accurately
+enough to recover the original FP32 matrix should recover the original outputs.
+
+The diagnostic reproduced the original factor hashes exactly. Relative weight
+error was **5.39e-6** when the FP32 factors were reconstructed in FP64, falling to
+**1.04e-14** with FP64 decomposition. Rounding the latter factors to FP32 gave
+**4.39e-8** reconstruction error in FP64; subsequent FP32 matrix multiplication
+raised it to **6.91e-7**. This separates decomposition accuracy, factor storage,
+and arithmetic during reconstruction.
+
+On the same 16 diagnostic examples (16 answer tokens), baseline mean answer NLL
+was **6.23159643 nats/token**:
+
+| Reconstruction | Maximum absolute per-example NLL change | Answer argmax changes |
+| --- | ---: | ---: |
+| FP32 SVD, dense | 1.53e-5 | 0/16 |
+| FP32 SVD, factorized | 1.62e-5 | 0/16 |
+| FP64 SVD → FP32 factors, dense | 8.58e-6 | 0/16 |
+| FP64 SVD → FP32 factors, factorized | 5.72e-6 | 0/16 |
+| FP64 SVD → FP64 reconstruction → FP32 weight | 0 | 0/16 |
+
+The last path recovered the original FP32 weight and all measured logits exactly.
+All paths preserved argmax predictions at every valid token; the smallest
+reference answer-token top-two margin was **0.0432**. Factor checkpoint roundtrips
+were exact, and model weights and factors remained unchanged.
+
+These results support accepting the discrepancy as ordinary finite-precision
+error with negligible measured answer-loss effects, rather than an implementation
+defect. The original FP32 factorized path still fails the strict threshold;
+even FP64 construction with FP32 factorized forwards retains some violations.
+Those flags are preserved. The production FP32 procedure and thresholds remain
+unchanged. This conclusion covers the measured examples, not every future target
+or input, and teacher-forced token comparisons are not generation evaluation.
+
+The [precision-impact report](roundoff-impact.json) records all comparisons.
+Source revision: `0194c0554db3848beecf6413e2292202ba9f3091`. The run used physical
+GPU 0, 45 forwards, zero updates and **60.87 seconds** including setup/imports,
+with **2.54 GiB** peak allocated VRAM. GPU 0 was released after completion.
+
 ## Reproduction and evidence
 
 From `science-dl/final-project`, set `HF_HOME` to the pinned-model cache,
@@ -106,15 +149,17 @@ CUDA_VISIBLE_DEVICES=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 \
 
 The script stops at the first failure, 20 update attempts or its time cap.
 The two preceding checks used 3.94 seconds and no updates, for about
-116.22 seconds total GPU time. No additional GPU run accompanies the later
-CPU-tested fixes for completed-resume rejection and learning-rate logging.
-The recorded GPU run used the executable sources at
+116.22 seconds total GPU time for the training verification and its preflights.
+GPU training was not repeated after the CPU-tested resume/logging fixes;
+the precision-impact diagnostic above used forwards only.
+The layer-0 training run used the executable sources at
 `bce189b928889fba4a6312267456117ce54d9b3a`; its hashes remain in the raw report.
 
 - Passing layer 0: [report](layer0-report.json), [budget](layer0-budget.json),
   [console](layer0-console.txt); W&B run `qwen-gate-training/gu6rk4hx`.
-- Initial layer 27: [report](report.json), [runtime/source context](context.json),
-  [console](console.txt); W&B run `qwen-gate-training/1vdas21s`.
+- Initial layer 27: [report](layer27-preflight.json),
+  [runtime/source context](layer27-context.json),
+  [console](layer27-console.txt); W&B run `qwen-gate-training/1vdas21s`.
 - Layer-27 dense/factorized comparison: [report](merged-main-diagnostic.json).
 
 The reports preserve settings, manifests, source hashes and discrepancies.
@@ -126,3 +171,16 @@ Validation here checks a loss-only hook; CPU fixtures check selection using
 synthetic metrics. Generation evaluation and recovery experiments are separate
 tests. These results support the runner's mechanics on the tested fixture, not
 task improvement or fidelity across arbitrary matrices.
+
+The precision-impact comparison uses the same cached model/data and manifest:
+
+```sh
+CUDA_VISIBLE_DEVICES=0 CUBLAS_WORKSPACE_CONFIG=:4096:8 \
+  OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 HF_HUB_OFFLINE=1 \
+  timeout --signal=TERM --kill-after=10s 600 \
+  uv run --locked --no-sync python experiments/gates/diagnose_roundoff.py \
+    --manifest experiments/gates/data/counterfact-split-v1.json \
+    --dataset "$COUNTERFACT_PATH" \
+    --previous-report experiments/gates/verification-ticket008/merged-main-diagnostic.json \
+    --output "$DIAGNOSTIC_OUTPUT"
+```
