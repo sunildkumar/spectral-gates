@@ -92,10 +92,10 @@ def plot_case(run_dir, output, key):
         row["validation/recovery/fitting_nmse"] for row in validation
     ]
     objective = "full" if "-full-" in key else "layer"
-    requirement = min(
-        report["protocol"][f"{objective}_final_nmse"],
-        result["initial"]["fitting"]["nmse"] / report["protocol"]["minimum_error_reduction"],
-    )
+    requirement = report["protocol"][f"{objective}_final_nmse"]
+    reduction_required = report["protocol"].get("minimum_error_reduction")
+    if reduction_required is not None:
+        requirement = min(requirement, result["initial"]["fitting"]["nmse"] / reduction_required)
     fig, (left, right) = plt.subplots(1, 2, figsize=(11, 4.4), constrained_layout=True)
     left.semilogy(
         [row["train/step"] for row in train],
@@ -130,8 +130,13 @@ def plot_case(run_dir, output, key):
         axis.grid(True, alpha=0.2)
         axis.legend(fontsize=8)
     fig.suptitle(
-        f"{key} · final fitting improvement "
-        f"{result['acceptance']['fitting']['reduction_factor']:.1f}×; required ≥100×"
+        f"{key} · absolute fitting NMSE bound "
+        f"{report['protocol'][f'{objective}_final_nmse']:.2g}"
+        + (
+            f"; historical reduction requirement ≥{reduction_required}×"
+            if reduction_required is not None
+            else "; no initial-loss ratio"
+        )
     )
     fig.savefig(output, dpi=170)
     plt.close(fig)

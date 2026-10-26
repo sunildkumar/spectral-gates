@@ -234,7 +234,10 @@ def main():
                         "before_continuation": source_result["final"],
                         "final": final,
                         "original_protocol_acceptance": acceptance(
-                            source_result["initial"], final, "full"
+                            source_result["initial"],
+                            final,
+                            "full",
+                            protocol_version=original["protocol"]["version"],
                         ),
                         "before_parameters": before_parameters,
                         "final_parameters": parameter_recovery(

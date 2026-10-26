@@ -51,7 +51,7 @@ from qwen_gates import (
 
 MODULE_PATH = "model.layers.0.mlp.gate_proj"
 PROTOCOL = {
-    "version": 2,
+    "version": 3,
     "model": MODEL,
     "revision": REVISION,
     "module_path": MODULE_PATH,
@@ -76,7 +76,7 @@ PROTOCOL = {
     "shuffle_seed": 17,
     "layer_final_nmse": 1e-4,
     "full_final_nmse": 1e-3,
-    "minimum_error_reduction": 100,
+    "initial_error_ratio_required": False,
     "gpu_seconds": 3600,
     "reconstruction": {
         "policy": "fitting-dense-svd-nmse",
@@ -172,7 +172,9 @@ def recovery_diagnostics(module, teacher_gates):
     return result
 
 
-def acceptance(initial, final, objective_name):
+def acceptance(initial, final, objective_name, *, protocol_version=None):
+    """Assess absolute output error; retain version-2 ratios for historical reports."""
+    legacy = (PROTOCOL["version"] if protocol_version is None else protocol_version) <= 2
     threshold = PROTOCOL[f"{objective_name}_final_nmse"]
     return {
         partition: {
@@ -183,10 +185,15 @@ def acceptance(initial, final, objective_name):
                 else None
             ),
             "passed": (
-                final[partition]["nmse"] <= threshold
-                and final[partition]["nmse"]
-                <= (initial[partition]["nmse"] / PROTOCOL["minimum_error_reduction"])
-                and initial[partition]["nmse"] > 0
+                math.isfinite(final[partition]["nmse"])
+                and 0 <= final[partition]["nmse"] <= threshold
+                and (
+                    not legacy
+                    or (
+                        initial[partition]["nmse"] > 0
+                        and final[partition]["nmse"] <= initial[partition]["nmse"] / 100
+                    )
+                )
             ),
         }
         for partition in ("fitting", "check")

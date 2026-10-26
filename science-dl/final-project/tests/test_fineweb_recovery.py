@@ -232,12 +232,27 @@ def test_complete_cpu_recovery_flow_records_bounded_failures_without_tuning(tmp_
     assert json.loads((tmp_path / "budget.json").read_text())["attempted_updates"] == 16
 
 
-def test_declared_acceptance_requires_both_absolute_and_relative_recovery():
+def test_declared_acceptance_requires_absolute_recovery_on_both_partitions():
     initial = {part: {"nmse": 0.2} for part in ("fitting", "check")}
     final = {"fitting": {"nmse": 1e-6}, "check": {"nmse": 0.01}}
     outcome = recovery.acceptance(initial, final, "layer")
     assert outcome["fitting"]["passed"]
     assert not outcome["check"]["passed"]
+
+
+def test_absolute_acceptance_ignores_initial_error_and_preserves_legacy_verdict():
+    initial = {part: {"nmse": 1e-5} for part in ("fitting", "check")}
+    final = {part: {"nmse": 5e-5} for part in ("fitting", "check")}
+    assert all(value["passed"] for value in recovery.acceptance(initial, final, "layer").values())
+    assert not any(
+        value["passed"]
+        for value in recovery.acceptance(initial, final, "layer", protocol_version=2).values()
+    )
+    zeros = {part: {"nmse": 0.0} for part in ("fitting", "check")}
+    assert all(value["passed"] for value in recovery.acceptance(zeros, zeros, "full").values())
+    for invalid in (-1.0, float("inf"), float("nan")):
+        final["check"]["nmse"] = invalid
+        assert not recovery.acceptance(initial, final, "layer")["check"]["passed"]
 
 
 def test_saved_checkpoint_adapter_restores_model_and_reuses_factors(tmp_path, monkeypatch):

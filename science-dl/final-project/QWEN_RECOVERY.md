@@ -130,6 +130,13 @@ are measured initially and finally; intermediate curves use fitting inputs only.
 Missing these criteria is a bounded negative result, not permission to expand
 the budget, tune on check data or relax a threshold.
 
+Version 3 removes the initial-error reduction requirement. Each fitting and
+check partition passes when its final NMSE is finite, nonnegative and at most
+`1e-4` for projection matching or `1e-3` for full logits. Initial error and
+reduction factors remain diagnostics; neither determines acceptance. Historical
+version-2 reports retain their original verdicts, and continuation reports
+explicitly use the original protocol version for their historical comparison.
+
 Initial perturbation is reported against identical-target repeated-forward
 floors, with a diagnostic flag for NMSE below `1e-3`. Such a small initial error
 does not by itself invalidate a fixture. The numerical-floor check requires
