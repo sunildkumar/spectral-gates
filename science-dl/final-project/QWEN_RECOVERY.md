@@ -1,0 +1,186 @@
+# Controlled spectral recovery inside Qwen
+
+`qwen_recovery.py` tests whether gates in a frozen Qwen projection can recover
+reachable teacher behavior on a small fixed plain-text sample. It uses saved
+spectral factors, document-separated fitting/check inputs and both projection
+and full-model output matching. This is a machinery and optimization diagnostic;
+it does not measure task learning, generalization to a benchmark, or whether
+FineWeb matches Qwen's undisclosed pretraining mixture.
+
+The implementation is stacked on ticket 008, PR #64, commit
+`b8ad81f73f7539d2efefb28aef97ff9e3ddf7a3f`. Model patching, factor validation,
+spectrum scaling and gate checkpoints belong to `qwen_gates.py`. Objectives,
+optimizer, normalization across accumulated microbatches, logging and resume
+checkpoints belong to `gate_training.py`. Recovery adds teacher construction,
+bounded cache IO, document manifests and numerical diagnostics.
+
+## Fixed data and protocol
+
+The [sample manifest](experiments/gates/data/fineweb-recovery-v1.json) records
+40 distinct source documents from `HuggingFaceFW/fineweb` revision
+`9bb295ddab0e05d785b879661af7260fed5140fc`, shard
+`sample/10BT/000_00000.parquet`. The procedure takes the first distinct nonempty
+documents in the shard prefix, inspecting at most 256 rows; it is a convenience
+sample, not a uniform corpus sample. Acquisition stops before a read would exceed
+1 GiB of response bodies and rejects servers that ignore byte ranges.
+
+The prepared sample inspected 40 rows and transferred 5,957,620 bytes. Split seed
+7 assigns 32 documents to fitting and 8 to check **before tokenization**. Source
+row numbers, dataset IDs, text SHA256s and exact assignments are persisted.
+Each document contributes one prefix of at most 64 tokens, with no special
+tokens, instructions or chat template. All 40 prepared prefixes have 64 tokens:
+2,048 fitting and 512 check tokens.
+
+Raw documents and token IDs remain outside Git. `tokens.json` binds the manifest
+and exact token rows with SHA256s. The run loader re-tokenizes persisted source
+text using the cached immutable Qwen tokenizer and rejects disagreement.
+Neither split assignments nor tokenization depends on training seeds.
+
+The target is zero-based layer 0 `gate_proj` in
+`Qwen/Qwen3-0.6B-Base@da87bfb608c14b7cf20ba1ce41287e8de496c0cd`.
+The pretrained CLI requires a saved 006 gate checkpoint selecting only that
+projection, with the original spectrum. It validates the checkpoint, extracts
+its factor artifacts and reuses them without another SVD. One model is reused
+sequentially for teachers and fresh students; no teacher backbone is duplicated.
+The all-open preflight compares original weights, projection outputs and valid
+logits on every prepared document, stopping on the first violation of 006's
+unchanged tolerances. An all-open failure blocks optimization.
+
+| Setting | Declared value |
+| --- | --- |
+| Independent teacher | Saved factors with spectrum `2*s`, all gates `.5` |
+| Independent fresh student initializations | `.2`, `.8` |
+| Cutoff teacher | Cutoff `.6*(rank+1)`, temperature `2` |
+| Cutoff fresh student initializations | `.3*(rank+1)`, `.85*(rank+1)`, temperature `2` |
+| Objectives | Cached projection MSE, then full-model logit MSE |
+| Optimizer/scheduler | Adam, learning rate `.01`, constant scheduler, no weight decay/regularization |
+| Seeds | Initialization 11, training 13, shuffle 17; split seed remains 7 |
+| Batch | Microbatch 1, accumulation 8 |
+| Limits | 400 layer steps/run, 200 logit steps/run; 8 runs, at most 2,400 updates |
+| Wall-time cap | 3,600 seconds including model setup, teacher caching and evaluation |
+| Curves/checkpoints | Log every 10 steps, fitting-only diagnostics every 50, checkpoint every 100 and final |
+| Selection | Fixed-budget final state; no check-driven tuning or selection |
+
+The general 008 runtime is PyTorch 2.14.1+cu126, Transformers 5.20.2 and Accelerate
+1.11.0. Original LASER remains in `.venv-laser` with PyTorch 2.8.0+cu126 and
+Transformers 4.57.6. The recovery run records that runtime difference and uses
+FP32, eager attention, disabled TF32, disabled gradient checkpointing and no
+training KV cache. It does not synchronize or replace the LASER environment.
+
+## Reductions and interpretation
+
+`LayerOutputMSE` sums squared differences between student and cached teacher
+projection outputs on valid positions. Its denominator is valid positions times
+projection output width. Inputs to that projection are cached from the teacher;
+with a single intervened matrix, its upstream inputs remain unchanged.
+
+`FullModelOutputMSE` compares all vocabulary logits from the actual student Qwen
+forward pass with detached teacher logits. Its denominator is valid positions
+times vocabulary size. There is no causal shift or next-token ground-truth loss.
+Both objectives explicitly select valid positions before subtraction, excluding
+padding even if padded target values are nonfinite. The shared runner uses the
+sum of denominators across the complete accumulation window, including unequal
+lengths and partial windows.
+
+Reports include raw MSE and normalized MSE (NMSE), defined as the squared-error
+sum divided by the teacher squared-output sum. Each fitting and check partition
+must finish with NMSE `<=1e-4` for projection matching or `<=1e-3` for logits,
+**and** at least a 100-fold error reduction from its initial state. Check inputs
+are measured initially and finally; intermediate curves use fitting inputs only.
+Missing these criteria is a bounded negative result, not permission to expand
+the budget, tune on check data or relax a threshold.
+
+Initial perturbation is reported against identical-target repeated-forward
+floors, with a diagnostic flag for NMSE below `1e-3`. Such a small initial error
+does not by itself invalidate a fixture. The numerical-floor check requires
+initial error to exceed the measured repeat floor by 100-fold; a failure stops
+and preserves the measurements for review.
+
+Same-basis teachers define the recovery target. For independent gates,
+`2*s*.5=s` is reachable exactly in the saved spectral coordinates, but the saved
+FP32 SVD reconstruction can differ from original weights. The report keeps the
+original-model SVD output floor separate from repeated same-basis teacher error.
+Gate-coordinate errors, spectrum-weighted matrix error, weak-component count
+and cutoff error are separate diagnostics. Behavioral recovery need not identify
+every weak or unobserved component. No component index is interpreted as a
+semantic feature.
+
+Frozen backbone/factors/bias hashes must match before and after each run, with
+an additional original-backbone check across constructions. Hashing uses small
+CPU slices rather than another full backbone snapshot. Checkpoints use 006/008's
+gate/factor, optimizer, scheduler, RNG and data-position conventions.
+
+## Target storage and memory bound
+
+Teacher forward passes use one document at a time. Each document's detached FP32
+projection inputs/outputs and full-vocabulary logits are immediately saved as
+separate CPU files. Layer fitting reads only the layer file. Dataset rows contain
+IDs, paths, partitions, token counts and per-file SHA256s. Thus the runner's
+initial content fingerprint never loads tensor targets; the collator verifies
+file contents and loads just the requested microbatch.
+
+For 64 tokens, vocabulary 151,936, input width 1,024 and output width 3,072:
+
+| Payload | Upper bound |
+| --- | ---: |
+| Logits per document | 38,895,616 bytes / 37.1 MiB |
+| Layer inputs and outputs per document | 1,048,576 bytes / 1 MiB |
+| One teacher, 40 documents on disk | 1,597,767,680 bytes / 1.49 GiB |
+| Both teachers on disk | 2.98 GiB |
+| CPU target tensors during accumulation prefetch | 399,441,920 bytes / 381 MiB |
+
+The CPU bound allows eight prefetched microbatches plus two document-sized
+temporary copies. File decoding/hash buffers, Python objects and allocator
+overhead are additional. Model/autograd GPU memory is separate and measured by
+the shared runner. Cache files and factors stay outside Git.
+
+## Commands
+
+From `science-dl/final-project`, prepare the bounded sample with CUDA hidden:
+
+```sh
+CUDA_VISIBLE_DEVICES='' uv run --locked --no-default-groups \
+  --group cpu --group dev --group recovery-data \
+  python prepare_fineweb_recovery.py \
+  --output /tmp/nyu-ticket010-fineweb \
+  --dataset-revision 9bb295ddab0e05d785b879661af7260fed5140fc \
+  --allow-tokenizer-download
+```
+
+This command creates a new directory and refuses to overwrite an existing one.
+For a tokenizer failure after acquisition, add `--tokenize-saved` to reuse raw
+documents. PyArrow 19.0.1 is pinned in the optional `recovery-data` group.
+The maintained sampling code does not require a general dataset framework.
+
+CPU checks:
+
+```sh
+CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  uv run --locked --no-default-groups --group cpu --group dev pytest -q
+uv run --locked --no-default-groups --group cpu --group dev \
+  ruff check fineweb_recovery.py prepare_fineweb_recovery.py \
+  qwen_recovery.py tests/test_fineweb_recovery.py
+```
+
+Use only the explicitly assigned physical GPU 1 after the handoff and review.
+Use the locked general CUDA environment and existing immutable model cache;
+do not switch dependency groups while the environment is in use. Set
+`FACTOR_CHECKPOINT` to the validated layer-0 gate checkpoint and
+`RECOVERY_OUTPUT` to a new external output directory:
+
+```sh
+CUDA_VISIBLE_DEVICES=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 \
+  OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  timeout --signal=TERM 3600 \
+  uv run --locked python qwen_recovery.py \
+  --data-dir /tmp/nyu-ticket010-fineweb \
+  --factor-checkpoint "$FACTOR_CHECKPOINT" \
+  --output "$RECOVERY_OUTPUT" --gpu-seconds 3600
+```
+
+`report.json` preserves preflight results, floors, initial/final errors, numerical
+failures, software and budget usage. Per-run `metrics.jsonl`, `recovery.json`,
+`run.json` and final gate checkpoints preserve trajectories and reproduction
+metadata. An existing output directory cannot reset the budget; retries need
+explicit accounting against the cumulative cap. An outer timeout may leave
+`status: started`; treat that as incomplete, never as success.

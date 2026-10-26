@@ -14,7 +14,7 @@ Keep the initial scope small; add later experiments after reviewing the first re
 | [007: Reproducible training data](007-reproducible-training-data.md) | Complete; merged | Share seeded split manifests and correct answer-only batches. |
 | [008: Gate-training runner](008-gate-training-runner.md) | Runner verified; numerical limitation quantified; awaiting review | Train only gates with HF Trainer, logging, and checkpoint/resume. |
 | [009: Shared evaluation](009-shared-gate-evaluation.md) | Implemented; awaiting PR review | Evaluate base, LASER, and learned gates with identical scoring. |
-| [010: Qwen controlled recovery](010-qwen-controlled-recovery.md) | Planned | Recover known targets on a fixed FineWeb sample. |
+| [010: Qwen controlled recovery](010-qwen-controlled-recovery.md) | CPU ready; pretrained preflight pending | Recover known targets on a fixed FineWeb sample. |
 | [011: One-batch task learning](011-one-batch-task-learning.md) | Planned | Diagnose answer-only fitting on 16–32 CounterFact examples. |
 | [012: Bounded training pilot](012-bounded-gate-training-pilot.md) | Planned | Assess validation performance and cost before scaling up. |
 

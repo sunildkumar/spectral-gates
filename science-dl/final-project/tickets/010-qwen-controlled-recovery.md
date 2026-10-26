@@ -1,6 +1,8 @@
 # 010: Controlled Qwen recovery on FineWeb
 
-**Status:** Planned. **Dependencies:** 006 and 008; reuse 005's recovery design
+**Status:** CPU implementation and fixed sample prepared; pretrained execution
+pending exact-data fidelity preflight. See [protocol and commands](../QWEN_RECOVERY.md).
+**Dependencies:** 006 and 008; reuse 005's recovery design
 and 007's manifest/seed conventions.
 
 ## Goal
