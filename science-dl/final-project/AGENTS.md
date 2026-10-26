@@ -104,6 +104,41 @@ file's purpose and behavior without reconstructing the agent's work session.
 
 ## Verification and experiment reports
 
+### Failed verification blocks merging
+
+If any required verification or agreed ticket acceptance criterion fails, lead
+the PR description, review verdict, and completion/status message with
+**DO NOT MERGE — required verification failed.** Name the failed check and
+state the expected result, observed result, evidence location, and next step.
+Do not bury this warning beneath passing test counts or implementation progress.
+Required checks that were not run, were interrupted, or lack evidence also block
+a ready-to-merge recommendation; explicitly report them as unverified.
+
+This applies to authors, reviewers, and orchestrators. Passing unit tests, green
+CI, a successful rebase, working infrastructure, or partial experimental success
+does not compensate for a failed required recovery or scientific verification.
+For example, if four recovery runs are required and only one passes, the ticket
+remains incomplete and the PR must not be recommended for merging.
+
+Keep the PR in draft (or return it to draft), mark the ticket blocked/incomplete,
+and keep the PR description and result report consistent with the latest
+evidence. Preserve the failed measurements and original acceptance criteria.
+Do not proceed past a dependent verification gate or describe the work as
+"ready," "complete," or having "no blocking issues" while a required check is
+unresolved. A valid negative research result can be informative and still fail
+the ticket's agreed completion criteria.
+
+Investigate failures rather than dismissing them as floating-point error,
+insufficient training, or an overly strict threshold without evidence. Do not
+silently relax criteria, substitute an easier fixture, or reclassify a required
+check as optional. Propose any change to the owner explicitly. Only the owner's
+explicit approval of a revised requirement or a specific exception can lift that
+block; document the decision and retain the original failed result. Approval to
+investigate or continue training is not approval to merge. Root PR approval
+requirements still apply.
+
+### Writing reports
+
 Write for future researchers and maintainers. State the question, expected
 behavior and its rationale, method, measured result, and limits of the conclusion.
 For example, explain why all-open full-rank spectral gates should reproduce the
