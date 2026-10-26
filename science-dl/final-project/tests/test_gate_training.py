@@ -236,6 +236,36 @@ def batch_inputs(batch):
     return {k: v for k, v in AnswerOnlyCollator.model_inputs(batch).items() if k != "labels"}
 
 
+@pytest.mark.parametrize("steps", [1, 4])
+def test_completed_resume_rejects_without_updating_gates(tmp_path, steps):
+    # Four updates per epoch: exercise both a mid-epoch and an epoch-end checkpoint.
+    c = config(max_steps=steps, microbatch_size=1, accumulation_steps=4, scheduler="constant")
+    completed = trainer(tmp_path / "completed", cfg=c, data=examples(16))
+    completed.train()
+    capture = Capture()
+    resumed = trainer(tmp_path / "resume", cfg=c, data=examples(16), capture=capture)
+    before = gate_vector(resumed.handle).clone()
+    with pytest.raises(ValueError, match="already reached the optimizer-step budget"):
+        resumed.train(resume_from_checkpoint=str(tmp_path / "completed" / f"checkpoint-{steps}"))
+    assert not capture.gradients
+    assert resumed.committed_examples == 0
+    assert torch.equal(gate_vector(resumed.handle), before)
+
+
+@pytest.mark.parametrize("scheduler", ["linear", "cosine"])
+def test_logged_learning_rates_match_actual_optimizer_updates(tmp_path, scheduler):
+    c = config(scheduler=scheduler, logging_steps=1)
+    capture = Capture()
+    t = trainer(tmp_path, cfg=c, capture=capture)
+    t.train()
+    records = [json.loads(line) for line in (tmp_path / "metrics.jsonl").read_text().splitlines()]
+    logged = [record["train/learning_rate"] for record in records if "train/step" in record]
+    assert logged == capture.lrs
+    assert logged[0] == c.learning_rate
+    assert logged[-1] > 0
+    assert t.optimizer.param_groups[0]["lr"] == 0
+
+
 def test_unfinished_accumulation_is_replayed_from_last_checkpoint(tmp_path):
     reference = trainer(tmp_path / "reference")
     reference.train()

@@ -239,6 +239,7 @@ class TrainingDiagnostics(TrainerCallback):
         self.trainer = trainer
         self.before = None
         self.gradient_norm = None
+        self.learning_rate = None
 
     def on_epoch_begin(self, args, state, control, **kwargs):
         # In Transformers 5, a resumed plain loader is wrapped for skipping
@@ -246,6 +247,7 @@ class TrainingDiagnostics(TrainerCallback):
         self.trainer.order_sampler.set_epoch(math.floor(state.epoch or 0))
 
     def on_pre_optimizer_step(self, args, state, control, **kwargs):
+        self.learning_rate = self.trainer.optimizer.param_groups[0]["lr"]
         parameters = self.trainer.handle.gate_parameters()
         if any(p.grad is None or not torch.isfinite(p.grad).all() for _, p in parameters):
             raise RuntimeError("Missing or nonfinite gate gradient")
@@ -262,7 +264,7 @@ class TrainingDiagnostics(TrainerCallback):
         record = {
             "train/step": state.global_step,
             "train/loss": trainer.window_sum / trainer.window_count,
-            "train/learning_rate": trainer.optimizer.param_groups[0]["lr"],
+            "train/learning_rate": self.learning_rate,
             "train/gradient_norm": self.gradient_norm,
             "train/examples_seen": trainer.committed_examples,
         }
@@ -598,6 +600,8 @@ class GateTrainer(Trainer):
             != json.loads((path / "trainer_state.json").read_text())["global_step"]
         ):
             raise ValueError("Runner and Trainer checkpoint steps disagree")
+        if saved["global_step"] >= self.run_config.max_steps:
+            raise ValueError("Checkpoint has already reached the optimizer-step budget")
         self.committed_examples = saved["data_position"]["committed_examples"]
         if saved["data_position"] != self.data_position():
             raise ValueError("Saved data permutation/cursor mismatch")

@@ -57,8 +57,7 @@ environments or synchronize another experiment's environment.
 
 Ordinary `uv sync --locked` / `uv run --locked ...` select `cuda` and `dev`:
 PyTorch **2.14.1+cu126** and Transformers **5.20.2** on Linux/Windows (PyPI Torch
-on macOS). The owner approved updating the general environment independently of
-LASER. The CUDA 12.6 build preserves compatibility with this host's driver.
+on macOS). The CUDA 12.6 build preserves compatibility with this host's driver.
 Hide GPUs for CPU fixture tests with `CUDA_VISIBLE_DEVICES=''`.
 
 CPU-only CI uses the alternative `cpu` group (PyTorch **2.14.1+cpu**, same
@@ -74,8 +73,8 @@ dependency groups while a process is using the environment.
 
 LASER uses `UV_PROJECT_ENVIRONMENT="$PWD/.venv-laser"` and
 `--no-default-groups --group laser`, retaining PyTorch **2.8.0+cu126**,
-Transformers **4.57.6**, and their compatible dependencies. Its existing
-environment is untouched. The no-argument search script selects this environment
+Transformers **4.57.6**, and their compatible dependencies.
+The no-argument search script selects this environment
 and group automatically; [LASER commands](experiments/laser/README.md#commands)
 show the equivalent invocation. Add `--group dev` for LASER pytest/Ruff.
 The `cpu`, `cuda`, and `laser` groups are mutually exclusive installation choices,
