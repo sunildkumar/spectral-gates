@@ -115,11 +115,14 @@ trainer.validation_hook = ValidationEvaluator(
 ```
 
 The lambda retrieves the current handle after the runner replaces it during
-resume. Each call writes `validation/step-N/` and returns scalar metrics including
+resume. Each call writes a fresh `validation/step-N/attempt-000/` (then `001`,
+`002`, and so on for repeated steps) and returns scalar metrics including
 `primary_accuracy`, `token_mean_answer_loss`, example-mean loss, and counts.
-Use a fresh evaluation directory if intentionally rescoring an already recorded
-step; outputs are never silently overwritten. The hook accepts validation only;
-its settings cannot override the method or partition.
+Completed and partial attempts remain intact. This lets training resume from an
+earlier checkpoint and repeat validation after a crash without overwriting or
+rejecting the prior attempt. Standalone `evaluate_partition` still refuses an
+existing destination. The hook accepts validation only; its settings cannot
+override the method or partition.
 
 The runner alone owns the selected checkpoint, saves it, and resumes selection
 state. Its rule maximizes primary accuracy, then minimizes token-mean answer CE,

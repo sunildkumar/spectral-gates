@@ -355,13 +355,20 @@ class ValidationEvaluator:
             {"primary_accuracy": 0, "token_mean_answer_loss": 0}, optimizer_step
         )
         handle = self.handle() if callable(self.handle) else self.handle
+        step_dir = self.output_dir / f"step-{optimizer_step}"
+        step_dir.mkdir(parents=True, exist_ok=True)
+        attempt = 0
+        destination = step_dir / f"attempt-{attempt:03d}"
+        while destination.exists():
+            attempt += 1
+            destination = step_dir / f"attempt-{attempt:03d}"
         result = evaluate_partition(
             model,
             self.tokenizer,
             manifest_path=self.manifest_path,
             dataset_path=self.dataset_path,
             partition="validation",
-            output_dir=self.output_dir / f"step-{optimizer_step}",
+            output_dir=destination,
             method="learned",
             handle=handle,
             **self.settings,

@@ -12,7 +12,11 @@ This checks evaluation machinery; it includes no gate optimization or test scori
   parity/reload checks, unchanged reconstruction diagnostics, time, and memory.
 - [Runtime and artifact hashes](runtime.json): software, precision, model/data
   identities, scoring, fixtures, source hashes, and hashes of all 33 local outputs.
-- [CPU test output](cpu-tests.txt): **181 tests and 11 subtests passed**.
+- [Initial CPU test output](cpu-tests.txt): **181 tests and 11 subtests passed**.
+- [Resume-regression CPU test output](cpu-resume-tests.txt): **183 tests and
+  11 subtests passed** after adding validation-attempt isolation.
+- [Training-tokenizer metadata](tokenizer5-inspection.json): actual cached
+  Transformers-5 tokenizer provenance, checked without loading a model or GPU.
 - [Evaluation API and commands](../../GATE_EVALUATION.md).
 
 The private project-local environment was
@@ -153,3 +157,59 @@ selected layer-26 task-learning target.
 No optimization, checkpoint search, LASER sweep, test evaluation, tickets 010–012,
 or claim of learned improvement is included. Ticket 008 can use the hook and
 existing `gates.pt` contract without adopting any evaluator-owned selection state.
+
+## Resume and training-tokenizer integration
+
+Validation now writes `step-N/attempt-000/`, then `attempt-001/` and later unused
+attempts when the same optimizer step is repeated. This preserves an earlier
+completed or partial evaluation when training resumes from a checkpoint before
+that step. The standalone evaluator still refuses an existing destination.
+Two CPU regression cases repeat the same callback step, with and without a
+partial prior attempt, and verify unchanged old files, identical metrics other
+than elapsed time, and exact mixed-mode/parameter restoration after each call.
+The full suite passes **183 tests and 11 subtests**, and Ruff checks pass.
+Only callback output-directory selection changed; scoring code and original
+GPU reports remain unchanged. The source hash in `runtime.json` identifies the
+original GPU-verified revision, before this callback-only follow-up. No GPU was
+used for the follow-up.
+
+The actual pinned tokenizer was separately loaded with ticket 008's tokenizer
+runtime: Transformers **5.20.2**, tokenizers **0.23.3**, huggingface-hub **2.3.0**.
+The check reproduced the shared loader's configuration-path verification and
+`AutoTokenizer.from_pretrained(MODEL, revision=REVISION, local_files_only=True)`
+call. It loaded no model, exposed no CUDA devices, and used its own project-local
+`.build/tokenizer5-env`; the training and baseline environments were untouched.
+
+The returned `Qwen2Tokenizer` has no `init_kwargs["_commit_hash"]`, but its
+`vocab_file` and `merges_file` both retain paths inside immutable snapshot
+`da87bfb608c14b7cf20ba1ce41287e8de496c0cd`; `tokenizer_file` is `None`.
+Its name matches the pinned model. These values satisfy `_validate_identity`'s
+existing retained-vocabulary-path fallback. No provenance stamp, shared-loader
+change, or relaxed identity check is needed for that tokenizer. This check covers
+tokenizer identity, not full-model numerical equivalence across runtimes.
+
+The CPU-only metadata inspection can be reproduced after installing the exact
+three tokenizer package versions into a private environment with uv:
+
+```sh
+UV_CACHE_DIR=/tmp/nyu-final-project-uv-cache uv venv .build/tokenizer5-env
+UV_CACHE_DIR=/tmp/nyu-final-project-uv-cache uv pip install \
+  --python .build/tokenizer5-env/bin/python --link-mode symlink \
+  'transformers==5.20.2' 'tokenizers==0.23.3' 'huggingface-hub==2.3.0'
+
+CUDA_VISIBLE_DEVICES='' HF_HUB_OFFLINE=1 \
+HF_HOME=/millcreek/home/sunil/.codex/worktrees/7f40/nyu/.build/huggingface \
+uv run --no-project .build/tokenizer5-env/bin/python - <<'PY'
+from transformers import AutoTokenizer
+from transformers.utils.hub import cached_file, extract_commit_hash
+model = "Qwen/Qwen3-0.6B-Base"
+revision = "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
+options = dict(revision=revision, local_files_only=True)
+for filename in ("config.json", "tokenizer_config.json"):
+    assert extract_commit_hash(cached_file(model, filename, **options), None) == revision
+tokenizer = AutoTokenizer.from_pretrained(model, **options)
+print(tokenizer.name_or_path, tokenizer.init_kwargs.get("_commit_hash"))
+for name in ("vocab_file", "merges_file", "tokenizer_file"):
+    print(name, tokenizer.init_kwargs.get(name))
+PY
+```

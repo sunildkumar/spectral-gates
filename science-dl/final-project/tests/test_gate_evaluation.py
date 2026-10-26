@@ -145,7 +145,7 @@ def test_saved_gates_reload_and_validation_contract(inputs, tmp_path, formulatio
     metrics = hook(model, 2)
     assert all(isinstance(value, (int, float)) for value in metrics.values())
     ge.checkpoint_selection_key(metrics, 2)
-    result = json.loads((tmp_path / "validation/step-2/result.json").read_text())
+    result = json.loads((tmp_path / "validation/step-2/attempt-000/result.json").read_text())
     assert result["metadata"]["partition"] == "validation"
     assert not result["metadata"]["test_evaluated"]
     assert_unchanged(model, gated)
@@ -277,6 +277,38 @@ def test_output_never_overwritten(inputs, tmp_path):
     evaluate(model, inputs, tmp_path)
     with pytest.raises(FileExistsError):
         evaluate(model, inputs, tmp_path)
+
+
+@pytest.mark.parametrize("partial_prior", [False, True])
+def test_validation_repeated_step_retains_attempts_and_modes(inputs, tmp_path, partial_prior):
+    model = Model()
+    model.embedding.eval()
+    handle = apply_gates(model, [GateTarget(0, "gate_proj", "independent", initial_gates=0.7)])
+    before = snapshot(model)
+    output = tmp_path / "validation"
+    step_dir = output / "step-2"
+    if partial_prior:
+        failed = step_dir / "attempt-000"
+        failed.mkdir(parents=True)
+        (failed / "examples.jsonl").write_text("partial previous attempt\n")
+    settings = {key: value for key, value in inputs.items() if key != "partition"}
+    hook = ge.ValidationEvaluator(Tokenizer(), handle=lambda: handle, output_dir=output, **settings)
+    first = hook(model, 2)
+    assert_unchanged(model, before)
+    first_path = step_dir / f"attempt-{int(partial_prior):03d}" / "result.json"
+    saved = first_path.read_bytes()
+    second = hook(model, 2)
+    assert_unchanged(model, before)
+    assert first_path.read_bytes() == saved
+    second_path = step_dir / f"attempt-{int(partial_prior) + 1:03d}" / "result.json"
+    assert second_path.is_file()
+    assert {key: value for key, value in first.items() if key != "seconds"} == {
+        key: value for key, value in second.items() if key != "seconds"
+    }
+    if partial_prior:
+        assert (step_dir / "attempt-000/examples.jsonl").read_text() == "partial previous attempt\n"
+        assert not (step_dir / "attempt-000/result.json").exists()
+    handle.restore()
 
 
 def test_base_and_laser_schema_match(inputs, tmp_path):
