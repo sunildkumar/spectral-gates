@@ -1,7 +1,9 @@
 # 010: Controlled Qwen recovery on FineWeb
 
-**Status:** CPU implementation and fixed sample prepared; pretrained execution
-pending exact-data fidelity preflight. See [protocol and commands](../QWEN_RECOVERY.md).
+**Status:** CPU implementation and fixed sample prepared; pretrained recovery
+blocked by a valid-token fidelity failure on the eighth FineWeb prefix. No
+optimization ran. See [results](../experiments/gates/recovery-ticket010/README.md)
+and [protocol and commands](../QWEN_RECOVERY.md).
 **Dependencies:** 006 and 008; reuse 005's recovery design
 and 007's manifest/seed conventions.
 
@@ -9,6 +11,13 @@ and 007's manifest/seed conventions.
 
 Demonstrate that both gate formulations can recover known, reachable behavior
 inside Qwen3-0.6B Base before interpreting task-training results.
+
+The exact-data preflight used reviewed ticket 008 commit `b8ad81f` and its saved
+layer-0 factors. Seven prefixes passed. Prefix eight's selected weight and
+projection outputs passed, but its valid-token logits failed the unchanged
+elementwise tolerance (maximum absolute difference `1.57118e-4`). GPU execution
+stopped and GPU 1 was released, with zero optimizer updates. The completion
+criteria below remain unmet; no threshold or target was changed.
 
 ## Data
 

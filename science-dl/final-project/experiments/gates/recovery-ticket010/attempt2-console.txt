@@ -1,0 +1,16 @@
+
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/310 [00:00<03:28,  1.48it/s]
+Loading weights: 100%|██████████| 310/310 [00:00<00:00, 452.85it/s]
+Traceback (most recent call last):
+  File "/millcreek/home/sunil/.codex/worktrees/627c/nyu/science-dl/final-project/qwen_recovery.py", line 545, in <module>
+    main()
+    ~~~~^^
+  File "/millcreek/home/sunil/.codex/worktrees/627c/nyu/science-dl/final-project/qwen_recovery.py", line 527, in main
+    run(model, payload["rows"], output, budget, report, factor_artifacts=factors)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/millcreek/home/sunil/.codex/worktrees/627c/nyu/science-dl/final-project/qwen_recovery.py", line 357, in run
+    raise RuntimeError(
+    ...<2 lines>...
+    )
+RuntimeError: Layer-0 reconstruction preflight failed unchanged thresholds: <urn:uuid:528ab539-c6ba-441e-8389-65704e6c3be1>

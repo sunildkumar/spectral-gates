@@ -1,5 +1,11 @@
 # Controlled spectral recovery inside Qwen
 
+**Pretrained recovery is blocked at exact-data fidelity.** The eighth FineWeb
+prefix failed the unchanged all-open valid-token logit criterion before any
+optimization. See the [stopped-run report](experiments/gates/recovery-ticket010/README.md)
+for measurements, zero-update budget usage and limitations. CPU integration and
+data preparation are complete for review.
+
 `qwen_recovery.py` tests whether gates in a frozen Qwen projection can recover
 reachable teacher behavior on a small fixed plain-text sample. It uses saved
 spectral factors, document-separated fitting/check inputs and both projection
@@ -35,6 +41,8 @@ Raw documents and token IDs remain outside Git. `tokens.json` binds the manifest
 and exact token rows with SHA256s. The run loader re-tokenizes persisted source
 text using the cached immutable Qwen tokenizer and rejects disagreement.
 Neither split assignments nor tokenization depends on training seeds.
+The prepared token rows have SHA256
+`62447a80b4b913a2fefeb580f00f752659035dc6eb8f0d410e9b9090d894b6e2`.
 
 The target is zero-based layer 0 `gate_proj` in
 `Qwen/Qwen3-0.6B-Base@da87bfb608c14b7cf20ba1ce41287e8de496c0cd`.
