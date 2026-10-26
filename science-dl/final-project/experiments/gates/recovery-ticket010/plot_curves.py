@@ -1,8 +1,8 @@
 """Plot fitting trajectories and separate check endpoints for Qwen gate recovery.
 
-Read experiment reports and metrics for trajectories, or saved independent-gate
-checkpoints for profiles by singular-component rank against the all-.5 target. No backbone or teacher
-cache is loaded. Check inputs appear only as initial/final markers because they
+Read experiment reports and metrics for trajectories, or saved gate checkpoints
+for profiles by singular-component rank against their known recovery targets.
+No backbone or teacher cache is loaded. Check inputs appear only as initial/final markers because they
 did not supply intermediate curves or checkpoint selection.
 """
 
@@ -356,15 +356,34 @@ def plot_gate_profiles(checkpoints, output):
         saved = torch.load(path, map_location="cpu", weights_only=True)
         targets = saved["targets"]
         if len(targets) != 1:
-            raise ValueError("Expected one independently gated matrix")
+            raise ValueError("Expected one gated matrix")
         name, envelope = next(iter(targets.items()))
-        if envelope["formulation"] != "independent":
-            raise ValueError("Profiles require independent gates")
-        gates = envelope["state_dict"]["gate_logits"].sigmoid().double()
+        state = envelope["state_dict"]
+        formulation = envelope["formulation"]
+        metadata = {"formulation": formulation}
+        if formulation == "independent":
+            gates = state["gate_logits"].sigmoid().double()
+            target = torch.full_like(gates, 0.5)
+        elif formulation == "cutoff":
+            rank = state["s"].numel()
+            indices = torch.arange(1, rank + 1, dtype=state["s"].dtype)
+            cutoff = (rank + 1) * state["gate_logits"].sigmoid()
+            temperature = state["temperature"]
+            gates = ((cutoff - indices) / temperature).sigmoid().double()
+            target = ((0.6 * (rank + 1) - indices) / temperature).sigmoid().double()
+            metadata.update(
+                cutoff=cutoff.item(),
+                known_cutoff=0.6 * (rank + 1),
+                temperature=temperature.item(),
+                target_values=target.tolist(),
+            )
+        else:
+            raise ValueError("Unknown gate formulation")
         if not torch.isfinite(gates).all():
             raise ValueError("Expected finite gate values")
         samples.append(
             {
+                **metadata,
                 "checkpoint": str(path.resolve()),
                 "checkpoint_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
                 "module": name,
@@ -373,12 +392,17 @@ def plot_gate_profiles(checkpoints, output):
                 "values": gates.tolist(),
                 "count": gates.numel(),
                 "mean": gates.mean().item(),
-                "rmse_from_half": (gates - 0.5).square().mean().sqrt().item(),
-                "within_0.01_of_half": int(((gates - 0.5).abs() <= 0.01).sum()),
+                "rmse_from_target": (gates - target).square().mean().sqrt().item(),
+                "within_0.01_of_target": int(((gates - target).abs() <= 0.01).sum()),
             }
         )
     if len({sample["count"] for sample in samples}) != 1:
         raise ValueError("Compare checkpoints with matching gate counts")
+    if len({sample["formulation"] for sample in samples}) != 1:
+        raise ValueError("Compare checkpoints with matching gate formulations")
+    if samples[0]["formulation"] == "cutoff":
+        plot_cutoff_profiles(samples, output)
+        return
     count = samples[0]["count"]
     fig, axes = plt.subplots(
         len(samples),
@@ -422,6 +446,62 @@ def plot_gate_profiles(checkpoints, output):
     )
 
 
+def plot_cutoff_profiles(samples, output):
+    """Show the full smooth-prefix gates and magnify the learned transition."""
+    count = samples[0]["count"]
+    ranks = range(1, count + 1)
+    fig, axes = plt.subplots(
+        len(samples),
+        2,
+        figsize=(12, 3.4 * len(samples)),
+        squeeze=False,
+        constrained_layout=True,
+    )
+    for row, sample, color in zip(
+        axes,
+        samples,
+        plt.rcParams["axes.prop_cycle"].by_key()["color"],
+    ):
+        initial = sample["case"].rsplit("-", 1)[-1]
+        for axis in row:
+            axis.plot(
+                ranks,
+                sample["values"],
+                color=color,
+                linewidth=2,
+                label=f"Learned c = {sample['cutoff']:.6f}",
+            )
+            axis.plot(
+                ranks,
+                sample["target_values"],
+                color="black",
+                linestyle="--",
+                linewidth=1.5,
+                label=f"Known c = {sample['known_cutoff']:g}",
+            )
+            axis.set_ylim(-0.03, 1.03)
+            axis.set_ylabel("Effective gate gᵢ")
+            axis.grid(alpha=0.2)
+            axis.legend(fontsize=8)
+        row[0].set_xlim(1, count)
+        row[0].set_title(f"Start cutoff fraction {initial}: full rank range")
+        row[1].set_xlim(sample["known_cutoff"] - 15, sample["known_cutoff"] + 15)
+        row[1].set_title(
+            f"Transition detail — cutoff error {sample['cutoff'] - sample['known_cutoff']:+.6f}"
+        )
+    for axis in axes[-1]:
+        axis.set_xlabel("Singular-component rank i (largest singular value first)")
+    fig.suptitle(
+        "Smooth cutoff recovery: learned gᵢ versus known target\n"
+        f"gᵢ = sigmoid((c − i) / T), T = {samples[0]['temperature']:g}"
+    )
+    fig.savefig(output, dpi=170)
+    plt.close(fig)
+    output.with_suffix(".json").write_text(
+        json.dumps({"rank_order": "descending singular value", "samples": samples}, indent=2) + "\n"
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run-dir", type=Path, required=True)
@@ -442,7 +522,7 @@ def main():
         "--gate-profile-checkpoint",
         type=Path,
         action="append",
-        help="Independent-gate checkpoint; repeat to plot values by singular-component rank",
+        help="Gate checkpoint; repeat to plot values by singular-component rank",
     )
     args = parser.parse_args()
     if args.gate_profile_checkpoint:
