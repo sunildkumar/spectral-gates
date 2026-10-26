@@ -11,6 +11,14 @@ record agreed decisions separately, with links from the README, as the project d
 
 Root repository instructions also apply.
 
+## Coordinating agents
+
+When organizing multiple ticket conversations, read [ORCHESTRATION.md](ORCHESTRATION.md)
+for thread discovery, remote app-server fallback, question handling, GPU handoffs,
+and dependency branches. Record actual thread IDs with their host; temporary
+creation IDs cannot be used for monitoring. Follow its dated handoff links for
+existing agents, then verify current state before assigning resources.
+
 ## Python execution and one-off dependencies
 
 uv is already installed. Use `uv run`, not bare system `python` or standalone

@@ -28,6 +28,8 @@ not an approved experimental plan.
 [Review the research context as a PDF](RESEARCH_CONTEXT.pdf).
 
 Agent instructions are in [AGENTS.md](AGENTS.md).
+The [agent orchestration runbook](ORCHESTRATION.md) covers remote conversation
+discovery, resource handoffs, and dependent ticket worktrees.
 
 ## Implementation status
 
