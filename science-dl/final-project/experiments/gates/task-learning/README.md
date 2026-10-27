@@ -1,6 +1,9 @@
 # One-batch task-fitting verification
 
-**Full-data cutoff and independent-gate learning demonstrated.**
+**Complete: owner accepted the proof-of-learning result.** Full-data cutoff and
+independent-gate learning are demonstrated; independent gates outperform the
+original LASER search winner on the matched validation subset. Final-test
+comparison remains deferred.
 
 The original strict all-open layer-26 elementwise checks fail on all 24 fitting
 examples for both formulations. Their flags and measurements are preserved.
@@ -67,6 +70,36 @@ memorization. The study stops after six GPU experiments (four training runs
 and two diagnostics); all checks pass. No training or final-test evaluation
 continues in the background. The report records the fixed-seed and historical
 matrix-selection limitations.
+
+## Comparison with the LASER search winner
+
+All rows below use the same 2,631 validation prompts from 877 facts.
+LASER rows are obtained by filtering the original sweep's saved predictions,
+with source SHA-256 and exact example coverage checked; learned rows use the
+shared gate evaluator. The original LASER environment differs from the gate
+environment, so this is an archived-prediction comparison, not a fresh rescore.
+Base accuracy agrees exactly across the two environments; base CE differs by
+2.13e-7 nats/token.
+
+| Model/intervention | Target matrix | Correct / 2,631 | Accuracy | Answer CE |
+| --- | --- | ---: | ---: | ---: |
+| Untouched base (archived LASER evaluation) | — | 480 | 18.24% | 6.573466328 |
+| LASER CE-selected reference, retained fraction 0.6 | Layer 26 down_proj | 496 | 18.85% | 6.290262495 |
+| LASER accuracy-search winner, retained fraction 0.8 | Layer 27 up_proj | 571 | 21.70% | 6.543386889 |
+| Learned cutoff 513.72 | Layer 26 down_proj | 501 | 19.04% | 6.275024494 |
+| Learned independent gates | Layer 26 down_proj | 681 | 25.88% | 5.571027424 |
+
+Independent gates gain 110 correct answers (+4.18 percentage points) over the
+original LASER accuracy winner. Their improvement over base is 201 answers,
+versus LASER's 91: about 2.2 times the gain. The learned cutoff improves CE
+but does not beat that LASER winner's accuracy. Matrix targets differ, so this
+does not isolate the effect of gate parameterization at a fixed matrix.
+
+The winner was selected on the full historical calibration pool, which
+includes these validation examples. This supports the accepted proof that a
+learned intervention can be more fruitful than LASER on this subset; it does
+not establish untouched-test superiority. The reserved final test is unscored.
+See [comparison aggregates and provenance](independent-full/laser-validation-comparison.json).
 
 ## Learning the cutoff on all fitting data
 

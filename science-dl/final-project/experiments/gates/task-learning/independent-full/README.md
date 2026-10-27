@@ -16,6 +16,12 @@ The selected checkpoint gets 2855/10518 fitting prompts correct (27.14%):
 substantial loss fitting, short of answer memorization. The study stops after
 six GPU experiments: four training runs and two post-training diagnostics.
 
+The owner accepted this as ticket 011's proof-of-learning outcome. On the same
+validation prompts, the original LASER accuracy-search winner gets 571/2631
+correct (21.70%), versus the learned gates' 681/2631 (25.88%).
+See the [matched comparison and its limits](../README.md#comparison-with-the-laser-search-winner);
+final test evaluation remains deferred.
+
 ![Training and validation comparison](comparison.png)
 ![All learned gate values in singular-component order](gate-maps.png)
 

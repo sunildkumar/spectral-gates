@@ -41,5 +41,9 @@
     "Validation included in historical matrix-selection calibration pool",
     "No global optimum or complete memorization established",
     "Final test unscored"
-  ]
+  ],
+  "owner_acceptance": "Ticket 011 proof-of-learning goal accepted: learned intervention improves validation performance over the original LASER search winner. Final-test comparison deferred; acceptance is not merge approval.",
+  "laser_search_winner_validation_correct": 571,
+  "laser_search_winner_validation_accuracy": 0.2170277461041429,
+  "laser_validation_comparison": "laser-validation-comparison.json"
 }

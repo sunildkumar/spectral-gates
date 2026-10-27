@@ -1,6 +1,13 @@
 # 011: Demonstrate one-batch CounterFact learning
 
-**Status:** Full-data cutoff and independent-gate learning demonstrated; awaiting owner assessment. Dependencies through ticket 010 are merged;
+**Status:** Complete — owner accepted the proof-of-learning outcome. Independent
+gates reach 681/2631 validation answers correct (25.88%), versus 571/2631
+(21.70%) for the original LASER accuracy-search winner on the same prompts.
+This supports learning a more useful intervention on this validation subset;
+the final test remains unscored. PR merge approval is separate.
+See the [matched comparison](../experiments/gates/task-learning/README.md#comparison-with-the-laser-search-winner).
+
+Dependencies through ticket 010 are merged;
 the branch is rebased onto `origin/main` at `ee9f9dc`, including the clarified
 numerical-fidelity guidance. Original strict layer-26
 all-open flags fail on all 24 fitting examples, but documented controls explain
@@ -94,7 +101,9 @@ a useful rank reduction, so the learning check has a concrete reference.
 
 ## Out of scope
 
-Dataset-wide training, large hyperparameter sweeps, test-set selection,
-regularization, and multi-matrix optimization experiments.
+The original scope excluded dataset-wide training; the owner subsequently
+authorized the full-fitting extensions reported above. Large hyperparameter
+sweeps, test-set selection, regularization, and multi-matrix optimization
+experiments remain out of scope.
 This target choice does not change ticket 010's known-target recovery fixtures
 or ticket 008's integration smoke target.

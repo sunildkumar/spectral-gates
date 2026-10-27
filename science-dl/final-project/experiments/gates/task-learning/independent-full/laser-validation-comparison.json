@@ -1,0 +1,45 @@
+{
+  "method": "Filter archived LASER predictions to the exact ordered gate-validation example IDs; no new model evaluation.",
+  "manifest_sha256": "07ea67ce53c56acd76101494c389b622a55bc0742b28a459e13f9e33cf5cdb65",
+  "ordered_validation_ids_sha256": "6745677ee858d495c9d9ab7e1edc3dd17973b6c222a23512b54b6a90f3ac4567",
+  "source_archive": "experiments/laser/runs/2026-10-24-qwen3-0.6b-counterfact/results.json",
+  "source_archive_sha256": "81f482e217268aab764ea88af2e50b532f6ac36476f3f69e5798b9c87304ce59",
+  "raw_source_root": "/millcreek/home/sunil/.codex/worktrees/7f40/nyu/.build/laser/parallel-sweep",
+  "validation_examples": 2631,
+  "validation_facts": 877,
+  "candidates": [
+    {
+      "candidate_id": "baseline",
+      "examples_file": "workers/attempt000/slot000/baseline.jsonl",
+      "examples_sha256": "988825c9c911bbf7d4d71218eb6687ac2eb7855f85b5cd11ff3f5e5ce7e61a62",
+      "correct": 480,
+      "accuracy": 0.18244013683010263,
+      "answer_tokens": 2640,
+      "answer_CE": 6.573466327710246
+    },
+    {
+      "candidate_id": "layer26-down_proj-rho0.6",
+      "examples_file": "candidates/layer26-down_proj-rho0.6.jsonl",
+      "examples_sha256": "ea34f2ef034e7de7169760624b69f4997b2ea1e748b49fe8fec7084d46bd79ba",
+      "correct": 496,
+      "accuracy": 0.18852147472443936,
+      "answer_tokens": 2640,
+      "answer_CE": 6.290262494876868
+    },
+    {
+      "candidate_id": "layer27-up_proj-rho0.8",
+      "examples_file": "candidates/layer27-up_proj-rho0.8.jsonl",
+      "examples_sha256": "65e98b5c475b2d6a270077d16527cc5403464c6725f38f4f4f19ae415dd97cff",
+      "correct": 571,
+      "accuracy": 0.2170277461041429,
+      "answer_tokens": 2640,
+      "answer_CE": 6.543386889439584
+    }
+  ],
+  "limits": [
+    "Original LASER accuracy winner was selected on the full calibration pool, which includes these validation examples.",
+    "LASER uses layer27 up_proj; learned gates use layer26 down_proj.",
+    "Archived LASER predictions use the original LASER software environment, not a fresh evaluation in the gate environment.",
+    "Final test remains unscored."
+  ]
+}
