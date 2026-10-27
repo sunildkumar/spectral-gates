@@ -1,0 +1,98 @@
+{
+  "rows": [
+    {
+      "label": "Base",
+      "fitting": {
+        "CE": 6.349214935733351,
+        "accuracy": 0.2029853584331622,
+        "correct": 2135,
+        "examples": 10518
+      },
+      "validation": {
+        "CE": 6.573466115166913,
+        "accuracy": 0.18244013683010263,
+        "correct": 480,
+        "examples": 2631
+      }
+    },
+    {
+      "label": "LASER80",
+      "fitting": {
+        "CE": 6.304569495856361,
+        "accuracy": 0.23958927552766685,
+        "correct": 2520,
+        "examples": 10518
+      },
+      "validation": {
+        "CE": 6.543386817358039,
+        "accuracy": 0.2170277461041429,
+        "correct": 571,
+        "examples": 2631
+      }
+    },
+    {
+      "label": "Independent",
+      "fitting": {
+        "CE": 4.968765873807517,
+        "accuracy": 0.29568359003612854,
+        "correct": 3110,
+        "examples": 10518
+      },
+      "validation": {
+        "CE": 5.1846192601990575,
+        "accuracy": 0.27708095781071834,
+        "correct": 729,
+        "examples": 2631
+      }
+    },
+    {
+      "label": "Cutoff",
+      "fitting": {
+        "CE": 6.300583814184144,
+        "accuracy": 0.21876782658300056,
+        "correct": 2301,
+        "examples": 10518
+      },
+      "validation": {
+        "CE": 6.529860286272102,
+        "accuracy": 0.19878373242113265,
+        "correct": 523,
+        "examples": 2631
+      }
+    },
+    {
+      "label": "Layer26 independent (context)",
+      "fitting": {
+        "CE": 5.332180722390028
+      },
+      "validation": {
+        "CE": 5.571027423608449,
+        "accuracy": 0.2588369441277081,
+        "correct": 681
+      },
+      "steps": 1000,
+      "comparison_scope": "historical context; matrix and training budget differ"
+    },
+    {
+      "label": "Layer26 cutoff (context)",
+      "fitting": {
+        "CE": 6.069934794322198
+      },
+      "validation": {
+        "CE": 6.275024493616851,
+        "accuracy": 0.1904218928164196,
+        "correct": 501
+      },
+      "steps": 200,
+      "comparison_scope": "historical context; matrix and training budget differ"
+    }
+  ],
+  "verification": {
+    "run_assessments_pass": true,
+    "matched_scoring_settings": true,
+    "fidelity_accepted": true,
+    "shared_factors": true
+  },
+  "test_evaluated": false,
+  "report_source_sha256": "dcf3d5b49e577dd7c834392dd17a65aa12b132f960d87d6eea71f604cd716511"
+}

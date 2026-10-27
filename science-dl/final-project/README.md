@@ -44,8 +44,15 @@ The [ticket index](tickets/README.md) records status, evidence, and dependencies
 including tickets 006–012 for Qwen integration and the first gate-training
 experiment. Preliminary calibration improvements are not held-out results.
 
-After ticket 011's merged full-data results, the next tickets are
-[013: second-matrix learning](tickets/013-second-matrix-gate-learning.md),
+Ticket 013's [layer-27 up_proj comparison](experiments/gates/task-learning/second-matrix/README.md)
+is complete and awaiting review: independent gates achieve 27.71% validation
+accuracy versus LASER80's 21.70%; learned cutoff achieves 19.88%. Its
+[artifact index](experiments/gates/task-learning/second-matrix/artifacts.json)
+retains factors/checkpoints for the planned composition and joint-learning
+tickets. Validation belongs to the historical matrix-selection pool; final
+test evaluation remains deferred.
+
+After review of ticket 013, the planned follow-ups are
 [014: combining separately trained interventions](tickets/014-combine-independent-interventions.md),
 and [015: joint two-matrix learning](tickets/015-joint-two-matrix-gate-learning.md).
 Both gate formulations are retained. The pilot originally planned as 012 is

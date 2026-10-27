@@ -1,6 +1,16 @@
 # 013: Learn spectral gates on a second matrix
 
-**Status:** Planned. **Dependencies:** 011 complete; reuse 006–009.
+**Status:** Complete; awaiting PR review. **Dependencies:** 011 complete; reuse 006–009.
+
+Layer-27 independent gates reach **729/2631 validation answers correct
+(27.71%)**, versus same-matrix LASER80's 571 (21.70%) and ticket 011's
+layer-26 independent result of 681 (25.88%). Learned cutoff reaches 523
+(19.88%): it improves answer loss but does not beat LASER accuracy.
+Both formulations pass machinery verification; explained FP32 roundoff and
+raw strict flags are retained. Final test remains unscored.
+See the [results, stopping decisions and figures](../experiments/gates/task-learning/second-matrix/README.md),
+[verification](../experiments/gates/task-learning/second-matrix/verification.json)
+and [durable checkpoint/factor index](../experiments/gates/task-learning/second-matrix/artifacts.json).
 
 ## Question
 
