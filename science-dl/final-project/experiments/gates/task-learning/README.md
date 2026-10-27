@@ -1,5 +1,10 @@
 # One-batch task-fitting verification
 
+The follow-up [layer-27 up_proj study](second-matrix/README.md) compares both
+formulations at the original LASER accuracy winner. Its
+[configurable full-fitting workflow](FULL_FITTING.md) reuses the shared
+training/evaluation interfaces; the layer-26 history below remains intact.
+
 **Complete: owner accepted the proof-of-learning result.** Full-data cutoff and
 independent-gate learning are demonstrated; independent gates outperform the
 original LASER search winner on the matched validation subset. Final-test

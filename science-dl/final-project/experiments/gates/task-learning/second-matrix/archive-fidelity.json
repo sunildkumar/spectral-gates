@@ -1,0 +1,43 @@
+{
+  "operation": "Lossless compact reports and byte-identical scalar logs; fidelity token arrays hashed and case layout migrated with explicit reconstruction equality.",
+  "canonical_method": "UTF-8 json.dumps(sort_keys=True,separators=(',', ':'),allow_nan=False); SHA-256",
+  "files": {
+    "independent/report.json": {
+      "raw_path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket013/independent-v1/report.json",
+      "raw_sha256": "29650e5544c6e4cfc8377db3afd94b9b8afd0e15ceef0682e40d0b5987be5106",
+      "archive_sha256": "29650e5544c6e4cfc8377db3afd94b9b8afd0e15ceef0682e40d0b5987be5106",
+      "canonical_parsed_sha256": "3a2bea78b1fb0902ab7abbf7eb305ef98b0f67e375e9d3923a65412e1106d6f1",
+      "raw_lines": 529,
+      "archive_lines": 529,
+      "parsed_equal": true
+    },
+    "cutoff/report.json": {
+      "raw_path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket013/cutoff-v1/report.json",
+      "raw_sha256": "e25d856b2174b0dd7afced352ac5bc78e3b433af8446c41f0634764c05261229",
+      "archive_sha256": "e25d856b2174b0dd7afced352ac5bc78e3b433af8446c41f0634764c05261229",
+      "canonical_parsed_sha256": "4c2863f73010c93f2f698919465a9f6a99e22cb45051c1f37b9e25e59f708aeb",
+      "raw_lines": 489,
+      "archive_lines": 489,
+      "parsed_equal": true
+    },
+    "references.json": {
+      "raw_path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket013/references-v1/report.json",
+      "raw_sha256": "e87763cd6ab29b39bd5c19ce810b480dccc053dc0e8aede82c212c44871bdec0",
+      "archive_sha256": "e87763cd6ab29b39bd5c19ce810b480dccc053dc0e8aede82c212c44871bdec0",
+      "canonical_parsed_sha256": "259b79ad9bae396d7948b582848961095071315923df5c9c93d066ee5acae6d3",
+      "raw_lines": 380,
+      "archive_lines": 380,
+      "parsed_equal": true
+    },
+    "fidelity.json + fidelity-cases.jsonl": {
+      "operation": "Token arrays replaced by hashes; all other records preserved in split JSON/JSONL layout.",
+      "raw_sha256": "f9cd67f9363c6094e339a46bf87eb0c14404bb32450e5c51503d766e83e830a1",
+      "summary_sha256": "8e6add40f919fc7a3d94b1fb9787723c2a0f61fccf553f102e55d55290bdecd7",
+      "cases_sha256": "dc22385f062cbd1851f7dd700cdddadf222e959d26bdf3eeeb9220a8b6954700",
+      "sanitized_canonical_parsed_sha256": "c09a0c59bd21d5b36178c3d372a0e87dede7c9dafc53d8361938478b625325b5",
+      "reconstructed_records_equal": true,
+      "raw_lines": 6840,
+      "archive_lines": 269
+    }
+  }
+}

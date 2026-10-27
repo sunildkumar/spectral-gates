@@ -1,0 +1,129 @@
+{
+  "accepted_for_task_fitting": true,
+  "checks": {
+    "source_repeat_exact": true,
+    "finite_output_errors": true,
+    "original_weight_reconstruction": true,
+    "source_and_frozen_state_unchanged": true,
+    "diagnostic_greedy_answers_unchanged": true,
+    "answer_CE_effect_below_1e-4": true,
+    "factorized_dense_relative_error_below_1e-5": true,
+    "source_reconstruction_relative_error_below_1e-4": true,
+    "same_frozen_basis_for_both_formulations": true
+  },
+  "comparisons": {
+    "repeated_source_vs_source": {
+      "logits": {
+        "max_abs_diff": 0.0,
+        "max_relative_error": 0.0,
+        "strict_failures": 0,
+        "comparisons": 48
+      },
+      "projection": {
+        "max_abs_diff": 0.0,
+        "max_relative_error": 0.0,
+        "strict_failures": 0,
+        "comparisons": 48
+      }
+    },
+    "dense_vs_source": {
+      "logits": {
+        "max_abs_diff": 0.0017805099487304688,
+        "max_relative_error": 2.807041528285481e-05,
+        "strict_failures": 48,
+        "comparisons": 48
+      },
+      "projection": {
+        "max_abs_diff": 0.000396728515625,
+        "max_relative_error": 5.696845164493425e-06,
+        "strict_failures": 48,
+        "comparisons": 48
+      }
+    },
+    "factorized_vs_source": {
+      "logits": {
+        "max_abs_diff": 0.001896977424621582,
+        "max_relative_error": 3.0321711165015586e-05,
+        "strict_failures": 48,
+        "comparisons": 48
+      },
+      "projection": {
+        "max_abs_diff": 0.00025844573974609375,
+        "max_relative_error": 5.630568921333179e-06,
+        "strict_failures": 48,
+        "comparisons": 48
+      }
+    },
+    "factorized_vs_dense": {
+      "logits": {
+        "max_abs_diff": 0.00046539306640625,
+        "max_relative_error": 5.992870228510583e-06,
+        "strict_failures": 34,
+        "comparisons": 48
+      },
+      "projection": {
+        "max_abs_diff": 0.00042724609375,
+        "max_relative_error": 9.113987289310899e-07,
+        "strict_failures": 0,
+        "comparisons": 48
+      }
+    }
+  },
+  "raw_report": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket013/fidelity-v1/report.json",
+  "raw_report_sha256": "f9cd67f9363c6094e339a46bf87eb0c14404bb32450e5c51503d766e83e830a1",
+  "raw_status": "failed",
+  "raw_strict_passed": {
+    "independent": false,
+    "cutoff": false
+  },
+  "factor_checkpoint": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket013/fidelity-v1/independent-initial-gates.pt",
+  "factor_checkpoint_sha256": "35cfc08f27742396c5d210f67b60e12bd4a07f9dc6a6a5d19f7dc301c0a28487",
+  "target_path": "model.layers.27.mlp.up_proj",
+  "data": {
+    "manifest_sha256": "07ea67ce53c56acd76101494c389b622a55bc0742b28a459e13f9e33cf5cdb65",
+    "dataset_sha256": "d017056125178a13728594e66a801357a8db9ed7973a7425554bb4271de9fc6f",
+    "ordered_example_ids_sha256": "4d520736b8a0a08ed823a7b7f3923740a02719fd9743a0241ef0c3c1b7c19833",
+    "examples": 10518,
+    "facts": 3506,
+    "partition": "fitting",
+    "answer_tokens": 10662
+  },
+  "max_answer_CE_error": 2.193450927734375e-05,
+  "diagnostic_greedy_scores": {
+    "source": {
+      "examples": 24,
+      "accuracy": 0.3333333333333333,
+      "prompt_plus_completion_accuracy_diagnostic": 0.375,
+      "answer_cross_entropy_token_mean": 5.816841304302216,
+      "answer_cross_entropy_example_mean": 5.816841304302216,
+      "multi_token_answers": 0,
+      "boundary_fallbacks": 0,
+      "generated_tokens": 240,
+      "seconds": 9.468331076204777
+    },
+    "dense": {
+      "examples": 24,
+      "accuracy": 0.3333333333333333,
+      "prompt_plus_completion_accuracy_diagnostic": 0.375,
+      "answer_cross_entropy_token_mean": 5.816842794418335,
+      "answer_cross_entropy_example_mean": 5.816842794418335,
+      "multi_token_answers": 0,
+      "boundary_fallbacks": 0,
+      "generated_tokens": 240,
+      "seconds": 9.418359220027924
+    },
+    "factorized": {
+      "examples": 24,
+      "accuracy": 0.3333333333333333,
+      "prompt_plus_completion_accuracy_diagnostic": 0.375,
+      "answer_cross_entropy_token_mean": 5.816843211650848,
+      "answer_cross_entropy_example_mean": 5.816843211650848,
+      "multi_token_answers": 0,
+      "boundary_fallbacks": 0,
+      "generated_tokens": 240,
+      "seconds": 9.509259337559342
+    }
+  },
+  "decision_basis": "Exact source-repeat excludes stochastic execution. Source/dense and source/factorized errors have similar scale; factorized/dense errors are smaller and consistent with changed FP32 multiplication order. Both formulations share exact factors. Diagnostic greedy completions are unchanged and max per-example CE effect is negligible. The preliminary strict elementwise acceptance failed; its original flags and report are retained. Scientific checks here concern relative error and metric effects, not replacement elementwise tolerances. Accepted under AGENTS numerical-fidelity policy; not bitwise equality or an error bound for every future learned intervention.",
+  "assessment_source_sha256": "ccb8dd39086b98240b0df9688aef418048d8e5f941f863569b9681c969417541"
+}

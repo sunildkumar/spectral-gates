@@ -1,0 +1,41 @@
+{
+  "cpu_tests": {
+    "passed": 280,
+    "subtests_passed": 11,
+    "seconds": 45.66,
+    "command": "CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 uv run --no-sync --locked pytest -q tests",
+    "log_sha256": "2659a2fc30c1537052cf3408b06fd944b95b7a2b32c2b576daa9dc5689bd9d7d"
+  },
+  "ruff": {
+    "configured_check": "passed",
+    "configured_format": "passed",
+    "files": 69
+  },
+  "figures": {
+    "learning": {
+      "PNG_visually_inspected": true,
+      "pdf_pages": 1,
+      "png_sha256": "b4e14310da11d0991250090dff3cd9017644823575442a379ac5ed07c83eca54",
+      "pdf_sha256": "6228d59131442564199fff9cb26bde0678af1a821e8c328f9e1a9dc28f91ddc0"
+    },
+    "gate-profiles": {
+      "PNG_visually_inspected": true,
+      "pdf_pages": 1,
+      "png_sha256": "2178a89a8d64fece67c1d783c335b860e865adb7b70951f4c2b16e1f7ad9c7d9",
+      "pdf_sha256": "f98caf74fad1c9cdb0641026bffc63a2d91273ea747f3c7e82510efcd03f9bbd"
+    },
+    "comparison": {
+      "PNG_visually_inspected": true,
+      "pdf_pages": 1,
+      "png_sha256": "ab37d701b88c2a6b5d948eb4848fa0113dcc97ad10a64dbbe7254afe035a7d45",
+      "pdf_sha256": "03eb7644c11f11e516fcd12c09a6b60158d46216c6aa11f130dfd72b28c91090"
+    }
+  },
+  "GPU_integrity": "Both runs completed; all final verification.json flags true; no test scoring; GPUs idle/released.",
+  "report_source": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket013/reporting-source-final/report_full_fitting.py",
+    "sha256": "dcf3d5b49e577dd7c834392dd17a65aa12b132f960d87d6eea71f604cd716511"
+  },
+  "test_environment": "existing general .venv; PyTorch 2.14.1+cu126, Transformers 5.20.2, CUDA hidden for CPU tests",
+  "archive_fidelity": "Lossless parsed-data checks and raw/archive hashes recorded in archive-fidelity.json."
+}
