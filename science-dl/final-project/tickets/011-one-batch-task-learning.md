@@ -1,6 +1,6 @@
 # 011: Demonstrate one-batch CounterFact learning
 
-**Status:** Fitting and cutoff learning-rate evidence recorded; awaiting owner assessment. Dependencies through ticket 010 are merged;
+**Status:** Full-data cutoff learning reaches the scanned loss minimum; awaiting owner assessment. Dependencies through ticket 010 are merged;
 the branch is rebased onto `origin/main` at `ee9f9dc`, including the clarified
 numerical-fidelity guidance. Original strict layer-26
 all-open flags fail on all 24 fitting examples, but documented controls explain
@@ -14,8 +14,13 @@ CE progress at lr 0.3 (5.372484, 10.89 times the original loss reduction), with
 accuracy declining to 9/24. The search is stopped. This is evidence of gate
 learning, not strong overfitting or improved generation accuracy. Subsequent
 ten-point objective scans on the same 24 examples and all 10,518 fitting
-examples are recorded: the full-data best sampled cutoff is 512. No full-data
-optimization has run. The same ten fixed cutoffs now have completion accuracy
+examples are recorded: the full-data best sampled cutoff is 512. An owner-authorized
+full-data extension trains the single cutoff on all 10,518 fitting examples.
+Adam LR 0.3 with cosine decay reaches cutoff 513.72 and CE 6.069934794 in 200
+updates, matching the scanned minimum (6.069977492). Two consecutive full-fitting
+evaluations meet the declared +0.001 stopping criterion; frozen-state and finite
+gradient/update checks pass. Its final validation accuracy is 501/2631 (19.04%),
+with CE 6.275024494. The same ten fixed cutoffs now have completion accuracy
 and CE on all 2,631 validation examples: CE is lowest at 512, while accuracy is
 highest at 922.5 (510/2631, 19.38%). This validation set is disjoint from gate
 fitting but belongs to the historical matrix-selection calibration pool. The

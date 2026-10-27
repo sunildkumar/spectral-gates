@@ -1,6 +1,6 @@
 # One-batch task-fitting verification
 
-**Cutoff learning-rate diagnostic completed; search stopped at LR 0.3.**
+**Full-data cutoff learning reached the scanned loss minimum in 200 updates.**
 
 The original strict all-open layer-26 elementwise checks fail on all 24 fitting
 examples for both formulations. Their flags and measurements are preserved.
@@ -14,6 +14,100 @@ the separate acceptance decision. Original FP32 factors and thresholds remain
 unchanged; the FP64 alternative remains diagnostic only. The two original 200-step runs completed with finite nonzero gradients/updates
 and unchanged frozen state. Their loss reductions are modest and neither
 improves generation accuracy from initialization.
+
+## Learning the cutoff on all fitting data
+
+The owner expanded the experiment from the tiny-batch diagnostic to all
+**10,518 fitting examples from 3,506 facts** and authorized a longer run.
+Only the single layer-26 cutoff logit is trained. The backbone, original FP32
+SVD factors, singular-value scale 1 and temperature 32 remain fixed.
+The directly measured ten-point landscape supplies a loss reference, rather
+than a cutoff target in the gradient objective.
+
+| Optimizer updates | Learned cutoff | Full-fitting answer CE |
+| ---: | ---: | ---: |
+| 0 | 922.5000 | 6.139726599 |
+| 100 | 506.5508 | 6.070151072 |
+| 200 | 513.7203 | 6.069934794 |
+| Prior best sampled reference | 512.0000 | 6.069977492 |
+
+Adam uses initial LR 0.3, cosine decay scheduled over 1,000 updates, betas
+0.9/0.999, epsilon 1e-8 and no weight decay, clipping or warmup. Microbatch 8
+with accumulation 16 gives up to 128 examples per update; epoch tails are
+smaller. Initialization/training/shuffle seeds are 11/13/17. The declared cap
+is 1,000 updates or two hours. Full-fitting CE is measured every 100 updates,
+always on all 10,518 examples and 10,662 answer tokens.
+
+The declared stopping rule requires two consecutive full-fitting evaluations
+within +0.001 nats/token of the best sampled CE, after at least one pass over
+the fitting data. Both evaluations meet that rule, so training stops at 200
+updates after 25,388 example presentations (2.414 passes). The final checkpoint
+also has the best measured fitting CE. The complete run, including held-out
+scoring, takes 343.22 seconds.
+
+This demonstrates that gradient learning can reach the low-loss region found
+by the direct scan. It does not establish an exact global optimum, a stable
+limiting parameter, unconstrained memorization, or improved generation accuracy.
+The cutoff moves within the broad basin between evaluations; the plot records
+every update, while full-fitting losses exist only at steps 0, 100 and 200.
+Connecting those three loss points does not measure intermediate losses.
+
+![Full-data cutoff learning](full-cutoff-fit/learning.png)
+![Initial and learned cutoff gates](full-cutoff-fit/gate-profiles.png)
+![Training-window loss and full-fitting evaluations](full-cutoff-fit/training-window-loss.png)
+
+The final learned cutoff gets **501/2,631 validation examples correct (19.04%)**
+from 877 facts, with validation answer CE **6.275024494**. Validation is evaluated
+after training and never controls stopping. The existing split's historical
+matrix-selection caveat below still applies; final test data remain unscored.
+
+The untouched base model is evaluated separately on the exact same ordered
+validation examples, with matching model/tokenizer revisions, scoring,
+tokenization, batch size, software and numerical settings:
+
+| Model/intervention | Correct / 2,631 | Validation accuracy | Validation answer CE |
+| --- | ---: | ---: | ---: |
+| Untouched base | 480 | 18.24% | 6.573466115 |
+| Initial cutoff 922.5 (prior scan) | 510 | 19.38% | 6.354203488 |
+| Learned cutoff 513.72 | 501 | 19.04% | 6.275024494 |
+
+The learned intervention gets 21 more correct answers than the base (+0.798
+percentage points), but nine fewer than its initial cutoff (-0.342 percentage
+points). The intervention improves on the base; further minimizing CE does
+not improve accuracy over the initial intervention. This single validation
+comparison does not establish statistical superiority.
+[Base evaluation metadata and metrics](full-cutoff-fit/base-validation.json)
+retain the ordered-ID digest, raw-row hash and matching configuration checks.
+
+Source hashes match the executed driver and shared implementations. All 200
+gradient and update norms are finite and nonzero. Frozen backbone/factor hashes
+and restored-source hashes match exactly. Initial full-fitting CE reproduces
+the earlier scan exactly. Checkpoints at steps 100 and 200 retain gate state,
+optimizer, scheduler, RNG and runner metadata; large checkpoints and raw
+predictions stay in ignored `.build/task-learning/full-cutoff-fit-v1/`.
+The [archived report](full-cutoff-fit/report.json) and
+[scalar log](full-cutoff-fit/metrics.jsonl) retain the measurements.
+
+With the cached environment from the reproduction section, use fresh output
+directories:
+
+```sh
+CUDA_VISIBLE_DEVICES=0 timeout --signal=TERM 7230 uv run --no-sync --locked python \
+  experiments/gates/task-learning/fit_full_cutoff.py \
+  --dataset "$COUNTERFACT_PATH" \
+  --factor-checkpoint .build/task-learning/layer26-fidelity-v1/independent-initial-gates.pt \
+  --output .build/task-learning/full-cutoff-fit-v1
+
+uv run --no-sync --locked python experiments/gates/task-learning/plot_full_cutoff_fit.py \
+  --run-dir .build/task-learning/full-cutoff-fit-v1 \
+  --output experiments/gates/task-learning/full-cutoff-fit
+
+CUDA_VISIBLE_DEVICES=0 timeout --signal=TERM 600 uv run --no-sync --locked python \
+  gate_evaluation.py evaluate \
+  --manifest experiments/gates/data/counterfact-split-v1.json \
+  --dataset "$COUNTERFACT_PATH" --partition validation --method base \
+  --output .build/task-learning/full-cutoff-fit-v1/base-validation --batch-size 16
+```
 
 ## Validation accuracy at each cutoff
 
@@ -109,7 +203,8 @@ cutoff 922.5. The low-loss region is broad across roughly 256–640. At these
 sampled points, the full-data curve declines from 922.5 through 820 and 768
 toward the middle ranks, whereas the tiny subset showed a shallow basin around
 820 and favored a lower cutoff near 220–256. Ten samples do not locate every
-extremum or prove an exact optimum. No full-data gate fitting has been performed.
+extremum or prove an exact optimum. This scan preceded the full-data learning
+run reported above.
 
 ![Full fitting loss and the change from the same starting cutoff](cutoff-landscape-full/loss-versus-cutoff.png)
 

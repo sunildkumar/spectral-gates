@@ -1,0 +1,13 @@
+{
+  "executed_source_hashes_match": true,
+  "completed": true,
+  "goal_reached": true,
+  "two_consecutive_full_fitting_evaluations_meet_goal": true,
+  "all_fitting_examples_presented": true,
+  "frozen_unchanged": true,
+  "restored_source_unchanged": true,
+  "final_checkpoint_matches_report": true,
+  "resumable_checkpoint_matches_final": true,
+  "test_unscored": true,
+  "all_200_updates_finite_nonzero": true
+}

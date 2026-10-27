@@ -55,6 +55,10 @@ generation accuracy than its initialization. A ten-point loss scan over all
 10,518 fitting examples finds the lowest sampled loss at cutoff 512. Validation
 scoring on 2,631 examples also favors 512 for CE but 922.5 for accuracy; the
 report records the historical matrix-selection access caveat.
+Full-data single-cutoff training subsequently reaches cutoff 513.72 and CE
+6.069935 after 200 Adam updates, matching the scanned minimum. Both scheduled
+full-fitting evaluations meet the declared loss criterion; frozen-state checks
+pass. Final validation accuracy is 501/2631 (19.04%).
 
 [Gate training](GATE_TRAINING.md) documents ticket 008's Trainer objectives,
 token-weighted accumulation, gate-only checkpoint/resume and validation hook.
