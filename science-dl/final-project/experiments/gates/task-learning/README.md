@@ -23,18 +23,22 @@ improves generation accuracy from initialization.
 The [sequential independent-gate study](independent-full/README.md) extends
 learning to all 1,024 component gates on the same 10,518 fitting examples.
 Four 1,000-update runs compare learning rates and uniform initialization.
-The best fitting checkpoint (Adam LR 0.3, initial gates 0.9) reduces fitting CE
+**The selected winner is Run 3 (`run03-lr03`), step 1,000.**
+Its best fitting checkpoint (Adam LR 0.3, initial gates 0.9) reduces fitting CE
 from 6.310850920 to **5.332180722**, below the learned cutoff's 6.069934794.
 It gets **681/2631 validation prompts correct (25.88%)**, compared with
 **480/2631 (18.24%)** for the untouched base and 501/2631 (19.04%) for the
 learned cutoff. Validation CE is **5.571027424**.
 
-| Adam initial LR | Initial gates | Best full-fitting CE | Validation CE | Validation correct / 2,631 |
-| ---: | ---: | ---: | ---: | ---: |
-| 0.01 | 0.9 | 5.449675 | 5.684265 | 649 |
-| 0.1 | 0.9 | 5.334164 | 5.573441 | 676 |
-| 0.3 | 0.9 | 5.332181 | 5.571027 | 681 |
-| 0.3 | 0.5 | 5.332249 | 5.571050 | 681 |
+| Run | Adam initial LR | Initial gates | Best full-fitting CE | Validation CE | Validation correct / 2,631 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1 (`run01-lr001`) | 0.01 | 0.9 | 5.449675 | 5.684265 | 649 |
+| 2 (`run02-lr01`) | 0.1 | 0.9 | 5.334164 | 5.573441 | 676 |
+| **3 (`run03-lr03`), selected** | 0.3 | 0.9 | **5.332181** | 5.571027 | 681 |
+| 4 (`run04-init05-lr03`) | 0.3 | 0.5 | 5.332249 | 5.571050 | 681 |
+
+Run 4 ties Run 3's validation accuracy; Run 3 is selected by its slightly
+lower fitting loss. Validation accuracy does not determine selection.
 
 LR 0.01 limits progress within the budget. LR 0.1 and 0.3 reach similar final
 gate patterns, and LR 0.3 reaches the low-loss region faster. Changing uniform

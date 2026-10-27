@@ -16,6 +16,14 @@ The selected checkpoint gets 2855/10518 fitting prompts correct (27.14%):
 substantial loss fitting, short of answer memorization. The study stops after
 six GPU experiments: four training runs and two post-training diagnostics.
 
+**Selected winner: Run 3 (`run03-lr03`), checkpoint at step 1,000.**
+It uses Adam initial LR 0.3 and uniform initial gates 0.9. Selection uses the
+lowest full-fitting CE, 5.332180722. Run 4 ties its validation accuracy
+(681/2631, 25.88%), but has slightly higher fitting CE (5.332248738);
+validation accuracy does not select the winner. The selected checkpoint is
+`.build/task-learning/independent-full-run03-lr03/best-fitting-gates.pt`,
+with SHA-256 `e69e2c9851106bb15afcde675353a22f1dc19f27ab023f30e793ae69da35c1ed`.
+
 The owner accepted this as ticket 011's proof-of-learning outcome. On the same
 validation prompts, the original LASER accuracy-search winner gets 571/2631
 correct (21.70%), versus the learned gates' 681/2631 (25.88%).
