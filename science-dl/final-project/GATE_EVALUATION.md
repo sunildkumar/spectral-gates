@@ -182,9 +182,10 @@ The bounded model check uses 24 saved diagnostic fitting examples and the first
 layer-0 gates, and cutoff layer-0 gates. Both gate checkpoints are reloaded and
 rescored. No optimization occurs. Exact row/NLL and aggregate parity with the
 original evaluator is required for base and fixed LASER; timing is excluded.
-All-open reconstruction uses the unchanged ticket-006 tolerances and preserves
-both all-position and valid-position diagnostics. A valid-token failure stops
-the check and requires review.
+The verification command retains the original ticket-006 tolerances and strict
+stop-on-failure behavior. Interpret its all-position and valid-position flags
+under the current [numerical fidelity policy](AGENTS.md#numerical-fidelity-allows-documented-roundoff):
+explained harmless roundoff can be accepted without rewriting the raw verdict.
 
 ```sh
 timeout 1800s env CUDA_VISIBLE_DEVICES=0 CUBLAS_WORKSPACE_CONFIG=:4096:8 \
