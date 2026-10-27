@@ -1,0 +1,80 @@
+{
+  "completed_runs": 1,
+  "maximum_authorized_runs": 10,
+  "selection_partition": "fitting",
+  "best_run": "run01-lr001",
+  "best_fitting_CE": 5.44967471616956,
+  "test_evaluated": false,
+  "fitting_examples": 10518,
+  "fitting_facts": 3506,
+  "validation_examples": 2631,
+  "validation_facts": 877,
+  "runs": [
+    {
+      "name": "run01-lr001",
+      "learning_rate": 0.01,
+      "scheduler": "cosine",
+      "initialization": {
+        "method": "uniform"
+      },
+      "steps": 1000,
+      "examples_seen": 126728,
+      "initial_fitting_CE": 6.310850919881192,
+      "best_fitting_CE": 5.44967471616956,
+      "best_step": 1000,
+      "validation_accuracy": 0.24667426833903458,
+      "validation_correct": 649,
+      "validation_CE": 5.684264745718313,
+      "gate_change_l2": 14.57006549835205,
+      "gates_changed_above_0.01": 1004,
+      "stop_reason": "update_budget",
+      "verified": true,
+      "evaluations": [
+        {
+          "step": 0,
+          "fitting_CE": 6.310850919881192
+        },
+        {
+          "step": 100,
+          "fitting_CE": 6.109078298217687
+        },
+        {
+          "step": 200,
+          "fitting_CE": 5.838661022617074
+        },
+        {
+          "step": 300,
+          "fitting_CE": 5.642583181972349
+        },
+        {
+          "step": 400,
+          "fitting_CE": 5.54688243205272
+        },
+        {
+          "step": 500,
+          "fitting_CE": 5.498546548955144
+        },
+        {
+          "step": 600,
+          "fitting_CE": 5.472932423668741
+        },
+        {
+          "step": 700,
+          "fitting_CE": 5.45928327995573
+        },
+        {
+          "step": 800,
+          "fitting_CE": 5.452548400324904
+        },
+        {
+          "step": 900,
+          "fitting_CE": 5.450045834632206
+        },
+        {
+          "step": 1000,
+          "fitting_CE": 5.44967471616956
+        }
+      ]
+    }
+  ]
+}

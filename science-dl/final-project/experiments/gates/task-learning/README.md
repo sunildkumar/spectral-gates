@@ -1,6 +1,6 @@
 # One-batch task-fitting verification
 
-**Full-data cutoff learning reached the scanned loss minimum in 200 updates.**
+**Full-data gate learning demonstrated; independent-gate ablations are ongoing.**
 
 The original strict all-open layer-26 elementwise checks fail on all 24 fitting
 examples for both formulations. Their flags and measurements are preserved.
@@ -14,6 +14,26 @@ the separate acceptance decision. Original FP32 factors and thresholds remain
 unchanged; the FP64 alternative remains diagnostic only. The two original 200-step runs completed with finite nonzero gradients/updates
 and unchanged frozen state. Their loss reductions are modest and neither
 improves generation accuracy from initialization.
+
+## Independent gates on all fitting data
+
+The [sequential independent-gate study](independent-full/README.md) extends
+learning to all 1,024 component gates on the same 10,518 fitting examples.
+Its first run (uniform 0.9 initialization, Adam LR 0.01, cosine schedule)
+reduces full-fitting CE from 6.310850920 to **5.449674716** in 1,000 updates.
+The fitting-selected checkpoint gets **649/2631 validation prompts correct
+(24.67%)**, compared with **480/2631 (18.24%)** for the untouched base and
+501/2631 (19.04%) for the learned cutoff. Validation CE is 5.684264746.
+
+All updates have finite nonzero gradients and gate changes; frozen-state,
+source, partition and checkpoint checks pass. This demonstrates component-level
+task learning and lower fitting loss than the cutoff family. A larger-LR
+comparison is running to assess the remaining optimization gap. The study
+records each hypothesis before execution and caps training attempts at ten.
+All hyperparameter/checkpoint decisions use fitting evidence; validation is
+diagnostic and final test data remain unscored.
+
+![Sequential independent-gate comparison](independent-full/comparison.png)
 
 ## Learning the cutoff on all fitting data
 

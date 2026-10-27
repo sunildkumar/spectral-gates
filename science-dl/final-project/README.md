@@ -59,6 +59,10 @@ Full-data single-cutoff training subsequently reaches cutoff 513.72 and CE
 6.069935 after 200 Adam updates, matching the scanned minimum. Both scheduled
 full-fitting evaluations meet the declared loss criterion; frozen-state checks
 pass. Final validation accuracy is 501/2631 (19.04%).
+The subsequent [independent-gate study](experiments/gates/task-learning/independent-full/README.md)
+trains all 1,024 gates on the same fitting data. Its first run reaches fitting
+CE 5.449675 and validation accuracy 649/2631 (24.67%); sequential optimization
+ablations are ongoing.
 
 [Gate training](GATE_TRAINING.md) documents ticket 008's Trainer objectives,
 token-weighted accumulation, gate-only checkpoint/resume and validation hook.
