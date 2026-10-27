@@ -109,6 +109,10 @@ app code or restart active agents to work around discovery.
 - Assign one GPU agent per physical GPU. Each invocation exposes only its
   assigned physical index and uses process-local `cuda:0`. An idle GPU is not a
   handoff: obtain explicit release from its prior agent before reassigning it.
+- The owner's shared personal server has no default GPU-hour quota. Follow
+  [compute-budget guidance](AGENTS.md#experiment-compute-budgets): use declared
+  steps and convergence evidence instead of arbitrary short wall-clock caps,
+  and coordinate occupancy with other users. Preserve explicit owner limits.
 - Keep project-local uv environments separate. Reuse immutable data/model
   caches where safe; do not synchronize or copy an environment another agent
   is changing. See [environment guidance](AGENTS.md#python-execution-and-one-off-dependencies).

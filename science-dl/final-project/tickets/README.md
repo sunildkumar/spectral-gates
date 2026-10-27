@@ -12,11 +12,28 @@ Keep the initial scope small; add later experiments after reviewing the first re
 | [005: Controlled gate recovery](005-controlled-gate-recovery.md) | Complete; merged | Recover known, representable gate targets with a frozen backbone. |
 | [006: Configurable Qwen gates](006-configurable-qwen-gates.md) | Merged; recorded padding-only limitation applies to its verified targets | Declare and validate gate targets; verify faithful Qwen integration. |
 | [007: Reproducible training data](007-reproducible-training-data.md) | Complete; merged | Share seeded split manifests and correct answer-only batches. |
-| [008: Gate-training runner](008-gate-training-runner.md) | Runner verified; numerical limitation quantified; awaiting review | Train only gates with HF Trainer, logging, and checkpoint/resume. |
-| [009: Shared evaluation](009-shared-gate-evaluation.md) | Implemented; awaiting PR review | Evaluate base, LASER, and learned gates with identical scoring. |
-| [010: Qwen controlled recovery](010-qwen-controlled-recovery.md) | Learnability criterion met; awaiting PR review | One passing fit per gate formulation and objective under revised absolute-error scope; individual failures remain documented. |
-| [011: One-batch task learning](011-one-batch-task-learning.md) | Complete; owner accepted proof of learning | Tiny-batch diagnostics and full-fitting learning; independent gates outperform the LASER search winner on validation. |
-| [012: Bounded training pilot](012-bounded-gate-training-pilot.md) | Planned | Assess validation performance and cost before scaling up. |
+| [008: Gate-training runner](008-gate-training-runner.md) | Complete; merged | Train only gates with HF Trainer, logging, and checkpoint/resume. |
+| [009: Shared evaluation](009-shared-gate-evaluation.md) | Complete; merged | Evaluate base, LASER, and learned gates with identical scoring. |
+| [010: Qwen controlled recovery](010-qwen-controlled-recovery.md) | Accepted learnability scope; merged | One passing fit per gate formulation and objective under revised absolute-error scope; individual failures remain documented. |
+| [011: One-batch task learning](011-one-batch-task-learning.md) | Complete; merged | Tiny-batch diagnostics and full-fitting learning; independent gates outperform the LASER search winner on validation. |
+| [012: Bounded training pilot](012-bounded-gate-training-pilot.md) | Superseded by 011's full-data extensions | Retain the original pilot plan; no duplicate experiment. |
+| [013: Second-matrix learning](013-second-matrix-gate-learning.md) | Planned | Learn both gate formulations on layer 27 up_proj. |
+| [014: Combine separate interventions](014-combine-independent-interventions.md) | Planned; follows 013 review | Evaluate both separately trained gate sets together, without retraining. |
+| [015: Joint two-matrix learning](015-joint-two-matrix-gate-learning.md) | Planned; follows 013/014 review | Jointly optimize both targets and compare with each single target and the unchanged pair. |
+
+## Next experiments: second matrix, combination, joint learning
+
+Ticket 011's full-fitting extensions covered the pilot originally planned as
+012. The next sequence is **013 → 014 → 015**: establish learning at the second
+matrix, measure composition without updates, then test joint optimization.
+Both learned cutoff and independent gates remain in scope throughout. Review
+each result before proceeding; do not presume that composition must improve.
+Correct execution with a negative research outcome is distinct from a failed
+machinery verification. Keep the existing fitting/validation manifest and
+fitting-only checkpoint selection; final-test scoring is a separate decision.
+Follow the [shared-server compute guidance](../AGENTS.md#experiment-compute-budgets),
+with declared step budgets and no default GPU-hour cap. These tickets plan work;
+they do not launch experiments or allocate GPUs.
 
 ## Completed foundation: dependencies
 
@@ -27,7 +44,7 @@ Keep the initial scope small; add later experiments after reviewing the first re
 The module and reference-checkpoint interfaces are implemented and documented.
 Reuse them for the next phase rather than designing a general experiment framework.
 
-## Next experiment: Qwen gate learning
+## Original plan: Qwen gate learning
 
 Tickets 006–012 record the owner's agreed direction on October 24, 2026.
 They extend the completed standalone machinery to one Qwen3-0.6B Base matrix
@@ -40,7 +57,8 @@ from the start, while initial learning runs remain single-matrix experiments.
 - 010 uses 006/008 plus shared manifest conventions from 007. Its implementation
   can proceed alongside 009; both must be ready before the task-learning check.
 - Review faithful integration first, controlled recovery second, and one-batch
-  task learning third. The bounded pilot follows review of these results.
+  task learning third. The bounded pilot was subsequently covered by the
+  owner-authorized full-data extension of 011.
 - Use explicit data-split manifests across methods, separate split and training
   seeds, and keep the original LASER baseline partition unchanged.
 - No gate regularization, larger-model runs, or broad hyperparameter sweeps are
@@ -52,7 +70,7 @@ The first task experiment tests whether a learned cutoff can discover useful
 attenuation and whether independent gates can match or improve on that
 same-matrix LASER reference. Behavioral improvement, not exact gate recovery,
 is the research question; ticket 010 retains its separate controlled-recovery
-purpose. Layer 27 `up_proj` is a possible later accuracy-focused comparison.
+purpose. Layer 27 `up_proj` is now the selected target for 013.
 
 Implementation status does not imply completed research experiments. Ticket 002
 adds module smoke checks; no model training or evaluation was run for that ticket.

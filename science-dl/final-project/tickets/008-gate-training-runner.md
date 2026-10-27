@@ -1,13 +1,13 @@
 # 008: Build the gate-training runner
 
-**Status:** Runner checks pass; awaiting review. The layer-27 reconstruction
+**Status:** Complete; merged. The layer-27 reconstruction
 discrepancy is diagnosed as finite-precision error with measured loss/prediction
 effects; original threshold failures remain recorded.
 See the
 [runner interface](../GATE_TRAINING.md) and
 [downstream verification report](../experiments/gates/verification-ticket008/README.md).
 **Dependencies:** Merged 006 and 007. The runner is rebased on their merged
-interfaces. The runner's bounded verification is complete; this PR is not merged.
+interfaces. The runner's bounded verification is complete.
 
 ## Goal
 

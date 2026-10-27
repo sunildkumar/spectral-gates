@@ -1,10 +1,10 @@
 # 011: Demonstrate one-batch CounterFact learning
 
-**Status:** Complete — owner accepted the proof-of-learning outcome. Independent
+**Status:** Complete; merged — owner accepted the proof-of-learning outcome. Independent
 gates reach 681/2631 validation answers correct (25.88%), versus 571/2631
 (21.70%) for the original LASER accuracy-search winner on the same prompts.
 This supports learning a more useful intervention on this validation subset;
-the final test remains unscored. PR merge approval is separate.
+the final test remains unscored.
 See the [matched comparison](../experiments/gates/task-learning/README.md#comparison-with-the-laser-search-winner).
 
 The selected independent-gate winner is **Run 3 (`run03-lr03`), step 1,000**:

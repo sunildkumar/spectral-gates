@@ -1,6 +1,6 @@
 # 010: Controlled Qwen recovery on FineWeb
 
-**Status: learnability criterion met; awaiting PR review.** Completed measurements
+**Status: learnability criterion accepted; merged.** Completed measurements
 include at least one passing initialization per gate formulation and objective,
 using absolute error bounds on fitting and check inputs. This is an explicit
 post-experiment scope revision; original verdicts remain unchanged. The

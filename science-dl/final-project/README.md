@@ -44,6 +44,13 @@ The [ticket index](tickets/README.md) records status, evidence, and dependencies
 including tickets 006–012 for Qwen integration and the first gate-training
 experiment. Preliminary calibration improvements are not held-out results.
 
+After ticket 011's merged full-data results, the next tickets are
+[013: second-matrix learning](tickets/013-second-matrix-gate-learning.md),
+[014: combining separately trained interventions](tickets/014-combine-independent-interventions.md),
+and [015: joint two-matrix learning](tickets/015-joint-two-matrix-gate-learning.md).
+Both gate formulations are retained. The pilot originally planned as 012 is
+superseded by 011's full-data extensions.
+
 [CounterFact fitting/validation data and answer-only batches](experiments/gates/README.md)
 provide the ticket-007 shared manifest and interfaces for 008–012.
 
