@@ -1,0 +1,50 @@
+{
+  "independent": {
+    "raw": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket015/independent-v1/numerical-controls/fidelity.json",
+    "raw_sha256": "3905f57e2a55c032aeada3ee143d521f7d303e4c01ae44428951909872c2fc63",
+    "weights": {
+      "model.layers.26.mlp.down_proj": {
+        "relative_error": 6.150891749712173e-06,
+        "passed": true
+      },
+      "model.layers.27.mlp.up_proj": {
+        "relative_error": 5.390488240664126e-06,
+        "passed": true
+      }
+    },
+    "tolerances": {
+      "weight_relative": 1e-05,
+      "output_atol": 0.0001,
+      "output_rtol": 0.0001
+    },
+    "cases_file": "fidelity-cases.jsonl",
+    "cases_sha256": "837dea41007eabc6cb329aa589366eb5d622625cc4e76029deb6a54bdc024964",
+    "cases": 24,
+    "token_digest_method": "SHA256 of sorted-key compact JSON of input_ids/attention_mask",
+    "raw_tokens_retained_in_persistent_source": true
+  },
+  "cutoff": {
+    "raw": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket015/cutoff-v1/numerical-controls/fidelity.json",
+    "raw_sha256": "3905f57e2a55c032aeada3ee143d521f7d303e4c01ae44428951909872c2fc63",
+    "weights": {
+      "model.layers.26.mlp.down_proj": {
+        "relative_error": 6.150891749712173e-06,
+        "passed": true
+      },
+      "model.layers.27.mlp.up_proj": {
+        "relative_error": 5.390488240664126e-06,
+        "passed": true
+      }
+    },
+    "tolerances": {
+      "weight_relative": 1e-05,
+      "output_atol": 0.0001,
+      "output_rtol": 0.0001
+    },
+    "cases_file": "fidelity-cases.jsonl",
+    "cases_sha256": "837dea41007eabc6cb329aa589366eb5d622625cc4e76029deb6a54bdc024964",
+    "cases": 24,
+    "token_digest_method": "SHA256 of sorted-key compact JSON of input_ids/attention_mask",
+    "raw_tokens_retained_in_persistent_source": true
+  }
+}

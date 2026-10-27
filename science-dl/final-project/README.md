@@ -53,11 +53,15 @@ tickets. Validation belongs to the historical matrix-selection pool; final
 test evaluation remains deferred.
 
 Ticket 014's [composition without retraining](experiments/gates/task-learning/composition/README.md)
-is complete and awaiting PR review: both pairs improve validation CE and accuracy
+is complete and merged: both pairs improve validation CE and accuracy
 over their singles, reaching 31.13% for independent gates and 21.02% for cutoffs.
 Verified combined artifacts are retained for
-[015: joint two-matrix learning](tickets/015-joint-two-matrix-gate-learning.md),
-which remains unexecuted pending review. The pilot planned as 012 is superseded by 011.
+[015: joint two-matrix learning](tickets/015-joint-two-matrix-gate-learning.md).
+Its [completed comparison](experiments/gates/task-learning/joint/README.md)
+reaches 32.04%/21.51% validation accuracy for independent gates/cutoffs,
+improving on the unchanged pairs. Scientific checks, fresh checkpoint replay,
+standalone controls, W&B tracking and gate RMSE are recorded; PR review is pending.
+The pilot planned as 012 is superseded by 011. Final test remains unscored.
 
 [CounterFact fitting/validation data and answer-only batches](experiments/gates/README.md)
 provide the ticket-007 shared manifest and interfaces for 008–012.
