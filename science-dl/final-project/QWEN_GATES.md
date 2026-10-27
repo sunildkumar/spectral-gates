@@ -247,7 +247,11 @@ Output-matching losses must also mask padding before reduction: attention masks
 do not force padding-query outputs to zero.
 
 Raw reports retain the strict `passed: false`; numerical thresholds and the SVD
-procedure are unchanged. A valid-token tolerance violation remains blocking.
+procedure are unchanged. That historical acceptance decision does not make every
+valid-token tolerance violation a blocker. Apply the current
+[numerical fidelity policy](AGENTS.md#numerical-fidelity-allows-documented-roundoff)
+to distinguish accepted floating-point reconstruction error from unresolved
+defects, retaining the original strict verdicts and evidence.
 An objective or generation path that consumes right-padding logits requires a
 new numerical assessment.
 

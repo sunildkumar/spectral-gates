@@ -34,6 +34,12 @@ a useful rank reduction, so the learning check has a concrete reference.
 
 ## Completion criteria
 
+- Check all-open source, dense-SVD, and factorized behavior on the actual fitting
+  inputs before training. Apply the [numerical fidelity policy](../AGENTS.md#numerical-fidelity-allows-documented-roundoff):
+  explained harmless FP32 reconstruction differences are acceptable even when a
+  strict elementwise check fails. Preserve the raw verdict and measured effects
+  on task metrics; do not require exact equality or change precision solely to
+  clear that flag. Unexplained or consequential errors still block training.
 - Provide reproducible commands, initial/final metrics, curves, configurations,
   and checkpoints for both formulations.
 - Ask whether the learned cutoff discovers useful attenuation and whether

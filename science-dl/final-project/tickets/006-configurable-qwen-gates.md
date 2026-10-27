@@ -40,8 +40,10 @@ configuration now, while keeping the first learning experiment to one matrix.
   requested modules; invalid configurations fail with useful errors.
 - A diagnostic all-one gate override reconstructs selected weights, layer
   outputs, and full-model logits at valid token positions within predefined,
-  reported tolerances. Also report all-position errors, including padding;
-  apply the masking-based acceptance decision below to padding-only discrepancies.
+  reported tolerances, or document an accepted roundoff discrepancy under the
+  [numerical fidelity policy](../AGENTS.md#numerical-fidelity-allows-documented-roundoff).
+  Also report all-position errors, including padding; apply the masking-based
+  acceptance decision below to padding-only discrepancies.
   This is a fixed diagnostic, not an initialization requiring infinite logits.
 - Compare the unmodified and reconstructed model on the same fixed token inputs.
   Check attention masks and padding as well as ordinary inputs.
@@ -81,7 +83,9 @@ Acceptance therefore uses the existing logit threshold at valid token positions,
 while retaining all-position errors as diagnostics. The raw report's strict
 `passed: false` and the CLI's strict failure remain unchanged as the record of
 that check. This is an explicit acceptance-rule refinement, not a larger
-numerical tolerance. A valid-token failure remains blocking; any future objective
+numerical tolerance. This historical decision is not a blanket rule that every
+valid-token tolerance violation blocks progress: subsequent discrepancies must
+be assessed under the project's numerical fidelity policy. Any future objective
 or generation path that consumes right-padding logits requires fresh review.
 
 See the [GPU report and masking decision](../QWEN_GATES.md#acceptance-decision-masked-padding)

@@ -104,6 +104,31 @@ file's purpose and behavior without reconstructing the agent's work session.
 
 ## Verification and experiment reports
 
+### Numerical fidelity allows documented roundoff
+
+All-open spectral reconstruction is approximate in floating-point arithmetic;
+bitwise equality with the original dense model is not required. Small differences
+at valid tokens can be acceptable too, not only differences at masked padding.
+A strict elementwise tolerance violation is a diagnostic to investigate, not
+automatically a failed scientific verification or merge blocker.
+
+Use source-repeat, dense-SVD versus source, and factorized versus dense controls
+to distinguish numerical reconstruction error from implementation defects.
+Report absolute and relative errors, frozen-state integrity, and effects on the
+actual loss/predictions. Higher-precision factorization can help diagnose the
+cause; it is not mandatory solely to make an `allclose` flag pass. Do not change
+the saved basis or baseline precision silently. Acceptance requires evidence
+that the discrepancy is harmless for the intended experiment, rather than the
+word "small" or a low aggregate weight error alone. Unexplained discrepancies,
+nonfinite values, incorrect orientation/scaling/masking, backbone changes, or
+effects that could confound the measured learning remain blocking.
+
+The owner accepts documented ordinary floating-point reconstruction error under
+this policy. Preserve original thresholds and raw pass/fail flags; separately
+state the scientific acceptance decision and its evidence. Do not repeatedly
+seek permission for an already explained harmless discrepancy. The failed-check
+policy below applies to unresolved required checks, not accepted roundoff.
+
 ### Failed verification blocks merging
 
 If any required verification or agreed ticket acceptance criterion fails, lead
