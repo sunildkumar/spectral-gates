@@ -12,7 +12,10 @@ frozen state, but neither improved accuracy or beat the fixed LASER CE. The smal
 loss changes do not establish strong overfitting; a cutoff-only learning-rate diagnostic from the same initial state finds clear
 CE progress at lr 0.3 (5.372484, 10.89 times the original loss reduction), with
 accuracy declining to 9/24. The search is stopped. This is evidence of gate
-learning, not strong overfitting or improved generation accuracy.
+learning, not strong overfitting or improved generation accuracy. Subsequent
+ten-point objective scans on the same 24 examples and all 10,518 fitting
+examples are recorded: the full-data best sampled cutoff is 512. No full-data
+optimization or validation/test scoring has run.
 
 The [experiment report](../experiments/gates/task-learning/README.md) preserves
 the numerical measurements, acceptance decision, fixed configuration and commands.

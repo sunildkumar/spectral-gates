@@ -1,0 +1,1413 @@
+{
+  "status": "completed",
+  "model": {
+    "name": "Qwen/Qwen3-0.6B-Base",
+    "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+    "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
+  },
+  "data": {
+    "manifest_sha256": "07ea67ce53c56acd76101494c389b622a55bc0742b28a459e13f9e33cf5cdb65",
+    "dataset_sha256": "d017056125178a13728594e66a801357a8db9ed7973a7425554bb4271de9fc6f",
+    "partition": "diagnostics",
+    "example_ids": [
+      "0:0",
+      "0:1",
+      "0:2",
+      "2:0",
+      "2:1",
+      "2:2",
+      "3:0",
+      "3:1",
+      "3:2",
+      "5:0",
+      "5:1",
+      "5:2",
+      "6:0",
+      "6:1",
+      "6:2",
+      "8:0",
+      "8:1",
+      "8:2",
+      "9:0",
+      "9:1",
+      "9:2",
+      "10:0",
+      "10:1",
+      "10:2"
+    ],
+    "split_seed": 7,
+    "max_length": 2048,
+    "truncation": false
+  },
+  "cutoffs_requested": [
+    0.001,
+    128,
+    256,
+    384,
+    512,
+    640,
+    768,
+    820,
+    922.5,
+    1024.999
+  ],
+  "measurement_limit": 10,
+  "examples_per_measurement": 24,
+  "temperature": 32,
+  "boundary_note": "Finite interior cutoffs near 0 and 1025; neither is the all-open control.",
+  "optimization_steps": 0,
+  "generation_scored": false,
+  "test_evaluated": false,
+  "entry_sha256": "f5ae67dd4983364b2fa27c70d51a6967f98f3072eac55cb86775197dfee3e46d",
+  "source_sha256": {
+    "qwen_gates.py": "02a63465ef14f92f91c5592883c4a03b6bc276fcec481be216b50a40d1771218",
+    "spectral_gating.py": "0ce10e3157830efefb9c0548344a73de84c72f024333541fa630ddfeb3488c1c",
+    "gate_data.py": "e3ab73419afed7e00fd93eebd9ec11d2e2d5ed173a99240b78bcbfa1ba6d2544",
+    "task_learning.py": "0aea5c34bfa884bfc057bf921eb6dbd6fe9147264b4d182d4b1cc594bf017339"
+  },
+  "measurements": [
+    {
+      "requested_cutoff": 0.001,
+      "actual_cutoff": 0.0009999998146668077,
+      "answer_cross_entropy": 5.488621895511945,
+      "examples": 24,
+      "per_example": [
+        {
+          "example_id": "0:0",
+          "answer_nll": 1.6824536323547363,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "0:1",
+          "answer_nll": 4.434601783752441,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "0:2",
+          "answer_nll": 10.281062126159668,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "2:0",
+          "answer_nll": 9.77587604522705,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "2:1",
+          "answer_nll": 3.914132595062256,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "2:2",
+          "answer_nll": 4.281352996826172,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "3:0",
+          "answer_nll": 2.501293182373047,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "3:1",
+          "answer_nll": 2.487733840942383,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "3:2",
+          "answer_nll": 2.3854360580444336,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "5:0",
+          "answer_nll": 1.0707746744155884,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "5:1",
+          "answer_nll": 9.643680572509766,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "5:2",
+          "answer_nll": 5.098648548126221,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "6:0",
+          "answer_nll": 9.228521347045898,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "6:1",
+          "answer_nll": 11.372918128967285,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "6:2",
+          "answer_nll": 7.144118785858154,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "8:0",
+          "answer_nll": 6.219531059265137,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "8:1",
+          "answer_nll": 10.888842582702637,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "8:2",
+          "answer_nll": 5.868304252624512,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "9:0",
+          "answer_nll": 5.4255146980285645,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "9:1",
+          "answer_nll": 4.283485412597656,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "9:2",
+          "answer_nll": 3.803466796875,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "10:0",
+          "answer_nll": 3.2459726333618164,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "10:1",
+          "answer_nll": 3.664961814880371,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "10:2",
+          "answer_nll": 3.0242419242858887,
+          "answer_tokens": 1
+        }
+      ]
+    },
+    {
+      "requested_cutoff": 128,
+      "actual_cutoff": 128.0,
+      "answer_cross_entropy": 5.416052520275116,
+      "examples": 24,
+      "per_example": [
+        {
+          "example_id": "0:0",
+          "answer_nll": 1.5232467651367188,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "0:1",
+          "answer_nll": 4.344915866851807,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "0:2",
+          "answer_nll": 9.801407814025879,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "2:0",
+          "answer_nll": 9.89331340789795,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "2:1",
+          "answer_nll": 3.968454360961914,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "2:2",
+          "answer_nll": 4.368818283081055,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "3:0",
+          "answer_nll": 2.2829477787017822,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "3:1",
+          "answer_nll": 2.237809896469116,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "3:2",
+          "answer_nll": 2.1984918117523193,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "5:0",
+          "answer_nll": 1.3435468673706055,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "5:1",
+          "answer_nll": 9.469334602355957,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "5:2",
+          "answer_nll": 4.972898483276367,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "6:0",
+          "answer_nll": 9.307218551635742,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "6:1",
+          "answer_nll": 11.48478889465332,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "6:2",
+          "answer_nll": 7.248256206512451,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "8:0",
+          "answer_nll": 5.982043266296387,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "8:1",
+          "answer_nll": 10.6839599609375,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "8:2",
+          "answer_nll": 5.634327411651611,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "9:0",
+          "answer_nll": 5.2893571853637695,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "9:1",
+          "answer_nll": 3.9296345710754395,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "9:2",
+          "answer_nll": 3.5518884658813477,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "10:0",
+          "answer_nll": 3.4472854137420654,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "10:1",
+          "answer_nll": 3.912611484527588,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "10:2",
+          "answer_nll": 3.108703136444092,
+          "answer_tokens": 1
+        }
+      ]
+    },
+    {
+      "requested_cutoff": 256,
+      "actual_cutoff": 256.0,
+      "answer_cross_entropy": 5.378722667694092,
+      "examples": 24,
+      "per_example": [
+        {
+          "example_id": "0:0",
+          "answer_nll": 1.4978389739990234,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "0:1",
+          "answer_nll": 4.193981647491455,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "0:2",
+          "answer_nll": 9.465673446655273,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "2:0",
+          "answer_nll": 9.887219429016113,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "2:1",
+          "answer_nll": 4.052994728088379,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "2:2",
+          "answer_nll": 4.739908218383789,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "3:0",
+          "answer_nll": 2.3312301635742188,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "3:1",
+          "answer_nll": 2.166661262512207,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "3:2",
+          "answer_nll": 2.1220543384552,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "5:0",
+          "answer_nll": 1.6047108173370361,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "5:1",
+          "answer_nll": 9.461302757263184,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "5:2",
+          "answer_nll": 5.061825275421143,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "6:0",
+          "answer_nll": 9.162626266479492,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "6:1",
+          "answer_nll": 11.405885696411133,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "6:2",
+          "answer_nll": 7.038249969482422,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "8:0",
+          "answer_nll": 6.028116226196289,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "8:1",
+          "answer_nll": 10.491764068603516,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "8:2",
+          "answer_nll": 5.54257869720459,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "9:0",
+          "answer_nll": 5.137721538543701,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "9:1",
+          "answer_nll": 3.692056179046631,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "9:2",
+          "answer_nll": 3.4699671268463135,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "10:0",
+          "answer_nll": 3.4615554809570312,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "10:1",
+          "answer_nll": 4.01324462890625,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "10:2",
+          "answer_nll": 3.0601770877838135,
+          "answer_tokens": 1
+        }
+      ]
+    },
+    {
+      "requested_cutoff": 384,
+      "actual_cutoff": 384.0,
+      "answer_cross_entropy": 5.4468013644218445,
+      "examples": 24,
+      "per_example": [
+        {
+          "example_id": "0:0",
+          "answer_nll": 1.5302258729934692,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "0:1",
+          "answer_nll": 4.053318977355957,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "0:2",
+          "answer_nll": 9.515983581542969,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "2:0",
+          "answer_nll": 10.101201057434082,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "2:1",
+          "answer_nll": 4.077911376953125,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "2:2",
+          "answer_nll": 4.9765753746032715,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "3:0",
+          "answer_nll": 2.5549473762512207,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "3:1",
+          "answer_nll": 2.3284757137298584,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "3:2",
+          "answer_nll": 2.2046918869018555,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "5:0",
+          "answer_nll": 1.986064076423645,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "5:1",
+          "answer_nll": 9.586299896240234,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "5:2",
+          "answer_nll": 5.365858554840088,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "6:0",
+          "answer_nll": 9.005324363708496,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "6:1",
+          "answer_nll": 11.318408966064453,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "6:2",
+          "answer_nll": 6.862668991088867,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "8:0",
+          "answer_nll": 6.150930404663086,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "8:1",
+          "answer_nll": 10.418502807617188,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "8:2",
+          "answer_nll": 5.621678352355957,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "9:0",
+          "answer_nll": 5.117223739624023,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "9:1",
+          "answer_nll": 3.560835361480713,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "9:2",
+          "answer_nll": 3.5023767948150635,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "10:0",
+          "answer_nll": 3.5320262908935547,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "10:1",
+          "answer_nll": 4.1749396324157715,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "10:2",
+          "answer_nll": 3.1767632961273193,
+          "answer_tokens": 1
+        }
+      ]
+    },
+    {
+      "requested_cutoff": 512,
+      "actual_cutoff": 512.0,
+      "answer_cross_entropy": 5.455760245521863,
+      "examples": 24,
+      "per_example": [
+        {
+          "example_id": "0:0",
+          "answer_nll": 1.4656537771224976,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "0:1",
+          "answer_nll": 4.005693435668945,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "0:2",
+          "answer_nll": 9.530261993408203,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "2:0",
+          "answer_nll": 10.199651718139648,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "2:1",
+          "answer_nll": 4.057606220245361,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "2:2",
+          "answer_nll": 5.206136226654053,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "3:0",
+          "answer_nll": 2.638469696044922,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "3:1",
+          "answer_nll": 2.423901081085205,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "3:2",
+          "answer_nll": 2.1909031867980957,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "5:0",
+          "answer_nll": 2.012401819229126,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "5:1",
+          "answer_nll": 9.577692985534668,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "5:2",
+          "answer_nll": 5.640682220458984,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "6:0",
+          "answer_nll": 8.760709762573242,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "6:1",
+          "answer_nll": 11.140220642089844,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "6:2",
+          "answer_nll": 6.585762023925781,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "8:0",
+          "answer_nll": 6.215978622436523,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "8:1",
+          "answer_nll": 10.484980583190918,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "8:2",
+          "answer_nll": 5.628430366516113,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "9:0",
+          "answer_nll": 5.043813705444336,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "9:1",
+          "answer_nll": 3.4743242263793945,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "9:2",
+          "answer_nll": 3.5068490505218506,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "10:0",
+          "answer_nll": 3.691009521484375,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "10:1",
+          "answer_nll": 4.2131028175354,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "10:2",
+          "answer_nll": 3.2440102100372314,
+          "answer_tokens": 1
+        }
+      ]
+    },
+    {
+      "requested_cutoff": 640,
+      "actual_cutoff": 640.0,
+      "answer_cross_entropy": 5.48903252184391,
+      "examples": 24,
+      "per_example": [
+        {
+          "example_id": "0:0",
+          "answer_nll": 1.4813333749771118,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "0:1",
+          "answer_nll": 4.167633056640625,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "0:2",
+          "answer_nll": 9.674186706542969,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "2:0",
+          "answer_nll": 10.074159622192383,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "2:1",
+          "answer_nll": 4.058554172515869,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "2:2",
+          "answer_nll": 5.4364776611328125,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "3:0",
+          "answer_nll": 2.6685140132904053,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "3:1",
+          "answer_nll": 2.4304561614990234,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "3:2",
+          "answer_nll": 2.2136921882629395,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "5:0",
+          "answer_nll": 2.116495132446289,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "5:1",
+          "answer_nll": 9.837300300598145,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "5:2",
+          "answer_nll": 5.7942352294921875,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "6:0",
+          "answer_nll": 8.597112655639648,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "6:1",
+          "answer_nll": 11.163117408752441,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "6:2",
+          "answer_nll": 6.524627685546875,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "8:0",
+          "answer_nll": 6.149608612060547,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "8:1",
+          "answer_nll": 10.512795448303223,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "8:2",
+          "answer_nll": 5.527729034423828,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "9:0",
+          "answer_nll": 5.052222728729248,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "9:1",
+          "answer_nll": 3.4221904277801514,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "9:2",
+          "answer_nll": 3.5469846725463867,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "10:0",
+          "answer_nll": 3.79359769821167,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "10:1",
+          "answer_nll": 4.199484825134277,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "10:2",
+          "answer_nll": 3.29427170753479,
+          "answer_tokens": 1
+        }
+      ]
+    },
+    {
+      "requested_cutoff": 768,
+      "actual_cutoff": 768.0,
+      "answer_cross_entropy": 5.513018429279327,
+      "examples": 24,
+      "per_example": [
+        {
+          "example_id": "0:0",
+          "answer_nll": 1.5117273330688477,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "0:1",
+          "answer_nll": 4.301209449768066,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "0:2",
+          "answer_nll": 9.654547691345215,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "2:0",
+          "answer_nll": 10.008010864257812,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "2:1",
+          "answer_nll": 4.182400703430176,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "2:2",
+          "answer_nll": 5.641096591949463,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "3:0",
+          "answer_nll": 2.798607349395752,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "3:1",
+          "answer_nll": 2.5023114681243896,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "3:2",
+          "answer_nll": 2.3054816722869873,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "5:0",
+          "answer_nll": 2.212156295776367,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "5:1",
+          "answer_nll": 10.315353393554688,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "5:2",
+          "answer_nll": 5.8138604164123535,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "6:0",
+          "answer_nll": 8.523835182189941,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "6:1",
+          "answer_nll": 11.157191276550293,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "6:2",
+          "answer_nll": 6.454462051391602,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "8:0",
+          "answer_nll": 6.122056007385254,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "8:1",
+          "answer_nll": 10.556792259216309,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "8:2",
+          "answer_nll": 5.401389122009277,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "9:0",
+          "answer_nll": 5.014616966247559,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "9:1",
+          "answer_nll": 3.4472286701202393,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "9:2",
+          "answer_nll": 3.52457332611084,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "10:0",
+          "answer_nll": 3.6033096313476562,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "10:1",
+          "answer_nll": 4.0202765464782715,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "10:2",
+          "answer_nll": 3.239948034286499,
+          "answer_tokens": 1
+        }
+      ]
+    },
+    {
+      "requested_cutoff": 820,
+      "actual_cutoff": 820.0,
+      "answer_cross_entropy": 5.512323195735614,
+      "examples": 24,
+      "per_example": [
+        {
+          "example_id": "0:0",
+          "answer_nll": 1.5052798986434937,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "0:1",
+          "answer_nll": 4.367124080657959,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "0:2",
+          "answer_nll": 9.66259765625,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "2:0",
+          "answer_nll": 10.026002883911133,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "2:1",
+          "answer_nll": 4.2615742683410645,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "2:2",
+          "answer_nll": 5.674120903015137,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "3:0",
+          "answer_nll": 2.8622732162475586,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "3:1",
+          "answer_nll": 2.536954164505005,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "3:2",
+          "answer_nll": 2.3476061820983887,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "5:0",
+          "answer_nll": 2.2244315147399902,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "5:1",
+          "answer_nll": 10.416601181030273,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "5:2",
+          "answer_nll": 5.794637680053711,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "6:0",
+          "answer_nll": 8.467835426330566,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "6:1",
+          "answer_nll": 11.105810165405273,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "6:2",
+          "answer_nll": 6.381656646728516,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "8:0",
+          "answer_nll": 6.095577239990234,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "8:1",
+          "answer_nll": 10.522988319396973,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "8:2",
+          "answer_nll": 5.329992294311523,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "9:0",
+          "answer_nll": 4.991019248962402,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "9:1",
+          "answer_nll": 3.4443275928497314,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "9:2",
+          "answer_nll": 3.5055973529815674,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "10:0",
+          "answer_nll": 3.543660879135132,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "10:1",
+          "answer_nll": 4.0017290115356445,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "10:2",
+          "answer_nll": 3.2263588905334473,
+          "answer_tokens": 1
+        }
+      ]
+    },
+    {
+      "requested_cutoff": 922.5,
+      "actual_cutoff": 922.5,
+      "answer_cross_entropy": 5.528769577542941,
+      "examples": 24,
+      "per_example": [
+        {
+          "example_id": "0:0",
+          "answer_nll": 1.4473963975906372,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "0:1",
+          "answer_nll": 4.4177632331848145,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "0:2",
+          "answer_nll": 9.897391319274902,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "2:0",
+          "answer_nll": 10.022170066833496,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "2:1",
+          "answer_nll": 4.38926887512207,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "2:2",
+          "answer_nll": 5.949357986450195,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "3:0",
+          "answer_nll": 2.9958925247192383,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "3:1",
+          "answer_nll": 2.6241302490234375,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "3:2",
+          "answer_nll": 2.420875072479248,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "5:0",
+          "answer_nll": 2.2151315212249756,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "5:1",
+          "answer_nll": 10.34006404876709,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "5:2",
+          "answer_nll": 5.857205867767334,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "6:0",
+          "answer_nll": 8.313002586364746,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "6:1",
+          "answer_nll": 10.989681243896484,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "6:2",
+          "answer_nll": 6.195043563842773,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "8:0",
+          "answer_nll": 6.089366436004639,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "8:1",
+          "answer_nll": 10.415054321289062,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "8:2",
+          "answer_nll": 5.227368354797363,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "9:0",
+          "answer_nll": 5.020862102508545,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "9:1",
+          "answer_nll": 3.3750624656677246,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "9:2",
+          "answer_nll": 3.455822467803955,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "10:0",
+          "answer_nll": 3.6173858642578125,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "10:1",
+          "answer_nll": 4.147047996520996,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "10:2",
+          "answer_nll": 3.268125295639038,
+          "answer_tokens": 1
+        }
+      ]
+    },
+    {
+      "requested_cutoff": 1024.999,
+      "actual_cutoff": 1024.9990234375,
+      "answer_cross_entropy": 5.646264269948006,
+      "examples": 24,
+      "per_example": [
+        {
+          "example_id": "0:0",
+          "answer_nll": 1.2552250623703003,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "0:1",
+          "answer_nll": 4.449634552001953,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "0:2",
+          "answer_nll": 10.229547500610352,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "2:0",
+          "answer_nll": 10.05296802520752,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "2:1",
+          "answer_nll": 4.540552616119385,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "2:2",
+          "answer_nll": 6.4824323654174805,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "3:0",
+          "answer_nll": 3.1799774169921875,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "3:1",
+          "answer_nll": 2.724709987640381,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "3:2",
+          "answer_nll": 2.4736545085906982,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "5:0",
+          "answer_nll": 2.1015732288360596,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "5:1",
+          "answer_nll": 10.3233642578125,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "5:2",
+          "answer_nll": 6.205809116363525,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "6:0",
+          "answer_nll": 8.595746994018555,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "6:1",
+          "answer_nll": 11.38453483581543,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "6:2",
+          "answer_nll": 6.384247779846191,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "8:0",
+          "answer_nll": 6.251578330993652,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "8:1",
+          "answer_nll": 10.476767539978027,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "8:2",
+          "answer_nll": 5.234261989593506,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "9:0",
+          "answer_nll": 5.187553405761719,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "9:1",
+          "answer_nll": 3.0238089561462402,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "9:2",
+          "answer_nll": 3.160128593444824,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "10:0",
+          "answer_nll": 3.8573150634765625,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "10:1",
+          "answer_nll": 4.513666152954102,
+          "answer_tokens": 1
+        },
+        {
+          "example_id": "10:2",
+          "answer_nll": 3.4212841987609863,
+          "answer_tokens": 1
+        }
+      ]
+    }
+  ],
+  "target_manifest": {
+    "format_version": 1,
+    "model": "Qwen/Qwen3-0.6B-Base",
+    "model_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+    "tokenizer": "Qwen/Qwen3-0.6B-Base",
+    "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+    "dtype": "float32",
+    "module_paths": [
+      "model.layers.26.mlp.down_proj"
+    ],
+    "targets": [
+      {
+        "module_path": "model.layers.26.mlp.down_proj",
+        "shape": [
+          1024,
+          3072
+        ],
+        "target": {
+          "layer": 26,
+          "projection": "down_proj",
+          "formulation": "cutoff",
+          "initial_gates": null,
+          "initial_cutoff": 922.5,
+          "temperature": 32
+        },
+        "formulation": "cutoff",
+        "trainable_gate_parameters": 1,
+        "provenance": {
+          "driver": "gesvd",
+          "relative_error": 6.150891749712173e-06,
+          "dtype": "float32",
+          "device": "cuda:0",
+          "torch_version": "2.14.1+cu126",
+          "spectrum_scale": 1.0,
+          "source_weight_sha256": "27012c1c5efde536016621844a6a33265d8749f3637321c26dd03597f05f841f",
+          "source_bias_sha256": null,
+          "factor_sha256": {
+            "U": "46c677e8af4bb803d59dd32716d9f1db3138a213fda4fcfc18c488cdadf09366",
+            "s": "5ee8b035c2fd54435eb93510bffe66f79365ae9689e5e0c0fcd0a184e13c32a9",
+            "Vh": "55217df0e3739fc585575a699108da20baead3838559fa1251a7e23e74b29eb5",
+            "bias": null
+          }
+        }
+      }
+    ],
+    "trainable_gate_parameters": 1
+  },
+  "frozen_sha256_before": "f67d9d590789cd63e9b0d332db20a409de032bc9b456ebfe831ec021e7459e43",
+  "tokenization": {
+    "model": "Qwen/Qwen3-0.6B-Base",
+    "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+    "max_length": 2048,
+    "pad_id": 151643,
+    "padding_side": "right",
+    "add_special_tokens": false,
+    "truncation": "reject",
+    "boundary": "shared answer_tokens"
+  },
+  "elapsed_seconds": 39.59172280225903,
+  "frozen_sha256_after": "f67d9d590789cd63e9b0d332db20a409de032bc9b456ebfe831ec021e7459e43",
+  "frozen_unchanged": true,
+  "source_frozen_unchanged": true,
+  "initial_loss_parity_error": 0.0
+}

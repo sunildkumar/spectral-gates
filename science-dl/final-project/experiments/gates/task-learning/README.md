@@ -15,6 +15,90 @@ unchanged; the FP64 alternative remains diagnostic only. The two original 200-st
 and unchanged frozen state. Their loss reductions are modest and neither
 improves generation accuracy from initialization.
 
+## Loss versus cutoff: scaling to all fitting data
+
+Ten direct teacher-forced evaluations use the complete fitting partition:
+10,518 examples from 3,506 facts, with 10,662 scored answer tokens per point.
+This compares objective shape before choosing further learning experiments;
+there are no optimizer updates, generation/accuracy measurements, or validation
+and test scoring. All original FP32 layer-26 factors and temperature 32 are fixed.
+The two processes evaluate five disjoint cutoffs each, with no refinements.
+
+| Smooth cutoff | Full-fitting answer CE |
+| ---: | ---: |
+| 0.001 | 6.281516 |
+| 128 | 6.131504 |
+| 256 | 6.076524 |
+| 384 | 6.074101 |
+| **512** | **6.069977** |
+| 640 | 6.076673 |
+| 768 | 6.084500 |
+| 820 | 6.093855 |
+| 922.5 | 6.139727 |
+| 1024.999 | 6.235086 |
+
+The best sampled cutoff is 512, with CE 0.069749 lower than the common starting
+cutoff 922.5. The low-loss region is broad across roughly 256–640. At these
+sampled points, the full-data curve declines from 922.5 through 820 and 768
+toward the middle ranks, whereas the tiny subset showed a shallow basin around
+820 and favored a lower cutoff near 220–256. Ten samples do not locate every
+extremum or prove an exact optimum. No full-data gate fitting has been performed.
+
+![Full fitting loss and the change from the same starting cutoff](cutoff-landscape-full/loss-versus-cutoff.png)
+
+The right panel subtracts each population's own CE at c=922.5, avoiding a direct
+comparison of absolute losses across different example populations. The fixed
+LASER/base metrics measured on 24 examples are not full-data reference scores.
+The endpoint cutoffs are finite values just inside (0,1025); a smooth cutoff at
+the upper endpoint is not the all-open control.
+
+All 10,518 example IDs are validated against the saved fitting manifest at every
+point; no rows are dropped or truncated. Batches preserve order and contain at
+most 16 examples and 2,048 padded tokens. The original 24 examples are included
+in each full-data pass: their resulting CE differs from the earlier unbatched
+scan by at most 4.7634e-6 nats/token, below the declared 1e-4 batching-control
+bound, without extra model evaluations. Both processes retain identical frozen
+factor/backbone hashes before and after the scan, and restore unchanged source
+models. Peak allocation is 5.21 GiB per GPU; elapsed times are 190.51 and 154.85
+seconds for physical GPUs 0 and 1. Both processes have exited.
+
+[Aggregate full-data measurements](cutoff-landscape-full/report.json) retain
+source/data/factor identities, per-example NLL hashes and protocol controls.
+The original per-example NLL records remain under ignored
+`.build/task-learning/cutoff-landscape-full-v1/gpu-{0,1}/report.json`.
+The [ten-point tiny-subset scan](cutoff-landscape-ten/report.json) and
+[its plot](cutoff-landscape-ten/loss-versus-cutoff.png) remain unchanged.
+Both scans are bounded to ten measurements; no subsequent cutoff refinement
+or training is implied by this comparison.
+
+With the cache/data environment in the reproduction section, run the two
+processes on their explicit GPUs and combine them (use new output directories):
+
+```sh
+# Run once for each physical GPU index, 0 and 1; each receives five cutoffs.
+CUDA_VISIBLE_DEVICES=0 timeout --signal=TERM 3630 uv run --no-sync --locked python \
+  experiments/gates/task-learning/scan_cutoff_full.py --physical-gpu 0 \
+  --dataset "$COUNTERFACT_PATH" \
+  --factor-checkpoint .build/task-learning/layer26-fidelity-v1/independent-initial-gates.pt \
+  --output .build/task-learning/cutoff-landscape-full-v1/gpu-0
+
+CUDA_VISIBLE_DEVICES=1 timeout --signal=TERM 3630 uv run --no-sync --locked python \
+  experiments/gates/task-learning/scan_cutoff_full.py --physical-gpu 1 \
+  --dataset "$COUNTERFACT_PATH" \
+  --factor-checkpoint .build/task-learning/layer26-fidelity-v1/independent-initial-gates.pt \
+  --output .build/task-learning/cutoff-landscape-full-v1/gpu-1
+
+uv run --no-sync --locked python experiments/gates/task-learning/plot_cutoff_full.py \
+  --gpu-0-report .build/task-learning/cutoff-landscape-full-v1/gpu-0/report.json \
+  --gpu-1-report .build/task-learning/cutoff-landscape-full-v1/gpu-1/report.json \
+  --output experiments/gates/task-learning/cutoff-landscape-full
+```
+
+To reproduce the ten-point tiny scan, run `scan_cutoff.py` with the same dataset
+and factor-checkpoint arguments and a new output directory. `plot_cutoff_scan.py`
+reads its `--report` and creates a new `--output` directory, reusing archived
+training endpoints without additional model evaluations.
+
 ## Cutoff learning-rate diagnostic
 
 The cutoff uses one trainable logit, with `c = (rank+1)*sigmoid(logit)` and

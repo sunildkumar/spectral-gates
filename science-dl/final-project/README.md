@@ -51,7 +51,8 @@ provide the ticket-007 shared manifest and interfaces for 008–012.
 records ticket 011's preserved strict fidelity flags, accepted FP32 roundoff,
 and base/LASER scoring parity. Fitting and cutoff learning-rate comparisons
 use the same 24 examples; lr 0.3 improves CE substantially more, with lower
-generation accuracy than its initialization.
+generation accuracy than its initialization. A ten-point loss scan over all
+10,518 fitting examples finds the lowest sampled loss at cutoff 512.
 
 [Gate training](GATE_TRAINING.md) documents ticket 008's Trainer objectives,
 token-weighted accumulation, gate-only checkpoint/resume and validation hook.
