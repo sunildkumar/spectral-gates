@@ -1,7 +1,15 @@
 # 015: Jointly learn gates in two matrices
 
-**Status:** Planned; execution follows review of 013/014. **Dependencies:** 011,
+**Status:** Complete; awaiting PR review. **Dependencies:** 011,
 013 and 014; reuse 006–009.
+
+Joint independent gates reach **843/2631 (32.04%)** validation answers correct;
+joint cutoffs reach **566 (21.51%)**. Both improve CE and accuracy over their
+unchanged separately learned pairs. All required scientific and tracking
+verification passes; the test remains unscored.
+See the [results, figures and gate RMSE](../experiments/gates/task-learning/joint/README.md),
+[verification](../experiments/gates/task-learning/joint/verification.json) and
+[artifact/source index](../experiments/gates/task-learning/joint/artifacts.json).
 
 ## Question
 

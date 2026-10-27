@@ -1,10 +1,36 @@
 # Full-fitting spectral-gate experiments
 
-`full_fitting.py` fits one configured Qwen MLP projection using either gate
+`full_fitting.py` fits configured Qwen MLP projections using either gate
 formulation. It reuses `GateTrainer`, the existing ordered full-loss batching,
 the answer-only collator and the shared greedy generation scorer. Historical
 layer-26 drivers and archives remain unchanged; their executed source hashes
 refer to those historical files.
+
+For simultaneous fitting, `--targets path/to/targets.json` accepts a nonempty
+list of declarations with `module_path`, `formulation`, initialization fields,
+and `factor_checkpoint`. Each saved single-target checkpoint supplies only its
+original factors; its learned logits are discarded. All configured gates share
+one optimizer update. The existing `--layer`, `--projection`,
+`--factor-checkpoint`, and `--verification` interface still fits one target.
+See the [joint protocol and exact configurations](joint/PROTOCOL.md).
+
+The runner now uses the shared `experiment_tracking.py` W&B sink. Online
+tracking is the default: supply the ignored project `.env` with
+`uv run --env-file /path/to/project/.env --no-sync --locked ...`, or set the
+W&B environment variables externally. `--wandb-project`, `--wandb-group`,
+`--wandb-name`, and `--wandb-mode` configure tracking; disabled/offline modes
+remain available for local use. Scalar diagnostics include gradient and update
+norms for every target. Initial, selected and final tables contain every
+component. Post-selection validation metrics are summaries, never selection
+inputs. The Trainer hook's `validation/fitting_cross_entropy` metric measures
+the **fitting** partition; the hook name does not denote held-out validation.
+
+Ticket015 extends the runner and adds per-target gradient diagnostics to
+`gate_training.py`. Earlier measured reports retain their original hashes.
+Ticket013's executed-source snapshot remains at the persistent location in its
+[artifact index](second-matrix/artifacts.json); those old measurements do not
+claim to have executed the updated shared files. Every new fit records its own
+complete source identities.
 
 Use the general project-local `.venv`, with the committed `uv.lock` CUDA/dev
 groups. The historical `.venv-laser` has a separate role and is not used for

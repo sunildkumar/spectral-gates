@@ -1,0 +1,63 @@
+"""Track configurable spectral-gate fits without uploading model or data files.
+
+The shared Trainer sends scalar diagnostics through this optional metric sink.
+Fitting curves use optimizer updates as their axis; held-out metrics are logged
+only after fitting-based selection. Configuration and summary fields are supplied
+explicitly, so environment variables and authentication material are never
+copied into run metadata. Local scientific evidence remains authoritative.
+"""
+
+import os
+from pathlib import Path
+
+
+def start_tracking(config, output, *, project, name, group, mode="online"):
+    """Start one run with explicit scalar axes and persistent local sync files."""
+    import wandb
+
+    if mode == "online" and not os.environ.get("WANDB_API_KEY"):
+        raise ValueError("Online W&B tracking requires WANDB_API_KEY; load the project .env")
+    directory = Path(output) / "wandb"
+    directory.mkdir(parents=True, exist_ok=True)
+    run = wandb.init(
+        project=project,
+        entity=os.environ.get("WANDB_ENTITY"),
+        name=name,
+        group=group,
+        job_type="full-fitting",
+        config=config,
+        mode=mode,
+        dir=str(directory),
+        save_code=False,
+        settings=wandb.Settings(disable_code=True),
+    )
+    run.define_metric("train/step")
+    run.define_metric("train/*", step_metric="train/step")
+    run.define_metric("model.layers.*", step_metric="train/step")
+    run.define_metric("validation/step")
+    run.define_metric("validation/*", step_metric="validation/step")
+    return run
+
+
+def log_gate_profiles(run, handle, phase, step):
+    """Publish every ordered component without uploading prompts or checkpoints."""
+    import wandb
+
+    rows = []
+    for path, module in handle.gated_modules().items():
+        for index, (gate, singular) in enumerate(
+            zip(
+                module.gates.detach().cpu().tolist(), module.s.detach().cpu().tolist(), strict=True
+            ),
+            start=1,
+        ):
+            rows.append([path, index, gate, singular])
+    run.log(
+        {
+            "train/step": step,
+            f"profiles/{phase}": wandb.Table(
+                columns=["matrix", "component_one_based", "gate", "original_singular_value"],
+                data=rows,
+            ),
+        }
+    )

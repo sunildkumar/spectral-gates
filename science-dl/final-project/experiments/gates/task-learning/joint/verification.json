@@ -1,0 +1,9 @@
+{
+  "verification_passed": true,
+  "formulations": {
+    "independent": true,
+    "cutoff": true
+  },
+  "references_compatible": true,
+  "tracking_remote_verified": true
+}

@@ -1,0 +1,50 @@
+{
+  "independent.json": {
+    "raw_path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket015/independent-v1/report.json",
+    "raw_sha256": "be996cfa5abbccca975776fbaba11e91eb5e73ee5ed949abc065e0f92ec8b67e",
+    "archive_sha256": "f5394d4b4fd23da3dde9305061b8196f8ffc9c79f491b9eb37cb95201ce084b6",
+    "canonical_parsed_sha256": "e2aa22435789c9e11c28e7eaf22516d6b64a649cc095fd911fc223b240f2dacf",
+    "raw_lines": 2166,
+    "archive_lines": 701,
+    "parsed_equal": true,
+    "whitespace_only": true,
+    "canonical_digest_method": "SHA256 of sorted-key compact JSON, allow_nan=False",
+    "line_reduction": 1465
+  },
+  "independent-reload.json": {
+    "raw_path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket015/independent-reload-v1/report.json",
+    "raw_sha256": "eb041e4aa41bee69137f8c6b3e61787570fbb0aeaa626a9c5026efbefebbe2af",
+    "archive_sha256": "bbb726623cf649df841f3fc48f95d239e7635378610e9cd7cb7544398565855b",
+    "canonical_parsed_sha256": "73c582f5ee5b5792d05ddb55eff9d749d00dd7dd8efa92011665890352bb6a18",
+    "raw_lines": 144,
+    "archive_lines": 73,
+    "parsed_equal": true,
+    "whitespace_only": true,
+    "canonical_digest_method": "SHA256 of sorted-key compact JSON, allow_nan=False",
+    "line_reduction": 71
+  },
+  "cutoff.json": {
+    "raw_path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket015/cutoff-v1/report.json",
+    "raw_sha256": "e52f9aa920b877d44ad7b26f14e7fcde23f302ae991e7d39cb2e85559a7b7781",
+    "archive_sha256": "08f216802a332a11f87fe03ccf755cb87cbf2d8904564312b911194dc5243f6f",
+    "canonical_parsed_sha256": "4a7c7b5f49aea17d8bd9895d14f871e4020c027c9f24f4365fa6da2e906d8423",
+    "raw_lines": 2126,
+    "archive_lines": 629,
+    "parsed_equal": true,
+    "whitespace_only": true,
+    "canonical_digest_method": "SHA256 of sorted-key compact JSON, allow_nan=False",
+    "line_reduction": 1497
+  },
+  "cutoff-reload.json": {
+    "raw_path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket015/cutoff-reload-v1/report.json",
+    "raw_sha256": "cfd4f4f99e5cf1c50035096c7bad6126df55072d20b46c478076369282bd1b9b",
+    "archive_sha256": "815bab7c9570bb017af43bf46b62e0a03bf45f833cb8f8aee168e6ad42d769bf",
+    "canonical_parsed_sha256": "162f0ecf2aca3f877447afe9eefa449cf86a55a33de1c6d7bbd294c8abbc6a11",
+    "raw_lines": 144,
+    "archive_lines": 73,
+    "parsed_equal": true,
+    "whitespace_only": true,
+    "canonical_digest_method": "SHA256 of sorted-key compact JSON, allow_nan=False",
+    "line_reduction": 71
+  }
+}

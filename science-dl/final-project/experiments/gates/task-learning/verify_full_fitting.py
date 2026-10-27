@@ -6,6 +6,9 @@ and all-open factorized checks on the saved fitting diagnostic examples.
 Separate strict tolerance flags from the documented numerical acceptance based
 on controls, answer-loss effects, greedy predictions and frozen-state integrity.
 References mode scores base and same-matrix LASER on fitting and validation.
+Reload mode replays a fitting-selected checkpoint on validation, comparing
+ordered predictions and answer loss with the saved selected evaluation. It
+supports all targets in the checkpoint without computing another SVD.
 """
 
 import argparse
@@ -71,16 +74,21 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dataset", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--mode", choices=("fidelity", "references"), required=True)
-    parser.add_argument("--layer", type=int, required=True)
-    parser.add_argument("--projection", choices=qg.PROJECTIONS, required=True)
+    parser.add_argument("--mode", choices=("fidelity", "references", "reload"), required=True)
+    parser.add_argument("--layer", type=int)
+    parser.add_argument("--projection", choices=qg.PROJECTIONS)
+    parser.add_argument("--run-report", type=Path, help="Completed fitting report for reload mode")
     parser.add_argument("--laser-fraction", type=float, default=0.8)
     args = parser.parse_args()
+    if args.mode == "reload" and args.run_report is None:
+        parser.error("--run-report is required for reload")
+    if args.mode != "reload" and (args.layer is None or args.projection is None):
+        parser.error("--layer and --projection are required for fidelity/references")
     runtime()
     _, data = data_identity(args.dataset)
     args.output.mkdir(parents=True, exist_ok=False)
     started = time.monotonic()
-    path = f"model.layers.{args.layer}.mlp.{args.projection}"
+    path = None if args.mode == "reload" else f"model.layers.{args.layer}.mlp.{args.projection}"
     report = {
         "status": "running",
         "mode": args.mode,
@@ -121,6 +129,61 @@ def main():
                     else None,
                 )
                 save()
+        elif args.mode == "reload":
+            from combine_interventions import compare_rows
+            from report_full_fitting import normalized_metadata
+
+            expected = json.loads(args.run_report.read_text())
+            if expected["status"] != "completed" or expected["data"] != data:
+                raise ValueError("Reload requires the completed report with identical fitting data")
+            directory = Path(expected["artifact_directory"])
+            checkpoint = directory / "best-fitting-gates.pt"
+            if ge.file_digest(checkpoint) != expected["checkpoint_sha256"]["best-fitting-gates.pt"]:
+                raise ValueError("Selected checkpoint hash differs")
+            handle = qg.load_gates(
+                model, torch.load(checkpoint, map_location="cpu", weights_only=True)
+            )
+            frozen_before = frozen_digest(model)
+            result = ge.evaluate_partition(
+                model,
+                tokenizer,
+                manifest_path=MANIFEST,
+                dataset_path=args.dataset,
+                partition="validation",
+                output_dir=args.output / "validation",
+                method="learned",
+                handle=handle,
+                batch_size=16,
+            )
+            original = [
+                json.loads(line)
+                for line in (directory / "selected/validation/examples.jsonl")
+                .read_text()
+                .splitlines()
+            ]
+            comparison = compare_rows(result["rows"], original)
+            report["checks"] = {
+                "targets_preserved": handle.module_paths == expected["target_paths"],
+                "frozen_unchanged": frozen_digest(model) == frozen_before,
+                "scoring_settings_identical": normalized_metadata(result)
+                == normalized_metadata(expected["scores"]["validation"]),
+                "greedy_completions_identical": comparison["completions_equal"]
+                and comparison["correct_equal"],
+                "answer_loss_reproduced": comparison["max_answer_CE_error"] <= 1e-6,
+                "all_validation_examples": len(result["rows"]) == 2631,
+            }
+            report["target_manifest"] = handle.manifest
+            report["target_paths"] = handle.module_paths
+            report["comparison"] = comparison
+            report["metrics"] = result["metrics"]
+            report["checkpoint_sha256"] = ge.file_digest(checkpoint)
+            report["expected_report_sha256"] = ge.file_digest(args.run_report)
+            report["rows_sha256"] = ge.file_digest(args.output / "validation/examples.jsonl")
+            report["original_rows_sha256"] = expected["scores"]["validation"]["rows_sha256"]
+            handle.restore()
+            handle = None
+            if not all(report["checks"].values()):
+                raise RuntimeError("Selected validation checkpoint replay failed")
         else:
             rank = min(model.get_submodule(path).weight.shape)
             examples = load_partition(MANIFEST, args.dataset, "diagnostics")

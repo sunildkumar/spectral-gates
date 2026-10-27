@@ -32,7 +32,7 @@ from gate_training import (
 )
 
 
-def make_handle(formulation="independent", dropout=0):
+def make_handle(formulation="independent", dropout=0, joint=False):
     torch.manual_seed(11)
     config = Qwen3Config(
         vocab_size=128,
@@ -54,7 +54,16 @@ def make_handle(formulation="independent", dropout=0):
         if formulation == "independent"
         else qg.GateTarget(0, "gate_proj", formulation, initial_cutoff=5.4, temperature=2)
     )
-    return qg.apply_gates(model, [target])
+    if joint:
+        target = replace(target, projection="down_proj")
+    targets = [target]
+    if joint:
+        targets.append(
+            qg.GateTarget(1, "up_proj", formulation, initial_gates=0.8)
+            if formulation == "independent"
+            else qg.GateTarget(1, "up_proj", formulation, initial_cutoff=5.4, temperature=2)
+        )
+    return qg.apply_gates(model, targets)
 
 
 def examples(n=5):

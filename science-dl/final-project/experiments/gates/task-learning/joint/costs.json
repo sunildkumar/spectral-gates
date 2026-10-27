@@ -1,0 +1,138 @@
+{
+  "independent": {
+    "layer26_selected_fit": {
+      "steps": 1000,
+      "examples_seen": 126728,
+      "training_input_tokens": 2144749,
+      "training_answer_tokens": 128463,
+      "driver_elapsed_seconds": 1203.0657657589763,
+      "through_last_optimizer_update_seconds": 1071.4713346557692,
+      "elapsed_scope": "historical driver including its recorded measurements/evaluation",
+      "token_count_method": "integer recovery from shared-denominator final throughput ratios"
+    },
+    "layer27_selected_fit": {
+      "steps": 1000,
+      "examples_seen": 126728,
+      "training_input_tokens": 2144749,
+      "training_answer_tokens": 128463,
+      "training_elapsed_seconds": 1128.8129355739802,
+      "elapsed_seconds": 1441.3010883396491,
+      "through_last_optimizer_update_seconds": 1075.6933885877952
+    },
+    "joint_incremental_fit": {
+      "steps": 1000,
+      "examples_seen": 126728,
+      "training_input_tokens": 2144749,
+      "training_answer_tokens": 128463,
+      "training_elapsed_seconds": 1194.4476357745007,
+      "elapsed_seconds": 2596.6475467709824,
+      "peak_allocated_bytes": 4399997440,
+      "peak_reserved_bytes": 10135535616,
+      "through_last_optimizer_update_seconds": 1102.7895192885771
+    },
+    "separate_single_drivers_elapsed_seconds": 2644.3668540986255,
+    "separate_pair_through_last_optimizer_update_seconds": 2147.1647232435644,
+    "optimizer_phase_timing_scope": "Shared Trainer timer through its final optimizer callback; includes initial and periodic fitting measurements before that callback, excludes final measurement/reload/scoring and model/numerical-control setup. Not CUDA kernel time.",
+    "selected_path_drivers_including_joint_elapsed_seconds": 5241.014400869608,
+    "prior_composition_evaluation_elapsed_seconds": 961.7792414342985,
+    "separately_learned_pair_training": {
+      "steps": 2000,
+      "examples_seen": 253456,
+      "training_input_tokens": 4289498,
+      "training_answer_tokens": 256926
+    },
+    "selected_path_total_with_joint": {
+      "steps": 3000,
+      "examples_seen": 380184,
+      "training_input_tokens": 6434247,
+      "training_answer_tokens": 385389
+    },
+    "joint_full_fitting_measurement_exposure": {
+      "measurements": 11,
+      "examples": 115698,
+      "answer_tokens": 117282,
+      "selected_reload_examples": 10518,
+      "selected_reload_answer_tokens": 10662
+    },
+    "post_selection_scoring": {
+      "fitting_validation_pairs": 5,
+      "examples": 65745,
+      "answer_tokens": 66510,
+      "includes": "joint pair and each target with other open or original dense"
+    },
+    "fresh_process_validation_replay": {
+      "examples": 2631,
+      "answer_tokens": 2640,
+      "elapsed_seconds": 93.82773815561086
+    },
+    "scope": "Selected single fits plus joint; excludes earlier exploratory fits, scans and LASER selection. Driver times have different evaluation scope; no pure-kernel or equal-compute claim. GPU-process elapsed sums are not elapsed concurrent wall time."
+  },
+  "cutoff": {
+    "layer26_selected_fit": {
+      "steps": 200,
+      "examples_seen": 25388,
+      "training_input_tokens": 430110,
+      "training_answer_tokens": 25731,
+      "driver_elapsed_seconds": 343.2166829844937,
+      "through_last_optimizer_update_seconds": 218.4634030032903,
+      "elapsed_scope": "historical driver including its recorded measurements/evaluation",
+      "token_count_method": "integer recovery from shared-denominator final throughput ratios"
+    },
+    "layer27_selected_fit": {
+      "steps": 500,
+      "examples_seen": 63364,
+      "training_input_tokens": 1072245,
+      "training_answer_tokens": 64230,
+      "training_elapsed_seconds": 580.0251268697903,
+      "elapsed_seconds": 893.3102572001517,
+      "through_last_optimizer_update_seconds": 528.0971432309598
+    },
+    "joint_incremental_fit": {
+      "steps": 600,
+      "examples_seen": 76058,
+      "training_input_tokens": 1287282,
+      "training_answer_tokens": 77098,
+      "training_elapsed_seconds": 759.1455007595941,
+      "elapsed_seconds": 2140.138353987597,
+      "peak_allocated_bytes": 4399963648,
+      "peak_reserved_bytes": 10135535616,
+      "through_last_optimizer_update_seconds": 669.2650246089324
+    },
+    "separate_single_drivers_elapsed_seconds": 1236.5269401846454,
+    "separate_pair_through_last_optimizer_update_seconds": 746.5605462342501,
+    "optimizer_phase_timing_scope": "Shared Trainer timer through its final optimizer callback; includes initial and periodic fitting measurements before that callback, excludes final measurement/reload/scoring and model/numerical-control setup. Not CUDA kernel time.",
+    "selected_path_drivers_including_joint_elapsed_seconds": 3376.6652941722423,
+    "prior_composition_evaluation_elapsed_seconds": 967.9979887008667,
+    "separately_learned_pair_training": {
+      "steps": 700,
+      "examples_seen": 88752,
+      "training_input_tokens": 1502355,
+      "training_answer_tokens": 89961
+    },
+    "selected_path_total_with_joint": {
+      "steps": 1300,
+      "examples_seen": 164810,
+      "training_input_tokens": 2789637,
+      "training_answer_tokens": 167059
+    },
+    "joint_full_fitting_measurement_exposure": {
+      "measurements": 7,
+      "examples": 73626,
+      "answer_tokens": 74634,
+      "selected_reload_examples": 10518,
+      "selected_reload_answer_tokens": 10662
+    },
+    "post_selection_scoring": {
+      "fitting_validation_pairs": 5,
+      "examples": 65745,
+      "answer_tokens": 66510,
+      "includes": "joint pair and each target with other open or original dense"
+    },
+    "fresh_process_validation_replay": {
+      "examples": 2631,
+      "answer_tokens": 2640,
+      "elapsed_seconds": 90.7423438988626
+    },
+    "scope": "Selected single fits plus joint; excludes earlier exploratory fits, scans and LASER selection. Driver times have different evaluation scope; no pure-kernel or equal-compute claim. GPU-process elapsed sums are not elapsed concurrent wall time."
+  }
+}

@@ -18,16 +18,17 @@ Keep the initial scope small; add later experiments after reviewing the first re
 | [011: One-batch task learning](011-one-batch-task-learning.md) | Complete; merged | Tiny-batch diagnostics and full-fitting learning; independent gates outperform the LASER search winner on validation. |
 | [012: Bounded training pilot](012-bounded-gate-training-pilot.md) | Superseded by 011's full-data extensions | Retain the original pilot plan; no duplicate experiment. |
 | [013: Second-matrix learning](013-second-matrix-gate-learning.md) | Complete; merged | Independent gates reach 27.71% validation accuracy at layer 27 up_proj; cutoff reaches 19.88%, with verified artifacts for composition. |
-| [014: Combine separate interventions](014-combine-independent-interventions.md) | Complete; awaiting PR review | Unchanged independent/cutoff pairs reach 31.13%/21.02% validation accuracy; both improve CE and accuracy over their singles, with exact reload and removal checks. |
-| [015: Joint two-matrix learning](015-joint-two-matrix-gate-learning.md) | Planned; follows 013/014 review | Jointly optimize both targets and compare with each single target and the unchanged pair. |
-| [016: All-MLP gate learning](016-all-mlp-gate-learning.md) | Planned; follows 015 review | Jointly train both formulations throughout the MLP stack with near-open initialization and reusable validation monitoring. |
+| [014: Combine separate interventions](014-combine-independent-interventions.md) | Complete; merged | Unchanged independent/cutoff pairs reach 31.13%/21.02% validation accuracy; both improve CE and accuracy over their singles, with exact reload and removal checks. |
+| [015: Joint two-matrix learning](015-joint-two-matrix-gate-learning.md) | Complete; merged | Joint independent/cutoff pairs reach 32.04%/21.51%; verified comparison, standalone controls and gate-value RMSE are recorded. |
+| [016: All-MLP gate learning](016-all-mlp-gate-learning.md) | Planned | Jointly train both formulations throughout the MLP stack with near-open initialization and reusable validation monitoring. |
 
 ## Next experiments: second matrix, combination, joint learning
 
 Ticket 011's full-fitting extensions covered the pilot originally planned as
 012. The sequence is **013 → 014 → 015**: establish learning at the second
 matrix, measure composition without updates, then test joint optimization.
-Ticket 014's completed composition results await review before starting 015.
+Ticket 014's composition results are merged. Ticket 015's completed
+[joint comparison](../experiments/gates/task-learning/joint/README.md) awaits review.
 Both learned cutoff and independent gates remain in scope throughout. Review
 each result before proceeding; do not presume that composition must improve.
 Correct execution with a negative research outcome is distinct from a failed

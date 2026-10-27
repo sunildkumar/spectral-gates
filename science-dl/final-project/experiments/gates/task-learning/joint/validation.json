@@ -1,0 +1,90 @@
+{
+  "scientific_verification": {
+    "verification_passed": true,
+    "formulations": {
+      "independent": true,
+      "cutoff": true
+    },
+    "references_compatible": true,
+    "tracking_remote_verified": true
+  },
+  "cpu_suite": {
+    "command": "CUDA_VISIBLE_DEVICES='' uv run --no-sync --locked pytest -q",
+    "passed": 300,
+    "subtests_passed": 11,
+    "stdout_sha256": "2232353f96c57f6345bf8379365eba8e9b532faa0b18fa2688a9b2046770f10a",
+    "reporting_regressions_after_history_transport_change": {
+      "command": "uv run --no-sync --locked pytest -q tests/test_joint_reporting.py",
+      "passed": 5
+    }
+  },
+  "maintained_ruff": {
+    "lint": "passed",
+    "format": "passed",
+    "files": 80,
+    "scope": "The committed final-project CI maintained-source list, including experiment_tracking.py"
+  },
+  "broader_unconfigured_lint": {
+    "broad_unconfigured_check_returncode": 1,
+    "preexisting_issues_in_untouched_files": 176,
+    "issues_in_changed_files": [],
+    "scope": "Configured maintained-source lint is the required check; vendor/older analysis files are outside that list."
+  },
+  "figures": {
+    "learning": {
+      "pdf_sha256": "a2516003ccdb0033704217f226b43fcf7fb0347d43a443004e26f41b5d266905",
+      "png_sha256": "7b5ebf4dbb5209964319c9e59e5b8529f6664efb90df585221fcb6653294728f",
+      "pages": 1,
+      "visually_inspected": true,
+      "packaged_render_identical_to_inspected_render": true
+    },
+    "gate-profiles": {
+      "pdf_sha256": "16e6f9d3ef40814ba67039f554feb534784b70c274b6705d492d7019283d01f1",
+      "png_sha256": "0419833cc27064800c2d8441e7830ebb38ff26c1c7ae9f6a6b26c7aae10ecf03",
+      "pages": 1,
+      "visually_inspected": true,
+      "packaged_render_identical_to_inspected_render": true
+    },
+    "comparison": {
+      "pdf_sha256": "76714b5ab17f29f33ecbf70a62b2287b5c66d3c1f1107f8a5554a29d80c5947f",
+      "png_sha256": "69c5d5e3b53ef22a2d9c8e5b6d7c01509c30463a10abea29678225f9361ba9d2",
+      "pages": 1,
+      "visually_inspected": true,
+      "packaged_render_identical_to_inspected_render": true
+    },
+    "conditional": {
+      "pdf_sha256": "2b18a8ecd54fb1e472c48887eeb24cb596f482ecba70573c8d1d73bf8c102902",
+      "png_sha256": "09b91186457a4b59b976f3b72df9614be0c36c8658dcdeaaccf8b4174e537a08",
+      "pages": 1,
+      "visually_inspected": true,
+      "packaged_render_identical_to_inspected_render": true
+    }
+  },
+  "json_files_parsed": 18,
+  "jsonl_records_parsed": 1642,
+  "archive_parsed_equality": true,
+  "archive_line_reduction": 3104,
+  "executed_source_unchanged": true,
+  "lockfile_and_project_declarations_unchanged": true,
+  "software": {
+    "torch": "2.14.1+cu126",
+    "transformers": "5.20.2",
+    "accelerate": "1.11.0",
+    "wandb": "0.31.0",
+    "pytest": "9.1.1",
+    "ruff": "0.17.2"
+  },
+  "general_environment": "/millcreek/home/sunil/.codex/worktrees/91bb/nyu/science-dl/final-project/.venv",
+  "environment_sync_performed": false,
+  "gpu_release": {
+    "gpu_status": "index, uuid, memory.used [MiB], utilization.gpu [%]\n0, GPU-e2e1e952-fb87-773e-ce18-ef4b1fe0acb6, 2 MiB, 0 %\n1, GPU-78f61f97-3526-216d-f682-95adf299afe8, 2 MiB, 0 %\n",
+    "compute_processes": "",
+    "no_compute_processes": true
+  },
+  "test_evaluated": false,
+  "persistent_validation_directory": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket015/validation",
+  "reporting_source_snapshot": {
+    "directory": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket015/reporting-executed-source",
+    "manifest_sha256": "a3241379cf19d258e40b90905739cbab6acd4b35c6e1a3344346abb2cc8bbc9c"
+  }
+}
