@@ -1,0 +1,104 @@
+{
+  "status": "completed",
+  "tokens_sha256": "f35089d6b6c73fe8dd0bc0286f934deb78ad5216686117a9fecade539f6cadc7",
+  "check_document_ids": [
+    "<urn:uuid:c970d9a2-a5ce-4050-9ea3-58d7bbd609a8>",
+    "<urn:uuid:5c2cac9e-2fda-4194-959b-6ede0668ad2a>",
+    "<urn:uuid:8ba5fa5a-1f92-4f5a-95e3-85dbb7befbfe>",
+    "<urn:uuid:7bc4fe2c-c860-45d0-91f4-7cb5d3800e66>",
+    "<urn:uuid:9a56e7c7-5d04-41c9-8c2c-bd8518657d95>",
+    "<urn:uuid:bc4b6cd6-d4ac-4bf3-bab0-19fb2348af7f>",
+    "<urn:uuid:10662c43-2e23-4013-94f7-8df7fe966cba>",
+    "<urn:uuid:1f98174c-3ce6-4621-a9d1-4046cabb2c96>"
+  ],
+  "source_sha256": {
+    "diagnose_outputs.py": "66d3e35af2f46d58766736d71c8d1c20ed71f5e0189206b45e242fa83c208ae1",
+    "scaled_recovery.py": "08148a0ccc3168931e10ef6c05a51891149224d574f0a7822075d10220463674",
+    "qwen_gates.py": "02a63465ef14f92f91c5592883c4a03b6bc276fcec481be216b50a40d1771218",
+    "fineweb_recovery.py": "5165cc54ebebfcaea9cbd9b56d41869a83f3a55f3478f41056c66b3359f7e138",
+    "gate_training.py": "e7dcc4bce49f7dcb5858f30094fe00122ff2ae17494002c35d6cf44c58012dc7",
+    "qwen_recovery.py": "4fdfaf6b979baf334c830d9dd6df8968c4696bd735a32c864650089eba8f51a5"
+  },
+  "checkpoints": [
+    {
+      "formulation": "independent",
+      "teacher": {
+        "gates": 0.5
+      },
+      "checkpoint": "/tmp/nyu-ticket010-recovery-100x/independent-full-0.2/final/gates.pt",
+      "checkpoint_sha256": "36cfbb7dfa425ef678ce4e0c6d020b1951c05e1f4c042c22e0d38a32b87f74db",
+      "sums": {
+        "squared_error": 7715817.91051873,
+        "centered_squared_error": 5509141.860011397,
+        "shift_squared_error": 2206676.050507333,
+        "teacher_energy": 1776382693.1918786,
+        "teacher_to_student_kl_sum": 11.209008283578864,
+        "top1_matches": 470,
+        "valid_tokens": 512,
+        "elements": 77791232
+      },
+      "raw_mse": 0.09918621562027363,
+      "centered_mse": 0.07081957334229386,
+      "common_shift_mse": 0.028366642277979776,
+      "nmse": 0.004343556115520709,
+      "teacher_to_student_kl_per_token": 0.02189259430386497,
+      "top1_agreement": 0.91796875,
+      "frozen_sha256_before": "51c66a293d6c5a8b67f227576b6eb4f3164fee0e8dc8cec4816dab43247a5d04",
+      "frozen_sha256_after": "51c66a293d6c5a8b67f227576b6eb4f3164fee0e8dc8cec4816dab43247a5d04"
+    },
+    {
+      "formulation": "independent",
+      "teacher": {
+        "gates": 0.5
+      },
+      "checkpoint": "/tmp/nyu-ticket010-recovery-10x-restart1/independent-full-0.8/final/gates.pt",
+      "checkpoint_sha256": "cb78fe8d14c02f3f3879ae5e6de05b1f77a7ee12d1ceb98da3efb750eef052f4",
+      "sums": {
+        "squared_error": 653335.2350658131,
+        "centered_squared_error": 469627.67036391445,
+        "shift_squared_error": 183707.5647018986,
+        "teacher_energy": 1776382693.1918786,
+        "teacher_to_student_kl_sum": 0.9145703396556775,
+        "top1_matches": 496,
+        "valid_tokens": 512,
+        "elements": 77791232
+      },
+      "raw_mse": 0.008398571641927628,
+      "centered_mse": 0.006037025745573929,
+      "common_shift_mse": 0.0023615458963536996,
+      "nmse": 0.0003677896871939644,
+      "teacher_to_student_kl_per_token": 0.001786270194639995,
+      "top1_agreement": 0.96875,
+      "frozen_sha256_before": "51c66a293d6c5a8b67f227576b6eb4f3164fee0e8dc8cec4816dab43247a5d04",
+      "frozen_sha256_after": "51c66a293d6c5a8b67f227576b6eb4f3164fee0e8dc8cec4816dab43247a5d04"
+    },
+    {
+      "formulation": "cutoff",
+      "teacher": {
+        "cutoff": 615.0,
+        "temperature": 2.0
+      },
+      "checkpoint": "/tmp/nyu-ticket010-recovery-extended/cutoff-full-0.3/final/gates.pt",
+      "checkpoint_sha256": "71933cfa533749dade5c82e0b8446966a193c0883f9c65f00f175e451fc37606",
+      "sums": {
+        "squared_error": 0.011372011164065903,
+        "centered_squared_error": 0.008441650644512034,
+        "shift_squared_error": 0.00293036051955387,
+        "teacher_energy": 1783315232.0189824,
+        "teacher_to_student_kl_sum": 3.422411699175726e-08,
+        "top1_matches": 512,
+        "valid_tokens": 512,
+        "elements": 77791232
+      },
+      "raw_mse": 1.4618628438827017e-10,
+      "centered_mse": 1.0851673675141222e-10,
+      "common_shift_mse": 3.766954763685797e-11,
+      "nmse": 6.376893417318635e-12,
+      "teacher_to_student_kl_per_token": 6.68439784995259e-11,
+      "top1_agreement": 1.0,
+      "frozen_sha256_before": "d9b168bc425134912a86fc5ebe602ca6e45021acce2676a79729dacfc7df9ca4",
+      "frozen_sha256_after": "d9b168bc425134912a86fc5ebe602ca6e45021acce2676a79729dacfc7df9ca4"
+    }
+  ],
+  "elapsed_seconds": 53.01911844778806
+}

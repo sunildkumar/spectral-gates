@@ -1,0 +1,77 @@
+{
+  "initial": {
+    "fitting": {
+      "mse": 0.5129046213154845,
+      "nmse": 0.02297935499841856,
+      "elements": 311164928
+    },
+    "check": {
+      "mse": 0.42271818949981405,
+      "nmse": 0.018511646660389982,
+      "elements": 77791232
+    }
+  },
+  "final": {
+    "fitting": {
+      "mse": 0.06058176571115688,
+      "nmse": 0.0027142081448539032,
+      "elements": 311164928
+    },
+    "check": {
+      "mse": 0.09473175227190128,
+      "nmse": 0.004148486554723484,
+      "elements": 77791232
+    }
+  },
+  "initial_perturbation": {
+    "fitting": {
+      "nmse": 0.02297935499841856,
+      "repeat_floor_nmse": 0.0,
+      "above_100x_repeat_floor": true,
+      "below_1e_minus_3": false
+    },
+    "check": {
+      "nmse": 0.018511646660389982,
+      "repeat_floor_nmse": 0.0,
+      "above_100x_repeat_floor": true,
+      "below_1e_minus_3": false
+    }
+  },
+  "initial_parameters": {
+    "gate_max_abs_error": 0.30000001192092896,
+    "gate_mean_abs_error": 0.30000001192092896,
+    "spectrum_weighted_matrix_relative_error": 0.6000000238418579,
+    "gate_min": 0.800000011920929,
+    "gate_max": 0.800000011920929,
+    "gate_mean": 0.800000011920929,
+    "weak_components": 0,
+    "strong_component_gate_mean_abs_error": 0.30000001192092896
+  },
+  "final_parameters": {
+    "gate_max_abs_error": 0.40562278032302856,
+    "gate_mean_abs_error": 0.18495434522628784,
+    "spectrum_weighted_matrix_relative_error": 0.34837138652801514,
+    "gate_min": 0.44059717655181885,
+    "gate_max": 0.9056227803230286,
+    "gate_mean": 0.6842746734619141,
+    "weak_components": 0,
+    "strong_component_gate_mean_abs_error": 0.18495434522628784
+  },
+  "frozen_sha256_before": "51c66a293d6c5a8b67f227576b6eb4f3164fee0e8dc8cec4816dab43247a5d04",
+  "frozen_sha256_after": "51c66a293d6c5a8b67f227576b6eb4f3164fee0e8dc8cec4816dab43247a5d04",
+  "acceptance": {
+    "fitting": {
+      "nmse_threshold": 0.001,
+      "reduction_factor": 8.466320109600682,
+      "passed": false
+    },
+    "check": {
+      "nmse_threshold": 0.001,
+      "reduction_factor": 4.462265073346458,
+      "passed": false
+    }
+  },
+  "steps": 200,
+  "peak_allocated_bytes": 2818864640,
+  "peak_reserved_bytes": 3019898880
+}

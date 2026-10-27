@@ -1,0 +1,138 @@
+{
+  "version": 2,
+  "config": {
+    "initialization_seed": 11,
+    "training_seed": 13,
+    "shuffle_seed": 17,
+    "learning_rate": 0.01,
+    "scheduler": "constant",
+    "microbatch_size": 1,
+    "accumulation_steps": 8,
+    "max_steps": 400,
+    "optimizer": "adam",
+    "warmup_steps": 0,
+    "max_grad_norm": 0.0,
+    "adam_beta1": 0.9,
+    "adam_beta2": 0.999,
+    "adam_epsilon": 1e-08,
+    "save_steps": 100,
+    "validation_steps": 50,
+    "logging_steps": 10
+  },
+  "objective": {
+    "name": "layer_output_mse",
+    "module_path": "model.layers.0.mlp.gate_proj"
+  },
+  "metadata": {
+    "protocol": {
+      "version": 2,
+      "model": "Qwen/Qwen3-0.6B-Base",
+      "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+      "module_path": "model.layers.0.mlp.gate_proj",
+      "fitting_documents": 32,
+      "check_documents": 8,
+      "max_tokens": 64,
+      "independent_initializations": [
+        0.2,
+        0.8
+      ],
+      "independent_target": 0.5,
+      "spectrum_scale": 2.0,
+      "cutoff_initialization_fractions": [
+        0.3,
+        0.85
+      ],
+      "cutoff_teacher_fraction": 0.6,
+      "temperature": 2.0,
+      "layer_steps": 400,
+      "full_steps": 200,
+      "learning_rate": 0.01,
+      "optimizer": "adam",
+      "scheduler": "constant",
+      "microbatch_size": 1,
+      "accumulation_steps": 8,
+      "initialization_seed": 11,
+      "training_seed": 13,
+      "shuffle_seed": 17,
+      "layer_final_nmse": 0.0001,
+      "full_final_nmse": 0.001,
+      "minimum_error_reduction": 100,
+      "gpu_seconds": 3600,
+      "reconstruction": {
+        "policy": "fitting-dense-svd-nmse",
+        "nmse_floor_margin": 10.0,
+        "hard_nmse_ceiling": 1e-08,
+        "minimum_floor": 1.4210854715202004e-14
+      },
+      "checkpoint_selection": "final fixed-budget state; no check-driven selection"
+    },
+    "target_cache": "a5aa18f51bf364e7f76ad7991ec5d09545b2dfaf2c17224fddb1f1f2d2b7c5a5",
+    "known_target_gates_sha256": "87f26b627e95c40eb494f1f137f86d8cdc85ccee5df7c682a7d75b279b226af2"
+  },
+  "example_ids": [
+    "<urn:uuid:39147604-bfbe-4ed5-b19c-54105f8ae8a7>",
+    "<urn:uuid:ba819eb7-e6e6-415a-87f4-0347b6a4f017>",
+    "<urn:uuid:07b8e00d-b445-4736-a593-cd1c147dce21>",
+    "<urn:uuid:a42b6d10-fba9-4678-af39-5b242fdfe790>",
+    "<urn:uuid:528ab539-c6ba-441e-8389-65704e6c3be1>",
+    "<urn:uuid:4ad1d60f-e986-44b4-8b58-e833a6dddba8>",
+    "<urn:uuid:e1430de0-6fdd-4e79-aae2-7aab1fe60c60>",
+    "<urn:uuid:48f2042f-f659-40fa-a801-0000f2a7dac7>",
+    "<urn:uuid:dd10be9e-df2a-4a5d-9ce7-1e6af1ff921e>",
+    "<urn:uuid:424e4cce-c33a-49b4-b148-37c8a973ba5c>",
+    "<urn:uuid:64dc8154-ef1f-443f-9afb-04e49bfe92a9>",
+    "<urn:uuid:87a7864d-bf72-4637-bad5-a78c0083007f>",
+    "<urn:uuid:67af6fe6-95e8-403c-821b-a7c16c3999bc>",
+    "<urn:uuid:04e33fa0-23c2-4de1-a4d2-8ecba512086d>",
+    "<urn:uuid:c6c03e75-ef3c-4e66-80ce-d937222af5e1>",
+    "<urn:uuid:957006ac-2ad8-43d0-8919-52d5a4373d10>",
+    "<urn:uuid:095340b9-8a67-45ac-afb3-250bec8e3efd>",
+    "<urn:uuid:3cad8aa8-a0c4-4556-81a3-03253c1cb027>",
+    "<urn:uuid:a1fd0c42-68e4-4465-8dd5-038b0e03cbbd>",
+    "<urn:uuid:4e3586b2-b180-48e7-8eca-e52077fbc716>",
+    "<urn:uuid:b967344e-3121-475b-9764-e76dd82eefbb>",
+    "<urn:uuid:4b0a1b87-7a7c-423b-8494-7ff2d0f7858a>",
+    "<urn:uuid:50d5903c-1959-477a-95fb-1f1658d14df8>",
+    "<urn:uuid:7abae764-0f13-4352-8c7c-cefedab82817>",
+    "<urn:uuid:fb60a26a-cf55-4ebb-ad77-2701f4832adf>",
+    "<urn:uuid:23f64b6d-abc6-4a30-89a1-ca35d63ccff5>",
+    "<urn:uuid:89ea2f7a-40b9-44f4-9d5d-d1e7197b09ef>",
+    "<urn:uuid:041772aa-f4ca-4850-800f-b3ff4bbb2106>",
+    "<urn:uuid:d1d36f84-d2f7-4fa6-8dbe-a5e18237d2a4>",
+    "<urn:uuid:420fbd96-f522-489c-bff9-429c76a641d3>",
+    "<urn:uuid:07f0d7eb-c5f6-4de5-b87d-ffedbc8204de>",
+    "<urn:uuid:8d6f8d90-4567-4181-af0e-5e3351fb33fc>"
+  ],
+  "data_content_sha256": "4222c20800bb21d56055dc1a88173fd70acdfeb4a5b53dd53310a4db2bfb2769",
+  "targets": [
+    {
+      "module_path": "model.layers.0.mlp.gate_proj",
+      "shape": [
+        3072,
+        1024
+      ],
+      "target": {
+        "layer": 0,
+        "projection": "gate_proj",
+        "formulation": "independent",
+        "initial_gates": 0.8,
+        "initial_cutoff": null,
+        "temperature": null
+      }
+    }
+  ],
+  "software": {
+    "torch": "2.14.1+cu126",
+    "transformers": "5.20.2",
+    "accelerate": "1.11.0",
+    "wandb": "0.31.0",
+    "python": "3.13.1"
+  },
+  "numerics": {
+    "dtype": "float32",
+    "use_cache": false,
+    "gradient_checkpointing": false,
+    "tf32": false,
+    "deterministic": true
+  }
+}
