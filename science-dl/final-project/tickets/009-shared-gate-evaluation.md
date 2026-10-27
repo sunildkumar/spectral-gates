@@ -1,6 +1,6 @@
 # 009: Shared evaluation for base, LASER, and learned gates
 
-**Status:** Implemented; awaiting PR review. **Dependencies:** 006, 007, and the existing LASER evaluator.
+**Status:** Complete; merged. **Dependencies:** 006, 007, and the existing LASER evaluator.
 
 The [evaluation guide](../GATE_EVALUATION.md) documents the common API, output
 schema, standalone commands, and ticket-008 callable. The

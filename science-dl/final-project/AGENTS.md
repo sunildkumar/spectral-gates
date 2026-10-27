@@ -42,7 +42,8 @@ CPU-only CI uses the same `.venv` role with
 `uv sync --locked --no-default-groups --group cpu --group dev`; subsequent
 commands must repeat those group flags. CPU/CUDA groups are alternative installs,
 not extra environments. Never switch groups while an environment is in use.
-GPU permission is separate; ticket 008 may use physical GPU 1 only.
+GPU permission is separate; follow the current owner-approved allocation rather
+than treating historical ticket assignments as permanent reservations.
 
 For a one-off script that needs an additional package, use `--with` to supply it
 for that invocation without editing `pyproject.toml` or `uv.lock`. Replace
@@ -74,6 +75,22 @@ multiple PyTorch groups together. LASER retains PyTorch 2.8.0+cu126 and Transfor
 See [the environment overview](README.md#python-environments) and
 [LASER commands](experiments/laser/README.md#commands) for full setup.
 These examples explain environment selection; they do not authorize GPU runs.
+
+## Experiment compute budgets
+
+The GPU server is owner-operated and shared with other users; GPU hours are not
+a scarce purchased quota. Do not impose arbitrary short wall-clock caps or stop
+a useful run solely because an agent invented a time limit. By default, declare
+an initial optimizer-step budget, measurement frequency and convergence/stopping
+rule, then use the evidence to decide whether more work is justified. Report
+elapsed GPU time, but require a wall-clock cap only when the owner requests one
+or a concrete operational constraint warrants it. State such a constraint.
+
+Coordinate current GPU assignments and avoid contention or changing another
+user's processes/environments. An idle GPU alone is not permission to claim it.
+Compute availability does not expand the scientific scope: additional sweeps or
+experiments still need authorization. Respect explicit owner limits and preserve
+historical budgets in reports; this guidance does not rewrite past run settings.
 
 ## Durable code documentation
 

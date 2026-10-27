@@ -1,6 +1,13 @@
 # 012: Bounded single-matrix gate-training pilot
 
-**Status:** Planned. **Dependencies:** 011 reviewed; 006–009 implemented.
+**Status:** Superseded by ticket 011's owner-authorized full-fitting experiments;
+no duplicate layer-26 pilot is planned. The original plan below is retained for
+context. See [011's accepted results](011-one-batch-task-learning.md) and the
+[experiment report](../experiments/gates/task-learning/README.md).
+The next experiments are [013](013-second-matrix-gate-learning.md),
+[014](014-combine-independent-interventions.md) and
+[015](015-joint-two-matrix-gate-learning.md).
+**Original dependencies:** 011 reviewed; 006–009 implemented.
 
 ## Goal
 
