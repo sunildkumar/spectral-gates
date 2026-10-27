@@ -20,6 +20,7 @@ Keep the initial scope small; add later experiments after reviewing the first re
 | [013: Second-matrix learning](013-second-matrix-gate-learning.md) | Complete; merged | Independent gates reach 27.71% validation accuracy at layer 27 up_proj; cutoff reaches 19.88%, with verified artifacts for composition. |
 | [014: Combine separate interventions](014-combine-independent-interventions.md) | Complete; awaiting PR review | Unchanged independent/cutoff pairs reach 31.13%/21.02% validation accuracy; both improve CE and accuracy over their singles, with exact reload and removal checks. |
 | [015: Joint two-matrix learning](015-joint-two-matrix-gate-learning.md) | Planned; follows 013/014 review | Jointly optimize both targets and compare with each single target and the unchanged pair. |
+| [016: All-MLP gate learning](016-all-mlp-gate-learning.md) | Planned; follows 015 review | Jointly train both formulations throughout the MLP stack with near-open initialization and reusable validation monitoring. |
 
 ## Next experiments: second matrix, combination, joint learning
 
@@ -35,6 +36,12 @@ fitting-only checkpoint selection; final-test scoring is a separate decision.
 Follow the [shared-server compute guidance](../AGENTS.md#experiment-compute-budgets),
 with declared step budgets and no default GPU-hour cap. The remaining tickets
 plan work; they do not launch experiments or allocate GPUs.
+
+After review of 015, [016](016-all-mlp-gate-learning.md) expands placement to all
+MLP projections. It adds near-open initialization with an extended cutoff range,
+a reusable callback tracking validation loss/accuracy during training, and a
+practical relative fitting-loss plateau rule. Selection and stopping remain
+fitting-only.
 
 ## Completed foundation: dependencies
 
