@@ -15,7 +15,11 @@ accuracy declining to 9/24. The search is stopped. This is evidence of gate
 learning, not strong overfitting or improved generation accuracy. Subsequent
 ten-point objective scans on the same 24 examples and all 10,518 fitting
 examples are recorded: the full-data best sampled cutoff is 512. No full-data
-optimization or validation/test scoring has run.
+optimization has run. The same ten fixed cutoffs now have completion accuracy
+and CE on all 2,631 validation examples: CE is lowest at 512, while accuracy is
+highest at 922.5 (510/2631, 19.38%). This validation set is disjoint from gate
+fitting but belongs to the historical matrix-selection calibration pool. The
+final test remains unscored.
 
 The [experiment report](../experiments/gates/task-learning/README.md) preserves
 the numerical measurements, acceptance decision, fixed configuration and commands.

@@ -15,6 +15,73 @@ unchanged; the FP64 alternative remains diagnostic only. The two original 200-st
 and unchanged frozen state. Their loss reductions are modest and neither
 improves generation accuracy from initialization.
 
+## Validation accuracy at each cutoff
+
+The same ten fixed cutoffs are evaluated on **all 2,631 validation examples from
+877 facts**, disjoint from gate-fitting facts. These are validation results,
+not final-test scores. The historical LASER matrix-selection search used the
+broader calibration pool containing these validation facts; this is therefore
+held out from gate fitting, not from every selection decision in the project.
+
+| Cutoff | Correct / 2,631 | Validation accuracy | Validation answer CE |
+| ---: | ---: | ---: | ---: |
+| 0.001 | 459 | 17.45% | 6.503648 |
+| 128 | 508 | 19.31% | 6.348842 |
+| 256 | 504 | 19.16% | 6.288210 |
+| 384 | 502 | 19.08% | 6.277806 |
+| 512 | 500 | 19.00% | 6.275033 |
+| 640 | 501 | 19.04% | 6.284534 |
+| 768 | 508 | 19.31% | 6.295261 |
+| 820 | 508 | 19.31% | 6.305735 |
+| 922.5 | 510 | 19.38% | 6.354203 |
+| 1024.999 | 500 | 19.00% | 6.455875 |
+
+The lowest sampled validation CE is at cutoff 512 (6.275033), matching the
+full-fitting CE minimum. The highest sampled completion accuracy is at cutoff
+922.5: 510/2631 (19.38%). Cutoff 512 gets 500/2631 (19.00%), ten fewer correct
+completions, a difference of about 0.38 percentage points. Loss and generation
+accuracy favor different interventions here. These empirical differences are
+not a statistical superiority claim or a final-test confirmation.
+
+![Training/validation loss and validation completion accuracy](cutoff-validation/validation-versus-cutoff.png)
+
+Generation and CE use the maintained shared evaluator: greedy completion,
+max_new_tokens=10, min_new_tokens=1, completion-only original matching, and
+teacher-forced answer-only loss. The whole named validation partition is checked
+against the saved ordered IDs for every point. Both GPU processes use batch 16,
+five disjoint cutoffs each, with original FP32 factors and temperature 32; there
+are no optimizer updates, further cutoff refinements, or final-test scoring.
+Frozen backbone/factor hashes and restored-source checks pass. Process times
+are 304.09 and 302.99 seconds; peak allocation is 2.72 GiB per GPU. Both GPUs
+are released. Lint/format and source identity checks pass.
+
+[Aggregate validation results](cutoff-validation/report.json) retain exact correct
+counts, loss/accuracy metrics, scorer/software settings, example-ID digests,
+raw prediction-row hashes and frozen-state checks. Raw prompts/completions stay
+under ignored `.build/task-learning/cutoff-validation-v1/gpu-{0,1}/`.
+
+With the cached model/dataset environment from the reproduction section, run
+once per explicit GPU using new output directories, then archive and plot:
+
+```sh
+CUDA_VISIBLE_DEVICES=0 timeout --signal=TERM 1830 uv run --no-sync --locked python \
+  experiments/gates/task-learning/validate_cutoffs.py --physical-gpu 0 \
+  --dataset "$COUNTERFACT_PATH" \
+  --factor-checkpoint .build/task-learning/layer26-fidelity-v1/independent-initial-gates.pt \
+  --output .build/task-learning/cutoff-validation-v1/gpu-0
+
+CUDA_VISIBLE_DEVICES=1 timeout --signal=TERM 1830 uv run --no-sync --locked python \
+  experiments/gates/task-learning/validate_cutoffs.py --physical-gpu 1 \
+  --dataset "$COUNTERFACT_PATH" \
+  --factor-checkpoint .build/task-learning/layer26-fidelity-v1/independent-initial-gates.pt \
+  --output .build/task-learning/cutoff-validation-v1/gpu-1
+
+uv run --no-sync --locked python experiments/gates/task-learning/plot_cutoff_validation.py \
+  --gpu-0-report .build/task-learning/cutoff-validation-v1/gpu-0/report.json \
+  --gpu-1-report .build/task-learning/cutoff-validation-v1/gpu-1/report.json \
+  --output experiments/gates/task-learning/cutoff-validation
+```
+
 ## Loss versus cutoff: scaling to all fitting data
 
 Ten direct teacher-forced evaluations use the complete fitting partition:

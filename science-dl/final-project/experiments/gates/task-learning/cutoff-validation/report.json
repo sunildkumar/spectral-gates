@@ -1,0 +1,1554 @@
+{
+  "status": "completed",
+  "model": {
+    "name": "Qwen/Qwen3-0.6B-Base",
+    "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+    "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
+  },
+  "data": {
+    "partition": "validation",
+    "examples": 2631,
+    "facts": 877,
+    "manifest_sha256": "07ea67ce53c56acd76101494c389b622a55bc0742b28a459e13f9e33cf5cdb65",
+    "dataset_sha256": "d017056125178a13728594e66a801357a8db9ed7973a7425554bb4271de9fc6f",
+    "example_ids_sha256": "6745677ee858d495c9d9ab7e1edc3dd17973b6c222a23512b54b6a90f3ac4567"
+  },
+  "measurements": [
+    {
+      "requested_cutoff": 0.001,
+      "actual_cutoff": 0.0009999998146668077,
+      "metrics": {
+        "examples": 2631,
+        "accuracy": 0.17445838084378562,
+        "prompt_plus_completion_accuracy_diagnostic": 0.2120866590649943,
+        "answer_cross_entropy_token_mean": 6.5036481797237435,
+        "answer_cross_entropy_example_mean": 6.507523467765763,
+        "multi_token_answers": 9,
+        "boundary_fallbacks": 0,
+        "generated_tokens": 26138,
+        "seconds": 52.33223565667868,
+        "answer_tokens": 2640,
+        "primary_accuracy": 0.17445838084378562,
+        "token_mean_answer_loss": 6.5036481797237435
+      },
+      "correct": 459,
+      "examples": 2631,
+      "raw_rows_sha256": "c636237e45451335050c4e7084dbab25f7b95646bf9bcb094f7ab240ffe62679",
+      "metadata": {
+        "model": {
+          "name": "Qwen/Qwen3-0.6B-Base",
+          "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+          "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
+        },
+        "intervention": {
+          "kind": "learned",
+          "checkpoint": null,
+          "target_manifest": {
+            "format_version": 1,
+            "model": "Qwen/Qwen3-0.6B-Base",
+            "model_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "tokenizer": "Qwen/Qwen3-0.6B-Base",
+            "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "dtype": "float32",
+            "module_paths": [
+              "model.layers.26.mlp.down_proj"
+            ],
+            "targets": [
+              {
+                "module_path": "model.layers.26.mlp.down_proj",
+                "shape": [
+                  1024,
+                  3072
+                ],
+                "target": {
+                  "layer": 26,
+                  "projection": "down_proj",
+                  "formulation": "cutoff",
+                  "initial_gates": null,
+                  "initial_cutoff": 922.5,
+                  "temperature": 32
+                },
+                "formulation": "cutoff",
+                "trainable_gate_parameters": 1,
+                "provenance": {
+                  "driver": "gesvd",
+                  "relative_error": 6.150891749712173e-06,
+                  "dtype": "float32",
+                  "device": "cuda:0",
+                  "torch_version": "2.14.1+cu126",
+                  "spectrum_scale": 1.0,
+                  "source_weight_sha256": "27012c1c5efde536016621844a6a33265d8749f3637321c26dd03597f05f841f",
+                  "source_bias_sha256": null,
+                  "factor_sha256": {
+                    "U": "46c677e8af4bb803d59dd32716d9f1db3138a213fda4fcfc18c488cdadf09366",
+                    "s": "5ee8b035c2fd54435eb93510bffe66f79365ae9689e5e0c0fcd0a184e13c32a9",
+                    "Vh": "55217df0e3739fc585575a699108da20baead3838559fa1251a7e23e74b29eb5",
+                    "bias": null
+                  }
+                }
+              }
+            ],
+            "trainable_gate_parameters": 1
+          },
+          "gate_state_sha256": {
+            "model.layers.26.mlp.down_proj.gate_logits": "a6dc60581577eee482f9784eb934fd36f1153550559b58a100211dded37e739a"
+          },
+          "gate_summaries": {
+            "model.layers.26.mlp.down_proj": {
+              "formulation": "cutoff",
+              "components": 1024,
+              "minimum": 1.2664552024276021e-14,
+              "maximum": 0.4921959638595581,
+              "mean": 0.021417830139398575,
+              "sum": 21.93185806274414,
+              "cutoff": 0.0009999998146668077,
+              "temperature": 32.0
+            }
+          }
+        },
+        "dataset_sha256": "d017056125178a13728594e66a801357a8db9ed7973a7425554bb4271de9fc6f",
+        "manifest_sha256": "07ea67ce53c56acd76101494c389b622a55bc0742b28a459e13f9e33cf5cdb65",
+        "partition": "validation",
+        "partition_examples": 2631,
+        "limit": null,
+        "example_ids_sha256": "6745677ee858d495c9d9ab7e1edc3dd17973b6c222a23512b54b6a90f3ac4567",
+        "scoring": {
+          "primary": "matches(completion, answer): strip/lower substring",
+          "diagnostic": "matches(decoded prompt + completion, answer)",
+          "do_sample": false,
+          "max_new_tokens": 10,
+          "min_new_tokens": 1,
+          "add_special_tokens": false,
+          "generation_padding": "left, EOS",
+          "loss_padding": "right, EOS; crop to real sequence length",
+          "answer_loss": "shared answer_nll; summed CE over shifted answer tokens",
+          "generation_use_cache": true,
+          "loss_use_cache": false
+        },
+        "evaluator_sha256": "87ddcd20996e0eef4d91c73a72bf943a49d4a76acc6f01174b101a599cc618ac",
+        "evaluation_entry_sha256": "a0874618dd486c8fac14fac2b8990415781459ce284c6377e6078920ced0cc71",
+        "tokenization": {
+          "model": "Qwen/Qwen3-0.6B-Base",
+          "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+          "max_length": 2048,
+          "pad_id": 151643,
+          "padding_side": "right",
+          "add_special_tokens": false,
+          "truncation": "reject",
+          "boundary": "shared answer_tokens"
+        },
+        "batch_size": 16,
+        "numerics": {
+          "dtype": "float32",
+          "attention": "eager",
+          "tf32_matmul": false,
+          "tf32_cudnn": false,
+          "deterministic_algorithms": true,
+          "device": "cuda:0",
+          "cuda_visible_devices": "0"
+        },
+        "software": {
+          "torch": "2.14.1+cu126",
+          "transformers": "5.20.2",
+          "tokenizers": "0.23.3",
+          "huggingface-hub": "2.3.0",
+          "numpy": "2.5.4",
+          "python": "3.13.1",
+          "cuda_runtime": "12.6"
+        },
+        "test_evaluated": false
+      }
+    },
+    {
+      "requested_cutoff": 128,
+      "actual_cutoff": 128.0,
+      "metrics": {
+        "examples": 2631,
+        "accuracy": 0.19308247814519194,
+        "prompt_plus_completion_accuracy_diagnostic": 0.22576966932725198,
+        "answer_cross_entropy_token_mean": 6.348842253281371,
+        "answer_cross_entropy_example_mean": 6.353137833854688,
+        "multi_token_answers": 9,
+        "boundary_fallbacks": 0,
+        "generated_tokens": 26136,
+        "seconds": 51.80551505275071,
+        "answer_tokens": 2640,
+        "primary_accuracy": 0.19308247814519194,
+        "token_mean_answer_loss": 6.348842253281371
+      },
+      "correct": 508,
+      "examples": 2631,
+      "raw_rows_sha256": "909bc9c4b699769bcfaf84d10c8db1fc33a79b0a371d3bfb14fed47c26da9967",
+      "metadata": {
+        "model": {
+          "name": "Qwen/Qwen3-0.6B-Base",
+          "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+          "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
+        },
+        "intervention": {
+          "kind": "learned",
+          "checkpoint": null,
+          "target_manifest": {
+            "format_version": 1,
+            "model": "Qwen/Qwen3-0.6B-Base",
+            "model_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "tokenizer": "Qwen/Qwen3-0.6B-Base",
+            "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "dtype": "float32",
+            "module_paths": [
+              "model.layers.26.mlp.down_proj"
+            ],
+            "targets": [
+              {
+                "module_path": "model.layers.26.mlp.down_proj",
+                "shape": [
+                  1024,
+                  3072
+                ],
+                "target": {
+                  "layer": 26,
+                  "projection": "down_proj",
+                  "formulation": "cutoff",
+                  "initial_gates": null,
+                  "initial_cutoff": 922.5,
+                  "temperature": 32
+                },
+                "formulation": "cutoff",
+                "trainable_gate_parameters": 1,
+                "provenance": {
+                  "driver": "gesvd",
+                  "relative_error": 6.150891749712173e-06,
+                  "dtype": "float32",
+                  "device": "cuda:0",
+                  "torch_version": "2.14.1+cu126",
+                  "spectrum_scale": 1.0,
+                  "source_weight_sha256": "27012c1c5efde536016621844a6a33265d8749f3637321c26dd03597f05f841f",
+                  "source_bias_sha256": null,
+                  "factor_sha256": {
+                    "U": "46c677e8af4bb803d59dd32716d9f1db3138a213fda4fcfc18c488cdadf09366",
+                    "s": "5ee8b035c2fd54435eb93510bffe66f79365ae9689e5e0c0fcd0a184e13c32a9",
+                    "Vh": "55217df0e3739fc585575a699108da20baead3838559fa1251a7e23e74b29eb5",
+                    "bias": null
+                  }
+                }
+              }
+            ],
+            "trainable_gate_parameters": 1
+          },
+          "gate_state_sha256": {
+            "model.layers.26.mlp.down_proj.gate_logits": "cb88de52782728d8b13df01e62c4470a637c0afd2e6baa36bccb715133ecc318"
+          },
+          "gate_summaries": {
+            "model.layers.26.mlp.down_proj": {
+              "formulation": "cutoff",
+              "components": 1024,
+              "minimum": 6.914400150527522e-13,
+              "maximum": 0.9814534187316895,
+              "mean": 0.12508772313594818,
+              "sum": 128.08982849121094,
+              "cutoff": 128.0,
+              "temperature": 32.0
+            }
+          }
+        },
+        "dataset_sha256": "d017056125178a13728594e66a801357a8db9ed7973a7425554bb4271de9fc6f",
+        "manifest_sha256": "07ea67ce53c56acd76101494c389b622a55bc0742b28a459e13f9e33cf5cdb65",
+        "partition": "validation",
+        "partition_examples": 2631,
+        "limit": null,
+        "example_ids_sha256": "6745677ee858d495c9d9ab7e1edc3dd17973b6c222a23512b54b6a90f3ac4567",
+        "scoring": {
+          "primary": "matches(completion, answer): strip/lower substring",
+          "diagnostic": "matches(decoded prompt + completion, answer)",
+          "do_sample": false,
+          "max_new_tokens": 10,
+          "min_new_tokens": 1,
+          "add_special_tokens": false,
+          "generation_padding": "left, EOS",
+          "loss_padding": "right, EOS; crop to real sequence length",
+          "answer_loss": "shared answer_nll; summed CE over shifted answer tokens",
+          "generation_use_cache": true,
+          "loss_use_cache": false
+        },
+        "evaluator_sha256": "87ddcd20996e0eef4d91c73a72bf943a49d4a76acc6f01174b101a599cc618ac",
+        "evaluation_entry_sha256": "a0874618dd486c8fac14fac2b8990415781459ce284c6377e6078920ced0cc71",
+        "tokenization": {
+          "model": "Qwen/Qwen3-0.6B-Base",
+          "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+          "max_length": 2048,
+          "pad_id": 151643,
+          "padding_side": "right",
+          "add_special_tokens": false,
+          "truncation": "reject",
+          "boundary": "shared answer_tokens"
+        },
+        "batch_size": 16,
+        "numerics": {
+          "dtype": "float32",
+          "attention": "eager",
+          "tf32_matmul": false,
+          "tf32_cudnn": false,
+          "deterministic_algorithms": true,
+          "device": "cuda:0",
+          "cuda_visible_devices": "1"
+        },
+        "software": {
+          "torch": "2.14.1+cu126",
+          "transformers": "5.20.2",
+          "tokenizers": "0.23.3",
+          "huggingface-hub": "2.3.0",
+          "numpy": "2.5.4",
+          "python": "3.13.1",
+          "cuda_runtime": "12.6"
+        },
+        "test_evaluated": false
+      }
+    },
+    {
+      "requested_cutoff": 256,
+      "actual_cutoff": 256.0,
+      "metrics": {
+        "examples": 2631,
+        "accuracy": 0.19156214367160776,
+        "prompt_plus_completion_accuracy_diagnostic": 0.2242493348536678,
+        "answer_cross_entropy_token_mean": 6.288209877571684,
+        "answer_cross_entropy_example_mean": 6.292530841564003,
+        "multi_token_answers": 9,
+        "boundary_fallbacks": 0,
+        "generated_tokens": 26141,
+        "seconds": 52.37296892888844,
+        "answer_tokens": 2640,
+        "primary_accuracy": 0.19156214367160776,
+        "token_mean_answer_loss": 6.288209877571684
+      },
+      "correct": 504,
+      "examples": 2631,
+      "raw_rows_sha256": "27f5ca3052bd994ccfdc79f4ba397bee6051e8164ade618da129290c6c9b84d5",
+      "metadata": {
+        "model": {
+          "name": "Qwen/Qwen3-0.6B-Base",
+          "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+          "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
+        },
+        "intervention": {
+          "kind": "learned",
+          "checkpoint": null,
+          "target_manifest": {
+            "format_version": 1,
+            "model": "Qwen/Qwen3-0.6B-Base",
+            "model_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "tokenizer": "Qwen/Qwen3-0.6B-Base",
+            "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "dtype": "float32",
+            "module_paths": [
+              "model.layers.26.mlp.down_proj"
+            ],
+            "targets": [
+              {
+                "module_path": "model.layers.26.mlp.down_proj",
+                "shape": [
+                  1024,
+                  3072
+                ],
+                "target": {
+                  "layer": 26,
+                  "projection": "down_proj",
+                  "formulation": "cutoff",
+                  "initial_gates": null,
+                  "initial_cutoff": 922.5,
+                  "temperature": 32
+                },
+                "formulation": "cutoff",
+                "trainable_gate_parameters": 1,
+                "provenance": {
+                  "driver": "gesvd",
+                  "relative_error": 6.150891749712173e-06,
+                  "dtype": "float32",
+                  "device": "cuda:0",
+                  "torch_version": "2.14.1+cu126",
+                  "spectrum_scale": 1.0,
+                  "source_weight_sha256": "27012c1c5efde536016621844a6a33265d8749f3637321c26dd03597f05f841f",
+                  "source_bias_sha256": null,
+                  "factor_sha256": {
+                    "U": "46c677e8af4bb803d59dd32716d9f1db3138a213fda4fcfc18c488cdadf09366",
+                    "s": "5ee8b035c2fd54435eb93510bffe66f79365ae9689e5e0c0fcd0a184e13c32a9",
+                    "Vh": "55217df0e3739fc585575a699108da20baead3838559fa1251a7e23e74b29eb5",
+                    "bias": null
+                  }
+                }
+              }
+            ],
+            "trainable_gate_parameters": 1
+          },
+          "gate_state_sha256": {
+            "model.layers.26.mlp.down_proj.gate_logits": "8974d77509977115caf3aff40b9f8dc7bbaa1c73bff143c420fa5196dcbe70fc"
+          },
+          "gate_summaries": {
+            "model.layers.26.mlp.down_proj": {
+              "formulation": "cutoff",
+              "components": 1024,
+              "minimum": 3.775134371775124e-11,
+              "maximum": 0.9996540546417236,
+              "mean": 0.2495223581790924,
+              "sum": 255.51089477539062,
+              "cutoff": 256.0,
+              "temperature": 32.0
+            }
+          }
+        },
+        "dataset_sha256": "d017056125178a13728594e66a801357a8db9ed7973a7425554bb4271de9fc6f",
+        "manifest_sha256": "07ea67ce53c56acd76101494c389b622a55bc0742b28a459e13f9e33cf5cdb65",
+        "partition": "validation",
+        "partition_examples": 2631,
+        "limit": null,
+        "example_ids_sha256": "6745677ee858d495c9d9ab7e1edc3dd17973b6c222a23512b54b6a90f3ac4567",
+        "scoring": {
+          "primary": "matches(completion, answer): strip/lower substring",
+          "diagnostic": "matches(decoded prompt + completion, answer)",
+          "do_sample": false,
+          "max_new_tokens": 10,
+          "min_new_tokens": 1,
+          "add_special_tokens": false,
+          "generation_padding": "left, EOS",
+          "loss_padding": "right, EOS; crop to real sequence length",
+          "answer_loss": "shared answer_nll; summed CE over shifted answer tokens",
+          "generation_use_cache": true,
+          "loss_use_cache": false
+        },
+        "evaluator_sha256": "87ddcd20996e0eef4d91c73a72bf943a49d4a76acc6f01174b101a599cc618ac",
+        "evaluation_entry_sha256": "a0874618dd486c8fac14fac2b8990415781459ce284c6377e6078920ced0cc71",
+        "tokenization": {
+          "model": "Qwen/Qwen3-0.6B-Base",
+          "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+          "max_length": 2048,
+          "pad_id": 151643,
+          "padding_side": "right",
+          "add_special_tokens": false,
+          "truncation": "reject",
+          "boundary": "shared answer_tokens"
+        },
+        "batch_size": 16,
+        "numerics": {
+          "dtype": "float32",
+          "attention": "eager",
+          "tf32_matmul": false,
+          "tf32_cudnn": false,
+          "deterministic_algorithms": true,
+          "device": "cuda:0",
+          "cuda_visible_devices": "0"
+        },
+        "software": {
+          "torch": "2.14.1+cu126",
+          "transformers": "5.20.2",
+          "tokenizers": "0.23.3",
+          "huggingface-hub": "2.3.0",
+          "numpy": "2.5.4",
+          "python": "3.13.1",
+          "cuda_runtime": "12.6"
+        },
+        "test_evaluated": false
+      }
+    },
+    {
+      "requested_cutoff": 384,
+      "actual_cutoff": 384.0,
+      "metrics": {
+        "examples": 2631,
+        "accuracy": 0.19080197643481567,
+        "prompt_plus_completion_accuracy_diagnostic": 0.22006841505131128,
+        "answer_cross_entropy_token_mean": 6.2778056493060745,
+        "answer_cross_entropy_example_mean": 6.282362997891889,
+        "multi_token_answers": 9,
+        "boundary_fallbacks": 0,
+        "generated_tokens": 26140,
+        "seconds": 51.7423853892833,
+        "answer_tokens": 2640,
+        "primary_accuracy": 0.19080197643481567,
+        "token_mean_answer_loss": 6.2778056493060745
+      },
+      "correct": 502,
+      "examples": 2631,
+      "raw_rows_sha256": "2222ae912562c45660a18630a68f0bd83b98a34fef3cd1c1b12198ddb35da25f",
+      "metadata": {
+        "model": {
+          "name": "Qwen/Qwen3-0.6B-Base",
+          "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+          "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
+        },
+        "intervention": {
+          "kind": "learned",
+          "checkpoint": null,
+          "target_manifest": {
+            "format_version": 1,
+            "model": "Qwen/Qwen3-0.6B-Base",
+            "model_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "tokenizer": "Qwen/Qwen3-0.6B-Base",
+            "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "dtype": "float32",
+            "module_paths": [
+              "model.layers.26.mlp.down_proj"
+            ],
+            "targets": [
+              {
+                "module_path": "model.layers.26.mlp.down_proj",
+                "shape": [
+                  1024,
+                  3072
+                ],
+                "target": {
+                  "layer": 26,
+                  "projection": "down_proj",
+                  "formulation": "cutoff",
+                  "initial_gates": null,
+                  "initial_cutoff": 922.5,
+                  "temperature": 32
+                },
+                "formulation": "cutoff",
+                "trainable_gate_parameters": 1,
+                "provenance": {
+                  "driver": "gesvd",
+                  "relative_error": 6.150891749712173e-06,
+                  "dtype": "float32",
+                  "device": "cuda:0",
+                  "torch_version": "2.14.1+cu126",
+                  "spectrum_scale": 1.0,
+                  "source_weight_sha256": "27012c1c5efde536016621844a6a33265d8749f3637321c26dd03597f05f841f",
+                  "source_bias_sha256": null,
+                  "factor_sha256": {
+                    "U": "46c677e8af4bb803d59dd32716d9f1db3138a213fda4fcfc18c488cdadf09366",
+                    "s": "5ee8b035c2fd54435eb93510bffe66f79365ae9689e5e0c0fcd0a184e13c32a9",
+                    "Vh": "55217df0e3739fc585575a699108da20baead3838559fa1251a7e23e74b29eb5",
+                    "bias": null
+                  }
+                }
+              }
+            ],
+            "trainable_gate_parameters": 1
+          },
+          "gate_state_sha256": {
+            "model.layers.26.mlp.down_proj.gate_logits": "1d7ef593e46e8790b39f39ccaaa517d5da77aa28d1c4e27ccfcb1947cd3779d2"
+          },
+          "gate_summaries": {
+            "model.layers.26.mlp.down_proj": {
+              "formulation": "cutoff",
+              "components": 1024,
+              "minimum": 2.061153470123145e-09,
+              "maximum": 0.9999936819076538,
+              "mean": 0.3745118975639343,
+              "sum": 383.50018310546875,
+              "cutoff": 384.0,
+              "temperature": 32.0
+            }
+          }
+        },
+        "dataset_sha256": "d017056125178a13728594e66a801357a8db9ed7973a7425554bb4271de9fc6f",
+        "manifest_sha256": "07ea67ce53c56acd76101494c389b622a55bc0742b28a459e13f9e33cf5cdb65",
+        "partition": "validation",
+        "partition_examples": 2631,
+        "limit": null,
+        "example_ids_sha256": "6745677ee858d495c9d9ab7e1edc3dd17973b6c222a23512b54b6a90f3ac4567",
+        "scoring": {
+          "primary": "matches(completion, answer): strip/lower substring",
+          "diagnostic": "matches(decoded prompt + completion, answer)",
+          "do_sample": false,
+          "max_new_tokens": 10,
+          "min_new_tokens": 1,
+          "add_special_tokens": false,
+          "generation_padding": "left, EOS",
+          "loss_padding": "right, EOS; crop to real sequence length",
+          "answer_loss": "shared answer_nll; summed CE over shifted answer tokens",
+          "generation_use_cache": true,
+          "loss_use_cache": false
+        },
+        "evaluator_sha256": "87ddcd20996e0eef4d91c73a72bf943a49d4a76acc6f01174b101a599cc618ac",
+        "evaluation_entry_sha256": "a0874618dd486c8fac14fac2b8990415781459ce284c6377e6078920ced0cc71",
+        "tokenization": {
+          "model": "Qwen/Qwen3-0.6B-Base",
+          "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+          "max_length": 2048,
+          "pad_id": 151643,
+          "padding_side": "right",
+          "add_special_tokens": false,
+          "truncation": "reject",
+          "boundary": "shared answer_tokens"
+        },
+        "batch_size": 16,
+        "numerics": {
+          "dtype": "float32",
+          "attention": "eager",
+          "tf32_matmul": false,
+          "tf32_cudnn": false,
+          "deterministic_algorithms": true,
+          "device": "cuda:0",
+          "cuda_visible_devices": "1"
+        },
+        "software": {
+          "torch": "2.14.1+cu126",
+          "transformers": "5.20.2",
+          "tokenizers": "0.23.3",
+          "huggingface-hub": "2.3.0",
+          "numpy": "2.5.4",
+          "python": "3.13.1",
+          "cuda_runtime": "12.6"
+        },
+        "test_evaluated": false
+      }
+    },
+    {
+      "requested_cutoff": 512,
+      "actual_cutoff": 512.0,
+      "metrics": {
+        "examples": 2631,
+        "accuracy": 0.19004180919802358,
+        "prompt_plus_completion_accuracy_diagnostic": 0.21968833143291525,
+        "answer_cross_entropy_token_mean": 6.275032576166841,
+        "answer_cross_entropy_example_mean": 6.279694114758621,
+        "multi_token_answers": 9,
+        "boundary_fallbacks": 0,
+        "generated_tokens": 26130,
+        "seconds": 52.267586891539395,
+        "answer_tokens": 2640,
+        "primary_accuracy": 0.19004180919802358,
+        "token_mean_answer_loss": 6.275032576166841
+      },
+      "correct": 500,
+      "examples": 2631,
+      "raw_rows_sha256": "f80d0ea0db92da14e3d7fb6d5ef757cc47d3e014cd041bc641706a26fccbbcc8",
+      "metadata": {
+        "model": {
+          "name": "Qwen/Qwen3-0.6B-Base",
+          "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+          "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
+        },
+        "intervention": {
+          "kind": "learned",
+          "checkpoint": null,
+          "target_manifest": {
+            "format_version": 1,
+            "model": "Qwen/Qwen3-0.6B-Base",
+            "model_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "tokenizer": "Qwen/Qwen3-0.6B-Base",
+            "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "dtype": "float32",
+            "module_paths": [
+              "model.layers.26.mlp.down_proj"
+            ],
+            "targets": [
+              {
+                "module_path": "model.layers.26.mlp.down_proj",
+                "shape": [
+                  1024,
+                  3072
+                ],
+                "target": {
+                  "layer": 26,
+                  "projection": "down_proj",
+                  "formulation": "cutoff",
+                  "initial_gates": null,
+                  "initial_cutoff": 922.5,
+                  "temperature": 32
+                },
+                "formulation": "cutoff",
+                "trainable_gate_parameters": 1,
+                "provenance": {
+                  "driver": "gesvd",
+                  "relative_error": 6.150891749712173e-06,
+                  "dtype": "float32",
+                  "device": "cuda:0",
+                  "torch_version": "2.14.1+cu126",
+                  "spectrum_scale": 1.0,
+                  "source_weight_sha256": "27012c1c5efde536016621844a6a33265d8749f3637321c26dd03597f05f841f",
+                  "source_bias_sha256": null,
+                  "factor_sha256": {
+                    "U": "46c677e8af4bb803d59dd32716d9f1db3138a213fda4fcfc18c488cdadf09366",
+                    "s": "5ee8b035c2fd54435eb93510bffe66f79365ae9689e5e0c0fcd0a184e13c32a9",
+                    "Vh": "55217df0e3739fc585575a699108da20baead3838559fa1251a7e23e74b29eb5",
+                    "bias": null
+                  }
+                }
+              }
+            ],
+            "trainable_gate_parameters": 1
+          },
+          "gate_state_sha256": {
+            "model.layers.26.mlp.down_proj.gate_logits": "63d0ad082f5b3b8b6f948eb059f9accd5e0fa24674c3d021b469959d436647fd"
+          },
+          "gate_summaries": {
+            "model.layers.26.mlp.down_proj": {
+              "formulation": "cutoff",
+              "components": 1024,
+              "minimum": 1.1253515452835927e-07,
+              "maximum": 0.9999998807907104,
+              "mean": 0.49951171875,
+              "sum": 511.5,
+              "cutoff": 512.0,
+              "temperature": 32.0
+            }
+          }
+        },
+        "dataset_sha256": "d017056125178a13728594e66a801357a8db9ed7973a7425554bb4271de9fc6f",
+        "manifest_sha256": "07ea67ce53c56acd76101494c389b622a55bc0742b28a459e13f9e33cf5cdb65",
+        "partition": "validation",
+        "partition_examples": 2631,
+        "limit": null,
+        "example_ids_sha256": "6745677ee858d495c9d9ab7e1edc3dd17973b6c222a23512b54b6a90f3ac4567",
+        "scoring": {
+          "primary": "matches(completion, answer): strip/lower substring",
+          "diagnostic": "matches(decoded prompt + completion, answer)",
+          "do_sample": false,
+          "max_new_tokens": 10,
+          "min_new_tokens": 1,
+          "add_special_tokens": false,
+          "generation_padding": "left, EOS",
+          "loss_padding": "right, EOS; crop to real sequence length",
+          "answer_loss": "shared answer_nll; summed CE over shifted answer tokens",
+          "generation_use_cache": true,
+          "loss_use_cache": false
+        },
+        "evaluator_sha256": "87ddcd20996e0eef4d91c73a72bf943a49d4a76acc6f01174b101a599cc618ac",
+        "evaluation_entry_sha256": "a0874618dd486c8fac14fac2b8990415781459ce284c6377e6078920ced0cc71",
+        "tokenization": {
+          "model": "Qwen/Qwen3-0.6B-Base",
+          "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+          "max_length": 2048,
+          "pad_id": 151643,
+          "padding_side": "right",
+          "add_special_tokens": false,
+          "truncation": "reject",
+          "boundary": "shared answer_tokens"
+        },
+        "batch_size": 16,
+        "numerics": {
+          "dtype": "float32",
+          "attention": "eager",
+          "tf32_matmul": false,
+          "tf32_cudnn": false,
+          "deterministic_algorithms": true,
+          "device": "cuda:0",
+          "cuda_visible_devices": "0"
+        },
+        "software": {
+          "torch": "2.14.1+cu126",
+          "transformers": "5.20.2",
+          "tokenizers": "0.23.3",
+          "huggingface-hub": "2.3.0",
+          "numpy": "2.5.4",
+          "python": "3.13.1",
+          "cuda_runtime": "12.6"
+        },
+        "test_evaluated": false
+      }
+    },
+    {
+      "requested_cutoff": 640,
+      "actual_cutoff": 640.0,
+      "metrics": {
+        "examples": 2631,
+        "accuracy": 0.1904218928164196,
+        "prompt_plus_completion_accuracy_diagnostic": 0.22006841505131128,
+        "answer_cross_entropy_token_mean": 6.284534066778636,
+        "answer_cross_entropy_example_mean": 6.289310088993558,
+        "multi_token_answers": 9,
+        "boundary_fallbacks": 0,
+        "generated_tokens": 26141,
+        "seconds": 51.7559395795688,
+        "answer_tokens": 2640,
+        "primary_accuracy": 0.1904218928164196,
+        "token_mean_answer_loss": 6.284534066778636
+      },
+      "correct": 501,
+      "examples": 2631,
+      "raw_rows_sha256": "91233c3b56d156bfc8477ea481949819811be53b06a16a696736f14a2e292e8e",
+      "metadata": {
+        "model": {
+          "name": "Qwen/Qwen3-0.6B-Base",
+          "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+          "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
+        },
+        "intervention": {
+          "kind": "learned",
+          "checkpoint": null,
+          "target_manifest": {
+            "format_version": 1,
+            "model": "Qwen/Qwen3-0.6B-Base",
+            "model_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "tokenizer": "Qwen/Qwen3-0.6B-Base",
+            "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "dtype": "float32",
+            "module_paths": [
+              "model.layers.26.mlp.down_proj"
+            ],
+            "targets": [
+              {
+                "module_path": "model.layers.26.mlp.down_proj",
+                "shape": [
+                  1024,
+                  3072
+                ],
+                "target": {
+                  "layer": 26,
+                  "projection": "down_proj",
+                  "formulation": "cutoff",
+                  "initial_gates": null,
+                  "initial_cutoff": 922.5,
+                  "temperature": 32
+                },
+                "formulation": "cutoff",
+                "trainable_gate_parameters": 1,
+                "provenance": {
+                  "driver": "gesvd",
+                  "relative_error": 6.150891749712173e-06,
+                  "dtype": "float32",
+                  "device": "cuda:0",
+                  "torch_version": "2.14.1+cu126",
+                  "spectrum_scale": 1.0,
+                  "source_weight_sha256": "27012c1c5efde536016621844a6a33265d8749f3637321c26dd03597f05f841f",
+                  "source_bias_sha256": null,
+                  "factor_sha256": {
+                    "U": "46c677e8af4bb803d59dd32716d9f1db3138a213fda4fcfc18c488cdadf09366",
+                    "s": "5ee8b035c2fd54435eb93510bffe66f79365ae9689e5e0c0fcd0a184e13c32a9",
+                    "Vh": "55217df0e3739fc585575a699108da20baead3838559fa1251a7e23e74b29eb5",
+                    "bias": null
+                  }
+                }
+              }
+            ],
+            "trainable_gate_parameters": 1
+          },
+          "gate_state_sha256": {
+            "model.layers.26.mlp.down_proj.gate_logits": "deaf315f781ae81a577802cf5aa2d17be1320e43ddfd5529b92eab9ee8af7fa0"
+          },
+          "gate_summaries": {
+            "model.layers.26.mlp.down_proj": {
+              "formulation": "cutoff",
+              "components": 1024,
+              "minimum": 6.144174221844878e-06,
+              "maximum": 1.0,
+              "mean": 0.6245114803314209,
+              "sum": 639.499755859375,
+              "cutoff": 640.0,
+              "temperature": 32.0
+            }
+          }
+        },
+        "dataset_sha256": "d017056125178a13728594e66a801357a8db9ed7973a7425554bb4271de9fc6f",
+        "manifest_sha256": "07ea67ce53c56acd76101494c389b622a55bc0742b28a459e13f9e33cf5cdb65",
+        "partition": "validation",
+        "partition_examples": 2631,
+        "limit": null,
+        "example_ids_sha256": "6745677ee858d495c9d9ab7e1edc3dd17973b6c222a23512b54b6a90f3ac4567",
+        "scoring": {
+          "primary": "matches(completion, answer): strip/lower substring",
+          "diagnostic": "matches(decoded prompt + completion, answer)",
+          "do_sample": false,
+          "max_new_tokens": 10,
+          "min_new_tokens": 1,
+          "add_special_tokens": false,
+          "generation_padding": "left, EOS",
+          "loss_padding": "right, EOS; crop to real sequence length",
+          "answer_loss": "shared answer_nll; summed CE over shifted answer tokens",
+          "generation_use_cache": true,
+          "loss_use_cache": false
+        },
+        "evaluator_sha256": "87ddcd20996e0eef4d91c73a72bf943a49d4a76acc6f01174b101a599cc618ac",
+        "evaluation_entry_sha256": "a0874618dd486c8fac14fac2b8990415781459ce284c6377e6078920ced0cc71",
+        "tokenization": {
+          "model": "Qwen/Qwen3-0.6B-Base",
+          "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+          "max_length": 2048,
+          "pad_id": 151643,
+          "padding_side": "right",
+          "add_special_tokens": false,
+          "truncation": "reject",
+          "boundary": "shared answer_tokens"
+        },
+        "batch_size": 16,
+        "numerics": {
+          "dtype": "float32",
+          "attention": "eager",
+          "tf32_matmul": false,
+          "tf32_cudnn": false,
+          "deterministic_algorithms": true,
+          "device": "cuda:0",
+          "cuda_visible_devices": "1"
+        },
+        "software": {
+          "torch": "2.14.1+cu126",
+          "transformers": "5.20.2",
+          "tokenizers": "0.23.3",
+          "huggingface-hub": "2.3.0",
+          "numpy": "2.5.4",
+          "python": "3.13.1",
+          "cuda_runtime": "12.6"
+        },
+        "test_evaluated": false
+      }
+    },
+    {
+      "requested_cutoff": 768,
+      "actual_cutoff": 768.0,
+      "metrics": {
+        "examples": 2631,
+        "accuracy": 0.19308247814519194,
+        "prompt_plus_completion_accuracy_diagnostic": 0.22082858228810337,
+        "answer_cross_entropy_token_mean": 6.295260844771948,
+        "answer_cross_entropy_example_mean": 6.300159804460691,
+        "multi_token_answers": 9,
+        "boundary_fallbacks": 0,
+        "generated_tokens": 26145,
+        "seconds": 51.799893436953425,
+        "answer_tokens": 2640,
+        "primary_accuracy": 0.19308247814519194,
+        "token_mean_answer_loss": 6.295260844771948
+      },
+      "correct": 508,
+      "examples": 2631,
+      "raw_rows_sha256": "3de3775381b548d6aee8682eff42031b40d254434e114f17a72bcd36f18ad654",
+      "metadata": {
+        "model": {
+          "name": "Qwen/Qwen3-0.6B-Base",
+          "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+          "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
+        },
+        "intervention": {
+          "kind": "learned",
+          "checkpoint": null,
+          "target_manifest": {
+            "format_version": 1,
+            "model": "Qwen/Qwen3-0.6B-Base",
+            "model_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "tokenizer": "Qwen/Qwen3-0.6B-Base",
+            "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "dtype": "float32",
+            "module_paths": [
+              "model.layers.26.mlp.down_proj"
+            ],
+            "targets": [
+              {
+                "module_path": "model.layers.26.mlp.down_proj",
+                "shape": [
+                  1024,
+                  3072
+                ],
+                "target": {
+                  "layer": 26,
+                  "projection": "down_proj",
+                  "formulation": "cutoff",
+                  "initial_gates": null,
+                  "initial_cutoff": 922.5,
+                  "temperature": 32
+                },
+                "formulation": "cutoff",
+                "trainable_gate_parameters": 1,
+                "provenance": {
+                  "driver": "gesvd",
+                  "relative_error": 6.150891749712173e-06,
+                  "dtype": "float32",
+                  "device": "cuda:0",
+                  "torch_version": "2.14.1+cu126",
+                  "spectrum_scale": 1.0,
+                  "source_weight_sha256": "27012c1c5efde536016621844a6a33265d8749f3637321c26dd03597f05f841f",
+                  "source_bias_sha256": null,
+                  "factor_sha256": {
+                    "U": "46c677e8af4bb803d59dd32716d9f1db3138a213fda4fcfc18c488cdadf09366",
+                    "s": "5ee8b035c2fd54435eb93510bffe66f79365ae9689e5e0c0fcd0a184e13c32a9",
+                    "Vh": "55217df0e3739fc585575a699108da20baead3838559fa1251a7e23e74b29eb5",
+                    "bias": null
+                  }
+                }
+              }
+            ],
+            "trainable_gate_parameters": 1
+          },
+          "gate_state_sha256": {
+            "model.layers.26.mlp.down_proj.gate_logits": "6a3634325f48ebec994b4d70edab29423e3114ea6e76357822707cf5be12c402"
+          },
+          "gate_summaries": {
+            "model.layers.26.mlp.down_proj": {
+              "formulation": "cutoff",
+              "components": 1024,
+              "minimum": 0.00033535013790242374,
+              "maximum": 1.0,
+              "mean": 0.7495014071464539,
+              "sum": 767.4894409179688,
+              "cutoff": 768.0,
+              "temperature": 32.0
+            }
+          }
+        },
+        "dataset_sha256": "d017056125178a13728594e66a801357a8db9ed7973a7425554bb4271de9fc6f",
+        "manifest_sha256": "07ea67ce53c56acd76101494c389b622a55bc0742b28a459e13f9e33cf5cdb65",
+        "partition": "validation",
+        "partition_examples": 2631,
+        "limit": null,
+        "example_ids_sha256": "6745677ee858d495c9d9ab7e1edc3dd17973b6c222a23512b54b6a90f3ac4567",
+        "scoring": {
+          "primary": "matches(completion, answer): strip/lower substring",
+          "diagnostic": "matches(decoded prompt + completion, answer)",
+          "do_sample": false,
+          "max_new_tokens": 10,
+          "min_new_tokens": 1,
+          "add_special_tokens": false,
+          "generation_padding": "left, EOS",
+          "loss_padding": "right, EOS; crop to real sequence length",
+          "answer_loss": "shared answer_nll; summed CE over shifted answer tokens",
+          "generation_use_cache": true,
+          "loss_use_cache": false
+        },
+        "evaluator_sha256": "87ddcd20996e0eef4d91c73a72bf943a49d4a76acc6f01174b101a599cc618ac",
+        "evaluation_entry_sha256": "a0874618dd486c8fac14fac2b8990415781459ce284c6377e6078920ced0cc71",
+        "tokenization": {
+          "model": "Qwen/Qwen3-0.6B-Base",
+          "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+          "max_length": 2048,
+          "pad_id": 151643,
+          "padding_side": "right",
+          "add_special_tokens": false,
+          "truncation": "reject",
+          "boundary": "shared answer_tokens"
+        },
+        "batch_size": 16,
+        "numerics": {
+          "dtype": "float32",
+          "attention": "eager",
+          "tf32_matmul": false,
+          "tf32_cudnn": false,
+          "deterministic_algorithms": true,
+          "device": "cuda:0",
+          "cuda_visible_devices": "0"
+        },
+        "software": {
+          "torch": "2.14.1+cu126",
+          "transformers": "5.20.2",
+          "tokenizers": "0.23.3",
+          "huggingface-hub": "2.3.0",
+          "numpy": "2.5.4",
+          "python": "3.13.1",
+          "cuda_runtime": "12.6"
+        },
+        "test_evaluated": false
+      }
+    },
+    {
+      "requested_cutoff": 820,
+      "actual_cutoff": 820.0,
+      "metrics": {
+        "examples": 2631,
+        "accuracy": 0.19308247814519194,
+        "prompt_plus_completion_accuracy_diagnostic": 0.22082858228810337,
+        "answer_cross_entropy_token_mean": 6.3057348892403144,
+        "answer_cross_entropy_example_mean": 6.310629960643683,
+        "multi_token_answers": 9,
+        "boundary_fallbacks": 0,
+        "generated_tokens": 26150,
+        "seconds": 51.792007591575384,
+        "answer_tokens": 2640,
+        "primary_accuracy": 0.19308247814519194,
+        "token_mean_answer_loss": 6.3057348892403144
+      },
+      "correct": 508,
+      "examples": 2631,
+      "raw_rows_sha256": "f774117d6273aaf935754dc569126d2ef09cc4df2030fcfee9ec4a406733b508",
+      "metadata": {
+        "model": {
+          "name": "Qwen/Qwen3-0.6B-Base",
+          "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+          "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
+        },
+        "intervention": {
+          "kind": "learned",
+          "checkpoint": null,
+          "target_manifest": {
+            "format_version": 1,
+            "model": "Qwen/Qwen3-0.6B-Base",
+            "model_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "tokenizer": "Qwen/Qwen3-0.6B-Base",
+            "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "dtype": "float32",
+            "module_paths": [
+              "model.layers.26.mlp.down_proj"
+            ],
+            "targets": [
+              {
+                "module_path": "model.layers.26.mlp.down_proj",
+                "shape": [
+                  1024,
+                  3072
+                ],
+                "target": {
+                  "layer": 26,
+                  "projection": "down_proj",
+                  "formulation": "cutoff",
+                  "initial_gates": null,
+                  "initial_cutoff": 922.5,
+                  "temperature": 32
+                },
+                "formulation": "cutoff",
+                "trainable_gate_parameters": 1,
+                "provenance": {
+                  "driver": "gesvd",
+                  "relative_error": 6.150891749712173e-06,
+                  "dtype": "float32",
+                  "device": "cuda:0",
+                  "torch_version": "2.14.1+cu126",
+                  "spectrum_scale": 1.0,
+                  "source_weight_sha256": "27012c1c5efde536016621844a6a33265d8749f3637321c26dd03597f05f841f",
+                  "source_bias_sha256": null,
+                  "factor_sha256": {
+                    "U": "46c677e8af4bb803d59dd32716d9f1db3138a213fda4fcfc18c488cdadf09366",
+                    "s": "5ee8b035c2fd54435eb93510bffe66f79365ae9689e5e0c0fcd0a184e13c32a9",
+                    "Vh": "55217df0e3739fc585575a699108da20baead3838559fa1251a7e23e74b29eb5",
+                    "bias": null
+                  }
+                }
+              }
+            ],
+            "trainable_gate_parameters": 1
+          },
+          "gate_state_sha256": {
+            "model.layers.26.mlp.down_proj.gate_logits": "e27c8c10668fa63fa764c3c2c06c5d92f140a3dfbbfb583d2244e788d346c791"
+          },
+          "gate_summaries": {
+            "model.layers.26.mlp.down_proj": {
+              "formulation": "cutoff",
+              "components": 1024,
+              "minimum": 0.0017007222631946206,
+              "maximum": 1.0,
+              "mean": 0.8002405762672424,
+              "sum": 819.4463500976562,
+              "cutoff": 820.0,
+              "temperature": 32.0
+            }
+          }
+        },
+        "dataset_sha256": "d017056125178a13728594e66a801357a8db9ed7973a7425554bb4271de9fc6f",
+        "manifest_sha256": "07ea67ce53c56acd76101494c389b622a55bc0742b28a459e13f9e33cf5cdb65",
+        "partition": "validation",
+        "partition_examples": 2631,
+        "limit": null,
+        "example_ids_sha256": "6745677ee858d495c9d9ab7e1edc3dd17973b6c222a23512b54b6a90f3ac4567",
+        "scoring": {
+          "primary": "matches(completion, answer): strip/lower substring",
+          "diagnostic": "matches(decoded prompt + completion, answer)",
+          "do_sample": false,
+          "max_new_tokens": 10,
+          "min_new_tokens": 1,
+          "add_special_tokens": false,
+          "generation_padding": "left, EOS",
+          "loss_padding": "right, EOS; crop to real sequence length",
+          "answer_loss": "shared answer_nll; summed CE over shifted answer tokens",
+          "generation_use_cache": true,
+          "loss_use_cache": false
+        },
+        "evaluator_sha256": "87ddcd20996e0eef4d91c73a72bf943a49d4a76acc6f01174b101a599cc618ac",
+        "evaluation_entry_sha256": "a0874618dd486c8fac14fac2b8990415781459ce284c6377e6078920ced0cc71",
+        "tokenization": {
+          "model": "Qwen/Qwen3-0.6B-Base",
+          "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+          "max_length": 2048,
+          "pad_id": 151643,
+          "padding_side": "right",
+          "add_special_tokens": false,
+          "truncation": "reject",
+          "boundary": "shared answer_tokens"
+        },
+        "batch_size": 16,
+        "numerics": {
+          "dtype": "float32",
+          "attention": "eager",
+          "tf32_matmul": false,
+          "tf32_cudnn": false,
+          "deterministic_algorithms": true,
+          "device": "cuda:0",
+          "cuda_visible_devices": "1"
+        },
+        "software": {
+          "torch": "2.14.1+cu126",
+          "transformers": "5.20.2",
+          "tokenizers": "0.23.3",
+          "huggingface-hub": "2.3.0",
+          "numpy": "2.5.4",
+          "python": "3.13.1",
+          "cuda_runtime": "12.6"
+        },
+        "test_evaluated": false
+      }
+    },
+    {
+      "requested_cutoff": 922.5,
+      "actual_cutoff": 922.5,
+      "metrics": {
+        "examples": 2631,
+        "accuracy": 0.19384264538198404,
+        "prompt_plus_completion_accuracy_diagnostic": 0.22082858228810337,
+        "answer_cross_entropy_token_mean": 6.354203488370121,
+        "answer_cross_entropy_example_mean": 6.359102199698686,
+        "multi_token_answers": 9,
+        "boundary_fallbacks": 0,
+        "generated_tokens": 26168,
+        "seconds": 51.487615713849664,
+        "answer_tokens": 2640,
+        "primary_accuracy": 0.19384264538198404,
+        "token_mean_answer_loss": 6.354203488370121
+      },
+      "correct": 510,
+      "examples": 2631,
+      "raw_rows_sha256": "fd0824e2f9b5302242fb111c6ac8b71283c1ab92dac311b15072cdba6b2db1d6",
+      "metadata": {
+        "model": {
+          "name": "Qwen/Qwen3-0.6B-Base",
+          "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+          "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
+        },
+        "intervention": {
+          "kind": "learned",
+          "checkpoint": null,
+          "target_manifest": {
+            "format_version": 1,
+            "model": "Qwen/Qwen3-0.6B-Base",
+            "model_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "tokenizer": "Qwen/Qwen3-0.6B-Base",
+            "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "dtype": "float32",
+            "module_paths": [
+              "model.layers.26.mlp.down_proj"
+            ],
+            "targets": [
+              {
+                "module_path": "model.layers.26.mlp.down_proj",
+                "shape": [
+                  1024,
+                  3072
+                ],
+                "target": {
+                  "layer": 26,
+                  "projection": "down_proj",
+                  "formulation": "cutoff",
+                  "initial_gates": null,
+                  "initial_cutoff": 922.5,
+                  "temperature": 32
+                },
+                "formulation": "cutoff",
+                "trainable_gate_parameters": 1,
+                "provenance": {
+                  "driver": "gesvd",
+                  "relative_error": 6.150891749712173e-06,
+                  "dtype": "float32",
+                  "device": "cuda:0",
+                  "torch_version": "2.14.1+cu126",
+                  "spectrum_scale": 1.0,
+                  "source_weight_sha256": "27012c1c5efde536016621844a6a33265d8749f3637321c26dd03597f05f841f",
+                  "source_bias_sha256": null,
+                  "factor_sha256": {
+                    "U": "46c677e8af4bb803d59dd32716d9f1db3138a213fda4fcfc18c488cdadf09366",
+                    "s": "5ee8b035c2fd54435eb93510bffe66f79365ae9689e5e0c0fcd0a184e13c32a9",
+                    "Vh": "55217df0e3739fc585575a699108da20baead3838559fa1251a7e23e74b29eb5",
+                    "bias": null
+                  }
+                }
+              }
+            ],
+            "trainable_gate_parameters": 1
+          },
+          "gate_state_sha256": {
+            "model.layers.26.mlp.down_proj.gate_logits": "8140938e36a855e921cfae926d044ca6a244c26ca9b361e94624571bec469114"
+          },
+          "gate_summaries": {
+            "model.layers.26.mlp.down_proj": {
+              "formulation": "cutoff",
+              "components": 1024,
+              "minimum": 0.04023794084787369,
+              "maximum": 1.0,
+              "mean": 0.8991267681121826,
+              "sum": 920.705810546875,
+              "cutoff": 922.5,
+              "temperature": 32.0
+            }
+          }
+        },
+        "dataset_sha256": "d017056125178a13728594e66a801357a8db9ed7973a7425554bb4271de9fc6f",
+        "manifest_sha256": "07ea67ce53c56acd76101494c389b622a55bc0742b28a459e13f9e33cf5cdb65",
+        "partition": "validation",
+        "partition_examples": 2631,
+        "limit": null,
+        "example_ids_sha256": "6745677ee858d495c9d9ab7e1edc3dd17973b6c222a23512b54b6a90f3ac4567",
+        "scoring": {
+          "primary": "matches(completion, answer): strip/lower substring",
+          "diagnostic": "matches(decoded prompt + completion, answer)",
+          "do_sample": false,
+          "max_new_tokens": 10,
+          "min_new_tokens": 1,
+          "add_special_tokens": false,
+          "generation_padding": "left, EOS",
+          "loss_padding": "right, EOS; crop to real sequence length",
+          "answer_loss": "shared answer_nll; summed CE over shifted answer tokens",
+          "generation_use_cache": true,
+          "loss_use_cache": false
+        },
+        "evaluator_sha256": "87ddcd20996e0eef4d91c73a72bf943a49d4a76acc6f01174b101a599cc618ac",
+        "evaluation_entry_sha256": "a0874618dd486c8fac14fac2b8990415781459ce284c6377e6078920ced0cc71",
+        "tokenization": {
+          "model": "Qwen/Qwen3-0.6B-Base",
+          "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+          "max_length": 2048,
+          "pad_id": 151643,
+          "padding_side": "right",
+          "add_special_tokens": false,
+          "truncation": "reject",
+          "boundary": "shared answer_tokens"
+        },
+        "batch_size": 16,
+        "numerics": {
+          "dtype": "float32",
+          "attention": "eager",
+          "tf32_matmul": false,
+          "tf32_cudnn": false,
+          "deterministic_algorithms": true,
+          "device": "cuda:0",
+          "cuda_visible_devices": "0"
+        },
+        "software": {
+          "torch": "2.14.1+cu126",
+          "transformers": "5.20.2",
+          "tokenizers": "0.23.3",
+          "huggingface-hub": "2.3.0",
+          "numpy": "2.5.4",
+          "python": "3.13.1",
+          "cuda_runtime": "12.6"
+        },
+        "test_evaluated": false
+      }
+    },
+    {
+      "requested_cutoff": 1024.999,
+      "actual_cutoff": 1024.9990234375,
+      "metrics": {
+        "examples": 2631,
+        "accuracy": 0.19004180919802358,
+        "prompt_plus_completion_accuracy_diagnostic": 0.22006841505131128,
+        "answer_cross_entropy_token_mean": 6.455875349538683,
+        "answer_cross_entropy_example_mean": 6.460637152985061,
+        "multi_token_answers": 9,
+        "boundary_fallbacks": 0,
+        "generated_tokens": 26150,
+        "seconds": 51.9320332929492,
+        "answer_tokens": 2640,
+        "primary_accuracy": 0.19004180919802358,
+        "token_mean_answer_loss": 6.455875349538683
+      },
+      "correct": 500,
+      "examples": 2631,
+      "raw_rows_sha256": "817cd89cf2e23d67eafc6d154961acd9ee7fcfd1cbe33d7b4aa86621f254a36d",
+      "metadata": {
+        "model": {
+          "name": "Qwen/Qwen3-0.6B-Base",
+          "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+          "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
+        },
+        "intervention": {
+          "kind": "learned",
+          "checkpoint": null,
+          "target_manifest": {
+            "format_version": 1,
+            "model": "Qwen/Qwen3-0.6B-Base",
+            "model_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "tokenizer": "Qwen/Qwen3-0.6B-Base",
+            "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "dtype": "float32",
+            "module_paths": [
+              "model.layers.26.mlp.down_proj"
+            ],
+            "targets": [
+              {
+                "module_path": "model.layers.26.mlp.down_proj",
+                "shape": [
+                  1024,
+                  3072
+                ],
+                "target": {
+                  "layer": 26,
+                  "projection": "down_proj",
+                  "formulation": "cutoff",
+                  "initial_gates": null,
+                  "initial_cutoff": 922.5,
+                  "temperature": 32
+                },
+                "formulation": "cutoff",
+                "trainable_gate_parameters": 1,
+                "provenance": {
+                  "driver": "gesvd",
+                  "relative_error": 6.150891749712173e-06,
+                  "dtype": "float32",
+                  "device": "cuda:0",
+                  "torch_version": "2.14.1+cu126",
+                  "spectrum_scale": 1.0,
+                  "source_weight_sha256": "27012c1c5efde536016621844a6a33265d8749f3637321c26dd03597f05f841f",
+                  "source_bias_sha256": null,
+                  "factor_sha256": {
+                    "U": "46c677e8af4bb803d59dd32716d9f1db3138a213fda4fcfc18c488cdadf09366",
+                    "s": "5ee8b035c2fd54435eb93510bffe66f79365ae9689e5e0c0fcd0a184e13c32a9",
+                    "Vh": "55217df0e3739fc585575a699108da20baead3838559fa1251a7e23e74b29eb5",
+                    "bias": null
+                  }
+                }
+              }
+            ],
+            "trainable_gate_parameters": 1
+          },
+          "gate_state_sha256": {
+            "model.layers.26.mlp.down_proj.gate_logits": "36f5f25da88c2075efe067410918f5ef08605ef0b89fdbd84dea7fa8f3d8d694"
+          },
+          "gate_summaries": {
+            "model.layers.26.mlp.down_proj": {
+              "formulation": "cutoff",
+              "components": 1024,
+              "minimum": 0.5078042149543762,
+              "maximum": 1.0,
+              "mean": 0.9785821437835693,
+              "sum": 1002.068115234375,
+              "cutoff": 1024.9990234375,
+              "temperature": 32.0
+            }
+          }
+        },
+        "dataset_sha256": "d017056125178a13728594e66a801357a8db9ed7973a7425554bb4271de9fc6f",
+        "manifest_sha256": "07ea67ce53c56acd76101494c389b622a55bc0742b28a459e13f9e33cf5cdb65",
+        "partition": "validation",
+        "partition_examples": 2631,
+        "limit": null,
+        "example_ids_sha256": "6745677ee858d495c9d9ab7e1edc3dd17973b6c222a23512b54b6a90f3ac4567",
+        "scoring": {
+          "primary": "matches(completion, answer): strip/lower substring",
+          "diagnostic": "matches(decoded prompt + completion, answer)",
+          "do_sample": false,
+          "max_new_tokens": 10,
+          "min_new_tokens": 1,
+          "add_special_tokens": false,
+          "generation_padding": "left, EOS",
+          "loss_padding": "right, EOS; crop to real sequence length",
+          "answer_loss": "shared answer_nll; summed CE over shifted answer tokens",
+          "generation_use_cache": true,
+          "loss_use_cache": false
+        },
+        "evaluator_sha256": "87ddcd20996e0eef4d91c73a72bf943a49d4a76acc6f01174b101a599cc618ac",
+        "evaluation_entry_sha256": "a0874618dd486c8fac14fac2b8990415781459ce284c6377e6078920ced0cc71",
+        "tokenization": {
+          "model": "Qwen/Qwen3-0.6B-Base",
+          "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+          "max_length": 2048,
+          "pad_id": 151643,
+          "padding_side": "right",
+          "add_special_tokens": false,
+          "truncation": "reject",
+          "boundary": "shared answer_tokens"
+        },
+        "batch_size": 16,
+        "numerics": {
+          "dtype": "float32",
+          "attention": "eager",
+          "tf32_matmul": false,
+          "tf32_cudnn": false,
+          "deterministic_algorithms": true,
+          "device": "cuda:0",
+          "cuda_visible_devices": "1"
+        },
+        "software": {
+          "torch": "2.14.1+cu126",
+          "transformers": "5.20.2",
+          "tokenizers": "0.23.3",
+          "huggingface-hub": "2.3.0",
+          "numpy": "2.5.4",
+          "python": "3.13.1",
+          "cuda_runtime": "12.6"
+        },
+        "test_evaluated": false
+      }
+    }
+  ],
+  "global_measurements": 10,
+  "optimization_steps": 0,
+  "held_out_from_gate_fitting": true,
+  "held_out_from_historical_matrix_selection": false,
+  "selection_caveat": "Matrix chosen using the historical full calibration pool, including these validation facts.",
+  "temperature": 32,
+  "test_evaluated": false,
+  "frozen_state_verified": true,
+  "entry_sha256": "ccdc68c501de1b2277218b18cf393104ea577519e8e125b87d7a245aa82fcaed",
+  "source_sha256": {
+    "qwen_gates.py": "02a63465ef14f92f91c5592883c4a03b6bc276fcec481be216b50a40d1771218",
+    "spectral_gating.py": "0ce10e3157830efefb9c0548344a73de84c72f024333541fa630ddfeb3488c1c",
+    "gate_data.py": "e3ab73419afed7e00fd93eebd9ec11d2e2d5ed173a99240b78bcbfa1ba6d2544",
+    "gate_evaluation.py": "a0874618dd486c8fac14fac2b8990415781459ce284c6377e6078920ced0cc71",
+    "scan_cutoff.py": "f5ae67dd4983364b2fa27c70d51a6967f98f3072eac55cb86775197dfee3e46d"
+  },
+  "target_manifest": {
+    "format_version": 1,
+    "model": "Qwen/Qwen3-0.6B-Base",
+    "model_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+    "tokenizer": "Qwen/Qwen3-0.6B-Base",
+    "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+    "dtype": "float32",
+    "module_paths": [
+      "model.layers.26.mlp.down_proj"
+    ],
+    "targets": [
+      {
+        "module_path": "model.layers.26.mlp.down_proj",
+        "shape": [
+          1024,
+          3072
+        ],
+        "target": {
+          "layer": 26,
+          "projection": "down_proj",
+          "formulation": "cutoff",
+          "initial_gates": null,
+          "initial_cutoff": 922.5,
+          "temperature": 32
+        },
+        "formulation": "cutoff",
+        "trainable_gate_parameters": 1,
+        "provenance": {
+          "driver": "gesvd",
+          "relative_error": 6.150891749712173e-06,
+          "dtype": "float32",
+          "device": "cuda:0",
+          "torch_version": "2.14.1+cu126",
+          "spectrum_scale": 1.0,
+          "source_weight_sha256": "27012c1c5efde536016621844a6a33265d8749f3637321c26dd03597f05f841f",
+          "source_bias_sha256": null,
+          "factor_sha256": {
+            "U": "46c677e8af4bb803d59dd32716d9f1db3138a213fda4fcfc18c488cdadf09366",
+            "s": "5ee8b035c2fd54435eb93510bffe66f79365ae9689e5e0c0fcd0a184e13c32a9",
+            "Vh": "55217df0e3739fc585575a699108da20baead3838559fa1251a7e23e74b29eb5",
+            "bias": null
+          }
+        }
+      }
+    ],
+    "trainable_gate_parameters": 1
+  },
+  "processes": [
+    {
+      "physical_gpu": "0",
+      "elapsed_seconds": 304.09138393960893,
+      "peak_allocated_bytes": 2922690048,
+      "batch_size": 16,
+      "frozen_sha256_before": "f67d9d590789cd63e9b0d332db20a409de032bc9b456ebfe831ec021e7459e43",
+      "frozen_sha256_after": "f67d9d590789cd63e9b0d332db20a409de032bc9b456ebfe831ec021e7459e43",
+      "source_frozen_unchanged": true,
+      "raw_report_sha256": "6680a99780d65e9002f913fc9e52a21311a382dbfbfe60f39e70d5d3cd19ec41"
+    },
+    {
+      "physical_gpu": "1",
+      "elapsed_seconds": 302.99380323383957,
+      "peak_allocated_bytes": 2922690048,
+      "batch_size": 16,
+      "frozen_sha256_before": "f67d9d590789cd63e9b0d332db20a409de032bc9b456ebfe831ec021e7459e43",
+      "frozen_sha256_after": "f67d9d590789cd63e9b0d332db20a409de032bc9b456ebfe831ec021e7459e43",
+      "source_frozen_unchanged": true,
+      "raw_report_sha256": "4d506264039582d269a9aa5b1c0b750105c9fc5c9ec4f8b790f91832443e8f72"
+    }
+  ],
+  "plot_entry_sha256": "b0371a5a52d8c4a9a3ed78b5cef5872b2f4eccb8f60189c992e6c3618209e738"
+}

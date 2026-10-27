@@ -52,7 +52,9 @@ records ticket 011's preserved strict fidelity flags, accepted FP32 roundoff,
 and base/LASER scoring parity. Fitting and cutoff learning-rate comparisons
 use the same 24 examples; lr 0.3 improves CE substantially more, with lower
 generation accuracy than its initialization. A ten-point loss scan over all
-10,518 fitting examples finds the lowest sampled loss at cutoff 512.
+10,518 fitting examples finds the lowest sampled loss at cutoff 512. Validation
+scoring on 2,631 examples also favors 512 for CE but 922.5 for accuracy; the
+report records the historical matrix-selection access caveat.
 
 [Gate training](GATE_TRAINING.md) documents ticket 008's Trainer objectives,
 token-weighted accumulation, gate-only checkpoint/resume and validation hook.
