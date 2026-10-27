@@ -7,43 +7,20 @@ This supports learning a more useful intervention on this validation subset;
 the final test remains unscored. PR merge approval is separate.
 See the [matched comparison](../experiments/gates/task-learning/README.md#comparison-with-the-laser-search-winner).
 
-Dependencies through ticket 010 are merged;
-the branch is rebased onto `origin/main` at `ee9f9dc`, including the clarified
-numerical-fidelity guidance. Original strict layer-26
-all-open flags fail on all 24 fitting examples, but documented controls explain
-ordinary FP32 SVD reconstruction error accepted under the owner's clarified
+The selected independent-gate winner is **Run 3 (`run03-lr03`), step 1,000**:
+Adam initial LR 0.3, initial gates 0.9, fitting CE 5.332180722. Run 4 ties its
+validation accuracy but has slightly higher fitting loss; selection uses fitting
+loss only. The full-data learned cutoff reaches 513.72 and CE 6.069934794 in
+200 updates, matching the scanned loss basin.
+
+The owner extended the initial 24-example diagnostic to all 10,518 fitting
+prompts. The [experiment report](../experiments/gates/task-learning/README.md)
+retains the original small-loss results, learning-rate and landscape diagnostics,
+full-data extensions, commands and verification evidence. Strict FP32 flags
+remain preserved with their documented acceptance under the
 [numerical fidelity policy](../AGENTS.md#numerical-fidelity-allows-documented-roundoff).
-The original FP32 factors, thresholds and failed flags are preserved. Base/LASER
-scoring parity passes. Both formulations reduced fitting CE with finite gradients/updates and unchanged
-frozen state, but neither improved accuracy or beat the fixed LASER CE. The small
-loss changes do not establish strong overfitting; a cutoff-only learning-rate diagnostic from the same initial state finds clear
-CE progress at lr 0.3 (5.372484, 10.89 times the original loss reduction), with
-accuracy declining to 9/24. The search is stopped. This is evidence of gate
-learning, not strong overfitting or improved generation accuracy. Subsequent
-ten-point objective scans on the same 24 examples and all 10,518 fitting
-examples are recorded: the full-data best sampled cutoff is 512. An owner-authorized
-full-data extension trains the single cutoff on all 10,518 fitting examples.
-Adam LR 0.3 with cosine decay reaches cutoff 513.72 and CE 6.069934794 in 200
-updates, matching the scanned minimum (6.069977492). Two consecutive full-fitting
-evaluations meet the declared +0.001 stopping criterion; frozen-state and finite
-gradient/update checks pass. Its final validation accuracy is 501/2631 (19.04%),
-with CE 6.275024494. The same ten fixed cutoffs now have completion accuracy
-and CE on all 2,631 validation examples: CE is lowest at 512, while accuracy is
-highest at 922.5 (510/2631, 19.38%). This validation set is disjoint from gate
-fitting but belongs to the historical matrix-selection calibration pool. The
-final test remains unscored.
-
-A further owner-authorized independent-gate study trains 1,024 gate logits on
-all fitting examples, comparing Adam LR 0.01/0.1/0.3 and uniform initialization
-0.9/0.5. The best fitting checkpoint reaches CE 5.332180722 after 1,000 updates
-and gets 681/2631 validation prompts correct (25.88%), versus 480/2631 (18.24%)
-for the base. The two initializations reach nearly identical final loss and
-gate patterns. All four runs pass finite gradient/update, frozen/source,
-partition and checkpoint checks. Hyperparameter and checkpoint choices use
-fitting data only; the existing validation-access caveat still applies.
-
-The [experiment report](../experiments/gates/task-learning/README.md) preserves
-the numerical measurements, acceptance decision, fixed configuration and commands.
+Validation is disjoint from gate fitting but belongs to the historical LASER
+matrix-selection calibration pool; final-test performance is unverified.
 
 ## Goal
 

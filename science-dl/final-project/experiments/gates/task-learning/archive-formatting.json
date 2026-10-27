@@ -1,0 +1,34 @@
+{
+  "operation": "Whitespace-only compaction of gate and gate_logits arrays; parsed JSON values are unchanged.",
+  "original_archive_commit": "79da2cf7b00c314ad4f9fa214f7e2dc753e5914e",
+  "hash_scope": "Original byte hashes identify pre-compaction archives, not the reformatted files. Existing execution/source/raw-evidence hashes remain unchanged.",
+  "files": [
+    {
+      "path": "fitting/report.json",
+      "compacted_vectors": 27,
+      "original_archive_sha256": "609a57594690ea7d0101224612870c087d565cc6e26eee4884f08484f9a0ea93",
+      "compacted_archive_sha256": "3c3740fd3feb74570d796312300bcdab4ccc72cf49b605cc41fbac6797fefa5a",
+      "canonical_json_sha256": "1a7003c6e06f4f7b4ddafa000eb46390a60de8a88f97ad3a9b06cb03a927c9bf",
+      "original_lines": 28537,
+      "compacted_lines": 862
+    },
+    {
+      "path": "cutoff-lr/report.json",
+      "compacted_vectors": 27,
+      "original_archive_sha256": "f1444039eea67f56a5cb3cce13163fbf00e2bedcbc9889a67812fc5752621817",
+      "compacted_archive_sha256": "f9afbd962bfebf42cb0e3be13940f790fa2f09b61c02c8a10ddca1f2db18ab66",
+      "canonical_json_sha256": "d7a1024c3e8b8d1fc36cfa23f1aec4037fcde802dc8bca60d1f309b16fea4b9e",
+      "original_lines": 28605,
+      "compacted_lines": 930
+    },
+    {
+      "path": "full-cutoff-fit/report.json",
+      "compacted_vectors": 4,
+      "original_archive_sha256": "1f89c0383350be099bfc468fc2fd8ec4dc5485103a494d1575c75905c1538c2f",
+      "compacted_archive_sha256": "5f425474c7c1079efe06d2012a5b2fa57c7e61bf40fa0721afb15353ff31b576",
+      "canonical_json_sha256": "bb647ac65d2377ee146aed46d14a6da4945d9b9d1fe906bb99f5e33cf3945ad4",
+      "original_lines": 4425,
+      "compacted_lines": 325
+    }
+  ]
+}

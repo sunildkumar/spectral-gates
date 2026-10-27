@@ -20,60 +20,25 @@ improves generation accuracy from initialization.
 
 ## Independent gates on all fitting data
 
-The [sequential independent-gate study](independent-full/README.md) extends
-learning to all 1,024 component gates on the same 10,518 fitting examples.
-Four 1,000-update runs compare learning rates and uniform initialization.
-**The selected winner is Run 3 (`run03-lr03`), step 1,000.**
-Its best fitting checkpoint (Adam LR 0.3, initial gates 0.9) reduces fitting CE
-from 6.310850920 to **5.332180722**, below the learned cutoff's 6.069934794.
-It gets **681/2631 validation prompts correct (25.88%)**, compared with
-**480/2631 (18.24%)** for the untouched base and 501/2631 (19.04%) for the
-learned cutoff. Validation CE is **5.571027424**.
+**Selected winner: Run 3 (`run03-lr03`), step 1,000**, with Adam initial LR 0.3
+and initial gates 0.9. On all 10,518 fitting prompts, CE falls from 6.310850920
+to **5.332180722**. Validation accuracy is **681/2631 (25.88%)**, with CE
+5.571027424. Run 4 ties that accuracy but has slightly higher fitting loss;
+selection uses fitting loss only.
 
-| Run | Adam initial LR | Initial gates | Best full-fitting CE | Validation CE | Validation correct / 2,631 |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| 1 (`run01-lr001`) | 0.01 | 0.9 | 5.449675 | 5.684265 | 649 |
-| 2 (`run02-lr01`) | 0.1 | 0.9 | 5.334164 | 5.573441 | 676 |
-| **3 (`run03-lr03`), selected** | 0.3 | 0.9 | **5.332181** | 5.571027 | 681 |
-| 4 (`run04-init05-lr03`) | 0.3 | 0.5 | 5.332249 | 5.571050 | 681 |
-
-Run 4 ties Run 3's validation accuracy; Run 3 is selected by its slightly
-lower fitting loss. Validation accuracy does not determine selection.
-
-LR 0.01 limits progress within the budget. LR 0.1 and 0.3 reach similar final
-gate patterns, and LR 0.3 reaches the low-loss region faster. Changing uniform
-initialization to 0.5 gives nearly identical final loss and gates: correlation
-0.99961 and 99.90% agreement above gate 0.5. These are fixed-seed comparisons,
-not a proof of a global optimum or a statistical ranking of the close results.
-
-All 4,000 updates have finite nonzero gradients and gate changes; exact frozen
-and restored-source checks, recorded source hashes, partition coverage and
-checkpoint agreement pass for every run. The learned mask retains/suppresses
-components throughout the spectrum, rather than forming a single rank prefix.
-The study records each hypothesis before execution and caps GPU experiments
-at ten. All hyperparameter/checkpoint decisions use fitting evidence;
-validation is diagnostic and final test data remain unscored.
+Four training runs and two diagnostics demonstrate learned component-specific
+attenuation, with finite nonzero updates and unchanged frozen state. Fitting
+accuracy is 2855/10518 (27.14%): substantial loss fitting, short of complete
+memorization. The [detailed study](independent-full/README.md) retains all run
+comparisons, gate patterns, assignment controls, checks and reproducible commands.
+See the [four-run result table](independent-full/results-table.md) for exact
+configuration comparisons.
 
 ![Sequential independent-gate comparison](independent-full/comparison.png)
-![Learned gate maps](independent-full/gate-maps.png)
 
-A same-mean assignment control reproduces learned CE 5.332180722, while
-three permutations score 6.128315–6.394478, descending-sorted gates score
-6.068781 and uniform-mean gates score 6.232549. The permutations/sort preserve
-the complete gate distribution; all controls preserve mean gate strength.
-This confirms that component assignment matters beyond generic scaling or
-forming a rank prefix. Exact frozen/source/restoration checks pass.
-See the [control report](independent-full/assignment-controls/assessment.json)
-and [plot](independent-full/assignment-controls/assignment-controls.png).
-
-The selected checkpoint also scores **2855/10518 fitting prompts correct
-(27.14%)**, with generation-evaluator answer CE 5.332180631, reproducing its
-training-driver loss within 9.1085e-8 nats/token. Its validation accuracy is
-25.88%. This is substantial task-loss learning, short of complete answer
-memorization. The study stops after six GPU experiments (four training runs
-and two diagnostics); all checks pass. No training or final-test evaluation
-continues in the background. The report records the fixed-seed and historical
-matrix-selection limitations.
+The top-right panel averages blocks of 32 adjacent gates; it does not show
+individual gate values. The [unaveraged gate maps](independent-full/gate-maps.png)
+show the component assignments.
 
 ## Comparison with the LASER search winner
 
@@ -635,6 +600,13 @@ loading a model or starting training. It exports PNG and PDF versions of:
 initial/final/base/LASER comparisons without copying raw evaluation rows or
 large checkpoints. The report retains all measured gate values and trajectories.
 
+Gate vectors in `fitting/report.json`, `cutoff-lr/report.json` and
+`full-cutoff-fit/report.json` are stored one array per line for review.
+All parsed values are unchanged. [archive-formatting.json](archive-formatting.json)
+records original and compacted archive byte hashes plus a canonical JSON digest.
+Historical byte hashes still identify the original archive or raw evidence;
+they must not be interpreted as hashes of the reformatted files.
+
 ```sh
 CUDA_VISIBLE_DEVICES=0 timeout --signal=TERM 3430 uv run --no-sync --locked python \
   experiments/gates/task-learning/fit.py --dataset "$COUNTERFACT_PATH" \
@@ -660,13 +632,13 @@ the pinned base model, original factor artifact, archived configuration and seed
 Training is uncached; greedy fitting evaluation follows the shared original
 scorer's generation protocol, including its temporary KV cache.
 
-## Fixed fitting configuration
+## Historical fixed fitting configuration
 
 `task_learning.py --output NEW_DIRECTORY` emits provisional run JSONs and gate
-targets. It has no training operation. Its historical execution-blocker metadata
-is not a current dependency status. `fit.py` executes the fixed configuration
-using the documented numerical acceptance; the proposal's numerical settings
-remain unmodified.
+targets for the original 24-example plan, not the later full-fitting runs.
+It has no training operation. Its initialization labels and execution blockers
+are historical planning metadata, not current readiness assessments. `fit.py`
+executes that fixed configuration using the documented numerical acceptance.
 
 | Setting | Proposed value |
 | --- | --- |
