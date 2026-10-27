@@ -192,6 +192,47 @@ in the report, and a short problem/change/validation summary in the PR. Link
 between them instead of repeating the same narrative. Omit agent handoffs,
 permission history, obsolete blockers and intermediate test-count diaries.
 
+### Keep research PRs readable without losing evidence
+
+Before requesting review, inspect `git diff --stat` and `git diff --numstat`
+against the PR base. Identify whether code, generated JSON/JSONL, or repeated
+prose dominates the diff. Reduce review noise before deleting scientific data.
+
+- Store long numeric vectors (for example, gates and gate logits) as one array
+  per line inside otherwise readable JSON, rather than one scalar per line.
+  For trajectories, consider one record per line in a separate JSONL file,
+  following existing archive conventions. Keep component order, numeric
+  precision, identifiers, configurations, measurements and failed results.
+  Prefer generating this compact representation initially.
+- For existing evidence, prefer whitespace-only compaction. Parse every changed
+  JSON file and each JSONL record, and verify equality with the pre-change data;
+  formatting must not round, drop, reorder or recompute measurements. For a
+  format/layout migration, verify equivalent records and update consumers and
+  links. Report the actual line-count reduction, not an assumed size reduction.
+- Preserve provenance: record original and reformatted file byte hashes and a
+  canonical parsed-data digest, with the digest's serialization method stated.
+  Historical raw-evidence and executed-source hashes retain their original
+  meaning; do not relabel them as hashes of reformatted archives. See ticket
+  011's [lossless compaction record](experiments/gates/task-learning/archive-formatting.json)
+  for an example of distinguishing these identities.
+- Keep one short outcome table and interpretation in the main report, then
+  link to detailed studies, per-run evidence and reproduction commands. Keep
+  ticket status to outcome and evidence links. The PR description should explain
+  the final change, key results/figures, validation and material limitations,
+  rather than repeat every report or narrate the agent session.
+- Clearly label retained historical configurations, provisional initialization
+  labels and obsolete execution blockers. They must not appear to describe
+  current behavior or readiness.
+- Prioritize archive compaction and documentation deduplication over unrelated
+  refactoring of already executed scripts. Moving runtime, plotting or reporting
+  helpers can be useful later, but complicates comparison with recorded source
+  hashes. Keep such changes separate when they are unnecessary for this PR.
+
+Never make a PR appear smaller by concealing failed checks, removing necessary
+evidence, replacing readable artifacts with opaque encodings, or changing
+executed source merely to match historical hashes. Summarize the cleanup and
+its fidelity checks in the PR; retain substantive code, evidence and figures.
+
 ## Proposal authorship
 
 The owner writes the proposal's substantive content in [PROPOSAL.md](PROPOSAL.md).
