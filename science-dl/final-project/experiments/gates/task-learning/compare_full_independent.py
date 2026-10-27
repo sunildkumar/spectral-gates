@@ -77,6 +77,22 @@ def main():
             }
         )
     best = min(runs, key=lambda run: run["best_fitting_CE"])
+    best_gates = np.array(best["best_gates"])
+    gate_comparisons = {}
+    for run in runs:
+        gates = np.array(run["best_gates"])
+        correlation = (
+            float(np.corrcoef(gates, best_gates)[0, 1])
+            if gates.std() > 0 and best_gates.std() > 0
+            else None
+        )
+        gate_comparisons[run["name"]] = {
+            "pearson_correlation_with_best_run": correlation,
+            "mean_absolute_difference_from_best_run": float(np.abs(gates - best_gates).mean()),
+            "agreement_above_0.5_with_best_run": float(
+                ((gates > 0.5) == (best_gates > 0.5)).mean()
+            ),
+        }
     summary = {
         "completed_runs": len(runs),
         "maximum_authorized_runs": 10,
@@ -88,6 +104,7 @@ def main():
         "fitting_facts": 3506,
         "validation_examples": 2631,
         "validation_facts": 877,
+        "gate_comparisons_to_best_fitting_run": gate_comparisons,
         "runs": [{key: value for key, value in run.items() if key != "best_gates"} for run in runs],
     }
     (args.directory / "comparison.json").write_text(
@@ -154,6 +171,53 @@ def main():
     )
     for suffix in ("png", "pdf"):
         fig.savefig(args.directory / f"comparison.{suffix}", dpi=170)
+    plt.close(fig)
+    first_trajectory = json.loads(
+        paths[0].with_name("gate-trajectories.jsonl").read_text().splitlines()[0]
+    )
+    maps = [
+        ("Run 1 initialization", first_trajectory["gates"]),
+        ("Learned cutoff reference", cutoff["final_gate_state"]["gates"]),
+    ] + [
+        (f"Run {index + 1}: LR {run['learning_rate']:g}", run["best_gates"])
+        for index, run in enumerate(runs)
+    ]
+    columns = min(3, len(maps))
+    height = (len(maps) + columns - 1) // columns
+    fig, axes = plt.subplots(
+        height,
+        columns,
+        figsize=(4.2 * columns, 3.8 * height),
+        squeeze=False,
+        constrained_layout=True,
+    )
+    active_axes = []
+    for axis, (name, gates) in zip(axes.flat, maps, strict=False):
+        image = axis.imshow(
+            np.array(gates).reshape(32, 32),
+            vmin=0,
+            vmax=1,
+            cmap="viridis",
+            interpolation="nearest",
+            aspect="equal",
+        )
+        axis.set_title(name)
+        axis.set_xticks([0, 15, 31], ["1", "16", "32"])
+        axis.set_yticks([0, 8, 16, 24, 31], ["1", "257", "513", "769", "993"])
+        axis.set_xlabel("Component offset within row")
+        axis.set_ylabel("First component rank in row")
+        active_axes.append(axis)
+    for axis in list(axes.flat)[len(maps) :]:
+        axis.set_visible(False)
+    fig.colorbar(
+        image, ax=active_axes, label="Effective gate (0 = suppressed, 1 = retained)", shrink=0.85
+    )
+    fig.suptitle(
+        "Learned gate assignments across all 1,024 singular components\n"
+        "Each row holds 32 consecutive ranks, ordered by descending singular value"
+    )
+    for suffix in ("png", "pdf"):
+        fig.savefig(args.directory / f"gate-maps.{suffix}", dpi=170)
     plt.close(fig)
     table = [
         "| Run | LR | Updates | Best fitting CE | Validation CE | Correct / 2,631 | Accuracy |",

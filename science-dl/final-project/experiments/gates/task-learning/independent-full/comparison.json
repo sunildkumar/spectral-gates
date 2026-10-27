@@ -1,14 +1,26 @@
 {
-  "completed_runs": 1,
+  "completed_runs": 2,
   "maximum_authorized_runs": 10,
   "selection_partition": "fitting",
-  "best_run": "run01-lr001",
-  "best_fitting_CE": 5.44967471616956,
+  "best_run": "run02-lr01",
+  "best_fitting_CE": 5.334163734662801,
   "test_evaluated": false,
   "fitting_examples": 10518,
   "fitting_facts": 3506,
   "validation_examples": 2631,
   "validation_facts": 877,
+  "gate_comparisons_to_best_fitting_run": {
+    "run01-lr001": {
+      "pearson_correlation_with_best_run": 0.9242872166339129,
+      "mean_absolute_difference_from_best_run": 0.14283501931834053,
+      "agreement_above_0.5_with_best_run": 0.9091796875
+    },
+    "run02-lr01": {
+      "pearson_correlation_with_best_run": 0.9999999999999999,
+      "mean_absolute_difference_from_best_run": 0.0,
+      "agreement_above_0.5_with_best_run": 1.0
+    }
+  },
   "runs": [
     {
       "name": "run01-lr001",
@@ -73,6 +85,72 @@
         {
           "step": 1000,
           "fitting_CE": 5.44967471616956
+        }
+      ]
+    },
+    {
+      "name": "run02-lr01",
+      "learning_rate": 0.1,
+      "scheduler": "cosine",
+      "initialization": {
+        "method": "uniform"
+      },
+      "steps": 1000,
+      "examples_seen": 126728,
+      "initial_fitting_CE": 6.310850919881192,
+      "best_fitting_CE": 5.334163734662801,
+      "best_step": 1000,
+      "validation_accuracy": 0.25693652603572786,
+      "validation_correct": 676,
+      "validation_CE": 5.573440663000855,
+      "gate_change_l2": 19.435611724853516,
+      "gates_changed_above_0.01": 1020,
+      "stop_reason": "update_budget",
+      "verified": true,
+      "evaluations": [
+        {
+          "step": 0,
+          "fitting_CE": 6.310850919881192
+        },
+        {
+          "step": 100,
+          "fitting_CE": 5.364309012994157
+        },
+        {
+          "step": 200,
+          "fitting_CE": 5.343690901371552
+        },
+        {
+          "step": 300,
+          "fitting_CE": 5.338461893212844
+        },
+        {
+          "step": 400,
+          "fitting_CE": 5.336340208193413
+        },
+        {
+          "step": 500,
+          "fitting_CE": 5.335277570836498
+        },
+        {
+          "step": 600,
+          "fitting_CE": 5.334709862370316
+        },
+        {
+          "step": 700,
+          "fitting_CE": 5.334396202037411
+        },
+        {
+          "step": 800,
+          "fitting_CE": 5.33423554173057
+        },
+        {
+          "step": 900,
+          "fitting_CE": 5.334173371940586
+        },
+        {
+          "step": 1000,
+          "fitting_CE": 5.334163734662801
         }
       ]
     }

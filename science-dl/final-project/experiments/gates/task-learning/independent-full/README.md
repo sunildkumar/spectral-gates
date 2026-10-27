@@ -81,4 +81,69 @@ data ordering, seeds, batches and 1,000-update cosine schedule.
 
 Output: `.build/task-learning/independent-full-run02-lr01/`.
 
+**Result:** Completed 1,000 updates in 1,209.46 seconds. Fitting CE reaches
+5.364309 at step 100, already beating Run 1's final loss, and finishes at
+5.334163735. This is a 0.976687185 reduction from initialization and 0.115510982
+below Run 1. All 1,000 gradients and updates are finite and nonzero, with
+unchanged frozen/source state and matching checkpoints. 1,020 gates move by
+more than 0.01. Gate correlation with Run 1 is 0.9243, with 90.92% agreement on
+which gates exceed 0.5.
+
+The fitting-selected checkpoint gets 676/2631 validation prompts correct
+(25.69%), with validation CE 5.573440663.
+
+**Interpretation and next hypothesis:** LR 0.01 was limiting both progress
+within the budget and speed. LR 0.1 reaches a stable lower-loss region;
+its last 100 updates improve CE by only 0.00000964. Test LR 0.3 to determine
+whether a stronger schedule improves on that remaining loss level.
+
+[Measurements and checks](run02-lr01/assessment.json) ·
+[Learning curves](run02-lr01/learning.png) ·
+[Gate profiles](run02-lr01/gate-profiles.png)
+
+## Run 3: learning-rate ablation, Adam LR 0.3
+
+**Hypothesis before execution:** a threefold larger initial LR may close the
+remaining optimization gap or reach the same fitting loss faster. Keep all
+other settings identical, including uniform 0.9 gates and the 1,000-update
+cosine schedule. Compare fitting trajectories and selected loss, not validation
+accuracy, when deciding what to run next.
+
+Output: `.build/task-learning/independent-full-run03-lr03/`.
+
 **Status:** Running.
+
+## Reproducing and assessing a run
+
+Use the cached model/dataset environment in the parent report's reproduction
+section, including offline model access and `CUBLAS_WORKSPACE_CONFIG=:4096:8`.
+Run from `science-dl/final-project` with the locked CUDA environment; use a new
+output directory for each training attempt and each archived result:
+
+```sh
+CUDA_VISIBLE_DEVICES=0 timeout --signal=TERM 7230 uv run --no-sync --locked python \
+  experiments/gates/task-learning/fit_full_independent.py \
+  --dataset "$COUNTERFACT_PATH" \
+  --factor-checkpoint .build/task-learning/layer26-fidelity-v1/independent-initial-gates.pt \
+  --output .build/task-learning/independent-full-run01-lr001 --learning-rate 0.01
+
+uv run --no-sync --locked python experiments/gates/task-learning/plot_full_independent.py \
+  --run-dir .build/task-learning/independent-full-run01-lr001 \
+  --output experiments/gates/task-learning/independent-full/run01-lr001
+
+uv run --no-sync --locked python experiments/gates/task-learning/assess_full_independent.py \
+  --run-dir .build/task-learning/independent-full-run01-lr001 \
+  --archive experiments/gates/task-learning/independent-full/run01-lr001
+
+uv run --no-sync --locked python experiments/gates/task-learning/compare_full_independent.py \
+  --directory experiments/gates/task-learning/independent-full
+```
+
+CLI options expose LR, update budget, scheduler and uniform gate initialization.
+An optional `--initialization-checkpoint` copies only the saved gate values into
+independent logits, verifies identical SVD factors, and starts a fresh optimizer;
+this is a warm-start experiment rather than an exact optimizer resume. The
+training driver records all settings and executed source hashes. The raw log's
+`validation/fitting_cross_entropy` prefix is the runner hook's name: those
+periodic evaluations use fitting data, not held-out validation. Plots and reports
+label the actual partition.
