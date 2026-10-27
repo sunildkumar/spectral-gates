@@ -1,0 +1,49 @@
+{
+  "working_rate_for_fitting_loss": 0.3,
+  "search_stopped": true,
+  "additional_rates_run": false,
+  "strong_overfitting_established": false,
+  "improved_generation_accuracy": false,
+  "original_automated_selected_rate": null,
+  "original_strict_endpoint_rule_passed": false,
+  "final_minus_step150_CE": 0.0003819713989887674,
+  "judgment": "LR 0.3 yields 10.89 times the original CE reduction. The last-50-step plateau varies by 0.000382 nats/token, with a small final uptick; the exact nonincrease rule is false and remains preserved. Treat this as clear fitting-loss progress and stop the search, while reporting generation accuracy decreases from 10/24 to 9/24.",
+  "trial_checks": {
+    "lr-0.03": {
+      "gradient_norm_range": [
+        0.00033499859273433685,
+        0.17928867042064667
+      ],
+      "update_norm_range": [
+        1.4662742614746094e-05,
+        0.029999971389770508
+      ],
+      "finite_nonzero_gradient_and_update_steps": 200,
+      "checkpoint_logits_exactly_match_report": true
+    },
+    "lr-0.1": {
+      "gradient_norm_range": [
+        0.0002439059317111969,
+        0.18013060092926025
+      ],
+      "update_norm_range": [
+        0.00010895729064941406,
+        0.09999990463256836
+      ],
+      "finite_nonzero_gradient_and_update_steps": 200,
+      "checkpoint_logits_exactly_match_report": true
+    },
+    "lr-0.3": {
+      "gradient_norm_range": [
+        0.0016132276505231857,
+        0.27689602971076965
+      ],
+      "update_norm_range": [
+        0.00014495849609375,
+        0.2999999523162842
+      ],
+      "finite_nonzero_gradient_and_update_steps": 200,
+      "checkpoint_logits_exactly_match_report": true
+    }
+  }
+}

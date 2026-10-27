@@ -1,17 +1,21 @@
 # 011: Demonstrate one-batch CounterFact learning
 
-**DO NOT MERGE — required verification failed.**
+**Status:** Fitting and cutoff learning-rate evidence recorded; awaiting owner assessment. Dependencies through ticket 010 are merged;
+the branch is rebased onto `origin/main` at `ee9f9dc`, including the clarified
+numerical-fidelity guidance. Original strict layer-26
+all-open flags fail on all 24 fitting examples, but documented controls explain
+ordinary FP32 SVD reconstruction error accepted under the owner's clarified
+[numerical fidelity policy](../AGENTS.md#numerical-fidelity-allows-documented-roundoff).
+The original FP32 factors, thresholds and failed flags are preserved. Base/LASER
+scoring parity passes. Both formulations reduced fitting CE with finite gradients/updates and unchanged
+frozen state, but neither improved accuracy or beat the fixed LASER CE. The small
+loss changes do not establish strong overfitting; a cutoff-only learning-rate diagnostic from the same initial state finds clear
+CE progress at lr 0.3 (5.372484, 10.89 times the original loss reduction), with
+accuracy declining to 9/24. The search is stopped. This is evidence of gate
+learning, not strong overfitting or improved generation accuracy.
 
-**Status:** Blocked/incomplete. Dependencies through ticket 010 are merged;
-the branch is rebased onto `origin/main` at `35205b6`. Layer-26 all-open
-fidelity fails on all 24 fitting examples for both formulations. The expected
-result is agreement with the original model under the existing output tolerances.
-Base/LASER scoring parity passes, but no task optimization has run.
-
-The [verification report](../experiments/gates/task-learning/README.md) records
-the failed measurements, precision investigation, reproducible commands and
-proposed fitting configuration. Resolve the numerical protocol explicitly before
-proceeding to task training; preserve the original failed result and criteria.
+The [experiment report](../experiments/gates/task-learning/README.md) preserves
+the numerical measurements, acceptance decision, fixed configuration and commands.
 
 ## Goal
 

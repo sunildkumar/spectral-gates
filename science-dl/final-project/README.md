@@ -48,8 +48,10 @@ experiment. Preliminary calibration improvements are not held-out results.
 provide the ticket-007 shared manifest and interfaces for 008–012.
 
 [One-batch task-fitting verification](experiments/gates/task-learning/README.md)
-records ticket 011's failed layer-26 all-open fidelity check and passing
-base/LASER scoring parity on 24 fitting examples. Task training remains blocked.
+records ticket 011's preserved strict fidelity flags, accepted FP32 roundoff,
+and base/LASER scoring parity. Fitting and cutoff learning-rate comparisons
+use the same 24 examples; lr 0.3 improves CE substantially more, with lower
+generation accuracy than its initialization.
 
 [Gate training](GATE_TRAINING.md) documents ticket 008's Trainer objectives,
 token-weighted accumulation, gate-only checkpoint/resume and validation hook.

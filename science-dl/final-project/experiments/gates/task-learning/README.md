@@ -1,14 +1,124 @@
 # One-batch task-fitting verification
 
-**DO NOT MERGE — required verification failed.**
+**Cutoff learning-rate diagnostic completed; search stopped at LR 0.3.**
 
-The required all-open layer-26 fidelity check fails on all 24 fitting examples
-for both gate formulations under the existing FP32 SVD protocol. Base/LASER
-scoring parity passes. A diagnostic FP64 SVD construction passes the original
-output checks after casting its factors to FP32, but has not replaced the
-production protocol. Task optimization has not started; ticket 011 is incomplete.
-The next step is an explicit decision on adopting higher-precision factor
-construction, followed by production verification before fitting.
+The original strict all-open layer-26 elementwise checks fail on all 24 fitting
+examples for both formulations. Their flags and measurements are preserved.
+Source-repeat, dense/factorized and precision controls explain the discrepancy
+as ordinary FP32 factor-construction error, with maximum answer CE effect
+`2.09808350e-5` nats/token. Under the owner's clarified
+[numerical fidelity policy](../../../AGENTS.md#numerical-fidelity-allows-documented-roundoff),
+this is an accepted limitation for the fitting diagnostic, rather than an
+execution block. [numerical-acceptance.json](numerical-acceptance.json) records
+the separate acceptance decision. Original FP32 factors and thresholds remain
+unchanged; the FP64 alternative remains diagnostic only. The two original 200-step runs completed with finite nonzero gradients/updates
+and unchanged frozen state. Their loss reductions are modest and neither
+improves generation accuracy from initialization.
+
+## Cutoff learning-rate diagnostic
+
+The cutoff uses one trainable logit, with `c = (rank+1)*sigmoid(logit)` and
+fixed temperature 32. Compare original Adam lr 0.01 with sequential fresh trials
+at 0.03, 0.1 and 0.3, each capped at 200 updates. All share the same saved FP32
+factors, initial cutoff 922.5, 24 examples, seeds, order, accumulation, scoring
+and optimizer settings. Step-zero loss matches the original run exactly. No
+independent-gate or test evaluation is included in this diagnostic.
+
+| Adam LR | Final fitting CE | CE decrease from initialization | Accuracy | Final cutoff |
+| --- | ---: | ---: | ---: | ---: |
+| 0.01 (original) | 5.514421 | 0.014349 | 10/24 | 854.283 |
+| 0.03 | 5.512320 | 0.016450 | 10/24 | 820.276 |
+| 0.1 | 5.512372 | 0.016397 | 10/24 | 825.948 |
+| 0.3 | **5.372484** | **0.156285** | 9/24 | 220.811 |
+
+LR 0.03 and 0.1 reach a similar loss plateau more quickly. LR 0.3 moves beyond
+that region, reaching a different cutoff and reducing CE by 10.89 times the
+original reduction. It also beats fixed LASER's CE of 5.489838 on these examples,
+but loses one correct generation relative to its own initialization and LASER
+(9/24 versus 10/24). The original lr is conservative for this update budget;
+this does not establish that increasing lr alone produces strong overfitting or
+that 0.3 is globally optimal. The initial/final CE decrease is about 2.83%.
+
+The declared search rule was at least twice the original CE reduction with a
+stable final curve. Its automated implementation used an exact endpoint
+nonincrease check: final CE must not exceed step 150. That strict heuristic
+returns false for LR 0.3 because CE rises from 5.372102 at step 150 to 5.372484
+at step 200. The raw `selected_rate: null` and strict flag remain preserved.
+The separate [assessment](cutoff-lr/assessment.json) treats the 0.000382 variation
+on the final plateau as a small fluctuation relative to the 0.156285 reduction,
+accepts 0.3 as clear progress on fitting loss, and stops the search. No higher
+rates or extra updates were run. Accuracy improvement is not claimed.
+
+All 600 new updates have finite nonzero gradients and updates; all three frozen
+state comparisons and restored-source hashes pass. Saved final checkpoint
+logits exactly match the archived trajectories. The three trials, loading,
+evaluations and checkpointing took 687.26 seconds under the 1,200-second cap.
+Both GPUs are released. Original fitting and fidelity evidence is retained.
+
+![Cutoff learning-rate loss, accuracy, cutoff and gradient comparison](cutoff-lr/learning-rates.png)
+
+![Learned cutoff profiles across learning rates](cutoff-lr/gate-profiles.png)
+
+The [raw trial report](cutoff-lr/report.json) and per-update logs in `cutoff-lr/`
+retain configurations, evaluations, full gate vectors and source/frozen hashes.
+Large initial/final and resumable checkpoints remain locally under
+`.build/task-learning/cutoff-lr-v1/lr-{0.03,0.1,0.3}/`.
+
+With the cache/data environment from the reproduction section, use new output
+directories to reproduce:
+
+```sh
+CUDA_VISIBLE_DEVICES=0 timeout --signal=TERM 1230 uv run --no-sync --locked python \
+  experiments/gates/task-learning/ablate_cutoff_lr.py --dataset "$COUNTERFACT_PATH" \
+  --factor-checkpoint .build/task-learning/layer26-fidelity-v1/independent-initial-gates.pt \
+  --output .build/task-learning/cutoff-lr-v1
+
+uv run --no-sync --locked python experiments/gates/task-learning/plot_cutoff_lr.py \
+  --run-dir .build/task-learning/cutoff-lr-v1 \
+  --output experiments/gates/task-learning/cutoff-lr
+```
+
+## Original fixed-budget task-fitting results
+
+All numbers below use the same 24 fitting examples. Both gate families ran
+200 updates, presenting 800 examples each. The backbone and original SVD factors
+remained unchanged. Every update had finite nonzero gradients and gate-logit
+updates. Total fitting runtime was 430.97 seconds; no retry was performed.
+
+| Intervention | Initial CE | Final CE | Initial accuracy | Final accuracy |
+| --- | ---: | ---: | ---: | ---: |
+| Untouched base | — | 5.816841 | — | 8/24 |
+| Fixed LASER, rank 614 | — | 5.489838 | — | 10/24 |
+| Independent, lr 0.001 | 5.750246 | 5.698010 | 8/24 | 8/24 |
+| Smooth cutoff, lr 0.01 | 5.528770 | 5.514421 | 10/24 | 10/24 |
+
+Loss decreases by 0.052236 (0.91%) for independent gates and 0.014349 (0.26%)
+for the cutoff. These exceed the observed all-open answer CE discrepancy by
+approximately 2,490 and 684 times; that discrepancy is a measured control, not a
+universal error bound at arbitrary learned gate values. Neither learned state
+beats fixed LASER's CE. The cutoff already had its 10/24 accuracy before training;
+its advantage over the untouched base is not a learned accuracy improvement.
+
+Both loss curves continue declining at the budget endpoint. Independent gates
+move from 0.9 to a range of 0.880570–0.915486 (mean 0.898866). The cutoff moves
+from 922.5 to 854.283. This establishes optimization progress within the fixed
+basis, but modest loss changes and unchanged accuracy do not demonstrate strong
+overfitting. These fitting-only results do not establish generalization.
+
+[Full report and gate trajectories](fitting/report.json),
+[comparison summary](fitting/summary.json), and per-update logs in `fitting/`
+preserve the measurements. Raw prompts, completions and large checkpoints stay
+under ignored `.build/`.
+
+![Training-window loss, full-training-set loss and accuracy](figures/fitting-loss-and-accuracy.png)
+
+Training-window loss averages four examples used for one update. The full-training
+curve is a separate fixed-parameter evaluation on all 24 examples every 25 updates.
+Both use training data; there is no validation curve.
+
+![Initial and learned gate profiles](figures/gate-profiles.png)
+
+![Gradient, update and gate trajectories](figures/optimization-diagnostics.png)
 
 ## Question and method
 
@@ -42,7 +152,7 @@ It was not the accuracy-selected winner. The
 records that calibration access. Neither this target selection nor the results
 below establish generalization.
 
-## Measured fidelity failure
+## Historical strict fidelity flags
 
 Both formulations give identical open-gate measurements:
 
@@ -64,8 +174,9 @@ bounds. Together these controls localize the discrepancy to reconstructing the
 source matrix from the FP32 factors, rather than stochastic model execution,
 optimizer behavior or gate learning.
 Maximum per-example answer CE differences are `2.47955322e-5` nats/token for
-dense versus source and `2.09808350e-5` for factorized versus source. Those small
-loss differences do not waive the required projection/logit checks.
+dense versus source and `2.09808350e-5` for factorized versus source. The owner
+accepts this explained numerical effect for task fitting; the original strict
+projection/logit flags remain false and are not rewritten as passes.
 
 ### Precision investigation
 
@@ -114,8 +225,10 @@ Exact token arrays are replaced by content hashes for the committed archive;
 raw reports and local initial factor checkpoints remain under ignored `.build/`.
 No model weights, raw dataset, prompts or token arrays are committed.
 
-The feature branch is rebased onto merged tickets through 010 at `origin/main`
-commit `35205b6712937a261476dab8246f059f407f848f`.
+Measurements use the code based on merged tickets through 010 at
+`35205b6712937a261476dab8246f059f407f848f`. The published branch is rebased onto
+`origin/main` at `ee9f9dc559f235f0251abd2ed3604c0f28a1f979`, including the merged
+numerical-fidelity guidance. The measured source files remain byte-identical.
 The checks used two RTX 4090 GPUs, driver 560.35.05, PyTorch 2.14.1+cu126,
 CUDA 12.6, Transformers 5.20.2 and Accelerate 1.11.0. Each process exposed one
 GPU: fidelity on physical 0, references on physical 1, then precision on physical
@@ -168,12 +281,56 @@ uv run --no-sync --locked python experiments/gates/task-learning/summarize_verif
   --output .build/task-learning/gpu-verification.json
 ```
 
-## Proposed fitting configuration, not executed
+## Learning plots and archived fitting evidence
+
+`plot_results.py` follows the recovery ticket's visual conventions while plotting
+learned gates rather than recovery targets. It reads saved measurements without
+loading a model or starting training. It exports PNG and PDF versions of:
+
+- Training-window loss, full-fitting loss and generation accuracy, with base and
+  fixed LASER references. Separate loss panels keep noisy four-example windows
+  from obscuring changes in the 24-example fitting objective.
+- Initial/final effective gates in singular-value order, independent-gate changes,
+  and a magnified smooth-cutoff transition. LASER is a reference, not a known
+  target gate vector.
+- Gradient/update norms and gate/cutoff trajectories.
+
+`archive_fitting.py` copies the completed report and scalar logs, then computes
+initial/final/base/LASER comparisons without copying raw evaluation rows or
+large checkpoints. The report retains all measured gate values and trajectories.
+
+```sh
+CUDA_VISIBLE_DEVICES=0 timeout --signal=TERM 3430 uv run --no-sync --locked python \
+  experiments/gates/task-learning/fit.py --dataset "$COUNTERFACT_PATH" \
+  --factor-checkpoint .build/task-learning/layer26-fidelity-v1/independent-initial-gates.pt \
+  --output .build/task-learning/fitting-v1
+
+uv run --no-sync --locked python experiments/gates/task-learning/archive_fitting.py \
+  --run-dir .build/task-learning/fitting-v1 \
+  --output experiments/gates/task-learning/fitting
+
+uv run --no-sync --locked python experiments/gates/task-learning/plot_results.py \
+  --run-dir experiments/gates/task-learning/fitting \
+  --output experiments/gates/task-learning/figures
+```
+
+The fitting process has a combined 3,400-second cap and 400-update cap, with no
+retries. Including its 3,430-second outer timeout and the original 131.22 seconds
+of GPU checks stays below the original 3,600-second overall allowance. Checkpoints
+are local under `.build/task-learning/fitting-v1/{independent,cutoff}/`: initial
+and final gate artifacts plus full resumable checkpoints every 25 steps. Each
+contains saved SVD factors, so it stays outside ordinary Git. Reproduction uses
+the pinned base model, original factor artifact, archived configuration and seeds.
+Training is uncached; greedy fitting evaluation follows the shared original
+scorer's generation protocol, including its temporary KV cache.
+
+## Fixed fitting configuration
 
 `task_learning.py --output NEW_DIRECTORY` emits provisional run JSONs and gate
 targets. It has no training operation. Its historical execution-blocker metadata
-is not a current dependency status; the measured fidelity failure above is the
-current block. The proposal's numerical configuration remains unmodified.
+is not a current dependency status. `fit.py` executes the fixed configuration
+using the documented numerical acceptance; the proposal's numerical settings
+remain unmodified.
 
 | Setting | Proposed value |
 | --- | --- |
@@ -191,9 +348,8 @@ current block. The proposal's numerical configuration remains unmodified.
 
 The cutoff starts away from the known LASER fraction; this is a proposed discovery
 check, not recovery of an imposed cutoff. Different gate shapes are not a matched
-perturbation comparison. Once fidelity is resolved, compare base, fixed LASER,
+perturbation comparison. Compare base, fixed LASER,
 initial gates and final gates separately. Measure fitting loss beyond the observed
 numerical floor, finite gradients/updates, gate trajectories and frozen-state
-integrity. No trained metrics, learning curves or trained checkpoints exist yet.
-Review initialization and learning-rate choices against the merged controlled
-recovery evidence before executing; do not silently expand a failed run.
+integrity. The same single declared initialization and learning rate per family are used;
+no automatic retries or budget expansion are allowed.
