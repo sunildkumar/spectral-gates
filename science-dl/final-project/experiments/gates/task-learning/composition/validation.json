@@ -1,19 +1,8 @@
 {
   "date": "2026-10-27",
   "base_commit": "820ecf31ca3f433ba3b0ce9fbc7645653e9d0056",
-  "cpu_tests": {
-    "passed": 287,
-    "subtests_passed": 11,
-    "seconds": 47.8,
-    "command": "CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 uv run --locked --no-sync pytest -q",
-    "log_sha256": "92ec954d81367d4b42d13b51d5656ef93e9d61a6167db44978920610d14aae9d"
-  },
-  "configured_static_checks": {
-    "passed": true,
-    "files": 72,
-    "evidence": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket014/validation/static-checks.json",
-    "sha256": "e6c235e15fd526ace6ea0d9401fdfe203d1219c1d02da359218745b6216a9f67"
-  },
+  "cpu_tests": {"passed": 287, "subtests_passed": 11, "seconds": 47.8, "command": "CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 uv run --locked --no-sync pytest -q", "log_sha256": "92ec954d81367d4b42d13b51d5656ef93e9d61a6167db44978920610d14aae9d"},
+  "configured_static_checks": {"passed": true, "files": 72, "evidence": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket014/validation/static-checks.json", "sha256": "e6c235e15fd526ace6ea0d9401fdfe203d1219c1d02da359218745b6216a9f67"},
   "additional_unscoped_lint": {
     "exit_code": 1,
     "errors": 176,

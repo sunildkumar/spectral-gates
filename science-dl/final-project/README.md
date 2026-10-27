@@ -53,15 +53,11 @@ tickets. Validation belongs to the historical matrix-selection pool; final
 test evaluation remains deferred.
 
 Ticket 014's [composition without retraining](experiments/gates/task-learning/composition/README.md)
-is complete and awaiting PR review. The independent pair reaches 819/2631
-(31.13%) validation accuracy, versus 729 for its better single intervention;
-the cutoff pair reaches 553/2631 (21.02%), versus 523. Both improve answer CE.
-The original LASER accuracy winner, layer27 `up_proj` retaining 80% of singular
-components, remains ahead of the cutoff pair at 571 correct. Full-partition
-reload and single-target removal/restoration checks pass; exact combined
-artifacts are retained for [015: joint two-matrix learning](tickets/015-joint-two-matrix-gate-learning.md).
-Ticket 015 remains unexecuted pending review. Both formulations are retained.
-The pilot originally planned as 012 is superseded by 011's full-data extensions.
+is complete and awaiting PR review: both pairs improve validation CE and accuracy
+over their singles, reaching 31.13% for independent gates and 21.02% for cutoffs.
+Verified combined artifacts are retained for
+[015: joint two-matrix learning](tickets/015-joint-two-matrix-gate-learning.md),
+which remains unexecuted pending review. The pilot planned as 012 is superseded by 011.
 
 [CounterFact fitting/validation data and answer-only batches](experiments/gates/README.md)
 provide the ticket-007 shared manifest and interfaces for 008–012.

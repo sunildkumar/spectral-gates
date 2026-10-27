@@ -1,0 +1,47 @@
+{
+  "source_commit": "4a154d4677e6ee3015866f63748fc1f3658576a4",
+  "method": "Whitespace-only JSON compaction: numeric vectors remain one array per line; flat scalar objects up to 300 characters occupy one line. No measurement, identifier, ordering, precision or flag changed.",
+  "canonical_digest_method": "SHA256 of json.dumps(parsed, sort_keys=True, separators=(\",\", \":\"), allow_nan=False).encode(\"utf-8\"), without a trailing newline.",
+  "files": [
+    {
+      "file": "independent.json",
+      "original_sha256": "a0927914684afdaac69d4309bc5d1f53db785ad4e15ac6c739940a6c4b772ac0",
+      "formatted_sha256": "c981578b63a661d03c05c57e045b34023e691d6ff15a99767317ae2fe9bf545c",
+      "canonical_parsed_sha256": "ca3ba12770e5026f7a48e82b8e78b90279114c6b9076081ef98ace0e30c442c1",
+      "parsed_equal": true,
+      "original_lines": 1309,
+      "formatted_lines": 852
+    },
+    {
+      "file": "cutoff.json",
+      "original_sha256": "caa6057fc51c7f655b0c64e9dcbc046d741243be55f5c1150f7890c8602f2790",
+      "formatted_sha256": "8d9603e4ecac5feed8cc54a5606756020e4986259a41fe6cc43de361262aface",
+      "canonical_parsed_sha256": "b46cb30019085864b7426699a3a4153d72c83c6526c85d3aac4379487309448c",
+      "parsed_equal": true,
+      "original_lines": 1329,
+      "formatted_lines": 852
+    },
+    {
+      "file": "comparison.json",
+      "original_sha256": "4d74cf8a0a5f722a1285332bdee76ce3293c727e7b983badfa56fc337bd2671c",
+      "formatted_sha256": "f4922ab14191d3ec67ba1bf506ca5d3391fa05caeacf8f30be99fee6ee83b185",
+      "canonical_parsed_sha256": "19979a19a40fd036aeced2cdaf7746541d2c7f60ead179f8d200796717b927e2",
+      "parsed_equal": true,
+      "original_lines": 230,
+      "formatted_lines": 86
+    },
+    {
+      "file": "validation.json",
+      "original_sha256": "e8a4da821ddbd92a617a2bf12ce070304951db40628b0dafbba5ebd8f0807888",
+      "formatted_sha256": "6359426ad840f80c3c41dbb5bcb0a9e6febf2839ef74a5bf53e0c37fb3731518",
+      "canonical_parsed_sha256": "c699ad09910b8b49dc71788adbfed320d9906bf44a5c5cb10ee723e31aa59316",
+      "parsed_equal": true,
+      "original_lines": 144,
+      "formatted_lines": 133
+    }
+  ],
+  "original_lines": 3012,
+  "formatted_lines": 1923,
+  "lines_removed": 1089,
+  "raw_and_executed_source_hashes": "Unchanged. artifacts.json updates only archive byte hashes and links this record; original raw hashes and canonical digests retain their original meaning."
+}

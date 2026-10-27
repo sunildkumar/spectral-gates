@@ -10,28 +10,28 @@
     "partition": "fitting",
     "answer_tokens": 10662
   },
-  "model": {
-    "name": "Qwen/Qwen3-0.6B-Base",
-    "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
-  },
+  "model": {"name": "Qwen/Qwen3-0.6B-Base", "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"},
   "optimization_steps": 0,
   "test_evaluated": false,
   "evaluation_list": {
-    "combined": ["fitting", "validation"],
-    "combined_reload": ["fitting", "validation"],
-    "layer26_single": ["fitting", "validation"],
+    "combined": [
+      "fitting",
+      "validation"
+    ],
+    "combined_reload": [
+      "fitting",
+      "validation"
+    ],
+    "layer26_single": [
+      "fitting",
+      "validation"
+    ],
     "diagnostics": "24 saved fitting examples; removal and source/dense/open-factor controls",
     "reuse": "compatible ticket013 base, layer27 single and layer27 up_proj 80% LASER"
   },
   "checkpoint_lineage": [
-    {
-      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket013/upstream-ticket011/layer26-cutoff-best-fitting.pt",
-      "sha256": "dc08c41fd5fbaedc95a9d994b8357f8f7a92368f7341a9ac2155f2a68d195ff1"
-    },
-    {
-      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket013/cutoff-v1/best-fitting-gates.pt",
-      "sha256": "f1ebdbfed933ff5a047f59feedfda002ad80e46817cf7d2fcc268bbc51ed0f9a"
-    }
+    {"path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket013/upstream-ticket011/layer26-cutoff-best-fitting.pt", "sha256": "dc08c41fd5fbaedc95a9d994b8357f8f7a92368f7341a9ac2155f2a68d195ff1"},
+    {"path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket013/cutoff-v1/best-fitting-gates.pt", "sha256": "f1ebdbfed933ff5a047f59feedfda002ad80e46817cf7d2fcc268bbc51ed0f9a"}
   ],
   "artifact_index_sha256": "dc37558d68ffc8608bed89c8e33d8336f8a08d3895c3070c3d6264cd29564a7d",
   "source_sha256": {
@@ -84,11 +84,7 @@
           "token_mean_answer_loss": 5.90301373777131
         },
         "metadata": {
-          "model": {
-            "name": "Qwen/Qwen3-0.6B-Base",
-            "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
-            "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
-          },
+          "model": {"name": "Qwen/Qwen3-0.6B-Base", "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd", "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"},
           "intervention": {
             "kind": "learned",
             "checkpoint": null,
@@ -99,19 +95,15 @@
               "tokenizer": "Qwen/Qwen3-0.6B-Base",
               "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
               "dtype": "float32",
-              "module_paths": ["model.layers.26.mlp.down_proj", "model.layers.27.mlp.up_proj"],
+              "module_paths": [
+                "model.layers.26.mlp.down_proj",
+                "model.layers.27.mlp.up_proj"
+              ],
               "targets": [
                 {
                   "module_path": "model.layers.26.mlp.down_proj",
                   "shape": [1024, 3072],
-                  "target": {
-                    "layer": 26,
-                    "projection": "down_proj",
-                    "formulation": "cutoff",
-                    "initial_gates": null,
-                    "initial_cutoff": 922.5,
-                    "temperature": 32
-                  },
+                  "target": {"layer": 26, "projection": "down_proj", "formulation": "cutoff", "initial_gates": null, "initial_cutoff": 922.5, "temperature": 32},
                   "formulation": "cutoff",
                   "trainable_gate_parameters": 1,
                   "provenance": {
@@ -123,25 +115,13 @@
                     "spectrum_scale": 1.0,
                     "source_weight_sha256": "27012c1c5efde536016621844a6a33265d8749f3637321c26dd03597f05f841f",
                     "source_bias_sha256": null,
-                    "factor_sha256": {
-                      "U": "46c677e8af4bb803d59dd32716d9f1db3138a213fda4fcfc18c488cdadf09366",
-                      "s": "5ee8b035c2fd54435eb93510bffe66f79365ae9689e5e0c0fcd0a184e13c32a9",
-                      "Vh": "55217df0e3739fc585575a699108da20baead3838559fa1251a7e23e74b29eb5",
-                      "bias": null
-                    }
+                    "factor_sha256": {"U": "46c677e8af4bb803d59dd32716d9f1db3138a213fda4fcfc18c488cdadf09366", "s": "5ee8b035c2fd54435eb93510bffe66f79365ae9689e5e0c0fcd0a184e13c32a9", "Vh": "55217df0e3739fc585575a699108da20baead3838559fa1251a7e23e74b29eb5", "bias": null}
                   }
                 },
                 {
                   "module_path": "model.layers.27.mlp.up_proj",
                   "shape": [3072, 1024],
-                  "target": {
-                    "layer": 27,
-                    "projection": "up_proj",
-                    "formulation": "cutoff",
-                    "initial_gates": null,
-                    "initial_cutoff": 922.5,
-                    "temperature": 32
-                  },
+                  "target": {"layer": 27, "projection": "up_proj", "formulation": "cutoff", "initial_gates": null, "initial_cutoff": 922.5, "temperature": 32},
                   "formulation": "cutoff",
                   "trainable_gate_parameters": 1,
                   "provenance": {
@@ -153,42 +133,16 @@
                     "spectrum_scale": 1.0,
                     "source_weight_sha256": "121f2ec939ea4da9b6d9b11a21251e209bb7b674ce0d2a67467278abd1368a67",
                     "source_bias_sha256": null,
-                    "factor_sha256": {
-                      "U": "1dab58dffe4c086d1dea8a8cc81ccfd673de896543048c2e25e30107a249ed84",
-                      "s": "6e08a09feb8f5cdf046f46966cab266cdf8306ce710628721de966802313c927",
-                      "Vh": "570b971f333bbc8b680ecd468631ec15f7172ea50e00ae3b298df695c3194163",
-                      "bias": null
-                    }
+                    "factor_sha256": {"U": "1dab58dffe4c086d1dea8a8cc81ccfd673de896543048c2e25e30107a249ed84", "s": "6e08a09feb8f5cdf046f46966cab266cdf8306ce710628721de966802313c927", "Vh": "570b971f333bbc8b680ecd468631ec15f7172ea50e00ae3b298df695c3194163", "bias": null}
                   }
                 }
               ],
               "trainable_gate_parameters": 2
             },
-            "gate_state_sha256": {
-              "model.layers.26.mlp.down_proj.gate_logits": "c9e7058c85537563d02b42a422cf158d0abe9270e2d025a784df8829eaf13b64",
-              "model.layers.27.mlp.up_proj.gate_logits": "cfb5a23094cdee7c987e4bc7a59089ba24cff0cca1399693c1bd5675dff8c6fc"
-            },
+            "gate_state_sha256": {"model.layers.26.mlp.down_proj.gate_logits": "c9e7058c85537563d02b42a422cf158d0abe9270e2d025a784df8829eaf13b64", "model.layers.27.mlp.up_proj.gate_logits": "cfb5a23094cdee7c987e4bc7a59089ba24cff0cca1399693c1bd5675dff8c6fc"},
             "gate_summaries": {
-              "model.layers.26.mlp.down_proj": {
-                "formulation": "cutoff",
-                "components": 1024,
-                "minimum": 1.1875068395283961e-07,
-                "maximum": 0.9999998807907104,
-                "mean": 0.5011917352676392,
-                "sum": 513.2203369140625,
-                "cutoff": 513.7203369140625,
-                "temperature": 32.0
-              },
-              "model.layers.27.mlp.up_proj": {
-                "formulation": "cutoff",
-                "components": 1024,
-                "minimum": 0.4334193170070648,
-                "maximum": 1.0,
-                "mean": 0.9735961556434631,
-                "sum": 996.9624633789062,
-                "cutoff": 1015.4267578125,
-                "temperature": 32.0
-              }
+              "model.layers.26.mlp.down_proj": {"formulation": "cutoff", "components": 1024, "minimum": 1.1875068395283961e-07, "maximum": 0.9999998807907104, "mean": 0.5011917352676392, "sum": 513.2203369140625, "cutoff": 513.7203369140625, "temperature": 32.0},
+              "model.layers.27.mlp.up_proj": {"formulation": "cutoff", "components": 1024, "minimum": 0.4334193170070648, "maximum": 1.0, "mean": 0.9735961556434631, "sum": 996.9624633789062, "cutoff": 1015.4267578125, "temperature": 32.0}
             }
           },
           "dataset_sha256": "d017056125178a13728594e66a801357a8db9ed7973a7425554bb4271de9fc6f",
@@ -212,35 +166,10 @@
           },
           "evaluator_sha256": "87ddcd20996e0eef4d91c73a72bf943a49d4a76acc6f01174b101a599cc618ac",
           "evaluation_entry_sha256": "a0874618dd486c8fac14fac2b8990415781459ce284c6377e6078920ced0cc71",
-          "tokenization": {
-            "model": "Qwen/Qwen3-0.6B-Base",
-            "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
-            "max_length": 2048,
-            "pad_id": 151643,
-            "padding_side": "right",
-            "add_special_tokens": false,
-            "truncation": "reject",
-            "boundary": "shared answer_tokens"
-          },
+          "tokenization": {"model": "Qwen/Qwen3-0.6B-Base", "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd", "max_length": 2048, "pad_id": 151643, "padding_side": "right", "add_special_tokens": false, "truncation": "reject", "boundary": "shared answer_tokens"},
           "batch_size": 16,
-          "numerics": {
-            "dtype": "float32",
-            "attention": "eager",
-            "tf32_matmul": false,
-            "tf32_cudnn": false,
-            "deterministic_algorithms": true,
-            "device": "cuda:0",
-            "cuda_visible_devices": "1"
-          },
-          "software": {
-            "torch": "2.14.1+cu126",
-            "transformers": "5.20.2",
-            "tokenizers": "0.23.3",
-            "huggingface-hub": "2.3.0",
-            "numpy": "2.5.4",
-            "python": "3.13.1",
-            "cuda_runtime": "12.6"
-          },
+          "numerics": {"dtype": "float32", "attention": "eager", "tf32_matmul": false, "tf32_cudnn": false, "deterministic_algorithms": true, "device": "cuda:0", "cuda_visible_devices": "1"},
+          "software": {"torch": "2.14.1+cu126", "transformers": "5.20.2", "tokenizers": "0.23.3", "huggingface-hub": "2.3.0", "numpy": "2.5.4", "python": "3.13.1", "cuda_runtime": "12.6"},
           "test_evaluated": false
         },
         "correct": 2441,
@@ -263,11 +192,7 @@
           "token_mean_answer_loss": 6.118778740634408
         },
         "metadata": {
-          "model": {
-            "name": "Qwen/Qwen3-0.6B-Base",
-            "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
-            "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
-          },
+          "model": {"name": "Qwen/Qwen3-0.6B-Base", "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd", "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"},
           "intervention": {
             "kind": "learned",
             "checkpoint": null,
@@ -278,19 +203,15 @@
               "tokenizer": "Qwen/Qwen3-0.6B-Base",
               "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
               "dtype": "float32",
-              "module_paths": ["model.layers.26.mlp.down_proj", "model.layers.27.mlp.up_proj"],
+              "module_paths": [
+                "model.layers.26.mlp.down_proj",
+                "model.layers.27.mlp.up_proj"
+              ],
               "targets": [
                 {
                   "module_path": "model.layers.26.mlp.down_proj",
                   "shape": [1024, 3072],
-                  "target": {
-                    "layer": 26,
-                    "projection": "down_proj",
-                    "formulation": "cutoff",
-                    "initial_gates": null,
-                    "initial_cutoff": 922.5,
-                    "temperature": 32
-                  },
+                  "target": {"layer": 26, "projection": "down_proj", "formulation": "cutoff", "initial_gates": null, "initial_cutoff": 922.5, "temperature": 32},
                   "formulation": "cutoff",
                   "trainable_gate_parameters": 1,
                   "provenance": {
@@ -302,25 +223,13 @@
                     "spectrum_scale": 1.0,
                     "source_weight_sha256": "27012c1c5efde536016621844a6a33265d8749f3637321c26dd03597f05f841f",
                     "source_bias_sha256": null,
-                    "factor_sha256": {
-                      "U": "46c677e8af4bb803d59dd32716d9f1db3138a213fda4fcfc18c488cdadf09366",
-                      "s": "5ee8b035c2fd54435eb93510bffe66f79365ae9689e5e0c0fcd0a184e13c32a9",
-                      "Vh": "55217df0e3739fc585575a699108da20baead3838559fa1251a7e23e74b29eb5",
-                      "bias": null
-                    }
+                    "factor_sha256": {"U": "46c677e8af4bb803d59dd32716d9f1db3138a213fda4fcfc18c488cdadf09366", "s": "5ee8b035c2fd54435eb93510bffe66f79365ae9689e5e0c0fcd0a184e13c32a9", "Vh": "55217df0e3739fc585575a699108da20baead3838559fa1251a7e23e74b29eb5", "bias": null}
                   }
                 },
                 {
                   "module_path": "model.layers.27.mlp.up_proj",
                   "shape": [3072, 1024],
-                  "target": {
-                    "layer": 27,
-                    "projection": "up_proj",
-                    "formulation": "cutoff",
-                    "initial_gates": null,
-                    "initial_cutoff": 922.5,
-                    "temperature": 32
-                  },
+                  "target": {"layer": 27, "projection": "up_proj", "formulation": "cutoff", "initial_gates": null, "initial_cutoff": 922.5, "temperature": 32},
                   "formulation": "cutoff",
                   "trainable_gate_parameters": 1,
                   "provenance": {
@@ -332,42 +241,16 @@
                     "spectrum_scale": 1.0,
                     "source_weight_sha256": "121f2ec939ea4da9b6d9b11a21251e209bb7b674ce0d2a67467278abd1368a67",
                     "source_bias_sha256": null,
-                    "factor_sha256": {
-                      "U": "1dab58dffe4c086d1dea8a8cc81ccfd673de896543048c2e25e30107a249ed84",
-                      "s": "6e08a09feb8f5cdf046f46966cab266cdf8306ce710628721de966802313c927",
-                      "Vh": "570b971f333bbc8b680ecd468631ec15f7172ea50e00ae3b298df695c3194163",
-                      "bias": null
-                    }
+                    "factor_sha256": {"U": "1dab58dffe4c086d1dea8a8cc81ccfd673de896543048c2e25e30107a249ed84", "s": "6e08a09feb8f5cdf046f46966cab266cdf8306ce710628721de966802313c927", "Vh": "570b971f333bbc8b680ecd468631ec15f7172ea50e00ae3b298df695c3194163", "bias": null}
                   }
                 }
               ],
               "trainable_gate_parameters": 2
             },
-            "gate_state_sha256": {
-              "model.layers.26.mlp.down_proj.gate_logits": "c9e7058c85537563d02b42a422cf158d0abe9270e2d025a784df8829eaf13b64",
-              "model.layers.27.mlp.up_proj.gate_logits": "cfb5a23094cdee7c987e4bc7a59089ba24cff0cca1399693c1bd5675dff8c6fc"
-            },
+            "gate_state_sha256": {"model.layers.26.mlp.down_proj.gate_logits": "c9e7058c85537563d02b42a422cf158d0abe9270e2d025a784df8829eaf13b64", "model.layers.27.mlp.up_proj.gate_logits": "cfb5a23094cdee7c987e4bc7a59089ba24cff0cca1399693c1bd5675dff8c6fc"},
             "gate_summaries": {
-              "model.layers.26.mlp.down_proj": {
-                "formulation": "cutoff",
-                "components": 1024,
-                "minimum": 1.1875068395283961e-07,
-                "maximum": 0.9999998807907104,
-                "mean": 0.5011917352676392,
-                "sum": 513.2203369140625,
-                "cutoff": 513.7203369140625,
-                "temperature": 32.0
-              },
-              "model.layers.27.mlp.up_proj": {
-                "formulation": "cutoff",
-                "components": 1024,
-                "minimum": 0.4334193170070648,
-                "maximum": 1.0,
-                "mean": 0.9735961556434631,
-                "sum": 996.9624633789062,
-                "cutoff": 1015.4267578125,
-                "temperature": 32.0
-              }
+              "model.layers.26.mlp.down_proj": {"formulation": "cutoff", "components": 1024, "minimum": 1.1875068395283961e-07, "maximum": 0.9999998807907104, "mean": 0.5011917352676392, "sum": 513.2203369140625, "cutoff": 513.7203369140625, "temperature": 32.0},
+              "model.layers.27.mlp.up_proj": {"formulation": "cutoff", "components": 1024, "minimum": 0.4334193170070648, "maximum": 1.0, "mean": 0.9735961556434631, "sum": 996.9624633789062, "cutoff": 1015.4267578125, "temperature": 32.0}
             }
           },
           "dataset_sha256": "d017056125178a13728594e66a801357a8db9ed7973a7425554bb4271de9fc6f",
@@ -391,35 +274,10 @@
           },
           "evaluator_sha256": "87ddcd20996e0eef4d91c73a72bf943a49d4a76acc6f01174b101a599cc618ac",
           "evaluation_entry_sha256": "a0874618dd486c8fac14fac2b8990415781459ce284c6377e6078920ced0cc71",
-          "tokenization": {
-            "model": "Qwen/Qwen3-0.6B-Base",
-            "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
-            "max_length": 2048,
-            "pad_id": 151643,
-            "padding_side": "right",
-            "add_special_tokens": false,
-            "truncation": "reject",
-            "boundary": "shared answer_tokens"
-          },
+          "tokenization": {"model": "Qwen/Qwen3-0.6B-Base", "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd", "max_length": 2048, "pad_id": 151643, "padding_side": "right", "add_special_tokens": false, "truncation": "reject", "boundary": "shared answer_tokens"},
           "batch_size": 16,
-          "numerics": {
-            "dtype": "float32",
-            "attention": "eager",
-            "tf32_matmul": false,
-            "tf32_cudnn": false,
-            "deterministic_algorithms": true,
-            "device": "cuda:0",
-            "cuda_visible_devices": "1"
-          },
-          "software": {
-            "torch": "2.14.1+cu126",
-            "transformers": "5.20.2",
-            "tokenizers": "0.23.3",
-            "huggingface-hub": "2.3.0",
-            "numpy": "2.5.4",
-            "python": "3.13.1",
-            "cuda_runtime": "12.6"
-          },
+          "numerics": {"dtype": "float32", "attention": "eager", "tf32_matmul": false, "tf32_cudnn": false, "deterministic_algorithms": true, "device": "cuda:0", "cuda_visible_devices": "1"},
+          "software": {"torch": "2.14.1+cu126", "transformers": "5.20.2", "tokenizers": "0.23.3", "huggingface-hub": "2.3.0", "numpy": "2.5.4", "python": "3.13.1", "cuda_runtime": "12.6"},
           "test_evaluated": false
         },
         "correct": 553,
@@ -444,11 +302,7 @@
           "token_mean_answer_loss": 5.90301373777131
         },
         "metadata": {
-          "model": {
-            "name": "Qwen/Qwen3-0.6B-Base",
-            "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
-            "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
-          },
+          "model": {"name": "Qwen/Qwen3-0.6B-Base", "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd", "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"},
           "intervention": {
             "kind": "learned",
             "checkpoint": null,
@@ -459,19 +313,15 @@
               "tokenizer": "Qwen/Qwen3-0.6B-Base",
               "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
               "dtype": "float32",
-              "module_paths": ["model.layers.26.mlp.down_proj", "model.layers.27.mlp.up_proj"],
+              "module_paths": [
+                "model.layers.26.mlp.down_proj",
+                "model.layers.27.mlp.up_proj"
+              ],
               "targets": [
                 {
                   "module_path": "model.layers.26.mlp.down_proj",
                   "shape": [1024, 3072],
-                  "target": {
-                    "layer": 26,
-                    "projection": "down_proj",
-                    "formulation": "cutoff",
-                    "initial_gates": null,
-                    "initial_cutoff": 922.5,
-                    "temperature": 32
-                  },
+                  "target": {"layer": 26, "projection": "down_proj", "formulation": "cutoff", "initial_gates": null, "initial_cutoff": 922.5, "temperature": 32},
                   "formulation": "cutoff",
                   "trainable_gate_parameters": 1,
                   "provenance": {
@@ -483,25 +333,13 @@
                     "spectrum_scale": 1.0,
                     "source_weight_sha256": "27012c1c5efde536016621844a6a33265d8749f3637321c26dd03597f05f841f",
                     "source_bias_sha256": null,
-                    "factor_sha256": {
-                      "U": "46c677e8af4bb803d59dd32716d9f1db3138a213fda4fcfc18c488cdadf09366",
-                      "s": "5ee8b035c2fd54435eb93510bffe66f79365ae9689e5e0c0fcd0a184e13c32a9",
-                      "Vh": "55217df0e3739fc585575a699108da20baead3838559fa1251a7e23e74b29eb5",
-                      "bias": null
-                    }
+                    "factor_sha256": {"U": "46c677e8af4bb803d59dd32716d9f1db3138a213fda4fcfc18c488cdadf09366", "s": "5ee8b035c2fd54435eb93510bffe66f79365ae9689e5e0c0fcd0a184e13c32a9", "Vh": "55217df0e3739fc585575a699108da20baead3838559fa1251a7e23e74b29eb5", "bias": null}
                   }
                 },
                 {
                   "module_path": "model.layers.27.mlp.up_proj",
                   "shape": [3072, 1024],
-                  "target": {
-                    "layer": 27,
-                    "projection": "up_proj",
-                    "formulation": "cutoff",
-                    "initial_gates": null,
-                    "initial_cutoff": 922.5,
-                    "temperature": 32
-                  },
+                  "target": {"layer": 27, "projection": "up_proj", "formulation": "cutoff", "initial_gates": null, "initial_cutoff": 922.5, "temperature": 32},
                   "formulation": "cutoff",
                   "trainable_gate_parameters": 1,
                   "provenance": {
@@ -513,42 +351,16 @@
                     "spectrum_scale": 1.0,
                     "source_weight_sha256": "121f2ec939ea4da9b6d9b11a21251e209bb7b674ce0d2a67467278abd1368a67",
                     "source_bias_sha256": null,
-                    "factor_sha256": {
-                      "U": "1dab58dffe4c086d1dea8a8cc81ccfd673de896543048c2e25e30107a249ed84",
-                      "s": "6e08a09feb8f5cdf046f46966cab266cdf8306ce710628721de966802313c927",
-                      "Vh": "570b971f333bbc8b680ecd468631ec15f7172ea50e00ae3b298df695c3194163",
-                      "bias": null
-                    }
+                    "factor_sha256": {"U": "1dab58dffe4c086d1dea8a8cc81ccfd673de896543048c2e25e30107a249ed84", "s": "6e08a09feb8f5cdf046f46966cab266cdf8306ce710628721de966802313c927", "Vh": "570b971f333bbc8b680ecd468631ec15f7172ea50e00ae3b298df695c3194163", "bias": null}
                   }
                 }
               ],
               "trainable_gate_parameters": 2
             },
-            "gate_state_sha256": {
-              "model.layers.26.mlp.down_proj.gate_logits": "c9e7058c85537563d02b42a422cf158d0abe9270e2d025a784df8829eaf13b64",
-              "model.layers.27.mlp.up_proj.gate_logits": "cfb5a23094cdee7c987e4bc7a59089ba24cff0cca1399693c1bd5675dff8c6fc"
-            },
+            "gate_state_sha256": {"model.layers.26.mlp.down_proj.gate_logits": "c9e7058c85537563d02b42a422cf158d0abe9270e2d025a784df8829eaf13b64", "model.layers.27.mlp.up_proj.gate_logits": "cfb5a23094cdee7c987e4bc7a59089ba24cff0cca1399693c1bd5675dff8c6fc"},
             "gate_summaries": {
-              "model.layers.26.mlp.down_proj": {
-                "formulation": "cutoff",
-                "components": 1024,
-                "minimum": 1.1875068395283961e-07,
-                "maximum": 0.9999998807907104,
-                "mean": 0.5011917352676392,
-                "sum": 513.2203369140625,
-                "cutoff": 513.7203369140625,
-                "temperature": 32.0
-              },
-              "model.layers.27.mlp.up_proj": {
-                "formulation": "cutoff",
-                "components": 1024,
-                "minimum": 0.4334193170070648,
-                "maximum": 1.0,
-                "mean": 0.9735961556434631,
-                "sum": 996.9624633789062,
-                "cutoff": 1015.4267578125,
-                "temperature": 32.0
-              }
+              "model.layers.26.mlp.down_proj": {"formulation": "cutoff", "components": 1024, "minimum": 1.1875068395283961e-07, "maximum": 0.9999998807907104, "mean": 0.5011917352676392, "sum": 513.2203369140625, "cutoff": 513.7203369140625, "temperature": 32.0},
+              "model.layers.27.mlp.up_proj": {"formulation": "cutoff", "components": 1024, "minimum": 0.4334193170070648, "maximum": 1.0, "mean": 0.9735961556434631, "sum": 996.9624633789062, "cutoff": 1015.4267578125, "temperature": 32.0}
             }
           },
           "dataset_sha256": "d017056125178a13728594e66a801357a8db9ed7973a7425554bb4271de9fc6f",
@@ -572,35 +384,10 @@
           },
           "evaluator_sha256": "87ddcd20996e0eef4d91c73a72bf943a49d4a76acc6f01174b101a599cc618ac",
           "evaluation_entry_sha256": "a0874618dd486c8fac14fac2b8990415781459ce284c6377e6078920ced0cc71",
-          "tokenization": {
-            "model": "Qwen/Qwen3-0.6B-Base",
-            "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
-            "max_length": 2048,
-            "pad_id": 151643,
-            "padding_side": "right",
-            "add_special_tokens": false,
-            "truncation": "reject",
-            "boundary": "shared answer_tokens"
-          },
+          "tokenization": {"model": "Qwen/Qwen3-0.6B-Base", "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd", "max_length": 2048, "pad_id": 151643, "padding_side": "right", "add_special_tokens": false, "truncation": "reject", "boundary": "shared answer_tokens"},
           "batch_size": 16,
-          "numerics": {
-            "dtype": "float32",
-            "attention": "eager",
-            "tf32_matmul": false,
-            "tf32_cudnn": false,
-            "deterministic_algorithms": true,
-            "device": "cuda:0",
-            "cuda_visible_devices": "1"
-          },
-          "software": {
-            "torch": "2.14.1+cu126",
-            "transformers": "5.20.2",
-            "tokenizers": "0.23.3",
-            "huggingface-hub": "2.3.0",
-            "numpy": "2.5.4",
-            "python": "3.13.1",
-            "cuda_runtime": "12.6"
-          },
+          "numerics": {"dtype": "float32", "attention": "eager", "tf32_matmul": false, "tf32_cudnn": false, "deterministic_algorithms": true, "device": "cuda:0", "cuda_visible_devices": "1"},
+          "software": {"torch": "2.14.1+cu126", "transformers": "5.20.2", "tokenizers": "0.23.3", "huggingface-hub": "2.3.0", "numpy": "2.5.4", "python": "3.13.1", "cuda_runtime": "12.6"},
           "test_evaluated": false
         },
         "correct": 2441,
@@ -623,11 +410,7 @@
           "token_mean_answer_loss": 6.118778740634408
         },
         "metadata": {
-          "model": {
-            "name": "Qwen/Qwen3-0.6B-Base",
-            "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
-            "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
-          },
+          "model": {"name": "Qwen/Qwen3-0.6B-Base", "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd", "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"},
           "intervention": {
             "kind": "learned",
             "checkpoint": null,
@@ -638,19 +421,15 @@
               "tokenizer": "Qwen/Qwen3-0.6B-Base",
               "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
               "dtype": "float32",
-              "module_paths": ["model.layers.26.mlp.down_proj", "model.layers.27.mlp.up_proj"],
+              "module_paths": [
+                "model.layers.26.mlp.down_proj",
+                "model.layers.27.mlp.up_proj"
+              ],
               "targets": [
                 {
                   "module_path": "model.layers.26.mlp.down_proj",
                   "shape": [1024, 3072],
-                  "target": {
-                    "layer": 26,
-                    "projection": "down_proj",
-                    "formulation": "cutoff",
-                    "initial_gates": null,
-                    "initial_cutoff": 922.5,
-                    "temperature": 32
-                  },
+                  "target": {"layer": 26, "projection": "down_proj", "formulation": "cutoff", "initial_gates": null, "initial_cutoff": 922.5, "temperature": 32},
                   "formulation": "cutoff",
                   "trainable_gate_parameters": 1,
                   "provenance": {
@@ -662,25 +441,13 @@
                     "spectrum_scale": 1.0,
                     "source_weight_sha256": "27012c1c5efde536016621844a6a33265d8749f3637321c26dd03597f05f841f",
                     "source_bias_sha256": null,
-                    "factor_sha256": {
-                      "U": "46c677e8af4bb803d59dd32716d9f1db3138a213fda4fcfc18c488cdadf09366",
-                      "s": "5ee8b035c2fd54435eb93510bffe66f79365ae9689e5e0c0fcd0a184e13c32a9",
-                      "Vh": "55217df0e3739fc585575a699108da20baead3838559fa1251a7e23e74b29eb5",
-                      "bias": null
-                    }
+                    "factor_sha256": {"U": "46c677e8af4bb803d59dd32716d9f1db3138a213fda4fcfc18c488cdadf09366", "s": "5ee8b035c2fd54435eb93510bffe66f79365ae9689e5e0c0fcd0a184e13c32a9", "Vh": "55217df0e3739fc585575a699108da20baead3838559fa1251a7e23e74b29eb5", "bias": null}
                   }
                 },
                 {
                   "module_path": "model.layers.27.mlp.up_proj",
                   "shape": [3072, 1024],
-                  "target": {
-                    "layer": 27,
-                    "projection": "up_proj",
-                    "formulation": "cutoff",
-                    "initial_gates": null,
-                    "initial_cutoff": 922.5,
-                    "temperature": 32
-                  },
+                  "target": {"layer": 27, "projection": "up_proj", "formulation": "cutoff", "initial_gates": null, "initial_cutoff": 922.5, "temperature": 32},
                   "formulation": "cutoff",
                   "trainable_gate_parameters": 1,
                   "provenance": {
@@ -692,42 +459,16 @@
                     "spectrum_scale": 1.0,
                     "source_weight_sha256": "121f2ec939ea4da9b6d9b11a21251e209bb7b674ce0d2a67467278abd1368a67",
                     "source_bias_sha256": null,
-                    "factor_sha256": {
-                      "U": "1dab58dffe4c086d1dea8a8cc81ccfd673de896543048c2e25e30107a249ed84",
-                      "s": "6e08a09feb8f5cdf046f46966cab266cdf8306ce710628721de966802313c927",
-                      "Vh": "570b971f333bbc8b680ecd468631ec15f7172ea50e00ae3b298df695c3194163",
-                      "bias": null
-                    }
+                    "factor_sha256": {"U": "1dab58dffe4c086d1dea8a8cc81ccfd673de896543048c2e25e30107a249ed84", "s": "6e08a09feb8f5cdf046f46966cab266cdf8306ce710628721de966802313c927", "Vh": "570b971f333bbc8b680ecd468631ec15f7172ea50e00ae3b298df695c3194163", "bias": null}
                   }
                 }
               ],
               "trainable_gate_parameters": 2
             },
-            "gate_state_sha256": {
-              "model.layers.26.mlp.down_proj.gate_logits": "c9e7058c85537563d02b42a422cf158d0abe9270e2d025a784df8829eaf13b64",
-              "model.layers.27.mlp.up_proj.gate_logits": "cfb5a23094cdee7c987e4bc7a59089ba24cff0cca1399693c1bd5675dff8c6fc"
-            },
+            "gate_state_sha256": {"model.layers.26.mlp.down_proj.gate_logits": "c9e7058c85537563d02b42a422cf158d0abe9270e2d025a784df8829eaf13b64", "model.layers.27.mlp.up_proj.gate_logits": "cfb5a23094cdee7c987e4bc7a59089ba24cff0cca1399693c1bd5675dff8c6fc"},
             "gate_summaries": {
-              "model.layers.26.mlp.down_proj": {
-                "formulation": "cutoff",
-                "components": 1024,
-                "minimum": 1.1875068395283961e-07,
-                "maximum": 0.9999998807907104,
-                "mean": 0.5011917352676392,
-                "sum": 513.2203369140625,
-                "cutoff": 513.7203369140625,
-                "temperature": 32.0
-              },
-              "model.layers.27.mlp.up_proj": {
-                "formulation": "cutoff",
-                "components": 1024,
-                "minimum": 0.4334193170070648,
-                "maximum": 1.0,
-                "mean": 0.9735961556434631,
-                "sum": 996.9624633789062,
-                "cutoff": 1015.4267578125,
-                "temperature": 32.0
-              }
+              "model.layers.26.mlp.down_proj": {"formulation": "cutoff", "components": 1024, "minimum": 1.1875068395283961e-07, "maximum": 0.9999998807907104, "mean": 0.5011917352676392, "sum": 513.2203369140625, "cutoff": 513.7203369140625, "temperature": 32.0},
+              "model.layers.27.mlp.up_proj": {"formulation": "cutoff", "components": 1024, "minimum": 0.4334193170070648, "maximum": 1.0, "mean": 0.9735961556434631, "sum": 996.9624633789062, "cutoff": 1015.4267578125, "temperature": 32.0}
             }
           },
           "dataset_sha256": "d017056125178a13728594e66a801357a8db9ed7973a7425554bb4271de9fc6f",
@@ -751,35 +492,10 @@
           },
           "evaluator_sha256": "87ddcd20996e0eef4d91c73a72bf943a49d4a76acc6f01174b101a599cc618ac",
           "evaluation_entry_sha256": "a0874618dd486c8fac14fac2b8990415781459ce284c6377e6078920ced0cc71",
-          "tokenization": {
-            "model": "Qwen/Qwen3-0.6B-Base",
-            "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
-            "max_length": 2048,
-            "pad_id": 151643,
-            "padding_side": "right",
-            "add_special_tokens": false,
-            "truncation": "reject",
-            "boundary": "shared answer_tokens"
-          },
+          "tokenization": {"model": "Qwen/Qwen3-0.6B-Base", "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd", "max_length": 2048, "pad_id": 151643, "padding_side": "right", "add_special_tokens": false, "truncation": "reject", "boundary": "shared answer_tokens"},
           "batch_size": 16,
-          "numerics": {
-            "dtype": "float32",
-            "attention": "eager",
-            "tf32_matmul": false,
-            "tf32_cudnn": false,
-            "deterministic_algorithms": true,
-            "device": "cuda:0",
-            "cuda_visible_devices": "1"
-          },
-          "software": {
-            "torch": "2.14.1+cu126",
-            "transformers": "5.20.2",
-            "tokenizers": "0.23.3",
-            "huggingface-hub": "2.3.0",
-            "numpy": "2.5.4",
-            "python": "3.13.1",
-            "cuda_runtime": "12.6"
-          },
+          "numerics": {"dtype": "float32", "attention": "eager", "tf32_matmul": false, "tf32_cudnn": false, "deterministic_algorithms": true, "device": "cuda:0", "cuda_visible_devices": "1"},
+          "software": {"torch": "2.14.1+cu126", "transformers": "5.20.2", "tokenizers": "0.23.3", "huggingface-hub": "2.3.0", "numpy": "2.5.4", "python": "3.13.1", "cuda_runtime": "12.6"},
           "test_evaluated": false
         },
         "correct": 553,
@@ -804,11 +520,7 @@
           "token_mean_answer_loss": 6.069934781108547
         },
         "metadata": {
-          "model": {
-            "name": "Qwen/Qwen3-0.6B-Base",
-            "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
-            "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
-          },
+          "model": {"name": "Qwen/Qwen3-0.6B-Base", "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd", "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"},
           "intervention": {
             "kind": "learned",
             "checkpoint": null,
@@ -819,19 +531,14 @@
               "tokenizer": "Qwen/Qwen3-0.6B-Base",
               "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
               "dtype": "float32",
-              "module_paths": ["model.layers.26.mlp.down_proj"],
+              "module_paths": [
+                "model.layers.26.mlp.down_proj"
+              ],
               "targets": [
                 {
                   "module_path": "model.layers.26.mlp.down_proj",
                   "shape": [1024, 3072],
-                  "target": {
-                    "layer": 26,
-                    "projection": "down_proj",
-                    "formulation": "cutoff",
-                    "initial_gates": null,
-                    "initial_cutoff": 922.5,
-                    "temperature": 32
-                  },
+                  "target": {"layer": 26, "projection": "down_proj", "formulation": "cutoff", "initial_gates": null, "initial_cutoff": 922.5, "temperature": 32},
                   "formulation": "cutoff",
                   "trainable_gate_parameters": 1,
                   "provenance": {
@@ -843,31 +550,15 @@
                     "spectrum_scale": 1.0,
                     "source_weight_sha256": "27012c1c5efde536016621844a6a33265d8749f3637321c26dd03597f05f841f",
                     "source_bias_sha256": null,
-                    "factor_sha256": {
-                      "U": "46c677e8af4bb803d59dd32716d9f1db3138a213fda4fcfc18c488cdadf09366",
-                      "s": "5ee8b035c2fd54435eb93510bffe66f79365ae9689e5e0c0fcd0a184e13c32a9",
-                      "Vh": "55217df0e3739fc585575a699108da20baead3838559fa1251a7e23e74b29eb5",
-                      "bias": null
-                    }
+                    "factor_sha256": {"U": "46c677e8af4bb803d59dd32716d9f1db3138a213fda4fcfc18c488cdadf09366", "s": "5ee8b035c2fd54435eb93510bffe66f79365ae9689e5e0c0fcd0a184e13c32a9", "Vh": "55217df0e3739fc585575a699108da20baead3838559fa1251a7e23e74b29eb5", "bias": null}
                   }
                 }
               ],
               "trainable_gate_parameters": 1
             },
-            "gate_state_sha256": {
-              "model.layers.26.mlp.down_proj.gate_logits": "c9e7058c85537563d02b42a422cf158d0abe9270e2d025a784df8829eaf13b64"
-            },
+            "gate_state_sha256": {"model.layers.26.mlp.down_proj.gate_logits": "c9e7058c85537563d02b42a422cf158d0abe9270e2d025a784df8829eaf13b64"},
             "gate_summaries": {
-              "model.layers.26.mlp.down_proj": {
-                "formulation": "cutoff",
-                "components": 1024,
-                "minimum": 1.1875068395283961e-07,
-                "maximum": 0.9999998807907104,
-                "mean": 0.5011917352676392,
-                "sum": 513.2203369140625,
-                "cutoff": 513.7203369140625,
-                "temperature": 32.0
-              }
+              "model.layers.26.mlp.down_proj": {"formulation": "cutoff", "components": 1024, "minimum": 1.1875068395283961e-07, "maximum": 0.9999998807907104, "mean": 0.5011917352676392, "sum": 513.2203369140625, "cutoff": 513.7203369140625, "temperature": 32.0}
             }
           },
           "dataset_sha256": "d017056125178a13728594e66a801357a8db9ed7973a7425554bb4271de9fc6f",
@@ -891,35 +582,10 @@
           },
           "evaluator_sha256": "87ddcd20996e0eef4d91c73a72bf943a49d4a76acc6f01174b101a599cc618ac",
           "evaluation_entry_sha256": "a0874618dd486c8fac14fac2b8990415781459ce284c6377e6078920ced0cc71",
-          "tokenization": {
-            "model": "Qwen/Qwen3-0.6B-Base",
-            "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
-            "max_length": 2048,
-            "pad_id": 151643,
-            "padding_side": "right",
-            "add_special_tokens": false,
-            "truncation": "reject",
-            "boundary": "shared answer_tokens"
-          },
+          "tokenization": {"model": "Qwen/Qwen3-0.6B-Base", "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd", "max_length": 2048, "pad_id": 151643, "padding_side": "right", "add_special_tokens": false, "truncation": "reject", "boundary": "shared answer_tokens"},
           "batch_size": 16,
-          "numerics": {
-            "dtype": "float32",
-            "attention": "eager",
-            "tf32_matmul": false,
-            "tf32_cudnn": false,
-            "deterministic_algorithms": true,
-            "device": "cuda:0",
-            "cuda_visible_devices": "1"
-          },
-          "software": {
-            "torch": "2.14.1+cu126",
-            "transformers": "5.20.2",
-            "tokenizers": "0.23.3",
-            "huggingface-hub": "2.3.0",
-            "numpy": "2.5.4",
-            "python": "3.13.1",
-            "cuda_runtime": "12.6"
-          },
+          "numerics": {"dtype": "float32", "attention": "eager", "tf32_matmul": false, "tf32_cudnn": false, "deterministic_algorithms": true, "device": "cuda:0", "cuda_visible_devices": "1"},
+          "software": {"torch": "2.14.1+cu126", "transformers": "5.20.2", "tokenizers": "0.23.3", "huggingface-hub": "2.3.0", "numpy": "2.5.4", "python": "3.13.1", "cuda_runtime": "12.6"},
           "test_evaluated": false
         },
         "correct": 2221,
@@ -942,11 +608,7 @@
           "token_mean_answer_loss": 6.275024493616851
         },
         "metadata": {
-          "model": {
-            "name": "Qwen/Qwen3-0.6B-Base",
-            "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
-            "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
-          },
+          "model": {"name": "Qwen/Qwen3-0.6B-Base", "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd", "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"},
           "intervention": {
             "kind": "learned",
             "checkpoint": null,
@@ -957,19 +619,14 @@
               "tokenizer": "Qwen/Qwen3-0.6B-Base",
               "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
               "dtype": "float32",
-              "module_paths": ["model.layers.26.mlp.down_proj"],
+              "module_paths": [
+                "model.layers.26.mlp.down_proj"
+              ],
               "targets": [
                 {
                   "module_path": "model.layers.26.mlp.down_proj",
                   "shape": [1024, 3072],
-                  "target": {
-                    "layer": 26,
-                    "projection": "down_proj",
-                    "formulation": "cutoff",
-                    "initial_gates": null,
-                    "initial_cutoff": 922.5,
-                    "temperature": 32
-                  },
+                  "target": {"layer": 26, "projection": "down_proj", "formulation": "cutoff", "initial_gates": null, "initial_cutoff": 922.5, "temperature": 32},
                   "formulation": "cutoff",
                   "trainable_gate_parameters": 1,
                   "provenance": {
@@ -981,31 +638,15 @@
                     "spectrum_scale": 1.0,
                     "source_weight_sha256": "27012c1c5efde536016621844a6a33265d8749f3637321c26dd03597f05f841f",
                     "source_bias_sha256": null,
-                    "factor_sha256": {
-                      "U": "46c677e8af4bb803d59dd32716d9f1db3138a213fda4fcfc18c488cdadf09366",
-                      "s": "5ee8b035c2fd54435eb93510bffe66f79365ae9689e5e0c0fcd0a184e13c32a9",
-                      "Vh": "55217df0e3739fc585575a699108da20baead3838559fa1251a7e23e74b29eb5",
-                      "bias": null
-                    }
+                    "factor_sha256": {"U": "46c677e8af4bb803d59dd32716d9f1db3138a213fda4fcfc18c488cdadf09366", "s": "5ee8b035c2fd54435eb93510bffe66f79365ae9689e5e0c0fcd0a184e13c32a9", "Vh": "55217df0e3739fc585575a699108da20baead3838559fa1251a7e23e74b29eb5", "bias": null}
                   }
                 }
               ],
               "trainable_gate_parameters": 1
             },
-            "gate_state_sha256": {
-              "model.layers.26.mlp.down_proj.gate_logits": "c9e7058c85537563d02b42a422cf158d0abe9270e2d025a784df8829eaf13b64"
-            },
+            "gate_state_sha256": {"model.layers.26.mlp.down_proj.gate_logits": "c9e7058c85537563d02b42a422cf158d0abe9270e2d025a784df8829eaf13b64"},
             "gate_summaries": {
-              "model.layers.26.mlp.down_proj": {
-                "formulation": "cutoff",
-                "components": 1024,
-                "minimum": 1.1875068395283961e-07,
-                "maximum": 0.9999998807907104,
-                "mean": 0.5011917352676392,
-                "sum": 513.2203369140625,
-                "cutoff": 513.7203369140625,
-                "temperature": 32.0
-              }
+              "model.layers.26.mlp.down_proj": {"formulation": "cutoff", "components": 1024, "minimum": 1.1875068395283961e-07, "maximum": 0.9999998807907104, "mean": 0.5011917352676392, "sum": 513.2203369140625, "cutoff": 513.7203369140625, "temperature": 32.0}
             }
           },
           "dataset_sha256": "d017056125178a13728594e66a801357a8db9ed7973a7425554bb4271de9fc6f",
@@ -1029,35 +670,10 @@
           },
           "evaluator_sha256": "87ddcd20996e0eef4d91c73a72bf943a49d4a76acc6f01174b101a599cc618ac",
           "evaluation_entry_sha256": "a0874618dd486c8fac14fac2b8990415781459ce284c6377e6078920ced0cc71",
-          "tokenization": {
-            "model": "Qwen/Qwen3-0.6B-Base",
-            "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
-            "max_length": 2048,
-            "pad_id": 151643,
-            "padding_side": "right",
-            "add_special_tokens": false,
-            "truncation": "reject",
-            "boundary": "shared answer_tokens"
-          },
+          "tokenization": {"model": "Qwen/Qwen3-0.6B-Base", "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd", "max_length": 2048, "pad_id": 151643, "padding_side": "right", "add_special_tokens": false, "truncation": "reject", "boundary": "shared answer_tokens"},
           "batch_size": 16,
-          "numerics": {
-            "dtype": "float32",
-            "attention": "eager",
-            "tf32_matmul": false,
-            "tf32_cudnn": false,
-            "deterministic_algorithms": true,
-            "device": "cuda:0",
-            "cuda_visible_devices": "1"
-          },
-          "software": {
-            "torch": "2.14.1+cu126",
-            "transformers": "5.20.2",
-            "tokenizers": "0.23.3",
-            "huggingface-hub": "2.3.0",
-            "numpy": "2.5.4",
-            "python": "3.13.1",
-            "cuda_runtime": "12.6"
-          },
+          "numerics": {"dtype": "float32", "attention": "eager", "tf32_matmul": false, "tf32_cudnn": false, "deterministic_algorithms": true, "device": "cuda:0", "cuda_visible_devices": "1"},
+          "software": {"torch": "2.14.1+cu126", "transformers": "5.20.2", "tokenizers": "0.23.3", "huggingface-hub": "2.3.0", "numpy": "2.5.4", "python": "3.13.1", "cuda_runtime": "12.6"},
           "test_evaluated": false
         },
         "correct": 501,
@@ -1076,19 +692,15 @@
     "tokenizer": "Qwen/Qwen3-0.6B-Base",
     "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
     "dtype": "float32",
-    "module_paths": ["model.layers.26.mlp.down_proj", "model.layers.27.mlp.up_proj"],
+    "module_paths": [
+      "model.layers.26.mlp.down_proj",
+      "model.layers.27.mlp.up_proj"
+    ],
     "targets": [
       {
         "module_path": "model.layers.26.mlp.down_proj",
         "shape": [1024, 3072],
-        "target": {
-          "layer": 26,
-          "projection": "down_proj",
-          "formulation": "cutoff",
-          "initial_gates": null,
-          "initial_cutoff": 922.5,
-          "temperature": 32
-        },
+        "target": {"layer": 26, "projection": "down_proj", "formulation": "cutoff", "initial_gates": null, "initial_cutoff": 922.5, "temperature": 32},
         "formulation": "cutoff",
         "trainable_gate_parameters": 1,
         "provenance": {
@@ -1100,25 +712,13 @@
           "spectrum_scale": 1.0,
           "source_weight_sha256": "27012c1c5efde536016621844a6a33265d8749f3637321c26dd03597f05f841f",
           "source_bias_sha256": null,
-          "factor_sha256": {
-            "U": "46c677e8af4bb803d59dd32716d9f1db3138a213fda4fcfc18c488cdadf09366",
-            "s": "5ee8b035c2fd54435eb93510bffe66f79365ae9689e5e0c0fcd0a184e13c32a9",
-            "Vh": "55217df0e3739fc585575a699108da20baead3838559fa1251a7e23e74b29eb5",
-            "bias": null
-          }
+          "factor_sha256": {"U": "46c677e8af4bb803d59dd32716d9f1db3138a213fda4fcfc18c488cdadf09366", "s": "5ee8b035c2fd54435eb93510bffe66f79365ae9689e5e0c0fcd0a184e13c32a9", "Vh": "55217df0e3739fc585575a699108da20baead3838559fa1251a7e23e74b29eb5", "bias": null}
         }
       },
       {
         "module_path": "model.layers.27.mlp.up_proj",
         "shape": [3072, 1024],
-        "target": {
-          "layer": 27,
-          "projection": "up_proj",
-          "formulation": "cutoff",
-          "initial_gates": null,
-          "initial_cutoff": 922.5,
-          "temperature": 32
-        },
+        "target": {"layer": 27, "projection": "up_proj", "formulation": "cutoff", "initial_gates": null, "initial_cutoff": 922.5, "temperature": 32},
         "formulation": "cutoff",
         "trainable_gate_parameters": 1,
         "provenance": {
@@ -1130,12 +730,7 @@
           "spectrum_scale": 1.0,
           "source_weight_sha256": "121f2ec939ea4da9b6d9b11a21251e209bb7b674ce0d2a67467278abd1368a67",
           "source_bias_sha256": null,
-          "factor_sha256": {
-            "U": "1dab58dffe4c086d1dea8a8cc81ccfd673de896543048c2e25e30107a249ed84",
-            "s": "6e08a09feb8f5cdf046f46966cab266cdf8306ce710628721de966802313c927",
-            "Vh": "570b971f333bbc8b680ecd468631ec15f7172ea50e00ae3b298df695c3194163",
-            "bias": null
-          }
+          "factor_sha256": {"U": "1dab58dffe4c086d1dea8a8cc81ccfd673de896543048c2e25e30107a249ed84", "s": "6e08a09feb8f5cdf046f46966cab266cdf8306ce710628721de966802313c927", "Vh": "570b971f333bbc8b680ecd468631ec15f7172ea50e00ae3b298df695c3194163", "bias": null}
         }
       }
     ],
@@ -1155,54 +750,19 @@
       "cutoff": 1015.4267578125
     }
   },
-  "combined_checkpoint": {
-    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket014/cutoff/combined-gates.pt",
-    "sha256": "5263eb9e407408a614ed8f66f1c4011e6f51555f8d63a9e565693b3e25093f7b"
-  },
+  "combined_checkpoint": {"path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket014/cutoff/combined-gates.pt", "sha256": "5263eb9e407408a614ed8f66f1c4011e6f51555f8d63a9e565693b3e25093f7b"},
   "numerical_controls": {
     "raw_sha256": "3905f57e2a55c032aeada3ee143d521f7d303e4c01ae44428951909872c2fc63",
     "summaries": {
-      "repeated_source_vs_source": {
-        "max_abs_diff": 0.0,
-        "max_relative_error": 0.0,
-        "strict_failures": 0,
-        "comparisons": 72
-      },
-      "dense_vs_source": {
-        "max_abs_diff": 0.001644134521484375,
-        "max_relative_error": 2.5825889679254033e-05,
-        "strict_failures": 72,
-        "comparisons": 72
-      },
-      "factorized_vs_source": {
-        "max_abs_diff": 0.0017371177673339844,
-        "max_relative_error": 2.831026904459577e-05,
-        "strict_failures": 72,
-        "comparisons": 72
-      },
-      "factorized_vs_dense": {
-        "max_abs_diff": 0.0005240440368652344,
-        "max_relative_error": 6.0243532971071545e-06,
-        "strict_failures": 14,
-        "comparisons": 72
-      }
+      "repeated_source_vs_source": {"max_abs_diff": 0.0, "max_relative_error": 0.0, "strict_failures": 0, "comparisons": 72},
+      "dense_vs_source": {"max_abs_diff": 0.001644134521484375, "max_relative_error": 2.5825889679254033e-05, "strict_failures": 72, "comparisons": 72},
+      "factorized_vs_source": {"max_abs_diff": 0.0017371177673339844, "max_relative_error": 2.831026904459577e-05, "strict_failures": 72, "comparisons": 72},
+      "factorized_vs_dense": {"max_abs_diff": 0.0005240440368652344, "max_relative_error": 6.0243532971071545e-06, "strict_failures": 14, "comparisons": 72}
     },
     "max_answer_CE_error": 2.765655517578125e-05,
     "prediction_effects": {
-      "dense": {
-        "examples": 24,
-        "completions_equal": true,
-        "correct_equal": true,
-        "answer_nll_exact": false,
-        "max_answer_CE_error": 2.47955322265625e-05
-      },
-      "factorized": {
-        "examples": 24,
-        "completions_equal": true,
-        "correct_equal": true,
-        "answer_nll_exact": false,
-        "max_answer_CE_error": 2.765655517578125e-05
-      }
+      "dense": {"examples": 24, "completions_equal": true, "correct_equal": true, "answer_nll_exact": false, "max_answer_CE_error": 2.47955322265625e-05},
+      "factorized": {"examples": 24, "completions_equal": true, "correct_equal": true, "answer_nll_exact": false, "max_answer_CE_error": 2.765655517578125e-05}
     },
     "scores": {
       "source": {
@@ -1248,14 +808,7 @@
         "rows_sha256": "9c781180bdcbe9d5a068c05d2d583e12d04a5fed646d41e9623b1cf51073baaa"
       }
     },
-    "checks": {
-      "source_repeat_exact": true,
-      "weight_reconstruction": true,
-      "CE_effect_below_1e-4": true,
-      "source_relative_error_below_1e-4": true,
-      "factorized_dense_relative_error_below_1e-5": true,
-      "diagnostic_completions_unchanged": true
-    },
+    "checks": {"source_repeat_exact": true, "weight_reconstruction": true, "CE_effect_below_1e-4": true, "source_relative_error_below_1e-4": true, "factorized_dense_relative_error_below_1e-5": true, "diagnostic_completions_unchanged": true},
     "accepted_roundoff": true,
     "policy": "AGENTS.md: ordinary FP32 reconstruction error; raw thresholds unchanged"
   },
@@ -1273,13 +826,7 @@
         "seconds": 7.248237025924027
       },
       "rows_sha256": "c4ef08b0161863756679ef1aaf2dd82273ed030b6cec533ede19659305e9f717",
-      "comparison_to_single": {
-        "examples": 24,
-        "completions_equal": true,
-        "correct_equal": true,
-        "answer_nll_exact": true,
-        "max_answer_CE_error": 0.0
-      }
+      "comparison_to_single": {"examples": 24, "completions_equal": true, "correct_equal": true, "answer_nll_exact": true, "max_answer_CE_error": 0.0}
     },
     "model.layers.27.mlp.up_proj": {
       "metrics": {
@@ -1294,36 +841,12 @@
         "seconds": 7.239059340208769
       },
       "rows_sha256": "6934adf18d2a0d58009f281c12072022da869307fdd588a255abebd49013a43b",
-      "comparison_to_single": {
-        "examples": 24,
-        "completions_equal": true,
-        "correct_equal": true,
-        "answer_nll_exact": true,
-        "max_answer_CE_error": 0.0
-      }
+      "comparison_to_single": {"examples": 24, "completions_equal": true, "correct_equal": true, "answer_nll_exact": true, "max_answer_CE_error": 0.0}
     }
   },
-  "pair_restoration": {
-    "examples": 24,
-    "completions_equal": true,
-    "correct_equal": true,
-    "answer_nll_exact": true,
-    "max_answer_CE_error": 0.0
-  },
+  "pair_restoration": {"examples": 24, "completions_equal": true, "correct_equal": true, "answer_nll_exact": true, "max_answer_CE_error": 0.0},
   "reload": {
-    "fitting": {
-      "examples": 10518,
-      "completions_equal": true,
-      "correct_equal": true,
-      "answer_nll_exact": true,
-      "max_answer_CE_error": 0.0
-    },
-    "validation": {
-      "examples": 2631,
-      "completions_equal": true,
-      "correct_equal": true,
-      "answer_nll_exact": true,
-      "max_answer_CE_error": 0.0
-    }
+    "fitting": {"examples": 10518, "completions_equal": true, "correct_equal": true, "answer_nll_exact": true, "max_answer_CE_error": 0.0},
+    "validation": {"examples": 2631, "completions_equal": true, "correct_equal": true, "answer_nll_exact": true, "max_answer_CE_error": 0.0}
   }
 }

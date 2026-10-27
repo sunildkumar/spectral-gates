@@ -239,16 +239,17 @@
       "original": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket014/independent/report.json",
       "original_sha256": "a0927914684afdaac69d4309bc5d1f53db785ad4e15ac6c739940a6c4b772ac0",
       "archive": "independent.json",
-      "archive_sha256": "a0927914684afdaac69d4309bc5d1f53db785ad4e15ac6c739940a6c4b772ac0",
+      "archive_sha256": "c981578b63a661d03c05c57e045b34023e691d6ff15a99767317ae2fe9bf545c",
       "canonical_digest": "ca3ba12770e5026f7a48e82b8e78b90279114c6b9076081ef98ace0e30c442c1"
     },
     {
       "original": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket014/cutoff/report.json",
       "original_sha256": "caa6057fc51c7f655b0c64e9dcbc046d741243be55f5c1150f7890c8602f2790",
       "archive": "cutoff.json",
-      "archive_sha256": "caa6057fc51c7f655b0c64e9dcbc046d741243be55f5c1150f7890c8602f2790",
+      "archive_sha256": "8d9603e4ecac5feed8cc54a5606756020e4986259a41fe6cc43de361262aface",
       "canonical_digest": "b46cb30019085864b7426699a3a4153d72c83c6526c85d3aac4379487309448c"
     }
   ],
-  "reporting_source_sha256": "5d79d189cbde0573d25eb355017f6046bf96718eeb88e67efd92edcb22c88288"
+  "reporting_source_sha256": "5d79d189cbde0573d25eb355017f6046bf96718eeb88e67efd92edcb22c88288",
+  "archive_formatting_record": "archive-formatting.json"
 }
