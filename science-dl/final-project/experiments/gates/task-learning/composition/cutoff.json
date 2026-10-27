@@ -1,0 +1,1329 @@
+{
+  "status": "completed",
+  "formulation": "cutoff",
+  "data": {
+    "manifest_sha256": "07ea67ce53c56acd76101494c389b622a55bc0742b28a459e13f9e33cf5cdb65",
+    "dataset_sha256": "d017056125178a13728594e66a801357a8db9ed7973a7425554bb4271de9fc6f",
+    "ordered_example_ids_sha256": "4d520736b8a0a08ed823a7b7f3923740a02719fd9743a0241ef0c3c1b7c19833",
+    "examples": 10518,
+    "facts": 3506,
+    "partition": "fitting",
+    "answer_tokens": 10662
+  },
+  "model": {
+    "name": "Qwen/Qwen3-0.6B-Base",
+    "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
+  },
+  "optimization_steps": 0,
+  "test_evaluated": false,
+  "evaluation_list": {
+    "combined": ["fitting", "validation"],
+    "combined_reload": ["fitting", "validation"],
+    "layer26_single": ["fitting", "validation"],
+    "diagnostics": "24 saved fitting examples; removal and source/dense/open-factor controls",
+    "reuse": "compatible ticket013 base, layer27 single and layer27 up_proj 80% LASER"
+  },
+  "checkpoint_lineage": [
+    {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket013/upstream-ticket011/layer26-cutoff-best-fitting.pt",
+      "sha256": "dc08c41fd5fbaedc95a9d994b8357f8f7a92368f7341a9ac2155f2a68d195ff1"
+    },
+    {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket013/cutoff-v1/best-fitting-gates.pt",
+      "sha256": "f1ebdbfed933ff5a047f59feedfda002ad80e46817cf7d2fcc268bbc51ed0f9a"
+    }
+  ],
+  "artifact_index_sha256": "dc37558d68ffc8608bed89c8e33d8336f8a08d3895c3070c3d6264cd29564a7d",
+  "source_sha256": {
+    "gate_training.py": "e7dcc4bce49f7dcb5858f30094fe00122ff2ae17494002c35d6cf44c58012dc7",
+    "gate_data.py": "e3ab73419afed7e00fd93eebd9ec11d2e2d5ed173a99240b78bcbfa1ba6d2544",
+    "qwen_gates.py": "02a63465ef14f92f91c5592883c4a03b6bc276fcec481be216b50a40d1771218",
+    "spectral_gating.py": "0ce10e3157830efefb9c0548344a73de84c72f024333541fa630ddfeb3488c1c",
+    "gate_evaluation.py": "a0874618dd486c8fac14fac2b8990415781459ce284c6377e6078920ced0cc71",
+    "qwen_recovery.py": "386978c25448b8f552b0f146d7665b39857d6a867b515bd8eb8b0702f36ef75d",
+    "task_learning.py": "0aea5c34bfa884bfc057bf921eb6dbd6fe9147264b4d182d4b1cc594bf017339",
+    "experiments/gates/task-learning/full_fitting.py": "aef1452b6bc2cdf20a8eb2c2de6969a9e9193ff302e6aaaa1bb2edd2d4b444c8",
+    "experiments/gates/task-learning/fit_full_cutoff.py": "e49b35cb1023a2a8f4d009b48f678ffe8a6c8a764afdcbed61225769a3045b7e",
+    "experiments/gates/task-learning/scan_cutoff_full.py": "2e52dfba45e8d0a11e72aa96710622842c79cf2384c6b55c2a924d1b551194c3",
+    "experiments/gates/task-learning/combine_interventions.py": "2e623335579b845b7ee604527c3a733a61510f1806cdc228ecad57482e6c889b"
+  },
+  "checks": {
+    "exactly_two_targets": true,
+    "only_gate_parameters_trainable": true,
+    "exact_input_envelopes": true,
+    "roundoff_accepted": true,
+    "combined_frozen_unchanged": true,
+    "learned_values_and_factors_unchanged": true,
+    "source_restored_after_combined": true,
+    "reload_exact_state": true,
+    "restored_pair_matches_reload": true,
+    "reload_reproduces_full_metrics": true,
+    "reload_frozen_unchanged": true,
+    "removal_recovers_model.layers.26.mlp.down_proj": true,
+    "single_frozen_unchanged_model.layers.26.mlp.down_proj": true,
+    "source_restored_after_model.layers.26.mlp.down_proj": true,
+    "removal_recovers_model.layers.27.mlp.up_proj": true,
+    "single_frozen_unchanged_model.layers.27.mlp.up_proj": true,
+    "source_restored_after_model.layers.27.mlp.up_proj": true
+  },
+  "scores": {
+    "combined": {
+      "fitting": {
+        "metrics": {
+          "examples": 10518,
+          "accuracy": 0.2320783418900932,
+          "prompt_plus_completion_accuracy_diagnostic": 0.25917474805096025,
+          "answer_cross_entropy_token_mean": 5.90301373777131,
+          "answer_cross_entropy_example_mean": 5.92415834513727,
+          "multi_token_answers": 144,
+          "boundary_fallbacks": 0,
+          "generated_tokens": 104571,
+          "seconds": 210.3061515232548,
+          "answer_tokens": 10662,
+          "primary_accuracy": 0.2320783418900932,
+          "token_mean_answer_loss": 5.90301373777131
+        },
+        "metadata": {
+          "model": {
+            "name": "Qwen/Qwen3-0.6B-Base",
+            "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
+          },
+          "intervention": {
+            "kind": "learned",
+            "checkpoint": null,
+            "target_manifest": {
+              "format_version": 1,
+              "model": "Qwen/Qwen3-0.6B-Base",
+              "model_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+              "tokenizer": "Qwen/Qwen3-0.6B-Base",
+              "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+              "dtype": "float32",
+              "module_paths": ["model.layers.26.mlp.down_proj", "model.layers.27.mlp.up_proj"],
+              "targets": [
+                {
+                  "module_path": "model.layers.26.mlp.down_proj",
+                  "shape": [1024, 3072],
+                  "target": {
+                    "layer": 26,
+                    "projection": "down_proj",
+                    "formulation": "cutoff",
+                    "initial_gates": null,
+                    "initial_cutoff": 922.5,
+                    "temperature": 32
+                  },
+                  "formulation": "cutoff",
+                  "trainable_gate_parameters": 1,
+                  "provenance": {
+                    "driver": "gesvd",
+                    "relative_error": 6.150891749712173e-06,
+                    "dtype": "float32",
+                    "device": "cuda:0",
+                    "torch_version": "2.14.1+cu126",
+                    "spectrum_scale": 1.0,
+                    "source_weight_sha256": "27012c1c5efde536016621844a6a33265d8749f3637321c26dd03597f05f841f",
+                    "source_bias_sha256": null,
+                    "factor_sha256": {
+                      "U": "46c677e8af4bb803d59dd32716d9f1db3138a213fda4fcfc18c488cdadf09366",
+                      "s": "5ee8b035c2fd54435eb93510bffe66f79365ae9689e5e0c0fcd0a184e13c32a9",
+                      "Vh": "55217df0e3739fc585575a699108da20baead3838559fa1251a7e23e74b29eb5",
+                      "bias": null
+                    }
+                  }
+                },
+                {
+                  "module_path": "model.layers.27.mlp.up_proj",
+                  "shape": [3072, 1024],
+                  "target": {
+                    "layer": 27,
+                    "projection": "up_proj",
+                    "formulation": "cutoff",
+                    "initial_gates": null,
+                    "initial_cutoff": 922.5,
+                    "temperature": 32
+                  },
+                  "formulation": "cutoff",
+                  "trainable_gate_parameters": 1,
+                  "provenance": {
+                    "driver": "gesvd",
+                    "relative_error": 5.390488240664126e-06,
+                    "dtype": "float32",
+                    "device": "cuda:0",
+                    "torch_version": "2.14.1+cu126",
+                    "spectrum_scale": 1.0,
+                    "source_weight_sha256": "121f2ec939ea4da9b6d9b11a21251e209bb7b674ce0d2a67467278abd1368a67",
+                    "source_bias_sha256": null,
+                    "factor_sha256": {
+                      "U": "1dab58dffe4c086d1dea8a8cc81ccfd673de896543048c2e25e30107a249ed84",
+                      "s": "6e08a09feb8f5cdf046f46966cab266cdf8306ce710628721de966802313c927",
+                      "Vh": "570b971f333bbc8b680ecd468631ec15f7172ea50e00ae3b298df695c3194163",
+                      "bias": null
+                    }
+                  }
+                }
+              ],
+              "trainable_gate_parameters": 2
+            },
+            "gate_state_sha256": {
+              "model.layers.26.mlp.down_proj.gate_logits": "c9e7058c85537563d02b42a422cf158d0abe9270e2d025a784df8829eaf13b64",
+              "model.layers.27.mlp.up_proj.gate_logits": "cfb5a23094cdee7c987e4bc7a59089ba24cff0cca1399693c1bd5675dff8c6fc"
+            },
+            "gate_summaries": {
+              "model.layers.26.mlp.down_proj": {
+                "formulation": "cutoff",
+                "components": 1024,
+                "minimum": 1.1875068395283961e-07,
+                "maximum": 0.9999998807907104,
+                "mean": 0.5011917352676392,
+                "sum": 513.2203369140625,
+                "cutoff": 513.7203369140625,
+                "temperature": 32.0
+              },
+              "model.layers.27.mlp.up_proj": {
+                "formulation": "cutoff",
+                "components": 1024,
+                "minimum": 0.4334193170070648,
+                "maximum": 1.0,
+                "mean": 0.9735961556434631,
+                "sum": 996.9624633789062,
+                "cutoff": 1015.4267578125,
+                "temperature": 32.0
+              }
+            }
+          },
+          "dataset_sha256": "d017056125178a13728594e66a801357a8db9ed7973a7425554bb4271de9fc6f",
+          "manifest_sha256": "07ea67ce53c56acd76101494c389b622a55bc0742b28a459e13f9e33cf5cdb65",
+          "partition": "fitting",
+          "partition_examples": 10518,
+          "limit": null,
+          "example_ids_sha256": "4d520736b8a0a08ed823a7b7f3923740a02719fd9743a0241ef0c3c1b7c19833",
+          "scoring": {
+            "primary": "matches(completion, answer): strip/lower substring",
+            "diagnostic": "matches(decoded prompt + completion, answer)",
+            "do_sample": false,
+            "max_new_tokens": 10,
+            "min_new_tokens": 1,
+            "add_special_tokens": false,
+            "generation_padding": "left, EOS",
+            "loss_padding": "right, EOS; crop to real sequence length",
+            "answer_loss": "shared answer_nll; summed CE over shifted answer tokens",
+            "generation_use_cache": true,
+            "loss_use_cache": false
+          },
+          "evaluator_sha256": "87ddcd20996e0eef4d91c73a72bf943a49d4a76acc6f01174b101a599cc618ac",
+          "evaluation_entry_sha256": "a0874618dd486c8fac14fac2b8990415781459ce284c6377e6078920ced0cc71",
+          "tokenization": {
+            "model": "Qwen/Qwen3-0.6B-Base",
+            "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "max_length": 2048,
+            "pad_id": 151643,
+            "padding_side": "right",
+            "add_special_tokens": false,
+            "truncation": "reject",
+            "boundary": "shared answer_tokens"
+          },
+          "batch_size": 16,
+          "numerics": {
+            "dtype": "float32",
+            "attention": "eager",
+            "tf32_matmul": false,
+            "tf32_cudnn": false,
+            "deterministic_algorithms": true,
+            "device": "cuda:0",
+            "cuda_visible_devices": "1"
+          },
+          "software": {
+            "torch": "2.14.1+cu126",
+            "transformers": "5.20.2",
+            "tokenizers": "0.23.3",
+            "huggingface-hub": "2.3.0",
+            "numpy": "2.5.4",
+            "python": "3.13.1",
+            "cuda_runtime": "12.6"
+          },
+          "test_evaluated": false
+        },
+        "correct": 2441,
+        "rows_sha256": "4017a85055c265ac63435fb517be7c6691955f3d15bc13e6dd157184475d7d20",
+        "used_for_selection": false
+      },
+      "validation": {
+        "metrics": {
+          "examples": 2631,
+          "accuracy": 0.21018624097301405,
+          "prompt_plus_completion_accuracy_diagnostic": 0.2386925123527176,
+          "answer_cross_entropy_token_mean": 6.118778740634408,
+          "answer_cross_entropy_example_mean": 6.122264449197568,
+          "multi_token_answers": 9,
+          "boundary_fallbacks": 0,
+          "generated_tokens": 26150,
+          "seconds": 52.70616529416293,
+          "answer_tokens": 2640,
+          "primary_accuracy": 0.21018624097301405,
+          "token_mean_answer_loss": 6.118778740634408
+        },
+        "metadata": {
+          "model": {
+            "name": "Qwen/Qwen3-0.6B-Base",
+            "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
+          },
+          "intervention": {
+            "kind": "learned",
+            "checkpoint": null,
+            "target_manifest": {
+              "format_version": 1,
+              "model": "Qwen/Qwen3-0.6B-Base",
+              "model_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+              "tokenizer": "Qwen/Qwen3-0.6B-Base",
+              "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+              "dtype": "float32",
+              "module_paths": ["model.layers.26.mlp.down_proj", "model.layers.27.mlp.up_proj"],
+              "targets": [
+                {
+                  "module_path": "model.layers.26.mlp.down_proj",
+                  "shape": [1024, 3072],
+                  "target": {
+                    "layer": 26,
+                    "projection": "down_proj",
+                    "formulation": "cutoff",
+                    "initial_gates": null,
+                    "initial_cutoff": 922.5,
+                    "temperature": 32
+                  },
+                  "formulation": "cutoff",
+                  "trainable_gate_parameters": 1,
+                  "provenance": {
+                    "driver": "gesvd",
+                    "relative_error": 6.150891749712173e-06,
+                    "dtype": "float32",
+                    "device": "cuda:0",
+                    "torch_version": "2.14.1+cu126",
+                    "spectrum_scale": 1.0,
+                    "source_weight_sha256": "27012c1c5efde536016621844a6a33265d8749f3637321c26dd03597f05f841f",
+                    "source_bias_sha256": null,
+                    "factor_sha256": {
+                      "U": "46c677e8af4bb803d59dd32716d9f1db3138a213fda4fcfc18c488cdadf09366",
+                      "s": "5ee8b035c2fd54435eb93510bffe66f79365ae9689e5e0c0fcd0a184e13c32a9",
+                      "Vh": "55217df0e3739fc585575a699108da20baead3838559fa1251a7e23e74b29eb5",
+                      "bias": null
+                    }
+                  }
+                },
+                {
+                  "module_path": "model.layers.27.mlp.up_proj",
+                  "shape": [3072, 1024],
+                  "target": {
+                    "layer": 27,
+                    "projection": "up_proj",
+                    "formulation": "cutoff",
+                    "initial_gates": null,
+                    "initial_cutoff": 922.5,
+                    "temperature": 32
+                  },
+                  "formulation": "cutoff",
+                  "trainable_gate_parameters": 1,
+                  "provenance": {
+                    "driver": "gesvd",
+                    "relative_error": 5.390488240664126e-06,
+                    "dtype": "float32",
+                    "device": "cuda:0",
+                    "torch_version": "2.14.1+cu126",
+                    "spectrum_scale": 1.0,
+                    "source_weight_sha256": "121f2ec939ea4da9b6d9b11a21251e209bb7b674ce0d2a67467278abd1368a67",
+                    "source_bias_sha256": null,
+                    "factor_sha256": {
+                      "U": "1dab58dffe4c086d1dea8a8cc81ccfd673de896543048c2e25e30107a249ed84",
+                      "s": "6e08a09feb8f5cdf046f46966cab266cdf8306ce710628721de966802313c927",
+                      "Vh": "570b971f333bbc8b680ecd468631ec15f7172ea50e00ae3b298df695c3194163",
+                      "bias": null
+                    }
+                  }
+                }
+              ],
+              "trainable_gate_parameters": 2
+            },
+            "gate_state_sha256": {
+              "model.layers.26.mlp.down_proj.gate_logits": "c9e7058c85537563d02b42a422cf158d0abe9270e2d025a784df8829eaf13b64",
+              "model.layers.27.mlp.up_proj.gate_logits": "cfb5a23094cdee7c987e4bc7a59089ba24cff0cca1399693c1bd5675dff8c6fc"
+            },
+            "gate_summaries": {
+              "model.layers.26.mlp.down_proj": {
+                "formulation": "cutoff",
+                "components": 1024,
+                "minimum": 1.1875068395283961e-07,
+                "maximum": 0.9999998807907104,
+                "mean": 0.5011917352676392,
+                "sum": 513.2203369140625,
+                "cutoff": 513.7203369140625,
+                "temperature": 32.0
+              },
+              "model.layers.27.mlp.up_proj": {
+                "formulation": "cutoff",
+                "components": 1024,
+                "minimum": 0.4334193170070648,
+                "maximum": 1.0,
+                "mean": 0.9735961556434631,
+                "sum": 996.9624633789062,
+                "cutoff": 1015.4267578125,
+                "temperature": 32.0
+              }
+            }
+          },
+          "dataset_sha256": "d017056125178a13728594e66a801357a8db9ed7973a7425554bb4271de9fc6f",
+          "manifest_sha256": "07ea67ce53c56acd76101494c389b622a55bc0742b28a459e13f9e33cf5cdb65",
+          "partition": "validation",
+          "partition_examples": 2631,
+          "limit": null,
+          "example_ids_sha256": "6745677ee858d495c9d9ab7e1edc3dd17973b6c222a23512b54b6a90f3ac4567",
+          "scoring": {
+            "primary": "matches(completion, answer): strip/lower substring",
+            "diagnostic": "matches(decoded prompt + completion, answer)",
+            "do_sample": false,
+            "max_new_tokens": 10,
+            "min_new_tokens": 1,
+            "add_special_tokens": false,
+            "generation_padding": "left, EOS",
+            "loss_padding": "right, EOS; crop to real sequence length",
+            "answer_loss": "shared answer_nll; summed CE over shifted answer tokens",
+            "generation_use_cache": true,
+            "loss_use_cache": false
+          },
+          "evaluator_sha256": "87ddcd20996e0eef4d91c73a72bf943a49d4a76acc6f01174b101a599cc618ac",
+          "evaluation_entry_sha256": "a0874618dd486c8fac14fac2b8990415781459ce284c6377e6078920ced0cc71",
+          "tokenization": {
+            "model": "Qwen/Qwen3-0.6B-Base",
+            "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "max_length": 2048,
+            "pad_id": 151643,
+            "padding_side": "right",
+            "add_special_tokens": false,
+            "truncation": "reject",
+            "boundary": "shared answer_tokens"
+          },
+          "batch_size": 16,
+          "numerics": {
+            "dtype": "float32",
+            "attention": "eager",
+            "tf32_matmul": false,
+            "tf32_cudnn": false,
+            "deterministic_algorithms": true,
+            "device": "cuda:0",
+            "cuda_visible_devices": "1"
+          },
+          "software": {
+            "torch": "2.14.1+cu126",
+            "transformers": "5.20.2",
+            "tokenizers": "0.23.3",
+            "huggingface-hub": "2.3.0",
+            "numpy": "2.5.4",
+            "python": "3.13.1",
+            "cuda_runtime": "12.6"
+          },
+          "test_evaluated": false
+        },
+        "correct": 553,
+        "rows_sha256": "3fa352226d228cd3707c7866bf808675ad6207fabad82a539108824e4d7b3ce6",
+        "used_for_selection": false
+      }
+    },
+    "combined_reload": {
+      "fitting": {
+        "metrics": {
+          "examples": 10518,
+          "accuracy": 0.2320783418900932,
+          "prompt_plus_completion_accuracy_diagnostic": 0.25917474805096025,
+          "answer_cross_entropy_token_mean": 5.90301373777131,
+          "answer_cross_entropy_example_mean": 5.92415834513727,
+          "multi_token_answers": 144,
+          "boundary_fallbacks": 0,
+          "generated_tokens": 104571,
+          "seconds": 210.3436149172485,
+          "answer_tokens": 10662,
+          "primary_accuracy": 0.2320783418900932,
+          "token_mean_answer_loss": 5.90301373777131
+        },
+        "metadata": {
+          "model": {
+            "name": "Qwen/Qwen3-0.6B-Base",
+            "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
+          },
+          "intervention": {
+            "kind": "learned",
+            "checkpoint": null,
+            "target_manifest": {
+              "format_version": 1,
+              "model": "Qwen/Qwen3-0.6B-Base",
+              "model_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+              "tokenizer": "Qwen/Qwen3-0.6B-Base",
+              "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+              "dtype": "float32",
+              "module_paths": ["model.layers.26.mlp.down_proj", "model.layers.27.mlp.up_proj"],
+              "targets": [
+                {
+                  "module_path": "model.layers.26.mlp.down_proj",
+                  "shape": [1024, 3072],
+                  "target": {
+                    "layer": 26,
+                    "projection": "down_proj",
+                    "formulation": "cutoff",
+                    "initial_gates": null,
+                    "initial_cutoff": 922.5,
+                    "temperature": 32
+                  },
+                  "formulation": "cutoff",
+                  "trainable_gate_parameters": 1,
+                  "provenance": {
+                    "driver": "gesvd",
+                    "relative_error": 6.150891749712173e-06,
+                    "dtype": "float32",
+                    "device": "cuda:0",
+                    "torch_version": "2.14.1+cu126",
+                    "spectrum_scale": 1.0,
+                    "source_weight_sha256": "27012c1c5efde536016621844a6a33265d8749f3637321c26dd03597f05f841f",
+                    "source_bias_sha256": null,
+                    "factor_sha256": {
+                      "U": "46c677e8af4bb803d59dd32716d9f1db3138a213fda4fcfc18c488cdadf09366",
+                      "s": "5ee8b035c2fd54435eb93510bffe66f79365ae9689e5e0c0fcd0a184e13c32a9",
+                      "Vh": "55217df0e3739fc585575a699108da20baead3838559fa1251a7e23e74b29eb5",
+                      "bias": null
+                    }
+                  }
+                },
+                {
+                  "module_path": "model.layers.27.mlp.up_proj",
+                  "shape": [3072, 1024],
+                  "target": {
+                    "layer": 27,
+                    "projection": "up_proj",
+                    "formulation": "cutoff",
+                    "initial_gates": null,
+                    "initial_cutoff": 922.5,
+                    "temperature": 32
+                  },
+                  "formulation": "cutoff",
+                  "trainable_gate_parameters": 1,
+                  "provenance": {
+                    "driver": "gesvd",
+                    "relative_error": 5.390488240664126e-06,
+                    "dtype": "float32",
+                    "device": "cuda:0",
+                    "torch_version": "2.14.1+cu126",
+                    "spectrum_scale": 1.0,
+                    "source_weight_sha256": "121f2ec939ea4da9b6d9b11a21251e209bb7b674ce0d2a67467278abd1368a67",
+                    "source_bias_sha256": null,
+                    "factor_sha256": {
+                      "U": "1dab58dffe4c086d1dea8a8cc81ccfd673de896543048c2e25e30107a249ed84",
+                      "s": "6e08a09feb8f5cdf046f46966cab266cdf8306ce710628721de966802313c927",
+                      "Vh": "570b971f333bbc8b680ecd468631ec15f7172ea50e00ae3b298df695c3194163",
+                      "bias": null
+                    }
+                  }
+                }
+              ],
+              "trainable_gate_parameters": 2
+            },
+            "gate_state_sha256": {
+              "model.layers.26.mlp.down_proj.gate_logits": "c9e7058c85537563d02b42a422cf158d0abe9270e2d025a784df8829eaf13b64",
+              "model.layers.27.mlp.up_proj.gate_logits": "cfb5a23094cdee7c987e4bc7a59089ba24cff0cca1399693c1bd5675dff8c6fc"
+            },
+            "gate_summaries": {
+              "model.layers.26.mlp.down_proj": {
+                "formulation": "cutoff",
+                "components": 1024,
+                "minimum": 1.1875068395283961e-07,
+                "maximum": 0.9999998807907104,
+                "mean": 0.5011917352676392,
+                "sum": 513.2203369140625,
+                "cutoff": 513.7203369140625,
+                "temperature": 32.0
+              },
+              "model.layers.27.mlp.up_proj": {
+                "formulation": "cutoff",
+                "components": 1024,
+                "minimum": 0.4334193170070648,
+                "maximum": 1.0,
+                "mean": 0.9735961556434631,
+                "sum": 996.9624633789062,
+                "cutoff": 1015.4267578125,
+                "temperature": 32.0
+              }
+            }
+          },
+          "dataset_sha256": "d017056125178a13728594e66a801357a8db9ed7973a7425554bb4271de9fc6f",
+          "manifest_sha256": "07ea67ce53c56acd76101494c389b622a55bc0742b28a459e13f9e33cf5cdb65",
+          "partition": "fitting",
+          "partition_examples": 10518,
+          "limit": null,
+          "example_ids_sha256": "4d520736b8a0a08ed823a7b7f3923740a02719fd9743a0241ef0c3c1b7c19833",
+          "scoring": {
+            "primary": "matches(completion, answer): strip/lower substring",
+            "diagnostic": "matches(decoded prompt + completion, answer)",
+            "do_sample": false,
+            "max_new_tokens": 10,
+            "min_new_tokens": 1,
+            "add_special_tokens": false,
+            "generation_padding": "left, EOS",
+            "loss_padding": "right, EOS; crop to real sequence length",
+            "answer_loss": "shared answer_nll; summed CE over shifted answer tokens",
+            "generation_use_cache": true,
+            "loss_use_cache": false
+          },
+          "evaluator_sha256": "87ddcd20996e0eef4d91c73a72bf943a49d4a76acc6f01174b101a599cc618ac",
+          "evaluation_entry_sha256": "a0874618dd486c8fac14fac2b8990415781459ce284c6377e6078920ced0cc71",
+          "tokenization": {
+            "model": "Qwen/Qwen3-0.6B-Base",
+            "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "max_length": 2048,
+            "pad_id": 151643,
+            "padding_side": "right",
+            "add_special_tokens": false,
+            "truncation": "reject",
+            "boundary": "shared answer_tokens"
+          },
+          "batch_size": 16,
+          "numerics": {
+            "dtype": "float32",
+            "attention": "eager",
+            "tf32_matmul": false,
+            "tf32_cudnn": false,
+            "deterministic_algorithms": true,
+            "device": "cuda:0",
+            "cuda_visible_devices": "1"
+          },
+          "software": {
+            "torch": "2.14.1+cu126",
+            "transformers": "5.20.2",
+            "tokenizers": "0.23.3",
+            "huggingface-hub": "2.3.0",
+            "numpy": "2.5.4",
+            "python": "3.13.1",
+            "cuda_runtime": "12.6"
+          },
+          "test_evaluated": false
+        },
+        "correct": 2441,
+        "rows_sha256": "4017a85055c265ac63435fb517be7c6691955f3d15bc13e6dd157184475d7d20",
+        "used_for_selection": false
+      },
+      "validation": {
+        "metrics": {
+          "examples": 2631,
+          "accuracy": 0.21018624097301405,
+          "prompt_plus_completion_accuracy_diagnostic": 0.2386925123527176,
+          "answer_cross_entropy_token_mean": 6.118778740634408,
+          "answer_cross_entropy_example_mean": 6.122264449197568,
+          "multi_token_answers": 9,
+          "boundary_fallbacks": 0,
+          "generated_tokens": 26150,
+          "seconds": 53.104420106858015,
+          "answer_tokens": 2640,
+          "primary_accuracy": 0.21018624097301405,
+          "token_mean_answer_loss": 6.118778740634408
+        },
+        "metadata": {
+          "model": {
+            "name": "Qwen/Qwen3-0.6B-Base",
+            "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
+          },
+          "intervention": {
+            "kind": "learned",
+            "checkpoint": null,
+            "target_manifest": {
+              "format_version": 1,
+              "model": "Qwen/Qwen3-0.6B-Base",
+              "model_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+              "tokenizer": "Qwen/Qwen3-0.6B-Base",
+              "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+              "dtype": "float32",
+              "module_paths": ["model.layers.26.mlp.down_proj", "model.layers.27.mlp.up_proj"],
+              "targets": [
+                {
+                  "module_path": "model.layers.26.mlp.down_proj",
+                  "shape": [1024, 3072],
+                  "target": {
+                    "layer": 26,
+                    "projection": "down_proj",
+                    "formulation": "cutoff",
+                    "initial_gates": null,
+                    "initial_cutoff": 922.5,
+                    "temperature": 32
+                  },
+                  "formulation": "cutoff",
+                  "trainable_gate_parameters": 1,
+                  "provenance": {
+                    "driver": "gesvd",
+                    "relative_error": 6.150891749712173e-06,
+                    "dtype": "float32",
+                    "device": "cuda:0",
+                    "torch_version": "2.14.1+cu126",
+                    "spectrum_scale": 1.0,
+                    "source_weight_sha256": "27012c1c5efde536016621844a6a33265d8749f3637321c26dd03597f05f841f",
+                    "source_bias_sha256": null,
+                    "factor_sha256": {
+                      "U": "46c677e8af4bb803d59dd32716d9f1db3138a213fda4fcfc18c488cdadf09366",
+                      "s": "5ee8b035c2fd54435eb93510bffe66f79365ae9689e5e0c0fcd0a184e13c32a9",
+                      "Vh": "55217df0e3739fc585575a699108da20baead3838559fa1251a7e23e74b29eb5",
+                      "bias": null
+                    }
+                  }
+                },
+                {
+                  "module_path": "model.layers.27.mlp.up_proj",
+                  "shape": [3072, 1024],
+                  "target": {
+                    "layer": 27,
+                    "projection": "up_proj",
+                    "formulation": "cutoff",
+                    "initial_gates": null,
+                    "initial_cutoff": 922.5,
+                    "temperature": 32
+                  },
+                  "formulation": "cutoff",
+                  "trainable_gate_parameters": 1,
+                  "provenance": {
+                    "driver": "gesvd",
+                    "relative_error": 5.390488240664126e-06,
+                    "dtype": "float32",
+                    "device": "cuda:0",
+                    "torch_version": "2.14.1+cu126",
+                    "spectrum_scale": 1.0,
+                    "source_weight_sha256": "121f2ec939ea4da9b6d9b11a21251e209bb7b674ce0d2a67467278abd1368a67",
+                    "source_bias_sha256": null,
+                    "factor_sha256": {
+                      "U": "1dab58dffe4c086d1dea8a8cc81ccfd673de896543048c2e25e30107a249ed84",
+                      "s": "6e08a09feb8f5cdf046f46966cab266cdf8306ce710628721de966802313c927",
+                      "Vh": "570b971f333bbc8b680ecd468631ec15f7172ea50e00ae3b298df695c3194163",
+                      "bias": null
+                    }
+                  }
+                }
+              ],
+              "trainable_gate_parameters": 2
+            },
+            "gate_state_sha256": {
+              "model.layers.26.mlp.down_proj.gate_logits": "c9e7058c85537563d02b42a422cf158d0abe9270e2d025a784df8829eaf13b64",
+              "model.layers.27.mlp.up_proj.gate_logits": "cfb5a23094cdee7c987e4bc7a59089ba24cff0cca1399693c1bd5675dff8c6fc"
+            },
+            "gate_summaries": {
+              "model.layers.26.mlp.down_proj": {
+                "formulation": "cutoff",
+                "components": 1024,
+                "minimum": 1.1875068395283961e-07,
+                "maximum": 0.9999998807907104,
+                "mean": 0.5011917352676392,
+                "sum": 513.2203369140625,
+                "cutoff": 513.7203369140625,
+                "temperature": 32.0
+              },
+              "model.layers.27.mlp.up_proj": {
+                "formulation": "cutoff",
+                "components": 1024,
+                "minimum": 0.4334193170070648,
+                "maximum": 1.0,
+                "mean": 0.9735961556434631,
+                "sum": 996.9624633789062,
+                "cutoff": 1015.4267578125,
+                "temperature": 32.0
+              }
+            }
+          },
+          "dataset_sha256": "d017056125178a13728594e66a801357a8db9ed7973a7425554bb4271de9fc6f",
+          "manifest_sha256": "07ea67ce53c56acd76101494c389b622a55bc0742b28a459e13f9e33cf5cdb65",
+          "partition": "validation",
+          "partition_examples": 2631,
+          "limit": null,
+          "example_ids_sha256": "6745677ee858d495c9d9ab7e1edc3dd17973b6c222a23512b54b6a90f3ac4567",
+          "scoring": {
+            "primary": "matches(completion, answer): strip/lower substring",
+            "diagnostic": "matches(decoded prompt + completion, answer)",
+            "do_sample": false,
+            "max_new_tokens": 10,
+            "min_new_tokens": 1,
+            "add_special_tokens": false,
+            "generation_padding": "left, EOS",
+            "loss_padding": "right, EOS; crop to real sequence length",
+            "answer_loss": "shared answer_nll; summed CE over shifted answer tokens",
+            "generation_use_cache": true,
+            "loss_use_cache": false
+          },
+          "evaluator_sha256": "87ddcd20996e0eef4d91c73a72bf943a49d4a76acc6f01174b101a599cc618ac",
+          "evaluation_entry_sha256": "a0874618dd486c8fac14fac2b8990415781459ce284c6377e6078920ced0cc71",
+          "tokenization": {
+            "model": "Qwen/Qwen3-0.6B-Base",
+            "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "max_length": 2048,
+            "pad_id": 151643,
+            "padding_side": "right",
+            "add_special_tokens": false,
+            "truncation": "reject",
+            "boundary": "shared answer_tokens"
+          },
+          "batch_size": 16,
+          "numerics": {
+            "dtype": "float32",
+            "attention": "eager",
+            "tf32_matmul": false,
+            "tf32_cudnn": false,
+            "deterministic_algorithms": true,
+            "device": "cuda:0",
+            "cuda_visible_devices": "1"
+          },
+          "software": {
+            "torch": "2.14.1+cu126",
+            "transformers": "5.20.2",
+            "tokenizers": "0.23.3",
+            "huggingface-hub": "2.3.0",
+            "numpy": "2.5.4",
+            "python": "3.13.1",
+            "cuda_runtime": "12.6"
+          },
+          "test_evaluated": false
+        },
+        "correct": 553,
+        "rows_sha256": "3fa352226d228cd3707c7866bf808675ad6207fabad82a539108824e4d7b3ce6",
+        "used_for_selection": false
+      }
+    },
+    "layer26_single": {
+      "fitting": {
+        "metrics": {
+          "examples": 10518,
+          "accuracy": 0.2111618178360905,
+          "prompt_plus_completion_accuracy_diagnostic": 0.2433922799011219,
+          "answer_cross_entropy_token_mean": 6.069934781108547,
+          "answer_cross_entropy_example_mean": 6.094938975741584,
+          "multi_token_answers": 144,
+          "boundary_fallbacks": 0,
+          "generated_tokens": 104373,
+          "seconds": 210.0617092140019,
+          "answer_tokens": 10662,
+          "primary_accuracy": 0.2111618178360905,
+          "token_mean_answer_loss": 6.069934781108547
+        },
+        "metadata": {
+          "model": {
+            "name": "Qwen/Qwen3-0.6B-Base",
+            "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
+          },
+          "intervention": {
+            "kind": "learned",
+            "checkpoint": null,
+            "target_manifest": {
+              "format_version": 1,
+              "model": "Qwen/Qwen3-0.6B-Base",
+              "model_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+              "tokenizer": "Qwen/Qwen3-0.6B-Base",
+              "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+              "dtype": "float32",
+              "module_paths": ["model.layers.26.mlp.down_proj"],
+              "targets": [
+                {
+                  "module_path": "model.layers.26.mlp.down_proj",
+                  "shape": [1024, 3072],
+                  "target": {
+                    "layer": 26,
+                    "projection": "down_proj",
+                    "formulation": "cutoff",
+                    "initial_gates": null,
+                    "initial_cutoff": 922.5,
+                    "temperature": 32
+                  },
+                  "formulation": "cutoff",
+                  "trainable_gate_parameters": 1,
+                  "provenance": {
+                    "driver": "gesvd",
+                    "relative_error": 6.150891749712173e-06,
+                    "dtype": "float32",
+                    "device": "cuda:0",
+                    "torch_version": "2.14.1+cu126",
+                    "spectrum_scale": 1.0,
+                    "source_weight_sha256": "27012c1c5efde536016621844a6a33265d8749f3637321c26dd03597f05f841f",
+                    "source_bias_sha256": null,
+                    "factor_sha256": {
+                      "U": "46c677e8af4bb803d59dd32716d9f1db3138a213fda4fcfc18c488cdadf09366",
+                      "s": "5ee8b035c2fd54435eb93510bffe66f79365ae9689e5e0c0fcd0a184e13c32a9",
+                      "Vh": "55217df0e3739fc585575a699108da20baead3838559fa1251a7e23e74b29eb5",
+                      "bias": null
+                    }
+                  }
+                }
+              ],
+              "trainable_gate_parameters": 1
+            },
+            "gate_state_sha256": {
+              "model.layers.26.mlp.down_proj.gate_logits": "c9e7058c85537563d02b42a422cf158d0abe9270e2d025a784df8829eaf13b64"
+            },
+            "gate_summaries": {
+              "model.layers.26.mlp.down_proj": {
+                "formulation": "cutoff",
+                "components": 1024,
+                "minimum": 1.1875068395283961e-07,
+                "maximum": 0.9999998807907104,
+                "mean": 0.5011917352676392,
+                "sum": 513.2203369140625,
+                "cutoff": 513.7203369140625,
+                "temperature": 32.0
+              }
+            }
+          },
+          "dataset_sha256": "d017056125178a13728594e66a801357a8db9ed7973a7425554bb4271de9fc6f",
+          "manifest_sha256": "07ea67ce53c56acd76101494c389b622a55bc0742b28a459e13f9e33cf5cdb65",
+          "partition": "fitting",
+          "partition_examples": 10518,
+          "limit": null,
+          "example_ids_sha256": "4d520736b8a0a08ed823a7b7f3923740a02719fd9743a0241ef0c3c1b7c19833",
+          "scoring": {
+            "primary": "matches(completion, answer): strip/lower substring",
+            "diagnostic": "matches(decoded prompt + completion, answer)",
+            "do_sample": false,
+            "max_new_tokens": 10,
+            "min_new_tokens": 1,
+            "add_special_tokens": false,
+            "generation_padding": "left, EOS",
+            "loss_padding": "right, EOS; crop to real sequence length",
+            "answer_loss": "shared answer_nll; summed CE over shifted answer tokens",
+            "generation_use_cache": true,
+            "loss_use_cache": false
+          },
+          "evaluator_sha256": "87ddcd20996e0eef4d91c73a72bf943a49d4a76acc6f01174b101a599cc618ac",
+          "evaluation_entry_sha256": "a0874618dd486c8fac14fac2b8990415781459ce284c6377e6078920ced0cc71",
+          "tokenization": {
+            "model": "Qwen/Qwen3-0.6B-Base",
+            "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "max_length": 2048,
+            "pad_id": 151643,
+            "padding_side": "right",
+            "add_special_tokens": false,
+            "truncation": "reject",
+            "boundary": "shared answer_tokens"
+          },
+          "batch_size": 16,
+          "numerics": {
+            "dtype": "float32",
+            "attention": "eager",
+            "tf32_matmul": false,
+            "tf32_cudnn": false,
+            "deterministic_algorithms": true,
+            "device": "cuda:0",
+            "cuda_visible_devices": "1"
+          },
+          "software": {
+            "torch": "2.14.1+cu126",
+            "transformers": "5.20.2",
+            "tokenizers": "0.23.3",
+            "huggingface-hub": "2.3.0",
+            "numpy": "2.5.4",
+            "python": "3.13.1",
+            "cuda_runtime": "12.6"
+          },
+          "test_evaluated": false
+        },
+        "correct": 2221,
+        "rows_sha256": "d02778e01474ddd0d6c5b0e3ced8f6f6d5e0970206d7f5aac39b5a16f5ff3f17",
+        "used_for_selection": false
+      },
+      "validation": {
+        "metrics": {
+          "examples": 2631,
+          "accuracy": 0.1904218928164196,
+          "prompt_plus_completion_accuracy_diagnostic": 0.22006841505131128,
+          "answer_cross_entropy_token_mean": 6.275024493616851,
+          "answer_cross_entropy_example_mean": 6.279687569097197,
+          "multi_token_answers": 9,
+          "boundary_fallbacks": 0,
+          "generated_tokens": 26130,
+          "seconds": 52.68129160813987,
+          "answer_tokens": 2640,
+          "primary_accuracy": 0.1904218928164196,
+          "token_mean_answer_loss": 6.275024493616851
+        },
+        "metadata": {
+          "model": {
+            "name": "Qwen/Qwen3-0.6B-Base",
+            "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
+          },
+          "intervention": {
+            "kind": "learned",
+            "checkpoint": null,
+            "target_manifest": {
+              "format_version": 1,
+              "model": "Qwen/Qwen3-0.6B-Base",
+              "model_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+              "tokenizer": "Qwen/Qwen3-0.6B-Base",
+              "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+              "dtype": "float32",
+              "module_paths": ["model.layers.26.mlp.down_proj"],
+              "targets": [
+                {
+                  "module_path": "model.layers.26.mlp.down_proj",
+                  "shape": [1024, 3072],
+                  "target": {
+                    "layer": 26,
+                    "projection": "down_proj",
+                    "formulation": "cutoff",
+                    "initial_gates": null,
+                    "initial_cutoff": 922.5,
+                    "temperature": 32
+                  },
+                  "formulation": "cutoff",
+                  "trainable_gate_parameters": 1,
+                  "provenance": {
+                    "driver": "gesvd",
+                    "relative_error": 6.150891749712173e-06,
+                    "dtype": "float32",
+                    "device": "cuda:0",
+                    "torch_version": "2.14.1+cu126",
+                    "spectrum_scale": 1.0,
+                    "source_weight_sha256": "27012c1c5efde536016621844a6a33265d8749f3637321c26dd03597f05f841f",
+                    "source_bias_sha256": null,
+                    "factor_sha256": {
+                      "U": "46c677e8af4bb803d59dd32716d9f1db3138a213fda4fcfc18c488cdadf09366",
+                      "s": "5ee8b035c2fd54435eb93510bffe66f79365ae9689e5e0c0fcd0a184e13c32a9",
+                      "Vh": "55217df0e3739fc585575a699108da20baead3838559fa1251a7e23e74b29eb5",
+                      "bias": null
+                    }
+                  }
+                }
+              ],
+              "trainable_gate_parameters": 1
+            },
+            "gate_state_sha256": {
+              "model.layers.26.mlp.down_proj.gate_logits": "c9e7058c85537563d02b42a422cf158d0abe9270e2d025a784df8829eaf13b64"
+            },
+            "gate_summaries": {
+              "model.layers.26.mlp.down_proj": {
+                "formulation": "cutoff",
+                "components": 1024,
+                "minimum": 1.1875068395283961e-07,
+                "maximum": 0.9999998807907104,
+                "mean": 0.5011917352676392,
+                "sum": 513.2203369140625,
+                "cutoff": 513.7203369140625,
+                "temperature": 32.0
+              }
+            }
+          },
+          "dataset_sha256": "d017056125178a13728594e66a801357a8db9ed7973a7425554bb4271de9fc6f",
+          "manifest_sha256": "07ea67ce53c56acd76101494c389b622a55bc0742b28a459e13f9e33cf5cdb65",
+          "partition": "validation",
+          "partition_examples": 2631,
+          "limit": null,
+          "example_ids_sha256": "6745677ee858d495c9d9ab7e1edc3dd17973b6c222a23512b54b6a90f3ac4567",
+          "scoring": {
+            "primary": "matches(completion, answer): strip/lower substring",
+            "diagnostic": "matches(decoded prompt + completion, answer)",
+            "do_sample": false,
+            "max_new_tokens": 10,
+            "min_new_tokens": 1,
+            "add_special_tokens": false,
+            "generation_padding": "left, EOS",
+            "loss_padding": "right, EOS; crop to real sequence length",
+            "answer_loss": "shared answer_nll; summed CE over shifted answer tokens",
+            "generation_use_cache": true,
+            "loss_use_cache": false
+          },
+          "evaluator_sha256": "87ddcd20996e0eef4d91c73a72bf943a49d4a76acc6f01174b101a599cc618ac",
+          "evaluation_entry_sha256": "a0874618dd486c8fac14fac2b8990415781459ce284c6377e6078920ced0cc71",
+          "tokenization": {
+            "model": "Qwen/Qwen3-0.6B-Base",
+            "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "max_length": 2048,
+            "pad_id": 151643,
+            "padding_side": "right",
+            "add_special_tokens": false,
+            "truncation": "reject",
+            "boundary": "shared answer_tokens"
+          },
+          "batch_size": 16,
+          "numerics": {
+            "dtype": "float32",
+            "attention": "eager",
+            "tf32_matmul": false,
+            "tf32_cudnn": false,
+            "deterministic_algorithms": true,
+            "device": "cuda:0",
+            "cuda_visible_devices": "1"
+          },
+          "software": {
+            "torch": "2.14.1+cu126",
+            "transformers": "5.20.2",
+            "tokenizers": "0.23.3",
+            "huggingface-hub": "2.3.0",
+            "numpy": "2.5.4",
+            "python": "3.13.1",
+            "cuda_runtime": "12.6"
+          },
+          "test_evaluated": false
+        },
+        "correct": 501,
+        "rows_sha256": "15cfef16d720f805a1d802fdb6f3d0c97911f923f3e985a1fc170f41f847f20b",
+        "used_for_selection": false
+      }
+    }
+  },
+  "elapsed_seconds": 967.9979887008667,
+  "peak_allocated_bytes": 4159772160,
+  "peak_reserved_bytes": 5838471168,
+  "target_manifest": {
+    "format_version": 1,
+    "model": "Qwen/Qwen3-0.6B-Base",
+    "model_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+    "tokenizer": "Qwen/Qwen3-0.6B-Base",
+    "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+    "dtype": "float32",
+    "module_paths": ["model.layers.26.mlp.down_proj", "model.layers.27.mlp.up_proj"],
+    "targets": [
+      {
+        "module_path": "model.layers.26.mlp.down_proj",
+        "shape": [1024, 3072],
+        "target": {
+          "layer": 26,
+          "projection": "down_proj",
+          "formulation": "cutoff",
+          "initial_gates": null,
+          "initial_cutoff": 922.5,
+          "temperature": 32
+        },
+        "formulation": "cutoff",
+        "trainable_gate_parameters": 1,
+        "provenance": {
+          "driver": "gesvd",
+          "relative_error": 6.150891749712173e-06,
+          "dtype": "float32",
+          "device": "cuda:0",
+          "torch_version": "2.14.1+cu126",
+          "spectrum_scale": 1.0,
+          "source_weight_sha256": "27012c1c5efde536016621844a6a33265d8749f3637321c26dd03597f05f841f",
+          "source_bias_sha256": null,
+          "factor_sha256": {
+            "U": "46c677e8af4bb803d59dd32716d9f1db3138a213fda4fcfc18c488cdadf09366",
+            "s": "5ee8b035c2fd54435eb93510bffe66f79365ae9689e5e0c0fcd0a184e13c32a9",
+            "Vh": "55217df0e3739fc585575a699108da20baead3838559fa1251a7e23e74b29eb5",
+            "bias": null
+          }
+        }
+      },
+      {
+        "module_path": "model.layers.27.mlp.up_proj",
+        "shape": [3072, 1024],
+        "target": {
+          "layer": 27,
+          "projection": "up_proj",
+          "formulation": "cutoff",
+          "initial_gates": null,
+          "initial_cutoff": 922.5,
+          "temperature": 32
+        },
+        "formulation": "cutoff",
+        "trainable_gate_parameters": 1,
+        "provenance": {
+          "driver": "gesvd",
+          "relative_error": 5.390488240664126e-06,
+          "dtype": "float32",
+          "device": "cuda:0",
+          "torch_version": "2.14.1+cu126",
+          "spectrum_scale": 1.0,
+          "source_weight_sha256": "121f2ec939ea4da9b6d9b11a21251e209bb7b674ce0d2a67467278abd1368a67",
+          "source_bias_sha256": null,
+          "factor_sha256": {
+            "U": "1dab58dffe4c086d1dea8a8cc81ccfd673de896543048c2e25e30107a249ed84",
+            "s": "6e08a09feb8f5cdf046f46966cab266cdf8306ce710628721de966802313c927",
+            "Vh": "570b971f333bbc8b680ecd468631ec15f7172ea50e00ae3b298df695c3194163",
+            "bias": null
+          }
+        }
+      }
+    ],
+    "trainable_gate_parameters": 2
+  },
+  "selected_gate_states": {
+    "model.layers.26.mlp.down_proj": {
+      "gates": [0.9999998807907104, 0.9999998807907104, 0.9999998807907104, 0.9999998807907104, 0.9999998807907104, 0.9999998807907104, 0.9999998807907104, 0.9999998807907104, 0.9999998807907104, 0.9999998807907104, 0.9999998807907104, 0.9999998807907104, 0.9999998807907104, 0.9999998807907104, 0.9999998807907104, 0.9999998807907104, 0.9999997615814209, 0.9999997615814209, 0.9999997615814209, 0.9999997615814209, 0.9999997615814209, 0.9999997615814209, 0.9999997615814209, 0.9999997615814209, 0.9999997615814209, 0.9999997615814209, 0.9999997615814209, 0.9999997615814209, 0.9999997615814209, 0.9999997615814209, 0.9999997615814209, 0.9999997615814209, 0.9999996423721313, 0.9999996423721313, 0.9999996423721313, 0.9999996423721313, 0.9999996423721313, 0.9999996423721313, 0.9999996423721313, 0.9999996423721313, 0.9999996423721313, 0.9999996423721313, 0.9999996423721313, 0.9999995231628418, 0.9999995231628418, 0.9999995231628418, 0.9999995231628418, 0.9999995231628418, 0.9999995231628418, 0.9999995231628418, 0.9999995231628418, 0.9999994039535522, 0.9999994039535522, 0.9999994039535522, 0.9999994039535522, 0.9999994039535522, 0.9999994039535522, 0.9999994039535522, 0.9999992847442627, 0.9999992847442627, 0.9999992847442627, 0.9999992847442627, 0.9999992847442627, 0.9999991655349731, 0.9999991655349731, 0.9999991655349731, 0.9999991655349731, 0.9999991655349731, 0.9999990463256836, 0.9999990463256836, 0.9999990463256836, 0.9999990463256836, 0.999998927116394, 0.999998927116394, 0.999998927116394, 0.9999988079071045, 0.9999988079071045, 0.9999988079071045, 0.9999986886978149, 0.9999986886978149, 0.9999986886978149, 0.9999985694885254, 0.9999985694885254, 0.9999985694885254, 0.9999984502792358, 0.9999984502792358, 0.9999983310699463, 0.9999983310699463, 0.9999983310699463, 0.9999982118606567, 0.9999982118606567, 0.9999980926513672, 0.9999980926513672, 0.9999979734420776, 0.9999979734420776, 0.9999978542327881, 0.9999977350234985, 0.9999977350234985, 0.999997615814209, 0.999997615814209, 0.9999974966049194, 0.9999973773956299, 0.9999973773956299, 0.9999972581863403, 0.9999971389770508, 0.9999970197677612, 0.9999970197677612, 0.9999969005584717, 0.9999967813491821, 0.9999966621398926, 0.999996542930603, 0.9999964237213135, 0.9999963045120239, 0.9999961853027344, 0.9999960660934448, 0.9999959468841553, 0.9999958276748657, 0.9999957084655762, 0.9999955892562866, 0.9999954700469971, 0.9999953508377075, 0.999995231628418, 0.9999949932098389, 0.9999948740005493, 0.9999947547912598, 0.9999945163726807, 0.9999943971633911, 0.999994158744812, 0.9999940395355225, 0.9999938011169434, 0.9999935626983643, 0.9999934434890747, 0.9999932050704956, 0.9999929666519165, 0.9999927282333374, 0.9999924898147583, 0.9999922513961792, 0.9999920129776001, 0.999991774559021, 0.9999915361404419, 0.9999912977218628, 0.9999909400939941, 0.999990701675415, 0.9999903440475464, 0.9999901056289673, 0.9999897480010986, 0.9999895095825195, 0.9999891519546509, 0.9999887943267822, 0.9999884366989136, 0.9999880790710449, 0.9999877214431763, 0.9999872446060181, 0.9999868869781494, 0.9999864101409912, 0.9999860525131226, 0.9999855756759644, 0.9999850988388062, 0.999984622001648, 0.9999841451644897, 0.9999836683273315, 0.9999831914901733, 0.9999825954437256, 0.9999821186065674, 0.9999815225601196, 0.9999809265136719, 0.9999803304672241, 0.9999797344207764, 0.9999790191650391, 0.9999784231185913, 0.999977707862854, 0.9999769926071167, 0.9999762773513794, 0.9999754428863525, 0.9999747276306152, 0.9999738931655884, 0.9999730587005615, 0.9999722242355347, 0.9999713897705078, 0.9999704360961914, 0.999969482421875, 0.9999685287475586, 0.9999675750732422, 0.9999665021896362, 0.9999654293060303, 0.9999643564224243, 0.9999631643295288, 0.9999619722366333, 0.9999607801437378, 0.9999595880508423, 0.9999582767486572, 0.9999569654464722, 0.9999556541442871, 0.9999542236328125, 0.9999527931213379, 0.9999512434005737, 0.9999496936798096, 0.9999481439590454, 0.9999464750289917, 0.999944806098938, 0.9999430179595947, 0.9999412298202515, 0.9999393224716187, 0.9999374151229858, 0.9999353885650635, 0.9999333620071411, 0.9999312162399292, 0.9999290704727173, 0.9999268054962158, 0.9999245405197144, 0.9999220371246338, 0.9999196529388428, 0.9999170303344727, 0.9999144077301025, 0.9999116659164429, 0.9999089241027832, 0.999906063079834, 0.9999030828475952, 0.9998999834060669, 0.999896764755249, 0.9998935461044312, 0.9998900890350342, 0.9998866319656372, 0.9998830556869507, 0.9998793601989746, 0.999875545501709, 0.9998716115951538, 0.9998674392700195, 0.9998632669448853, 0.9998589754104614, 0.9998544454574585, 0.999849796295166, 0.999845027923584, 0.9998401403427124, 0.9998350143432617, 0.999829888343811, 0.9998244643211365, 0.9998189806938171, 0.9998131394386292, 0.9998072981834412, 0.9998010993003845, 0.9997947812080383, 0.9997883439064026, 0.9997815489768982, 0.9997746348381042, 0.9997674822807312, 0.999760091304779, 0.9997524619102478, 0.9997445940971375, 0.999736487865448, 0.9997281432151794, 0.9997195601463318, 0.9997106194496155, 0.9997014403343201, 0.9996919631958008, 0.9996821880340576, 0.9996721744537354, 0.9996616840362549, 0.9996509552001953, 0.9996398687362671, 0.9996284246444702, 0.9996166229248047, 0.9996045231819153, 0.9995920062065125, 0.9995790123939514, 0.9995656609535217, 0.9995518326759338, 0.9995377063751221, 0.9995230436325073, 0.9995079040527344, 0.9994922876358032, 0.9994761347770691, 0.9994595646858215, 0.9994423985481262, 0.9994246959686279, 0.9994064569473267, 0.9993876218795776, 0.9993681311607361, 0.9993481040000916, 0.9993274211883545, 0.9993060827255249, 0.9992840886116028, 0.9992614388465881, 0.9992380142211914, 0.9992138147354126, 0.9991888403892517, 0.9991631507873535, 0.9991366267204285, 0.9991092085838318, 0.9990808963775635, 0.9990517497062683, 0.9990217685699463, 0.9989907145500183, 0.9989587068557739, 0.9989256262779236, 0.9988916516304016, 0.9988565444946289, 0.9988202452659607, 0.9987828135490417, 0.9987442493438721, 0.9987044334411621, 0.9986633062362671, 0.9986209869384766, 0.9985772371292114, 0.9985321760177612, 0.9984857439994812, 0.9984377026557922, 0.9983881711959839, 0.9983370304107666, 0.9982843995094299, 0.9982300400733948, 0.9981739521026611, 0.998116135597229, 0.9980564117431641, 0.9979947805404663, 0.9979312419891357, 0.9978657364845276, 0.9977982044219971, 0.9977284073829651, 0.9976564645767212, 0.9975823163986206, 0.9975057244300842, 0.9974266886711121, 0.9973452687263489, 0.9972612857818604, 0.9971745014190674, 0.9970851540565491, 0.996992826461792, 0.9968976974487305, 0.9967995882034302, 0.9966983199119568, 0.9965937733650208, 0.9964860677719116, 0.9963749051094055, 0.996260404586792, 0.9961420893669128, 0.9960201382637024, 0.9958943128585815, 0.9957644939422607, 0.9956306219100952, 0.9954925775527954, 0.9953501224517822, 0.9952032566070557, 0.9950518012046814, 0.9948953986167908, 0.9947342872619629, 0.9945681095123291, 0.9943965673446655, 0.9942197799682617, 0.994037389755249, 0.9938492178916931, 0.9936552047729492, 0.9934551119804382, 0.9932488203048706, 0.9930359721183777, 0.9928165674209595, 0.9925901889801025, 0.9923567771911621, 0.9921160340309143, 0.9918678402900696, 0.9916118383407593, 0.9913478493690491, 0.9910756349563599, 0.9907949566841125, 0.9905056357383728, 0.9902071356773376, 0.9898994565010071, 0.9895821809768677, 0.9892549514770508, 0.9889177083969116, 0.9885699152946472, 0.9882113337516785, 0.9878416657447815, 0.9874605536460876, 0.9870677590370178, 0.9866626858711243, 0.9862450361251831, 0.9858147501945496, 0.9853709936141968, 0.9849136471748352, 0.9844421744346619, 0.9839562773704529, 0.9834554195404053, 0.9829391241073608, 0.9824070930480957, 0.9818587899208069, 0.9812937378883362, 0.9807114005088806, 0.9801111817359924, 0.9794928431510925, 0.9788556694984436, 0.9781991243362427, 0.9775225520133972, 0.9768255949020386, 0.9761075973510742, 0.9753678441047668, 0.9746057391166687, 0.9738207459449768, 0.9730121493339539, 0.9721793532371521, 0.9713215827941895, 0.9704380035400391, 0.969528317451477, 0.9685913920402527, 0.9676266312599182, 0.9666332602500916, 0.9656105041503906, 0.9645575881004333, 0.9634735584259033, 0.962357759475708, 0.9612092971801758, 0.9600271582603455, 0.9588105082511902, 0.9575585126876831, 0.9562702178955078, 0.9549446105957031, 0.9535807371139526, 0.9521777629852295, 0.9507344961166382, 0.9492500424385071, 0.9477232098579407, 0.9461531639099121, 0.9445385932922363, 0.9428787231445312, 0.9411721229553223, 0.9394178986549377, 0.9376147985458374, 0.9357616305351257, 0.9338573217391968, 0.9319007396697998, 0.9298905730247498, 0.9278257489204407, 0.9257048964500427, 0.9235268831253052, 0.921290397644043, 0.9189943671226501, 0.9166373014450073, 0.9142180681228638, 0.9117353558540344, 0.9091880321502686, 0.9065746665000916, 0.9038940072059631, 0.9011448621749878, 0.8983259201049805, 0.8954358696937561, 0.892473578453064, 0.8894376754760742, 0.8863270878791809, 0.8831403851509094, 0.879876434803009, 0.8765340447425842, 0.873112142086029, 0.8696094751358032, 0.8660249710083008, 0.8623575568199158, 0.8586061000823975, 0.8547695875167847, 0.8508471250534058, 0.8468376994132996, 0.8427403569221497, 0.838554322719574, 0.8342787623405457, 0.8299129009246826, 0.8254562020301819, 0.8209078907966614, 0.8162674307823181, 0.8115342259407043, 0.8067080974578857, 0.8017885088920593, 0.7967752814292908, 0.791668176651001, 0.7864671349525452, 0.7811721563339233, 0.775783360004425, 0.7703008055686951, 0.764724850654602, 0.7590559124946594, 0.7532944083213806, 0.7474409937858582, 0.7414963841438293, 0.7354613542556763, 0.7293367981910706, 0.7231239676475525, 0.7168237566947937, 0.7104376554489136, 0.7039669752120972, 0.6974133253097534, 0.6907783150672913, 0.684063732624054, 0.6772714257240295, 0.6704034805297852, 0.6634619832038879, 0.6564492583274841, 0.6493675708770752, 0.6422194838523865, 0.6350076198577881, 0.6277346014976501, 0.6204033493995667, 0.613016664981842, 0.6055776476860046, 0.5980893969535828, 0.5905550718307495, 0.5829780101776123, 0.5753615498542786, 0.5677091479301453, 0.5600242614746094, 0.5523105263710022, 0.5445715188980103, 0.5368109345436096, 0.5290324091911316, 0.5212398767471313, 0.5134369134902954, 0.5056273937225342, 0.49781519174575806, 0.49000394344329834, 0.48219770193099976, 0.47440004348754883, 0.46661487221717834, 0.45884591341018677, 0.45109695196151733, 0.4433716833591461, 0.43567362427711487, 0.42800644040107727, 0.42037370800971985, 0.4127788841724396, 0.40522530674934387, 0.39771637320518494, 0.39025524258613586, 0.38284510374069214, 0.37548908591270447, 0.36819005012512207, 0.36095085740089417, 0.3537743389606476, 0.34666311740875244, 0.3396196961402893, 0.33264651894569397, 0.3257458806037903, 0.3189200162887573, 0.31217092275619507, 0.3055006265640259, 0.29891088604927063, 0.2924034893512726, 0.2859799265861511, 0.279641717672348, 0.2733902037143707, 0.26722660660743713, 0.2611520290374756, 0.2551674544811249, 0.24927374720573425, 0.2434716671705246, 0.23776185512542725, 0.23214484751224518, 0.2266211360692978, 0.22119098901748657, 0.21585460007190704, 0.21061214804649353, 0.20546366274356842, 0.20040908455848694, 0.19544827938079834, 0.19058097898960114, 0.18580691516399384, 0.1811256855726242, 0.17653679847717285, 0.17203976213932037, 0.16763396561145782, 0.16331873834133148, 0.15909336507320404, 0.15495705604553223, 0.15090899169445038, 0.14694827795028687, 0.14307402074337006, 0.13928520679473877, 0.1355808675289154, 0.131959930062294, 0.1284213364124298, 0.12496397644281387, 0.12158671766519547, 0.11828838288784027, 0.11506779491901398, 0.11192377656698227, 0.10885509848594666, 0.10586050897836685, 0.10293880105018616, 0.1000886932015419, 0.0973089337348938, 0.09459828585386276, 0.09195543080568314, 0.08937913179397583, 0.08686809986829758, 0.0844210833311081, 0.08203679323196411, 0.07971398532390594, 0.07745139300823212, 0.07524777203798294, 0.07310188561677933, 0.07101249694824219, 0.06897837668657303, 0.06699831783771515, 0.06507112830877304, 0.0631956160068512, 0.061370622366666794, 0.059594977647066116, 0.05786753073334694, 0.056187164038419724, 0.054552774876356125, 0.0529632568359375, 0.05141753703355789, 0.04991454631090164, 0.04845324531197548, 0.047032613307237625, 0.0456516295671463, 0.044309310615062714, 0.043004684150218964, 0.04173678904771805, 0.04050469771027565, 0.03930748254060745, 0.038144249469041824, 0.03701411187648773, 0.03591620922088623, 0.03484969213604927, 0.03381373733282089, 0.03280753269791603, 0.03183027729392052, 0.030881205573678017, 0.029959553852677345, 0.029064586386084557, 0.02819557674229145, 0.02735181711614132, 0.026532618328928947, 0.025737304240465164, 0.02496522106230259, 0.02421572059392929, 0.023488182574510574, 0.022781990468502045, 0.022096548229455948, 0.021431278437376022, 0.020785612985491753, 0.020158998668193817, 0.019550899043679237, 0.01896078698337078, 0.01838815212249756, 0.017832495272159576, 0.017293335869908333, 0.016770197078585625, 0.01626262441277504, 0.015770167112350464, 0.015292389318346977, 0.014828869141638279, 0.01437919307500124, 0.013942960649728775, 0.013519780710339546, 0.013109272345900536, 0.01271106954663992, 0.012324810959398746, 0.011950148269534111, 0.011586740612983704, 0.011234259232878685, 0.010892381891608238, 0.010560798458755016, 0.01023920439183712, 0.009927303530275822, 0.009624811820685863, 0.00933145172894001, 0.009046949446201324, 0.008771046064794064, 0.008503483608365059, 0.008244015276432037, 0.007992401719093323, 0.00774840684607625, 0.007511803414672613, 0.007282372564077377, 0.007059900090098381, 0.006844176445156336, 0.006634999997913837, 0.006432176101952791, 0.006235512904822826, 0.006044825538992882, 0.005859935190528631, 0.005680668633431196, 0.005506855435669422, 0.005338331684470177, 0.005174938589334488, 0.005016521085053682, 0.004862929228693247, 0.004714018199592829, 0.004569645971059799, 0.004429675173014402, 0.00429397402331233, 0.004162412136793137, 0.004034864716231823, 0.003911210689693689, 0.003791331546381116, 0.0036751131992787123, 0.0035624445881694555, 0.003453217912465334, 0.0033473295625299215, 0.0032446770928800106, 0.0031451627146452665, 0.003048691200092435, 0.002955170115455985, 0.0028645095881074667, 0.002776622772216797, 0.002691424684599042, 0.002608834533020854, 0.0025287719909101725, 0.002451160456985235, 0.002375925425440073, 0.002302994253113866, 0.002232296857982874, 0.002163764787837863, 0.0020973323844373226, 0.0020329353865236044, 0.0019705118611454964, 0.0019100013887509704, 0.001851345645263791, 0.001794487820006907, 0.001739373430609703, 0.0016859486931934953, 0.001634162268601358, 0.0015839640982449055, 0.0015353055205196142, 0.0014881392708048224, 0.0014424200635403395, 0.0013981035444885492, 0.0013551466399803758, 0.0013135081389918923, 0.0012731470633298159, 0.0012340247631072998, 0.0011961032869294286, 0.001159345731139183, 0.0011237164726480842, 0.0010891809361055493, 0.001055705826729536, 0.001023258431814611, 0.0009918073192238808, 0.0009613219299353659, 0.0009317726944573224, 0.0009031308582052588, 0.0008753689471632242, 0.0008484593708999455, 0.0008223765180446208, 0.000797094835434109, 0.0007725897594355047, 0.0007488374249078333, 0.0007258148398250341, 0.0007034996524453163, 0.0006818699766881764, 0.0006609049160033464, 0.0006405840395018458, 0.000620887556578964, 0.0006017963169142604, 0.0005832918686792254, 0.0005653559346683323, 0.0005479713436216116, 0.0005311209824867547, 0.0005147884949110448, 0.0004989580484107137, 0.0004836141597479582, 0.0004687418695539236, 0.0004543267423287034, 0.0004403547791298479, 0.000426812213845551, 0.0004136860079597682, 0.00040096332668326795, 0.0003886318008881062, 0.0003766793815884739, 0.00036509439814835787, 0.00035386558738537133, 0.00034298200625926256, 0.0003324330609757453, 0.0003222084778826684, 0.00031229827436618507, 0.0003026927588507533, 0.00029338261811062694, 0.00028435877175070345, 0.000275612372206524, 0.00026713492115959525, 0.0002589181822258979, 0.00025095412274822593, 0.0002432349429000169, 0.00023575316299684346, 0.0002285014488734305, 0.00022147275740280747, 0.0002146602055290714, 0.0002080572012346238, 0.00020165725436527282, 0.00019545410759747028, 0.00018944175099022686, 0.00018361432012170553, 0.00017796611064113677, 0.00017249159282073379, 0.00016718546976335347, 0.0001620425609871745, 0.00015705781697761267, 0.0001522263919468969, 0.00014754357107449323, 0.00014300478505901992, 0.00013860559556633234, 0.00013434172433335334, 0.0001302090095123276, 0.00012620340567082167, 0.00012232099834363908, 0.0001185580258606933, 0.00011491078475955874, 0.00011137576075270772, 0.00010794946865644306, 0.000104628546978347, 0.00010140979429706931, 9.82900382950902e-05, 9.526625944999978e-05, 9.23355037230067e-05, 8.949489711085334e-05, 8.674166019773111e-05, 8.40731299831532e-05, 8.14866871223785e-05, 7.897979958215728e-05, 7.65500299166888e-05, 7.419500616379082e-05, 7.191243639681488e-05, 6.970007962081581e-05, 6.75557748763822e-05, 6.547743396367878e-05, 6.34630341664888e-05, 6.151060370029882e-05, 5.961823990219273e-05, 5.77840801270213e-05, 5.6006352679105476e-05, 5.428330769063905e-05, 5.2613271691370755e-05, 5.099461486679502e-05, 4.942575833410956e-05, 4.790515959030017e-05, 4.643133797799237e-05, 4.500286377151497e-05, 4.361832907306962e-05, 4.2276391468476504e-05, 4.097573400940746e-05, 3.971509795519523e-05, 3.8493239117087796e-05, 3.730897151399404e-05, 3.61611382686533e-05, 3.5048611607635394e-05, 3.397031832719222e-05, 3.2925192499533296e-05, 3.1912226404529065e-05, 3.0930419598007575e-05, 2.997882074851077e-05, 2.9056493076495826e-05, 2.81625434581656e-05, 2.729609695961699e-05, 2.6456305931787938e-05, 2.5642353648436256e-05, 2.4853441573213786e-05, 2.4088798454613425e-05, 2.3347682144958526e-05, 2.262936504848767e-05, 2.1933148673269898e-05, 2.1258350898278877e-05, 2.060431506833993e-05, 1.99703990801936e-05, 1.9355986296432093e-05, 1.8760476450552233e-05, 1.8183285646955483e-05, 1.7623855455894955e-05, 1.7081636542570777e-05, 1.6556097762077115e-05, 1.6046729797380976e-05, 1.555303060740698e-05, 1.50745227074367e-05, 1.4610733160225209e-05, 1.4161215403873939e-05, 1.3725527423957828e-05, 1.3303241757967044e-05, 1.2893949133285787e-05, 1.2497249372245278e-05, 1.211275412060786e-05, 1.1740088666556403e-05, 1.1378888302715495e-05, 1.1028800145140849e-05, 1.06894831333193e-05, 1.03606053016847e-05, 1.0041847417596728e-05, 9.73289479588857e-06, 9.433448212803341e-06, 9.143213901552372e-06, 8.861909009283409e-06, 8.589258868596517e-06, 8.324997907038778e-06, 8.068866009125486e-06, 7.820615792297758e-06, 7.580002602480818e-06, 7.346792244788958e-06, 7.120756436052034e-06, 6.901675078552216e-06, 6.689334441034589e-06, 6.483526703959797e-06, 6.2840504142513964e-06, 6.090712304285262e-06, 5.903321834921371e-06, 5.721696652472019e-06, 5.54565940547036e-06, 5.375038199417759e-06, 5.209666596783791e-06, 5.0493827075115405e-06, 4.894030098512303e-06, 4.743457793665584e-06, 4.597517545334995e-06, 4.456067472347058e-06, 4.3189688767597545e-06, 4.186088972346624e-06, 4.057296791870613e-06, 3.932468189304927e-06, 3.8114790186227765e-06, 3.6942124097549822e-06, 3.580553766369121e-06, 3.470392130111577e-06, 3.363619953233865e-06, 3.260132416471606e-06, 3.159829020660254e-06, 3.0626117677456932e-06, 2.968385160784237e-06, 2.877058022932033e-06, 2.7885403142136056e-06, 2.7027463147533126e-06, 2.6195916689175647e-06, 2.5389956590515794e-06, 2.4608791591163026e-06, 2.3851659989304608e-06, 2.311782282049535e-06, 2.24065638576576e-06, 2.1717187337344512e-06, 2.104902250721352e-06, 2.04014122573426e-06, 1.977372903638752e-06, 1.916535666168784e-06, 1.857570168795064e-06, 1.800418885977706e-06, 1.7450257701057126e-06, 1.6913371609916794e-06, 1.6393003079429036e-06, 1.5888642792560859e-06, 1.5399800759041682e-06, 1.4925999494153075e-06, 1.4466775155597134e-06, 1.4021680954101612e-06, 1.3590280332209659e-06, 1.3172151511753327e-06, 1.2766887493853574e-06, 1.237409151144675e-06, 1.1993382713626488e-06, 1.162438479695993e-06, 1.126674078477663e-06, 1.0920099384748028e-06, 1.0584124083834467e-06, 1.0258485190206557e-06, 9.942864380718675e-07, 9.63695583777735e-07, 9.340457722828432e-07, 9.053082408172486e-07, 8.774547950451961e-07, 8.50458377499308e-07, 8.24292555989814e-07, 7.989317509782268e-07, 7.743512924207607e-07, 7.505269650209812e-07, 7.274357471942494e-07, 7.050549015730212e-07, 6.833626571278728e-07, 6.623377544201503e-07, 6.419598435059015e-07, 6.222087449714309e-07, 6.0306541627142e-07, 5.845111559210636e-07, 5.665276034960698e-07, 5.490973649102671e-07, 5.322034439814161e-07, 5.158292424312094e-07, 4.999588441023661e-07, 4.84576787584956e-07, 4.696678956861433e-07, 4.5521778702095617e-07, 4.412121654695511e-07, 4.276375307199487e-07, 4.144804961470072e-07, 4.01728271981483e-07, 3.8936840951464546e-07, 3.7738882951998676e-07, 3.657777938315121e-07, 3.5452396218715876e-07, 3.4361642065050546e-07, 3.3304445423709694e-07, 3.227977742881194e-07, 3.1286631951843447e-07, 3.0324045496854524e-07, 2.939107162092114e-07, 2.848680367151246e-07, 2.7610357733465207e-07, 2.676087831332552e-07, 2.593753265500709e-07, 2.513951926630398e-07, 2.436605655020685e-07, 2.3616389910330327e-07, 2.2889793171998463e-07, 2.2185547265962668e-07, 2.1502970071196614e-07, 2.0841393677528686e-07, 2.020017149106934e-07, 1.957867681312564e-07, 1.8976304261286714e-07, 1.8392465506167355e-07, 1.782658927140801e-07, 1.727812275476026e-07, 1.6746530207001342e-07, 1.623129293193415e-07, 1.5731909286387236e-07, 1.5247890416958398e-07, 1.477876168110015e-07, 1.4324068331461604e-07, 1.388336130503376e-07, 1.3456215697260632e-07, 1.3042210866842652e-07, 1.264094464659138e-07, 1.2252023395831202e-07, 1.1875068395283961e-07],
+      "gate_logits": 0.004762166179716587,
+      "temperature": 32.0,
+      "cutoff": 513.7203369140625
+    },
+    "model.layers.27.mlp.up_proj": {
+      "gates": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.9999998807907104, 0.9999998807907104, 0.9999998807907104, 0.9999998807907104, 0.9999998807907104, 0.9999998807907104, 0.9999998807907104, 0.9999998807907104, 0.9999998807907104, 0.9999998807907104, 0.9999998807907104, 0.9999998807907104, 0.9999998807907104, 0.9999998807907104, 0.9999998807907104, 0.9999998807907104, 0.9999998807907104, 0.9999998807907104, 0.9999998807907104, 0.9999998807907104, 0.9999998807907104, 0.9999998807907104, 0.9999998807907104, 0.9999998807907104, 0.9999998807907104, 0.9999998807907104, 0.9999998807907104, 0.9999998807907104, 0.9999998807907104, 0.9999998807907104, 0.9999998807907104, 0.9999998807907104, 0.9999998807907104, 0.9999998807907104, 0.9999998807907104, 0.9999997615814209, 0.9999997615814209, 0.9999997615814209, 0.9999997615814209, 0.9999997615814209, 0.9999997615814209, 0.9999997615814209, 0.9999997615814209, 0.9999997615814209, 0.9999997615814209, 0.9999997615814209, 0.9999997615814209, 0.9999997615814209, 0.9999997615814209, 0.9999997615814209, 0.9999997615814209, 0.9999996423721313, 0.9999996423721313, 0.9999996423721313, 0.9999996423721313, 0.9999996423721313, 0.9999996423721313, 0.9999996423721313, 0.9999996423721313, 0.9999996423721313, 0.9999996423721313, 0.9999996423721313, 0.9999995231628418, 0.9999995231628418, 0.9999995231628418, 0.9999995231628418, 0.9999995231628418, 0.9999995231628418, 0.9999995231628418, 0.9999995231628418, 0.9999994039535522, 0.9999994039535522, 0.9999994039535522, 0.9999994039535522, 0.9999994039535522, 0.9999994039535522, 0.9999992847442627, 0.9999992847442627, 0.9999992847442627, 0.9999992847442627, 0.9999992847442627, 0.9999992847442627, 0.9999991655349731, 0.9999991655349731, 0.9999991655349731, 0.9999991655349731, 0.9999990463256836, 0.9999990463256836, 0.9999990463256836, 0.9999990463256836, 0.999998927116394, 0.999998927116394, 0.999998927116394, 0.999998927116394, 0.9999988079071045, 0.9999988079071045, 0.9999988079071045, 0.9999986886978149, 0.9999986886978149, 0.9999986886978149, 0.9999985694885254, 0.9999985694885254, 0.9999985694885254, 0.9999984502792358, 0.9999984502792358, 0.9999983310699463, 0.9999983310699463, 0.9999982118606567, 0.9999982118606567, 0.9999980926513672, 0.9999980926513672, 0.9999979734420776, 0.9999979734420776, 0.9999978542327881, 0.9999978542327881, 0.9999977350234985, 0.9999977350234985, 0.999997615814209, 0.9999974966049194, 0.9999974966049194, 0.9999973773956299, 0.9999972581863403, 0.9999972581863403, 0.9999971389770508, 0.9999970197677612, 0.9999969005584717, 0.9999969005584717, 0.9999967813491821, 0.9999966621398926, 0.999996542930603, 0.9999964237213135, 0.9999963045120239, 0.9999961853027344, 0.9999960660934448, 0.9999959468841553, 0.9999958276748657, 0.9999957084655762, 0.9999955892562866, 0.9999954700469971, 0.999995231628418, 0.9999951124191284, 0.9999949932098389, 0.9999947547912598, 0.9999946355819702, 0.9999945163726807, 0.9999942779541016, 0.999994158744812, 0.9999939203262329, 0.9999938011169434, 0.9999935626983643, 0.9999933242797852, 0.999993085861206, 0.9999929666519165, 0.9999927282333374, 0.9999924898147583, 0.9999922513961792, 0.9999920129776001, 0.9999916553497314, 0.9999914169311523, 0.9999911785125732, 0.9999909400939941, 0.9999905824661255, 0.9999903440475464, 0.9999899864196777, 0.9999896287918091, 0.99998939037323, 0.9999890327453613, 0.9999886751174927, 0.999988317489624, 0.9999879598617554, 0.9999876022338867, 0.9999871253967285, 0.9999867677688599, 0.9999862909317017, 0.999985933303833, 0.9999854564666748, 0.9999849796295166, 0.9999845027923584, 0.9999840259552002, 0.999983549118042, 0.9999829530715942, 0.999982476234436, 0.9999818801879883, 0.9999812841415405, 0.9999806880950928, 0.999980092048645, 0.9999794960021973, 0.99997878074646, 0.9999781847000122, 0.9999774694442749, 0.9999767541885376, 0.9999760389328003, 0.9999752044677734, 0.9999744892120361, 0.9999736547470093, 0.9999728202819824, 0.9999719858169556, 0.9999710321426392, 0.9999701976776123, 0.9999692440032959, 0.9999682903289795, 0.9999672174453735, 0.9999661445617676, 0.9999650716781616, 0.9999639987945557, 0.9999628067016602, 0.9999617338180542, 0.9999604225158691, 0.9999592304229736, 0.9999579191207886, 0.9999566078186035, 0.9999551773071289, 0.9999537467956543, 0.9999523162841797, 0.9999507665634155, 0.9999492168426514, 0.9999476671218872, 0.9999459981918335, 0.9999442100524902, 0.999942421913147, 0.9999406337738037, 0.9999387264251709, 0.9999368190765381, 0.9999347925186157, 0.9999327659606934, 0.9999306201934814, 0.99992835521698, 0.9999260902404785, 0.999923825263977, 0.9999213218688965, 0.9999189376831055, 0.9999163150787354, 0.9999136924743652, 0.9999109506607056, 0.9999080896377563, 0.9999051094055176, 0.9999021291732788, 0.9998990297317505, 0.9998958110809326, 0.9998925924301147, 0.9998891353607178, 0.9998855590820312, 0.9998819828033447, 0.9998781681060791, 0.9998743534088135, 0.9998704195022583, 0.999866247177124, 0.9998619556427002, 0.9998576641082764, 0.9998531341552734, 0.999848484992981, 0.9998435974121094, 0.9998387098312378, 0.9998335838317871, 0.9998282194137573, 0.9998229146003723, 0.9998173117637634, 0.9998114705085754, 0.9998055100440979, 0.9997993111610413, 0.9997928738594055, 0.9997863173484802, 0.9997795224189758, 0.9997726082801819, 0.9997653365135193, 0.9997578263282776, 0.9997501969337463, 0.9997422099113464, 0.999734103679657, 0.9997256398200989, 0.9997169375419617, 0.9997078776359558, 0.9996987581253052, 0.9996891021728516, 0.9996793270111084, 0.999669075012207, 0.9996585845947266, 0.9996477365493774, 0.9996365308761597, 0.9996249675750732, 0.9996132254600525, 0.9996009469032288, 0.9995881915092468, 0.9995751976966858, 0.999561607837677, 0.9995477795600891, 0.9995334148406982, 0.999518632888794, 0.9995033740997314, 0.9994875192642212, 0.9994713664054871, 0.9994545578956604, 0.9994372725486755, 0.9994194507598877, 0.9994009733200073, 0.9993818998336792, 0.9993624091148376, 0.999342143535614, 0.9993212223052979, 0.9992997646331787, 0.9992775321006775, 0.9992545247077942, 0.9992309808731079, 0.9992066025733948, 0.99918133020401, 0.9991554021835327, 0.9991286396980286, 0.9991010427474976, 0.9990724325180054, 0.9990430474281311, 0.9990127086639404, 0.9989814162254333, 0.9989491105079651, 0.9989157915115356, 0.9988813996315002, 0.9988459348678589, 0.9988093376159668, 0.998771607875824, 0.9987326264381409, 0.9986925721168518, 0.9986510872840881, 0.9986082911491394, 0.9985641837120056, 0.9985186457633972, 0.9984716773033142, 0.9984233379364014, 0.99837327003479, 0.9983217120170593, 0.9982686042785645, 0.9982137680053711, 0.9981570839881897, 0.9980987906455994, 0.9980384707450867, 0.9979763627052307, 0.9979122281074524, 0.9978461265563965, 0.9977778792381287, 0.9977074861526489, 0.9976348876953125, 0.9975600242614746, 0.9974828362464905, 0.997403085231781, 0.9973209500312805, 0.9972360730171204, 0.9971485733985901, 0.9970583915710449, 0.996965229511261, 0.9968692660331726, 0.9967701435089111, 0.9966679215431213, 0.9965625405311584, 0.9964538812637329, 0.9963416457176208, 0.9962259531021118, 0.9961066842079163, 0.9959836006164551, 0.9958565831184387, 0.9957256317138672, 0.9955905675888062, 0.9954512715339661, 0.9953075051307678, 0.9951592087745667, 0.9950063228607178, 0.9948487281799316, 0.9946860074996948, 0.9945182204246521, 0.9943453073501587, 0.9941667318344116, 0.99398273229599, 0.9937928915023804, 0.993597149848938, 0.9933952689170837, 0.9931869506835938, 0.9929722547531128, 0.9927507638931274, 0.9925224184989929, 0.9922869205474854, 0.9920439720153809, 0.9917934536933899, 0.9915351867675781, 0.9912687540054321, 0.9909941554069519, 0.9907109141349792, 0.9904188513755798, 0.9901177287101746, 0.9898073077201843, 0.9894871711730957, 0.9891570806503296, 0.9888167381286621, 0.9884657859802246, 0.9881040453910828, 0.9877310395240784, 0.9873464703559875, 0.9869500994682312, 0.9865413904190063, 0.9861201047897339, 0.9856858253479004, 0.9852381348609924, 0.9847766160964966, 0.9843010306358337, 0.9838107824325562, 0.9833053946495056, 0.9827845692634583, 0.9822478890419006, 0.9816946387290955, 0.9811245203018188, 0.9805369973182678, 0.9799315333366394, 0.9793077111244202, 0.9786649346351624, 0.9780026078224182, 0.9773200750350952, 0.9766170382499695, 0.9758926033973694, 0.9751463532447815, 0.9743777513504028, 0.9735857844352722, 0.9727702140808105, 0.9719300866127014, 0.9710648655891418, 0.970173716545105, 0.9692561030387878, 0.9683111310005188, 0.967337965965271, 0.9663360714912415, 0.9653046131134033, 0.9642426371574402, 0.96314936876297, 0.9620240330696106, 0.9608657956123352, 0.9596735239028931, 0.9584466814994812, 0.9571840763092041, 0.9558849334716797, 0.9545482397079468, 0.953173041343689, 0.9517582654953003, 0.9503030180931091, 0.9488061666488647, 0.9472668766975403, 0.9456838369369507, 0.9440561532974243, 0.9423825740814209, 0.9406620860099792, 0.9388936161994934, 0.9370759129524231, 0.9352079629898071, 0.9332883954048157, 0.9313163161277771, 0.9292901158332825, 0.9272089600563049, 0.9250714182853699, 0.9228764176368713, 0.9206225872039795, 0.9183087348937988, 0.9159336090087891, 0.9134957790374756, 0.9109943509101868, 0.9084276556968689, 0.9057946801185608, 0.9030941128730774, 0.9003245830535889, 0.8974848985671997, 0.8945738077163696, 0.8915899395942688, 0.8885323405265808, 0.8853994011878967, 0.8821901679039001, 0.8789033889770508, 0.8755377531051636, 0.8720923066139221, 0.8685657382011414, 0.8649569749832153, 0.8612649440765381, 0.8574886322021484, 0.8536270260810852, 0.8496791124343872, 0.8456438779830933, 0.8415206670761108, 0.837308406829834, 0.8330064415931702, 0.8286139965057373, 0.8241304755210876, 0.8195551037788391, 0.8148874640464783, 0.8101270794868469, 0.8052734732627869, 0.8003265261650085, 0.7952857613563538, 0.790151059627533, 0.7849224209785461, 0.7795999050140381, 0.7741835117340088, 0.7686735391616821, 0.7630702257156372, 0.7573740482330322, 0.7515854835510254, 0.7457051873207092, 0.7397339344024658, 0.733672559261322, 0.7275220155715942, 0.7212833166122437, 0.7149577736854553, 0.7085467576980591, 0.7020514607429504, 0.6954737901687622, 0.6888152360916138, 0.6820776462554932, 0.6752629280090332, 0.6683731079101562, 0.6614104509353638, 0.654377281665802, 0.6472758054733276, 0.6401087641716003, 0.6328786015510559, 0.6255882382392883, 0.6182403564453125, 0.610837996006012, 0.6033841967582703, 0.5958821177482605, 0.5883349180221558, 0.5807458758354187, 0.5731185078620911, 0.565456211566925, 0.5577624440193176, 0.5500409603118896, 0.5422952771186829, 0.5345289707183838, 0.5267459750175476, 0.5189499258995056, 0.5111446976661682, 0.5033339858055115, 0.4955216646194458, 0.48771151900291443, 0.479907363653183, 0.4721130132675171, 0.46433225274086, 0.45656874775886536, 0.4488263726234436, 0.44110867381095886, 0.4334193170070648],
+      "gate_logits": 4.664100170135498,
+      "temperature": 32.0,
+      "cutoff": 1015.4267578125
+    }
+  },
+  "combined_checkpoint": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket014/cutoff/combined-gates.pt",
+    "sha256": "5263eb9e407408a614ed8f66f1c4011e6f51555f8d63a9e565693b3e25093f7b"
+  },
+  "numerical_controls": {
+    "raw_sha256": "3905f57e2a55c032aeada3ee143d521f7d303e4c01ae44428951909872c2fc63",
+    "summaries": {
+      "repeated_source_vs_source": {
+        "max_abs_diff": 0.0,
+        "max_relative_error": 0.0,
+        "strict_failures": 0,
+        "comparisons": 72
+      },
+      "dense_vs_source": {
+        "max_abs_diff": 0.001644134521484375,
+        "max_relative_error": 2.5825889679254033e-05,
+        "strict_failures": 72,
+        "comparisons": 72
+      },
+      "factorized_vs_source": {
+        "max_abs_diff": 0.0017371177673339844,
+        "max_relative_error": 2.831026904459577e-05,
+        "strict_failures": 72,
+        "comparisons": 72
+      },
+      "factorized_vs_dense": {
+        "max_abs_diff": 0.0005240440368652344,
+        "max_relative_error": 6.0243532971071545e-06,
+        "strict_failures": 14,
+        "comparisons": 72
+      }
+    },
+    "max_answer_CE_error": 2.765655517578125e-05,
+    "prediction_effects": {
+      "dense": {
+        "examples": 24,
+        "completions_equal": true,
+        "correct_equal": true,
+        "answer_nll_exact": false,
+        "max_answer_CE_error": 2.47955322265625e-05
+      },
+      "factorized": {
+        "examples": 24,
+        "completions_equal": true,
+        "correct_equal": true,
+        "answer_nll_exact": false,
+        "max_answer_CE_error": 2.765655517578125e-05
+      }
+    },
+    "scores": {
+      "source": {
+        "metrics": {
+          "examples": 24,
+          "accuracy": 0.3333333333333333,
+          "prompt_plus_completion_accuracy_diagnostic": 0.375,
+          "answer_cross_entropy_token_mean": 5.816841304302216,
+          "answer_cross_entropy_example_mean": 5.816841304302216,
+          "multi_token_answers": 0,
+          "boundary_fallbacks": 0,
+          "generated_tokens": 240,
+          "seconds": 7.357146996073425
+        },
+        "rows_sha256": "990dc260c2fdfeea47307eb01ad7c0452d701b55e993ae8edd03299744847765"
+      },
+      "dense": {
+        "metrics": {
+          "examples": 24,
+          "accuracy": 0.3333333333333333,
+          "prompt_plus_completion_accuracy_diagnostic": 0.375,
+          "answer_cross_entropy_token_mean": 5.816837797562282,
+          "answer_cross_entropy_example_mean": 5.816837797562282,
+          "multi_token_answers": 0,
+          "boundary_fallbacks": 0,
+          "generated_tokens": 240,
+          "seconds": 7.171418245881796
+        },
+        "rows_sha256": "84505c5d0d8f1207a31389abc3cf2d7d0fe9e7d015715e5954bd25dd721a4fff"
+      },
+      "factorized": {
+        "metrics": {
+          "examples": 24,
+          "accuracy": 0.3333333333333333,
+          "prompt_plus_completion_accuracy_diagnostic": 0.375,
+          "answer_cross_entropy_token_mean": 5.816838353872299,
+          "answer_cross_entropy_example_mean": 5.816838353872299,
+          "multi_token_answers": 0,
+          "boundary_fallbacks": 0,
+          "generated_tokens": 240,
+          "seconds": 7.455967198126018
+        },
+        "rows_sha256": "9c781180bdcbe9d5a068c05d2d583e12d04a5fed646d41e9623b1cf51073baaa"
+      }
+    },
+    "checks": {
+      "source_repeat_exact": true,
+      "weight_reconstruction": true,
+      "CE_effect_below_1e-4": true,
+      "source_relative_error_below_1e-4": true,
+      "factorized_dense_relative_error_below_1e-5": true,
+      "diagnostic_completions_unchanged": true
+    },
+    "accepted_roundoff": true,
+    "policy": "AGENTS.md: ordinary FP32 reconstruction error; raw thresholds unchanged"
+  },
+  "removal": {
+    "model.layers.26.mlp.down_proj": {
+      "metrics": {
+        "examples": 24,
+        "accuracy": 0.4166666666666667,
+        "prompt_plus_completion_accuracy_diagnostic": 0.4166666666666667,
+        "answer_cross_entropy_token_mean": 5.455694223443667,
+        "answer_cross_entropy_example_mean": 5.455694223443667,
+        "multi_token_answers": 0,
+        "boundary_fallbacks": 0,
+        "generated_tokens": 240,
+        "seconds": 7.248237025924027
+      },
+      "rows_sha256": "c4ef08b0161863756679ef1aaf2dd82273ed030b6cec533ede19659305e9f717",
+      "comparison_to_single": {
+        "examples": 24,
+        "completions_equal": true,
+        "correct_equal": true,
+        "answer_nll_exact": true,
+        "max_answer_CE_error": 0.0
+      }
+    },
+    "model.layers.27.mlp.up_proj": {
+      "metrics": {
+        "examples": 24,
+        "accuracy": 0.2916666666666667,
+        "prompt_plus_completion_accuracy_diagnostic": 0.375,
+        "answer_cross_entropy_token_mean": 5.7102870518962545,
+        "answer_cross_entropy_example_mean": 5.7102870518962545,
+        "multi_token_answers": 0,
+        "boundary_fallbacks": 0,
+        "generated_tokens": 240,
+        "seconds": 7.239059340208769
+      },
+      "rows_sha256": "6934adf18d2a0d58009f281c12072022da869307fdd588a255abebd49013a43b",
+      "comparison_to_single": {
+        "examples": 24,
+        "completions_equal": true,
+        "correct_equal": true,
+        "answer_nll_exact": true,
+        "max_answer_CE_error": 0.0
+      }
+    }
+  },
+  "pair_restoration": {
+    "examples": 24,
+    "completions_equal": true,
+    "correct_equal": true,
+    "answer_nll_exact": true,
+    "max_answer_CE_error": 0.0
+  },
+  "reload": {
+    "fitting": {
+      "examples": 10518,
+      "completions_equal": true,
+      "correct_equal": true,
+      "answer_nll_exact": true,
+      "max_answer_CE_error": 0.0
+    },
+    "validation": {
+      "examples": 2631,
+      "completions_equal": true,
+      "correct_equal": true,
+      "answer_nll_exact": true,
+      "max_answer_CE_error": 0.0
+    }
+  }
+}

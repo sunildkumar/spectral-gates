@@ -1,0 +1,1309 @@
+{
+  "status": "completed",
+  "formulation": "independent",
+  "data": {
+    "manifest_sha256": "07ea67ce53c56acd76101494c389b622a55bc0742b28a459e13f9e33cf5cdb65",
+    "dataset_sha256": "d017056125178a13728594e66a801357a8db9ed7973a7425554bb4271de9fc6f",
+    "ordered_example_ids_sha256": "4d520736b8a0a08ed823a7b7f3923740a02719fd9743a0241ef0c3c1b7c19833",
+    "examples": 10518,
+    "facts": 3506,
+    "partition": "fitting",
+    "answer_tokens": 10662
+  },
+  "model": {
+    "name": "Qwen/Qwen3-0.6B-Base",
+    "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
+  },
+  "optimization_steps": 0,
+  "test_evaluated": false,
+  "evaluation_list": {
+    "combined": ["fitting", "validation"],
+    "combined_reload": ["fitting", "validation"],
+    "layer26_single": ["fitting", "validation"],
+    "diagnostics": "24 saved fitting examples; removal and source/dense/open-factor controls",
+    "reuse": "compatible ticket013 base, layer27 single and layer27 up_proj 80% LASER"
+  },
+  "checkpoint_lineage": [
+    {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket013/upstream-ticket011/layer26-independent-selected.pt",
+      "sha256": "e69e2c9851106bb15afcde675353a22f1dc19f27ab023f30e793ae69da35c1ed"
+    },
+    {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket013/independent-v1/best-fitting-gates.pt",
+      "sha256": "4bab1204bafbfa6edd560eee77f1ab4d48d4ef0e8214e28cfeac6afd139f9dfe"
+    }
+  ],
+  "artifact_index_sha256": "dc37558d68ffc8608bed89c8e33d8336f8a08d3895c3070c3d6264cd29564a7d",
+  "source_sha256": {
+    "gate_training.py": "e7dcc4bce49f7dcb5858f30094fe00122ff2ae17494002c35d6cf44c58012dc7",
+    "gate_data.py": "e3ab73419afed7e00fd93eebd9ec11d2e2d5ed173a99240b78bcbfa1ba6d2544",
+    "qwen_gates.py": "02a63465ef14f92f91c5592883c4a03b6bc276fcec481be216b50a40d1771218",
+    "spectral_gating.py": "0ce10e3157830efefb9c0548344a73de84c72f024333541fa630ddfeb3488c1c",
+    "gate_evaluation.py": "a0874618dd486c8fac14fac2b8990415781459ce284c6377e6078920ced0cc71",
+    "qwen_recovery.py": "386978c25448b8f552b0f146d7665b39857d6a867b515bd8eb8b0702f36ef75d",
+    "task_learning.py": "0aea5c34bfa884bfc057bf921eb6dbd6fe9147264b4d182d4b1cc594bf017339",
+    "experiments/gates/task-learning/full_fitting.py": "aef1452b6bc2cdf20a8eb2c2de6969a9e9193ff302e6aaaa1bb2edd2d4b444c8",
+    "experiments/gates/task-learning/fit_full_cutoff.py": "e49b35cb1023a2a8f4d009b48f678ffe8a6c8a764afdcbed61225769a3045b7e",
+    "experiments/gates/task-learning/scan_cutoff_full.py": "2e52dfba45e8d0a11e72aa96710622842c79cf2384c6b55c2a924d1b551194c3",
+    "experiments/gates/task-learning/combine_interventions.py": "2e623335579b845b7ee604527c3a733a61510f1806cdc228ecad57482e6c889b"
+  },
+  "checks": {
+    "exactly_two_targets": true,
+    "only_gate_parameters_trainable": true,
+    "exact_input_envelopes": true,
+    "roundoff_accepted": true,
+    "combined_frozen_unchanged": true,
+    "learned_values_and_factors_unchanged": true,
+    "source_restored_after_combined": true,
+    "reload_exact_state": true,
+    "restored_pair_matches_reload": true,
+    "reload_reproduces_full_metrics": true,
+    "reload_frozen_unchanged": true,
+    "removal_recovers_model.layers.26.mlp.down_proj": true,
+    "single_frozen_unchanged_model.layers.26.mlp.down_proj": true,
+    "source_restored_after_model.layers.26.mlp.down_proj": true,
+    "removal_recovers_model.layers.27.mlp.up_proj": true,
+    "single_frozen_unchanged_model.layers.27.mlp.up_proj": true,
+    "source_restored_after_model.layers.27.mlp.up_proj": true
+  },
+  "scores": {
+    "combined": {
+      "fitting": {
+        "metrics": {
+          "examples": 10518,
+          "accuracy": 0.3237307472903594,
+          "prompt_plus_completion_accuracy_diagnostic": 0.34150979273626164,
+          "answer_cross_entropy_token_mean": 4.474646931813753,
+          "answer_cross_entropy_example_mean": 4.480341808527409,
+          "multi_token_answers": 144,
+          "boundary_fallbacks": 0,
+          "generated_tokens": 104999,
+          "seconds": 206.1990054147318,
+          "answer_tokens": 10662,
+          "primary_accuracy": 0.3237307472903594,
+          "token_mean_answer_loss": 4.474646931813753
+        },
+        "metadata": {
+          "model": {
+            "name": "Qwen/Qwen3-0.6B-Base",
+            "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
+          },
+          "intervention": {
+            "kind": "learned",
+            "checkpoint": null,
+            "target_manifest": {
+              "format_version": 1,
+              "model": "Qwen/Qwen3-0.6B-Base",
+              "model_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+              "tokenizer": "Qwen/Qwen3-0.6B-Base",
+              "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+              "dtype": "float32",
+              "module_paths": ["model.layers.26.mlp.down_proj", "model.layers.27.mlp.up_proj"],
+              "targets": [
+                {
+                  "module_path": "model.layers.26.mlp.down_proj",
+                  "shape": [1024, 3072],
+                  "target": {
+                    "layer": 26,
+                    "projection": "down_proj",
+                    "formulation": "independent",
+                    "initial_gates": 0.9,
+                    "initial_cutoff": null,
+                    "temperature": null
+                  },
+                  "formulation": "independent",
+                  "trainable_gate_parameters": 1024,
+                  "provenance": {
+                    "driver": "gesvd",
+                    "relative_error": 6.150891749712173e-06,
+                    "dtype": "float32",
+                    "device": "cuda:0",
+                    "torch_version": "2.14.1+cu126",
+                    "spectrum_scale": 1.0,
+                    "source_weight_sha256": "27012c1c5efde536016621844a6a33265d8749f3637321c26dd03597f05f841f",
+                    "source_bias_sha256": null,
+                    "factor_sha256": {
+                      "U": "46c677e8af4bb803d59dd32716d9f1db3138a213fda4fcfc18c488cdadf09366",
+                      "s": "5ee8b035c2fd54435eb93510bffe66f79365ae9689e5e0c0fcd0a184e13c32a9",
+                      "Vh": "55217df0e3739fc585575a699108da20baead3838559fa1251a7e23e74b29eb5",
+                      "bias": null
+                    }
+                  }
+                },
+                {
+                  "module_path": "model.layers.27.mlp.up_proj",
+                  "shape": [3072, 1024],
+                  "target": {
+                    "layer": 27,
+                    "projection": "up_proj",
+                    "formulation": "independent",
+                    "initial_gates": 0.9,
+                    "initial_cutoff": null,
+                    "temperature": null
+                  },
+                  "formulation": "independent",
+                  "trainable_gate_parameters": 1024,
+                  "provenance": {
+                    "driver": "gesvd",
+                    "relative_error": 5.390488240664126e-06,
+                    "dtype": "float32",
+                    "device": "cuda:0",
+                    "torch_version": "2.14.1+cu126",
+                    "spectrum_scale": 1.0,
+                    "source_weight_sha256": "121f2ec939ea4da9b6d9b11a21251e209bb7b674ce0d2a67467278abd1368a67",
+                    "source_bias_sha256": null,
+                    "factor_sha256": {
+                      "U": "1dab58dffe4c086d1dea8a8cc81ccfd673de896543048c2e25e30107a249ed84",
+                      "s": "6e08a09feb8f5cdf046f46966cab266cdf8306ce710628721de966802313c927",
+                      "Vh": "570b971f333bbc8b680ecd468631ec15f7172ea50e00ae3b298df695c3194163",
+                      "bias": null
+                    }
+                  }
+                }
+              ],
+              "trainable_gate_parameters": 2048
+            },
+            "gate_state_sha256": {
+              "model.layers.26.mlp.down_proj.gate_logits": "e5b69ae6999c22627588d03b1eb77f04e21862cd179049b7500f2e4052c7c512",
+              "model.layers.27.mlp.up_proj.gate_logits": "df7792be5f772882f27e540d171c07f0384bfad5b5d3d0255fdfb415cb32d9eb"
+            },
+            "gate_summaries": {
+              "model.layers.26.mlp.down_proj": {
+                "formulation": "independent",
+                "components": 1024,
+                "minimum": 0.00020141262211836874,
+                "maximum": 0.9999740123748779,
+                "mean": 0.5211314558982849,
+                "sum": 533.6386108398438
+              },
+              "model.layers.27.mlp.up_proj": {
+                "formulation": "independent",
+                "components": 1024,
+                "minimum": 0.0002695554867386818,
+                "maximum": 0.9999767541885376,
+                "mean": 0.5864172577857971,
+                "sum": 600.4912719726562
+              }
+            }
+          },
+          "dataset_sha256": "d017056125178a13728594e66a801357a8db9ed7973a7425554bb4271de9fc6f",
+          "manifest_sha256": "07ea67ce53c56acd76101494c389b622a55bc0742b28a459e13f9e33cf5cdb65",
+          "partition": "fitting",
+          "partition_examples": 10518,
+          "limit": null,
+          "example_ids_sha256": "4d520736b8a0a08ed823a7b7f3923740a02719fd9743a0241ef0c3c1b7c19833",
+          "scoring": {
+            "primary": "matches(completion, answer): strip/lower substring",
+            "diagnostic": "matches(decoded prompt + completion, answer)",
+            "do_sample": false,
+            "max_new_tokens": 10,
+            "min_new_tokens": 1,
+            "add_special_tokens": false,
+            "generation_padding": "left, EOS",
+            "loss_padding": "right, EOS; crop to real sequence length",
+            "answer_loss": "shared answer_nll; summed CE over shifted answer tokens",
+            "generation_use_cache": true,
+            "loss_use_cache": false
+          },
+          "evaluator_sha256": "87ddcd20996e0eef4d91c73a72bf943a49d4a76acc6f01174b101a599cc618ac",
+          "evaluation_entry_sha256": "a0874618dd486c8fac14fac2b8990415781459ce284c6377e6078920ced0cc71",
+          "tokenization": {
+            "model": "Qwen/Qwen3-0.6B-Base",
+            "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "max_length": 2048,
+            "pad_id": 151643,
+            "padding_side": "right",
+            "add_special_tokens": false,
+            "truncation": "reject",
+            "boundary": "shared answer_tokens"
+          },
+          "batch_size": 16,
+          "numerics": {
+            "dtype": "float32",
+            "attention": "eager",
+            "tf32_matmul": false,
+            "tf32_cudnn": false,
+            "deterministic_algorithms": true,
+            "device": "cuda:0",
+            "cuda_visible_devices": "0"
+          },
+          "software": {
+            "torch": "2.14.1+cu126",
+            "transformers": "5.20.2",
+            "tokenizers": "0.23.3",
+            "huggingface-hub": "2.3.0",
+            "numpy": "2.5.4",
+            "python": "3.13.1",
+            "cuda_runtime": "12.6"
+          },
+          "test_evaluated": false
+        },
+        "correct": 3405,
+        "rows_sha256": "2e8127e9c71335b7f5ad32a83a2a2462cd153a61701574cb060c5c1c691b0a6c",
+        "used_for_selection": false
+      },
+      "validation": {
+        "metrics": {
+          "examples": 2631,
+          "accuracy": 0.3112884834663626,
+          "prompt_plus_completion_accuracy_diagnostic": 0.322690992018244,
+          "answer_cross_entropy_token_mean": 4.690579799977201,
+          "answer_cross_entropy_example_mean": 4.691023556358761,
+          "multi_token_answers": 9,
+          "boundary_fallbacks": 0,
+          "generated_tokens": 26273,
+          "seconds": 53.68019383493811,
+          "answer_tokens": 2640,
+          "primary_accuracy": 0.3112884834663626,
+          "token_mean_answer_loss": 4.690579799977201
+        },
+        "metadata": {
+          "model": {
+            "name": "Qwen/Qwen3-0.6B-Base",
+            "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
+          },
+          "intervention": {
+            "kind": "learned",
+            "checkpoint": null,
+            "target_manifest": {
+              "format_version": 1,
+              "model": "Qwen/Qwen3-0.6B-Base",
+              "model_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+              "tokenizer": "Qwen/Qwen3-0.6B-Base",
+              "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+              "dtype": "float32",
+              "module_paths": ["model.layers.26.mlp.down_proj", "model.layers.27.mlp.up_proj"],
+              "targets": [
+                {
+                  "module_path": "model.layers.26.mlp.down_proj",
+                  "shape": [1024, 3072],
+                  "target": {
+                    "layer": 26,
+                    "projection": "down_proj",
+                    "formulation": "independent",
+                    "initial_gates": 0.9,
+                    "initial_cutoff": null,
+                    "temperature": null
+                  },
+                  "formulation": "independent",
+                  "trainable_gate_parameters": 1024,
+                  "provenance": {
+                    "driver": "gesvd",
+                    "relative_error": 6.150891749712173e-06,
+                    "dtype": "float32",
+                    "device": "cuda:0",
+                    "torch_version": "2.14.1+cu126",
+                    "spectrum_scale": 1.0,
+                    "source_weight_sha256": "27012c1c5efde536016621844a6a33265d8749f3637321c26dd03597f05f841f",
+                    "source_bias_sha256": null,
+                    "factor_sha256": {
+                      "U": "46c677e8af4bb803d59dd32716d9f1db3138a213fda4fcfc18c488cdadf09366",
+                      "s": "5ee8b035c2fd54435eb93510bffe66f79365ae9689e5e0c0fcd0a184e13c32a9",
+                      "Vh": "55217df0e3739fc585575a699108da20baead3838559fa1251a7e23e74b29eb5",
+                      "bias": null
+                    }
+                  }
+                },
+                {
+                  "module_path": "model.layers.27.mlp.up_proj",
+                  "shape": [3072, 1024],
+                  "target": {
+                    "layer": 27,
+                    "projection": "up_proj",
+                    "formulation": "independent",
+                    "initial_gates": 0.9,
+                    "initial_cutoff": null,
+                    "temperature": null
+                  },
+                  "formulation": "independent",
+                  "trainable_gate_parameters": 1024,
+                  "provenance": {
+                    "driver": "gesvd",
+                    "relative_error": 5.390488240664126e-06,
+                    "dtype": "float32",
+                    "device": "cuda:0",
+                    "torch_version": "2.14.1+cu126",
+                    "spectrum_scale": 1.0,
+                    "source_weight_sha256": "121f2ec939ea4da9b6d9b11a21251e209bb7b674ce0d2a67467278abd1368a67",
+                    "source_bias_sha256": null,
+                    "factor_sha256": {
+                      "U": "1dab58dffe4c086d1dea8a8cc81ccfd673de896543048c2e25e30107a249ed84",
+                      "s": "6e08a09feb8f5cdf046f46966cab266cdf8306ce710628721de966802313c927",
+                      "Vh": "570b971f333bbc8b680ecd468631ec15f7172ea50e00ae3b298df695c3194163",
+                      "bias": null
+                    }
+                  }
+                }
+              ],
+              "trainable_gate_parameters": 2048
+            },
+            "gate_state_sha256": {
+              "model.layers.26.mlp.down_proj.gate_logits": "e5b69ae6999c22627588d03b1eb77f04e21862cd179049b7500f2e4052c7c512",
+              "model.layers.27.mlp.up_proj.gate_logits": "df7792be5f772882f27e540d171c07f0384bfad5b5d3d0255fdfb415cb32d9eb"
+            },
+            "gate_summaries": {
+              "model.layers.26.mlp.down_proj": {
+                "formulation": "independent",
+                "components": 1024,
+                "minimum": 0.00020141262211836874,
+                "maximum": 0.9999740123748779,
+                "mean": 0.5211314558982849,
+                "sum": 533.6386108398438
+              },
+              "model.layers.27.mlp.up_proj": {
+                "formulation": "independent",
+                "components": 1024,
+                "minimum": 0.0002695554867386818,
+                "maximum": 0.9999767541885376,
+                "mean": 0.5864172577857971,
+                "sum": 600.4912719726562
+              }
+            }
+          },
+          "dataset_sha256": "d017056125178a13728594e66a801357a8db9ed7973a7425554bb4271de9fc6f",
+          "manifest_sha256": "07ea67ce53c56acd76101494c389b622a55bc0742b28a459e13f9e33cf5cdb65",
+          "partition": "validation",
+          "partition_examples": 2631,
+          "limit": null,
+          "example_ids_sha256": "6745677ee858d495c9d9ab7e1edc3dd17973b6c222a23512b54b6a90f3ac4567",
+          "scoring": {
+            "primary": "matches(completion, answer): strip/lower substring",
+            "diagnostic": "matches(decoded prompt + completion, answer)",
+            "do_sample": false,
+            "max_new_tokens": 10,
+            "min_new_tokens": 1,
+            "add_special_tokens": false,
+            "generation_padding": "left, EOS",
+            "loss_padding": "right, EOS; crop to real sequence length",
+            "answer_loss": "shared answer_nll; summed CE over shifted answer tokens",
+            "generation_use_cache": true,
+            "loss_use_cache": false
+          },
+          "evaluator_sha256": "87ddcd20996e0eef4d91c73a72bf943a49d4a76acc6f01174b101a599cc618ac",
+          "evaluation_entry_sha256": "a0874618dd486c8fac14fac2b8990415781459ce284c6377e6078920ced0cc71",
+          "tokenization": {
+            "model": "Qwen/Qwen3-0.6B-Base",
+            "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "max_length": 2048,
+            "pad_id": 151643,
+            "padding_side": "right",
+            "add_special_tokens": false,
+            "truncation": "reject",
+            "boundary": "shared answer_tokens"
+          },
+          "batch_size": 16,
+          "numerics": {
+            "dtype": "float32",
+            "attention": "eager",
+            "tf32_matmul": false,
+            "tf32_cudnn": false,
+            "deterministic_algorithms": true,
+            "device": "cuda:0",
+            "cuda_visible_devices": "0"
+          },
+          "software": {
+            "torch": "2.14.1+cu126",
+            "transformers": "5.20.2",
+            "tokenizers": "0.23.3",
+            "huggingface-hub": "2.3.0",
+            "numpy": "2.5.4",
+            "python": "3.13.1",
+            "cuda_runtime": "12.6"
+          },
+          "test_evaluated": false
+        },
+        "correct": 819,
+        "rows_sha256": "27570173839e62838fd1313c0088a3674a53efa806e078427e385931cedffcab",
+        "used_for_selection": false
+      }
+    },
+    "combined_reload": {
+      "fitting": {
+        "metrics": {
+          "examples": 10518,
+          "accuracy": 0.3237307472903594,
+          "prompt_plus_completion_accuracy_diagnostic": 0.34150979273626164,
+          "answer_cross_entropy_token_mean": 4.474646931813753,
+          "answer_cross_entropy_example_mean": 4.480341808527409,
+          "multi_token_answers": 144,
+          "boundary_fallbacks": 0,
+          "generated_tokens": 104999,
+          "seconds": 209.71322011202574,
+          "answer_tokens": 10662,
+          "primary_accuracy": 0.3237307472903594,
+          "token_mean_answer_loss": 4.474646931813753
+        },
+        "metadata": {
+          "model": {
+            "name": "Qwen/Qwen3-0.6B-Base",
+            "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
+          },
+          "intervention": {
+            "kind": "learned",
+            "checkpoint": null,
+            "target_manifest": {
+              "format_version": 1,
+              "model": "Qwen/Qwen3-0.6B-Base",
+              "model_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+              "tokenizer": "Qwen/Qwen3-0.6B-Base",
+              "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+              "dtype": "float32",
+              "module_paths": ["model.layers.26.mlp.down_proj", "model.layers.27.mlp.up_proj"],
+              "targets": [
+                {
+                  "module_path": "model.layers.26.mlp.down_proj",
+                  "shape": [1024, 3072],
+                  "target": {
+                    "layer": 26,
+                    "projection": "down_proj",
+                    "formulation": "independent",
+                    "initial_gates": 0.9,
+                    "initial_cutoff": null,
+                    "temperature": null
+                  },
+                  "formulation": "independent",
+                  "trainable_gate_parameters": 1024,
+                  "provenance": {
+                    "driver": "gesvd",
+                    "relative_error": 6.150891749712173e-06,
+                    "dtype": "float32",
+                    "device": "cuda:0",
+                    "torch_version": "2.14.1+cu126",
+                    "spectrum_scale": 1.0,
+                    "source_weight_sha256": "27012c1c5efde536016621844a6a33265d8749f3637321c26dd03597f05f841f",
+                    "source_bias_sha256": null,
+                    "factor_sha256": {
+                      "U": "46c677e8af4bb803d59dd32716d9f1db3138a213fda4fcfc18c488cdadf09366",
+                      "s": "5ee8b035c2fd54435eb93510bffe66f79365ae9689e5e0c0fcd0a184e13c32a9",
+                      "Vh": "55217df0e3739fc585575a699108da20baead3838559fa1251a7e23e74b29eb5",
+                      "bias": null
+                    }
+                  }
+                },
+                {
+                  "module_path": "model.layers.27.mlp.up_proj",
+                  "shape": [3072, 1024],
+                  "target": {
+                    "layer": 27,
+                    "projection": "up_proj",
+                    "formulation": "independent",
+                    "initial_gates": 0.9,
+                    "initial_cutoff": null,
+                    "temperature": null
+                  },
+                  "formulation": "independent",
+                  "trainable_gate_parameters": 1024,
+                  "provenance": {
+                    "driver": "gesvd",
+                    "relative_error": 5.390488240664126e-06,
+                    "dtype": "float32",
+                    "device": "cuda:0",
+                    "torch_version": "2.14.1+cu126",
+                    "spectrum_scale": 1.0,
+                    "source_weight_sha256": "121f2ec939ea4da9b6d9b11a21251e209bb7b674ce0d2a67467278abd1368a67",
+                    "source_bias_sha256": null,
+                    "factor_sha256": {
+                      "U": "1dab58dffe4c086d1dea8a8cc81ccfd673de896543048c2e25e30107a249ed84",
+                      "s": "6e08a09feb8f5cdf046f46966cab266cdf8306ce710628721de966802313c927",
+                      "Vh": "570b971f333bbc8b680ecd468631ec15f7172ea50e00ae3b298df695c3194163",
+                      "bias": null
+                    }
+                  }
+                }
+              ],
+              "trainable_gate_parameters": 2048
+            },
+            "gate_state_sha256": {
+              "model.layers.26.mlp.down_proj.gate_logits": "e5b69ae6999c22627588d03b1eb77f04e21862cd179049b7500f2e4052c7c512",
+              "model.layers.27.mlp.up_proj.gate_logits": "df7792be5f772882f27e540d171c07f0384bfad5b5d3d0255fdfb415cb32d9eb"
+            },
+            "gate_summaries": {
+              "model.layers.26.mlp.down_proj": {
+                "formulation": "independent",
+                "components": 1024,
+                "minimum": 0.00020141262211836874,
+                "maximum": 0.9999740123748779,
+                "mean": 0.5211314558982849,
+                "sum": 533.6386108398438
+              },
+              "model.layers.27.mlp.up_proj": {
+                "formulation": "independent",
+                "components": 1024,
+                "minimum": 0.0002695554867386818,
+                "maximum": 0.9999767541885376,
+                "mean": 0.5864172577857971,
+                "sum": 600.4912719726562
+              }
+            }
+          },
+          "dataset_sha256": "d017056125178a13728594e66a801357a8db9ed7973a7425554bb4271de9fc6f",
+          "manifest_sha256": "07ea67ce53c56acd76101494c389b622a55bc0742b28a459e13f9e33cf5cdb65",
+          "partition": "fitting",
+          "partition_examples": 10518,
+          "limit": null,
+          "example_ids_sha256": "4d520736b8a0a08ed823a7b7f3923740a02719fd9743a0241ef0c3c1b7c19833",
+          "scoring": {
+            "primary": "matches(completion, answer): strip/lower substring",
+            "diagnostic": "matches(decoded prompt + completion, answer)",
+            "do_sample": false,
+            "max_new_tokens": 10,
+            "min_new_tokens": 1,
+            "add_special_tokens": false,
+            "generation_padding": "left, EOS",
+            "loss_padding": "right, EOS; crop to real sequence length",
+            "answer_loss": "shared answer_nll; summed CE over shifted answer tokens",
+            "generation_use_cache": true,
+            "loss_use_cache": false
+          },
+          "evaluator_sha256": "87ddcd20996e0eef4d91c73a72bf943a49d4a76acc6f01174b101a599cc618ac",
+          "evaluation_entry_sha256": "a0874618dd486c8fac14fac2b8990415781459ce284c6377e6078920ced0cc71",
+          "tokenization": {
+            "model": "Qwen/Qwen3-0.6B-Base",
+            "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "max_length": 2048,
+            "pad_id": 151643,
+            "padding_side": "right",
+            "add_special_tokens": false,
+            "truncation": "reject",
+            "boundary": "shared answer_tokens"
+          },
+          "batch_size": 16,
+          "numerics": {
+            "dtype": "float32",
+            "attention": "eager",
+            "tf32_matmul": false,
+            "tf32_cudnn": false,
+            "deterministic_algorithms": true,
+            "device": "cuda:0",
+            "cuda_visible_devices": "0"
+          },
+          "software": {
+            "torch": "2.14.1+cu126",
+            "transformers": "5.20.2",
+            "tokenizers": "0.23.3",
+            "huggingface-hub": "2.3.0",
+            "numpy": "2.5.4",
+            "python": "3.13.1",
+            "cuda_runtime": "12.6"
+          },
+          "test_evaluated": false
+        },
+        "correct": 3405,
+        "rows_sha256": "2e8127e9c71335b7f5ad32a83a2a2462cd153a61701574cb060c5c1c691b0a6c",
+        "used_for_selection": false
+      },
+      "validation": {
+        "metrics": {
+          "examples": 2631,
+          "accuracy": 0.3112884834663626,
+          "prompt_plus_completion_accuracy_diagnostic": 0.322690992018244,
+          "answer_cross_entropy_token_mean": 4.690579799977201,
+          "answer_cross_entropy_example_mean": 4.691023556358761,
+          "multi_token_answers": 9,
+          "boundary_fallbacks": 0,
+          "generated_tokens": 26273,
+          "seconds": 51.67747344728559,
+          "answer_tokens": 2640,
+          "primary_accuracy": 0.3112884834663626,
+          "token_mean_answer_loss": 4.690579799977201
+        },
+        "metadata": {
+          "model": {
+            "name": "Qwen/Qwen3-0.6B-Base",
+            "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
+          },
+          "intervention": {
+            "kind": "learned",
+            "checkpoint": null,
+            "target_manifest": {
+              "format_version": 1,
+              "model": "Qwen/Qwen3-0.6B-Base",
+              "model_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+              "tokenizer": "Qwen/Qwen3-0.6B-Base",
+              "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+              "dtype": "float32",
+              "module_paths": ["model.layers.26.mlp.down_proj", "model.layers.27.mlp.up_proj"],
+              "targets": [
+                {
+                  "module_path": "model.layers.26.mlp.down_proj",
+                  "shape": [1024, 3072],
+                  "target": {
+                    "layer": 26,
+                    "projection": "down_proj",
+                    "formulation": "independent",
+                    "initial_gates": 0.9,
+                    "initial_cutoff": null,
+                    "temperature": null
+                  },
+                  "formulation": "independent",
+                  "trainable_gate_parameters": 1024,
+                  "provenance": {
+                    "driver": "gesvd",
+                    "relative_error": 6.150891749712173e-06,
+                    "dtype": "float32",
+                    "device": "cuda:0",
+                    "torch_version": "2.14.1+cu126",
+                    "spectrum_scale": 1.0,
+                    "source_weight_sha256": "27012c1c5efde536016621844a6a33265d8749f3637321c26dd03597f05f841f",
+                    "source_bias_sha256": null,
+                    "factor_sha256": {
+                      "U": "46c677e8af4bb803d59dd32716d9f1db3138a213fda4fcfc18c488cdadf09366",
+                      "s": "5ee8b035c2fd54435eb93510bffe66f79365ae9689e5e0c0fcd0a184e13c32a9",
+                      "Vh": "55217df0e3739fc585575a699108da20baead3838559fa1251a7e23e74b29eb5",
+                      "bias": null
+                    }
+                  }
+                },
+                {
+                  "module_path": "model.layers.27.mlp.up_proj",
+                  "shape": [3072, 1024],
+                  "target": {
+                    "layer": 27,
+                    "projection": "up_proj",
+                    "formulation": "independent",
+                    "initial_gates": 0.9,
+                    "initial_cutoff": null,
+                    "temperature": null
+                  },
+                  "formulation": "independent",
+                  "trainable_gate_parameters": 1024,
+                  "provenance": {
+                    "driver": "gesvd",
+                    "relative_error": 5.390488240664126e-06,
+                    "dtype": "float32",
+                    "device": "cuda:0",
+                    "torch_version": "2.14.1+cu126",
+                    "spectrum_scale": 1.0,
+                    "source_weight_sha256": "121f2ec939ea4da9b6d9b11a21251e209bb7b674ce0d2a67467278abd1368a67",
+                    "source_bias_sha256": null,
+                    "factor_sha256": {
+                      "U": "1dab58dffe4c086d1dea8a8cc81ccfd673de896543048c2e25e30107a249ed84",
+                      "s": "6e08a09feb8f5cdf046f46966cab266cdf8306ce710628721de966802313c927",
+                      "Vh": "570b971f333bbc8b680ecd468631ec15f7172ea50e00ae3b298df695c3194163",
+                      "bias": null
+                    }
+                  }
+                }
+              ],
+              "trainable_gate_parameters": 2048
+            },
+            "gate_state_sha256": {
+              "model.layers.26.mlp.down_proj.gate_logits": "e5b69ae6999c22627588d03b1eb77f04e21862cd179049b7500f2e4052c7c512",
+              "model.layers.27.mlp.up_proj.gate_logits": "df7792be5f772882f27e540d171c07f0384bfad5b5d3d0255fdfb415cb32d9eb"
+            },
+            "gate_summaries": {
+              "model.layers.26.mlp.down_proj": {
+                "formulation": "independent",
+                "components": 1024,
+                "minimum": 0.00020141262211836874,
+                "maximum": 0.9999740123748779,
+                "mean": 0.5211314558982849,
+                "sum": 533.6386108398438
+              },
+              "model.layers.27.mlp.up_proj": {
+                "formulation": "independent",
+                "components": 1024,
+                "minimum": 0.0002695554867386818,
+                "maximum": 0.9999767541885376,
+                "mean": 0.5864172577857971,
+                "sum": 600.4912719726562
+              }
+            }
+          },
+          "dataset_sha256": "d017056125178a13728594e66a801357a8db9ed7973a7425554bb4271de9fc6f",
+          "manifest_sha256": "07ea67ce53c56acd76101494c389b622a55bc0742b28a459e13f9e33cf5cdb65",
+          "partition": "validation",
+          "partition_examples": 2631,
+          "limit": null,
+          "example_ids_sha256": "6745677ee858d495c9d9ab7e1edc3dd17973b6c222a23512b54b6a90f3ac4567",
+          "scoring": {
+            "primary": "matches(completion, answer): strip/lower substring",
+            "diagnostic": "matches(decoded prompt + completion, answer)",
+            "do_sample": false,
+            "max_new_tokens": 10,
+            "min_new_tokens": 1,
+            "add_special_tokens": false,
+            "generation_padding": "left, EOS",
+            "loss_padding": "right, EOS; crop to real sequence length",
+            "answer_loss": "shared answer_nll; summed CE over shifted answer tokens",
+            "generation_use_cache": true,
+            "loss_use_cache": false
+          },
+          "evaluator_sha256": "87ddcd20996e0eef4d91c73a72bf943a49d4a76acc6f01174b101a599cc618ac",
+          "evaluation_entry_sha256": "a0874618dd486c8fac14fac2b8990415781459ce284c6377e6078920ced0cc71",
+          "tokenization": {
+            "model": "Qwen/Qwen3-0.6B-Base",
+            "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "max_length": 2048,
+            "pad_id": 151643,
+            "padding_side": "right",
+            "add_special_tokens": false,
+            "truncation": "reject",
+            "boundary": "shared answer_tokens"
+          },
+          "batch_size": 16,
+          "numerics": {
+            "dtype": "float32",
+            "attention": "eager",
+            "tf32_matmul": false,
+            "tf32_cudnn": false,
+            "deterministic_algorithms": true,
+            "device": "cuda:0",
+            "cuda_visible_devices": "0"
+          },
+          "software": {
+            "torch": "2.14.1+cu126",
+            "transformers": "5.20.2",
+            "tokenizers": "0.23.3",
+            "huggingface-hub": "2.3.0",
+            "numpy": "2.5.4",
+            "python": "3.13.1",
+            "cuda_runtime": "12.6"
+          },
+          "test_evaluated": false
+        },
+        "correct": 819,
+        "rows_sha256": "27570173839e62838fd1313c0088a3674a53efa806e078427e385931cedffcab",
+        "used_for_selection": false
+      }
+    },
+    "layer26_single": {
+      "fitting": {
+        "metrics": {
+          "examples": 10518,
+          "accuracy": 0.27143943715535274,
+          "prompt_plus_completion_accuracy_diagnostic": 0.29596881536413766,
+          "answer_cross_entropy_token_mean": 5.332180631305072,
+          "answer_cross_entropy_example_mean": 5.349646723284123,
+          "multi_token_answers": 144,
+          "boundary_fallbacks": 0,
+          "generated_tokens": 104509,
+          "seconds": 210.84983365330845,
+          "answer_tokens": 10662,
+          "primary_accuracy": 0.27143943715535274,
+          "token_mean_answer_loss": 5.332180631305072
+        },
+        "metadata": {
+          "model": {
+            "name": "Qwen/Qwen3-0.6B-Base",
+            "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
+          },
+          "intervention": {
+            "kind": "learned",
+            "checkpoint": null,
+            "target_manifest": {
+              "format_version": 1,
+              "model": "Qwen/Qwen3-0.6B-Base",
+              "model_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+              "tokenizer": "Qwen/Qwen3-0.6B-Base",
+              "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+              "dtype": "float32",
+              "module_paths": ["model.layers.26.mlp.down_proj"],
+              "targets": [
+                {
+                  "module_path": "model.layers.26.mlp.down_proj",
+                  "shape": [1024, 3072],
+                  "target": {
+                    "layer": 26,
+                    "projection": "down_proj",
+                    "formulation": "independent",
+                    "initial_gates": 0.9,
+                    "initial_cutoff": null,
+                    "temperature": null
+                  },
+                  "formulation": "independent",
+                  "trainable_gate_parameters": 1024,
+                  "provenance": {
+                    "driver": "gesvd",
+                    "relative_error": 6.150891749712173e-06,
+                    "dtype": "float32",
+                    "device": "cuda:0",
+                    "torch_version": "2.14.1+cu126",
+                    "spectrum_scale": 1.0,
+                    "source_weight_sha256": "27012c1c5efde536016621844a6a33265d8749f3637321c26dd03597f05f841f",
+                    "source_bias_sha256": null,
+                    "factor_sha256": {
+                      "U": "46c677e8af4bb803d59dd32716d9f1db3138a213fda4fcfc18c488cdadf09366",
+                      "s": "5ee8b035c2fd54435eb93510bffe66f79365ae9689e5e0c0fcd0a184e13c32a9",
+                      "Vh": "55217df0e3739fc585575a699108da20baead3838559fa1251a7e23e74b29eb5",
+                      "bias": null
+                    }
+                  }
+                }
+              ],
+              "trainable_gate_parameters": 1024
+            },
+            "gate_state_sha256": {
+              "model.layers.26.mlp.down_proj.gate_logits": "e5b69ae6999c22627588d03b1eb77f04e21862cd179049b7500f2e4052c7c512"
+            },
+            "gate_summaries": {
+              "model.layers.26.mlp.down_proj": {
+                "formulation": "independent",
+                "components": 1024,
+                "minimum": 0.00020141262211836874,
+                "maximum": 0.9999740123748779,
+                "mean": 0.5211314558982849,
+                "sum": 533.6386108398438
+              }
+            }
+          },
+          "dataset_sha256": "d017056125178a13728594e66a801357a8db9ed7973a7425554bb4271de9fc6f",
+          "manifest_sha256": "07ea67ce53c56acd76101494c389b622a55bc0742b28a459e13f9e33cf5cdb65",
+          "partition": "fitting",
+          "partition_examples": 10518,
+          "limit": null,
+          "example_ids_sha256": "4d520736b8a0a08ed823a7b7f3923740a02719fd9743a0241ef0c3c1b7c19833",
+          "scoring": {
+            "primary": "matches(completion, answer): strip/lower substring",
+            "diagnostic": "matches(decoded prompt + completion, answer)",
+            "do_sample": false,
+            "max_new_tokens": 10,
+            "min_new_tokens": 1,
+            "add_special_tokens": false,
+            "generation_padding": "left, EOS",
+            "loss_padding": "right, EOS; crop to real sequence length",
+            "answer_loss": "shared answer_nll; summed CE over shifted answer tokens",
+            "generation_use_cache": true,
+            "loss_use_cache": false
+          },
+          "evaluator_sha256": "87ddcd20996e0eef4d91c73a72bf943a49d4a76acc6f01174b101a599cc618ac",
+          "evaluation_entry_sha256": "a0874618dd486c8fac14fac2b8990415781459ce284c6377e6078920ced0cc71",
+          "tokenization": {
+            "model": "Qwen/Qwen3-0.6B-Base",
+            "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "max_length": 2048,
+            "pad_id": 151643,
+            "padding_side": "right",
+            "add_special_tokens": false,
+            "truncation": "reject",
+            "boundary": "shared answer_tokens"
+          },
+          "batch_size": 16,
+          "numerics": {
+            "dtype": "float32",
+            "attention": "eager",
+            "tf32_matmul": false,
+            "tf32_cudnn": false,
+            "deterministic_algorithms": true,
+            "device": "cuda:0",
+            "cuda_visible_devices": "0"
+          },
+          "software": {
+            "torch": "2.14.1+cu126",
+            "transformers": "5.20.2",
+            "tokenizers": "0.23.3",
+            "huggingface-hub": "2.3.0",
+            "numpy": "2.5.4",
+            "python": "3.13.1",
+            "cuda_runtime": "12.6"
+          },
+          "test_evaluated": false
+        },
+        "correct": 2855,
+        "rows_sha256": "1d3d8ce014c95c7396cd2a75a9b2135c28c013ef4c7b225aa0cfa4d29929a3f8",
+        "used_for_selection": false
+      },
+      "validation": {
+        "metrics": {
+          "examples": 2631,
+          "accuracy": 0.2588369441277081,
+          "prompt_plus_completion_accuracy_diagnostic": 0.2786012922843025,
+          "answer_cross_entropy_token_mean": 5.571027423608449,
+          "answer_cross_entropy_example_mean": 5.5736521535796575,
+          "multi_token_answers": 9,
+          "boundary_fallbacks": 0,
+          "generated_tokens": 26137,
+          "seconds": 52.64699343498796,
+          "answer_tokens": 2640,
+          "primary_accuracy": 0.2588369441277081,
+          "token_mean_answer_loss": 5.571027423608449
+        },
+        "metadata": {
+          "model": {
+            "name": "Qwen/Qwen3-0.6B-Base",
+            "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
+          },
+          "intervention": {
+            "kind": "learned",
+            "checkpoint": null,
+            "target_manifest": {
+              "format_version": 1,
+              "model": "Qwen/Qwen3-0.6B-Base",
+              "model_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+              "tokenizer": "Qwen/Qwen3-0.6B-Base",
+              "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+              "dtype": "float32",
+              "module_paths": ["model.layers.26.mlp.down_proj"],
+              "targets": [
+                {
+                  "module_path": "model.layers.26.mlp.down_proj",
+                  "shape": [1024, 3072],
+                  "target": {
+                    "layer": 26,
+                    "projection": "down_proj",
+                    "formulation": "independent",
+                    "initial_gates": 0.9,
+                    "initial_cutoff": null,
+                    "temperature": null
+                  },
+                  "formulation": "independent",
+                  "trainable_gate_parameters": 1024,
+                  "provenance": {
+                    "driver": "gesvd",
+                    "relative_error": 6.150891749712173e-06,
+                    "dtype": "float32",
+                    "device": "cuda:0",
+                    "torch_version": "2.14.1+cu126",
+                    "spectrum_scale": 1.0,
+                    "source_weight_sha256": "27012c1c5efde536016621844a6a33265d8749f3637321c26dd03597f05f841f",
+                    "source_bias_sha256": null,
+                    "factor_sha256": {
+                      "U": "46c677e8af4bb803d59dd32716d9f1db3138a213fda4fcfc18c488cdadf09366",
+                      "s": "5ee8b035c2fd54435eb93510bffe66f79365ae9689e5e0c0fcd0a184e13c32a9",
+                      "Vh": "55217df0e3739fc585575a699108da20baead3838559fa1251a7e23e74b29eb5",
+                      "bias": null
+                    }
+                  }
+                }
+              ],
+              "trainable_gate_parameters": 1024
+            },
+            "gate_state_sha256": {
+              "model.layers.26.mlp.down_proj.gate_logits": "e5b69ae6999c22627588d03b1eb77f04e21862cd179049b7500f2e4052c7c512"
+            },
+            "gate_summaries": {
+              "model.layers.26.mlp.down_proj": {
+                "formulation": "independent",
+                "components": 1024,
+                "minimum": 0.00020141262211836874,
+                "maximum": 0.9999740123748779,
+                "mean": 0.5211314558982849,
+                "sum": 533.6386108398438
+              }
+            }
+          },
+          "dataset_sha256": "d017056125178a13728594e66a801357a8db9ed7973a7425554bb4271de9fc6f",
+          "manifest_sha256": "07ea67ce53c56acd76101494c389b622a55bc0742b28a459e13f9e33cf5cdb65",
+          "partition": "validation",
+          "partition_examples": 2631,
+          "limit": null,
+          "example_ids_sha256": "6745677ee858d495c9d9ab7e1edc3dd17973b6c222a23512b54b6a90f3ac4567",
+          "scoring": {
+            "primary": "matches(completion, answer): strip/lower substring",
+            "diagnostic": "matches(decoded prompt + completion, answer)",
+            "do_sample": false,
+            "max_new_tokens": 10,
+            "min_new_tokens": 1,
+            "add_special_tokens": false,
+            "generation_padding": "left, EOS",
+            "loss_padding": "right, EOS; crop to real sequence length",
+            "answer_loss": "shared answer_nll; summed CE over shifted answer tokens",
+            "generation_use_cache": true,
+            "loss_use_cache": false
+          },
+          "evaluator_sha256": "87ddcd20996e0eef4d91c73a72bf943a49d4a76acc6f01174b101a599cc618ac",
+          "evaluation_entry_sha256": "a0874618dd486c8fac14fac2b8990415781459ce284c6377e6078920ced0cc71",
+          "tokenization": {
+            "model": "Qwen/Qwen3-0.6B-Base",
+            "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "max_length": 2048,
+            "pad_id": 151643,
+            "padding_side": "right",
+            "add_special_tokens": false,
+            "truncation": "reject",
+            "boundary": "shared answer_tokens"
+          },
+          "batch_size": 16,
+          "numerics": {
+            "dtype": "float32",
+            "attention": "eager",
+            "tf32_matmul": false,
+            "tf32_cudnn": false,
+            "deterministic_algorithms": true,
+            "device": "cuda:0",
+            "cuda_visible_devices": "0"
+          },
+          "software": {
+            "torch": "2.14.1+cu126",
+            "transformers": "5.20.2",
+            "tokenizers": "0.23.3",
+            "huggingface-hub": "2.3.0",
+            "numpy": "2.5.4",
+            "python": "3.13.1",
+            "cuda_runtime": "12.6"
+          },
+          "test_evaluated": false
+        },
+        "correct": 681,
+        "rows_sha256": "12f009ce5429518284c17871eabb9831fdc7cbd57c5236b90f5392f58e1535fe",
+        "used_for_selection": false
+      }
+    }
+  },
+  "elapsed_seconds": 961.7792414342985,
+  "peak_allocated_bytes": 4159784448,
+  "peak_reserved_bytes": 5838471168,
+  "target_manifest": {
+    "format_version": 1,
+    "model": "Qwen/Qwen3-0.6B-Base",
+    "model_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+    "tokenizer": "Qwen/Qwen3-0.6B-Base",
+    "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+    "dtype": "float32",
+    "module_paths": ["model.layers.26.mlp.down_proj", "model.layers.27.mlp.up_proj"],
+    "targets": [
+      {
+        "module_path": "model.layers.26.mlp.down_proj",
+        "shape": [1024, 3072],
+        "target": {
+          "layer": 26,
+          "projection": "down_proj",
+          "formulation": "independent",
+          "initial_gates": 0.9,
+          "initial_cutoff": null,
+          "temperature": null
+        },
+        "formulation": "independent",
+        "trainable_gate_parameters": 1024,
+        "provenance": {
+          "driver": "gesvd",
+          "relative_error": 6.150891749712173e-06,
+          "dtype": "float32",
+          "device": "cuda:0",
+          "torch_version": "2.14.1+cu126",
+          "spectrum_scale": 1.0,
+          "source_weight_sha256": "27012c1c5efde536016621844a6a33265d8749f3637321c26dd03597f05f841f",
+          "source_bias_sha256": null,
+          "factor_sha256": {
+            "U": "46c677e8af4bb803d59dd32716d9f1db3138a213fda4fcfc18c488cdadf09366",
+            "s": "5ee8b035c2fd54435eb93510bffe66f79365ae9689e5e0c0fcd0a184e13c32a9",
+            "Vh": "55217df0e3739fc585575a699108da20baead3838559fa1251a7e23e74b29eb5",
+            "bias": null
+          }
+        }
+      },
+      {
+        "module_path": "model.layers.27.mlp.up_proj",
+        "shape": [3072, 1024],
+        "target": {
+          "layer": 27,
+          "projection": "up_proj",
+          "formulation": "independent",
+          "initial_gates": 0.9,
+          "initial_cutoff": null,
+          "temperature": null
+        },
+        "formulation": "independent",
+        "trainable_gate_parameters": 1024,
+        "provenance": {
+          "driver": "gesvd",
+          "relative_error": 5.390488240664126e-06,
+          "dtype": "float32",
+          "device": "cuda:0",
+          "torch_version": "2.14.1+cu126",
+          "spectrum_scale": 1.0,
+          "source_weight_sha256": "121f2ec939ea4da9b6d9b11a21251e209bb7b674ce0d2a67467278abd1368a67",
+          "source_bias_sha256": null,
+          "factor_sha256": {
+            "U": "1dab58dffe4c086d1dea8a8cc81ccfd673de896543048c2e25e30107a249ed84",
+            "s": "6e08a09feb8f5cdf046f46966cab266cdf8306ce710628721de966802313c927",
+            "Vh": "570b971f333bbc8b680ecd468631ec15f7172ea50e00ae3b298df695c3194163",
+            "bias": null
+          }
+        }
+      }
+    ],
+    "trainable_gate_parameters": 2048
+  },
+  "selected_gate_states": {
+    "model.layers.26.mlp.down_proj": {
+      "gates": [0.0002991405490320176, 0.00039764688699506223, 0.0003079893358517438, 0.9999632835388184, 0.0009753220365382731, 0.9996590614318848, 0.9999403953552246, 0.8083637356758118, 0.9999547004699707, 0.000843036628793925, 0.9998620748519897, 0.04488062858581543, 0.9999161958694458, 0.9999657869338989, 0.6038568019866943, 0.00036337593337520957, 0.6644344329833984, 0.997209370136261, 0.9999196529388428, 0.0005587125779129565, 0.999915599822998, 0.00825519673526287, 0.999907374382019, 0.9995487332344055, 0.9999024868011475, 0.5508270263671875, 0.0005360459326766431, 0.0006574562867172062, 0.9999339580535889, 0.9999263286590576, 0.9999463558197021, 0.0003307285951450467, 0.0031783943995833397, 0.9998346567153931, 0.9999337196350098, 0.9999250173568726, 0.9998999834060669, 0.9999216794967651, 0.027708210051059723, 0.9998618364334106, 0.9999215602874756, 0.9943785071372986, 0.6310639381408691, 0.9996351003646851, 0.9999127388000488, 0.0011804603273048997, 0.9999423027038574, 0.00043931472464464605, 0.6067939400672913, 0.21035605669021606, 0.9999198913574219, 0.9999438524246216, 0.0019020295003429055, 0.0005771839059889317, 0.009445060044527054, 0.9994723200798035, 0.9998942613601685, 0.000376763055101037, 0.0009363715653307736, 0.0042236861772835255, 0.9999006986618042, 0.0018851616187021136, 0.3401704728603363, 0.99993896484375, 0.0008541709394194186, 0.9999451637268066, 0.9999122619628906, 0.9998142123222351, 0.011069774627685547, 0.04330398514866829, 0.9999310970306396, 0.879620373249054, 0.9987240433692932, 0.9979483485221863, 0.0003991103731095791, 0.0029953427147120237, 0.9995317459106445, 0.0009446010808460414, 0.6194561123847961, 0.9999300241470337, 0.9999157190322876, 0.9645333290100098, 0.9992635846138, 0.015379024669528008, 0.9999487400054932, 0.9999210834503174, 0.003022519638761878, 0.9998477697372437, 0.0005581811419688165, 0.9984820485115051, 0.00046985867084003985, 0.9999556541442871, 0.0007341582095250487, 0.0017885146662592888, 0.9999533891677856, 0.4606359302997589, 0.9999129772186279, 0.0005751796998083591, 0.6248937249183655, 0.9999469518661499, 0.9999454021453857, 0.9998319149017334, 0.9999483823776245, 0.0006687848945148289, 0.0007991908933036029, 0.9998799562454224, 0.9998200535774231, 0.9999247789382935, 0.0011873783078044653, 0.9999154806137085, 0.9999637603759766, 0.9998055100440979, 0.9999326467514038, 0.023460030555725098, 0.006529699545353651, 0.9985307455062866, 0.00032095759524963796, 0.0004740426957141608, 0.9999104738235474, 0.9994237422943115, 0.9999294281005859, 0.9998651742935181, 0.8385648131370544, 0.9997144341468811, 0.6855449676513672, 0.999915599822998, 0.0005847658612765372, 0.011572948656976223, 0.999953031539917, 0.9999088048934937, 0.1886340230703354, 0.07186292111873627, 0.9154895544052124, 0.0006745413993485272, 0.0019439461175352335, 0.014734101481735706, 0.9962983727455139, 0.999609649181366, 0.9998977184295654, 0.004812499042600393, 0.0006353968055918813, 0.9612920880317688, 0.0006014786195009947, 0.9879117012023926, 0.9999383687973022, 0.0005760456551797688, 0.9999454021453857, 0.9995256662368774, 0.00243953219614923, 0.003986991476267576, 0.9999310970306396, 0.9998762607574463, 0.9946123361587524, 0.9999438524246216, 0.9998791217803955, 0.9998680353164673, 0.0019057899480685592, 0.9774370193481445, 0.9999412298202515, 0.9999181032180786, 0.9983974099159241, 0.9997538924217224, 0.9999191761016846, 0.9999173879623413, 0.0225957240909338, 0.9999434947967529, 0.0003851868095807731, 0.0005345387035049498, 0.99991774559021, 0.0036512946244329214, 0.8112630844116211, 0.9998970031738281, 0.0006637450424022973, 0.0005957226967439055, 0.001764420187100768, 0.9994316697120667, 0.9986686706542969, 0.9998631477355957, 0.44403719902038574, 0.999916672706604, 0.0003925062483176589, 0.9995230436325073, 0.0020520437974482775, 0.0004251353966537863, 0.0011772671714425087, 0.9999475479125977, 0.4047800302505493, 0.9991366267204285, 0.002909588860347867, 0.9999384880065918, 0.000471013190690428, 0.0005695472937077284, 0.0005149068310856819, 0.9995653033256531, 0.00030605861684307456, 0.00030704878736287355, 0.9989615678787231, 0.0019510772544890642, 0.0007762930472381413, 0.0008338526240549982, 0.9998935461044312, 0.9999397993087769, 0.9999157190322876, 0.0004523928218986839, 0.9999393224716187, 0.9997970461845398, 0.0004539659130387008, 0.0009749778546392918, 0.9999617338180542, 0.0009326990111730993, 0.9998985528945923, 0.00036186748184263706, 0.002295532962307334, 0.19234992563724518, 0.9995437264442444, 0.00036328239366412163, 0.9996788501739502, 0.9999068975448608, 0.004464411176741123, 0.0012805723818019032, 0.9968740940093994, 0.9935539960861206, 0.0006881048902869225, 0.0015543848276138306, 0.0003404442686587572, 0.9998502731323242, 0.0003687403805088252, 0.9999322891235352, 0.9999417066574097, 0.0007603199337609112, 0.0028703503776341677, 0.9941089153289795, 0.00411582738161087, 0.9997919201850891, 0.008412002585828304, 0.9999068975448608, 0.9998779296875, 0.3462613523006439, 0.9986973404884338, 0.00039509221096523106, 0.9997490048408508, 0.00034037514706142247, 0.0003451600787229836, 0.0004736731934826821, 0.9999485015869141, 0.00047833099961280823, 0.9997826218605042, 0.0014655503910034895, 0.0006358944810926914, 0.7754252552986145, 0.999937891960144, 0.9998716115951538, 0.00039616654976271093, 0.9999431371688843, 0.005669646896421909, 0.001854062546044588, 0.9998447895050049, 0.9999024868011475, 0.9994797110557556, 0.9997844099998474, 0.002454690169543028, 0.9991757273674011, 0.9998621940612793, 0.9999265670776367, 0.000322469393722713, 0.9988768696784973, 0.0006225196993909776, 0.9997132420539856, 0.6170977354049683, 0.0003046646888833493, 0.016247032210230827, 0.9999102354049683, 0.9999535083770752, 0.999936580657959, 0.002077683573588729, 0.9999666213989258, 0.00038353557465597987, 0.99993896484375, 0.003372780978679657, 0.0045006307773292065, 0.001155185280367732, 0.9998914003372192, 0.9994634985923767, 0.9996579885482788, 0.9994350075721741, 0.9999096393585205, 0.9982432126998901, 0.9953095316886902, 0.000316831428790465, 0.9997454285621643, 0.9999202489852905, 0.9973161816596985, 0.0004988767323084176, 0.013072026893496513, 0.0005467901355586946, 0.0004765960620716214, 0.9997872710227966, 0.0010281383292749524, 0.9996719360351562, 0.009320230223238468, 0.0003119730099570006, 0.9999257326126099, 0.9999312162399292, 0.9999558925628662, 0.999902606010437, 0.9999178647994995, 0.0009762611007317901, 0.0013948911800980568, 0.9997097849845886, 0.9999673366546631, 0.9999227523803711, 0.9999005794525146, 0.00047721542068757117, 0.9998061060905457, 0.9998302459716797, 0.9995675683021545, 0.9999195337295532, 0.9956846237182617, 0.0007388332742266357, 0.9997860789299011, 0.9985462427139282, 0.0002977199328597635, 0.16767336428165436, 0.0033565780613571405, 0.0004217278037685901, 0.0004206041048746556, 0.00041887653060257435, 0.9727531671524048, 0.7045981884002686, 0.9999479055404663, 0.00034414196852594614, 0.010796772316098213, 0.0015406257007271051, 0.9999549388885498, 0.9976024031639099, 0.9998910427093506, 0.7413249611854553, 0.0004752622917294502, 0.9997645020484924, 0.9898730516433716, 0.0003276895731687546, 0.0004990208544768393, 0.9802730083465576, 0.9999690055847168, 0.00037348963087424636, 0.0014180904254317284, 0.00045084665180183947, 0.00044328015064820647, 0.9994422793388367, 0.9994940757751465, 0.9999396800994873, 0.0005903856363147497, 0.000476574496133253, 0.013787347823381424, 0.000577665981836617, 0.0009557678713463247, 0.9996695518493652, 0.9827178120613098, 0.9830299019813538, 0.9997723698616028, 0.9998584985733032, 0.6938760280609131, 0.9217746257781982, 0.9997149109840393, 0.04220772534608841, 0.9374409914016724, 0.0005910564796067774, 0.000834719161503017, 0.002276055747643113, 0.9998515844345093, 0.0004018783220089972, 0.9998852014541626, 0.0003390804340597242, 0.0004109454748686403, 0.9992550015449524, 0.00039354502223432064, 0.9998807907104492, 0.004071227740496397, 0.0008543190779164433, 0.10572434961795807, 0.02759510651230812, 0.9999150037765503, 0.04713335260748863, 0.9999270439147949, 0.998978853225708, 0.0017357697943225503, 0.9996565580368042, 0.9999125003814697, 0.9999438524246216, 0.9994620680809021, 0.8799912333488464, 0.0002987164771184325, 0.0004302446322981268, 0.0033826977014541626, 0.0002923118881881237, 0.0005917523521929979, 0.9999539852142334, 0.0005271511618047953, 0.0013105826219543815, 0.9998923540115356, 0.00040928664384409785, 0.9997556805610657, 0.9993322491645813, 0.0003655953914858401, 0.0005988528719171882, 0.0003927491488866508, 0.9999408721923828, 0.9998408555984497, 0.0010376424761489034, 0.00046802795259281993, 0.9998846054077148, 0.9999163150787354, 0.9955303072929382, 0.0005659064627252519, 0.9992699027061462, 0.9968814849853516, 0.0003182005893904716, 0.9985465407371521, 0.054278481751680374, 0.0006116261938586831, 0.9995051622390747, 0.00037806964246556163, 0.9999352693557739, 0.9999032020568848, 0.9998310804367065, 0.006253097206354141, 0.8560364246368408, 0.0003781103587243706, 0.00047711512888781726, 0.0015875214012339711, 0.9999085664749146, 0.00047148618614301085, 0.99988853931427, 0.0006511230021715164, 0.9995666146278381, 0.9999456405639648, 0.9993844032287598, 0.9999220371246338, 0.0007259784615598619, 0.9995587468147278, 0.9998586177825928, 0.9999274015426636, 0.0016021804185584188, 0.9999109506607056, 0.9999076128005981, 0.0003459242871031165, 0.9993841648101807, 0.005075161345303059, 0.016435468569397926, 0.9997813105583191, 0.9999172687530518, 0.13036558032035828, 0.0003520024474710226, 0.9999353885650635, 0.9999630451202393, 0.9998860359191895, 0.001167555688880384, 0.1262633353471756, 0.0011760640190914273, 0.9999419450759888, 0.07736469060182571, 0.9992675185203552, 0.0008973252843134105, 0.0003836721589323133, 0.0005324825178831816, 0.0007001894409768283, 0.999940037727356, 0.9998621940612793, 0.00042265449883416295, 0.9998753070831299, 0.3532821238040924, 0.0032826662063598633, 0.00397716648876667, 0.9999349117279053, 0.0015531597891822457, 0.9997267127037048, 0.0003256493655499071, 0.9998399019241333, 0.9999459981918335, 0.9999265670776367, 0.8409602642059326, 0.9998626708984375, 0.0003313758934382349, 0.999919056892395, 0.0003542238555382937, 0.9812643527984619, 0.00038127644802443683, 0.0032236287370324135, 0.18004725873470306, 0.9999171495437622, 0.9991507530212402, 0.00046094763092696667, 0.9999428987503052, 0.0003624314267653972, 0.9984146356582642, 0.9999018907546997, 0.9998395442962646, 0.00040114898001775146, 0.9999117851257324, 0.9998959302902222, 0.9999176263809204, 0.9997827410697937, 0.9999539852142334, 0.9998950958251953, 0.00036196387372910976, 0.9999548196792603, 0.0007828488596715033, 0.9998313188552856, 0.000725952151697129, 0.9998883008956909, 0.0003722515539266169, 0.9998952150344849, 0.9996635913848877, 0.00027179261087439954, 0.00043470365926623344, 0.9996987581253052, 0.44190487265586853, 0.014991776086390018, 0.9993093013763428, 0.00034259099629707634, 0.9213056564331055, 0.0007902962388470769, 0.0006598148611374199, 0.9999282360076904, 0.9995028972625732, 0.9963998794555664, 0.9974268078804016, 0.9999074935913086, 0.9999270439147949, 0.0004003492067568004, 0.9999333620071411, 0.9999351501464844, 0.00039556706906296313, 0.0002934052608907223, 0.0010475286981090903, 0.9998948574066162, 0.9999110698699951, 0.00045383136603049934, 0.000331138726323843, 0.9982561469078064, 0.993970513343811, 0.01649593375623226, 0.9991681575775146, 0.11362022161483765, 0.000579653715249151, 0.9993264675140381, 0.9993595480918884, 0.0013680622214451432, 0.9998735189437866, 0.0006359474500641227, 0.9978511333465576, 0.9999446868896484, 0.9926126003265381, 0.0005665432545356452, 0.9999234676361084, 0.00032700831070542336, 0.00033208748209290206, 0.9997238516807556, 0.0004929758724756539, 0.9999074935913086, 0.002186276251450181, 0.999936580657959, 0.00384288327768445, 0.0004998963559046388, 0.999932050704956, 0.0007282436126843095, 0.0005060044350102544, 0.0005416831700131297, 0.9999384880065918, 0.0025614311452955008, 0.0003160416381433606, 0.9999338388442993, 0.002545770723372698, 0.016031568869948387, 0.0007108986610546708, 0.00032885532709769905, 0.12469245493412018, 0.0005418866639956832, 0.9998432397842407, 0.0017566950991749763, 0.000296726735541597, 0.26484745740890503, 0.0005107364850118756, 0.9980034232139587, 0.9998944997787476, 0.9891981482505798, 0.9998633861541748, 0.006227982230484486, 0.9996756315231323, 0.9998743534088135, 0.9998335838317871, 0.9994264841079712, 0.9999055862426758, 0.0023115957155823708, 0.0007378165610134602, 0.9998231530189514, 0.00036555444239638746, 0.9999573230743408, 0.0003242305538151413, 0.999546229839325, 0.9993515610694885, 0.003518857527524233, 0.0008010658202692866, 0.0004403002094477415, 0.999944806098938, 0.00035420816857367754, 0.9998149275779724, 0.0003184269880875945, 0.06424582004547119, 0.0004136335919611156, 0.9999222755432129, 0.9998894929885864, 0.9998315572738647, 0.00044690113281831145, 0.9999469518661499, 0.9999382495880127, 0.0011343122459948063, 0.0007549248402938247, 0.9995453953742981, 0.9991594552993774, 0.004729257430881262, 0.00041144565329886973, 0.9997460246086121, 0.9989888072013855, 0.9990760087966919, 0.00032423672382719815, 0.9997193217277527, 0.9999312162399292, 0.9997993111610413, 0.9999200105667114, 0.0007056099711917341, 0.00033104245085269213, 0.0019460346084088087, 0.9995137453079224, 0.9999027252197266, 0.0007666627643629909, 0.0014074877835810184, 0.00047612946946173906, 0.0004481793148443103, 0.9999059438705444, 0.003382712136954069, 0.0013596415519714355, 0.0009196898899972439, 0.9938527345657349, 0.00041433467413298786, 0.14665384590625763, 0.0005454850615933537, 0.9998323917388916, 0.0050224908627569675, 0.0008449014858342707, 0.0006316331564448774, 0.013030033558607101, 0.00035855540772899985, 0.5829610824584961, 0.0013489716220647097, 0.002251681173220277, 0.0005162644083611667, 0.9999243021011353, 0.9999008178710938, 0.0021678570192307234, 0.0028545488603413105, 0.00035015057073906064, 0.0010749880457296968, 0.9996955394744873, 0.999880313873291, 0.00027848620084114373, 0.9999171495437622, 0.6320677399635315, 0.0016182353720068932, 0.001131387078203261, 0.9999067783355713, 0.0005250123213045299, 0.9623160362243652, 0.9999712705612183, 0.9999163150787354, 0.003689443925395608, 0.9999480247497559, 0.00047554666525684297, 0.0013077734038233757, 0.9999654293060303, 0.9997707009315491, 0.9999116659164429, 0.9999185800552368, 0.9342191815376282, 0.9998428821563721, 0.00039612274849787354, 0.00029192757210694253, 0.9964157342910767, 0.0004525196854956448, 0.0004898379556834698, 0.00044804028584621847, 0.9991633892059326, 0.9999151229858398, 0.9991990923881531, 0.007823476567864418, 0.006595826707780361, 0.9988316893577576, 0.0006560604670085013, 0.9999462366104126, 0.9997537732124329, 0.9999268054962158, 0.9997809529304504, 0.01320895366370678, 0.0012555011780932546, 0.9766877293586731, 0.9999382495880127, 0.999923586845398, 0.0010777674615383148, 0.0072718458250164986, 0.00031070527620613575, 0.0007897350587882102, 0.0005719880573451519, 0.9999274015426636, 0.9998377561569214, 0.9999032020568848, 0.00034871077514253557, 0.9994485974311829, 0.016304878517985344, 0.000518048123922199, 0.0003359555557835847, 0.9999432563781738, 0.9995850920677185, 0.0011582362931221724, 0.9999176263809204, 0.0003687333664856851, 0.9988260865211487, 0.0017847021808847785, 0.027164719998836517, 0.00044960094965063035, 0.9999353885650635, 0.9722468256950378, 0.9877653121948242, 0.0016432271804660559, 0.0003243062528781593, 0.0003781974082812667, 0.013043133541941643, 0.999956488609314, 0.99994957447052, 0.0004419197211973369, 0.9997816681861877, 0.1325395107269287, 0.9999501705169678, 0.0002478195820003748, 0.9984064698219299, 0.0009264744585379958, 0.0004234382649883628, 0.0010775672271847725, 0.0006048826035112143, 0.0004897172912023962, 0.0003869884822051972, 0.99977046251297, 0.9997285008430481, 0.006572769023478031, 0.19295115768909454, 0.000424281315645203, 0.0005155535764060915, 0.0004300129658076912, 0.9997557997703552, 0.0002915745717473328, 0.003692359896376729, 0.9999295473098755, 0.00047518889186903834, 0.9999405145645142, 0.9999039173126221, 0.9999009370803833, 0.0005842772661708295, 0.9995169639587402, 0.999243974685669, 0.9950879216194153, 0.9999688863754272, 0.9999520778656006, 0.9916409254074097, 0.00035124202258884907, 0.0006482252501882613, 0.9997188448905945, 0.9999465942382812, 0.008121800608932972, 0.9992303848266602, 0.9999253749847412, 0.0004785868513863534, 0.0025008353404700756, 0.9999262094497681, 0.0003197292680852115, 0.9999229907989502, 0.00039530883077532053, 0.9997264742851257, 0.23286496102809906, 0.006799167022109032, 0.9999411106109619, 0.9995830655097961, 0.5094364285469055, 0.999705970287323, 0.003573117544874549, 0.00034933132701553404, 0.9999483823776245, 0.9998099207878113, 0.0012346619041636586, 0.0008218022994697094, 0.9999558925628662, 0.9995008707046509, 0.00030023997533135116, 0.9996987581253052, 0.9999533891677856, 0.00029892701422795653, 0.0007910787244327366, 0.9999041557312012, 0.9998692274093628, 0.0004967983113601804, 0.9959037899971008, 0.9996901750564575, 0.8399121165275574, 0.9457976222038269, 0.9998167157173157, 0.00043594854651018977, 0.037506524473428726, 0.00033402754343114793, 0.9999383687973022, 0.9967948794364929, 0.00032843579538166523, 0.9998552799224854, 0.1829318404197693, 0.0004166459839325398, 0.0002941138809546828, 0.9983094930648804, 0.0003053879481740296, 0.9999409914016724, 0.9999227523803711, 0.00028388036298565567, 0.999961256980896, 0.0003150227712467313, 0.9996540546417236, 0.9990106821060181, 0.9998347759246826, 0.9989942908287048, 0.9999454021453857, 0.999739944934845, 0.9996600151062012, 0.9998795986175537, 0.00041937752394005656, 0.999401330947876, 0.9999078512191772, 0.999933123588562, 0.9999403953552246, 0.9999468326568604, 0.9999579191207886, 0.9999552965164185, 0.0007463720976375043, 0.0003424489696044475, 0.0004620057879947126, 0.00031365352333523333, 0.0005388788995333016, 0.0029787644743919373, 0.004104651510715485, 0.013974955305457115, 0.0006328223389573395, 0.0003017065755557269, 0.0003541079058777541, 0.000249807519139722, 0.002843583235517144, 0.0003322832053527236, 0.9998975992202759, 0.9998888969421387, 0.9999291896820068, 0.9998433589935303, 0.9999285936355591, 0.0003498906153254211, 0.9998691082000732, 0.00044549204176291823, 0.0017175686080008745, 0.9997666478157043, 0.0005317594623193145, 0.00029464176623150706, 0.9999186992645264, 0.000709175190422684, 0.00273580988869071, 0.0008079627878032625, 0.0004006076487712562, 0.00032716168789193034, 0.0013625264400616288, 0.9998351335525513, 0.0005581268924288452, 0.0005834411131218076, 0.0002629551163408905, 0.0004340216692071408, 0.9920952916145325, 0.9995681643486023, 0.9999337196350098, 0.9988492727279663, 0.9999263286590576, 0.9536086320877075, 0.9998477697372437, 0.0003332593769300729, 0.00034663573023863137, 0.9991245865821838, 0.029875319451093674, 0.00029568749596364796, 0.0003132718848064542, 0.9995061159133911, 0.9999150037765503, 0.0004733592795673758, 0.0009896981064230204, 0.9952263832092285, 0.00032929045846685767, 0.0010219820542261004, 0.9758239388465881, 0.00046520354226231575, 0.00040523058851249516, 0.001052611623890698, 0.9999274015426636, 0.00031593680614605546, 0.9999421834945679, 0.06194867566227913, 0.0003630909195635468, 0.00029636992258019745, 0.9997122883796692, 0.004183296579867601, 0.9998290538787842, 0.00031251448672264814, 0.9999409914016724, 0.999786913394928, 0.18610912561416626, 0.00041147900628857315, 0.0005470572505146265, 0.9997853636741638, 0.9999475479125977, 0.9998704195022583, 0.9953155517578125, 0.000451268075266853, 0.9999103546142578, 0.9999586343765259, 0.9999538660049438, 0.0008423925610259175, 0.0003515015996526927, 0.9898509979248047, 0.00037369245546869934, 0.9998794794082642, 0.00048798759235069156, 0.9999521970748901, 0.0004988082800991833, 0.00040760752744972706, 0.999281108379364, 0.0026376107707619667, 0.9998437166213989, 0.0008104545413516462, 0.0004484649689402431, 0.9999328851699829, 0.0006937931757420301, 0.99994957447052, 0.0005154196987859905, 0.9999359846115112, 0.9998877048492432, 0.000586308422498405, 0.9999396800994873, 0.0007687232573516667, 0.9986961483955383, 0.0005071352934464812, 0.0004131098685320467, 0.9998905658721924, 0.9998883008956909, 0.0003058477013837546, 0.0006991968839429319, 0.0003331732877995819, 0.0004840848268941045, 0.9999161958694458, 0.00048414571210741997, 0.9999258518218994, 0.9997921586036682, 0.0005893565248697996, 0.9997323155403137, 0.9996378421783447, 0.00039081377326510847, 0.9999325275421143, 0.9997099041938782, 0.9665175676345825, 0.0013066485989838839, 0.9999312162399292, 0.0005696203443221748, 0.010499137453734875, 0.00043231548625044525, 0.00020141262211836874, 0.0004908625269308686, 0.9998683929443359, 0.999200165271759, 0.9995489716529846, 0.0008386248373426497, 0.9996108412742615, 0.9999041557312012, 0.3716338872909546, 0.9999030828475952, 0.9997091889381409, 0.0005742120556533337, 0.9999411106109619, 0.0004263212613295764, 0.9995836615562439, 0.00031699612736701965, 0.999862551689148, 0.0003074325213674456, 0.999858021736145, 0.0005180772277526557, 0.9996664524078369, 0.9993994235992432, 0.0005570753710344434, 0.998775064945221, 0.9999740123748779, 0.0003779310791287571, 0.0003103328635916114, 0.0003474711556918919, 0.00033684150548651814, 0.9997972846031189, 0.0005888220039196312, 0.0003454176476225257, 0.9999561309814453, 0.9999507665634155, 0.0010039786575362086, 0.00022621835523750633, 0.0008673472912050784, 0.268769770860672, 0.9999402761459351, 0.9999581575393677, 0.00025124760577455163, 0.00020930873870383948, 0.0002908283204305917, 0.9961960315704346, 0.0005461910623125732],
+      "gate_logits": [-8.114297866821289, -7.829548358917236, -8.085137367248535, 10.211404800415039, -6.931766986846924, 7.983309745788574, 9.728753089904785, 1.439413070678711, 10.001631736755371, -7.0776567459106445, 8.888731956481934, -3.0578300952911377, 9.386845588684082, 10.283388137817383, 0.4215613603591919, -7.919709205627441, 0.6831188797950745, 5.878711223602295, 9.4293851852417, -7.489316463470459, 9.380392074584961, -4.788622856140137, 9.286686897277832, 7.703100681304932, 9.23519229888916, 0.204012930393219, -7.530754566192627, -7.326474666595459, 9.625207901000977, 9.515486717224121, 9.833327293395996, -8.01388168334961, -5.748195648193359, 8.707696914672852, 9.622295379638672, 9.4983491897583, 9.210043907165527, 9.454733848571777, -3.557927131652832, 8.886795043945312, 9.452897071838379, 5.175520420074463, 0.536783754825592, 7.915524005889893, 9.347033500671387, -6.7406697273254395, 9.75977611541748, -7.729855060577393, 0.43385541439056396, -1.3227806091308594, 9.432003021240234, 9.787099838256836, -6.262929916381836, -7.456772327423096, -4.652773380279541, 7.546566009521484, 9.154474258422852, -7.883517265319824, -6.972561359405518, -5.4628143310546875, 9.21685791015625, -6.271854877471924, -0.6625346541404724, 9.703338623046875, -7.0645246505737305, 9.810311317443848, 9.341014862060547, 8.590312957763672, -4.492405414581299, -3.095241069793701, 9.583186149597168, 1.9888404607772827, 6.662819862365723, 6.187042236328125, -7.825873374938965, -5.80769681930542, 7.666019916534424, -6.963802814483643, 0.48724043369293213, 9.5665283203125, 9.381726264953613, 3.303051471710205, 7.212935447692871, -4.159252166748047, 9.87907600402832, 9.44713306427002, -5.798637390136719, 8.790009498596191, -7.490268707275391, 6.488881587982178, -7.662608623504639, 10.022214889526367, -7.2160515785217285, -6.32457971572876, 9.973237037658691, -0.15778277814388275, 9.349952697753906, -7.46025276184082, 0.5103723406791687, 9.843465805053711, 9.815447807312012, 8.690979957580566, 9.872422218322754, -7.3093791007995605, -7.131111145019531, 9.027746200561523, 8.622190475463867, 9.494551658630371, -6.734819412231445, 9.377943992614746, 10.225576400756836, 8.544647216796875, 9.605997085571289, -3.728717565536499, -5.024843215942383, 6.521501541137695, -8.043880462646484, -7.653738975524902, 9.32116413116455, 7.458424091339111, 9.558996200561523, 8.911666870117188, 1.6475880146026611, 8.160900115966797, 0.7793731093406677, 9.379313468933105, -7.443714141845703, -4.447444438934326, 9.967202186584473, 9.302778244018555, -1.4589104652404785, -2.5584189891815186, 2.3825836181640625, -7.300802707672119, -6.241089344024658, -4.202746868133545, 5.595283031463623, 7.848062038421631, 9.187363624572754, -5.331714630126953, -7.360625267028809, 3.212235689163208, -7.415517807006836, 4.403351306915283, 9.694704055786133, -7.458747386932373, 9.816519737243652, 7.652978420257568, -6.0135064125061035, -5.520723342895508, 9.583442687988281, 8.997376441955566, 5.218235969543457, 9.786643028259277, 9.02044677734375, 8.933180809020996, -6.260951042175293, 3.7686240673065186, 9.741100311279297, 9.410270690917969, 6.434551239013672, 8.309653282165527, 9.423935890197754, 9.401901245117188, -3.7671396732330322, 9.78138542175293, -7.861396789550781, -7.533571720123291, 9.405938148498535, -5.609015464782715, 1.4582386016845703, 9.180276870727539, -7.316948413848877, -7.425139427185059, -6.338167190551758, 7.472301006317139, 6.620278358459473, 8.896480560302734, -0.22479300200939178, 9.392765998840332, -7.842565536499023, 7.647494792938232, -6.186864852905273, -7.7626776695251465, -6.743381500244141, 9.85638427734375, -0.3855871558189392, 7.053817272186279, -5.836829662322998, 9.69599437713623, -7.660153388977051, -7.470098972320557, -7.571009635925293, 7.7404680252075195, -8.09142780303955, -8.088196754455566, 6.86906623840332, -6.237420558929443, -7.16020393371582, -7.088619709014893, 9.147717475891113, 9.717820167541504, 9.381901741027832, -7.700507164001465, 9.709697723388672, 8.502180099487305, -7.6970343589782715, -6.932120323181152, 10.171998023986816, -6.976494789123535, 9.196420669555664, -7.92387056350708, -6.07449197769165, -1.4348126649856567, 7.692144870758057, -7.919966697692871, 8.043071746826172, 9.281970977783203, -5.407143592834473, -6.6591668128967285, 5.764891147613525, 5.037822723388672, -7.280880928039551, -6.4651198387146, -7.984918594360352, 8.8068208694458, -7.905048847198486, 9.601092338562012, 9.750449180603027, -7.181010723114014, -5.850446701049805, 5.128405570983887, -5.488790988922119, 8.477066993713379, -4.76964807510376, 9.282439231872559, 9.011348724365234, -0.6355137825012207, 6.64206075668335, -7.835996150970459, 8.289993286132812, -7.985121726989746, -7.971157073974609, -7.654519081115723, 9.873757362365723, -7.644729137420654, 8.433672904968262, -6.524057865142822, -7.359841823577881, 1.2392033338546753, 9.687125205993652, 8.960312843322754, -7.833279609680176, 9.774928092956543, -5.166942596435547, -6.288520336151123, 8.770769119262695, 9.235161781311035, 7.560657978057861, 8.44196891784668, -6.007297039031982, 7.100224494934082, 8.8895902633667, 9.518559455871582, -8.039179801940918, 6.790571689605713, -7.381112575531006, 8.156477928161621, 0.47724753618240356, -8.095993995666504, -4.103464603424072, 9.31834602355957, 9.976832389831543, 9.666549682617188, -6.174421787261963, 10.309380531311035, -7.865694522857666, 9.703780174255371, -5.688639163970947, -5.399026870727539, -6.762338638305664, 9.128132820129395, 7.529891490936279, 7.9802985191345215, 7.478104114532471, 9.311347961425781, 6.342504024505615, 5.357510566711426, -8.05682373046875, 8.27548885345459, 9.43601131439209, 5.9178147315979, -7.602652549743652, -4.324122428894043, -7.510898590087891, -7.648364543914795, 8.455320358276367, -6.878976821899414, 8.021917343139648, -4.66620397567749, -8.072281837463379, 9.507251739501953, 9.58517837524414, 10.029875755310059, 9.236529350280762, 9.407015800476074, -6.9308037757873535, -6.573543071746826, 8.144845008850098, 10.330719947814941, 9.468904495239258, 9.216451644897461, -7.647065162658691, 8.547833442687988, 8.680870056152344, 7.745757579803467, 9.427206039428711, 5.441248416900635, -7.2096991539001465, 8.449487686157227, 6.532112121582031, -8.119059562683105, -1.602207064628601, -5.6934709548950195, -7.770728588104248, -7.773397922515869, -7.777515411376953, 3.575195074081421, 0.8692912459373474, 9.86233139038086, -7.974112033843994, -4.51765251159668, -6.474024772644043, 10.008010864257812, 6.030895709991455, 9.12501049041748, 1.0528664588928223, -7.651168346405029, 8.353572845458984, 4.582374095916748, -8.023116111755371, -7.602363586425781, 3.9058449268341064, 10.381650924682617, -7.892246723175049, -6.557024955749512, -7.703932285308838, -7.720865249633789, 7.491211414337158, 7.588561534881592, 9.715733528137207, -7.434144020080566, -7.648409843444824, -4.270120620727539, -7.455936908721924, -6.9520392417907715, 8.01466178894043, 4.040643692016602, 4.059187889099121, 8.38753604888916, 8.863397598266602, 0.818303108215332, 2.4667060375213623, 8.162538528442383, -3.122027635574341, 2.707042932510376, -7.433007717132568, -7.08758020401001, -6.083032608032227, 8.815261840820312, -7.8189592361450195, 9.072831153869629, -7.98893404006958, -7.7966389656066895, 7.201421737670898, -7.839921474456787, 9.034526824951172, -5.499731063842773, -7.0643510818481445, -2.135178804397583, -3.5621337890625, 9.372756004333496, -3.0064940452575684, 9.525267601013184, 6.885807514190674, -6.354567050933838, 7.9762678146362305, 9.343459129333496, 9.787805557250977, 7.527131080627441, 1.9923475980758667, -8.115716934204102, -7.750726222991943, -5.685693264007568, -8.137396812438965, -7.431830406188965, 9.986451148986816, -7.5474958419799805, -6.635972023010254, 9.137152671813965, -7.800685405731201, 8.316676139831543, 7.310882568359375, -7.9136176109313965, -7.419895648956299, -7.841946601867676, 9.735309600830078, 8.745628356933594, -6.869765758514404, -7.6665143966674805, 9.067558288574219, 9.388704299926758, 5.405951976776123, -7.476515769958496, 7.221538066864014, 5.767261028289795, -8.052510261535645, 6.532364368438721, -2.8578202724456787, -7.398777484893799, 7.610840320587158, -7.880053997039795, 9.64477825164795, 9.243448257446289, 8.686111450195312, -5.068405628204346, 1.782752275466919, -7.879946231842041, -7.647275447845459, -6.443992614746094, 9.299476623535156, -7.659149169921875, 9.102238655090332, -7.336160659790039, 7.74358606338501, 9.820109367370605, 7.392407417297363, 9.459537506103516, -7.227263927459717, 7.725396633148193, 8.864086151123047, 9.530795097351074, -6.434786319732666, 9.326581954956055, 9.289185523986816, -7.968944549560547, 7.391877174377441, -5.278308868408203, -4.091741561889648, 8.427838325500488, 9.400527000427246, -1.8977303504943848, -7.9515204429626465, 9.646700859069824, 10.205726623535156, 9.07946491241455, -6.751674652099609, -1.934409260749817, -6.744405269622803, 9.754301071166992, -2.478703498840332, 7.218282699584961, -7.015194416046143, -7.865338325500488, -7.53742790222168, -7.263459205627441, 9.722392082214355, 8.889786720275879, -7.768532752990723, 8.989843368530273, -0.6046430468559265, -5.715811252593994, -5.523200511932373, 9.640029907226562, -6.465909481048584, 8.204663276672363, -8.029363632202148, 8.739352226257324, 9.82720947265625, 9.518918991088867, 1.6653903722763062, 8.893013000488281, -8.01192569732666, 9.422224998474121, -7.945227146148682, 3.958411931991577, -7.8716044425964355, -5.734018802642822, -1.5160273313522339, 9.39880084991455, 7.07032585144043, -7.681765079498291, 9.770513534545898, -7.9223127365112305, 6.445343494415283, 9.229316711425781, 8.737150192260742, -7.820776462554932, 9.335841178894043, 9.170390129089355, 9.404040336608887, 8.434112548828125, 9.985774993896484, 9.16282844543457, -7.9236040115356445, 10.005777359008789, -7.151787757873535, 8.68752670288086, -7.22730016708374, 9.099857330322266, -7.895568370819092, 9.164067268371582, 7.996654033660889, -8.210199356079102, -7.740411281585693, 8.107060432434082, -0.2334347516298294, -4.185148239135742, 7.277132987976074, -7.978630542755127, 2.4602205753326416, -7.142312049865723, -7.3228912353515625, 9.542624473571777, 7.6063385009765625, 5.623179912567139, 5.960036277770996, 9.288817405700684, 9.52531623840332, -7.822772979736328, 9.61658000946045, 9.644309997558594, -7.834794521331787, -8.133662223815918, -6.860273361206055, 9.160500526428223, 9.327556610107422, -7.697330951690674, -8.012641906738281, 6.349933624267578, 5.105047225952148, -4.088007926940918, 7.091021537780762, -2.05428409576416, -7.452499866485596, 7.302220344543457, 7.352616310119629, -6.592990875244141, 8.975101470947266, -7.359758377075195, 6.140640735626221, 9.802149772644043, 4.9005632400512695, -7.475390434265137, 9.477282524108887, -8.025197982788086, -8.009779930114746, 8.19423770904541, -7.614557266235352, 9.287878036499023, -6.123366832733154, 9.664813041687012, -5.557682037353516, -7.60060977935791, 9.596589088439941, -7.224146366119385, -7.588459014892578, -7.52028751373291, 9.6962890625, -5.964624404907227, -8.059320449829102, 9.623805046081543, -5.970772743225098, -4.117033958435059, -7.248269557952881, -8.019563674926758, -1.9487248659133911, -7.519911766052246, 8.760467529296875, -6.342562675476074, -8.12240219116211, -1.0209240913391113, -7.579145908355713, 6.214297294616699, 9.156454086303711, 4.517171382904053, 8.898560523986816, -5.072455406188965, 8.033273696899414, 8.982461929321289, 8.701282501220703, 7.463072776794434, 9.267626762390137, -6.067502975463867, -7.2110772132873535, 8.64007568359375, -7.913729667663574, 10.061532020568848, -8.033731460571289, 7.6974101066589355, 7.340282917022705, -5.646093845367432, -7.128766059875488, -7.72761344909668, 9.805319786071777, -7.9452714920043945, 8.594230651855469, -8.051798820495605, -2.678636074066162, -7.790116310119629, 9.46187973022461, 9.110419273376465, 8.688923835754395, -7.71272611618042, 9.84424114227295, 9.692095756530762, -6.7805938720703125, -7.188137054443359, 7.6957221031188965, 7.0805816650390625, -5.349246501922607, -7.795422077178955, 8.27806282043457, 6.895669937133789, 6.9859538078308105, -8.033712387084961, 8.178257942199707, 9.585062026977539, 8.513650894165039, 9.432892799377441, -7.255742073059082, -8.012932777404785, -6.240013599395752, 7.628353118896484, 9.238194465637207, -7.172696590423584, -6.564540386199951, -7.649344444274902, -7.709868907928467, 9.271716117858887, -5.6856889724731445, -6.599173545837402, -6.990553855895996, 5.0855841636657715, -7.788422107696533, -1.7610901594161987, -7.513289451599121, 8.694067001342773, -5.288794040679932, -7.075445175170898, -7.366569995880127, -4.327382564544678, -7.933068752288818, 0.3349408507347107, -6.607062816619873, -6.0938239097595215, -7.568375110626221, 9.48908519744873, 9.218015670776367, -6.131845951080322, -5.855982780456543, -7.956797122955322, -6.834370136260986, 8.096660614013672, 9.03043270111084, -8.185863494873047, 9.397819519042969, 0.5410975217819214, -6.42479944229126, -6.783178806304932, 9.28001880645752, -7.551563739776611, 3.2401084899902344, 10.455883026123047, 9.388938903808594, -5.598583221435547, 9.864954948425293, -7.650569915771484, -6.638120651245117, 10.273099899291992, 8.380106925964355, 9.334656715393066, 9.415191650390625, 2.653383493423462, 8.758283615112305, -7.833390235900879, -8.138712882995605, 5.62762451171875, -7.700226783752441, -7.620945930480957, -7.710179328918457, 7.08528470993042, 9.374191284179688, 7.128906726837158, -4.842772006988525, -5.014700412750244, 6.751041412353516, -7.328601360321045, 9.829948425292969, 8.308808326721191, 9.522875785827637, 8.425844192504883, -4.313563346862793, -6.678964138031006, 3.7351889610290527, 9.691669464111328, 9.47932243347168, -6.831785202026367, -4.916446685791016, -8.07635498046875, -7.1430230140686035, -7.4658203125, 9.530701637268066, 8.726646423339844, 9.243310928344727, -7.96091890335083, 7.502413272857666, -4.099851608276367, -7.564924240112305, -7.998195648193359, 9.777727127075195, 7.787082672119141, -6.759697914123535, 9.403717994689941, -7.9050679206848145, 6.746288299560547, -6.326717376708984, -3.5782957077026367, -7.706700325012207, 9.64677906036377, 3.5562596321105957, 4.391175270080566, -6.409448623657227, -8.03349781036377, -7.879715919494629, -4.326364517211914, 10.043421745300293, 9.894241333007812, -7.723940372467041, 8.429041862487793, -1.878689169883728, 9.906386375427246, -8.30256175994873, 6.4401702880859375, -6.983197212219238, -7.766679286956787, -6.831971168518066, -7.4098711013793945, -7.621192455291748, -7.856728553771973, 8.379107475280762, 8.211400032043457, -5.01822566986084, -1.4309470653533936, -7.7646894454956055, -7.569753646850586, -7.751265048980713, 8.31735897064209, -8.139923095703125, -5.597790241241455, 9.560410499572754, -7.651322841644287, 9.730072021484375, 9.2498779296875, 9.219200134277344, -7.444550514221191, 7.63501501083374, 7.186603546142578, 5.311135292053223, 10.376165390014648, 9.946632385253906, 4.776020050048828, -7.953683853149414, -7.34062385559082, 8.176254272460938, 9.836526870727539, -4.80504846572876, 7.168920516967773, 9.503457069396973, -7.64419412612915, -5.988626480102539, 9.51473331451416, -8.04771614074707, 9.472232818603516, -7.835447788238525, 8.20376968383789, -1.192204236984253, -4.984132766723633, 9.740730285644531, 7.782010078430176, 0.03775004297494888, 8.131651878356934, -5.6307373046875, -7.959140300750732, 9.871720314025879, 8.568018913269043, -6.695722579956055, -7.103188514709473, 10.027661323547363, 7.602194786071777, -8.110628128051758, 8.10720443725586, 9.973960876464844, -8.115012168884277, -7.141321659088135, 9.2523832321167, 8.942357063293457, -7.606829643249512, 5.493579387664795, 8.07924747467041, 1.6575744152069092, 2.8593027591705322, 8.603867530822754, -7.737550258636475, -3.2450122833251953, -8.003952980041504, 9.693652153015137, 5.739798069000244, -8.020840644836426, 8.840426445007324, -1.4966089725494385, -7.7828569412231445, -8.13124942779541, 6.381023406982422, -8.093622207641602, 9.736828804016113, 9.468153953552246, -8.16667366027832, 10.15709114074707, -8.06255054473877, 7.9687957763671875, 6.917555809020996, 8.708377838134766, 6.901062488555908, 9.816150665283203, 8.25441837310791, 7.986159324645996, 9.024321556091309, -7.77631950378418, 7.420226573944092, 9.292563438415527, 9.6122407913208, 9.72797679901123, 9.840970993041992, 10.075102806091309, 10.014731407165527, -7.199539661407471, -7.979045391082764, -7.679471015930176, -8.06690788269043, -7.5254807472229, -5.813263416290283, -5.49152135848999, -4.256414890289307, -7.364687919616699, -8.105753898620605, -7.945554733276367, -8.294569969177246, -5.859842777252197, -8.009190559387207, 9.186989784240723, 9.104668617248535, 9.555360794067383, 8.761277198791504, 9.546628952026367, -7.957540035247803, 8.941313743591309, -7.715885639190674, -6.365126609802246, 8.362826347351074, -7.538787364959717, -8.12945556640625, 9.417696952819824, -7.250698566436768, -5.898588180541992, -7.1201863288879395, -7.822127342224121, -8.024728775024414, -6.59705114364624, 8.710433006286621, -7.490365982055664, -7.445983409881592, -8.243264198303223, -7.7419819831848145, 4.832365036010742, 7.747076988220215, 9.620859146118164, 6.766243934631348, 9.516002655029297, 3.0231385231018066, 8.790483474731445, -8.006256103515625, -7.966889381408691, 7.03997802734375, -3.4803919792175293, -8.125911712646484, -8.06812572479248, 7.612679958343506, 9.373146057128906, -7.655182361602783, -6.917120456695557, 5.339856147766113, -8.018240928649902, -6.884988784790039, 3.697920799255371, -7.67257022857666, -7.8106489181518555, -6.8554277420043945, 9.53060531616211, -8.059652328491211, 9.759260177612305, -2.717498540878296, -7.920494079589844, -8.123605728149414, 8.153508186340332, -5.472463607788086, 8.674468994140625, -8.070547103881836, 9.737765312194824, 8.453605651855469, -1.47549307346344, -7.7953410148620605, -7.510409832000732, 8.44640064239502, 9.855243682861328, 8.951127052307129, 5.35881233215332, -7.70299768447876, 9.319160461425781, 10.092397689819336, 9.983208656311035, -7.078421592712402, -7.952944755554199, 4.580174922943115, -7.8917036056518555, 9.023634910583496, -7.624732494354248, 9.948649406433105, -7.602789878845215, -7.804798126220703, 7.237029552459717, -5.935240745544434, 8.763712882995605, -7.117104530334473, -7.709231376647949, 9.608421325683594, -7.272642612457275, 9.895514488220215, -7.570013523101807, 9.65561580657959, 9.094327926635742, -7.441078186035156, 9.715182304382324, -7.170010566711426, 6.64111852645874, -7.586225509643555, -7.791383743286133, 9.120712280273438, 9.099769592285156, -8.092117309570312, -7.264878749847412, -8.006514549255371, -7.632766246795654, 9.386605262756348, -7.632640361785889, 9.510100364685059, 8.47870922088623, -7.435889720916748, 8.22558307647705, 7.923239231109619, -7.846888542175293, 9.603134155273438, 8.145073890686035, 3.3626790046691895, -6.63898229598999, 9.584168434143066, -7.469970703125, -4.545907497406006, -7.745922565460205, -8.509953498840332, -7.6188554763793945, 8.935769081115723, 7.130280494689941, 7.70362663269043, -7.0829081535339355, 7.85119104385376, 9.253019332885742, -0.5252137184143066, 9.24137020111084, 8.1425199508667, -7.461937427520752, 9.740096092224121, -7.759891033172607, 7.783568382263184, -8.056303977966309, 8.891915321350098, -8.086947441101074, 8.85950756072998, -7.564867973327637, 8.005297660827637, 7.416965484619141, -7.492252826690674, 6.70367431640625, 10.559213638305664, -7.880420684814453, -8.077554702758789, -7.964481353759766, -7.995561122894287, 8.50346851348877, -7.436797618865967, -7.9704108238220215, 10.034260749816895, 9.919614791870117, -6.902780055999756, -8.393783569335938, -7.049203395843506, -1.0008732080459595, 9.725825309753418, 10.08039665222168, -8.288820266723633, -8.471490859985352, -8.142486572265625, 5.567900657653809, -7.511995315551758],
+      "temperature": null,
+      "cutoff": null
+    },
+    "model.layers.27.mlp.up_proj": {
+      "gates": [0.9997316002845764, 0.0013392785331234336, 0.0008092857897281647, 0.9996829032897949, 0.9997900128364563, 0.9998846054077148, 0.9998140931129456, 0.9919567108154297, 0.0020634897518903017, 0.000379775941837579, 0.9998937845230103, 0.9998792409896851, 0.0015845154412090778, 0.00041623038123361766, 0.999886155128479, 0.9995433688163757, 0.9999306201934814, 0.9999414682388306, 0.9996362924575806, 0.9998859167098999, 0.9999023675918579, 0.00031340125133283436, 0.9998143315315247, 0.0008837932837195694, 0.0662115216255188, 0.0006843956653028727, 0.9997310042381287, 0.999863862991333, 0.0028647438157349825, 0.9998611211776733, 0.9997506737709045, 0.9999767541885376, 0.00041183101711794734, 0.0006693932227790356, 0.000554348633158952, 0.9998600482940674, 0.999525785446167, 0.9993948936462402, 0.9998993873596191, 0.999897837638855, 0.9999493360519409, 0.0006396792596206069, 0.9999204874038696, 0.9998626708984375, 0.00046184021630324423, 0.9998362064361572, 0.9997009038925171, 0.9984186887741089, 0.9999538660049438, 0.9998151659965515, 0.9987848401069641, 0.999870777130127, 0.9997380375862122, 0.0012956989230588078, 0.9999016523361206, 0.9996095299720764, 0.00039156220736913383, 0.9998055100440979, 0.9998307228088379, 0.9995100498199463, 0.9998725652694702, 0.00042915609083138406, 0.0005040886462666094, 0.9996047616004944, 0.9999130964279175, 0.9998807907104492, 0.9998680353164673, 0.003471244592219591, 0.9996088147163391, 0.0006278280052356422, 0.0004718386917375028, 0.999603807926178, 0.0005432353354990482, 0.0003280721721239388, 0.0010480532655492425, 0.0005172416567802429, 0.00046461017336696386, 0.9998739957809448, 0.9998444318771362, 0.9999372959136963, 0.0012488123029470444, 0.0019764050375670195, 0.9993579983711243, 0.002225306583568454, 0.000607760448474437, 0.0007133291801437736, 0.9999103546142578, 0.0005095573142170906, 0.9997804760932922, 0.0004996055504307151, 0.0006398063851520419, 0.0006160176708362997, 0.0035530102904886007, 0.997884213924408, 0.9985960125923157, 0.000652504910249263, 0.9998553991317749, 0.9997373223304749, 0.001207816763781011, 0.9995267391204834, 0.0012810054467990994, 0.0010329673532396555, 0.9998956918716431, 0.000701696437317878, 0.9995532631874084, 0.00809405092149973, 0.0005961233400739729, 0.0005030037136748433, 0.9996724128723145, 0.9995537400245667, 0.999825656414032, 0.0006303146947175264, 0.0006746555445715785, 0.00041602010605856776, 0.9983893632888794, 0.0007200042018666863, 0.9995818734169006, 0.9998359680175781, 0.9999333620071411, 0.9998743534088135, 0.9998555183410645, 0.29707926511764526, 0.004665116313844919, 0.9998599290847778, 0.0006552322302013636, 0.9998316764831543, 0.9999147653579712, 0.8981788754463196, 0.0005591526278294623, 0.0005692089325748384, 0.9998998641967773, 0.9995716214179993, 0.9998577833175659, 0.9981114864349365, 0.9998418092727661, 0.9998528957366943, 0.9998146891593933, 0.9998127818107605, 0.9999126195907593, 0.0005350941210053861, 0.00037992073339410126, 0.04726124182343483, 0.9997617602348328, 0.9998433589935303, 0.9998511075973511, 0.9997381567955017, 0.00044026703108102083, 0.9997765421867371, 0.0009005560423247516, 0.0005160577711649239, 0.9857447743415833, 0.99992835521698, 0.9998412132263184, 0.0009159654146060348, 0.9997933506965637, 0.9998559951782227, 0.999871015548706, 0.0007555639604106545, 0.9994353652000427, 0.0007781297899782658, 0.9997079968452454, 0.9998942613601685, 0.9991900324821472, 0.9921827912330627, 0.999901533126831, 0.99992835521698, 0.9925025701522827, 0.9998987913131714, 0.9999113082885742, 0.9995525479316711, 0.9982214570045471, 0.9981889128684998, 0.9999305009841919, 0.9998249411582947, 0.9998706579208374, 0.0021547176875174046, 0.0014242437900975347, 0.0006480347365140915, 0.9998961687088013, 0.0008171464432962239, 0.99941086769104, 0.9998548030853271, 0.9995555281639099, 0.0005094747757539153, 0.9998144507408142, 0.0006845339667052031, 0.9998973608016968, 0.002631638664752245, 0.9999362230300903, 0.9999251365661621, 0.9998792409896851, 0.9999001026153564, 0.0010374645935371518, 0.0005771709838882089, 0.000999437877908349, 0.9991844296455383, 0.9997791647911072, 0.9998805522918701, 0.9997616410255432, 0.9999063014984131, 0.0012562219053506851, 0.9997557997703552, 0.0015392722561955452, 0.7692719101905823, 0.9995484948158264, 0.0004940865328535438, 0.004708577878773212, 0.9999179840087891, 0.999071478843689, 0.0008279662579298019, 0.9998475313186646, 0.0006696940981782973, 0.9999417066574097, 0.9998421669006348, 0.9998598098754883, 0.99988853931427, 0.9987722039222717, 0.9998217225074768, 0.00041547417640686035, 0.0005407009739428759, 0.9998201727867126, 0.0013185918796807528, 0.9989103078842163, 0.006153041496872902, 0.0004412093840073794, 0.9992181062698364, 0.007559308782219887, 0.9998743534088135, 0.9998700618743896, 0.9998935461044312, 0.0004163353005424142, 0.9998927116394043, 0.9998451471328735, 0.9997745156288147, 0.0005597946583293378, 0.9998595714569092, 0.0005178794963285327, 0.9999113082885742, 0.0005087135941721499, 0.9998422861099243, 0.9999256134033203, 0.9999090433120728, 0.9995772242546082, 0.9998961687088013, 0.9998964071273804, 0.001251749461516738, 0.9999545812606812, 0.00047030835412442684, 0.9999383687973022, 0.9998493194580078, 0.00044369377428665757, 0.003013818757608533, 0.999852180480957, 0.9998533725738525, 0.9997431635856628, 0.9998857975006104, 0.00046942062908783555, 0.0011808167910203338, 0.0007952963351272047, 0.9999018907546997, 0.018850544467568398, 0.99973064661026, 0.9978220462799072, 0.9998880624771118, 0.9999172687530518, 0.9998995065689087, 0.9998886585235596, 0.018463626503944397, 0.0005035633221268654, 0.9998677968978882, 0.9998586177825928, 0.9998557567596436, 0.9999239444732666, 0.9987926483154297, 0.0006812220090068877, 0.0006603294750675559, 0.0006897959392517805, 0.0004216976522002369, 0.9998255372047424, 0.999859094619751, 0.0006309135351330042, 0.07065961509943008, 0.9982324242591858, 0.9998358488082886, 0.00047216328675858676, 0.004604476969689131, 0.9998207688331604, 0.9999085664749146, 0.9996459484100342, 0.9999009370803833, 0.9988293051719666, 0.008545905351638794, 0.0004114725161343813, 0.0010530659928917885, 0.999935507774353, 0.0015121116302907467, 0.9998062252998352, 0.9997708201408386, 0.0008300553890876472, 0.014226624742150307, 0.9999488592147827, 0.0032518820371478796, 0.999832272529602, 0.005125934258103371, 0.0009606255916878581, 0.9997056126594543, 0.00839789118617773, 0.999901294708252, 0.999841570854187, 0.9997804760932922, 0.0004390319518279284, 0.9998944997787476, 0.002005043439567089, 0.9998764991760254, 0.9997946619987488, 0.9998728036880493, 0.000669658649712801, 0.0006359711405821145, 0.0004750783846247941, 0.0004621352709364146, 0.9999154806137085, 0.9998680353164673, 0.9998113512992859, 0.0009516108548268676, 0.0005497439997270703, 0.0005137997795827687, 0.9998296499252319, 0.9929952025413513, 0.9999204874038696, 0.9994844198226929, 0.9999394416809082, 0.9993769526481628, 0.9998773336410522, 0.0004038236802443862, 0.0003398394910618663, 0.9998100399971008, 0.9997819066047668, 0.0014492238406091928, 0.011730872094631195, 0.9999192953109741, 0.0005120567511767149, 0.9998935461044312, 0.9998916387557983, 0.0021444049198180437, 0.0006228564889170229, 0.9998325109481812, 0.000806804106105119, 0.9999455213546753, 0.9999178647994995, 0.0004959185025654733, 0.9999276399612427, 0.001658663502894342, 0.0005607682396657765, 0.9999483823776245, 0.9999001026153564, 0.9996063113212585, 0.9998800754547119, 0.9997949004173279, 0.9993118047714233, 0.9999281167984009, 0.0007413627463392913, 0.001311991480179131, 0.9999271631240845, 0.0029261766467243433, 0.9001579284667969, 0.0005916589871048927, 0.9998902082443237, 0.9999179840087891, 0.9964806437492371, 0.9998589754104614, 0.9999063014984131, 0.9999202489852905, 0.9995853304862976, 0.0015782169066369534, 0.9979994893074036, 0.974346935749054, 0.0004534006875474006, 0.9998388290405273, 0.9998836517333984, 0.9996730089187622, 0.0009430781356059015, 0.9999027252197266, 0.9998989105224609, 0.8285824656486511, 0.9998693466186523, 0.999873161315918, 0.9997321963310242, 0.9999086856842041, 0.0006210740539245307, 0.0014391300501301885, 0.9991233944892883, 0.0004306755436118692, 0.0004240750859025866, 0.9998815059661865, 0.0005555138341151178, 0.9998838901519775, 0.9998841285705566, 0.9995124340057373, 0.9999221563339233, 0.99981290102005, 0.006535662803798914, 0.5257260203361511, 0.0006447106134146452, 0.0007481726934202015, 0.9996589422225952, 0.999907374382019, 0.9966846108436584, 0.9989390969276428, 0.99982088804245, 0.9998447895050049, 0.9999107122421265, 0.9965674877166748, 0.999911904335022, 0.9998754262924194, 0.0029862599913030863, 0.0007238310645334423, 0.9998290538787842, 0.9995542168617249, 0.9997345805168152, 0.999852180480957, 0.9998295307159424, 0.9999258518218994, 0.0006865828763693571, 0.9998972415924072, 0.9969061017036438, 0.9998307228088379, 0.9999128580093384, 0.0006209182902239263, 0.9999558925628662, 0.9973026514053345, 0.0005230315728113055, 0.0002695554867386818, 0.9998119473457336, 0.9998928308486938, 0.0005077149835415184, 0.9998562335968018, 0.9998846054077148, 0.99852055311203, 0.0006899168947711587, 0.0009579252800904214, 0.999880313873291, 0.9982386827468872, 0.00041876392788253725, 0.9997089505195618, 0.9616518020629883, 0.00038116489304229617, 0.9985966086387634, 0.9997947812080383, 0.9921402335166931, 0.9998210072517395, 0.000525378214661032, 0.004968438763171434, 0.9999388456344604, 0.0023012321908026934, 0.0005496777012012899, 0.9997949004173279, 0.0003172270953655243, 0.0007239824626594782, 0.9999054670333862, 0.003200275357812643, 0.013761242851614952, 0.9994896650314331, 0.0007283033337444067, 0.11303232610225677, 0.24788028001785278, 0.000457867921795696, 0.9987289309501648, 0.9999079704284668, 0.9996397495269775, 0.999873161315918, 0.0005657341098412871, 0.9998130202293396, 0.00042209902312606573, 0.9998099207878113, 0.0004942806554026902, 0.00036298763006925583, 0.0004799974849447608, 0.9999568462371826, 0.00036366391577757895, 0.9990990161895752, 0.024079928174614906, 0.9998879432678223, 0.9754174947738647, 0.99934321641922, 0.0006183594232425094, 0.9999133348464966, 0.0004343446926213801, 0.9998788833618164, 0.00039748300332576036, 0.999818742275238, 0.0006022177985869348, 0.9998663663864136, 0.9998959302902222, 0.0020225776825100183, 0.9998183846473694, 0.9379931688308716, 0.8583216071128845, 0.9925063252449036, 0.0004765692865476012, 0.0007484839297831059, 0.9996520280838013, 0.0016429298557341099, 0.0011676001595333219, 0.9998558759689331, 0.0006555907311849296, 0.9998661279678345, 0.002263575792312622, 0.0005192729877308011, 0.9981136322021484, 0.9998668432235718, 0.9999366998672485, 0.0003241072117816657, 0.9999006986618042, 0.00083254708442837, 0.9999023675918579, 0.9997872710227966, 0.0007947379490360618, 0.9861187934875488, 0.0005745610687881708, 0.0006113927229307592, 0.9998420476913452, 0.0005675902357324958, 0.0005027774604968727, 0.9998296499252319, 0.9998387098312378, 0.9999227523803711, 0.002218729816377163, 0.9998518228530884, 0.9934898614883423, 0.001195147749967873, 0.0004509397258516401, 0.0006885906914249063, 0.9997069239616394, 0.9999213218688965, 0.0005033420748077333, 0.0006949810194782913, 0.02906597964465618, 0.9909462928771973, 0.00039143269532360137, 0.9997482895851135, 0.4807012975215912, 0.0007981300004757941, 0.9992383718490601, 0.001965360948815942, 0.0006954700220376253, 0.9933862090110779, 0.9995895028114319, 0.0010500672506168485, 0.0005144461174495518, 0.9998897314071655, 0.999667763710022, 0.9975480437278748, 0.9998399019241333, 0.9999037981033325, 0.9997312426567078, 0.9980998635292053, 0.0006152440328150988, 0.9998780488967896, 0.005582862999290228, 0.001908300444483757, 0.002811974845826626, 0.9998786449432373, 0.9998973608016968, 0.9996846914291382, 0.0003818708355538547, 0.9997140765190125, 0.9997636675834656, 0.9998078942298889, 0.9998660087585449, 0.9997215867042542, 0.9999375343322754, 0.9998546838760376, 0.0005155358812771738, 0.999887228012085, 0.0004991209716536105, 0.9999526739120483, 0.000503809074871242, 0.0016232042107731104, 0.9999244213104248, 0.9999233484268188, 0.0006649784627370536, 0.999826967716217, 0.0008883431437425315, 0.9999136924743652, 0.003690953366458416, 0.0003988049575127661, 0.9998997449874878, 0.00045014539500698447, 0.0006558110471814871, 0.0005423800903372467, 0.060256991535425186, 0.999904990196228, 0.9999446868896484, 0.999854326248169, 0.001330555067397654, 0.9998124241828918, 0.0008787136757746339, 0.997749388217926, 0.036640942096710205, 0.9998688697814941, 0.9998465776443481, 0.9998703002929688, 0.9999279975891113, 0.010080955922603607, 0.9801581501960754, 0.0014351247809827328, 0.00041060306830331683, 0.000634028809145093, 0.000783440307714045, 0.0004811864928342402, 0.0006431383080780506, 0.0010788984363898635, 0.9998430013656616, 0.9999308586120605, 0.9998794794082642, 0.0007820715545676649, 0.9998383522033691, 0.9999302625656128, 0.9999401569366455, 0.0006724085542373359, 0.9998687505722046, 0.9998340606689453, 0.0014618949498981237, 0.990778923034668, 0.8969738483428955, 0.9999169111251831, 0.9995173215866089, 0.9998941421508789, 0.9999263286590576, 0.0008254290441982448, 0.0005810243892483413, 0.9997509121894836, 0.999530553817749, 0.00048657573643140495, 0.9998499155044556, 0.9998667240142822, 0.9995872378349304, 0.999833345413208, 0.000512648664880544, 0.9998816251754761, 0.0006509669474326074, 0.0004025888629257679, 0.9998051524162292, 0.997546374797821, 0.9999138116836548, 0.9998446702957153, 0.0004340361338108778, 0.999866247177124, 0.0005947843310423195, 0.001017360482364893, 0.0003982024500146508, 0.9999164342880249, 0.0014324369840323925, 0.9997480511665344, 0.9999178647994995, 0.9998974800109863, 0.9999418258666992, 0.9998170733451843, 0.9973378777503967, 0.0005897855153307319, 0.9997707009315491, 0.0006165183731354773, 0.04333031550049782, 0.9999330043792725, 0.0004480938659980893, 0.999932050704956, 0.999946117401123, 0.0007157663349062204, 0.9998342990875244, 0.9997819066047668, 0.00043383799493312836, 0.0005499096587300301, 0.9995026588439941, 0.0003586220555007458, 0.9998743534088135, 0.002596205798909068, 0.000564135960303247, 0.9998832941055298, 0.008923541754484177, 0.00032571921474300325, 0.9997305274009705, 0.0007277271943166852, 0.0010982670355588198, 0.0008587762131355703, 0.8021484613418579, 0.00033915945095941424, 0.9977328777313232, 0.9998946189880371, 0.9998086094856262, 0.9999008178710938, 0.9998226761817932, 0.0007475612219423056, 0.9998340606689453, 0.0006357641541399062, 0.999920129776001, 0.0006083695334382355, 0.9996324777603149, 0.9997987151145935, 0.999825656414032, 0.9998286962509155, 0.9998410940170288, 0.9996780157089233, 0.999907374382019, 0.0006642244406975806, 0.9995284080505371, 0.0004694987437687814, 0.0005995098617859185, 0.004163578152656555, 0.0005551049252972007, 0.00042953345109708607, 0.0006266604759730399, 0.9998921155929565, 0.9998807907104492, 0.00046771884080953896, 0.9997015595436096, 0.0032540762331336737, 0.07658042013645172, 0.999816358089447, 0.9995775818824768, 0.9997480511665344, 0.9995869994163513, 0.9999270439147949, 0.8340243101119995, 0.9995560050010681, 0.9998724460601807, 0.09804745763540268, 0.0009916442213580012, 0.9999146461486816, 0.99985671043396, 0.00031021126778796315, 0.0005694018909707665, 0.0005998836713843048, 0.9985436201095581, 0.9085454344749451, 0.9999024868011475, 0.000930542591959238, 0.9995887875556946, 0.999565064907074, 0.9818441271781921, 0.0005595663678832352, 0.003759621176868677, 0.0004300349100958556, 0.0012469064677134156, 0.9998756647109985, 0.0009072340908460319, 0.0008482763660140336, 0.004360756371170282, 0.00044967103167437017, 0.9998701810836792, 0.0005949268816038966, 0.9997987151145935, 0.0011075420770794153, 0.0007473317673429847, 0.0008742110221646726, 0.9976492524147034, 0.0006777840317226946, 0.9998729228973389, 0.9998477697372437, 0.9998561143875122, 0.9992697834968567, 0.0005757496110163629, 0.0022349779028445482, 0.7146095037460327, 0.007085551507771015, 0.0003443679597694427, 0.0004747463681269437, 0.9998631477355957, 0.0007903854711912572, 0.0006894577527418733, 0.9997541308403015, 0.0030219764448702335, 0.9998749494552612, 0.9999104738235474, 0.9998700618743896, 0.0005770595162175596, 0.0008255941211245954, 0.0005383711541071534, 0.9999067783355713, 0.0007881644414737821, 0.9994916915893555, 0.9998526573181152, 0.00045608216896653175, 0.9996978044509888, 0.9891452193260193, 0.999809205532074, 0.002105376683175564, 0.0008350099087692797, 0.9998325109481812, 0.9999288320541382, 0.000390144094126299, 0.9998452663421631, 0.9998829364776611, 0.9998626708984375, 0.0014063502894714475, 0.999785840511322, 0.9996426105499268, 0.0003144007932860404, 0.0021648923866450787, 0.9998791217803955, 0.9999539852142334, 0.9998520612716675, 0.9997238516807556, 0.0005676518194377422, 0.0009896645788103342, 0.9999182224273682, 0.9974299073219299, 0.0010459597688168287, 0.9998952150344849, 0.9998781681060791, 0.999880313873291, 0.9999480247497559, 0.999843955039978, 0.0012092209653928876, 0.9999173879623413, 0.9999023675918579, 0.9998785257339478, 0.9997238516807556, 0.9999109506607056, 0.0005236957804299891, 0.0005709414836019278, 0.9993651509284973, 0.9988954067230225, 0.9998764991760254, 0.9998492002487183, 0.0005890131578780711, 0.9998499155044556, 0.9937646389007568, 0.008436474949121475, 0.999947190284729, 0.0005283826612867415, 0.9998059868812561, 0.9991698265075684, 0.0007350399973802269, 0.0005364093231037259, 0.9998327493667603, 0.0005781008512713015, 0.0004470864951144904, 0.00042439860408194363, 0.0004520860966295004, 0.999858021736145, 0.9998181462287903, 0.9998277425765991, 0.9997808337211609, 0.8943415284156799, 0.9990649819374084, 0.000806021795142442, 0.9999057054519653, 0.0004295661929063499, 0.009039313532412052, 0.0004950360162183642, 0.002470468170940876, 0.9998524188995361, 0.0009497572318650782, 0.9997853636741638, 0.0016012440901249647, 0.0006241665687412024, 0.9997424483299255, 0.9999362230300903, 0.9996271133422852, 0.9998511075973511, 0.9996864795684814, 0.001625398057512939, 0.0006785298464819789, 0.9997614026069641, 0.9975987076759338, 0.0004972855094820261, 0.9995825886726379, 0.0007748990319669247, 0.0005681996699422598, 0.001814206363633275, 0.9958534240722656, 0.9999420642852783, 0.0002929418405983597, 0.022821711376309395, 0.9999089241027832, 0.0007566487765870988, 0.0005313759320415556, 0.9999353885650635, 0.000630762311629951, 0.0009641778306104243, 0.9998431205749512, 0.9998397827148438, 0.0008605459006503224, 0.0008411401067860425, 0.0005278224125504494, 0.0004321974120102823, 0.0005954504595138133, 0.0004951983573846519, 0.9997861981391907, 0.9999263286590576, 0.00147660868242383, 0.9996196031570435, 0.0008177917916327715, 0.0005523868021555245, 0.9999334812164307, 0.9574915170669556, 0.9996882677078247, 0.0006038270657882094, 0.0007725926698185503, 0.0008707111701369286, 0.9999291896820068, 0.0003932517138309777, 0.9999098777770996, 0.0005779694765806198, 0.000673211005050689, 0.0005832971073687077, 0.00036461700801737607, 0.000690563814714551, 0.9998576641082764, 0.9999080896377563, 0.9999076128005981, 0.9970996379852295, 0.9999098777770996, 0.9999243021011353, 0.9997387528419495, 0.9999279975891113, 0.0005602834280580282, 0.9992707371711731, 0.0004024482041131705, 0.9999200105667114, 0.999915361404419, 0.0014529555337503552, 0.9995521903038025, 0.0007146685966290534, 0.0003959757159464061, 0.0009191433200612664, 0.0005413791514001787, 0.0005931779160164297, 0.9998565912246704, 0.9998314380645752, 0.000610488757956773, 0.9999428987503052, 0.9998884201049805, 0.0006588167161680758, 0.0003917067078873515, 0.9999164342880249, 0.9993320107460022, 0.9996664524078369, 0.9998769760131836, 0.9998705387115479, 0.9998587369918823, 0.9999337196350098, 0.0011119567789137363, 0.008642731234431267, 0.9995385408401489, 0.9998914003372192, 0.9998428821563721, 0.9903934597969055, 0.9999221563339233, 0.0005950048798695207, 0.0007759853033348918, 0.0017229485092684627, 0.9998999834060669, 0.0004372412513475865, 0.0010169593151658773, 0.9999257326126099, 0.00038082385435700417, 0.9998435974121094, 0.9998577833175659, 0.9998971223831177, 0.9993626475334167, 0.0023912531323730946, 0.999880313873291, 0.0005193972028791904, 0.0009658138151280582, 0.9999103546142578, 0.9995505213737488, 0.9999656677246094, 0.9998776912689209, 0.9997654557228088, 0.00044061592780053616, 0.9984173774719238, 0.9994710087776184, 0.9997920393943787, 0.9998698234558105, 0.9997261166572571, 0.9998962879180908, 0.000399703742004931, 0.9998499155044556, 0.9998161196708679, 0.999904990196228, 0.0007361527532339096, 0.0004158137016929686, 0.999677300453186, 0.9999293088912964, 0.9992814660072327, 0.9999417066574097, 0.001069548074156046, 0.9999253749847412, 0.0006382311694324017, 0.9999152421951294, 0.001442101551219821, 0.9999607801437378, 0.0004665936285164207, 0.0007839272147975862, 0.9999252557754517, 0.0009719361551105976, 0.9997935891151428, 0.9994781613349915, 0.9986579418182373, 0.0010197714436799288, 0.0018340599490329623, 0.0007846151711419225, 0.999872088432312, 0.9994844198226929, 0.001972641795873642, 0.9999037981033325, 0.9999256134033203, 0.9997957348823547, 0.9998893737792969, 0.027422305196523666, 0.0005500594852492213, 0.0005358152557164431, 0.999690055847168, 0.0007502678781747818, 0.0003754452336579561, 0.9999257326126099, 0.18998272716999054, 0.99989914894104, 0.7330430746078491, 0.0025756200775504112, 0.9999129772186279, 0.0005705196526832879, 0.0005237055593170226],
+      "gate_logits": [8.22291088104248, -6.614284038543701, -7.11854887008667, 8.055791854858398, 8.468040466308594, 9.067343711853027, 8.58973217010498, 4.814847946166992, -6.181291103363037, -7.87554931640625, 9.150351524353027, 9.02220630645752, -6.4458909034729, -7.783855438232422, 9.080245971679688, 7.691343307495117, 9.575526237487793, 9.746790885925293, 7.918834209442139, 9.078155517578125, 9.233996391296387, -8.067712783813477, 8.591290473937988, -7.030403137207031, -2.646395444869995, -7.286289691925049, 8.220616340637207, 8.902267456054688, -5.852407455444336, 8.882329940795898, 8.296710014343262, 10.670175552368164, -7.794485569000244, -7.308469295501709, -7.497162342071533, 8.874286651611328, 7.6534295082092285, 7.409581661224365, 9.204157829284668, 9.189104080200195, 9.890210151672363, -7.353903770446777, 9.44002628326416, 8.893084526062012, -7.6798295974731445, 8.71666145324707, 8.114540100097656, 6.447903156280518, 9.9850492477417, 8.595475196838379, 6.71166467666626, 8.953919410705566, 8.247015953063965, -6.647408485412598, 9.227447509765625, 7.847650051116943, -7.844974517822266, 8.544890403747559, 8.684004783630371, 7.620667457580566, 8.967979431152344, -7.753260612487793, -7.592254161834717, 7.835589408874512, 9.35063362121582, 9.034965515136719, 8.932981491088867, -5.659764766693115, 7.845888137817383, -7.372616291046143, -7.6584014892578125, 7.833093643188477, -7.517424583435059, -8.02194881439209, -6.859772205352783, -7.566483020782471, -7.673847198486328, 8.97912311553955, 8.76868724822998, 9.676856994628906, -6.68431282043457, -6.224497318267822, 7.350346565246582, -6.105632781982422, -7.405121803283691, -7.244853973388672, 9.319672584533691, -7.581458568572998, 8.423831939697266, -7.601191997528076, -7.353704929351807, -7.391618728637695, -5.6364006996154785, 6.156230926513672, 6.56701135635376, -7.334039211273193, 8.841837882995605, 8.244528770446777, -6.7177324295043945, 7.6552910804748535, -6.658828258514404, -6.87428617477417, 9.168474197387695, -7.261307716369629, 7.713263988494873, -4.808498859405518, -7.424466609954834, -7.594409942626953, 8.023433685302734, 7.714137554168701, 8.654107093811035, -7.368660926818848, -7.300633430480957, -7.784360885620117, 6.429469585418701, -7.235533237457275, 7.77928352355957, 8.715461730957031, 9.615857124328613, 8.982017517089844, 8.842108726501465, -0.8612451553344727, -5.362966537475586, 8.873088836669922, -7.329865455627441, 8.689974784851074, 9.369403839111328, 2.177151918411255, -7.488528728485107, -7.470693588256836, 9.208511352539062, 7.755084991455078, 8.858199119567871, 6.270085334777832, 8.751995086669922, 8.824332237243652, 8.593204498291016, 8.582620620727539, 9.345314025878906, -7.532532691955566, -7.8751678466796875, -3.003650188446045, 8.341880798339844, 8.761195182800293, 8.812095642089844, 8.24733829498291, -7.727688789367676, 8.405919075012207, -7.011597156524658, -7.568775653839111, 4.236269950866699, 9.543988227844238, 8.748196601867676, -6.99461555480957, 8.484122276306152, 8.845285415649414, 8.95553207397461, -7.187290191650391, 7.478896141052246, -7.157838821411133, 8.138580322265625, 9.154303550720215, 7.117650508880615, 4.843587398529053, 9.225900650024414, 9.544343948364258, 4.88567590713501, 9.198212623596191, 9.330923080444336, 7.711464881896973, 6.330182075500488, 6.312023639678955, 9.574553489685059, 8.650195121765137, 8.95339584350586, -6.137938499450684, -6.552689075469971, -7.340918064117432, 9.172914505004883, -7.108874797821045, 7.436343669891357, 8.837525367736816, 7.71816873550415, -7.581620693206787, 8.591947555541992, -7.286087512969971, 9.183919906616211, -5.93751335144043, 9.65960693359375, 9.499794006347656, 9.022073745727539, 9.211549758911133, -6.869937419891357, -7.456794738769531, -6.907317638397217, 7.11083459854126, 8.417672157287598, 9.032873153686523, 8.3414945602417, 9.276026725769043, -6.678389549255371, 8.31714153289795, -6.474905014038086, 1.2042045593261719, 7.702441215515137, -7.612305641174316, -5.353649616241455, 9.408660888671875, 6.981010437011719, -7.095709800720215, 8.788423538208008, -7.308019638061523, 9.75023365020752, 8.753907203674316, 8.872878074645996, 9.102334976196289, 6.7013325691223145, 8.631685256958008, -7.785674571990967, -7.522103309631348, 8.623438835144043, -6.629871368408203, 6.8207783699035645, -5.084636688232422, -7.725549697875977, 7.152981758117676, -4.877387523651123, 8.981917381286621, 8.9487886428833, 9.147974967956543, -7.783603191375732, 9.139814376831055, 8.773378372192383, 8.396866798400879, -7.487380504608154, 8.871092796325684, -7.565249919891357, 9.329902648925781, -7.58311653137207, 8.754484176635742, 9.506208419799805, 9.30465316772461, 7.768272876739502, 9.172513961791992, 9.174588203430176, -6.681960582733154, 10.000227928161621, -7.661651611328125, 9.694738388061523, 8.80021858215332, -7.7199320793151855, -5.8015289306640625, 8.819136619567871, 8.827452659606934, 8.266979217529297, 9.077375411987305, -7.663541793823242, -6.740367412567139, -7.136000156402588, 9.229073524475098, -3.9521830081939697, 8.219138145446777, 6.127198696136475, 9.097517013549805, 9.400443077087402, 9.20584487915039, 9.102710723876953, -3.9733164310455322, -7.593297481536865, 8.93150806427002, 8.864265441894531, 8.843793869018555, 9.48431396484375, 6.718191146850586, -7.290940761566162, -7.322111129760742, -7.2784247398376465, -7.7708001136779785, 8.653202056884766, 8.86715316772461, -7.367710590362549, -2.5766007900238037, 6.336366176605225, 8.714855194091797, -7.657713413238525, -5.376111030578613, 8.626252174377441, 9.299384117126465, 7.945713520050049, 9.219812393188477, 6.748972415924072, -4.753720283508301, -7.795356750488281, -6.8549957275390625, 9.64979362487793, -6.492734909057617, 8.548794746398926, 8.3807954788208, -7.0931878089904785, -4.238311290740967, 9.880497932434082, -5.725264072418213, 8.693238258361816, -5.268303394317627, -6.946964740753174, 8.130486488342285, -4.771341323852539, 9.223326683044434, 8.750100135803223, 8.42376708984375, -7.730499267578125, 9.157203674316406, -6.210082530975342, 8.999468803405762, 8.49051284790039, 8.969635009765625, -7.308072566986084, -7.3597211837768555, -7.65155553817749, -7.679190635681152, 9.378211975097656, 8.932770729064941, 8.575109481811523, -6.95640230178833, -7.505507946014404, -7.573163032531738, 8.677884101867676, 4.954129219055176, 9.438960075378418, 7.5696868896484375, 9.712621688842773, 7.38023567199707, 9.006339073181152, -7.814128398895264, -7.986697196960449, 8.568471908569336, 8.430302619934082, -6.535276889801025, -4.4337310791015625, 9.424577713012695, -7.576562881469727, 9.147297859191895, 9.130037307739258, -6.142746448516846, -7.380571365356445, 8.694923400878906, -7.121622562408447, 9.818111419677734, 9.406878471374512, -7.608603000640869, 9.53433609008789, -6.400083065032959, -7.485641956329346, 9.870967864990234, 9.210972785949707, 7.839573383331299, 9.028870582580566, 8.491761207580566, 7.280797958374023, 9.54096794128418, -7.2062788009643555, -6.634896278381348, 9.52749252319336, -5.831128120422363, 2.1989805698394775, -7.43198823928833, 9.117410659790039, 9.408931732177734, 5.645936012268066, 8.866339683532715, 9.275856971740723, 9.436044692993164, 7.787491798400879, -6.449880123138428, 6.2123637199401855, 3.6371073722839355, -7.6982808113098145, 8.732949256896973, 9.059220314025879, 8.025145530700684, -6.965417861938477, 9.237550735473633, 9.200000762939453, 1.5756142139434814, 8.943371772766113, 8.973002433776855, 8.225010871887207, 9.301766395568848, -7.383439064025879, -6.542276382446289, 7.038629531860352, -7.749724864959717, -7.765175819396973, 9.041116714477539, -7.49506139755249, 9.060811042785645, 9.062520980834961, 7.625567436218262, 9.461138725280762, 8.583395004272461, -5.023924350738525, 0.10299500823020935, -7.34606409072876, -7.1971282958984375, 7.9830145835876465, 9.286493301391602, 5.705863952636719, 6.8476033210754395, 8.627344131469727, 8.770417213439941, 9.323801040649414, 5.671013832092285, 9.336584091186523, 8.990427017211914, -5.8107428550720215, -7.230228424072266, 8.674461364746094, 7.715381145477295, 8.233997344970703, 8.819428443908691, 8.676878929138184, 9.509336471557617, -7.283096790313721, 9.18340015411377, 5.775224685668945, 8.683773040771484, 9.348566055297852, -7.383689880371094, 10.02945613861084, 5.9128031730651855, -7.55534553527832, -8.218466758728027, 8.578601837158203, 9.141037940979004, -7.585082530975342, 8.846909523010254, 9.067581176757812, 6.514578342437744, -7.278249263763428, -6.949782371520996, 9.030706405639648, 6.339910984039307, -7.77778434753418, 8.14175796508789, 3.2219440937042236, -7.871897220611572, 6.567452907562256, 8.490900993347168, 4.838108539581299, 8.627706527709961, -7.550866603851318, -5.299668788909912, 9.701656341552734, -6.072006702423096, -7.50562858581543, 8.491525650024414, -8.055575370788574, -7.2300190925598145, 9.267046928405762, -5.7413129806518555, -4.272042274475098, 7.579912185668945, -7.224064350128174, -2.0601346492767334, -1.1099495887756348, -7.688471794128418, 6.666637897491455, 9.293891906738281, 7.928399085998535, 8.97251033782959, -7.476820468902588, 8.584335327148438, -7.769848346710205, 8.567912101745605, -7.611912727355957, -7.920778751373291, -7.641249656677246, 10.051257133483887, -7.918916702270508, 7.011160850524902, -3.7020020484924316, 9.096522331237793, 3.680828094482422, 7.3274359703063965, -7.387822151184082, 9.353382110595703, -7.741237640380859, 9.018327713012695, -7.829960823059082, 8.614945411682129, -7.4142889976501465, 8.920418739318848, 9.171021461486816, -6.201357841491699, 8.613255500793457, 2.716499090194702, 1.8014192581176758, 4.886169910430908, -7.648420810699463, -7.196712017059326, 7.9629340171813965, -6.409629821777344, -6.751636505126953, 8.84505558013916, -7.329318046569824, 8.918309211730957, -6.08854341506958, -7.562561511993408, 6.271194934844971, 8.92363452911377, 9.666720390319824, -8.034111976623535, 9.216888427734375, -7.090188026428223, 9.23444652557373, 8.455111503601074, -7.136703014373779, 4.263243198394775, -7.461329460144043, -7.3991594314575195, 8.753579139709473, -7.473543167114258, -7.594860076904297, 8.677672386169434, 8.731975555419922, 9.468188285827637, -6.1085991859436035, 8.817224502563477, 5.027857780456543, -6.728289604187012, -7.703725814819336, -7.280174732208252, 8.134883880615234, 9.449692726135254, -7.5937371253967285, -7.270930767059326, -3.508690118789673, 4.695483684539795, -7.845305442810059, 8.28705883026123, -0.07723315060138702, -7.132440567016602, 7.179344177246094, -6.230112075805664, -7.270226955413818, 5.011953353881836, 7.797636032104492, -6.857850551605225, -7.571905136108398, 9.112285614013672, 8.009221076965332, 6.008437156677246, 8.7396879196167, 9.24871826171875, 8.221511840820312, 6.263909816741943, -7.392876148223877, 9.0120849609375, -5.182455062866211, -6.259632110595703, -5.871052265167236, 9.017001152038574, 9.184346199035645, 8.061400413513184, -7.870046138763428, 8.159588813781738, 8.350043296813965, 8.557458877563477, 8.918143272399902, 8.186052322387695, 9.681549072265625, 8.836392402648926, -7.569787979125977, 9.090025901794434, -7.602162837982178, 9.95819091796875, -7.592809200286865, -6.421728610992432, 9.489880561828613, 9.477002143859863, -7.315090656280518, 8.66162395477295, -7.025263786315918, 9.357778549194336, -5.598172664642334, -7.826639175415039, 9.20742416381836, -7.705489635467529, -7.328981876373291, -7.519001007080078, -2.746987819671631, 9.261374473571777, 9.802570343017578, 8.834046363830566, -6.620827674865723, 8.580709457397461, -7.036172389984131, 6.094326496124268, -3.2692599296569824, 8.939192771911621, 8.782530784606934, 8.949884414672852, 9.538738250732422, -4.58697509765625, 3.8999199867248535, -6.545067310333252, -7.797472953796387, -7.362782001495361, -7.151031970977783, -7.638774394989014, -7.348507404327393, -6.830735206604004, 8.75922679901123, 9.580138206481934, 9.023704528808594, -7.152781963348389, 8.730310440063477, 9.570916175842285, 9.723625183105469, -7.303971767425537, 8.938780784606934, 8.703588485717773, -6.526558876037598, 4.677001476287842, 2.164043664932251, 9.394909858703613, 7.635642051696777, 9.153429985046387, 9.515522003173828, -7.098781585693359, -7.450136661529541, 8.2976655960083, 7.663479804992676, -7.627631187438965, 8.804149627685547, 8.923402786254883, 7.792068958282471, 8.69942569732666, -7.575407028198242, 9.041667938232422, -7.336400508880615, -7.817192077636719, 8.542820930480957, 6.007743835449219, 9.359566688537598, 8.77002239227295, -7.74194860458374, 8.919689178466797, -7.4267168045043945, -6.889525890350342, -7.828151702880859, 9.39040470123291, -6.546944618225098, 8.285847663879395, 9.40765380859375, 9.185367584228516, 9.752851486206055, 8.606159210205078, 5.925963401794434, -7.435161590576172, 8.380375862121582, -7.390805721282959, -3.0946056842803955, 9.611322402954102, -7.710059642791748, 9.596463203430176, 9.828093528747559, -7.241440773010254, 8.705625534057617, 8.430569648742676, -7.742405414581299, -7.50520658493042, 7.605872631072998, -7.932882785797119, 8.982110977172852, -5.951104640960693, -7.479650974273682, 9.05599308013916, -4.710098743438721, -8.029149055480957, 8.218657493591309, -7.224856376647949, -6.812922954559326, -7.05914306640625, 1.3997769355773926, -7.988700866699219, 6.086978912353516, 9.157811164855957, 8.56106948852539, 9.218740463256836, 8.637117385864258, -7.197946548461914, 8.704212188720703, -7.360046863555908, 9.434611320495605, -7.404119491577148, 7.908473968505859, 8.510530471801758, 8.654154777526855, 8.672082901000977, 8.747095108032227, 8.040619850158691, 9.286911010742188, -7.316226005554199, 7.658889293670654, -7.663375377655029, -7.418798446655273, -5.477208137512207, -7.495798110961914, -7.752381324768066, -7.374478816986084, 9.134622573852539, 9.034432411193848, -7.66717529296875, 8.116732597351074, -5.724587440490723, -2.4897422790527344, 8.602333068847656, 7.769177436828613, 8.286234855651855, 7.791751384735107, 9.525908470153809, 1.6144212484359741, 7.719267845153809, 8.966777801513672, -2.2191102504730225, -6.915153980255127, 9.369093894958496, 8.850497245788574, -8.077946662902832, -7.4703545570373535, -7.418174743652344, 6.530295372009277, 2.29600191116333, 9.2360258102417, -6.978811740875244, 7.795891761779785, 7.739842891693115, 3.990436315536499, -7.487788677215576, -5.579670429229736, -7.751214027404785, -6.685842037200928, 8.992399215698242, -7.004202365875244, -7.071455478668213, -5.430739402770996, -7.706544399261475, 8.94971752166748, -7.426476955413818, 8.510315895080566, -6.804503917694092, -7.198253631591797, -7.041314125061035, 6.050682544708252, -7.296003818511963, 8.970634460449219, 8.790350914001465, 8.846446990966797, 7.2214555740356445, -7.459261894226074, -6.1012864112854, 0.9178779721260071, -4.942586898803711, -7.973455429077148, -7.652255058288574, 8.89656925201416, -7.1421990394592285, -7.2789154052734375, 8.310527801513672, -5.7988176345825195, 8.986649513244629, 9.32066535949707, 8.948328971862793, -7.4569878578186035, -7.098581314086914, -7.526423931121826, 9.279911994934082, -7.145015239715576, 7.583896160125732, 8.822406768798828, -7.692381381988525, 8.103863716125488, 4.512235641479492, 8.563690185546875, -6.161153316497803, -7.087231636047363, 8.69466495513916, 9.5498046875, -7.848604202270508, 8.7741117477417, 9.053046226501465, 8.893531799316406, -6.56535005569458, 8.448342323303223, 7.93632173538208, -8.06452751159668, -6.1332173347473145, 9.020284652709961, 9.987841606140137, 8.818805694580078, 8.194305419921875, -7.4734344482421875, -6.917154312133789, 9.411863327026367, 5.961237907409668, -6.86177396774292, 9.163752555847168, 9.01246452331543, 9.030976295471191, 9.86567211151123, 8.765310287475586, -6.716568946838379, 9.401509284973145, 9.234291076660156, 9.01571273803711, 8.194458961486816, 9.32669734954834, -7.554075717926025, -7.467652797698975, 7.361401557922363, 6.807223320007324, 8.999629974365234, 8.79986572265625, -7.4364728927612305, 8.803923606872559, 5.071274757385254, -4.76671838760376, 9.849157333374023, -7.545161247253418, 8.547097206115723, 7.093069076538086, -7.214850425720215, -7.530076503753662, 8.696000099182129, -7.455183982849121, -7.712311267852783, -7.764412879943848, -7.701185703277588, 8.859837532043457, 8.611698150634766, 8.666223526000977, 8.425644874572754, 2.135875701904297, 6.974004745483398, -7.122593402862549, 9.2691011428833, -7.752305030822754, -4.697091579437256, -7.610384941101074, -6.000874042510986, 8.821223258972168, -6.9583539962768555, 8.44618034362793, -6.4353718757629395, -7.378468990325928, 8.26406478881836, 9.660200119018555, 7.893802165985107, 8.81204891204834, 8.067195892333984, -6.420375823974609, -7.29490327835083, 8.340511322021484, 6.029341697692871, -7.605848789215088, 7.780959129333496, -7.1620025634765625, -7.472469329833984, -6.310291290283203, 5.481326580047607, 9.757050514221191, -8.13524341583252, -3.7569568157196045, 9.303552627563477, -7.185854434967041, -7.539509296417236, 9.647870063781738, -7.367950439453125, -6.943270206451416, 8.759658813476562, 8.739155769348145, -7.057082653045654, -7.079910755157471, -7.546222686767578, -7.7461957931518555, -7.425596714019775, -7.6100568771362305, 8.450299263000488, 9.515853881835938, -6.516529560089111, 7.8738555908203125, -7.108084678649902, -7.500709533691406, 9.617168426513672, 3.1146116256713867, 8.073119163513184, -7.411618709564209, -7.164985656738281, -7.0453290939331055, 9.55548095703125, -7.840667247772217, 9.314308166503906, -7.455411434173584, -7.302778244018555, -7.446230411529541, -7.9162983894348145, -7.277311325073242, 8.857060432434082, 9.29443645477295, 9.28982162475586, 5.840000152587891, 9.314068794250488, 9.489120483398438, 8.249653816223145, 9.53856372833252, -7.486507415771484, 7.2227678298950195, -7.817541599273682, 9.432876586914062, 9.376782417297363, -6.53270149230957, 7.710781574249268, -7.242976665496826, -7.833761692047119, -6.991148948669434, -7.520849227905273, -7.429422855377197, 8.849563598632812, 8.688139915466309, -7.40064001083374, 9.771328926086426, 9.100835800170898, -7.324406147003174, -7.844605445861816, 9.389191627502441, 7.31058931350708, 8.005346298217773, 9.002983093261719, 8.951973915100098, 8.865217208862305, 9.62110710144043, -6.800521373748779, -4.742356300354004, 7.680569171905518, 9.128249168395996, 8.758466720581055, 4.635654449462891, 9.460786819458008, -7.4263458251953125, -7.160600662231445, -6.361993789672852, 9.209603309631348, -7.734588146209717, -6.889920711517334, 9.50837230682373, -7.872792720794678, 8.763143539428711, 8.85777759552002, 9.1814546585083, 7.357485771179199, -6.033543586730957, 9.030241012573242, -7.56232213973999, -6.941573143005371, 9.320050239562988, 7.707033157348633, 10.279452323913574, 9.009020805358887, 8.357722282409668, -7.726896286010742, 6.44706392288208, 7.543992519378662, 8.47785472869873, 8.94682788848877, 8.202621459960938, 9.174074172973633, -7.824387073516846, 8.803982734680176, 8.600592613220215, 9.261112213134766, -7.21333646774292, -7.784857273101807, 8.038469314575195, 9.556949615478516, 7.237613201141357, 9.749117851257324, -6.839448928833008, 9.502573013305664, -7.356171607971191, 9.376300811767578, -6.540210723876953, 10.14590072631836, -7.669585227966309, -7.150410175323486, 9.502074241638184, -6.935247898101807, 8.485108375549316, 7.557567596435547, 6.612259864807129, -6.8871564865112305, -6.299387454986572, -7.149532318115234, 8.964309692382812, 7.569743633270264, -6.226407051086426, 9.248799324035645, 9.505574226379395, 8.495628356933594, 9.109112739562988, -3.5685932636260986, -7.504933834075928, -7.531185150146484, 8.078794479370117, -7.194329738616943, -7.887022495269775, 9.507392883300781, -1.4501224756240845, 9.202279090881348, 1.0101174116134644, -5.959085941314697, 9.349328994750977, -7.468392372131348, -7.5540571212768555],
+      "temperature": null,
+      "cutoff": null
+    }
+  },
+  "combined_checkpoint": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket014/independent/combined-gates.pt",
+    "sha256": "5a82bb0aa036dce80705c9e4eeb8dd5bc602aa4a5eddce14933543b17eb313a5"
+  },
+  "numerical_controls": {
+    "raw_sha256": "3905f57e2a55c032aeada3ee143d521f7d303e4c01ae44428951909872c2fc63",
+    "summaries": {
+      "repeated_source_vs_source": {
+        "max_abs_diff": 0.0,
+        "max_relative_error": 0.0,
+        "strict_failures": 0,
+        "comparisons": 72
+      },
+      "dense_vs_source": {
+        "max_abs_diff": 0.001644134521484375,
+        "max_relative_error": 2.5825889679254033e-05,
+        "strict_failures": 72,
+        "comparisons": 72
+      },
+      "factorized_vs_source": {
+        "max_abs_diff": 0.0017371177673339844,
+        "max_relative_error": 2.831026904459577e-05,
+        "strict_failures": 72,
+        "comparisons": 72
+      },
+      "factorized_vs_dense": {
+        "max_abs_diff": 0.0005240440368652344,
+        "max_relative_error": 6.0243532971071545e-06,
+        "strict_failures": 14,
+        "comparisons": 72
+      }
+    },
+    "max_answer_CE_error": 2.765655517578125e-05,
+    "prediction_effects": {
+      "dense": {
+        "examples": 24,
+        "completions_equal": true,
+        "correct_equal": true,
+        "answer_nll_exact": false,
+        "max_answer_CE_error": 2.47955322265625e-05
+      },
+      "factorized": {
+        "examples": 24,
+        "completions_equal": true,
+        "correct_equal": true,
+        "answer_nll_exact": false,
+        "max_answer_CE_error": 2.765655517578125e-05
+      }
+    },
+    "scores": {
+      "source": {
+        "metrics": {
+          "examples": 24,
+          "accuracy": 0.3333333333333333,
+          "prompt_plus_completion_accuracy_diagnostic": 0.375,
+          "answer_cross_entropy_token_mean": 5.816841304302216,
+          "answer_cross_entropy_example_mean": 5.816841304302216,
+          "multi_token_answers": 0,
+          "boundary_fallbacks": 0,
+          "generated_tokens": 240,
+          "seconds": 7.353449787013233
+        },
+        "rows_sha256": "990dc260c2fdfeea47307eb01ad7c0452d701b55e993ae8edd03299744847765"
+      },
+      "dense": {
+        "metrics": {
+          "examples": 24,
+          "accuracy": 0.3333333333333333,
+          "prompt_plus_completion_accuracy_diagnostic": 0.375,
+          "answer_cross_entropy_token_mean": 5.816837797562282,
+          "answer_cross_entropy_example_mean": 5.816837797562282,
+          "multi_token_answers": 0,
+          "boundary_fallbacks": 0,
+          "generated_tokens": 240,
+          "seconds": 7.235425679013133
+        },
+        "rows_sha256": "84505c5d0d8f1207a31389abc3cf2d7d0fe9e7d015715e5954bd25dd721a4fff"
+      },
+      "factorized": {
+        "metrics": {
+          "examples": 24,
+          "accuracy": 0.3333333333333333,
+          "prompt_plus_completion_accuracy_diagnostic": 0.375,
+          "answer_cross_entropy_token_mean": 5.816838353872299,
+          "answer_cross_entropy_example_mean": 5.816838353872299,
+          "multi_token_answers": 0,
+          "boundary_fallbacks": 0,
+          "generated_tokens": 240,
+          "seconds": 7.448076621629298
+        },
+        "rows_sha256": "9c781180bdcbe9d5a068c05d2d583e12d04a5fed646d41e9623b1cf51073baaa"
+      }
+    },
+    "checks": {
+      "source_repeat_exact": true,
+      "weight_reconstruction": true,
+      "CE_effect_below_1e-4": true,
+      "source_relative_error_below_1e-4": true,
+      "factorized_dense_relative_error_below_1e-5": true,
+      "diagnostic_completions_unchanged": true
+    },
+    "accepted_roundoff": true,
+    "policy": "AGENTS.md: ordinary FP32 reconstruction error; raw thresholds unchanged"
+  },
+  "removal": {
+    "model.layers.26.mlp.down_proj": {
+      "metrics": {
+        "examples": 24,
+        "accuracy": 0.3333333333333333,
+        "prompt_plus_completion_accuracy_diagnostic": 0.375,
+        "answer_cross_entropy_token_mean": 4.652286882201831,
+        "answer_cross_entropy_example_mean": 4.652286882201831,
+        "multi_token_answers": 0,
+        "boundary_fallbacks": 0,
+        "generated_tokens": 240,
+        "seconds": 7.220576814375818
+      },
+      "rows_sha256": "421356e8e758c6c2cc2f7b7f0060f8e058b894398f5ad9a8299e762485de19ac",
+      "comparison_to_single": {
+        "examples": 24,
+        "completions_equal": true,
+        "correct_equal": true,
+        "answer_nll_exact": true,
+        "max_answer_CE_error": 0.0
+      }
+    },
+    "model.layers.27.mlp.up_proj": {
+      "metrics": {
+        "examples": 24,
+        "accuracy": 0.5,
+        "prompt_plus_completion_accuracy_diagnostic": 0.5,
+        "answer_cross_entropy_token_mean": 4.165767238164942,
+        "answer_cross_entropy_example_mean": 4.165767238164942,
+        "multi_token_answers": 0,
+        "boundary_fallbacks": 0,
+        "generated_tokens": 240,
+        "seconds": 7.1508395448327065
+      },
+      "rows_sha256": "6af5c618a1eccfc04c941df6f003605c560454f15c1593bac05759eb64c5dafe",
+      "comparison_to_single": {
+        "examples": 24,
+        "completions_equal": true,
+        "correct_equal": true,
+        "answer_nll_exact": true,
+        "max_answer_CE_error": 0.0
+      }
+    }
+  },
+  "pair_restoration": {
+    "examples": 24,
+    "completions_equal": true,
+    "correct_equal": true,
+    "answer_nll_exact": true,
+    "max_answer_CE_error": 0.0
+  },
+  "reload": {
+    "fitting": {
+      "examples": 10518,
+      "completions_equal": true,
+      "correct_equal": true,
+      "answer_nll_exact": true,
+      "max_answer_CE_error": 0.0
+    },
+    "validation": {
+      "examples": 2631,
+      "completions_equal": true,
+      "correct_equal": true,
+      "answer_nll_exact": true,
+      "max_answer_CE_error": 0.0
+    }
+  }
+}

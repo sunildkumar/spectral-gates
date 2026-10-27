@@ -45,18 +45,23 @@ including tickets 006–012 for Qwen integration and the first gate-training
 experiment. Preliminary calibration improvements are not held-out results.
 
 Ticket 013's [layer-27 up_proj comparison](experiments/gates/task-learning/second-matrix/README.md)
-is complete and awaiting review: independent gates achieve 27.71% validation
-accuracy versus LASER80's 21.70%; learned cutoff achieves 19.88%. Its
+is complete and merged: independent gates achieve 27.71% validation
+accuracy; learned cutoff achieves 19.88%. Its
 [artifact index](experiments/gates/task-learning/second-matrix/artifacts.json)
-retains factors/checkpoints for the planned composition and joint-learning
+retains factors/checkpoints for the composition and joint-learning
 tickets. Validation belongs to the historical matrix-selection pool; final
 test evaluation remains deferred.
 
-After review of ticket 013, the planned follow-ups are
-[014: combining separately trained interventions](tickets/014-combine-independent-interventions.md),
-and [015: joint two-matrix learning](tickets/015-joint-two-matrix-gate-learning.md).
-Both gate formulations are retained. The pilot originally planned as 012 is
-superseded by 011's full-data extensions.
+Ticket 014's [composition without retraining](experiments/gates/task-learning/composition/README.md)
+is complete and awaiting PR review. The independent pair reaches 819/2631
+(31.13%) validation accuracy, versus 729 for its better single intervention;
+the cutoff pair reaches 553/2631 (21.02%), versus 523. Both improve answer CE.
+The original LASER accuracy winner, layer27 `up_proj` retaining 80% of singular
+components, remains ahead of the cutoff pair at 571 correct. Full-partition
+reload and single-target removal/restoration checks pass; exact combined
+artifacts are retained for [015: joint two-matrix learning](tickets/015-joint-two-matrix-gate-learning.md).
+Ticket 015 remains unexecuted pending review. Both formulations are retained.
+The pilot originally planned as 012 is superseded by 011's full-data extensions.
 
 [CounterFact fitting/validation data and answer-only batches](experiments/gates/README.md)
 provide the ticket-007 shared manifest and interfaces for 008–012.

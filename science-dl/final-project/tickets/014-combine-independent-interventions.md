@@ -1,7 +1,22 @@
 # 014: Combine separately learned interventions without retraining
 
-**Status:** Planned. **Dependencies:** Reviewed results and selected checkpoints
+**Status:** Complete; awaiting PR review. **Dependencies:** Reviewed results and selected checkpoints
 from 011 and 013; reuse 006/009.
+
+## Outcome
+
+Both unchanged pairs improve validation answer CE and generation accuracy over
+either constituent single intervention. Independent gates reach 819/2631
+(31.13%) correct, versus 729 for the better single; cutoffs reach 553/2631
+(21.02%), versus 523. The cutoff pair remains below the original LASER accuracy
+winner: layer27 `up_proj` retaining 80% of singular components, with 571 correct.
+
+Full fitting/validation reload is exact, removal/restoration reproduces both
+singles, and frozen-state checks pass. Saved combined artifacts supply the
+unchanged-pair reference for 015; no joint training or test scoring is performed.
+See the [comparison, verification and commands](../experiments/gates/task-learning/composition/README.md)
+and [exact artifact lineage](../experiments/gates/task-learning/composition/artifacts.json).
+The historical matrix-selection access caveat remains in the report.
 
 ## Question
 
