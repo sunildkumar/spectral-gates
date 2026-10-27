@@ -1,7 +1,15 @@
 # 014: Combine separately learned interventions without retraining
 
-**Status:** Planned. **Dependencies:** Reviewed results and selected checkpoints
+**Status:** Complete; awaiting PR review. **Dependencies:** Reviewed results and selected checkpoints
 from 011 and 013; reuse 006/009.
+
+## Outcome
+
+Both unchanged pairs improve validation CE and accuracy over either single:
+31.13% for independent gates and 21.02% for cutoffs. All required checks pass.
+See the [results and scope caveat](../experiments/gates/task-learning/composition/README.md),
+[verification and commands](../experiments/gates/task-learning/composition/DETAILS.md),
+and [saved artifacts for 015](../experiments/gates/task-learning/composition/artifacts.json).
 
 ## Question
 

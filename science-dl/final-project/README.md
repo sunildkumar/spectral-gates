@@ -45,18 +45,19 @@ including tickets 006–012 for Qwen integration and the first gate-training
 experiment. Preliminary calibration improvements are not held-out results.
 
 Ticket 013's [layer-27 up_proj comparison](experiments/gates/task-learning/second-matrix/README.md)
-is complete and awaiting review: independent gates achieve 27.71% validation
-accuracy versus LASER80's 21.70%; learned cutoff achieves 19.88%. Its
+is complete and merged: independent gates achieve 27.71% validation
+accuracy; learned cutoff achieves 19.88%. Its
 [artifact index](experiments/gates/task-learning/second-matrix/artifacts.json)
-retains factors/checkpoints for the planned composition and joint-learning
+retains factors/checkpoints for the composition and joint-learning
 tickets. Validation belongs to the historical matrix-selection pool; final
 test evaluation remains deferred.
 
-After review of ticket 013, the planned follow-ups are
-[014: combining separately trained interventions](tickets/014-combine-independent-interventions.md),
-and [015: joint two-matrix learning](tickets/015-joint-two-matrix-gate-learning.md).
-Both gate formulations are retained. The pilot originally planned as 012 is
-superseded by 011's full-data extensions.
+Ticket 014's [composition without retraining](experiments/gates/task-learning/composition/README.md)
+is complete and awaiting PR review: both pairs improve validation CE and accuracy
+over their singles, reaching 31.13% for independent gates and 21.02% for cutoffs.
+Verified combined artifacts are retained for
+[015: joint two-matrix learning](tickets/015-joint-two-matrix-gate-learning.md),
+which remains unexecuted pending review. The pilot planned as 012 is superseded by 011.
 
 [CounterFact fitting/validation data and answer-only batches](experiments/gates/README.md)
 provide the ticket-007 shared manifest and interfaces for 008–012.
