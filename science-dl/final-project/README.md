@@ -47,9 +47,9 @@ experiment. Preliminary calibration improvements are not held-out results.
 [CounterFact fitting/validation data and answer-only batches](experiments/gates/README.md)
 provide the ticket-007 shared manifest and interfaces for 008–012.
 
-[One-batch task-fitting preparation](experiments/gates/task-learning/README.md)
-records ticket 011's proposed 24-example comparison, CPU scaffolding and
-dependency/GPU handoff gates. Task training has not started.
+[One-batch task-fitting verification](experiments/gates/task-learning/README.md)
+records ticket 011's failed layer-26 all-open fidelity check and passing
+base/LASER scoring parity on 24 fitting examples. Task training remains blocked.
 
 [Gate training](GATE_TRAINING.md) documents ticket 008's Trainer objectives,
 token-weighted accumulation, gate-only checkpoint/resume and validation hook.

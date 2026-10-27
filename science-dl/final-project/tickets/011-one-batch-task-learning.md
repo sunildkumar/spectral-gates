@@ -1,13 +1,17 @@
 # 011: Demonstrate one-batch CounterFact learning
 
-**Status:** Proposal and CPU scaffolding prepared; GPU execution blocked on
-dependency validation and explicit handoff. **Dependencies:** 007–009 implemented
-and 010 reviewed.
+**DO NOT MERGE — required verification failed.**
 
-The [preparation report](../experiments/gates/task-learning/README.md) records the
-concrete proposed configuration, pinned dependency commits, CPU commands,
-target-specific numerical-preflight helper, and remaining execution gates.
-No pretrained task optimization or GPU check is claimed.
+**Status:** Blocked/incomplete. Dependencies through ticket 010 are merged;
+the branch is rebased onto `origin/main` at `35205b6`. Layer-26 all-open
+fidelity fails on all 24 fitting examples for both formulations. The expected
+result is agreement with the original model under the existing output tolerances.
+Base/LASER scoring parity passes, but no task optimization has run.
+
+The [verification report](../experiments/gates/task-learning/README.md) records
+the failed measurements, precision investigation, reproducible commands and
+proposed fitting configuration. Resolve the numerical protocol explicitly before
+proceeding to task training; preserve the original failed result and criteria.
 
 ## Goal
 
