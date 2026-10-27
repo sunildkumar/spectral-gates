@@ -1,0 +1,239 @@
+{
+  "root": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket015",
+  "model": {
+    "name": "Qwen/Qwen3-0.6B-Base",
+    "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
+  },
+  "executed_source": {
+    "directory": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket015/executed-source",
+    "manifest_sha256": "9c0ab6ded8122ed9c7a76e0b8aaffe4f9397d307a5b7fc6d3ef4f4a5775095e2",
+    "pre_execution_protocol_sha256": "9afa33175a651379f27cb956167c6705c86a16765c0674e8d0c8776a8101c2ab"
+  },
+  "runs": {
+    "independent": {
+      "directory": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket015/independent-v1",
+      "factor_sources": {
+        "model.layers.26.mlp.down_proj": {
+          "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket013/upstream-ticket011/layer26-independent-selected.pt",
+          "sha256": "e69e2c9851106bb15afcde675353a22f1dc19f27ab023f30e793ae69da35c1ed"
+        },
+        "model.layers.27.mlp.up_proj": {
+          "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket013/fidelity-v1/independent-initial-gates.pt",
+          "sha256": "35cfc08f27742396c5d210f67b60e12bd4a07f9dc6a6a5d19f7dc301c0a28487"
+        }
+      },
+      "target_manifest": {
+        "format_version": 1,
+        "model": "Qwen/Qwen3-0.6B-Base",
+        "model_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+        "tokenizer": "Qwen/Qwen3-0.6B-Base",
+        "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+        "dtype": "float32",
+        "module_paths": ["model.layers.26.mlp.down_proj", "model.layers.27.mlp.up_proj"],
+        "targets": [
+          {
+            "module_path": "model.layers.26.mlp.down_proj",
+            "shape": [1024, 3072],
+            "target": {
+              "layer": 26,
+              "projection": "down_proj",
+              "formulation": "independent",
+              "initial_gates": 0.9,
+              "initial_cutoff": null,
+              "temperature": null
+            },
+            "formulation": "independent",
+            "trainable_gate_parameters": 1024,
+            "provenance": {
+              "driver": "gesvd",
+              "relative_error": 6.150891749712173e-06,
+              "dtype": "float32",
+              "device": "cuda:0",
+              "torch_version": "2.14.1+cu126",
+              "spectrum_scale": 1.0,
+              "source_weight_sha256": "27012c1c5efde536016621844a6a33265d8749f3637321c26dd03597f05f841f",
+              "source_bias_sha256": null,
+              "factor_sha256": {
+                "U": "46c677e8af4bb803d59dd32716d9f1db3138a213fda4fcfc18c488cdadf09366",
+                "s": "5ee8b035c2fd54435eb93510bffe66f79365ae9689e5e0c0fcd0a184e13c32a9",
+                "Vh": "55217df0e3739fc585575a699108da20baead3838559fa1251a7e23e74b29eb5",
+                "bias": null
+              }
+            }
+          },
+          {
+            "module_path": "model.layers.27.mlp.up_proj",
+            "shape": [3072, 1024],
+            "target": {
+              "layer": 27,
+              "projection": "up_proj",
+              "formulation": "independent",
+              "initial_gates": 0.9,
+              "initial_cutoff": null,
+              "temperature": null
+            },
+            "formulation": "independent",
+            "trainable_gate_parameters": 1024,
+            "provenance": {
+              "driver": "gesvd",
+              "relative_error": 5.390488240664126e-06,
+              "dtype": "float32",
+              "device": "cuda:0",
+              "torch_version": "2.14.1+cu126",
+              "spectrum_scale": 1.0,
+              "source_weight_sha256": "121f2ec939ea4da9b6d9b11a21251e209bb7b674ce0d2a67467278abd1368a67",
+              "source_bias_sha256": null,
+              "factor_sha256": {
+                "U": "1dab58dffe4c086d1dea8a8cc81ccfd673de896543048c2e25e30107a249ed84",
+                "s": "6e08a09feb8f5cdf046f46966cab266cdf8306ce710628721de966802313c927",
+                "Vh": "570b971f333bbc8b680ecd468631ec15f7172ea50e00ae3b298df695c3194163",
+                "bias": null
+              }
+            }
+          }
+        ],
+        "trainable_gate_parameters": 2048
+      },
+      "checkpoints": {
+        "initial-gates.pt": "9628b5fed6b0b7be410c9e283a3eb77b607eea6fb7bdea510bbf2a0e4d6faf4d",
+        "best-fitting-gates.pt": "de8a07de831e6be4a4a82c116cea9366ca43e437c00e4e8ff2e478c38b6ffd1e",
+        "final-gates.pt": "a57ba2a0b96b2cbdd768fb35e952e7a84f997b40b6c8cbd477b9281b2c007cf6"
+      },
+      "source_sha256": {
+        "gate_training.py": "52a706919275bad22507e52135937afed294d4fd4ef892fda1074f1088c03392",
+        "gate_data.py": "e3ab73419afed7e00fd93eebd9ec11d2e2d5ed173a99240b78bcbfa1ba6d2544",
+        "qwen_gates.py": "02a63465ef14f92f91c5592883c4a03b6bc276fcec481be216b50a40d1771218",
+        "spectral_gating.py": "0ce10e3157830efefb9c0548344a73de84c72f024333541fa630ddfeb3488c1c",
+        "gate_evaluation.py": "a0874618dd486c8fac14fac2b8990415781459ce284c6377e6078920ced0cc71",
+        "qwen_recovery.py": "386978c25448b8f552b0f146d7665b39857d6a867b515bd8eb8b0702f36ef75d",
+        "task_learning.py": "0aea5c34bfa884bfc057bf921eb6dbd6fe9147264b4d182d4b1cc594bf017339",
+        "experiment_tracking.py": "1ce795dba8624e86729e445270dffd40f1408c37a1dca7d01232ac83ec8c9b6a",
+        "experiments/gates/task-learning/full_fitting.py": "5af90233e30c146735a4026e1c88df7048a1a3bdd779e7db060f66825bcf5d75",
+        "experiments/gates/task-learning/fit_full_cutoff.py": "e49b35cb1023a2a8f4d009b48f678ffe8a6c8a764afdcbed61225769a3045b7e",
+        "experiments/gates/task-learning/scan_cutoff_full.py": "2e52dfba45e8d0a11e72aa96710622842c79cf2384c6b55c2a924d1b551194c3",
+        "experiments/gates/task-learning/combine_interventions.py": "2e623335579b845b7ee604527c3a733a61510f1806cdc228ecad57482e6c889b"
+      },
+      "tracking": {
+        "id": "tx40bqu3",
+        "url": "https://forge.coreweave.com/wandb/sunildkumar-nyu/qwen-spectral-gates/runs/tx40bqu3",
+        "mode": "online"
+      },
+      "metrics_sha256": "b295c15bdb6382899d7219535685be04658dadcd8b003fbc8486773066f80d1a"
+    },
+    "cutoff": {
+      "directory": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket015/cutoff-v1",
+      "factor_sources": {
+        "model.layers.26.mlp.down_proj": {
+          "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket013/upstream-ticket011/layer26-independent-selected.pt",
+          "sha256": "e69e2c9851106bb15afcde675353a22f1dc19f27ab023f30e793ae69da35c1ed"
+        },
+        "model.layers.27.mlp.up_proj": {
+          "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket013/fidelity-v1/independent-initial-gates.pt",
+          "sha256": "35cfc08f27742396c5d210f67b60e12bd4a07f9dc6a6a5d19f7dc301c0a28487"
+        }
+      },
+      "target_manifest": {
+        "format_version": 1,
+        "model": "Qwen/Qwen3-0.6B-Base",
+        "model_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+        "tokenizer": "Qwen/Qwen3-0.6B-Base",
+        "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+        "dtype": "float32",
+        "module_paths": ["model.layers.26.mlp.down_proj", "model.layers.27.mlp.up_proj"],
+        "targets": [
+          {
+            "module_path": "model.layers.26.mlp.down_proj",
+            "shape": [1024, 3072],
+            "target": {
+              "layer": 26,
+              "projection": "down_proj",
+              "formulation": "cutoff",
+              "initial_gates": null,
+              "initial_cutoff": 922.5,
+              "temperature": 32
+            },
+            "formulation": "cutoff",
+            "trainable_gate_parameters": 1,
+            "provenance": {
+              "driver": "gesvd",
+              "relative_error": 6.150891749712173e-06,
+              "dtype": "float32",
+              "device": "cuda:0",
+              "torch_version": "2.14.1+cu126",
+              "spectrum_scale": 1.0,
+              "source_weight_sha256": "27012c1c5efde536016621844a6a33265d8749f3637321c26dd03597f05f841f",
+              "source_bias_sha256": null,
+              "factor_sha256": {
+                "U": "46c677e8af4bb803d59dd32716d9f1db3138a213fda4fcfc18c488cdadf09366",
+                "s": "5ee8b035c2fd54435eb93510bffe66f79365ae9689e5e0c0fcd0a184e13c32a9",
+                "Vh": "55217df0e3739fc585575a699108da20baead3838559fa1251a7e23e74b29eb5",
+                "bias": null
+              }
+            }
+          },
+          {
+            "module_path": "model.layers.27.mlp.up_proj",
+            "shape": [3072, 1024],
+            "target": {
+              "layer": 27,
+              "projection": "up_proj",
+              "formulation": "cutoff",
+              "initial_gates": null,
+              "initial_cutoff": 922.5,
+              "temperature": 32
+            },
+            "formulation": "cutoff",
+            "trainable_gate_parameters": 1,
+            "provenance": {
+              "driver": "gesvd",
+              "relative_error": 5.390488240664126e-06,
+              "dtype": "float32",
+              "device": "cuda:0",
+              "torch_version": "2.14.1+cu126",
+              "spectrum_scale": 1.0,
+              "source_weight_sha256": "121f2ec939ea4da9b6d9b11a21251e209bb7b674ce0d2a67467278abd1368a67",
+              "source_bias_sha256": null,
+              "factor_sha256": {
+                "U": "1dab58dffe4c086d1dea8a8cc81ccfd673de896543048c2e25e30107a249ed84",
+                "s": "6e08a09feb8f5cdf046f46966cab266cdf8306ce710628721de966802313c927",
+                "Vh": "570b971f333bbc8b680ecd468631ec15f7172ea50e00ae3b298df695c3194163",
+                "bias": null
+              }
+            }
+          }
+        ],
+        "trainable_gate_parameters": 2
+      },
+      "checkpoints": {
+        "initial-gates.pt": "2892bfee1858dc6ae90798ff8a2d5e798c9d05301bab2cadbe548cf70786a306",
+        "best-fitting-gates.pt": "a2a15cab2f50a0bdefc9c4dc75bf5fd12ea261aa67e0e2e3dc76e8c95ca9072c",
+        "final-gates.pt": "2233f2e38c6cba2e13f933be17742e7d249a3efd461098595426f035c31181c7"
+      },
+      "source_sha256": {
+        "gate_training.py": "52a706919275bad22507e52135937afed294d4fd4ef892fda1074f1088c03392",
+        "gate_data.py": "e3ab73419afed7e00fd93eebd9ec11d2e2d5ed173a99240b78bcbfa1ba6d2544",
+        "qwen_gates.py": "02a63465ef14f92f91c5592883c4a03b6bc276fcec481be216b50a40d1771218",
+        "spectral_gating.py": "0ce10e3157830efefb9c0548344a73de84c72f024333541fa630ddfeb3488c1c",
+        "gate_evaluation.py": "a0874618dd486c8fac14fac2b8990415781459ce284c6377e6078920ced0cc71",
+        "qwen_recovery.py": "386978c25448b8f552b0f146d7665b39857d6a867b515bd8eb8b0702f36ef75d",
+        "task_learning.py": "0aea5c34bfa884bfc057bf921eb6dbd6fe9147264b4d182d4b1cc594bf017339",
+        "experiment_tracking.py": "1ce795dba8624e86729e445270dffd40f1408c37a1dca7d01232ac83ec8c9b6a",
+        "experiments/gates/task-learning/full_fitting.py": "5af90233e30c146735a4026e1c88df7048a1a3bdd779e7db060f66825bcf5d75",
+        "experiments/gates/task-learning/fit_full_cutoff.py": "e49b35cb1023a2a8f4d009b48f678ffe8a6c8a764afdcbed61225769a3045b7e",
+        "experiments/gates/task-learning/scan_cutoff_full.py": "2e52dfba45e8d0a11e72aa96710622842c79cf2384c6b55c2a924d1b551194c3",
+        "experiments/gates/task-learning/combine_interventions.py": "2e623335579b845b7ee604527c3a733a61510f1806cdc228ecad57482e6c889b"
+      },
+      "tracking": {
+        "id": "y7sy4gxb",
+        "url": "https://forge.coreweave.com/wandb/sunildkumar-nyu/qwen-spectral-gates/runs/y7sy4gxb",
+        "mode": "online"
+      },
+      "metrics_sha256": "f6b45bcff1df49115afd6391e6585d10e59ea6c8d5500dd72d55a361f85c5864"
+    }
+  },
+  "reporting_source_sha256": "f4018c92220cd18d941296df064aeda11320cc9bb8f1fdb7da3f18bed1bd8a67",
+  "reload_executed_source": {
+    "directory": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket015/reload-executed-source",
+    "manifest_sha256": "721933b9a6c69f582203f7e2e9856310da1279dfda128fb0c719cee8eb957c41"
+  }
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "module_path": "model.layers.26.mlp.down_proj",
+    "formulation": "cutoff",
+    "initial_cutoff": 922.5,
+    "temperature": 32,
+    "factor_checkpoint": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket013/upstream-ticket011/layer26-independent-selected.pt"
+  },
+  {
+    "module_path": "model.layers.27.mlp.up_proj",
+    "formulation": "cutoff",
+    "initial_cutoff": 922.5,
+    "temperature": 32,
+    "factor_checkpoint": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket013/fidelity-v1/independent-initial-gates.pt"
+  }
+]

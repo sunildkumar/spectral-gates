@@ -1,0 +1,88 @@
+{
+  "definition": "sqrt(mean_i((g_joint[i] - g_separate[i])^2))",
+  "representation": "effective sigmoid gate values, not logits; float64 RMSE accumulation",
+  "selection": "fitting-selected joint versus previously fixed fitting-selected single",
+  "comparisons": {
+    "independent": {
+      "model.layers.26.mlp.down_proj": {
+        "gate_RMSE": 0.44653068746458136,
+        "components": 1024,
+        "basis_and_order_exact": true,
+        "joint_checkpoint": {
+          "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket015/independent-v1/best-fitting-gates.pt",
+          "sha256": "de8a07de831e6be4a4a82c116cea9366ca43e437c00e4e8ff2e478c38b6ffd1e"
+        },
+        "single_checkpoint": {
+          "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket013/upstream-ticket011/layer26-independent-selected.pt",
+          "sha256": "e69e2c9851106bb15afcde675353a22f1dc19f27ab023f30e793ae69da35c1ed"
+        },
+        "factor_sha256": {
+          "U": "46c677e8af4bb803d59dd32716d9f1db3138a213fda4fcfc18c488cdadf09366",
+          "s": "5ee8b035c2fd54435eb93510bffe66f79365ae9689e5e0c0fcd0a184e13c32a9",
+          "Vh": "55217df0e3739fc585575a699108da20baead3838559fa1251a7e23e74b29eb5",
+          "bias": null
+        }
+      },
+      "model.layers.27.mlp.up_proj": {
+        "gate_RMSE": 0.4000315166351842,
+        "components": 1024,
+        "basis_and_order_exact": true,
+        "joint_checkpoint": {
+          "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket015/independent-v1/best-fitting-gates.pt",
+          "sha256": "de8a07de831e6be4a4a82c116cea9366ca43e437c00e4e8ff2e478c38b6ffd1e"
+        },
+        "single_checkpoint": {
+          "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket013/independent-v1/best-fitting-gates.pt",
+          "sha256": "4bab1204bafbfa6edd560eee77f1ab4d48d4ef0e8214e28cfeac6afd139f9dfe"
+        },
+        "factor_sha256": {
+          "U": "1dab58dffe4c086d1dea8a8cc81ccfd673de896543048c2e25e30107a249ed84",
+          "s": "6e08a09feb8f5cdf046f46966cab266cdf8306ce710628721de966802313c927",
+          "Vh": "570b971f333bbc8b680ecd468631ec15f7172ea50e00ae3b298df695c3194163",
+          "bias": null
+        }
+      }
+    },
+    "cutoff": {
+      "model.layers.26.mlp.down_proj": {
+        "gate_RMSE": 0.31013748543210545,
+        "components": 1024,
+        "basis_and_order_exact": true,
+        "joint_checkpoint": {
+          "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket015/cutoff-v1/best-fitting-gates.pt",
+          "sha256": "a2a15cab2f50a0bdefc9c4dc75bf5fd12ea261aa67e0e2e3dc76e8c95ca9072c"
+        },
+        "single_checkpoint": {
+          "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket013/upstream-ticket011/layer26-cutoff-best-fitting.pt",
+          "sha256": "dc08c41fd5fbaedc95a9d994b8357f8f7a92368f7341a9ac2155f2a68d195ff1"
+        },
+        "factor_sha256": {
+          "U": "46c677e8af4bb803d59dd32716d9f1db3138a213fda4fcfc18c488cdadf09366",
+          "s": "5ee8b035c2fd54435eb93510bffe66f79365ae9689e5e0c0fcd0a184e13c32a9",
+          "Vh": "55217df0e3739fc585575a699108da20baead3838559fa1251a7e23e74b29eb5",
+          "bias": null
+        }
+      },
+      "model.layers.27.mlp.up_proj": {
+        "gate_RMSE": 0.07297075629986494,
+        "components": 1024,
+        "basis_and_order_exact": true,
+        "joint_checkpoint": {
+          "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket015/cutoff-v1/best-fitting-gates.pt",
+          "sha256": "a2a15cab2f50a0bdefc9c4dc75bf5fd12ea261aa67e0e2e3dc76e8c95ca9072c"
+        },
+        "single_checkpoint": {
+          "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket013/cutoff-v1/best-fitting-gates.pt",
+          "sha256": "f1ebdbfed933ff5a047f59feedfda002ad80e46817cf7d2fcc268bbc51ed0f9a"
+        },
+        "factor_sha256": {
+          "U": "1dab58dffe4c086d1dea8a8cc81ccfd673de896543048c2e25e30107a249ed84",
+          "s": "6e08a09feb8f5cdf046f46966cab266cdf8306ce710628721de966802313c927",
+          "Vh": "570b971f333bbc8b680ecd468631ec15f7172ea50e00ae3b298df695c3194163",
+          "bias": null
+        }
+      }
+    }
+  },
+  "interpretation_limit": "Gate displacement in one saved basis does not establish semantic roles."
+}

@@ -1,0 +1,167 @@
+{
+  "independent": {
+    "original_raw_history_rows": 1014,
+    "null_nonmeasurement_rows": 1003,
+    "actual_measurements": 11,
+    "expected_measurements": 11,
+    "comparisons": [
+      {
+        "remote_step": 0,
+        "expected_step": 0,
+        "remote_CE": 6.636892230106863,
+        "expected_CE": 6.636892230106863,
+        "absolute_error": 0.0
+      },
+      {
+        "remote_step": 100,
+        "expected_step": 100,
+        "remote_CE": 4.251720431423585,
+        "expected_CE": 4.251720431423585,
+        "absolute_error": 0.0
+      },
+      {
+        "remote_step": 200,
+        "expected_step": 200,
+        "remote_CE": 4.2244450537373615,
+        "expected_CE": 4.2244450537373615,
+        "absolute_error": 0.0
+      },
+      {
+        "remote_step": 300,
+        "expected_step": 300,
+        "remote_CE": 4.217174803423048,
+        "expected_CE": 4.217174803423048,
+        "absolute_error": 0.0
+      },
+      {
+        "remote_step": 400,
+        "expected_step": 400,
+        "remote_CE": 4.214376915577522,
+        "expected_CE": 4.214376915577522,
+        "absolute_error": 0.0
+      },
+      {
+        "remote_step": 500,
+        "expected_step": 500,
+        "remote_CE": 4.213104238114209,
+        "expected_CE": 4.213104238114209,
+        "absolute_error": 0.0
+      },
+      {
+        "remote_step": 600,
+        "expected_step": 600,
+        "remote_CE": 4.2120269031756195,
+        "expected_CE": 4.2120269031756195,
+        "absolute_error": 0.0
+      },
+      {
+        "remote_step": 700,
+        "expected_step": 700,
+        "remote_CE": 4.21150949548932,
+        "expected_CE": 4.21150949548932,
+        "absolute_error": 0.0
+      },
+      {
+        "remote_step": 800,
+        "expected_step": 800,
+        "remote_CE": 4.211146362715048,
+        "expected_CE": 4.211146362715048,
+        "absolute_error": 0.0
+      },
+      {
+        "remote_step": 900,
+        "expected_step": 900,
+        "remote_CE": 4.2110696021262,
+        "expected_CE": 4.2110696021262,
+        "absolute_error": 0.0
+      },
+      {
+        "remote_step": 1000,
+        "expected_step": 1000,
+        "remote_CE": 4.211052150963485,
+        "expected_CE": 4.211052150963485,
+        "absolute_error": 0.0
+      }
+    ],
+    "all_steps_and_values_exact": true
+  },
+  "cutoff": {
+    "original_raw_history_rows": 610,
+    "null_nonmeasurement_rows": 603,
+    "actual_measurements": 7,
+    "expected_measurements": 7,
+    "comparisons": [
+      {
+        "remote_step": 0,
+        "expected_step": 0,
+        "remote_CE": 5.95987630528977,
+        "expected_CE": 5.95987630528977,
+        "absolute_error": 0.0
+      },
+      {
+        "remote_step": 100,
+        "expected_step": 100,
+        "remote_CE": 5.876574821788622,
+        "expected_CE": 5.876574821788622,
+        "absolute_error": 0.0
+      },
+      {
+        "remote_step": 200,
+        "expected_step": 200,
+        "remote_CE": 5.87797449320379,
+        "expected_CE": 5.87797449320379,
+        "absolute_error": 0.0
+      },
+      {
+        "remote_step": 300,
+        "expected_step": 300,
+        "remote_CE": 5.875375962523121,
+        "expected_CE": 5.875375962523121,
+        "absolute_error": 0.0
+      },
+      {
+        "remote_step": 400,
+        "expected_step": 400,
+        "remote_CE": 5.876817832062033,
+        "expected_CE": 5.876817832062033,
+        "absolute_error": 0.0
+      },
+      {
+        "remote_step": 500,
+        "expected_step": 500,
+        "remote_CE": 5.877092537503966,
+        "expected_CE": 5.877092537503966,
+        "absolute_error": 0.0
+      },
+      {
+        "remote_step": 600,
+        "expected_step": 600,
+        "remote_CE": 5.875369193012555,
+        "expected_CE": 5.875369193012555,
+        "absolute_error": 0.0
+      }
+    ],
+    "all_steps_and_values_exact": true
+  },
+  "_initial_failed_verification": {
+    "directory": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket015/verification-attempt1",
+    "manifest_sha256": "dcedc0b1f55a71b7f67c120e3c2f6fcd4ca4cf754f95722955b2b727c5605f0d",
+    "original_criterion": "Require every fitting measurement at the original step with CE error below 1e-9.",
+    "checker_defect": "Counted API rows with null fitting CE as measurements.",
+    "correction": "Exclude null nonmeasurements, then apply the same count, step and numerical requirements.",
+    "numerical_threshold_changed": false
+  },
+  "_transport_recheck": {
+    "interrupted_reader": "scan_history direct artifact-storage reader",
+    "error_class": "wandb.errors.CommError",
+    "raw_log": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket015/report-compact-archive-console.txt",
+    "raw_log_sha256": "097d9165692679cd6a007d30602df0d214b2abfdf844ec7d5d29854f2097ec5b",
+    "recovery_endpoint": "public history query with requested_samples=10000",
+    "recovery_update_counts": {
+      "independent": 1000,
+      "cutoff": 600
+    },
+    "criterion": "Require every expected optimizer step and every exact fitting measurement; no sampling loss accepted.",
+    "credentials_or_environment_changed": false
+  }
+}

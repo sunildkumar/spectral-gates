@@ -1,0 +1,134 @@
+{
+  "independent": {
+    "url": "https://forge.coreweave.com/wandb/sunildkumar-nyu/qwen-spectral-gates/runs/tx40bqu3",
+    "checks": {
+      "finished": true,
+      "all_updates_uploaded": true,
+      "fitting_curve_uploaded": true,
+      "selected_step": true,
+      "selected_validation_accuracy": true,
+      "all_profile_tables": true,
+      "learning.png/uploaded_exactly": true,
+      "gate-profiles.png/uploaded_exactly": true,
+      "comparison.png/uploaded_exactly": true,
+      "conditional.png/uploaded_exactly": true,
+      "comparison.json/uploaded_exactly": true,
+      "costs.json/uploaded_exactly": true,
+      "gate-rmse.json/uploaded_exactly": true
+    },
+    "uploads": {
+      "learning.png": {
+        "sha256": "7b5ebf4dbb5209964319c9e59e5b8529f6664efb90df585221fcb6653294728f",
+        "remote_md5": "Ummz79GFHgjUm6Jw6JDbsw==",
+        "bytes": 206829
+      },
+      "gate-profiles.png": {
+        "sha256": "0419833cc27064800c2d8441e7830ebb38ff26c1c7ae9f6a6b26c7aae10ecf03",
+        "remote_md5": "HvBHqzt2jpJfrq2JaoVVpw==",
+        "bytes": 219501
+      },
+      "comparison.png": {
+        "sha256": "69c5d5e3b53ef22a2d9c8e5b6d7c01509c30463a10abea29678225f9361ba9d2",
+        "remote_md5": "fOiPE7nhq7X4Wn5WjeXv4g==",
+        "bytes": 215257
+      },
+      "conditional.png": {
+        "sha256": "09b91186457a4b59b976f3b72df9614be0c36c8658dcdeaaccf8b4174e537a08",
+        "remote_md5": "RPMZQGNxc5rVMu2E5oZwKw==",
+        "bytes": 173166
+      },
+      "comparison.json": {
+        "sha256": "d1e8db498f26be6c34bebf0538ab378487e405e2d9d8734c3a26e2f875ca9998",
+        "remote_md5": "18+IzotT+bX5qSaGEgoAEA==",
+        "bytes": 15139
+      },
+      "costs.json": {
+        "sha256": "5aa6147f6ee8827bc1df338a97c7c0b29c47251fad2584a1491899049465d043",
+        "remote_md5": "Xzw8giiI7RX8qNY3NW2vAw==",
+        "bytes": 6003
+      },
+      "gate-rmse.json": {
+        "sha256": "92bde10e14bc4f793fd3b8efe9ad38ddf0e2c6d2a59a0b98f64eda760f98a231",
+        "remote_md5": "527VxiRVVH3El0fWbO3CHQ==",
+        "bytes": 4252
+      }
+    },
+    "verification_passed": true,
+    "history_rows": {
+      "query_method": "public history query with exact expected completeness",
+      "requested_samples": 10000,
+      "raw_training": 1000,
+      "actual_updates": 1000,
+      "raw_fitting": 11,
+      "actual_fitting_measurements": 11,
+      "null_nonmeasurement_fitting_rows": 0
+    },
+    "fitting_hook_name": "validation/fitting_cross_entropy measures fitting, not held-out data"
+  },
+  "cutoff": {
+    "url": "https://forge.coreweave.com/wandb/sunildkumar-nyu/qwen-spectral-gates/runs/y7sy4gxb",
+    "checks": {
+      "finished": true,
+      "all_updates_uploaded": true,
+      "fitting_curve_uploaded": true,
+      "selected_step": true,
+      "selected_validation_accuracy": true,
+      "all_profile_tables": true,
+      "learning.png/uploaded_exactly": true,
+      "gate-profiles.png/uploaded_exactly": true,
+      "comparison.png/uploaded_exactly": true,
+      "conditional.png/uploaded_exactly": true,
+      "comparison.json/uploaded_exactly": true,
+      "costs.json/uploaded_exactly": true,
+      "gate-rmse.json/uploaded_exactly": true
+    },
+    "uploads": {
+      "learning.png": {
+        "sha256": "7b5ebf4dbb5209964319c9e59e5b8529f6664efb90df585221fcb6653294728f",
+        "remote_md5": "Ummz79GFHgjUm6Jw6JDbsw==",
+        "bytes": 206829
+      },
+      "gate-profiles.png": {
+        "sha256": "0419833cc27064800c2d8441e7830ebb38ff26c1c7ae9f6a6b26c7aae10ecf03",
+        "remote_md5": "HvBHqzt2jpJfrq2JaoVVpw==",
+        "bytes": 219501
+      },
+      "comparison.png": {
+        "sha256": "69c5d5e3b53ef22a2d9c8e5b6d7c01509c30463a10abea29678225f9361ba9d2",
+        "remote_md5": "fOiPE7nhq7X4Wn5WjeXv4g==",
+        "bytes": 215257
+      },
+      "conditional.png": {
+        "sha256": "09b91186457a4b59b976f3b72df9614be0c36c8658dcdeaaccf8b4174e537a08",
+        "remote_md5": "RPMZQGNxc5rVMu2E5oZwKw==",
+        "bytes": 173166
+      },
+      "comparison.json": {
+        "sha256": "d1e8db498f26be6c34bebf0538ab378487e405e2d9d8734c3a26e2f875ca9998",
+        "remote_md5": "18+IzotT+bX5qSaGEgoAEA==",
+        "bytes": 15139
+      },
+      "costs.json": {
+        "sha256": "5aa6147f6ee8827bc1df338a97c7c0b29c47251fad2584a1491899049465d043",
+        "remote_md5": "Xzw8giiI7RX8qNY3NW2vAw==",
+        "bytes": 6003
+      },
+      "gate-rmse.json": {
+        "sha256": "92bde10e14bc4f793fd3b8efe9ad38ddf0e2c6d2a59a0b98f64eda760f98a231",
+        "remote_md5": "527VxiRVVH3El0fWbO3CHQ==",
+        "bytes": 4252
+      }
+    },
+    "verification_passed": true,
+    "history_rows": {
+      "query_method": "public history query with exact expected completeness",
+      "requested_samples": 10000,
+      "raw_training": 600,
+      "actual_updates": 600,
+      "raw_fitting": 7,
+      "actual_fitting_measurements": 7,
+      "null_nonmeasurement_fitting_rows": 0
+    },
+    "fitting_hook_name": "validation/fitting_cross_entropy measures fitting, not held-out data"
+  }
+}

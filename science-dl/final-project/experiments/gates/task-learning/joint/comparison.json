@@ -1,0 +1,499 @@
+{
+  "scores": {
+    "independent": {
+      "base": {
+        "fitting": {
+          "CE": 6.349214935733351,
+          "accuracy": 0.2029853584331622,
+          "correct": 2135,
+          "examples": 10518,
+          "answer_tokens": 10662
+        },
+        "validation": {
+          "CE": 6.573466115166913,
+          "accuracy": 0.18244013683010263,
+          "correct": 480,
+          "examples": 2631,
+          "answer_tokens": 2640
+        }
+      },
+      "laser": {
+        "fitting": {
+          "CE": 6.304569495856361,
+          "accuracy": 0.23958927552766685,
+          "correct": 2520,
+          "examples": 10518,
+          "answer_tokens": 10662
+        },
+        "validation": {
+          "CE": 6.543386817358039,
+          "accuracy": 0.2170277461041429,
+          "correct": 571,
+          "examples": 2631,
+          "answer_tokens": 2640
+        }
+      },
+      "layer26": {
+        "fitting": {
+          "CE": 5.332180631305072,
+          "accuracy": 0.27143943715535274,
+          "correct": 2855,
+          "examples": 10518,
+          "answer_tokens": 10662
+        },
+        "validation": {
+          "CE": 5.571027423608449,
+          "accuracy": 0.2588369441277081,
+          "correct": 681,
+          "examples": 2631,
+          "answer_tokens": 2640
+        }
+      },
+      "layer27": {
+        "fitting": {
+          "CE": 4.968765873807517,
+          "accuracy": 0.29568359003612854,
+          "correct": 3110,
+          "examples": 10518,
+          "answer_tokens": 10662
+        },
+        "validation": {
+          "CE": 5.1846192601990575,
+          "accuracy": 0.27708095781071834,
+          "correct": 729,
+          "examples": 2631,
+          "answer_tokens": 2640
+        }
+      },
+      "separate_pair": {
+        "fitting": {
+          "CE": 4.474646931813753,
+          "accuracy": 0.3237307472903594,
+          "correct": 3405,
+          "examples": 10518,
+          "answer_tokens": 10662
+        },
+        "validation": {
+          "CE": 4.690579799977201,
+          "accuracy": 0.3112884834663626,
+          "correct": 819,
+          "examples": 2631,
+          "answer_tokens": 2640
+        }
+      },
+      "joint": {
+        "fitting": {
+          "CE": 4.211052241504382,
+          "accuracy": 0.3475945997337897,
+          "correct": 3656,
+          "examples": 10518,
+          "answer_tokens": 10662
+        },
+        "validation": {
+          "CE": 4.4418958398125445,
+          "accuracy": 0.3204104903078677,
+          "correct": 843,
+          "examples": 2631,
+          "answer_tokens": 2640
+        }
+      }
+    },
+    "cutoff": {
+      "base": {
+        "fitting": {
+          "CE": 6.349214935733351,
+          "accuracy": 0.2029853584331622,
+          "correct": 2135,
+          "examples": 10518,
+          "answer_tokens": 10662
+        },
+        "validation": {
+          "CE": 6.573466115166913,
+          "accuracy": 0.18244013683010263,
+          "correct": 480,
+          "examples": 2631,
+          "answer_tokens": 2640
+        }
+      },
+      "laser": {
+        "fitting": {
+          "CE": 6.304569495856361,
+          "accuracy": 0.23958927552766685,
+          "correct": 2520,
+          "examples": 10518,
+          "answer_tokens": 10662
+        },
+        "validation": {
+          "CE": 6.543386817358039,
+          "accuracy": 0.2170277461041429,
+          "correct": 571,
+          "examples": 2631,
+          "answer_tokens": 2640
+        }
+      },
+      "layer26": {
+        "fitting": {
+          "CE": 6.069934781108547,
+          "accuracy": 0.2111618178360905,
+          "correct": 2221,
+          "examples": 10518,
+          "answer_tokens": 10662
+        },
+        "validation": {
+          "CE": 6.275024493616851,
+          "accuracy": 0.1904218928164196,
+          "correct": 501,
+          "examples": 2631,
+          "answer_tokens": 2640
+        }
+      },
+      "layer27": {
+        "fitting": {
+          "CE": 6.300583814184144,
+          "accuracy": 0.21876782658300056,
+          "correct": 2301,
+          "examples": 10518,
+          "answer_tokens": 10662
+        },
+        "validation": {
+          "CE": 6.529860286272102,
+          "accuracy": 0.19878373242113265,
+          "correct": 523,
+          "examples": 2631,
+          "answer_tokens": 2640
+        }
+      },
+      "separate_pair": {
+        "fitting": {
+          "CE": 5.90301373777131,
+          "accuracy": 0.2320783418900932,
+          "correct": 2441,
+          "examples": 10518,
+          "answer_tokens": 10662
+        },
+        "validation": {
+          "CE": 6.118778740634408,
+          "accuracy": 0.21018624097301405,
+          "correct": 553,
+          "examples": 2631,
+          "answer_tokens": 2640
+        }
+      },
+      "joint": {
+        "fitting": {
+          "CE": 5.875369207597511,
+          "accuracy": 0.24025480129302149,
+          "correct": 2527,
+          "examples": 10518,
+          "answer_tokens": 10662
+        },
+        "validation": {
+          "CE": 6.101396868421668,
+          "accuracy": 0.21512732801216267,
+          "correct": 566,
+          "examples": 2631,
+          "answer_tokens": 2640
+        }
+      }
+    }
+  },
+  "joint_minus_reference": {
+    "independent": {
+      "fitting": {
+        "base": {
+          "CE": -2.138162694228969,
+          "accuracy_percentage_points": 14.46092413006275,
+          "correct": 1521
+        },
+        "laser": {
+          "CE": -2.093517254351979,
+          "accuracy_percentage_points": 10.800532420612285,
+          "correct": 1136
+        },
+        "layer26": {
+          "CE": -1.12112838980069,
+          "accuracy_percentage_points": 7.615516257843696,
+          "correct": 801
+        },
+        "layer27": {
+          "CE": -0.757713632303135,
+          "accuracy_percentage_points": 5.191100969766116,
+          "correct": 546
+        },
+        "separate_pair": {
+          "CE": -0.2635946903093709,
+          "accuracy_percentage_points": 2.386385244343031,
+          "correct": 251
+        }
+      },
+      "validation": {
+        "base": {
+          "CE": -2.1315702753543686,
+          "accuracy_percentage_points": 13.797035347776509,
+          "correct": 363
+        },
+        "laser": {
+          "CE": -2.1014909775454944,
+          "accuracy_percentage_points": 10.338274420372482,
+          "correct": 272
+        },
+        "layer26": {
+          "CE": -1.1291315837959042,
+          "accuracy_percentage_points": 6.157354618015964,
+          "correct": 162
+        },
+        "layer27": {
+          "CE": -0.742723420386513,
+          "accuracy_percentage_points": 4.332953249714938,
+          "correct": 114
+        },
+        "separate_pair": {
+          "CE": -0.24868396016465688,
+          "accuracy_percentage_points": 0.9122006841505104,
+          "correct": 24
+        }
+      }
+    },
+    "cutoff": {
+      "fitting": {
+        "base": {
+          "CE": -0.47384572813584036,
+          "accuracy_percentage_points": 3.726944285985928,
+          "correct": 392
+        },
+        "laser": {
+          "CE": -0.42920028825885037,
+          "accuracy_percentage_points": 0.06655257653546409,
+          "correct": 7
+        },
+        "layer26": {
+          "CE": -0.19456557351103587,
+          "accuracy_percentage_points": 2.9092983456930983,
+          "correct": 306
+        },
+        "layer27": {
+          "CE": -0.4252146065866329,
+          "accuracy_percentage_points": 2.1486974710020923,
+          "correct": 226
+        },
+        "separate_pair": {
+          "CE": -0.02764453017379953,
+          "accuracy_percentage_points": 0.8176459402928299,
+          "correct": 86
+        }
+      },
+      "validation": {
+        "base": {
+          "CE": -0.472069246745245,
+          "accuracy_percentage_points": 3.268719118206004,
+          "correct": 86
+        },
+        "laser": {
+          "CE": -0.4419899489363708,
+          "accuracy_percentage_points": -0.19004180919802438,
+          "correct": -5
+        },
+        "layer26": {
+          "CE": -0.1736276251951825,
+          "accuracy_percentage_points": 2.470543519574306,
+          "correct": 65
+        },
+        "layer27": {
+          "CE": -0.42846341785043407,
+          "accuracy_percentage_points": 1.634359559103002,
+          "correct": 43
+        },
+        "separate_pair": {
+          "CE": -0.01738187221273968,
+          "accuracy_percentage_points": 0.49410870391486117,
+          "correct": 13
+        }
+      }
+    }
+  },
+  "conditional": {
+    "independent": {
+      "model.layers.26.mlp.down_proj": {
+        "other_all_open": {
+          "fitting": {
+            "CE": 5.561971365465582,
+            "accuracy": 0.23816314888762122,
+            "correct": 2505,
+            "examples": 10518,
+            "answer_tokens": 10662
+          },
+          "validation": {
+            "CE": 5.7951007601171804,
+            "accuracy": 0.22690992018244013,
+            "correct": 597,
+            "examples": 2631,
+            "answer_tokens": 2640
+          }
+        },
+        "other_original_dense": {
+          "fitting": {
+            "CE": 5.561970501983288,
+            "accuracy": 0.23816314888762122,
+            "correct": 2505,
+            "examples": 10518,
+            "answer_tokens": 10662
+          },
+          "validation": {
+            "CE": 5.795099835247013,
+            "accuracy": 0.22690992018244013,
+            "correct": 597,
+            "examples": 2631,
+            "answer_tokens": 2640
+          }
+        }
+      },
+      "model.layers.27.mlp.up_proj": {
+        "other_all_open": {
+          "fitting": {
+            "CE": 5.193086155570846,
+            "accuracy": 0.2835139760410724,
+            "correct": 2982,
+            "examples": 10518,
+            "answer_tokens": 10662
+          },
+          "validation": {
+            "CE": 5.418566036276576,
+            "accuracy": 0.2694792854427974,
+            "correct": 709,
+            "examples": 2631,
+            "answer_tokens": 2640
+          }
+        },
+        "other_original_dense": {
+          "fitting": {
+            "CE": 5.193091157594857,
+            "accuracy": 0.2835139760410724,
+            "correct": 2982,
+            "examples": 10518,
+            "answer_tokens": 10662
+          },
+          "validation": {
+            "CE": 5.418571011164706,
+            "accuracy": 0.2694792854427974,
+            "correct": 709,
+            "examples": 2631,
+            "answer_tokens": 2640
+          }
+        }
+      }
+    },
+    "cutoff": {
+      "model.layers.26.mlp.down_proj": {
+        "other_all_open": {
+          "fitting": {
+            "CE": 6.077783616487851,
+            "accuracy": 0.21059136718007226,
+            "correct": 2215,
+            "examples": 10518,
+            "answer_tokens": 10662
+          },
+          "validation": {
+            "CE": 6.28638377759013,
+            "accuracy": 0.19156214367160776,
+            "correct": 504,
+            "examples": 2631,
+            "answer_tokens": 2640
+          }
+        },
+        "other_original_dense": {
+          "fitting": {
+            "CE": 6.077781250185428,
+            "accuracy": 0.21059136718007226,
+            "correct": 2215,
+            "examples": 10518,
+            "answer_tokens": 10662
+          },
+          "validation": {
+            "CE": 6.286381428557533,
+            "accuracy": 0.19156214367160776,
+            "correct": 504,
+            "examples": 2631,
+            "answer_tokens": 2640
+          }
+        }
+      },
+      "model.layers.27.mlp.up_proj": {
+        "other_all_open": {
+          "fitting": {
+            "CE": 6.315777357773553,
+            "accuracy": 0.22513785890853774,
+            "correct": 2368,
+            "examples": 10518,
+            "answer_tokens": 10662
+          },
+          "validation": {
+            "CE": 6.549262932805119,
+            "accuracy": 0.1999239832763208,
+            "correct": 526,
+            "examples": 2631,
+            "answer_tokens": 2640
+          }
+        },
+        "other_original_dense": {
+          "fitting": {
+            "CE": 6.315781435340153,
+            "accuracy": 0.22513785890853774,
+            "correct": 2368,
+            "examples": 10518,
+            "answer_tokens": 10662
+          },
+          "validation": {
+            "CE": 6.549266764408711,
+            "accuracy": 0.1999239832763208,
+            "correct": 526,
+            "examples": 2631,
+            "answer_tokens": 2640
+          }
+        }
+      }
+    }
+  },
+  "reuse_checks": {
+    "independent/base/fitting/compatible": true,
+    "independent/base/validation/compatible": true,
+    "independent/laser/fitting/compatible": true,
+    "independent/laser/validation/compatible": true,
+    "independent/layer26/fitting/compatible": true,
+    "independent/layer26/validation/compatible": true,
+    "independent/layer27/fitting/compatible": true,
+    "independent/layer27/validation/compatible": true,
+    "independent/separate_pair/fitting/compatible": true,
+    "independent/separate_pair/validation/compatible": true,
+    "independent/joint/fitting/compatible": true,
+    "independent/joint/validation/compatible": true,
+    "independent/model.layers.26.mlp.down_proj/other_all_open/fitting/compatible": true,
+    "independent/model.layers.26.mlp.down_proj/other_all_open/validation/compatible": true,
+    "independent/model.layers.26.mlp.down_proj/other_original_dense/fitting/compatible": true,
+    "independent/model.layers.26.mlp.down_proj/other_original_dense/validation/compatible": true,
+    "independent/model.layers.27.mlp.up_proj/other_all_open/fitting/compatible": true,
+    "independent/model.layers.27.mlp.up_proj/other_all_open/validation/compatible": true,
+    "independent/model.layers.27.mlp.up_proj/other_original_dense/fitting/compatible": true,
+    "independent/model.layers.27.mlp.up_proj/other_original_dense/validation/compatible": true,
+    "cutoff/base/fitting/compatible": true,
+    "cutoff/base/validation/compatible": true,
+    "cutoff/laser/fitting/compatible": true,
+    "cutoff/laser/validation/compatible": true,
+    "cutoff/layer26/fitting/compatible": true,
+    "cutoff/layer26/validation/compatible": true,
+    "cutoff/layer27/fitting/compatible": true,
+    "cutoff/layer27/validation/compatible": true,
+    "cutoff/separate_pair/fitting/compatible": true,
+    "cutoff/separate_pair/validation/compatible": true,
+    "cutoff/joint/fitting/compatible": true,
+    "cutoff/joint/validation/compatible": true,
+    "cutoff/model.layers.26.mlp.down_proj/other_all_open/fitting/compatible": true,
+    "cutoff/model.layers.26.mlp.down_proj/other_all_open/validation/compatible": true,
+    "cutoff/model.layers.26.mlp.down_proj/other_original_dense/fitting/compatible": true,
+    "cutoff/model.layers.26.mlp.down_proj/other_original_dense/validation/compatible": true,
+    "cutoff/model.layers.27.mlp.up_proj/other_all_open/fitting/compatible": true,
+    "cutoff/model.layers.27.mlp.up_proj/other_all_open/validation/compatible": true,
+    "cutoff/model.layers.27.mlp.up_proj/other_original_dense/fitting/compatible": true,
+    "cutoff/model.layers.27.mlp.up_proj/other_original_dense/validation/compatible": true
+  },
+  "all_references_compatible": true
+}

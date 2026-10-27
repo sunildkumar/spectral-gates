@@ -239,6 +239,7 @@ class TrainingDiagnostics(TrainerCallback):
         self.trainer = trainer
         self.before = None
         self.gradient_norm = None
+        self.target_gradient_norms = {}
         self.learning_rate = None
 
     def on_epoch_begin(self, args, state, control, **kwargs):
@@ -252,6 +253,7 @@ class TrainingDiagnostics(TrainerCallback):
         if any(p.grad is None or not torch.isfinite(p.grad).all() for _, p in parameters):
             raise RuntimeError("Missing or nonfinite gate gradient")
         self.before = {name: p.detach().clone() for name, p in parameters}
+        self.target_gradient_norms = {name: float(p.grad.detach().norm()) for name, p in parameters}
         self.gradient_norm = float(
             sum(p.grad.detach().square().sum() for _, p in parameters).sqrt()
         )
@@ -276,6 +278,7 @@ class TrainingDiagnostics(TrainerCallback):
                     f"{path}/gate_min": float(gates.min()),
                     f"{path}/gate_max": float(gates.max()),
                     f"{path}/gate_mass": float(gates.sum()),
+                    f"{path}/gradient_norm": self.target_gradient_norms[f"{path}.gate_logits"],
                     f"{path}/update_norm": float(
                         (module.gate_logits.detach() - self.before[f"{path}.gate_logits"]).norm()
                     ),
@@ -283,6 +286,10 @@ class TrainingDiagnostics(TrainerCallback):
             )
             if module.formulation == "cutoff":
                 record[f"{path}/cutoff"] = float(module.cutoff.detach())
+        if any(
+            not math.isfinite(value) for value in record.values() if isinstance(value, (int, float))
+        ):
+            raise RuntimeError("Nonfinite gate update or training diagnostic")
         elapsed = time.perf_counter() - trainer.started
         record.update(
             {
