@@ -15,7 +15,7 @@ Keep the initial scope small; add later experiments after reviewing the first re
 | [008: Gate-training runner](008-gate-training-runner.md) | Runner verified; numerical limitation quantified; awaiting review | Train only gates with HF Trainer, logging, and checkpoint/resume. |
 | [009: Shared evaluation](009-shared-gate-evaluation.md) | Implemented; awaiting PR review | Evaluate base, LASER, and learned gates with identical scoring. |
 | [010: Qwen controlled recovery](010-qwen-controlled-recovery.md) | Learnability criterion met; awaiting PR review | One passing fit per gate formulation and objective under revised absolute-error scope; individual failures remain documented. |
-| [011: One-batch task learning](011-one-batch-task-learning.md) | Full-data cutoff reaches scanned minimum; awaiting owner assessment | Tiny-batch diagnostics and owner-authorized fitting on all 10,518 examples. |
+| [011: One-batch task learning](011-one-batch-task-learning.md) | Full-data cutoff and independent gates learn; awaiting owner assessment | Tiny-batch diagnostics and owner-authorized fitting on all 10,518 examples. |
 | [012: Bounded training pilot](012-bounded-gate-training-pilot.md) | Planned | Assess validation performance and cost before scaling up. |
 
 ## Completed foundation: dependencies

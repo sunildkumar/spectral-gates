@@ -1,0 +1,80 @@
+{
+  "verification_passed": true,
+  "checks": {
+    "completed": true,
+    "executed_driver_unchanged": true,
+    "shared_sources_unchanged": true,
+    "all_six_conditions_measured": true,
+    "all_fitting_tokens_scored": true,
+    "losses_finite": true,
+    "gate_means_preserved": true,
+    "gate_distribution_preserved_by_reordering": true,
+    "learned_loss_reproduced": true,
+    "frozen_unchanged": true,
+    "source_frozen_unchanged": true,
+    "original_gate_logits_restored": true,
+    "no_optimizer_updates": true,
+    "no_held_out_scoring": true
+  },
+  "learned_fitting_CE": 5.332180722390028,
+  "permutation_CE_min": 6.128314841854961,
+  "permutation_CE_max": 6.394477507256826,
+  "permutation_CE_mean": 6.289328673868709,
+  "learned_beats_all_permutations": true,
+  "measurements": [
+    {
+      "control": "learned",
+      "seed": null,
+      "fitting_CE": 5.332180722390028,
+      "answer_tokens": 10662,
+      "gate_mean": 0.5211314558982849,
+      "gate_min": 0.00020141262211836874,
+      "gate_max": 0.9999740123748779
+    },
+    {
+      "control": "permutation_seed_11",
+      "seed": 11,
+      "fitting_CE": 6.345193672494338,
+      "answer_tokens": 10662,
+      "gate_mean": 0.5211313962936401,
+      "gate_min": 0.00020141262211836874,
+      "gate_max": 0.9999740123748779
+    },
+    {
+      "control": "permutation_seed_17",
+      "seed": 17,
+      "fitting_CE": 6.394477507256826,
+      "answer_tokens": 10662,
+      "gate_mean": 0.5211314558982849,
+      "gate_min": 0.00020141262211836874,
+      "gate_max": 0.9999740123748779
+    },
+    {
+      "control": "permutation_seed_23",
+      "seed": 23,
+      "fitting_CE": 6.128314841854961,
+      "answer_tokens": 10662,
+      "gate_mean": 0.5211313962936401,
+      "gate_min": 0.00020141262211836874,
+      "gate_max": 0.9999740123748779
+    },
+    {
+      "control": "sorted_descending",
+      "seed": null,
+      "fitting_CE": 6.068780520009434,
+      "answer_tokens": 10662,
+      "gate_mean": 0.5211314558982849,
+      "gate_min": 0.00020141262211836874,
+      "gate_max": 0.9999740123748779
+    },
+    {
+      "control": "uniform_same_mean",
+      "seed": null,
+      "fitting_CE": 6.232549437935441,
+      "answer_tokens": 10662,
+      "gate_mean": 0.5211314558982849,
+      "gate_min": 0.5211314558982849,
+      "gate_max": 0.5211314558982849
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # 011: Demonstrate one-batch CounterFact learning
 
-**Status:** Full-data cutoff learning reaches the scanned loss minimum; awaiting owner assessment. Dependencies through ticket 010 are merged;
+**Status:** Full-data cutoff and independent-gate learning demonstrated; awaiting owner assessment. Dependencies through ticket 010 are merged;
 the branch is rebased onto `origin/main` at `ee9f9dc`, including the clarified
 numerical-fidelity guidance. Original strict layer-26
 all-open flags fail on all 24 fitting examples, but documented controls explain
@@ -25,6 +25,15 @@ and CE on all 2,631 validation examples: CE is lowest at 512, while accuracy is
 highest at 922.5 (510/2631, 19.38%). This validation set is disjoint from gate
 fitting but belongs to the historical matrix-selection calibration pool. The
 final test remains unscored.
+
+A further owner-authorized independent-gate study trains 1,024 gate logits on
+all fitting examples, comparing Adam LR 0.01/0.1/0.3 and uniform initialization
+0.9/0.5. The best fitting checkpoint reaches CE 5.332180722 after 1,000 updates
+and gets 681/2631 validation prompts correct (25.88%), versus 480/2631 (18.24%)
+for the base. The two initializations reach nearly identical final loss and
+gate patterns. All four runs pass finite gradient/update, frozen/source,
+partition and checkpoint checks. Hyperparameter and checkpoint choices use
+fitting data only; the existing validation-access caveat still applies.
 
 The [experiment report](../experiments/gates/task-learning/README.md) preserves
 the numerical measurements, acceptance decision, fixed configuration and commands.

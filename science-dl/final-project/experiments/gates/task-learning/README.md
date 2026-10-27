@@ -1,6 +1,6 @@
 # One-batch task-fitting verification
 
-**Full-data gate learning demonstrated; independent-gate ablations are ongoing.**
+**Full-data cutoff and independent-gate learning demonstrated.**
 
 The original strict all-open layer-26 elementwise checks fail on all 24 fitting
 examples for both formulations. Their flags and measurements are preserved.
@@ -19,21 +19,54 @@ improves generation accuracy from initialization.
 
 The [sequential independent-gate study](independent-full/README.md) extends
 learning to all 1,024 component gates on the same 10,518 fitting examples.
-Its first run (uniform 0.9 initialization, Adam LR 0.01, cosine schedule)
-reduces full-fitting CE from 6.310850920 to **5.449674716** in 1,000 updates.
-The fitting-selected checkpoint gets **649/2631 validation prompts correct
-(24.67%)**, compared with **480/2631 (18.24%)** for the untouched base and
-501/2631 (19.04%) for the learned cutoff. Validation CE is 5.684264746.
+Four 1,000-update runs compare learning rates and uniform initialization.
+The best fitting checkpoint (Adam LR 0.3, initial gates 0.9) reduces fitting CE
+from 6.310850920 to **5.332180722**, below the learned cutoff's 6.069934794.
+It gets **681/2631 validation prompts correct (25.88%)**, compared with
+**480/2631 (18.24%)** for the untouched base and 501/2631 (19.04%) for the
+learned cutoff. Validation CE is **5.571027424**.
 
-All updates have finite nonzero gradients and gate changes; frozen-state,
-source, partition and checkpoint checks pass. This demonstrates component-level
-task learning and lower fitting loss than the cutoff family. A larger-LR
-comparison is running to assess the remaining optimization gap. The study
-records each hypothesis before execution and caps training attempts at ten.
-All hyperparameter/checkpoint decisions use fitting evidence; validation is
-diagnostic and final test data remain unscored.
+| Adam initial LR | Initial gates | Best full-fitting CE | Validation CE | Validation correct / 2,631 |
+| ---: | ---: | ---: | ---: | ---: |
+| 0.01 | 0.9 | 5.449675 | 5.684265 | 649 |
+| 0.1 | 0.9 | 5.334164 | 5.573441 | 676 |
+| 0.3 | 0.9 | 5.332181 | 5.571027 | 681 |
+| 0.3 | 0.5 | 5.332249 | 5.571050 | 681 |
+
+LR 0.01 limits progress within the budget. LR 0.1 and 0.3 reach similar final
+gate patterns, and LR 0.3 reaches the low-loss region faster. Changing uniform
+initialization to 0.5 gives nearly identical final loss and gates: correlation
+0.99961 and 99.90% agreement above gate 0.5. These are fixed-seed comparisons,
+not a proof of a global optimum or a statistical ranking of the close results.
+
+All 4,000 updates have finite nonzero gradients and gate changes; exact frozen
+and restored-source checks, recorded source hashes, partition coverage and
+checkpoint agreement pass for every run. The learned mask retains/suppresses
+components throughout the spectrum, rather than forming a single rank prefix.
+The study records each hypothesis before execution and caps GPU experiments
+at ten. All hyperparameter/checkpoint decisions use fitting evidence;
+validation is diagnostic and final test data remain unscored.
 
 ![Sequential independent-gate comparison](independent-full/comparison.png)
+![Learned gate maps](independent-full/gate-maps.png)
+
+A same-mean assignment control reproduces learned CE 5.332180722, while
+three permutations score 6.128315–6.394478, descending-sorted gates score
+6.068781 and uniform-mean gates score 6.232549. The permutations/sort preserve
+the complete gate distribution; all controls preserve mean gate strength.
+This confirms that component assignment matters beyond generic scaling or
+forming a rank prefix. Exact frozen/source/restoration checks pass.
+See the [control report](independent-full/assignment-controls/assessment.json)
+and [plot](independent-full/assignment-controls/assignment-controls.png).
+
+The selected checkpoint also scores **2855/10518 fitting prompts correct
+(27.14%)**, with generation-evaluator answer CE 5.332180631, reproducing its
+training-driver loss within 9.1085e-8 nats/token. Its validation accuracy is
+25.88%. This is substantial task-loss learning, short of complete answer
+memorization. The study stops after six GPU experiments (four training runs
+and two diagnostics); all checks pass. No training or final-test evaluation
+continues in the background. The report records the fixed-seed and historical
+matrix-selection limitations.
 
 ## Learning the cutoff on all fitting data
 

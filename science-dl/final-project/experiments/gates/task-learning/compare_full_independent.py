@@ -58,6 +58,7 @@ def main():
                 "learning_rate": report["config"]["learning_rate"],
                 "scheduler": report["config"]["scheduler"],
                 "initialization": report["initialization"],
+                "initial_gate_value": report["initial_gates"],
                 "steps": report["steps"],
                 "examples_seen": report["examples_seen"],
                 "initial_fitting_CE": report["evaluations"][0]["fitting_CE"],
@@ -117,6 +118,8 @@ def main():
         name = f"Run {index + 1}: LR {run['learning_rate']:g}"
         if run["initialization"]["method"] != "uniform":
             name += " (warm start)"
+        else:
+            name += f", init {run['initial_gate_value']:g}"
         points = run["evaluations"]
         axes[0, 0].plot(
             [x["step"] for x in points],
@@ -179,7 +182,15 @@ def main():
         ("Run 1 initialization", first_trajectory["gates"]),
         ("Learned cutoff reference", cutoff["final_gate_state"]["gates"]),
     ] + [
-        (f"Run {index + 1}: LR {run['learning_rate']:g}", run["best_gates"])
+        (
+            f"Run {index + 1}: LR {run['learning_rate']:g}, "
+            + (
+                f"init {run['initial_gate_value']:g}"
+                if run["initial_gate_value"] is not None
+                else "warm start"
+            ),
+            run["best_gates"],
+        )
         for index, run in enumerate(runs)
     ]
     columns = min(3, len(maps))
@@ -220,12 +231,13 @@ def main():
         fig.savefig(args.directory / f"gate-maps.{suffix}", dpi=170)
     plt.close(fig)
     table = [
-        "| Run | LR | Updates | Best fitting CE | Validation CE | Correct / 2,631 | Accuracy |",
-        "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
+        "| Run | LR | Initial gates | Updates | Best fitting CE | Validation CE | Correct / 2,631 | Accuracy |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for run in runs:
         table.append(
-            f"| {run['name']} | {run['learning_rate']:g} | {run['steps']} | "
+            f"| {run['name']} | {run['learning_rate']:g} | {run['initial_gate_value']} | "
+            f"{run['steps']} | "
             f"{run['best_fitting_CE']:.6f} | {run['validation_CE']:.6f} | "
             f"{run['validation_correct']} | {100 * run['validation_accuracy']:.2f}% |"
         )

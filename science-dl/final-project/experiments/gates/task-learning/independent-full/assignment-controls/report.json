@@ -1,0 +1,99 @@
+{
+  "status": "completed",
+  "data": {
+    "manifest_sha256": "07ea67ce53c56acd76101494c389b622a55bc0742b28a459e13f9e33cf5cdb65",
+    "dataset_sha256": "d017056125178a13728594e66a801357a8db9ed7973a7425554bb4271de9fc6f",
+    "partition": "fitting",
+    "split_seed": 7,
+    "max_length": 2048,
+    "truncation": false,
+    "examples": 10518,
+    "facts": 3506,
+    "ordered_example_ids_sha256": "4d520736b8a0a08ed823a7b7f3923740a02719fd9743a0241ef0c3c1b7c19833"
+  },
+  "model": {
+    "name": "Qwen/Qwen3-0.6B-Base",
+    "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+    "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
+  },
+  "checkpoint_sha256": "e69e2c9851106bb15afcde675353a22f1dc19f27ab023f30e793ae69da35c1ed",
+  "training_report_sha256": "93290707682125454c6ac0045418f298d9b29613eef821aabdec94aacf06aba5",
+  "entry_sha256": "a36764ca00dbbad3833c002ce428bc3c91bed318a99e9802d6f6469a84cd8f7b",
+  "source_sha256": {
+    "gate_data.py": "e3ab73419afed7e00fd93eebd9ec11d2e2d5ed173a99240b78bcbfa1ba6d2544",
+    "qwen_gates.py": "02a63465ef14f92f91c5592883c4a03b6bc276fcec481be216b50a40d1771218",
+    "spectral_gating.py": "0ce10e3157830efefb9c0548344a73de84c72f024333541fa630ddfeb3488c1c",
+    "gate_evaluation.py": "a0874618dd486c8fac14fac2b8990415781459ce284c6377e6078920ced0cc71",
+    "qwen_recovery.py": "386978c25448b8f552b0f146d7665b39857d6a867b515bd8eb8b0702f36ef75d",
+    "fit_full_cutoff.py": "e49b35cb1023a2a8f4d009b48f678ffe8a6c8a764afdcbed61225769a3045b7e",
+    "scan_cutoff_full.py": "2e52dfba45e8d0a11e72aa96710622842c79cf2384c6b55c2a924d1b551194c3"
+  },
+  "optimization_steps": 0,
+  "validation_evaluated": false,
+  "test_evaluated": false,
+  "selection_partition": "fitting",
+  "physical_gpu": 0,
+  "measurements": [
+    {
+      "control": "learned",
+      "seed": null,
+      "fitting_CE": 5.332180722390028,
+      "answer_tokens": 10662,
+      "gate_mean": 0.5211314558982849,
+      "gate_min": 0.00020141262211836874,
+      "gate_max": 0.9999740123748779
+    },
+    {
+      "control": "permutation_seed_11",
+      "seed": 11,
+      "fitting_CE": 6.345193672494338,
+      "answer_tokens": 10662,
+      "gate_mean": 0.5211313962936401,
+      "gate_min": 0.00020141262211836874,
+      "gate_max": 0.9999740123748779
+    },
+    {
+      "control": "permutation_seed_17",
+      "seed": 17,
+      "fitting_CE": 6.394477507256826,
+      "answer_tokens": 10662,
+      "gate_mean": 0.5211314558982849,
+      "gate_min": 0.00020141262211836874,
+      "gate_max": 0.9999740123748779
+    },
+    {
+      "control": "permutation_seed_23",
+      "seed": 23,
+      "fitting_CE": 6.128314841854961,
+      "answer_tokens": 10662,
+      "gate_mean": 0.5211313962936401,
+      "gate_min": 0.00020141262211836874,
+      "gate_max": 0.9999740123748779
+    },
+    {
+      "control": "sorted_descending",
+      "seed": null,
+      "fitting_CE": 6.068780520009434,
+      "answer_tokens": 10662,
+      "gate_mean": 0.5211314558982849,
+      "gate_min": 0.00020141262211836874,
+      "gate_max": 0.9999740123748779
+    },
+    {
+      "control": "uniform_same_mean",
+      "seed": null,
+      "fitting_CE": 6.232549437935441,
+      "answer_tokens": 10662,
+      "gate_mean": 0.5211314558982849,
+      "gate_min": 0.5211314558982849,
+      "gate_max": 0.5211314558982849
+    }
+  ],
+  "frozen_sha256_before": "ee1ea89c71ecde27ad42dd7995bae1089b76390919cfd60c82d76e946fa71f1c",
+  "baseline_loss_parity_error": 0.0,
+  "elapsed_seconds": 205.94753697607666,
+  "original_gate_logits_restored": true,
+  "frozen_unchanged": true,
+  "source_frozen_unchanged": true,
+  "gate_vectors_file": "gate-vectors.jsonl"
+}
