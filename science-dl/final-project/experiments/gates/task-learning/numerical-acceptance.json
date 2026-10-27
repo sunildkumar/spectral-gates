@@ -1,0 +1,19 @@
+{
+  "accepted_for_task_fitting": true,
+  "decision": "Owner-authorized clarification: explained ordinary FP32 SVD reconstruction error is an accepted numerical limitation; strict elementwise flags alone do not block this task-fitting diagnostic.",
+  "guidance_commit": "567c953bec78f6bd3db23d156332bc175faa6d18",
+  "guidance": "../../../AGENTS.md#numerical-fidelity-allows-documented-roundoff",
+  "evidence": "gpu-verification.json",
+  "original_strict_fidelity_passed": false,
+  "original_measurements_modified": false,
+  "production_svd_changed": false,
+  "production_factor_dtype": "float32",
+  "production_spectrum_scale": 1,
+  "evidence_basis": [
+    "Original source repeat is bitwise exact and frozen state is unchanged.",
+    "Open factorized execution agrees with dense reconstruction under the original output bounds.",
+    "Higher-precision SVD construction resolves the original discrepancies with FP32 forward execution.",
+    "Maximum factorized/source answer CE difference is 2.09808349609375e-5 nats/token."
+  ],
+  "limits": "Interpret learned effects relative to measured numerical differences. Unexplained discrepancies, nonfinite values, gradient failures, orientation/scaling/masking defects or frozen-state changes remain blocking. Acceptance does not establish actual task learning or authorize merging."
+}

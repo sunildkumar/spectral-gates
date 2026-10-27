@@ -1,0 +1,53 @@
+{
+  "status": "completed",
+  "config": {
+    "initialization_seed": 11,
+    "training_seed": 13,
+    "shuffle_seed": 17,
+    "learning_rate": 0.01,
+    "scheduler": "cosine",
+    "microbatch_size": 8,
+    "accumulation_steps": 16,
+    "max_steps": 1000,
+    "optimizer": "adam",
+    "warmup_steps": 0,
+    "max_grad_norm": 0,
+    "adam_beta1": 0.9,
+    "adam_beta2": 0.999,
+    "adam_epsilon": 1e-08,
+    "save_steps": 100,
+    "validation_steps": 100,
+    "logging_steps": 1
+  },
+  "initial_fitting_CE": 6.310850919881192,
+  "best_fitting_CE": 5.44967471616956,
+  "best_step": 1000,
+  "final_fitting_CE": 5.44967471616956,
+  "loss_reduction": 0.861176203711632,
+  "improvement_over_learned_cutoff": 0.6202600781526382,
+  "gate_change_l2": 14.57006507634474,
+  "gate_change_max_absolute": 0.8429109714925289,
+  "gates_changed_above_0.01": 1004,
+  "initial_gates": {
+    "minimum": 0.8999999761581421,
+    "maximum": 0.8999999761581421,
+    "mean": 0.8999999761581421,
+    "mass": 921.5999755859375,
+    "below_0.1": 0,
+    "above_0.9": 0
+  },
+  "best_gates": {
+    "minimum": 0.057089004665613174,
+    "maximum": 0.9924845099449158,
+    "mean": 0.6350144364296284,
+    "mass": 650.2547829039395,
+    "below_0.1": 54,
+    "above_0.9": 474
+  },
+  "best_validation": {
+    "correct": 649,
+    "examples": 2631,
+    "accuracy": 0.24667426833903458,
+    "answer_CE": 5.684264745718313
+  }
+}

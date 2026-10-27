@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "metadata": {
+    "model": {
+      "name": "Qwen/Qwen3-0.6B-Base",
+      "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+      "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
+    },
+    "intervention": {
+      "kind": "base"
+    },
+    "dataset_sha256": "d017056125178a13728594e66a801357a8db9ed7973a7425554bb4271de9fc6f",
+    "manifest_sha256": "07ea67ce53c56acd76101494c389b622a55bc0742b28a459e13f9e33cf5cdb65",
+    "partition": "validation",
+    "partition_examples": 2631,
+    "limit": null,
+    "example_ids_sha256": "6745677ee858d495c9d9ab7e1edc3dd17973b6c222a23512b54b6a90f3ac4567",
+    "scoring": {
+      "primary": "matches(completion, answer): strip/lower substring",
+      "diagnostic": "matches(decoded prompt + completion, answer)",
+      "do_sample": false,
+      "max_new_tokens": 10,
+      "min_new_tokens": 1,
+      "add_special_tokens": false,
+      "generation_padding": "left, EOS",
+      "loss_padding": "right, EOS; crop to real sequence length",
+      "answer_loss": "shared answer_nll; summed CE over shifted answer tokens",
+      "generation_use_cache": true,
+      "loss_use_cache": false
+    },
+    "evaluator_sha256": "87ddcd20996e0eef4d91c73a72bf943a49d4a76acc6f01174b101a599cc618ac",
+    "evaluation_entry_sha256": "a0874618dd486c8fac14fac2b8990415781459ce284c6377e6078920ced0cc71",
+    "tokenization": {
+      "model": "Qwen/Qwen3-0.6B-Base",
+      "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+      "max_length": 2048,
+      "pad_id": 151643,
+      "padding_side": "right",
+      "add_special_tokens": false,
+      "truncation": "reject",
+      "boundary": "shared answer_tokens"
+    },
+    "batch_size": 16,
+    "numerics": {
+      "dtype": "float32",
+      "attention": "eager",
+      "tf32_matmul": false,
+      "tf32_cudnn": false,
+      "deterministic_algorithms": true,
+      "device": "cuda:0",
+      "cuda_visible_devices": "0"
+    },
+    "software": {
+      "torch": "2.14.1+cu126",
+      "transformers": "5.20.2",
+      "tokenizers": "0.23.3",
+      "huggingface-hub": "2.3.0",
+      "numpy": "2.5.4",
+      "python": "3.13.1",
+      "cuda_runtime": "12.6"
+    },
+    "test_evaluated": false
+  },
+  "metrics": {
+    "examples": 2631,
+    "accuracy": 0.18244013683010263,
+    "prompt_plus_completion_accuracy_diagnostic": 0.21474724439376663,
+    "answer_cross_entropy_token_mean": 6.573466115166913,
+    "answer_cross_entropy_example_mean": 6.578053598091465,
+    "multi_token_answers": 9,
+    "boundary_fallbacks": 0,
+    "generated_tokens": 26160,
+    "seconds": 52.44009930733591,
+    "answer_tokens": 2640,
+    "primary_accuracy": 0.18244013683010263,
+    "token_mean_answer_loss": 6.573466115166913
+  },
+  "correct": 480,
+  "comparison_metadata_equal": {
+    "example_ids_sha256": true,
+    "scoring": true,
+    "model": true,
+    "tokenization": true,
+    "numerics": true,
+    "software": true,
+    "batch_size": true
+  },
+  "raw_rows_sha256": "a4958cbe81857b7c5fd54236278435aea7e88c7d58c5cca184388c9dafd72d88"
+}

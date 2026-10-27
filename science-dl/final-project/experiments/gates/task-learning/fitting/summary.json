@@ -1,0 +1,82 @@
+{
+  "scope": "24 fitting examples only; no held-out evaluation",
+  "source_frozen_unchanged": true,
+  "original_strict_fidelity_passed": false,
+  "accepted_numerical_fidelity": true,
+  "formulations": {
+    "independent": {
+      "steps": 200,
+      "examples_seen": 800,
+      "frozen_unchanged": true,
+      "gradient_norm_range": [
+        0.019758600741624832,
+        0.07084944099187851
+      ],
+      "update_norm_range": [
+        0.01625601015985012,
+        0.031995564699172974
+      ],
+      "all_gradients_and_updates_finite": true,
+      "nonzero_gradient_steps": 200,
+      "nonzero_update_steps": 200,
+      "initial": {
+        "token_mean_answer_loss": 5.750246291359265,
+        "primary_accuracy": 0.3333333333333333
+      },
+      "final": {
+        "token_mean_answer_loss": 5.698010166486104,
+        "primary_accuracy": 0.3333333333333333
+      },
+      "loss_reductions": {
+        "initial_minus_final": 0.052236124873161316,
+        "base_minus_final": 0.11883113781611154,
+        "laser_minus_final": -0.20817181964715292
+      },
+      "accuracy_gains": {
+        "final_minus_initial": 0.0,
+        "final_minus_base": 0.0,
+        "final_minus_laser": -0.08333333333333337
+      },
+      "observed_max_all_open_CE_difference": 2.09808349609375e-05,
+      "loss_reduction_over_observed_all_open_CE_difference": 2489.7066761363635,
+      "initial_advantage_counted_as_learning": false
+    },
+    "cutoff": {
+      "steps": 200,
+      "examples_seen": 800,
+      "frozen_unchanged": true,
+      "gradient_norm_range": [
+        9.257998317480087e-05,
+        0.26919442415237427
+      ],
+      "update_norm_range": [
+        0.00020897388458251953,
+        0.009999990463256836
+      ],
+      "all_gradients_and_updates_finite": true,
+      "nonzero_gradient_steps": 200,
+      "nonzero_update_steps": 200,
+      "initial": {
+        "token_mean_answer_loss": 5.528769577542941,
+        "primary_accuracy": 0.4166666666666667
+      },
+      "final": {
+        "token_mean_answer_loss": 5.5144205540418625,
+        "primary_accuracy": 0.4166666666666667
+      },
+      "loss_reductions": {
+        "initial_minus_final": 0.014349023501078584,
+        "base_minus_final": 0.3024207502603531,
+        "laser_minus_final": -0.024582207202911377
+      },
+      "accuracy_gains": {
+        "final_minus_initial": 0.0,
+        "final_minus_base": 0.08333333333333337,
+        "final_minus_laser": 0.0
+      },
+      "observed_max_all_open_CE_difference": 2.09808349609375e-05,
+      "loss_reduction_over_observed_all_open_CE_difference": 683.910984848499,
+      "initial_advantage_counted_as_learning": false
+    }
+  }
+}

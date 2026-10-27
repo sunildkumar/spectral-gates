@@ -1,6 +1,26 @@
 # 011: Demonstrate one-batch CounterFact learning
 
-**Status:** Planned. **Dependencies:** 007–009 implemented and 010 reviewed.
+**Status:** Complete — owner accepted the proof-of-learning outcome. Independent
+gates reach 681/2631 validation answers correct (25.88%), versus 571/2631
+(21.70%) for the original LASER accuracy-search winner on the same prompts.
+This supports learning a more useful intervention on this validation subset;
+the final test remains unscored. PR merge approval is separate.
+See the [matched comparison](../experiments/gates/task-learning/README.md#comparison-with-the-laser-search-winner).
+
+The selected independent-gate winner is **Run 3 (`run03-lr03`), step 1,000**:
+Adam initial LR 0.3, initial gates 0.9, fitting CE 5.332180722. Run 4 ties its
+validation accuracy but has slightly higher fitting loss; selection uses fitting
+loss only. The full-data learned cutoff reaches 513.72 and CE 6.069934794 in
+200 updates, matching the scanned loss basin.
+
+The owner extended the initial 24-example diagnostic to all 10,518 fitting
+prompts. The [experiment report](../experiments/gates/task-learning/README.md)
+retains the original small-loss results, learning-rate and landscape diagnostics,
+full-data extensions, commands and verification evidence. Strict FP32 flags
+remain preserved with their documented acceptance under the
+[numerical fidelity policy](../AGENTS.md#numerical-fidelity-allows-documented-roundoff).
+Validation is disjoint from gate fitting but belongs to the historical LASER
+matrix-selection calibration pool; final-test performance is unverified.
 
 ## Goal
 
@@ -58,7 +78,9 @@ a useful rank reduction, so the learning check has a concrete reference.
 
 ## Out of scope
 
-Dataset-wide training, large hyperparameter sweeps, test-set selection,
-regularization, and multi-matrix optimization experiments.
+The original scope excluded dataset-wide training; the owner subsequently
+authorized the full-fitting extensions reported above. Large hyperparameter
+sweeps, test-set selection, regularization, and multi-matrix optimization
+experiments remain out of scope.
 This target choice does not change ticket 010's known-target recovery fixtures
 or ticket 008's integration smoke target.

@@ -47,6 +47,24 @@ experiment. Preliminary calibration improvements are not held-out results.
 [CounterFact fitting/validation data and answer-only batches](experiments/gates/README.md)
 provide the ticket-007 shared manifest and interfaces for 008–012.
 
+[One-batch task-fitting verification](experiments/gates/task-learning/README.md)
+records ticket 011's preserved strict fidelity flags, accepted FP32 roundoff,
+and base/LASER scoring parity. Fitting and cutoff learning-rate comparisons
+use the same 24 examples; lr 0.3 improves CE substantially more, with lower
+generation accuracy than its initialization. A ten-point loss scan over all
+10,518 fitting examples finds the lowest sampled loss at cutoff 512. Validation
+scoring on 2,631 examples also favors 512 for CE but 922.5 for accuracy; the
+report records the historical matrix-selection access caveat.
+Full-data single-cutoff training subsequently reaches cutoff 513.72 and CE
+6.069935 after 200 Adam updates, matching the scanned minimum. Both scheduled
+full-fitting evaluations meet the declared loss criterion; frozen-state checks
+pass. Final validation accuracy is 501/2631 (19.04%).
+The subsequent [independent-gate study](experiments/gates/task-learning/independent-full/README.md)
+trains all 1,024 gates on the same fitting data. LR/initialization comparisons
+reach fitting CE 5.332181 and validation accuracy 681/2631 (25.88%), versus
+480/2631 (18.24%) for the base. All four training runs pass finite-gradient,
+frozen-state, partition and checkpoint checks.
+
 [Gate training](GATE_TRAINING.md) documents ticket 008's Trainer objectives,
 token-weighted accumulation, gate-only checkpoint/resume and validation hook.
 
