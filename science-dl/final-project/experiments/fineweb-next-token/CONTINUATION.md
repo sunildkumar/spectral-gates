@@ -1,6 +1,6 @@
 # Independent first-pass continuation
 
-**Status: pending execution and verification; PR remains draft.** The original
+**Status: running on GPU 0; final verification pending; PR remains draft.** The original
 completed two-formulation study and its results are retained separately.
 
 The owner requested that the stopped independent run consume the previously
@@ -41,20 +41,43 @@ checked against the unseen suffix, including the final target denominator.
 Persistent continuation output:
 `/millcreek/home/sunil/nyu-artifacts/science-dl/ticket020/independent-first-pass-v1`.
 The parent directory, original raw artifacts, figures and reported results
-remain immutable. The continuation uses a separate online scalar/config W&B
-run at the already approved project destination.
+remain immutable. Launch source is commit
+`e3816cb08e0d07bd945dd9062b72dbcc0a7e3575`; the new driver has its own hash in
+the lineage. Startup checks confirm exact gates, optimizer, scheduler, cursor,
+selection, stopped state and Python/NumPy/CPU/CUDA RNG. Both step-400 evaluation
+events were reused with no journal changes. Step 401 consumed the next 64
+unseen chunks / 23,817 targets at the restored LR 0.01963525491562421.
+Observed startup evidence is retained in
+`independent-first-pass-start-verified-v1.json` beside the launch record.
+
+Tracking is a separate **offline** W&B run `pxajhajw` with local scalar/config
+records. Automatic approval review rejected online launch because it did not
+accept the delegated instruction as trusted authorization to export private
+experiment configuration and metrics to CoreWeave. The source chat confirms
+the owner's continuation request; the safer offline alternative was used.
+No automatic synchronization is performed. The launch record retains the
+rejection reason and actual command:
+`/millcreek/home/sunil/nyu-artifacts/science-dl/ticket020/independent-first-pass-launch-v1.json`.
 
 Reproduce from `science-dl/final-project` using the existing general environment,
 tracking environment file and cache settings described in the
 [runner guide](../../FINEWEB_GATE_TRAINING.md):
 
 ```sh
-CUDA_VISIBLE_DEVICES=0 uv run --no-sync --env-file "$PROJECT_ENV_FILE" \
+CUDA_VISIBLE_DEVICES=0 uv run --no-sync \
   python complete_fineweb_first_pass.py \
   --parent /path/to/ticket020/independent-v1 \
   --output /path/to/ticket020/independent-first-pass-v1 \
-  --wandb-mode online
+  --wandb-mode offline
 ```
+
+After completion, `report_fineweb_continuation.py --run <continuation-directory>
+--output <new-report-directory>` audits raw evaluation arithmetic, earliest LM
+minimum/ties, retained diagnostic patience, each seeded target window, unique
+first-pass coverage, exact partial normalization and immutable parent lineage.
+It exports complete scalar trajectories and standalone plots separately from
+the original report. Its selection audit reproduces the original study's
+step-400 minimum and diagnostic stop, and rejects a substituted step-300 result.
 
 The new CPU continuation fixture verifies exact resumed Adam/cosine gates
 against uninterrupted execution, unseen-only exposure, partial-window target

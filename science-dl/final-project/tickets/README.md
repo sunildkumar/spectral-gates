@@ -24,7 +24,7 @@ Keep the initial scope small; add later experiments after reviewing the first re
 | [017: Evaluation suite and FineWeb data](017-evaluation-suite-and-fineweb-data.md) | Prepared; CPU verified; awaiting review | Frozen eight-task protocols and grouped monitoring pools; 32,768/2,048 document-disjoint FineWeb train/validation documents. |
 | [018: Base-model suite baseline](018-base-model-evaluation-suite.md) | Measured; verified; awaiting review | Eight-task macro score 46.95824; FineWeb CE 3.06071 on all 1,430,285 targets; immutable baseline and reusable LM evaluator. |
 | [019: Multi-dataset callback](019-multidataset-evaluation-callback.md) | Planned; uses 016–018 | Track per-task, aggregate and LM metrics during training. |
-| [020: FineWeb next-token training](020-fineweb-next-token-gate-training.md) | Original study complete; independent continuation pending; PR draft | Original LM-selected independent/cutoff gains: +0.7012/+0.2401 macro points; separate first-pass continuation requested. |
+| [020: FineWeb next-token training](020-fineweb-next-token-gate-training.md) | Original study complete; independent continuation running; PR draft | Original LM-selected independent/cutoff gains: +0.7012/+0.2401 macro points; separate first-pass continuation on GPU 0. |
 
 ## Next phase: generic-text learning and transfer
 
