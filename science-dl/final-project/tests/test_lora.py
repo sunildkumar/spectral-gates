@@ -2,7 +2,9 @@
 
 import json
 import shutil
+import subprocess
 from copy import deepcopy
+from pathlib import Path
 
 import pytest
 import torch
@@ -260,6 +262,39 @@ def test_plan_keeps_eight_task_contracts_but_no_gate_lr_or_device(tmp_path, monk
         assert job["effective_batch"] == 128
         assert job["run_config"]["max_steps"] == job["resolved"]["max_steps"]
     assert not plan["proposed_pilots"]["assessment_access"]
+    sized = deepcopy(plan)
+    for job in sized["jobs"]:
+        job["fitting_rows"] = 1024
+    runtime = tmp_path / "runtime.json"
+    runtime.write_text(
+        json.dumps(
+            {
+                "core_runtime": str(tmp_path / "core"),
+                "core_site_packages": str(tmp_path / "core/lib/python3.13/site-packages"),
+            }
+        )
+    )
+    arguments = {
+        "runtime": tmp_path / "runtime",
+        "runtime_manifest": {"path": str(runtime), "sha256": campaign.file_digest(runtime)},
+        "model_cache": tmp_path / "model-cache",
+    }
+    pilot = lc.make_execution_plan(sized, stage="pilot", **arguments)
+    qualification = lc.make_execution_plan(sized, stage="qualification", **arguments)
+    assert len(pilot["jobs"]) == 24 and len(qualification["jobs"]) == 2
+    assert {job["run_config"]["learning_rate"] for job in pilot["jobs"]} == {1e-4, 3e-4, 1e-3}
+    assert all(job["policy"]["budget_epochs"] == 0.5 for job in pilot["jobs"])
+    assert all(job["run_config"]["max_steps"] == 4 for job in pilot["jobs"])
+    assert all(job["run_config"]["max_steps"] == 3 for job in qualification["jobs"])
+    assert not pilot["assessment_access"] and not qualification["assessment_access"]
+    pilot["source_snapshot"] = {"path": str(tmp_path / "source/source-manifest.json")}
+    scripts = lc.write_launchers(pilot, tmp_path / "plan.json", tmp_path / "launchers")
+    assert len(scripts) == 4
+    for ref in scripts:
+        subprocess.run(["bash", "-n", ref["path"]], check=True)
+        script = Path(ref["path"]).read_text()
+        assert "supervised_campaign.py worker" in script
+        assert "ssh " not in script
     gate_plan["jobs"][0]["run_config"]["learning_rate"] = 1
     campaign.write_json(path, gate_plan)
     with pytest.raises(ValueError, match="Gate plan identity"):

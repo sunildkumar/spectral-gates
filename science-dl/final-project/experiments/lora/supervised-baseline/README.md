@@ -2,7 +2,7 @@
 
 **CPU implementation verified; research campaign incomplete. Keep the PR draft.**
 GPU profiling, LR pilots, real-task recovery checks, fitting and assessment remain
-unverified. No GPU allocation is claimed by this preparation.
+unverified. Bounded GPU qualification uses the shared supervised campaign runner.
 
 The comparison fits rank-one additive adapters on all 84 MLP projections of
 Qwen3-0.6B-Base revision `da87bfb608c14b7cf20ba1ce41287e8de496c0cd`.
@@ -92,7 +92,27 @@ The real 022 TruthfulQA fixture is parameterized over independent gates, cutoffs
 and LoRA, preserving pointwise CE separately from MC2's QA-answer losses.
 These checks establish implementation behavior, not task-performance results.
 
-## Proposed GPU stage — requires root review and allocation
+## Shared GPU execution
+
+`lora_campaign.py --stage qualification --freeze` seals two three-update jobs
+(CounterFact and Bias in Bios gender) for `supervised_campaign.py worker`.
+The same executor, task builder, Trainer, selection and recovery checks serve
+the gate and LoRA interventions. PEFT injection, adapter checkpoints and backbone
+hashing supply the method-specific behavior.
+
+Qualification uses four whole selection groups and 32 fitting rows for diagnostic
+CE; training still samples the full fitting role. It checks initial identity,
+the longest fitting row, declared and feasible doubled microbatches, selected
+reload, resumed updates and frozen-state integrity. Pilot plans use the full
+selection role, 256 fitting rows for diagnostic CE, and optimizer-step budgets
+rounded down to stay within half an epoch. Neither phase reads assessments.
+Full fits retain the full fitting diagnostic role and shared assessment protocol.
+
+Execution plans bind committed source snapshots, runtime versions, PEFT source
+hashes and explicit host/GPU UUIDs. Launchers reuse the shared worker and device
+leases. The temporary PEFT overlay leaves the general runtime untouched.
+
+## Pilot and fitting sequence
 
 1. Freeze the reviewed source/config hashes and obtain an explicit host/UUID
    allocation after prior jobs release it. Keep all outputs beneath the unique

@@ -164,7 +164,31 @@ def test_actual_truthful_envelope_partial_windows_reload_and_resume(tmp_path, fo
 
 @pytest.mark.parametrize("failed", ["frozen_training", "selected_reload", "frozen_selected"])
 def test_failed_fit_verification_never_reaches_assessment(tmp_path, monkeypatch, failed):
+    context = cpu_executor(tmp_path, monkeypatch, failed=failed)
+    with pytest.raises(RuntimeError, match=failed):
+        campaign.execute(
+            context.plan, context.job, mode="fit", approval="fixture", wandb_mode="disabled"
+        )
+    result = json.loads((tmp_path / "fit-output/report.json").read_text())
+    assert result["checks"][failed] is False
+    assert result["status"] == "incomplete"
+    assert "selected_assessment" not in result
+    assert not (tmp_path / "fit-output/registry.json").exists()
+    assert context.finished == [1]
+
+
+def cpu_executor(tmp_path, monkeypatch, *, failed=None):
+    """Run the actual campaign executor with tiny contracts and CPU hardware seams."""
     fit, selection = data()
+    if failed is None:
+        fit = replace(
+            fit,
+            supervised=[
+                row | {"example_id": row["example_id"] + f"-{copy}"}
+                for copy in range(4)
+                for row in fit.supervised
+            ],
+        )
     manifest = {"identity_sha256": "fixture"}
     source = make_handle()
     targets = [entry.target for entry in source.resolved]
@@ -232,7 +256,7 @@ def test_failed_fit_verification_never_reaches_assessment(tmp_path, monkeypatch,
 
         def check(model, step):
             metrics = validation(model, step)
-            if trainers and not trainers[0].handle._active:
+            if failed and trainers and not trainers[0].handle._active:
                 if failed == "selected_reload":
                     metrics["primary_score"] += 0.25
                 elif failed == "frozen_selected":
@@ -275,14 +299,43 @@ def test_failed_fit_verification_never_reaches_assessment(tmp_path, monkeypatch,
         ),
         "policy": asdict(ExposurePolicy(patience_epochs=10)),
     }
-    with pytest.raises(RuntimeError, match=failed):
-        campaign.execute(plan, job, mode="fit", approval="fixture", wandb_mode="disabled")
-    result = json.loads((tmp_path / "fit-output/report.json").read_text())
-    assert result["checks"][failed] is False
-    assert result["status"] == "incomplete"
-    assert "selected_assessment" not in result
+    return SimpleNamespace(plan=plan, job=job, finished=finished)
+
+
+@pytest.mark.parametrize("mode", ["qualify", "pilot"])
+def test_peft_uses_shared_executor_without_assessment(tmp_path, monkeypatch, mode):
+    import lora_adapters as la
+
+    pytest.importorskip("peft")
+    context = cpu_executor(tmp_path, monkeypatch)
+    install, checkpoints = la.install_lora, la.LoRACheckpoints
+    monkeypatch.setattr(
+        la, "install_lora", lambda model, **kwargs: install(model, require_pinned_shapes=False)
+    )
+    monkeypatch.setattr(la, "LoRACheckpoints", lambda: checkpoints(require_pinned_shapes=False))
+    monkeypatch.setattr(
+        campaign,
+        "shape_probe",
+        lambda *args: {"finite": True, "peak_allocated_bytes": 100},
+    )
+    monkeypatch.setattr(
+        torch.cuda, "get_device_properties", lambda index: SimpleNamespace(total_memory=1000)
+    )
+    context.job.update(
+        formulation="lora", mode=mode, qualification_selection_groups=1, fitting_diagnostic_limit=8
+    )
+    result = campaign.execute(
+        context.plan, context.job, mode=mode, approval="fixture", wandb_mode="disabled"
+    )
+    assert result["status"] == "completed" and all(result["checks"].values())
+    assert result["steps"] == 3
+    assert result["initial_identity"]["exact_logits"]
+    assert result["adaptation"]["identity"]["implementation"] == "huggingface-peft"
+    assert result["fitting_diagnostic_membership"]["rows"] == 8
+    assert result["recovery"]["passed"]
+    assert not any("assessment" in key and key != "assessment_used_for_selection" for key in result)
+    assert context.finished == [0]
     assert not (tmp_path / "fit-output/registry.json").exists()
-    assert finished == [1]
 
 
 def test_external_factor_reload_rejects_changed_file_without_mutating_model(tmp_path):
