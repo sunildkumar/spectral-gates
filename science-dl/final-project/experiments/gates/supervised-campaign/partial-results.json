@@ -1,0 +1,109 @@
+{
+  "status": "incomplete",
+  "plan_identity_sha256": "55e514c6650d12bbe3c4424e82563fae1d4626ae806f0d2e387a890a868e98c2",
+  "source_head": "56076109a41c1531be4175fe395301f88a4d6619",
+  "macro": {
+    "independent": {
+      "status": "incomplete",
+      "completed_tasks": [
+        "fever"
+      ],
+      "score": null
+    },
+    "cutoff": {
+      "status": "incomplete",
+      "completed_tasks": [
+        "fever",
+        "epistemic"
+      ],
+      "score": null
+    }
+  },
+  "summary": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/reports/partial-01/summary.json",
+    "sha256": "c93a88eda7ee5b125714d0d43bfe04a07db69bf6034b0402df5b3cb75aa23826"
+  },
+  "comparisons": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/reports/partial-01/comparisons.jsonl",
+    "sha256": "d459dba0e69d6e80f075495be270be5742dcf9bd120e413302787adff1ad6ac2"
+  },
+  "checkpoint_registry": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/reports/partial-01/checkpoint-registry.jsonl",
+    "sha256": "e0c3b12b014d3c2c5eedc4017caed84ae38e792300296de8378f6006efed9f99"
+  },
+  "reporter_source": {
+    "path": "/millcreek/home/sunil/.codex/worktrees/64c8/nyu/science-dl/final-project/summarize_supervised_campaign.py",
+    "sha256": "4cb75921c019233bbb4e9da66cd0ee3e82a7fabe29e215ba9f70ff71f26c5226"
+  },
+  "audited_jobs": [
+    {
+      "id": "fever-independent",
+      "base": 0.5229124236252546,
+      "initial": 0.5336048879837068,
+      "selected": 0.7998981670061099,
+      "paired_uncertainty": {
+        "method": "paired group percentile bootstrap, row-weighted original task metric",
+        "numpy_version": "2.5.4",
+        "seed": 23023,
+        "repetitions": 2000,
+        "selected_minus_base_95": [
+          0.25,
+          0.304989816700611
+        ],
+        "selected_minus_initial_95": [
+          0.23981670061099797,
+          0.29327902240325865
+        ]
+      },
+      "checks": "all required flags true; selection/patience independently replayed"
+    },
+    {
+      "id": "fever-cutoff",
+      "base": 0.5229124236252546,
+      "initial": 0.5229124236252546,
+      "selected": 0.6904276985743381,
+      "paired_uncertainty": {
+        "method": "paired group percentile bootstrap, row-weighted original task metric",
+        "numpy_version": "2.5.4",
+        "seed": 23023,
+        "repetitions": 2000,
+        "selected_minus_base_95": [
+          0.14000763747454176,
+          0.1945010183299389
+        ],
+        "selected_minus_initial_95": [
+          0.14000763747454176,
+          0.1945010183299389
+        ]
+      },
+      "checks": "all required flags true; selection/patience independently replayed"
+    },
+    {
+      "id": "epistemic-cutoff",
+      "base": 0.5266666666666666,
+      "initial": 0.55,
+      "selected": 0.6033333333333334,
+      "paired_uncertainty": {
+        "method": "paired group percentile bootstrap, row-weighted original task metric",
+        "numpy_version": "2.5.4",
+        "seed": 23023,
+        "repetitions": 2000,
+        "selected_minus_base_95": [
+          0.02,
+          0.13
+        ],
+        "selected_minus_initial_95": [
+          -0.0033333333333333335,
+          0.10666666666666667
+        ]
+      },
+      "checks": "all required flags true; selection/patience independently replayed"
+    }
+  ],
+  "reporter_validation": {
+    "tests": 7,
+    "status": "passed",
+    "ruff": "passed"
+  },
+  "wandb_assessment_upload": "awaiting owner approval; no assessment summary uploaded"
+}
