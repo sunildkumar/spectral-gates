@@ -1,0 +1,48 @@
+{
+  "source_head": "e1aac1200eace14203fdf76f0d167ef893da8582",
+  "plan_identity_sha256": "7af11f0286fe4ed5486d4bf66fb8f5b6930fda606710419d198a3978567f6562",
+  "plan_file_sha256": "aae157ac47a40dfc91328c0d6e7dd5d0ad4103d37af1fad847b0315cc0cf1f63",
+  "entrypoint": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/sources/e1aac1200eace14203fdf76f0d167ef893da8582/supervised_campaign.py",
+    "sha256": "cf6ef317d50b48776de09f250ae487486066739fcd3c9ce58a3c473978aee28d"
+  },
+  "source_snapshot": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/sources/e1aac1200eace14203fdf76f0d167ef893da8582/source-manifest.json",
+    "sha256": "8112201ffbd06d5fa94c5dc593992e824c25433d872461e81c08521feac4e8f9"
+  },
+  "smoke_launcher": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/launch-smoke-3090-v1.sh",
+    "sha256": "e07f8752f346677bab3aa1ffbc02067a35af3e25e9eb54c42c46463ede55d288"
+  },
+  "smoke_output": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/smoke/bios_gender-independent",
+  "smoke_console": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/console/3090-smoke-v1.txt",
+  "expected_device": {
+    "host": "bumbershoot1",
+    "physical_index": 0,
+    "uuid": "GPU-9d7d0333-b823-a27a-69fc-70ce1a017cb4",
+    "model": "RTX 3090"
+  },
+  "state": "CPU verified; bounded smoke launch requested; all 16 fits queued",
+  "logs": {
+    "ticket023-cpu-full.txt": "ad65f3594b6fe8f3f410ee867406ac5828dd2642bf490fae5aa2d60aad39b24c",
+    "ticket023-cpu-focused.txt": "5a9efcdfe0c2684139883ba410368e93d57f863a0a98219065095b069c3f1661"
+  },
+  "dependencies": {
+    "021": "953cf916107f450eb01e42513e3b70b2311e3d64",
+    "022": "edf90b6d30431af743d7ad49baa5bacf80ef2c8b",
+    "integration": "a6d49858138b0d2605d1e3f86632b045f455df7b"
+  },
+  "codec_interface_source": {
+    "head": "6086e783bd1fd6635835c83e8bbed28662f64b7f",
+    "path": "science-dl/final-project/next_token_training.py",
+    "scope": "ReferencedFactors and optional GateTrainer checkpoint_io only; not a merge"
+  },
+  "preparation_path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/preparation.json",
+  "plan_path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/plan.json",
+  "queue_path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/queue.json",
+  "leases_path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/leases.json",
+  "manifest_identity_sha256": "9bf236ddf37d583cdd9cbcbe240e136e70334f8241f835e319a68b443e33999c",
+  "gpu_fits_launched": 0,
+  "scientific_status": "incomplete; smoke and all sixteen actual fits unverified",
+  "cpu_validation": "cpu-validation.json"
+}
