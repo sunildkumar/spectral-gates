@@ -1,0 +1,117 @@
+{
+  "status": "exact scientific plan approved; B2 worker launched; B1 v3 prepared after pre-fit PATH failure",
+  "plan_identity_sha256": "55e514c6650d12bbe3c4424e82563fae1d4626ae806f0d2e387a890a868e98c2",
+  "source_head": "56076109a41c1531be4175fe395301f88a4d6619",
+  "approval": "orchestrator exact-plan approval in this chat",
+  "bumbershoot1_dispatcher": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/launch-bumbershoot1-dispatch-v3.sh",
+    "sha256": "3940288d1b60735ef7d3930c89c1f5164d1e5e6ed9e31c50c7544a4bb7ecba75"
+  },
+  "bumbershoot1_dispatcher_log": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/console/dispatcher-bumbershoot1-v3.txt",
+  "bumbershoot1_workers": [
+    {
+      "host": "bumbershoot1",
+      "physical_index": 0,
+      "uuid": "GPU-9d7d0333-b823-a27a-69fc-70ce1a017cb4",
+      "model": "RTX 3090",
+      "device_argument": 0,
+      "log": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/console/worker-bumbershoot1-0-GPU-9d7d0333-b823-a27a-69fc-70ce1a017cb4-v3.txt",
+      "jobs": [
+        "counterfact-independent",
+        "bios_gender-independent",
+        "wikidataqa-independent"
+      ]
+    },
+    {
+      "host": "bumbershoot1",
+      "physical_index": 1,
+      "uuid": "GPU-d6f4515f-7164-b3ca-620a-ac9b718e9219",
+      "model": "RTX 3090",
+      "device_argument": 1,
+      "log": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/console/worker-bumbershoot1-1-GPU-d6f4515f-7164-b3ca-620a-ac9b718e9219-v3.txt",
+      "jobs": [
+        "counterfact-cutoff",
+        "bios_gender-cutoff",
+        "wikidataqa-cutoff"
+      ]
+    },
+    {
+      "host": "bumbershoot1",
+      "physical_index": 2,
+      "uuid": "GPU-f5853a3d-11f2-4eb8-a689-e62bc471e8dc",
+      "model": "RTX 3090",
+      "device_argument": 2,
+      "log": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/console/worker-bumbershoot1-2-GPU-f5853a3d-11f2-4eb8-a689-e62bc471e8dc-v3.txt",
+      "jobs": [
+        "hotpotqa-independent",
+        "bios_profession-independent",
+        "truthfulqa-independent"
+      ]
+    },
+    {
+      "host": "bumbershoot1",
+      "physical_index": 3,
+      "uuid": "GPU-f7e4ab6a-cbae-86d5-300c-d0acd872e784",
+      "model": "RTX 3090",
+      "device_argument": 3,
+      "log": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/console/worker-bumbershoot1-3-GPU-f7e4ab6a-cbae-86d5-300c-d0acd872e784-v3.txt",
+      "jobs": [
+        "hotpotqa-cutoff",
+        "bios_profession-cutoff",
+        "truthfulqa-cutoff"
+      ]
+    },
+    {
+      "host": "bumbershoot1",
+      "physical_index": 4,
+      "uuid": "GPU-749650cd-55ef-f3a8-a825-05b9d14bc496",
+      "model": "RTX 3090",
+      "device_argument": 4,
+      "log": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/console/worker-bumbershoot1-4-GPU-749650cd-55ef-f3a8-a825-05b9d14bc496-v3.txt",
+      "jobs": [
+        "fever-independent",
+        "epistemic-independent"
+      ]
+    }
+  ],
+  "bumbershoot2_launch": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/campaign-bumbershoot2-launch-v2.json",
+    "sha256": "c665e3e1f33b563d359b3f439df7f8872ab29ed9e05c171166f1ba60706f1b0d"
+  },
+  "bumbershoot2_worker_log": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/console/worker-bumbershoot2-1-GPU-78f61f97-3526-216d-f682-95adf299afe8-v2.txt",
+  "bumbershoot2_do_not_duplicate": true,
+  "b1_failed_launch": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/orchestrator-campaign-launch-v2.json",
+    "sha256": "6e8d12ffa11045fca38fc9246103275d96e492e88cdc724c8f46cd40c54e2d38"
+  },
+  "b1_pre_fit_failure_reconciliation": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/path-reconciliation-v3.json",
+    "sha256": "ec179bb722fa843eade42e59108bf8c19b0d2eaf8ef7e40c94250269ba6869b4"
+  },
+  "b1_retry_preparation": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/dispatch-preparation-v3.json",
+    "sha256": "943b940a615ffdfd8086c3288d4b24351ac5ecd3d0263e302f836a107100802d"
+  },
+  "job_log_policy": "Empty pre-fit v2 job files archived under console/prelaunch-v2; actual v3 child job files are newly created exclusively at canonical per-job paths. All v2 worker failure logs remain untouched.",
+  "qualified_dependencies": {
+    "packages": [
+      "pyarrow==19.0.1"
+    ],
+    "execution": "uv run --no-sync --locked --with pyarrow==19.0.1 --project <snapshot>",
+    "shared_environment_synchronized": false
+  },
+  "smoke_source_equivalence": {
+    "original_head": "e1aac1200eace14203fdf76f0d167ef893da8582",
+    "original_plan_identity_sha256": "7af11f0286fe4ed5486d4bf66fb8f5b6930fda606710419d198a3978567f6562",
+    "all_jobs_identical": true,
+    "only_changed_source_files": [
+      "supervised_campaign.py"
+    ],
+    "only_changed_callables": [
+      "make_plan",
+      "worker"
+    ],
+    "training_scoring_policy_and_checkpoint_code_unchanged": true,
+    "comparison": "file SHA256; ast.dump(include_attributes=False) for all top-level functions/classes"
+  }
+}

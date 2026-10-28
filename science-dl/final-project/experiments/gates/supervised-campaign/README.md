@@ -51,9 +51,10 @@ from QA-answer NLL. MC1 and pointwise scoring are secondary, with one task weigh
 The canonical data root is
 `/millcreek/home/sunil/nyu-artifacts/science-dl/ticket022/campaign-v3`.
 Outputs live in `/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023`.
-The [artifact index](artifacts.json) binds frozen source commit
-`e1aac1200eace14203fdf76f0d167ef893da8582`, source/config byte hashes and the
-bounded smoke launcher. [Declared jobs](declared-jobs.jsonl) retain every exact
+The [artifact index](artifacts.json) binds campaign source commit
+`56076109a41c1531be4175fe395301f88a4d6619`, source/config byte hashes and the
+qualified smoke's original `e1aac1200eace14203fdf76f0d167ef893da8582` identity.
+[Declared jobs](declared-jobs.jsonl) retain every exact
 run config and UUID assignment in one record per job.
 `plan.json` binds the full source commit/snapshot, data bytes/canonical identity,
 factor configuration, sixteen configs and host/GPU UUID assignments.
@@ -71,6 +72,31 @@ Full fits require the orchestrator-reviewed exact plan digest.
 The general runtime lacks PyArrow. Both worker launchers and job subprocesses
 therefore use the smoke-qualified locked `--with pyarrow==19.0.1` overlay.
 This adds the optional dependency without synchronizing the shared `.venv`.
+[Runtime verification](runtime-overlay.json) records imports and 14 focused tests.
+The corrected snapshot differs only in worker launch arguments and plan runtime
+metadata; file hashes and function AST comparisons verify that scientific
+execution, scoring, policy, checkpoint code and all sixteen job configs match
+the qualified smoke source.
+
+The [dispatch record](dispatch.json) binds approved plan-v2 digest
+`55e514c6650d12bbe3c4424e82563fae1d4626ae806f0d2e387a890a868e98c2`,
+the five fixed Bumbershoot1 host/UUID workers, Bumbershoot2 GPU 1, launcher hashes
+and unique worker/job logs. Bumbershoot2's worker has launched.
+The old plan and queued manifest are preserved separately. Both launchers use
+the same qualified overlay, load existing ignored credentials without printing
+them and keep controller CUDA visibility empty; each job exposes only its
+allocated UUID.
+
+Bumbershoot1's first five worker processes failed before spawning any fit:
+the nested worker resolved `uv` through PATH, while the launcher only named its
+absolute executable. Their tracebacks and empty pre-launch job logs are preserved.
+After checking absent run directories/fit leases and free worker locks, exactly
+those five stale queue entries were reset to queued. The v3 launcher exports
+`~/.local/bin` on PATH and uses new worker logs. Empty pre-launch job logs are
+archived under `console/prelaunch-v2`; actual child logs are created exclusively
+at the canonical per-job paths. Bumbershoot2's already active fit and lease were
+left unchanged. This is an operational retry under the approved scientific
+plan, not a model rerun or protocol adjustment.
 
 The bounded smoke uses Bios Gender independent gates, longest-row forward/backward
 checks for Bios microbatch 4 and CounterFact microbatch 8, three effective-batch
