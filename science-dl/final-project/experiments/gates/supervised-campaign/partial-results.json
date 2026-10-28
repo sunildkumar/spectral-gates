@@ -11,6 +11,7 @@
         "fever",
         "bios_gender",
         "epistemic",
+        "wikidataqa",
         "truthfulqa"
       ],
       "score": null
@@ -28,19 +29,19 @@
     }
   },
   "summary": {
-    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/reports/partial-06/summary.json",
-    "sha256": "4f35fa027d1fc49c158e150fa597c731e6ffca7388ab8985c7bf08a9418faca1"
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/reports/partial-07/summary.json",
+    "sha256": "2dbd6c27cf7d4d8656add4a77e04cc738d20d1177cdfce0980d0f2fa6ad0b432"
   },
   "comparisons": {
-    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/reports/partial-06/comparisons.jsonl",
-    "sha256": "ad6f4676ca5220a93f21550a4cf880f1a1a42214ef6dcea59114a21128942d0f"
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/reports/partial-07/comparisons.jsonl",
+    "sha256": "970ab92f7abd8b8b7ee97e77e70a79e88366390b2fb72a260a71d93788761fbb"
   },
   "checkpoint_registry": {
-    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/reports/partial-06/checkpoint-registry.jsonl",
-    "sha256": "11d1213138018aabbf37ca6e01dd30340f58d1d8ba5b80b806792a741aff019c"
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/reports/partial-07/checkpoint-registry.jsonl",
+    "sha256": "6c6ae14f8946f5e8d5efde0599b3a606f374234fa6f3901e71787249251e7203"
   },
   "reporter_source": {
-    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/reports/partial-06/summarize_supervised_campaign.py",
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/reports/partial-07/summarize_supervised_campaign.py",
     "sha256": "1c1bfb5099267e94cb96ca088a6db57758570aa1a41d3edd495962e97087c1c8"
   },
   "audited_jobs": [
@@ -243,6 +244,28 @@
       "checks": "all required flags true; selection/patience independently replayed"
     },
     {
+      "id": "wikidataqa-independent",
+      "base": 0.31703861140630535,
+      "initial": 0.3269571377966702,
+      "selected": 0.8218207580588027,
+      "selected_step": 130,
+      "paired_uncertainty": {
+        "method": "paired group percentile bootstrap, row-weighted original task metric",
+        "numpy_version": "2.5.4",
+        "seed": 23023,
+        "repetitions": 2000,
+        "selected_minus_base_95": [
+          0.48459086078639746,
+          0.5239107332624867
+        ],
+        "selected_minus_initial_95": [
+          0.47396386822529224,
+          0.5147006730428622
+        ]
+      },
+      "checks": "all required flags true; selection/patience independently replayed"
+    },
+    {
       "id": "truthfulqa-independent",
       "base": 0.456217160678547,
       "initial": 0.4536630975863915,
@@ -300,10 +323,10 @@
     }
   },
   "cost": {
-    "completed_fit_driver_seconds": 28877.13344984455,
+    "completed_fit_driver_seconds": 33305.703628511634,
     "failed_fit_driver_seconds": 0.0,
     "qualification_driver_seconds": 166.31192333530635,
-    "cumulative_measured_gpu_driver_seconds": 29043.445373179857,
+    "cumulative_measured_gpu_driver_seconds": 33472.01555184694,
     "qualification_reports": [
       {
         "report": {
