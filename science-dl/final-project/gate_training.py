@@ -319,12 +319,33 @@ class TrainingDiagnostics(TrainerCallback):
         if (
             trainer.validation_hook is not None
             and trainer.run_config.validation_steps
-            and state.global_step % trainer.run_config.validation_steps == 0
+            and (
+                state.global_step % trainer.run_config.validation_steps == 0
+                or (
+                    trainer.score_progress is not None
+                    and (control.should_training_stop or state.global_step == args.max_steps)
+                )
+            )
         ):
             trainer.validate()
+            if trainer.score_progress is not None and control.should_training_stop:
+                control.should_save = True
+
+    def on_train_begin(self, args, state, control, **kwargs):
+        trainer = self.trainer
+        if trainer.score_progress is not None:
+            if trainer.score_progress.state["stop_reason"]:
+                raise ValueError("Checkpoint already reached validation-score stopping criterion")
+            if trainer.score_progress.state["last_step"] != state.global_step:
+                trainer.validate()
 
     def on_train_end(self, args, state, control, **kwargs):
         trainer = self.trainer
+        if (
+            trainer.score_progress is not None
+            and trainer.score_progress.state["last_step"] != state.global_step
+        ):
+            trainer.validate()
         if state.global_step % trainer.run_config.logging_steps and trainer.last_record:
             trainer.emit(trainer.last_record)
 
@@ -333,8 +354,8 @@ class GateTrainer(Trainer):
     """Trainer controls updates; small hooks own objectives and gate-only persistence.
 
     Validation hook: callable(model, optimizer_step) -> metrics dictionary.
-    Selection requires primary_accuracy and token_mean_answer_loss. Hooks with
-    only diagnostic metrics run without selecting a checkpoint.
+    Selection uses named primary-score and CE metrics; legacy defaults are
+    primary_accuracy and token_mean_answer_loss. Supervised stopping is opt-in.
     """
 
     def __init__(
@@ -351,6 +372,9 @@ class GateTrainer(Trainer):
         metric_sink=None,
         cpu=False,
         callbacks=None,
+        selection_metric="primary_accuracy",
+        selection_policy=None,
+        selection_loss_metric="token_mean_answer_loss",
     ):
         if not cpu:
             require_single_device()
@@ -363,6 +387,16 @@ class GateTrainer(Trainer):
         self.validation_hook, self.metric_sink = validation_hook, metric_sink
         self.selection = None
         self.selection_gates = None
+        self.selection_metric = selection_metric
+        self.selection_loss_metric = selection_loss_metric
+        if selection_policy is not None:
+            from supervised_training import ScoreProgress
+
+            if validation_hook is None or not run_config.validation_steps:
+                raise ValueError("Supervised stopping requires validation and a cadence")
+            self.score_progress = ScoreProgress(selection_policy, len(train_dataset))
+        else:
+            self.score_progress = None
         self.committed_examples = 0
         self.data_trace, self.pending_ids = [], []
         self.session_examples = self.input_tokens = self.answer_tokens = 0
@@ -412,7 +446,7 @@ class GateTrainer(Trainer):
         if isinstance(self.objective, LayerOutputMSE):
             objective["module_path"] = self.objective.module_path
         config = asdict(self.run_config)
-        return {
+        identity = {
             "version": 2,
             "config": config,
             "objective": objective,
@@ -435,6 +469,16 @@ class GateTrainer(Trainer):
                 "deterministic": True,
             },
         }
+        if self.selection_metric != "primary_accuracy" or self.score_progress is not None:
+            identity["supervised_selection"] = {
+                "primary_metric": self.selection_metric,
+                "policy": asdict(self.score_progress.policy) if self.score_progress else None,
+            }
+        if self.selection_loss_metric != "token_mean_answer_loss":
+            identity.setdefault("supervised_selection", {})["loss_metric"] = (
+                self.selection_loss_metric
+            )
+        return identity
 
     def _compatible_identity(self, saved):
         """Absent retention settings in older runners mean unlimited retention."""
@@ -539,15 +583,20 @@ class GateTrainer(Trainer):
                 {f"{prefix}/step": self.state.global_step}
                 | {f"{prefix}/{key}": value for key, value in metrics.items()}
             )
-            if {"primary_accuracy", "token_mean_answer_loss"} <= metrics.keys():
+            if (
+                self.score_progress is not None
+                and not {self.selection_metric, self.selection_loss_metric} <= metrics.keys()
+            ):
+                raise ValueError("Supervised validation is missing selection metrics")
+            if {self.selection_metric, self.selection_loss_metric} <= metrics.keys():
                 candidate = {
                     "step": self.state.global_step,
-                    "primary_accuracy": metrics["primary_accuracy"],
-                    "token_mean_answer_loss": metrics["token_mean_answer_loss"],
+                    self.selection_metric: metrics[self.selection_metric],
+                    self.selection_loss_metric: metrics[self.selection_loss_metric],
                 }
                 key = lambda item: (
-                    -item["primary_accuracy"],
-                    item["token_mean_answer_loss"],
+                    -item[self.selection_metric],
+                    item[self.selection_loss_metric],
                     item["step"],
                 )
                 if self.selection is None or key(candidate) < key(self.selection):
@@ -558,6 +607,12 @@ class GateTrainer(Trainer):
                             name: tensor.cpu() for name, tensor in envelope["state_dict"].items()
                         }
                     self._save_selection()
+                if self.score_progress is not None and self.score_progress.observe(
+                    metrics[self.selection_metric],
+                    self.committed_examples,
+                    self.state.global_step,
+                ):
+                    self.control.should_training_stop = True
         return metrics
 
     def _save_selection(self):
@@ -598,6 +653,11 @@ class GateTrainer(Trainer):
                     "answer_tokens": self.prior_answer_tokens + self.answer_tokens,
                     "seen_ids": sorted(self.prior_seen_ids | set(self.data_trace)),
                 },
+                **(
+                    {"supervised_control": self.score_progress.state}
+                    if self.score_progress is not None
+                    else {}
+                ),
             },
         )
 
@@ -617,6 +677,12 @@ class GateTrainer(Trainer):
         if not self._compatible_identity(json.loads((path / "run.json").read_text())):
             raise ValueError("Resume settings, objective, data, metadata or software mismatch")
         saved = json.loads((path / "runner.json").read_text())
+        if self.score_progress is not None:
+            if "supervised_control" not in saved:
+                raise ValueError("Missing supervised stopping state")
+            if saved["supervised_control"]["stop_reason"]:
+                raise ValueError("Checkpoint already reached validation-score stopping criterion")
+            self.score_progress.state = saved["supervised_control"]
         selected = None
         if saved["selection"] is not None:
             if not (path / "selected_gates.pt").is_file():

@@ -1,0 +1,42 @@
+{
+  "host": "bumbershoot2",
+  "date": "2026-10-28",
+  "environment": "/millcreek/home/sunil/.codex/worktrees/91bb/nyu/science-dl/final-project/.venv",
+  "environment_synchronized": false,
+  "CUDA_VISIBLE_DEVICES": "",
+  "full_suite": {
+    "command": "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES='' UV_PROJECT_ENVIRONMENT=/millcreek/home/sunil/.codex/worktrees/91bb/nyu/science-dl/final-project/.venv uv run --no-sync --locked --with pyarrow==19.0.1 pytest -q",
+    "passed": 385,
+    "subtests_passed": 11,
+    "seconds": 68.91
+  },
+  "final_stop_checkpoint_regression": {
+    "command": "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES='' UV_CACHE_DIR=/tmp/ticket021-uv-cache UV_PROJECT_ENVIRONMENT=/millcreek/home/sunil/.codex/worktrees/91bb/nyu/science-dl/final-project/.venv uv run --no-sync --locked pytest -q tests/test_supervised_training.py",
+    "passed": 7,
+    "seconds": 49.30,
+    "purpose": "Verify non-cadence stop checkpoints after reducing routine checkpoint frequency."
+  },
+  "published_adapter_envelope_fixture": {
+    "node": "tests/test_supervised_training.py::test_pointwise_selection_ce_stays_separate_from_qa_answer_loss",
+    "passed": 1,
+    "seconds": 17.42,
+    "purpose": "Verify 022's envelope shape, preserve its string metric identity outside numeric logging, and keep pointwise CE separate from QA-answer CE."
+  },
+  "null_score_partial_epoch_fixture": {
+    "node": "tests/test_supervised_training.py::test_no_score_gain_can_stop_before_a_full_epoch",
+    "passed": 1,
+    "seconds": 18.71,
+    "purpose": "A flat primary score stops after 15 of 17 rows despite improving CE; exact exposure, final selection and a non-cadence checkpoint remain valid."
+  },
+  "initial_environment_failure": {
+    "passed": 382,
+    "subtests_passed": 11,
+    "failed": [
+      "tests/test_fineweb_lm.py::test_four_shard_acquisition_exact_selection_split_provenance_and_reuse",
+      "tests/test_suite_candidates.py::test_prepare_cli_acquisition_and_provenance"
+    ],
+    "error": "ModuleNotFoundError: No module named 'pyarrow'",
+    "resolution": "Both tests passed with the pinned optional recovery-data dependency in an isolated uv --with overlay; the full suite then passed.",
+    "scientific_verification_failure": false
+  }
+}

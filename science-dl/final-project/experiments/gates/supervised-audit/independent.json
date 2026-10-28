@@ -1,0 +1,226 @@
+{
+  "formulation": "independent",
+  "data": {
+    "manifest_sha256": "07ea67ce53c56acd76101494c389b622a55bc0742b28a459e13f9e33cf5cdb65",
+    "dataset_sha256": "d017056125178a13728594e66a801357a8db9ed7973a7425554bb4271de9fc6f",
+    "ordered_example_ids_sha256": "4d520736b8a0a08ed823a7b7f3923740a02719fd9743a0241ef0c3c1b7c19833",
+    "examples": 10518,
+    "facts": 3506,
+    "partition": "fitting",
+    "answer_tokens": 10662,
+    "validation_examples": 2631
+  },
+  "config": {
+    "initialization_seed": 11,
+    "training_seed": 13,
+    "shuffle_seed": 17,
+    "learning_rate": 0.3,
+    "scheduler": "cosine",
+    "microbatch_size": 16,
+    "accumulation_steps": 8,
+    "max_steps": 166,
+    "optimizer": "adam",
+    "warmup_steps": 0,
+    "max_grad_norm": 0.0,
+    "adam_beta1": 0.9,
+    "adam_beta2": 0.999,
+    "adam_epsilon": 1e-08,
+    "save_steps": 21,
+    "validation_steps": 21,
+    "logging_steps": 1,
+    "save_total_limit": 2
+  },
+  "policy": {
+    "evaluation_epochs": 0.25,
+    "grace_epochs": 0.5,
+    "patience_epochs": 0.75,
+    "budget_epochs": 2,
+    "score_min_delta": 0.001
+  },
+  "resolved": {
+    "updates_per_epoch": 83,
+    "validation_steps": 21,
+    "max_steps": 166,
+    "grace_examples": 5259,
+    "patience_examples": 7889
+  },
+  "trainable_parameters": 86016,
+  "profiles": [
+    {
+      "microbatch": 8,
+      "effective_batch": 128,
+      "steady_update_seconds": [
+        1.9986989004537463,
+        2.0852607619017363,
+        2.1595250321552157,
+        2.204194249585271,
+        2.220666700042784,
+        2.2371110366657376
+      ],
+      "peak_allocated_bytes": 5841311744,
+      "peak_reserved_bytes": 7000293376,
+      "examples": 1024,
+      "answer_tokens": 1046,
+      "median_update_seconds": 2.1818596408702433,
+      "optimizer_utilization_samples": 43,
+      "mean_optimizer_utilization_percent": 31.325581395348838,
+      "examples_per_second": 58.66555190000521
+    },
+    {
+      "microbatch": 16,
+      "effective_batch": 128,
+      "steady_update_seconds": [
+        1.1915319375693798,
+        1.1912788841873407,
+        1.180834419094026,
+        1.2295503225177526,
+        1.1746735209599137,
+        1.2606416437774897
+      ],
+      "peak_allocated_bytes": 7795622912,
+      "peak_reserved_bytes": 10143924224,
+      "examples": 1024,
+      "answer_tokens": 1046,
+      "median_update_seconds": 1.1914054108783603,
+      "optimizer_utilization_samples": 24,
+      "mean_optimizer_utilization_percent": 59.583333333333336,
+      "examples_per_second": 107.43614124232688
+    }
+  ],
+  "profile_objective": {
+    "same_examples": true,
+    "same_valid_targets": true,
+    "max_window_CE_difference": 1.936692457960021e-06,
+    "max_gate_logit_difference": 0.013653755187988281,
+    "max_final_gate_summary_difference": 1.7881393432617188e-07
+  },
+  "selection": {
+    "step": 147,
+    "primary_accuracy": 0.5362979855568225,
+    "token_mean_answer_loss": 2.355236252887756
+  },
+  "control": {
+    "anchor_score": 0.5359179019384265,
+    "anchor_examples": 16022,
+    "last_step": 166,
+    "stop_reason": null
+  },
+  "stop_reason": "epoch_budget",
+  "steps": 166,
+  "examples_seen": 21036,
+  "answer_tokens_seen": 21324,
+  "input_tokens_seen": 356014,
+  "unique_examples_seen": 10518,
+  "pilot_peak_allocated_bytes": 15248930304,
+  "pilot_peak_reserved_bytes": 17462984704,
+  "checks": {
+    "frozen_profile": true,
+    "frozen_training": true,
+    "frozen_resume": true,
+    "source_restored": true,
+    "gate_only_optimizer": true,
+    "selected_reload": true,
+    "resume_update": true,
+    "resume_optimizer": true,
+    "resume_data_position": true,
+    "full_fitting_coverage": true
+  },
+  "initial_fitting_CE": 6.390702007290187,
+  "final_fitting_CE": 1.3489974279179344,
+  "selected_fitting_CE": 1.3532786405359214,
+  "selected_reload": {
+    "examples": 2631,
+    "accuracy": 0.5362979855568225,
+    "prompt_plus_completion_accuracy_diagnostic": 0.5416191562143672,
+    "answer_cross_entropy_token_mean": 2.355236252887756,
+    "answer_cross_entropy_example_mean": 2.357922171212549,
+    "multi_token_answers": 9,
+    "boundary_fallbacks": 0,
+    "generated_tokens": 26310,
+    "seconds": 76.07918156962842,
+    "answer_tokens": 2640,
+    "correct_count": 1411,
+    "coverage": 1.0,
+    "primary_accuracy": 0.5362979855568225,
+    "token_mean_answer_loss": 2.355236252887756
+  },
+  "reload_score_error": 0.0,
+  "reload_CE_error": 0.0,
+  "resume_gate_max_abs_error": 0.0,
+  "resume_optimizer_max_abs_error": 0.0,
+  "resume_optimizer_groups_match": true,
+  "resume_learning_rate_matches": true,
+  "resume_next_window_CE_error": 0.0,
+  "timings_seconds": {
+    "factor_hashes": 3.4779302505776286,
+    "load_model": 1.1147806104272604,
+    "source_hash": 15.745163357816637,
+    "install_factors": 21.13126075733453,
+    "frozen_hash": 36.253246081992984,
+    "fitting_tokenization": 1.343909409828484,
+    "full_fitting_batch_preparation": 0.11555684730410576,
+    "full_fitting_loss": 75.4529327834025,
+    "validation_total": 768.5019357046112,
+    "selected_checkpoint": 118.53425030224025,
+    "resumable_checkpoint": 232.4316803747788,
+    "selected_load": 13.656200592406094
+  },
+  "pilot_seconds": 1162.7172465529293,
+  "optimizer_seconds_measured": 192.99218514747918,
+  "driver_seconds_including_profile_and_verification": 1626.4757654182613,
+  "counterfact_four_epoch_estimate": {
+    "counterfact_only": true,
+    "four_epoch_ceiling_updates": 332,
+    "selection_evaluations_including_initial_final": 17,
+    "optimizer_seconds": 395.5465964116156,
+    "selection_validation_seconds": 1096.8757197223604,
+    "recommended_resumable_checkpoint_epochs": 1,
+    "resumable_checkpoint_seconds": 118.11697592586279,
+    "selected_write_seconds_measured": 118.53425030224025,
+    "full_fitting_loss_seconds_measured": 75.4529327834025,
+    "setup_and_verification_seconds_measured": 92.83804790768772,
+    "selected_reload_validation_seconds": 64.52210116013885,
+    "estimated_total_seconds": 1961.886624213308
+  },
+  "tracking": {
+    "id": "c34kc9iq",
+    "url": "https://forge.coreweave.com/wandb/sunildkumar-nyu/qwen-spectral-gates/runs/c34kc9iq",
+    "mode": "online"
+  },
+  "raw_report": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket021/independent-v1/report.json",
+    "sha256": "092577873727484deb6d4a7d6d8d51d836a364292babaf1cf159d5cb9ce5e4f3",
+    "parsed_sha256": "981897ae93a6f4b3309d83c39c45b42864896d327ec1ef173f11fc0ecfa4565a"
+  },
+  "source_sha256": {
+    "gate_training.py": "de8c44a50e06055eeaf988033ddf7e5189f3e29f439c5dc792093ca1851d7556",
+    "gate_data.py": "e3ab73419afed7e00fd93eebd9ec11d2e2d5ed173a99240b78bcbfa1ba6d2544",
+    "qwen_gates.py": "471fce1e1cd269d7f4e0e64242800570042dcd0b88256c3c6a5dd0fd942bf624",
+    "spectral_gating.py": "8c6a9803155c6d886fec8462b125d3d239125af5afece5a4e0799599f14a523f",
+    "gate_evaluation.py": "6bbf0d4c5e7096148719f09ec692a997007e579a739a2dbed1c3a308458b282d",
+    "qwen_recovery.py": "386978c25448b8f552b0f146d7665b39857d6a867b515bd8eb8b0702f36ef75d",
+    "task_learning.py": "0aea5c34bfa884bfc057bf921eb6dbd6fe9147264b4d182d4b1cc594bf017339",
+    "experiment_tracking.py": "0e1be8ce87e1f961ec61b8d9489cc4f1211c96f6701b7494a8009132829a3c71",
+    "validation_monitor.py": "353ec2e413736ae6e61af4a28f7ff5a80fb887e5e599ab40340eb9205fe442a3",
+    "experiments/gates/task-learning/full_fitting.py": "31e93b7d15df91330e84e8928c6f0b36d23dfd7389c7d764dd920895f7fe7aa6",
+    "experiments/gates/task-learning/fit_full_cutoff.py": "e49b35cb1023a2a8f4d009b48f678ffe8a6c8a764afdcbed61225769a3045b7e",
+    "experiments/gates/task-learning/scan_cutoff_full.py": "2e52dfba45e8d0a11e72aa96710622842c79cf2384c6b55c2a924d1b551194c3",
+    "experiments/gates/task-learning/combine_interventions.py": "2e623335579b845b7ee604527c3a733a61510f1806cdc228ecad57482e6c889b",
+    "experiments/gates/task-learning/prepare_all_mlp.py": "28865312f97a061dee488dbf32034d7e4ac430c9b09ad760382bfa567ea990c3",
+    "supervised_training.py": "3eae4e3acded776af38f8b6c1e3607f95313c318d996696ada371e75208b4c0d",
+    "audit_supervised.py": "afa19e00a0725ba28426eeb99a9e28a8f1e91fca48cf705b9f3498d87726ee8f"
+  },
+  "executed_source_directory": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket021/executed-source-v1",
+  "executed_source_bytes_verified": true,
+  "summary_source_sha256": "bd0393bc7afa788a6b577824486b9d8fa3cd32a023d7029611b039e3f46ae238",
+  "factor_sources_parsed_sha256": "4a899c666447c2de7c53a7c67510e69f70e54b10055daa0adc5b7bfe3ce54753",
+  "numerical_acceptance_sha256": "6d7b4f0004f4f5e93dd451a58b79bd2c17db341d1612d4331d8c2138fe466e16",
+  "utilization": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket021/independent-v1/utilization.jsonl",
+    "sha256": "bdcf2e2193643d04ff96a76dfd1364ebb100441f16b749de3e705157b6114983"
+  },
+  "artifact_index": {
+    "file": "independent-artifacts.jsonl",
+    "sha256": "1daa8bc9fd86a7b229282e1164394658fd4443328aad474fa91df6b3ebe7b38f"
+  }
+}

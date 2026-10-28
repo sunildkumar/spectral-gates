@@ -1,0 +1,33 @@
+{
+  "base_main": "5754afdd257d33e811ae5b54bbae7b5e78083b1b",
+  "merged_dependencies": {
+    "016": {
+      "merge": "14208fd0cd77a9620a02844b2aef91b7e9f22baf",
+      "artifact_index": "../task-learning/all-mlp/artifacts.json"
+    },
+    "017": {
+      "merge": "8b79af973bd32577715b2fa7a2b2e70464bca1d0",
+      "source_head": "25c0459217e9a8e3327e72c2c32b331212e401f9"
+    },
+    "018": {
+      "merge": "ce0b55da1a2c452986a2e23614eb3eab8d4ff66b",
+      "source_head": "e9a5c4df7ec02d3ffc7dd7da025106e1702afc89"
+    },
+    "019": {
+      "merge": "581cf68b622245ed6f9de9a0eb6ccee20135ab07",
+      "source_head": "8e32093f530d6c905d83f0530e8098a37fb171f4"
+    }
+  },
+  "separate_unmerged_work": {
+    "020": {
+      "published_head": "cd4dbfa637bf5cbcbf9bf46abd938930385785f7",
+      "incorporated": false,
+      "policy": "FineWeb remains LM-only; supervised selection is opt-in."
+    },
+    "022": {
+      "interface_inspected_at": "81b2d3b057bca35f9cabfded5e427c8f68a5657f",
+      "incorporated": false,
+      "contract": "TaskData.supervised/identity; evaluate_task envelope with primary_score, pointwise selection_ce and separate unchanged QA scorer metrics."
+    }
+  }
+}
