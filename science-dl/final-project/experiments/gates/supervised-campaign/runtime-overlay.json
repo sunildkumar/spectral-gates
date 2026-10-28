@@ -1,0 +1,24 @@
+{
+  "status": "worker launcher corrected; full queue not launched",
+  "bare_runtime_pyarrow_available": false,
+  "qualified_overlay": {
+    "pyarrow": "19.0.1",
+    "torch": "2.14.1+cu126",
+    "transformers": "5.20.2",
+    "interpreter_role": "uv isolated temporary overlay over existing general .venv",
+    "command": "uv run --no-sync --locked --with pyarrow==19.0.1 --project <frozen-source> python ...",
+    "shared_environment_synchronized": false
+  },
+  "change_scope": "worker subprocess command and explicit plan runtime metadata only; training/scoring/policy code unchanged",
+  "focused_tests": {
+    "passed": 14,
+    "seconds": 16.02,
+    "command": "uv run --no-sync --locked --with pyarrow==19.0.1 pytest -q tests/test_supervised_campaign.py tests/test_supervised_training.py"
+  },
+  "console": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/ticket023-overlay-focused.txt",
+    "sha256": "d75792e83655cf65abb716f3bc8f4b79609434b180e28e6d6608c7a1630567ac"
+  },
+  "source_sha256": "6a413f94d8438c81916f3cff1d3377ac7153b89d10f3c214ac8c73352baf578d",
+  "scientific_smoke": "smoke-3090.json"
+}

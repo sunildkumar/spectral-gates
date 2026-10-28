@@ -176,6 +176,11 @@ def make_plan(manifest, *, contract, factors, artifact_root, source_head, runtim
             )
         },
         "runtime": str(Path(runtime).resolve()),
+        "runtime_overlay": {
+            "packages": ["pyarrow==19.0.1"],
+            "execution": "uv run --no-sync --locked --with pyarrow==19.0.1 --project <snapshot>",
+            "shared_environment_synchronized": False,
+        },
         "artifact_root": str(Path(artifact_root).resolve()),
         "devices": DEVICES,
         "model": {"name": qg.MODEL, "revision": qg.REVISION},
@@ -1058,10 +1063,13 @@ def worker(plan_path, device_index, approval):
                     [
                         shutil.which("uv"),
                         "run",
-                        "--no-project",
                         "--no-sync",
-                        "--python",
-                        str(Path(plan["runtime"]) / "bin/python"),
+                        "--locked",
+                        "--with",
+                        "pyarrow==19.0.1",
+                        "--project",
+                        str(PROJECT),
+                        "python",
                         str(PROJECT / "supervised_campaign.py"),
                         "run",
                         "--plan",
