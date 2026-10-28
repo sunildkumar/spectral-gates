@@ -88,6 +88,11 @@ Reproduce from `science-dl/final-project` using the existing general environment
 and cache/numerical settings described in the
 [runner guide](../../FINEWEB_GATE_TRAINING.md):
 
+Use the recorded continuation source commit
+`e3816cb08e0d07bd945dd9062b72dbcc0a7e3575` for this historical resume.
+The current runner adds configurable initialization for a separate experiment;
+the continuation's byte-identity guard deliberately rejects that changed runner.
+
 ```sh
 CUDA_VISIBLE_DEVICES=0 uv run --no-sync \
   python complete_fineweb_first_pass.py \

@@ -1,9 +1,12 @@
 # Independent gates initialized at 0.5
 
-**Status: running on GPU 0; results and final verification pending.** Actual
-initialization, matching inputs/configuration and all-open reconstruction checks
-pass. The earlier 0.99 runs and their
-[gate analysis](gate-movement/README.md) remain separate.
+**Status: complete and verified; unmerged, awaiting review.** The 0.5 start
+selects step 956: LM CE **3.313455959**, frozen macro **40.812504431**.
+At the same exposure, the 0.99 start achieves **3.052758077 / 47.747731981**.
+The new gates remain continuous: mean **0.748807**, median **0.774725**,
+no values below 0.01 and only 57 below 0.1. GPU 0 is released and monitoring is
+stopped. See the [paired results and plots](initialization-comparison/README.md).
+The earlier 0.99 runs and their [gate analysis](gate-movement/README.md) remain separate.
 
 Does starting independent spectral gates at 0.5 lead to a different learned
 distribution than starting at 0.99, at matched first-pass token exposure?
@@ -43,8 +46,8 @@ immutable factor references, optimizer, scheduler, RNG, cursor, selection and
 diagnostic patience. The executed sources and configuration are preserved.
 
 The executed training source is commit
-`cd4dbfa637bf5cbcbf9bf46abd938930385785f7`; launch PID 2918199 owns Python
-PID 2918203. The saved initial checkpoint contains exactly 86,016 zero logits
+`cd4dbfa637bf5cbcbf9bf46abd938930385785f7`; launch PID 2918199 owned Python
+PID 2918203, which has exited. The saved initial checkpoint contains exactly 86,016 zero logits
 and normalized gates exactly 0.5. Configuration, prepared-data identity,
 original-factor references and frozen tensors match the original 0.99 run.
 The eight focused runner/continuation CPU checks pass, including exact resumed
@@ -58,6 +61,13 @@ read back from the remote API and match local records exactly. Local offline
 backup `gs457821` remains separate. The initially high CE is measured, not a
 reason to stop or change settings.
 
+The finished online run also reproduces all 956 training loss points and the
+final/selected LM and macro metrics exactly. All162 raw evaluation artifacts,
+all 956 target windows, the final 13-chunk / 4,751-target denominator, Adam clocks,
+cosine learning rates, frozen tensors and selected reload identities pass their
+audits. The original 0.99 evidence is unchanged. The process takes 189.46 minutes
+(3.1577 allocated GPU-hours), including setup and evaluation.
+
 Launch and startup checks live beside the run in
 `independent-init05-first-pass-launch-v1.json` and
 `independent-init05-first-pass-start-verified-v1.json`. Inside the run,
@@ -66,6 +76,10 @@ Launch and startup checks live beside the run in
 hash, live delivery state and remote verification. The training report
 truthfully retains its original offline mode; these separate records describe
 the subsequently enabled online delivery.
+The final API check is in `online-tracking-final-verified-v1.json`; GPU release
+and disabled recurrence are recorded beside the run in
+`independent-init05-first-pass-closure-v1.json`. The reporting source is commit
+`6086e783bd1fd6635835c83e8bbed28662f64b7f`; the report binds its executed copy.
 
 Reproduce with the existing general runtime, pinned cache and deterministic
 environment described in the [runner guide](../../FINEWEB_GATE_TRAINING.md):

@@ -129,6 +129,11 @@ LM-selected macro gains of 0.7012 / 0.2401 points for independent / cutoff gates
 alongside improved LM CE, per-task regressions, verification and limitations.
 The [independent continuation](experiments/fineweb-next-token/CONTINUATION.md)
 completes the existing first pass at step 956: CE 3.052758077 and macro 47.747731981.
+The [matched initialization comparison](experiments/fineweb-next-token/initialization-comparison/README.md)
+starts fresh at 0.5 and ends at the same 956 updates: CE 3.313455959 and macro 40.812504431.
+Its gates remain continuous, with mean 0.748807 and none below 0.01; both metrics
+are worse than the 0.99 start. Exact records, paired curves and coefficient maps
+are included; all audits pass and GPU 0 is released.
 
 [Qwen controlled recovery](QWEN_RECOVERY.md) documents the fixed FineWeb sample,
 saved-basis teachers, bounded target caches and layer/logit matching protocol.

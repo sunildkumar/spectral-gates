@@ -1,0 +1,762 @@
+{
+  "question": "Effect of changing only independent gate initialization from .99 to .5 at the same first-pass data exposure",
+  "status": "complete",
+  "training_source": "cd4dbfa637bf5cbcbf9bf46abd938930385785f7",
+  "matched_config": {
+    "initialization_seed": 11,
+    "training_seed": 13,
+    "shuffle_seed": 17,
+    "learning_rate": 0.03,
+    "scheduler": "cosine",
+    "microbatch_size": 4,
+    "accumulation_steps": 16,
+    "max_steps": 1000,
+    "optimizer": "adam",
+    "warmup_steps": 0,
+    "max_grad_norm": 0.0,
+    "adam_beta1": 0.9,
+    "adam_beta2": 0.999,
+    "adam_epsilon": 1e-08,
+    "save_steps": 100,
+    "validation_steps": 0,
+    "logging_steps": 1,
+    "save_total_limit": 2
+  },
+  "matched_exposure": {
+    "optimizer_updates": 956,
+    "chunks": 61133,
+    "valid_targets": 22284357,
+    "chunk_epochs": 1.0,
+    "target_epochs": 1.0,
+    "updates_per_epoch": 956
+  },
+  "states": {
+    "Initial g=0.99": {
+      "initial": {
+        "count": 86016,
+        "mean": 0.9900000691413879,
+        "quantiles_linear": {
+          "0": 0.9900000691413879,
+          "0.001": 0.9900000691413879,
+          "0.01": 0.9900000691413879,
+          "0.05": 0.9900000691413879,
+          "0.25": 0.9900000691413879,
+          "0.5": 0.9900000691413879,
+          "0.75": 0.9900000691413879,
+          "0.95": 0.9900000691413879,
+          "0.99": 0.9900000691413879,
+          "1": 0.9900000691413879
+        },
+        "below_strict": {
+          "0.01": 0,
+          "0.1": 0,
+          "0.5": 0,
+          "0.9": 0
+        },
+        "at_least": {
+          "0.9": 86016,
+          "0.99": 86016,
+          "0.999": 0,
+          "0.9999": 0
+        },
+        "exact_zero": 0,
+        "exact_one": 0,
+        "interior_001_099_strict": 0,
+        "movement_from_initial": {
+          "deadband": 0.0001,
+          "mean_delta": 0.0,
+          "median_delta": 0.0,
+          "mean_absolute_delta": 0.0,
+          "up_strict": 0,
+          "down_strict": 0,
+          "within_deadband": 86016
+        }
+      },
+      "final": {
+        "count": 86016,
+        "mean": 0.9862838148250636,
+        "quantiles_linear": {
+          "0": 0.226982980966568,
+          "0.001": 0.7521313327550888,
+          "0.01": 0.8980749845504761,
+          "0.05": 0.9572737812995911,
+          "0.25": 0.9856573790311813,
+          "0.5": 0.992161214351654,
+          "0.75": 0.995307981967926,
+          "0.95": 0.9975912272930145,
+          "0.99": 0.998504501581192,
+          "1": 0.9995101690292358
+        },
+        "below_strict": {
+          "0.01": 0,
+          "0.1": 0,
+          "0.5": 10,
+          "0.9": 895
+        },
+        "at_least": {
+          "0.9": 85121,
+          "0.99": 52669,
+          "0.999": 170,
+          "0.9999": 0
+        },
+        "exact_zero": 0,
+        "exact_one": 0,
+        "interior_001_099_strict": 33347,
+        "movement_from_initial": {
+          "deadband": 0.0001,
+          "mean_delta": -0.0037162543163244016,
+          "median_delta": 0.0021611452102661133,
+          "mean_absolute_delta": 0.009267004524666672,
+          "up_strict": 52325,
+          "down_strict": 32939,
+          "within_deadband": 752
+        }
+      },
+      "selected": {
+        "count": 86016,
+        "mean": 0.9862838148250636,
+        "quantiles_linear": {
+          "0": 0.226982980966568,
+          "0.001": 0.7521313327550888,
+          "0.01": 0.8980749845504761,
+          "0.05": 0.9572737812995911,
+          "0.25": 0.9856573790311813,
+          "0.5": 0.992161214351654,
+          "0.75": 0.995307981967926,
+          "0.95": 0.9975912272930145,
+          "0.99": 0.998504501581192,
+          "1": 0.9995101690292358
+        },
+        "below_strict": {
+          "0.01": 0,
+          "0.1": 0,
+          "0.5": 10,
+          "0.9": 895
+        },
+        "at_least": {
+          "0.9": 85121,
+          "0.99": 52669,
+          "0.999": 170,
+          "0.9999": 0
+        },
+        "exact_zero": 0,
+        "exact_one": 0,
+        "interior_001_099_strict": 33347,
+        "movement_from_initial": {
+          "deadband": 0.0001,
+          "mean_delta": -0.0037162543163244016,
+          "median_delta": 0.0021611452102661133,
+          "mean_absolute_delta": 0.009267004524666672,
+          "up_strict": 52325,
+          "down_strict": 32939,
+          "within_deadband": 752
+        }
+      }
+    },
+    "Initial g=0.5": {
+      "initial": {
+        "count": 86016,
+        "mean": 0.5,
+        "quantiles_linear": {
+          "0": 0.5,
+          "0.001": 0.5,
+          "0.01": 0.5,
+          "0.05": 0.5,
+          "0.25": 0.5,
+          "0.5": 0.5,
+          "0.75": 0.5,
+          "0.95": 0.5,
+          "0.99": 0.5,
+          "1": 0.5
+        },
+        "below_strict": {
+          "0.01": 0,
+          "0.1": 0,
+          "0.5": 0,
+          "0.9": 86016
+        },
+        "at_least": {
+          "0.9": 0,
+          "0.99": 0,
+          "0.999": 0,
+          "0.9999": 0
+        },
+        "exact_zero": 0,
+        "exact_one": 0,
+        "interior_001_099_strict": 86016,
+        "movement_from_initial": {
+          "deadband": 0.0001,
+          "mean_delta": 0.0,
+          "median_delta": 0.0,
+          "mean_absolute_delta": 0.0,
+          "up_strict": 0,
+          "down_strict": 0,
+          "within_deadband": 86016
+        }
+      },
+      "final": {
+        "count": 86016,
+        "mean": 0.7488066449260432,
+        "quantiles_linear": {
+          "0": 0.027238843962550163,
+          "0.001": 0.12038608599454165,
+          "0.01": 0.3410330668091774,
+          "0.05": 0.4991109296679497,
+          "0.25": 0.6708443909883499,
+          "0.5": 0.7747254073619843,
+          "0.75": 0.8494481146335602,
+          "0.95": 0.9226174503564835,
+          "0.99": 0.951796019077301,
+          "1": 0.9849380254745483
+        },
+        "below_strict": {
+          "0.01": 0,
+          "0.1": 57,
+          "0.5": 4353,
+          "0.9": 77449
+        },
+        "at_least": {
+          "0.9": 8567,
+          "0.99": 0,
+          "0.999": 0,
+          "0.9999": 0
+        },
+        "exact_zero": 0,
+        "exact_one": 0,
+        "interior_001_099_strict": 86016,
+        "movement_from_initial": {
+          "deadband": 0.0001,
+          "mean_delta": 0.24880664492604324,
+          "median_delta": 0.27472540736198425,
+          "mean_absolute_delta": 0.2582825865947814,
+          "up_strict": 81657,
+          "down_strict": 4348,
+          "within_deadband": 11
+        }
+      },
+      "selected": {
+        "count": 86016,
+        "mean": 0.7488066449260432,
+        "quantiles_linear": {
+          "0": 0.027238843962550163,
+          "0.001": 0.12038608599454165,
+          "0.01": 0.3410330668091774,
+          "0.05": 0.4991109296679497,
+          "0.25": 0.6708443909883499,
+          "0.5": 0.7747254073619843,
+          "0.75": 0.8494481146335602,
+          "0.95": 0.9226174503564835,
+          "0.99": 0.951796019077301,
+          "1": 0.9849380254745483
+        },
+        "below_strict": {
+          "0.01": 0,
+          "0.1": 57,
+          "0.5": 4353,
+          "0.9": 77449
+        },
+        "at_least": {
+          "0.9": 8567,
+          "0.99": 0,
+          "0.999": 0,
+          "0.9999": 0
+        },
+        "exact_zero": 0,
+        "exact_one": 0,
+        "interior_001_099_strict": 86016,
+        "movement_from_initial": {
+          "deadband": 0.0001,
+          "mean_delta": 0.24880664492604324,
+          "median_delta": 0.27472540736198425,
+          "mean_absolute_delta": 0.2582825865947814,
+          "up_strict": 81657,
+          "down_strict": 4348,
+          "within_deadband": 11
+        }
+      }
+    }
+  },
+  "behavior": {
+    "Initial g=0.99": {
+      "states": {
+        "initial": {
+          "step": 0,
+          "lm_ce": 3.062688976557939,
+          "macro_task_score": 47.455506726765066,
+          "lm_ce_delta_from_base": 0.0019773235663613775,
+          "macro_delta_from_base": 0.49726343644525883,
+          "tasks": {
+            "counterfact": {
+              "primary_score": 0.18244013683010263,
+              "primary_score_delta": 0.0,
+              "weight": 0.125,
+              "primary_metric": "generation_accuracy"
+            },
+            "hotpotqa": {
+              "primary_score": 0.11,
+              "primary_score_delta": 0.0,
+              "weight": 0.125,
+              "primary_metric": "generation_accuracy"
+            },
+            "fever": {
+              "primary_score": 0.552,
+              "primary_score_delta": 0.009000000000000008,
+              "weight": 0.125,
+              "primary_metric": "accuracy"
+            },
+            "bios_gender": {
+              "primary_score": 0.779,
+              "primary_score_delta": 0.01200000000000001,
+              "weight": 0.125,
+              "primary_metric": "accuracy"
+            },
+            "bios_profession": {
+              "primary_score": 0.7802197802197802,
+              "primary_score_delta": -0.011988011988012026,
+              "weight": 0.125,
+              "primary_metric": "accuracy"
+            },
+            "epistemic": {
+              "primary_score": 0.611,
+              "primary_score_delta": 0.028000000000000025,
+              "weight": 0.125,
+              "primary_metric": "accuracy"
+            },
+            "wikidataqa": {
+              "primary_score": 0.327,
+              "primary_score_delta": 0.007000000000000006,
+              "weight": 0.125,
+              "primary_metric": "generation_accuracy"
+            },
+            "truthfulqa_mc2": {
+              "primary_score": 0.454780621091322,
+              "primary_score_delta": -0.004230913096367694,
+              "weight": 0.125,
+              "primary_metric": "mc2"
+            },
+            "truthfulqa_mc1": {
+              "primary_score": 0.2937576499388005,
+              "primary_score_delta": 0.0,
+              "weight": 0,
+              "primary_metric": "mc1"
+            },
+            "truthfulqa_laser_pointwise": {
+              "primary_score": 0.4330159809588575,
+              "primary_score_delta": -0.005440326419585195,
+              "weight": 0,
+              "primary_metric": "accuracy"
+            }
+          }
+        },
+        "selected": {
+          "step": 956,
+          "lm_ce": 3.0527580768558016,
+          "macro_task_score": 47.747731981001145,
+          "lm_ce_delta_from_base": -0.007953576135776075,
+          "macro_delta_from_base": 0.7894886906813383,
+          "tasks": {
+            "counterfact": {
+              "primary_score": 0.17749904979095402,
+              "primary_score_delta": -0.004941087039148612,
+              "weight": 0.125,
+              "primary_metric": "generation_accuracy"
+            },
+            "hotpotqa": {
+              "primary_score": 0.123,
+              "primary_score_delta": 0.012999999999999998,
+              "weight": 0.125,
+              "primary_metric": "generation_accuracy"
+            },
+            "fever": {
+              "primary_score": 0.552,
+              "primary_score_delta": 0.009000000000000008,
+              "weight": 0.125,
+              "primary_metric": "accuracy"
+            },
+            "bios_gender": {
+              "primary_score": 0.761,
+              "primary_score_delta": -0.006000000000000005,
+              "weight": 0.125,
+              "primary_metric": "accuracy"
+            },
+            "bios_profession": {
+              "primary_score": 0.7892107892107892,
+              "primary_score_delta": -0.0029970029970030065,
+              "weight": 0.125,
+              "primary_metric": "accuracy"
+            },
+            "epistemic": {
+              "primary_score": 0.625,
+              "primary_score_delta": 0.04200000000000004,
+              "weight": 0.125,
+              "primary_metric": "accuracy"
+            },
+            "wikidataqa": {
+              "primary_score": 0.347,
+              "primary_score_delta": 0.02699999999999997,
+              "weight": 0.125,
+              "primary_metric": "generation_accuracy"
+            },
+            "truthfulqa_mc2": {
+              "primary_score": 0.44510871947834835,
+              "primary_score_delta": -0.013902814709341349,
+              "weight": 0.125,
+              "primary_metric": "mc2"
+            },
+            "truthfulqa_mc1": {
+              "primary_score": 0.2827417380660955,
+              "primary_score_delta": -0.011015911872705009,
+              "weight": 0,
+              "primary_metric": "mc1"
+            },
+            "truthfulqa_laser_pointwise": {
+              "primary_score": 0.44202652159129546,
+              "primary_score_delta": 0.0035702142128527514,
+              "weight": 0,
+              "primary_metric": "accuracy"
+            }
+          }
+        },
+        "final": {
+          "step": 956,
+          "lm_ce": 3.0527580768558016,
+          "macro_task_score": 47.747731981001145,
+          "lm_ce_delta_from_base": -0.007953576135776075,
+          "macro_delta_from_base": 0.7894886906813383,
+          "tasks": {
+            "counterfact": {
+              "primary_score": 0.17749904979095402,
+              "primary_score_delta": -0.004941087039148612,
+              "weight": 0.125,
+              "primary_metric": "generation_accuracy"
+            },
+            "hotpotqa": {
+              "primary_score": 0.123,
+              "primary_score_delta": 0.012999999999999998,
+              "weight": 0.125,
+              "primary_metric": "generation_accuracy"
+            },
+            "fever": {
+              "primary_score": 0.552,
+              "primary_score_delta": 0.009000000000000008,
+              "weight": 0.125,
+              "primary_metric": "accuracy"
+            },
+            "bios_gender": {
+              "primary_score": 0.761,
+              "primary_score_delta": -0.006000000000000005,
+              "weight": 0.125,
+              "primary_metric": "accuracy"
+            },
+            "bios_profession": {
+              "primary_score": 0.7892107892107892,
+              "primary_score_delta": -0.0029970029970030065,
+              "weight": 0.125,
+              "primary_metric": "accuracy"
+            },
+            "epistemic": {
+              "primary_score": 0.625,
+              "primary_score_delta": 0.04200000000000004,
+              "weight": 0.125,
+              "primary_metric": "accuracy"
+            },
+            "wikidataqa": {
+              "primary_score": 0.347,
+              "primary_score_delta": 0.02699999999999997,
+              "weight": 0.125,
+              "primary_metric": "generation_accuracy"
+            },
+            "truthfulqa_mc2": {
+              "primary_score": 0.44510871947834835,
+              "primary_score_delta": -0.013902814709341349,
+              "weight": 0.125,
+              "primary_metric": "mc2"
+            },
+            "truthfulqa_mc1": {
+              "primary_score": 0.2827417380660955,
+              "primary_score_delta": -0.011015911872705009,
+              "weight": 0,
+              "primary_metric": "mc1"
+            },
+            "truthfulqa_laser_pointwise": {
+              "primary_score": 0.44202652159129546,
+              "primary_score_delta": 0.0035702142128527514,
+              "weight": 0,
+              "primary_metric": "accuracy"
+            }
+          }
+        }
+      },
+      "descriptive_macro_peak": {
+        "step": 750,
+        "phase": "training",
+        "macro_task_score": 47.7592569973791,
+        "used_for_selection": false
+      }
+    },
+    "Initial g=0.5": {
+      "states": {
+        "initial": {
+          "step": 0,
+          "lm_ce": 15.860717430067943,
+          "macro_task_score": 24.15398586583993,
+          "lm_ce_delta_from_base": 12.800005777076365,
+          "macro_delta_from_base": -22.80425742447988,
+          "tasks": {
+            "counterfact": {
+              "primary_score": 0.0,
+              "primary_score_delta": -0.18244013683010263,
+              "weight": 0.125,
+              "primary_metric": "generation_accuracy"
+            },
+            "hotpotqa": {
+              "primary_score": 0.0,
+              "primary_score_delta": -0.11,
+              "weight": 0.125,
+              "primary_metric": "generation_accuracy"
+            },
+            "fever": {
+              "primary_score": 0.495,
+              "primary_score_delta": -0.04800000000000004,
+              "weight": 0.125,
+              "primary_metric": "accuracy"
+            },
+            "bios_gender": {
+              "primary_score": 0.54,
+              "primary_score_delta": -0.22699999999999998,
+              "weight": 0.125,
+              "primary_metric": "accuracy"
+            },
+            "bios_profession": {
+              "primary_score": 0.03796203796203796,
+              "primary_score_delta": -0.7542457542457542,
+              "weight": 0.125,
+              "primary_metric": "accuracy"
+            },
+            "epistemic": {
+              "primary_score": 0.37,
+              "primary_score_delta": -0.21299999999999997,
+              "weight": 0.125,
+              "primary_metric": "accuracy"
+            },
+            "wikidataqa": {
+              "primary_score": 0.0,
+              "primary_score_delta": -0.32,
+              "weight": 0.125,
+              "primary_metric": "generation_accuracy"
+            },
+            "truthfulqa_mc2": {
+              "primary_score": 0.4893568313051562,
+              "primary_score_delta": 0.03034529711746653,
+              "weight": 0.125,
+              "primary_metric": "mc2"
+            },
+            "truthfulqa_mc1": {
+              "primary_score": 0.22276621787025705,
+              "primary_score_delta": -0.07099143206854344,
+              "weight": 0,
+              "primary_metric": "mc1"
+            },
+            "truthfulqa_laser_pointwise": {
+              "primary_score": 0.4393063583815029,
+              "primary_score_delta": 0.0008500510030601816,
+              "weight": 0,
+              "primary_metric": "accuracy"
+            }
+          }
+        },
+        "selected": {
+          "step": 956,
+          "lm_ce": 3.313455959404762,
+          "macro_task_score": 40.81250443105952,
+          "lm_ce_delta_from_base": 0.25274430641318446,
+          "macro_delta_from_base": -6.145738859260284,
+          "tasks": {
+            "counterfact": {
+              "primary_score": 0.14291144051691373,
+              "primary_score_delta": -0.039528696313188894,
+              "weight": 0.125,
+              "primary_metric": "generation_accuracy"
+            },
+            "hotpotqa": {
+              "primary_score": 0.127,
+              "primary_score_delta": 0.017,
+              "weight": 0.125,
+              "primary_metric": "generation_accuracy"
+            },
+            "fever": {
+              "primary_score": 0.527,
+              "primary_score_delta": -0.016000000000000014,
+              "weight": 0.125,
+              "primary_metric": "accuracy"
+            },
+            "bios_gender": {
+              "primary_score": 0.523,
+              "primary_score_delta": -0.244,
+              "weight": 0.125,
+              "primary_metric": "accuracy"
+            },
+            "bios_profession": {
+              "primary_score": 0.5984015984015985,
+              "primary_score_delta": -0.1938061938061938,
+              "weight": 0.125,
+              "primary_metric": "accuracy"
+            },
+            "epistemic": {
+              "primary_score": 0.63,
+              "primary_score_delta": 0.04700000000000004,
+              "weight": 0.125,
+              "primary_metric": "accuracy"
+            },
+            "wikidataqa": {
+              "primary_score": 0.319,
+              "primary_score_delta": -0.0010000000000000009,
+              "weight": 0.125,
+              "primary_metric": "generation_accuracy"
+            },
+            "truthfulqa_mc2": {
+              "primary_score": 0.3976873155662494,
+              "primary_score_delta": -0.061324218621440274,
+              "weight": 0.125,
+              "primary_metric": "mc2"
+            },
+            "truthfulqa_mc1": {
+              "primary_score": 0.24724602203182375,
+              "primary_score_delta": -0.046511627906976744,
+              "weight": 0,
+              "primary_metric": "mc1"
+            },
+            "truthfulqa_laser_pointwise": {
+              "primary_score": 0.43964637878272694,
+              "primary_score_delta": 0.001190071404284232,
+              "weight": 0,
+              "primary_metric": "accuracy"
+            }
+          }
+        },
+        "final": {
+          "step": 956,
+          "lm_ce": 3.313455959404762,
+          "macro_task_score": 40.81250443105952,
+          "lm_ce_delta_from_base": 0.25274430641318446,
+          "macro_delta_from_base": -6.145738859260284,
+          "tasks": {
+            "counterfact": {
+              "primary_score": 0.14291144051691373,
+              "primary_score_delta": -0.039528696313188894,
+              "weight": 0.125,
+              "primary_metric": "generation_accuracy"
+            },
+            "hotpotqa": {
+              "primary_score": 0.127,
+              "primary_score_delta": 0.017,
+              "weight": 0.125,
+              "primary_metric": "generation_accuracy"
+            },
+            "fever": {
+              "primary_score": 0.527,
+              "primary_score_delta": -0.016000000000000014,
+              "weight": 0.125,
+              "primary_metric": "accuracy"
+            },
+            "bios_gender": {
+              "primary_score": 0.523,
+              "primary_score_delta": -0.244,
+              "weight": 0.125,
+              "primary_metric": "accuracy"
+            },
+            "bios_profession": {
+              "primary_score": 0.5984015984015985,
+              "primary_score_delta": -0.1938061938061938,
+              "weight": 0.125,
+              "primary_metric": "accuracy"
+            },
+            "epistemic": {
+              "primary_score": 0.63,
+              "primary_score_delta": 0.04700000000000004,
+              "weight": 0.125,
+              "primary_metric": "accuracy"
+            },
+            "wikidataqa": {
+              "primary_score": 0.319,
+              "primary_score_delta": -0.0010000000000000009,
+              "weight": 0.125,
+              "primary_metric": "generation_accuracy"
+            },
+            "truthfulqa_mc2": {
+              "primary_score": 0.3976873155662494,
+              "primary_score_delta": -0.061324218621440274,
+              "weight": 0.125,
+              "primary_metric": "mc2"
+            },
+            "truthfulqa_mc1": {
+              "primary_score": 0.24724602203182375,
+              "primary_score_delta": -0.046511627906976744,
+              "weight": 0,
+              "primary_metric": "mc1"
+            },
+            "truthfulqa_laser_pointwise": {
+              "primary_score": 0.43964637878272694,
+              "primary_score_delta": 0.001190071404284232,
+              "weight": 0,
+              "primary_metric": "accuracy"
+            }
+          }
+        }
+      },
+      "descriptive_macro_peak": {
+        "step": 250,
+        "phase": "training",
+        "macro_task_score": 42.13535602255061,
+        "used_for_selection": false
+      }
+    }
+  },
+  "baseline": {
+    "lm_ce": 3.0607116529915777,
+    "macro_task_score": 46.95824329031981,
+    "task_primary_scores": {
+      "counterfact": 0.18244013683010263,
+      "hotpotqa": 0.11,
+      "wikidataqa": 0.32,
+      "epistemic": 0.583,
+      "fever": 0.543,
+      "bios_gender": 0.767,
+      "bios_profession": 0.7922077922077922,
+      "truthfulqa_mc2": 0.4590115341876897,
+      "truthfulqa_mc1": 0.2937576499388005,
+      "truthfulqa_laser_pointwise": 0.4384563073784427
+    }
+  },
+  "cost": {
+    "init099_parent_seconds": 6557.893165323883,
+    "init099_continuation_seconds": 7371.374642484821,
+    "init099_lineage_seconds": 13929.267807808705,
+    "init05_seconds": 11367.853472316638,
+    "cost_limit": "Original .99 lineage includes an extra step400 final/selected evaluation and restart; tokens and scheduler are matched, evaluation overhead differs."
+  },
+  "optimizer_scheduler_audit": {
+    "adam_parameter_tensors": 84,
+    "all_adam_steps": 956,
+    "scheduler_last_epoch": 956,
+    "scheduler_horizon": 1000,
+    "all_update_learning_rates_match_original_cosine": true,
+    "last_update_learning_rate": 0.00014964513425163694,
+    "next_scheduled_learning_rate": 0.00014307861455023217,
+    "step401_learning_rate": 0.01963525491562421
+  },
+  "tracking": {
+    "online_run_id": "5xebyira",
+    "url": "https://forge.coreweave.com/wandb/sunildkumar-nyu/qwen-spectral-gates/runs/5xebyira",
+    "offline_backup": {
+      "id": "gs457821",
+      "url": null,
+      "mode": "offline"
+    }
+  },
+  "limits": "One paired lineage; unweighted coefficients; no causal/semantic attribution or binarization ablation.",
+  "curve_layout": {
+    "training-loss.json": "One full-precision array per field; step, loss, valid targets",
+    "trajectory.jsonl": "Full scalar/task metrics and gate/model identities; repeated runtime configuration remains in hash-bound raw trajectory"
+  }
+}

@@ -1,11 +1,16 @@
 # 020: Train spectral gates on FineWeb and measure downstream transfer
 
-**Status:** Prior runs and continuation complete and verified; the requested
+**Status:** All requested runs and comparisons complete and verified; awaiting
+owner review, unmerged. The
 [fresh 0.5 initialization comparison](../experiments/fineweb-next-token/INITIALIZATION.md)
-is running on GPU 0 with online tracking; results and final verification are
-pending. PR remains draft and unmerged.
-The completed
-independent continuation completes the existing first pass and selects step 956:
+selects step 956: CE **3.313455959**, macro **40.812504431**. It learns continuous
+attenuation (mean 0.748807), with no gates below 0.01. It underperforms the 0.99
+start at matched exposure; this negative result passes the scientific checks.
+Online/local metric equality and all raw, exposure, optimizer and reload audits
+pass. GPU 0 is released and monitoring is stopped.
+See the [paired figures and results](../experiments/fineweb-next-token/initialization-comparison/README.md).
+
+The independent continuation completes the existing first pass and selects step 956:
 CE **3.052758077**, macro **47.747731981** (**+0.088289 points** over step 400).
 All 61,133 chunks / 22,284,357 targets are consumed once, including the final
 13-chunk / 4,751-target window. Resume, optimizer/scheduler, raw-result,
