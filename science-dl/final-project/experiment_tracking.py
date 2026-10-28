@@ -11,7 +11,7 @@ import os
 from pathlib import Path
 
 
-def start_tracking(config, output, *, project, name, group, mode="online"):
+def start_tracking(config, output, *, project, name, group, mode="online", resume_id=None):
     """Start one run with explicit scalar axes and persistent local sync files."""
     import wandb
 
@@ -30,12 +30,17 @@ def start_tracking(config, output, *, project, name, group, mode="online"):
         dir=str(directory),
         save_code=False,
         settings=wandb.Settings(disable_code=True),
+        **({"id": resume_id, "resume": "must"} if resume_id and mode == "online" else {}),
     )
     run.define_metric("train/step")
     run.define_metric("train/*", step_metric="train/step")
     run.define_metric("model.layers.*", step_metric="train/step")
     run.define_metric("validation/step")
     run.define_metric("validation/*", step_metric="validation/step")
+    run.define_metric("fitting/step")
+    run.define_metric("fitting/*", step_metric="fitting/step")
+    run.define_metric("selected_reload/step")
+    run.define_metric("selected_reload/*", step_metric="selected_reload/step")
     return run
 
 
@@ -52,6 +57,24 @@ def log_gate_profiles(run, handle, phase, step):
             start=1,
         ):
             rows.append([path, index, gate, singular])
+    # Keep every component without relying on the client's default table row cap.
+    if len(rows) > 10000:
+        for path in handle.module_paths:
+            run.log(
+                {
+                    "train/step": step,
+                    f"profiles/{phase}/{path}": wandb.Table(
+                        columns=[
+                            "matrix",
+                            "component_one_based",
+                            "gate",
+                            "original_singular_value",
+                        ],
+                        data=[row for row in rows if row[0] == path],
+                    ),
+                }
+            )
+        return
     run.log(
         {
             "train/step": step,

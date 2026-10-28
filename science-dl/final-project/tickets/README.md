@@ -41,8 +41,8 @@ These are planned tickets, not authorization to launch agents or GPU work.
 Ticket 011's full-fitting extensions covered the pilot originally planned as
 012. The sequence is **013 → 014 → 015**: establish learning at the second
 matrix, measure composition without updates, then test joint optimization.
-Ticket 014's composition results are merged. Ticket 015's completed
-[joint comparison](../experiments/gates/task-learning/joint/README.md) awaits review.
+Ticket 014's composition and ticket 015's
+[joint comparison](../experiments/gates/task-learning/joint/README.md) are merged.
 Both learned cutoff and independent gates remain in scope throughout. Review
 each result before proceeding; do not presume that composition must improve.
 Correct execution with a negative research outcome is distinct from a failed

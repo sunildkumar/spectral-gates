@@ -84,6 +84,7 @@ class GateTarget:
     initial_gates: float | None = None
     initial_cutoff: float | None = None
     temperature: float | None = None
+    cutoff_bound: float | None = None
 
 
 @dataclass(frozen=True)
@@ -147,7 +148,11 @@ def _finite_number(value, name: str) -> float:
 
 def _gate_kwargs(target: GateTarget, rank: int) -> dict:
     if target.formulation == "independent":
-        if target.initial_cutoff is not None or target.temperature is not None:
+        if (
+            target.initial_cutoff is not None
+            or target.temperature is not None
+            or target.cutoff_bound is not None
+        ):
             raise ValueError("Independent targets require only initial_gates")
         value = _finite_number(target.initial_gates, "initial_gates")
         cast = torch.tensor(value, dtype=torch.float32)
@@ -162,11 +167,27 @@ def _gate_kwargs(target: GateTarget, rank: int) -> dict:
     temperature = _finite_number(target.temperature, "temperature")
     cast_cutoff = torch.tensor(cutoff, dtype=torch.float32)
     cast_temp = torch.tensor(temperature, dtype=torch.float32)
-    if not 0 < cast_cutoff < rank + 1 or not torch.isfinite(torch.logit(cast_cutoff / (rank + 1))):
+    bound = (
+        rank + 1
+        if target.cutoff_bound is None
+        else _finite_number(target.cutoff_bound, "cutoff_bound")
+    )
+    cast_bound = torch.tensor(bound, dtype=torch.float32)
+    if (
+        not torch.isfinite(cast_bound)
+        or not cast_bound > 0
+        or not 0 < cast_cutoff < cast_bound
+        or not torch.isfinite(torch.logit(cast_cutoff / cast_bound))
+    ):
         raise ValueError("initial_cutoff must be strictly interior and representable in FP32")
     if not torch.isfinite(cast_temp) or not cast_temp > 0:
         raise ValueError("temperature must be finite and positive in FP32")
-    return {"formulation": target.formulation, "initial_cutoff": cutoff, "temperature": temperature}
+    return {
+        "formulation": target.formulation,
+        "initial_cutoff": cutoff,
+        "temperature": temperature,
+        **({"cutoff_bound": bound} if target.cutoff_bound is not None else {}),
+    }
 
 
 def resolve_targets(model: nn.Module, targets: list[GateTarget]) -> list[ResolvedTarget]:
@@ -420,10 +441,13 @@ def _install(model, resolved, replacements, manifest) -> GatedModelHandle:
 
 
 def _manifest_entry(entry, original, module, provenance):
+    target = asdict(entry.target)
+    if target["cutoff_bound"] is None:
+        target.pop("cutoff_bound")  # Keep legacy manifests byte-for-value compatible.
     return {
         "module_path": entry.module_path,
         "shape": list(original.weight.shape),
-        "target": asdict(entry.target),
+        "target": target,
         "formulation": module.formulation,
         "trainable_gate_parameters": module.gate_logits.numel(),
         "provenance": deepcopy(provenance),
@@ -538,6 +562,13 @@ def load_gates(
             != torch.tensor(entry.target.temperature, dtype=torch.float32).item()
         ):
             raise ValueError("Checkpoint temperature disagrees with the target manifest")
+        actual_bound = getattr(module, "cutoff_bound", None)
+        expected_bound = entry.target.cutoff_bound
+        if (actual_bound is None) != (expected_bound is None) or (
+            actual_bound is not None
+            and actual_bound.item() != torch.tensor(expected_bound, dtype=torch.float32).item()
+        ):
+            raise ValueError("Checkpoint cutoff bound disagrees with the target manifest")
         rebuilt = _manifest_entry(entry, original, module, saved["provenance"])
         if rebuilt != saved:
             raise ValueError("Checkpoint target metadata disagrees with its envelope")

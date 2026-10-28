@@ -44,7 +44,15 @@ settings; their configuration order is preserved.
 | Formulation | Required settings | Meaning |
 | --- | --- | --- |
 | `independent` | `initial_gates` strictly inside `(0, 1)` in FP32 | Initial retained fraction of every singular component |
-| `cutoff` | `initial_cutoff` strictly inside `(0, rank + 1)` and positive `temperature` | Initial cutoff position and transition width, measured in singular-component positions |
+| `cutoff` | `initial_cutoff` strictly inside `(0, C)` and positive `temperature`; optional `cutoff_bound=C` | Initial cutoff position and transition width, measured in singular-component positions; default `C=rank+1` |
+
+`BoundedCutoff` maps a logit to `c=C*sigmoid(b)`. To initialize the last
+component at 0.99 with temperature 32, use
+`initial_cutoff=rank+32*log(99)` and `cutoff_bound=rank+64*log(99)`.
+The bound adds headroom, not singular components. Explicit bounds are frozen
+buffers in version-2 `SpectralLinear` envelopes. Version-1 envelopes retain their
+original `rank+1` mapping and unchanged logits; the outer model checkpoint format
+remains version 1. Loading checks that the bound matches the target manifest.
 
 Configurations can also be read with `load_config(path)`. A JSON file contains
 one `targets` list whose entries use the `GateTarget` field names; unknown fields

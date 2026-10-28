@@ -28,6 +28,7 @@ from transformers import Trainer, TrainerCallback, TrainingArguments, set_seed
 
 from gate_data import AnswerOnlyCollator, answer_loss, load_manifest, load_partition
 from qwen_gates import MODEL, REVISION, apply_gates, load_config, load_gates, load_pretrained
+from validation_monitor import preserve_evaluation_state
 
 
 def write_json(path, value):
@@ -86,8 +87,13 @@ class RunConfig:
     save_steps: int = 1
     validation_steps: int = 0
     logging_steps: int = 1
+    save_total_limit: int | None = None
 
     def __post_init__(self):
+        if self.save_total_limit is not None and (
+            type(self.save_total_limit) is not int or self.save_total_limit < 1
+        ):
+            raise ValueError("save_total_limit must be a positive integer or None")
         for name in (
             "microbatch_size",
             "accumulation_steps",
@@ -135,6 +141,7 @@ class RunConfig:
             data_seed=self.shuffle_seed,
             save_strategy="steps",
             save_steps=self.save_steps,
+            save_total_limit=self.save_total_limit,
             logging_steps=self.logging_steps,
             report_to=[],
             remove_unused_columns=False,
@@ -359,6 +366,8 @@ class GateTrainer(Trainer):
         self.committed_examples = 0
         self.data_trace, self.pending_ids = [], []
         self.session_examples = self.input_tokens = self.answer_tokens = 0
+        self.prior_input_tokens = self.prior_answer_tokens = 0
+        self.prior_seen_ids = set()
         self.window_sum, self.window_count = 0.0, 0
         self.last_record = None
         self.started = time.perf_counter()
@@ -391,7 +400,7 @@ class GateTrainer(Trainer):
         Path(output_dir).mkdir(parents=True, exist_ok=True)
         run_path = Path(output_dir) / "run.json"
         if run_path.exists():
-            if json.loads(run_path.read_text()) != self.identity():
+            if not self._compatible_identity(json.loads(run_path.read_text())):
                 raise ValueError("Existing output directory has a different run identity")
         else:
             write_json(run_path, self.identity())
@@ -402,9 +411,10 @@ class GateTrainer(Trainer):
         objective = {"name": self.objective.name}
         if isinstance(self.objective, LayerOutputMSE):
             objective["module_path"] = self.objective.module_path
+        config = asdict(self.run_config)
         return {
             "version": 2,
-            "config": asdict(self.run_config),
+            "config": config,
             "objective": objective,
             "metadata": self.metadata,
             "example_ids": self.example_ids,
@@ -425,6 +435,12 @@ class GateTrainer(Trainer):
                 "deterministic": True,
             },
         }
+
+    def _compatible_identity(self, saved):
+        """Absent retention settings in older runners mean unlimited retention."""
+        saved = dict(saved)
+        saved["config"] = {"save_total_limit": None, **saved["config"]}
+        return saved == self.identity()
 
     def _assert_trainability(self):
         declared = {id(p) for _, p in self.handle.gate_parameters()}
@@ -508,18 +524,20 @@ class GateTrainer(Trainer):
             self.metric_sink(metrics)
 
     def validate(self):
-        modes = [(module, module.training) for module in self.model.modules()]
-        try:
-            self.model.eval()
-            with torch.no_grad():
-                metrics = self.validation_hook(self.model, self.state.global_step)
+        with preserve_evaluation_state(self.model):
+            metrics = self.validation_hook(self.model, self.state.global_step)
             if not isinstance(metrics, dict) or any(
                 not isinstance(v, (int, float)) or not math.isfinite(v) for v in metrics.values()
             ):
                 raise ValueError("Validation hook must return finite scalar metrics")
+            prefix = (
+                "fitting"
+                if self.metadata.get("evaluation_partition") == "fitting"
+                else "validation"
+            )
             self.emit(
-                {"validation/step": self.state.global_step}
-                | {f"validation/{key}": value for key, value in metrics.items()}
+                {f"{prefix}/step": self.state.global_step}
+                | {f"{prefix}/{key}": value for key, value in metrics.items()}
             )
             if {"primary_accuracy", "token_mean_answer_loss"} <= metrics.keys():
                 candidate = {
@@ -540,9 +558,6 @@ class GateTrainer(Trainer):
                             name: tensor.cpu() for name, tensor in envelope["state_dict"].items()
                         }
                     self._save_selection()
-        finally:
-            for module, training in modes:
-                module.training = training
         return metrics
 
     def _save_selection(self):
@@ -578,6 +593,11 @@ class GateTrainer(Trainer):
                 "selection": self.selection,
                 "data_position": self.data_position(),
                 "global_step": self.state.global_step,
+                "cumulative_exposure": {
+                    "input_tokens": self.prior_input_tokens + self.input_tokens,
+                    "answer_tokens": self.prior_answer_tokens + self.answer_tokens,
+                    "seen_ids": sorted(self.prior_seen_ids | set(self.data_trace)),
+                },
             },
         )
 
@@ -594,7 +614,7 @@ class GateTrainer(Trainer):
         )
         if any(not (path / name).is_file() for name in required):
             raise ValueError("Incomplete training checkpoint; full resume state is required")
-        if json.loads((path / "run.json").read_text()) != self.identity():
+        if not self._compatible_identity(json.loads((path / "run.json").read_text())):
             raise ValueError("Resume settings, objective, data, metadata or software mismatch")
         saved = json.loads((path / "runner.json").read_text())
         selected = None
@@ -610,6 +630,10 @@ class GateTrainer(Trainer):
         if saved["global_step"] >= self.run_config.max_steps:
             raise ValueError("Checkpoint has already reached the optimizer-step budget")
         self.committed_examples = saved["data_position"]["committed_examples"]
+        exposure = saved.get("cumulative_exposure", {})
+        self.prior_input_tokens = exposure.get("input_tokens", 0)
+        self.prior_answer_tokens = exposure.get("answer_tokens", 0)
+        self.prior_seen_ids = set(exposure.get("seen_ids", []))
         if saved["data_position"] != self.data_position():
             raise ValueError("Saved data permutation/cursor mismatch")
         c = self.run_config

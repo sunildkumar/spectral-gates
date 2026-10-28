@@ -60,7 +60,7 @@ Verified combined artifacts are retained for
 Its [completed comparison](experiments/gates/task-learning/joint/README.md)
 reaches 32.04%/21.51% validation accuracy for independent gates/cutoffs,
 improving on the unchanged pairs. Scientific checks, fresh checkpoint replay,
-standalone controls, W&B tracking and gate RMSE are recorded; PR review is pending.
+standalone controls, W&B tracking and gate RMSE are recorded; the study is merged.
 The pilot planned as 012 is superseded by 011. Final test remains unscored.
 
 [CounterFact fitting/validation data and answer-only batches](experiments/gates/README.md)

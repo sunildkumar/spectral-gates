@@ -108,7 +108,10 @@ def test_resolution_replacement_manifest_and_restoration(selection):
         p.numel() for _, p in handle.gate_parameters()
     )
     for entry, target in zip(manifest["targets"], selection, strict=True):
-        assert entry["target"] == target.__dict__
+        expected = dict(target.__dict__)
+        if expected["cutoff_bound"] is None:
+            expected.pop("cutoff_bound")
+        assert entry["target"] == expected
         assert entry["module_path"] in paths
         assert entry["shape"] == list(before["modules"][entry["module_path"]].weight.shape)
         assert entry["provenance"]["relative_error"] <= 1e-5
