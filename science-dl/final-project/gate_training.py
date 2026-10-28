@@ -336,7 +336,7 @@ class TrainingDiagnostics(TrainerCallback):
         if trainer.score_progress is not None:
             if trainer.score_progress.state["stop_reason"]:
                 raise ValueError("Checkpoint already reached validation-score stopping criterion")
-            if trainer.score_progress.state["last_step"] != state.global_step:
+            if trainer.score_progress.state["last_step"] is None:
                 trainer.validate()
 
     def on_train_end(self, args, state, control, **kwargs):

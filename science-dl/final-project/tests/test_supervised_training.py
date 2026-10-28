@@ -129,6 +129,58 @@ def test_exact_tie_keeps_earliest_generic_score_and_requires_loss(tmp_path):
         t.validate()
 
 
+@pytest.mark.parametrize("formulation", ["independent", "cutoff"])
+def test_resume_between_validations_preserves_selection_and_stopping(tmp_path, formulation):
+    policy = ExposurePolicy(grace_epochs=0.5, patience_epochs=1)
+
+    def build(path, observations):
+        def validate(model, step):
+            observations.append(step)
+            return {
+                # An off-cadence observation would change selection and patience.
+                "primary_accuracy": {0: 0.4, 3: 0.9}.get(step, 0.5),
+                "token_mean_answer_loss": 10 - step,
+            }
+
+        return GateTrainer(
+            handle=make_handle(formulation, dropout=0.2),
+            run_config=config(max_steps=8, save_steps=3, validation_steps=2, optimizer="adam"),
+            train_dataset=examples(5),
+            data_collator=AnswerOnlyCollator(CharacterTokenizer()),
+            output_dir=path,
+            cpu=True,
+            selection_policy=policy,
+            validation_hook=validate,
+        )
+
+    reference_observations = []
+    reference = build(tmp_path / "reference", reference_observations)
+    reference.train()
+    assert reference_observations == [0, 2, 4]
+    checkpoint = tmp_path / "reference/checkpoint-3"
+    saved = json.loads((checkpoint / "runner.json").read_text())
+    assert saved["supervised_control"]["last_step"] == 2
+    resumed_observations = []
+    resumed = build(tmp_path / "resumed", resumed_observations)
+    resumed.train(resume_from_checkpoint=str(checkpoint))
+    assert resumed_observations == [4]
+    assert resumed.state.global_step == reference.state.global_step == 4
+    assert resumed.score_progress.state == reference.score_progress.state
+    assert resumed.selection == reference.selection
+    assert (
+        resumed.data_trace == reference.data_trace[saved["data_position"]["committed_examples"] :]
+    )
+    torch.testing.assert_close(gate_vector(resumed.handle), gate_vector(reference.handle))
+    assert resumed.lr_scheduler.state_dict() == reference.lr_scheduler.state_dict()
+    for a, b in zip(
+        resumed.optimizer.state_dict()["state"].values(),
+        reference.optimizer.state_dict()["state"].values(),
+        strict=True,
+    ):
+        for key in a:
+            torch.testing.assert_close(a[key], b[key])
+
+
 def test_final_measurement_precedes_checkpoint(tmp_path):
     policy = ExposurePolicy()
     t = GateTrainer(
