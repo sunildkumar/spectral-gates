@@ -13,6 +13,10 @@ does not authorize merging PRs or enlarging an experiment's agreed scope.
 2. When the owner authorizes a new agent, use `create_thread` with a project
    target and `environment.type = "worktree"`. Supply the ticket, dependency
    branches, allowed work, verification budget, and explicit execution gates.
+   Name the established library for standard methods when known (for example,
+   Hugging Face PEFT for LoRA). Explain how to test missing dependencies in an
+   isolated environment while protecting running jobs; do not turn that
+   protection into a ban on appropriate dependencies.
    Omit model overrides unless requested by the owner.
 3. Record the actual `threadId`, `hostId`, title, ticket, branch/PR, dependency
    commits, and resource allocation in a dated handoff. Creation may return a
@@ -113,9 +117,11 @@ app code or restart active agents to work around discovery.
   [compute-budget guidance](AGENTS.md#experiment-compute-budgets): use declared
   steps and convergence evidence instead of arbitrary short wall-clock caps,
   and coordinate occupancy with other users. Preserve explicit owner limits.
-- Keep project-local uv environments separate. Reuse immutable data/model
-  caches where safe; do not synchronize or copy an environment another agent
-  is changing. See [environment guidance](AGENTS.md#python-execution-and-one-off-dependencies).
+- Protect environments used by running jobs on all hosts sharing their storage.
+  Use a pinned uv dependency overlay or temporary isolated environment for new
+  compatibility checks, rather than reimplementing a missing library. Reuse
+  immutable data/model caches where safe; do not synchronize an active shared
+  environment. See [environment guidance](AGENTS.md#missing-dependencies-while-jobs-are-running).
 - CPU preparation may proceed before GPU/dependency gates are satisfied. State
   those gates in the prompt; do not equate a prepared script with a completed
   scientific experiment.
@@ -126,6 +132,12 @@ app code or restart active agents to work around discovery.
 - Review the evidence before advancing: numerical fidelity, known-target
   recovery, tiny-batch task fitting, then a larger pilot. Preserve failures and
   distinguish fixtures, fitting results, validation, and untouched test data.
+- Review the library and dependency plan before substantial coding. If an agent
+  proposes a custom replacement for a standard method, check the concrete
+  library limitation and resolve instruction conflicts first. Passing tests do
+  not replace this review. Apply the project's
+  [implementation-selection guidance](AGENTS.md#use-established-implementations-for-standard-methods)
+  when delegating and reviewing, not just when authoring code.
 - Report verified progress and concrete blockers promptly. Do not silently poll
   while blocked on identifiers or claim work is running from creation alone.
   Continuing across idle sessions requires an explicitly configured follow-up;
