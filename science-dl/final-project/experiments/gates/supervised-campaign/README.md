@@ -99,6 +99,27 @@ at the canonical per-job paths. Bumbershoot2's already active fit and lease were
 left unchanged. This is an operational retry under the approved scientific
 plan, not a model rerun or protocol adjustment.
 
+After the orchestrator released both Bumbershoot2 GPUs and Bumbershoot1 GPU 4,
+four never-started tail jobs were reserved under the original `queue.lock`.
+The [supplemental manifest and launch evidence](supplemental-dispatch.json)
+bind every original job hash and map WikidataQA independent/cutoff to B2 GPUs
+0/1, and TruthfulQA independent then cutoff to B1 GPU 4. The original plan and
+running source snapshots remain intact. The small
+[transfer controller](../../../supplemental_supervised_dispatch.py) calls that
+same frozen executor with its existing explicit device override. Actual hardware
+and per-run transfer sidecars record execution provenance.
+
+Reserved jobs have status `reassigned` until their supplemental worker claims
+them; the original fixed workers cannot start nonqueued jobs or overwrite an
+existing output. Each supplemental worker holds the existing host/UUID worker
+lock, checks occupancy before claiming, and exclusively creates the canonical
+job log. Original workers finish their current fits and Bios successors, then
+exit when they reach the reserved tail. Those expected worker exits are
+operational events, not failed fits. Four CPU tests verify exclusive claims,
+owner checks and refusal of existing evidence. The results auditor additionally
+checks the transfer manifest, original scientific job hash, sidecar and actual
+GPU allocation.
+
 The bounded smoke uses Bios Gender independent gates, longest-row forward/backward
 checks for Bios microbatch 4 and CounterFact microbatch 8, three effective-batch
 updates and an actual grouped adapter scoring fixture. It measures compatibility,

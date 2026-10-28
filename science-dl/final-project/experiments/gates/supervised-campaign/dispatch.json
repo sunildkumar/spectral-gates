@@ -117,5 +117,6 @@
   "b1_successful_launch": {
     "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/orchestrator-campaign-launch-v3.json",
     "sha256": "ca39be9e9eebab8ad77f0c0fe857cd4e0aecdeae571456d9b374a52d58632033"
-  }
+  },
+  "supplemental_dispatch": "supplemental-dispatch.json"
 }
