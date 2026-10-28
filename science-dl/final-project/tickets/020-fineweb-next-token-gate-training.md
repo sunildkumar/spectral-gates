@@ -24,8 +24,10 @@ Cutoff selects step 200: CE **3.060466834**, macro **47.198324567**
 (**+0.240081 points**). Runs stop at 400/300 under the declared LM patience rule.
 The original runs and the continuation have released their GPU allocations.
 See the [report, regressions and limits](../experiments/fineweb-next-token/README.md).
-**Dependencies:** Reviewed 016 and 017–019, stacked
-on exact 019 head `fad2645c3ae81bb2a4ee6eb6af64707c3e14872e`.
+**Dependencies:** Reviewed 016 and 017–019. Execution retains exact 019 head
+`fad2645c3ae81bb2a4ee6eb6af64707c3e14872e` as provenance. The PR integrates
+current 019 head `8e32093f530d6c905d83f0530e8098a37fb171f4`; its update
+only clarifies merged baseline provenance and leaves runtime code unchanged.
 The [runner guide](../FINEWEB_GATE_TRAINING.md) defines the objective, factor
 references, LM-only selection and resume behavior. Initial/selected/final
 comparisons, frozen-state and reload/resume checks, exact coverage and

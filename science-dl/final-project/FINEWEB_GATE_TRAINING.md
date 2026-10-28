@@ -6,10 +6,13 @@ partition. It reuses `GateTrainer`, its deterministic sampler, update-window
 normalization, diagnostics, optimizer and resume machinery. No CounterFact
 examples, downstream labels, teacher outputs or regularization enter training.
 
-This work stacks on reviewed ticket019 commit
-`fad2645c3ae81bb2a4ee6eb6af64707c3e14872e`. Its PR base is
-`codex/ticket-019-multidataset-evaluation-callback`; the earlier tickets remain
-unmerged. The unchanged [baseline artifact index](experiments/base-evaluation/artifacts.json)
+The experiments use reviewed ticket019 commit
+`fad2645c3ae81bb2a4ee6eb6af64707c3e14872e` as execution provenance. The PR targets
+`codex/ticket-019-multidataset-evaluation-callback`, integrating its current head
+`8e32093f530d6c905d83f0530e8098a37fb171f4`. That update only clarifies merged
+baseline provenance; runtime code and recorded experiment sources are unchanged.
+Tickets 017/018 are merged into `main`; ticket 019 remains under review.
+The unchanged [baseline artifact index](experiments/base-evaluation/artifacts.json)
 supplies the exact suite and baseline identities.
 
 ## Data and objective

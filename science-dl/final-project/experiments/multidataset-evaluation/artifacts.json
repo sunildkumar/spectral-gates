@@ -1,6 +1,11 @@
 {
   "schema_version": 1,
   "dependency_head": "e69a25a744bd9b39227a7aba1362582f67672205",
+  "dependency_provenance": "Original reviewed dependency used for verification; historical execution hashes remain unchanged after rebasing.",
+  "integration_base": {
+    "branch": "main",
+    "commit": "ce0b55da1a2c452986a2e23614eb3eab8d4ff66b"
+  },
   "baseline_binding": {
     "artifact_id": "base-evaluation-fef7718b26613a260267c7cb8d0bafabc668f609012a7046dd941a9301b7d057",
     "repository_artifact_index": {

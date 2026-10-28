@@ -7,8 +7,10 @@ It leaves checkpoint selection to the training objective. The
 [API/configuration guide](../../MULTIDATASET_EVALUATION.md) includes integration,
 selected reload, output schema and runnable smoke/plot commands.
 
-The implementation stacks on reviewed 018 commit
-`e69a25a744bd9b39227a7aba1362582f67672205`. The
+Original verification used reviewed 018 commit
+`e69a25a744bd9b39227a7aba1362582f67672205`. Ticket 018 is now merged into
+`main` through `ce0b55da1a2c452986a2e23614eb3eab8d4ff66b`, and this change
+targets `main`. Historical execution/source hashes remain unchanged. The
 [artifact index](artifacts.json) binds the unchanged full baseline:
 `base-evaluation-fef7718b26613a260267c7cb8d0bafabc668f609012a7046dd941a9301b7d057`.
 Its suite SHA256 is
