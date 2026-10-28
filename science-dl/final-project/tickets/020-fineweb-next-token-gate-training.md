@@ -1,6 +1,11 @@
 # 020: Train spectral gates on FineWeb and measure downstream transfer
 
-**Status:** Planned. **Dependencies:** Reviewed 016 and 017–019.
+**Status:** Implementation and bounded profiling in progress; scientific runs
+await measured-plan review. **Dependencies:** Reviewed 016 and 017–019, stacked
+on exact 019 head `fad2645c3ae81bb2a4ee6eb6af64707c3e14872e`.
+The [runner guide](../FINEWEB_GATE_TRAINING.md) defines the objective, factor
+references, LM-only selection and resume behavior. Required pretrained learning,
+reload/resume and complete scientific comparisons remain unverified.
 
 ## Question
 

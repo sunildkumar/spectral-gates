@@ -175,6 +175,31 @@ class AnswerCrossEntropy:
         return answer_loss(logits, batch)["per_example_sum"].sum()
 
 
+class NextTokenCrossEntropy:
+    """Sum ordinary causal CE, shifting unshifted positional labels exactly once."""
+
+    name = "next_token_cross_entropy"
+
+    def count(self, batch):
+        count = int((batch["labels"][:, 1:] != -100).sum())
+        if count != int(batch["valid_token_count"]):
+            raise ValueError("Next-token target denominator mismatch")
+        return count
+
+    def loss_sum(self, model, batch):
+        logits = model(
+            input_ids=batch["input_ids"],
+            attention_mask=batch["attention_mask"],
+            use_cache=False,
+        ).logits
+        return torch.nn.functional.cross_entropy(
+            logits[:, :-1].float().reshape(-1, logits.shape[-1]),
+            batch["labels"][:, 1:].reshape(-1),
+            ignore_index=-100,
+            reduction="sum",
+        )
+
+
 class LayerOutputMSE:
     """Cached projection inputs/targets: mean over valid output scalar elements."""
 
@@ -276,6 +301,7 @@ class TrainingDiagnostics(TrainerCallback):
             "train/learning_rate": self.learning_rate,
             "train/gradient_norm": self.gradient_norm,
             "train/examples_seen": trainer.committed_examples,
+            "train/window_valid_targets": trainer.window_count,
         }
         for path, module in trainer.handle.gated_modules().items():
             gates = module.gates.detach()
@@ -312,6 +338,9 @@ class TrainingDiagnostics(TrainerCallback):
                     "train/peak_reserved_bytes": torch.cuda.max_memory_reserved(args.device),
                 }
             )
+        if isinstance(trainer.objective, NextTokenCrossEntropy):
+            record["train/valid_targets_seen"] = trainer.prior_answer_tokens + trainer.answer_tokens
+            record["train/valid_targets_per_second"] = trainer.answer_tokens / elapsed
         if state.global_step % trainer.run_config.logging_steps == 0:
             trainer.emit(record)
         trainer.last_record = record
@@ -351,6 +380,7 @@ class GateTrainer(Trainer):
         metric_sink=None,
         cpu=False,
         callbacks=None,
+        checkpoint_io=None,
     ):
         if not cpu:
             require_single_device()
@@ -363,6 +393,8 @@ class GateTrainer(Trainer):
         self.validation_hook, self.metric_sink = validation_hook, metric_sink
         self.selection = None
         self.selection_gates = None
+        self.control_state = {}
+        self.checkpoint_io = checkpoint_io
         self.committed_examples = 0
         self.data_trace, self.pending_ids = [], []
         self.session_examples = self.input_tokens = self.answer_tokens = 0
@@ -372,8 +404,11 @@ class GateTrainer(Trainer):
         self.last_record = None
         self.started = time.perf_counter()
         self.order_sampler = EpochSampler(len(train_dataset), run_config.shuffle_seed)
-        self.example_ids = [row["example_id"] for row in train_dataset]
-        self.data_digest = content_digest(list(train_dataset))
+        if hasattr(train_dataset, "training_identity"):
+            self.example_ids, self.data_digest = train_dataset.training_identity()
+        else:
+            self.example_ids = [row["example_id"] for row in train_dataset]
+            self.data_digest = content_digest(list(train_dataset))
         if len(set(self.example_ids)) != len(self.example_ids):
             raise ValueError("Training example IDs must be unique")
         self._assert_trainability()
@@ -515,6 +550,8 @@ class GateTrainer(Trainer):
             self.input_tokens += int(inputs["attention_mask"].sum())
         if "answer_lengths" in inputs:
             self.answer_tokens += sum(inputs["answer_lengths"])
+        elif isinstance(self.objective, NextTokenCrossEntropy):
+            self.answer_tokens += count
         return total / denominator
 
     def emit(self, metrics):
@@ -552,7 +589,7 @@ class GateTrainer(Trainer):
                 )
                 if self.selection is None or key(candidate) < key(self.selection):
                     self.selection = candidate
-                    self.selection_gates = self.handle.checkpoint()
+                    self.selection_gates = self.gate_snapshot()
                     for envelope in self.selection_gates["targets"].values():
                         envelope["state_dict"] = {
                             name: tensor.cpu() for name, tensor in envelope["state_dict"].items()
@@ -567,6 +604,21 @@ class GateTrainer(Trainer):
         torch.save(self.selection_gates, path / "gates.pt")
         write_json(path / "selection.json", self.selection)
         write_json(path / "run.json", self.identity())
+
+    def gate_snapshot(self):
+        """Use an optional factor-reference codec for compact immutable-basis saves."""
+        return (
+            self.checkpoint_io.snapshot(self.handle)
+            if self.checkpoint_io is not None
+            else self.handle.checkpoint()
+        )
+
+    def load_gate_snapshot(self, snapshot):
+        return (
+            self.checkpoint_io.load(self.model, snapshot)
+            if self.checkpoint_io is not None
+            else load_gates(self.model, snapshot)
+        )
 
     def data_position(self):
         epoch, cursor = divmod(self.committed_examples, len(self.example_ids))
@@ -583,7 +635,7 @@ class GateTrainer(Trainer):
         # Trainer's checkpoint path calls this method instead of save_pretrained.
         path = Path(output_dir or self.args.output_dir)
         path.mkdir(parents=True, exist_ok=True)
-        torch.save(self.handle.checkpoint(), path / "gates.pt")
+        torch.save(self.gate_snapshot(), path / "gates.pt")
         if self.selection is not None:
             torch.save(self.selection_gates, path / "selected_gates.pt")
         write_json(path / "run.json", self.identity())
@@ -591,6 +643,7 @@ class GateTrainer(Trainer):
             path / "runner.json",
             {
                 "selection": self.selection,
+                "control_state": self.control_state,
                 "data_position": self.data_position(),
                 "global_step": self.state.global_step,
                 "cumulative_exposure": {
@@ -649,13 +702,14 @@ class GateTrainer(Trainer):
         if selected is not None:
             # Validate the selected snapshot through the same base/factor
             # contract as the current model, without recomputing an SVD.
-            selected_handle = load_gates(self.model, selected)
+            selected_handle = self.load_gate_snapshot(selected)
             selected_handle.restore()
-        self.handle = load_gates(
-            self.model, torch.load(path / "gates.pt", weights_only=True, map_location="cpu")
+        self.handle = self.load_gate_snapshot(
+            torch.load(path / "gates.pt", weights_only=True, map_location="cpu")
         )
         self.selection = saved["selection"]
         self.selection_gates = selected
+        self.control_state = saved.get("control_state", {})
         if self.selection is not None:
             self._save_selection()
         self.optimizer = self.lr_scheduler = None

@@ -121,6 +121,10 @@ W&B tracking. [Callback verification](experiments/multidataset-evaluation/README
 separates CPU integration and pretrained subset smoke evidence from scientific
 gate training. Downstream results remain diagnostic; 020 selects using LM CE.
 
+[Generic-text gate fitting](FINEWEB_GATE_TRAINING.md) adds valid-token causal CE,
+mmap-backed training input, LM-only checkpoint selection/patience and compact
+checkpoints referencing the immutable all-MLP factors.
+
 [Qwen controlled recovery](QWEN_RECOVERY.md) documents the fixed FineWeb sample,
 saved-basis teachers, bounded target caches and layer/logit matching protocol.
 
