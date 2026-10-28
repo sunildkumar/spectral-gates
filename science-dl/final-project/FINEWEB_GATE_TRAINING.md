@@ -137,28 +137,16 @@ selection/patience, journal and online run identity. The external
 commands, runtime paths and sanitized environment settings for this study.
 
 The [declared research plan](experiments/fineweb-next-token/plan.json) uses
-microbatch 4 and accumulation 16. Ten-update comparisons achieve about 6,000
-valid targets/second with 14.73 GB allocated peak memory. Strict gradient/logit
-flags remain in the external comparison records; separate behavioral controls
-accept ordinary FP32 batching differences: maximum normalized gate difference
-6.04e-5, full LM CE difference 3.44e-7, and zero changed predictions over 650
-checked targets per formulation. Full initial downstream timing is 991–1,091
-seconds, motivating the declared interval of 250 rather than 100. Neither
-downstream scores nor a broader LR search informed these choices.
-
-Both formulations' one-update checkpoint-5 resume replays reproduce all target
-diagnostics exactly and preserve LM selection/stopping state and prior journal
-records. Use `verify_fineweb_resume.py` to replay that check and
+microbatch 4 and accumulation 16, with LM/downstream intervals of 100/250.
+Measured cost, strict numerical flags and accepted behavioral controls are in
+the [verification report](experiments/fineweb-next-token/VERIFICATION.md).
+Use `verify_fineweb_resume.py` for a one-update checkpoint-5 replay and
 `verify_fineweb_batch.py` for the bounded batching comparison.
 `diagnose_fineweb_batch.py` retains raw strict flags and measures their actual
 gate/loss/prediction effects without optimizer updates.
 
-The initial profiles retain offline W&B files and durable local metrics. Their
-online launch was rejected before execution because automatic approval review
-considered the private-research destination unauthorized. Following the owner's
-clarification, a narrowly scoped connectivity check was approved and succeeded:
-API host `https://api.forge.coreweave.com`, entity `sunildkumar-nyu`, project
-`qwen-spectral-gates`, run `217uroy5`. Authentication and scalar upload work.
-Use this established destination for subsequent online runs with the existing
-ignored environment file; never print or commit credentials. Existing offline
-profiles were neither restarted nor synchronized by that connectivity check.
+Online tracking uses API host `https://api.forge.coreweave.com`, entity
+`sunildkumar-nyu`, project `qwen-spectral-gates`, with the existing ignored
+environment file. Never print or commit credentials. The verification report
+retains the initial policy-review rejection, later successful connectivity check
+and unchanged offline-profile evidence.

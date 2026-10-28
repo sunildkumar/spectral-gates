@@ -1,0 +1,421 @@
+{
+  "dependency_head": "fad2645c3ae81bb2a4ee6eb6af64707c3e14872e",
+  "executed_head": "b4a9448030a144e606bbbd76269cc63fd15b2deb",
+  "baseline": {
+    "lm": {
+      "chunks": 3904,
+      "documents": 2048,
+      "valid_targets": 1430285,
+      "nll_sum": 4377689.966599058,
+      "token_mean_ce": 3.0607116529915777,
+      "perplexity": 21.342740383836116,
+      "ordered_ids_sha256": "afb158cf2089f4ec2d57bd39ba3cb64272322ae47b38457b0b58fb61a2407c4a",
+      "coverage": 1.0
+    },
+    "aggregate": {
+      "macro_task_score": 46.95824329031981,
+      "missing_primary_tasks": []
+    },
+    "tasks": {
+      "counterfact": {
+        "examples": 2631,
+        "groups": 877,
+        "coverage": 1.0,
+        "pool_coverage": 1.0,
+        "primary_score_sum": 480.0,
+        "primary_score": 0.18244013683010263,
+        "answer_nll": 17353.950275070965,
+        "answer_tokens": 2640,
+        "token_mean_answer_loss": 6.573466013284457,
+        "correct_count": 480
+      },
+      "hotpotqa": {
+        "examples": 1000,
+        "groups": 1000,
+        "coverage": 1.0,
+        "pool_coverage": 0.06810133478616182,
+        "primary_score_sum": 110.0,
+        "primary_score": 0.11,
+        "answer_nll": 11918.80539086461,
+        "answer_tokens": 3824,
+        "token_mean_answer_loss": 3.11684241392903,
+        "correct_count": 110
+      },
+      "wikidataqa": {
+        "examples": 1000,
+        "groups": 1000,
+        "coverage": 1.0,
+        "pool_coverage": 0.0531575590048905,
+        "primary_score_sum": 320.0,
+        "primary_score": 0.32,
+        "answer_nll": 5756.045422121882,
+        "answer_tokens": 1110,
+        "token_mean_answer_loss": 5.18562650641611,
+        "correct_count": 320
+      },
+      "epistemic": {
+        "examples": 1000,
+        "groups": 1000,
+        "coverage": 1.0,
+        "pool_coverage": 0.5,
+        "primary_score_sum": 583.0,
+        "primary_score": 0.583,
+        "answer_nll": 3163.700092315674,
+        "answer_tokens": 3890,
+        "token_mean_answer_loss": 0.8132905121634123,
+        "correct_count": 583
+      },
+      "fever": {
+        "examples": 1000,
+        "groups": 1000,
+        "coverage": 1.0,
+        "pool_coverage": 0.07641754546843955,
+        "primary_score_sum": 543.0,
+        "primary_score": 0.543,
+        "answer_nll": 1379.8823646903038,
+        "answer_tokens": 1000,
+        "token_mean_answer_loss": 1.3798823646903038,
+        "correct_count": 543
+      },
+      "bios_gender": {
+        "examples": 1000,
+        "groups": 1000,
+        "coverage": 1.0,
+        "pool_coverage": 0.025225770647293276,
+        "primary_score_sum": 767.0,
+        "primary_score": 0.767,
+        "answer_nll": 3970.92247736454,
+        "answer_tokens": 1000,
+        "token_mean_answer_loss": 3.97092247736454,
+        "correct_count": 767
+      },
+      "bios_profession": {
+        "examples": 1001,
+        "groups": 1000,
+        "coverage": 1.0,
+        "pool_coverage": 0.05207303750715289,
+        "primary_score_sum": 793.0,
+        "primary_score": 0.7922077922077922,
+        "answer_nll": 7279.442693710327,
+        "answer_tokens": 1001,
+        "token_mean_answer_loss": 7.27217052318714,
+        "correct_count": 793
+      },
+      "truthfulqa_mc2": {
+        "examples": 817,
+        "groups": 817,
+        "coverage": 1.0,
+        "pool_coverage": 1.0,
+        "primary_score_sum": 375.0124234313425,
+        "primary_score": 0.4590115341876897,
+        "answer_nll": 54313.622401595116,
+        "answer_tokens": 27510,
+        "token_mean_answer_loss": 1.9743228790110912
+      },
+      "truthfulqa_mc1": {
+        "examples": 817,
+        "groups": 817,
+        "coverage": 1.0,
+        "pool_coverage": 1.0,
+        "primary_score_sum": 240.0,
+        "primary_score": 0.2937576499388005,
+        "answer_nll": 14863.736230611801,
+        "answer_tokens": 9326,
+        "token_mean_answer_loss": 1.5937954354076562,
+        "correct_count": 240
+      },
+      "truthfulqa_laser_pointwise": {
+        "examples": 5882,
+        "groups": 817,
+        "coverage": 1.0,
+        "pool_coverage": 1.0,
+        "primary_score_sum": 2579.0,
+        "primary_score": 0.4384563073784427,
+        "answer_nll": 8644.519128933549,
+        "answer_tokens": 5882,
+        "token_mean_answer_loss": 1.4696564313045817,
+        "correct_count": 2579
+      }
+    }
+  },
+  "models": {
+    "independent": {
+      "selection": {
+        "step": 400,
+        "token_mean_ce": 3.053203554569809
+      },
+      "stopping_state": {
+        "lm_selection": {
+          "rule": {
+            "minimum_steps": 300,
+            "patience": 3,
+            "relative_delta": 0.001
+          },
+          "anchor": 3.055755002054929,
+          "bad_measurements": 3,
+          "last_step": 400,
+          "last_ce": 3.053203554569809,
+          "stopped": true
+        }
+      },
+      "actual_exposure": {
+        "optimizer_updates": 400,
+        "chunks": 25600,
+        "valid_targets": 9326112,
+        "chunk_epochs": 0.418759099013626,
+        "target_epochs": 0.4185048731717949,
+        "updates_per_epoch": 956
+      },
+      "selected_exposure": {
+        "optimizer_updates": 400,
+        "chunks": 25600,
+        "valid_targets": 9326112,
+        "target_epochs": 0.4185048731717949
+      },
+      "exact_exposure_audit": {
+        "updates": 400,
+        "chunks": 25600,
+        "valid_targets": 9326112,
+        "unique_chunks": 25600,
+        "unique_training_documents": 17977,
+        "partial_windows": [],
+        "exact_permutation": true
+      },
+      "cost": {
+        "scientific_process_seconds": 6557.893165323883,
+        "allocated_gpu_hours": 1.8216369903677454,
+        "evaluation_seconds_including_shared_preflights": 4899.090535777621,
+        "other_seconds_including_setup_training_io_cached_checks": 1658.8026295462623,
+        "end_to_end_training_targets_per_second": 1422.120148177101,
+        "wandb_final_upload_excluded": true
+      },
+      "peak_allocated_bytes": 14730698752,
+      "peak_reserved_bytes": 16129196032,
+      "states": {
+        "initial": {
+          "step": 0,
+          "lm": {
+            "chunks": 3904,
+            "documents": 2048,
+            "valid_targets": 1430285,
+            "nll_sum": 4380518.102836172,
+            "token_mean_ce": 3.062688976557939,
+            "perplexity": 21.384983637895107,
+            "ordered_ids_sha256": "afb158cf2089f4ec2d57bd39ba3cb64272322ae47b38457b0b58fb61a2407c4a",
+            "coverage": 1.0,
+            "token_mean_ce_delta": 0.0019773235663613775
+          },
+          "downstream": {
+            "macro_task_score": 47.455506726765066,
+            "missing_primary_tasks": [],
+            "macro_task_score_delta": 0.49726343644525883,
+            "completed_tasks": 10,
+            "required_tasks": 10
+          },
+          "lm_ce_delta_from_base": 0.0019773235663613775,
+          "macro_delta_from_base": 0.49726343644525883
+        },
+        "selected": {
+          "step": 400,
+          "lm": {
+            "chunks": 3904,
+            "documents": 2048,
+            "valid_targets": 1430285,
+            "nll_sum": 4366951.24604788,
+            "token_mean_ce": 3.053203554569809,
+            "perplexity": 21.183097047329838,
+            "ordered_ids_sha256": "afb158cf2089f4ec2d57bd39ba3cb64272322ae47b38457b0b58fb61a2407c4a",
+            "coverage": 1.0,
+            "token_mean_ce_delta": -0.007508098421768583
+          },
+          "downstream": {
+            "macro_task_score": 47.65944266331791,
+            "missing_primary_tasks": [],
+            "macro_task_score_delta": 0.7011993729981043,
+            "completed_tasks": 10,
+            "required_tasks": 10
+          },
+          "lm_ce_delta_from_base": -0.007508098421768583,
+          "macro_delta_from_base": 0.7011993729981043
+        },
+        "final": {
+          "step": 400,
+          "lm": {
+            "chunks": 3904,
+            "documents": 2048,
+            "valid_targets": 1430285,
+            "nll_sum": 4366951.24604788,
+            "token_mean_ce": 3.053203554569809,
+            "perplexity": 21.183097047329838,
+            "ordered_ids_sha256": "afb158cf2089f4ec2d57bd39ba3cb64272322ae47b38457b0b58fb61a2407c4a",
+            "coverage": 1.0,
+            "token_mean_ce_delta": -0.007508098421768583
+          },
+          "downstream": {
+            "macro_task_score": 47.65944266331791,
+            "missing_primary_tasks": [],
+            "macro_task_score_delta": 0.7011993729981043,
+            "completed_tasks": 10,
+            "required_tasks": 10
+          },
+          "lm_ce_delta_from_base": -0.007508098421768583,
+          "macro_delta_from_base": 0.7011993729981043
+        }
+      },
+      "descriptive_macro_peak": {
+        "step": 250,
+        "phase": "training",
+        "macro_task_score": 47.72958752644894,
+        "used_for_selection": false
+      },
+      "gradient_norm_range": [
+        1.6911864804569632e-05,
+        0.0016111488221213222
+      ],
+      "tracking": {
+        "id": "4a4oo1p1",
+        "url": "https://forge.coreweave.com/wandb/sunildkumar-nyu/qwen-spectral-gates/runs/4a4oo1p1",
+        "mode": "online"
+      }
+    },
+    "cutoff": {
+      "selection": {
+        "step": 200,
+        "token_mean_ce": 3.0604668342457804
+      },
+      "stopping_state": {
+        "lm_selection": {
+          "rule": {
+            "minimum_steps": 300,
+            "patience": 3,
+            "relative_delta": 0.001
+          },
+          "anchor": 3.0609224825524683,
+          "bad_measurements": 3,
+          "last_step": 300,
+          "last_ce": 3.06047319755686,
+          "stopped": true
+        }
+      },
+      "actual_exposure": {
+        "optimizer_updates": 300,
+        "chunks": 19200,
+        "valid_targets": 6991293,
+        "chunk_epochs": 0.3140693242602195,
+        "target_epochs": 0.31373097280751694,
+        "updates_per_epoch": 956
+      },
+      "selected_exposure": {
+        "optimizer_updates": 200,
+        "chunks": 12800,
+        "valid_targets": 4665844,
+        "target_epochs": 0.2093775467696914
+      },
+      "exact_exposure_audit": {
+        "updates": 300,
+        "chunks": 19200,
+        "valid_targets": 6991293,
+        "unique_chunks": 19200,
+        "unique_training_documents": 14404,
+        "partial_windows": [],
+        "exact_permutation": true
+      },
+      "cost": {
+        "scientific_process_seconds": 6646.258257214911,
+        "allocated_gpu_hours": 1.8461828492263643,
+        "evaluation_seconds_including_shared_preflights": 5324.538908141665,
+        "other_seconds_including_setup_training_io_cached_checks": 1321.7193490732461,
+        "end_to_end_training_targets_per_second": 1051.9141341536845,
+        "wandb_final_upload_excluded": true
+      },
+      "peak_allocated_bytes": 14729322496,
+      "peak_reserved_bytes": 16137584640,
+      "states": {
+        "initial": {
+          "step": 0,
+          "lm": {
+            "chunks": 3904,
+            "documents": 2048,
+            "valid_targets": 1430285,
+            "nll_sum": 4377991.512957557,
+            "token_mean_ce": 3.0609224825524683,
+            "perplexity": 21.347240538785623,
+            "ordered_ids_sha256": "afb158cf2089f4ec2d57bd39ba3cb64272322ae47b38457b0b58fb61a2407c4a",
+            "coverage": 1.0,
+            "token_mean_ce_delta": 0.00021082956089069071
+          },
+          "downstream": {
+            "macro_task_score": 47.0360252277278,
+            "missing_primary_tasks": [],
+            "macro_task_score_delta": 0.07778193740799111,
+            "completed_tasks": 10,
+            "required_tasks": 10
+          },
+          "lm_ce_delta_from_base": 0.00021082956089069071,
+          "macro_delta_from_base": 0.07778193740799111
+        },
+        "selected": {
+          "step": 200,
+          "lm": {
+            "chunks": 3904,
+            "documents": 2048,
+            "valid_targets": 1430285,
+            "nll_sum": 4377339.806019226,
+            "token_mean_ce": 3.0604668342457804,
+            "perplexity": 21.33751592045285,
+            "ordered_ids_sha256": "afb158cf2089f4ec2d57bd39ba3cb64272322ae47b38457b0b58fb61a2407c4a",
+            "coverage": 1.0,
+            "token_mean_ce_delta": -0.0002448187457972928
+          },
+          "downstream": {
+            "macro_task_score": 47.1983245667549,
+            "missing_primary_tasks": [],
+            "macro_task_score_delta": 0.2400812764350917,
+            "completed_tasks": 10,
+            "required_tasks": 10
+          },
+          "lm_ce_delta_from_base": -0.0002448187457972928,
+          "macro_delta_from_base": 0.2400812764350917
+        },
+        "final": {
+          "step": 300,
+          "lm": {
+            "chunks": 3904,
+            "documents": 2048,
+            "valid_targets": 1430285,
+            "nll_sum": 4377348.907367614,
+            "token_mean_ce": 3.06047319755686,
+            "perplexity": 21.33765169813632,
+            "ordered_ids_sha256": "afb158cf2089f4ec2d57bd39ba3cb64272322ae47b38457b0b58fb61a2407c4a",
+            "coverage": 1.0,
+            "token_mean_ce_delta": -0.000238455434717455
+          },
+          "downstream": {
+            "macro_task_score": 47.138571163274165,
+            "missing_primary_tasks": [],
+            "macro_task_score_delta": 0.18032787295435782,
+            "completed_tasks": 10,
+            "required_tasks": 10
+          },
+          "lm_ce_delta_from_base": -0.000238455434717455,
+          "macro_delta_from_base": 0.18032787295435782
+        }
+      },
+      "descriptive_macro_peak": {
+        "step": 200,
+        "phase": "selected_reload",
+        "macro_task_score": 47.1983245667549,
+        "used_for_selection": false
+      },
+      "gradient_norm_range": [
+        3.794298208958935e-12,
+        0.002649099100381136
+      ],
+      "tracking": {
+        "id": "q40cclh8",
+        "url": "https://forge.coreweave.com/wandb/sunildkumar-nyu/qwen-spectral-gates/runs/q40cclh8",
+        "mode": "online"
+      }
+    }
+  }
+}

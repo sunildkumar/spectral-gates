@@ -182,6 +182,7 @@ def audit_exposure(report, updates, runner):
     sampler = EpochSampler(len(dataset), report["config"]["shuffle_seed"])
     effective = report["config"]["microbatch_size"] * report["config"]["accumulation_steps"]
     targets, chunks, epoch, step, seen, partial = 0, 0, 0, 0, set(), []
+    documents_seen = set()
     while step < report["final_step"]:
         order = sampler.order(epoch)
         for start in range(0, len(order), effective):
@@ -190,6 +191,7 @@ def audit_exposure(report, updates, runner):
             for index in indices:
                 chunk = dataset.chunks[dataset.indices[index]]
                 doc = dataset.manifest["documents"][int(chunk["document"])]
+                documents_seen.add(doc["document_id"])
                 seen.add(f"{doc['document_id']}:{int(chunk['offset'])}")
                 count += int(chunk["targets"])
             if count != updates[step]["train/window_valid_targets"]:
@@ -218,6 +220,7 @@ def audit_exposure(report, updates, runner):
         "chunks": chunks,
         "valid_targets": targets,
         "unique_chunks": len(seen),
+        "unique_training_documents": len(documents_seen),
         "partial_windows": partial,
         "exact_permutation": True,
     }

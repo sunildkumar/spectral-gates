@@ -1,13 +1,18 @@
 # 020: Train spectral gates on FineWeb and measure downstream transfer
 
-**Status:** Implementation, profiling and pretrained reload/resume verified;
-the [measured research plan](../experiments/fineweb-next-token/plan.json) is
-running on both assigned GPUs. Scientific results remain pending.
+**Status:** Complete; awaiting PR review, unmerged. Both LM-selected formulations
+improve the measured LM validation CE and frozen macro score. Independent selects
+step 400: CE **3.053203555**, macro **47.659442663** (**+0.701199 points**).
+Cutoff selects step 200: CE **3.060466834**, macro **47.198324567**
+(**+0.240081 points**). Runs stop at 400/300 under the declared LM patience rule.
+Both GPUs are released. See the [report, regressions and limits](../experiments/fineweb-next-token/README.md).
 **Dependencies:** Reviewed 016 and 017–019, stacked
 on exact 019 head `fad2645c3ae81bb2a4ee6eb6af64707c3e14872e`.
 The [runner guide](../FINEWEB_GATE_TRAINING.md) defines the objective, factor
-references, LM-only selection and resume behavior. Complete scientific
-initial/selected/final comparisons remain unverified.
+references, LM-only selection and resume behavior. Initial/selected/final
+comparisons, frozen-state and reload/resume checks, exact coverage and
+independent artifact audits pass for both formulations; raw numerical flags
+and their accepted roundoff controls remain retained.
 
 ## Question
 
