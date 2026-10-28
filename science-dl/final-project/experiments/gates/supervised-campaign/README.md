@@ -1,9 +1,9 @@
 # Eight-task supervised spectral gates
 
-**DO NOT MERGE — campaign verification is incomplete.** Five of sixteen fits
-have completed and passed the required checks and independent reporting audit.
-The remaining eleven fits are running or queued. Valid null/negative task
-outcomes count as completed experiments; missing machinery evidence does not.
+**DO NOT MERGE — required verification failed.** Remaining actual-fit checks
+are unverified. 7 of sixteen fits have completed and passed all required checks
+and independent reporting audits; 9 remain running or queued. Valid null or
+negative outcomes count as completed experiments; missing evidence does not.
 
 The shared [campaign driver](../../../supervised_campaign.py) connects
 [022's gold-response data](../../../SUPERVISED_TASKS.md) to
@@ -199,8 +199,8 @@ exercise the actual TruthfulQA evaluator/Trainer boundary, pointwise versus QA
 loss, grouped roles/masks/counts, partial accumulation, selected reload, relocated
 resume of both formulations, external-factor tampering, fixed plans and leases.
 Existing policy/legacy tests cover score patience and old checkpoint behavior.
-The 3090 qualification passes. Both FEVER fits, both Epistemic fits and CounterFact independent have passed
-all actual-fit checks; remaining actual-fit checks are pending.
+The 3090 qualification passes. Both CounterFact fits, both FEVER fits, both Epistemic fits and HotpotQA
+independent have passed all actual-fit checks; other fits remain pending.
 [CPU validation](cpu-validation.json) records commands, source hashes and the
 final focused 14-test pass; durable raw console logs are bound by the index.
 
@@ -208,7 +208,7 @@ The standalone [results auditor](../../../summarize_supervised_campaign.py)
 recomputes assessment scores and token-weighted CE from hash-bound per-example
 outputs, verifies exact membership, replays checkpoint selection and
 exposure-based patience, and checks each selected checkpoint registry.
-Its eight CPU tests pass, including duplicate-group weighting, missing
+Its nine CPU tests pass, including duplicate-group weighting, missing
 measurements, short epoch boundaries and W&B run/config binding.
 It uses paired group bootstrap intervals and withholds each equal-task macro
 until all eight primary tasks in that formulation are complete. TruthfulQA
@@ -216,7 +216,7 @@ contributes MC2 once, with separate pointwise CE and MC1 secondary results.
 
 The [dataset-by-method table](results.md) shows all eight datasets, matched base
 scores, both trained gate formulations and deltas, with incomplete cells marked
-pending. [Partial results](partial-results.json) bind the first five checked fits
+pending. [Partial results](partial-results.json) bind the first seven checked fits
 and the durable partial report. FEVER independent/cutoff score 79.99%/69.04%
 against 52.29% base; Epistemic independent/cutoff score 99.33%/60.33% against
 52.67% base. CounterFact independent scores 53.06% against 18.24% base.

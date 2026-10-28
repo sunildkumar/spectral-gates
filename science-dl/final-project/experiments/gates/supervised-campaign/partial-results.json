@@ -7,6 +7,7 @@
       "status": "incomplete",
       "completed_tasks": [
         "counterfact",
+        "hotpotqa",
         "fever",
         "epistemic"
       ],
@@ -15,6 +16,7 @@
     "cutoff": {
       "status": "incomplete",
       "completed_tasks": [
+        "counterfact",
         "fever",
         "epistemic"
       ],
@@ -22,20 +24,20 @@
     }
   },
   "summary": {
-    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/reports/partial-02/summary.json",
-    "sha256": "7bb2a3fe7e7270806fef5bedfa3e800a1763ea296591f378185cb5a43c7914c8"
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/reports/partial-03/summary.json",
+    "sha256": "0ff3fb66c7fc99c1cfec245fcee2c8cd9f4de4f4ec10b41aeef2ee1045975059"
   },
   "comparisons": {
-    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/reports/partial-02/comparisons.jsonl",
-    "sha256": "1f284a3d02e06b162332e714de8a6a608960c7bd33bdd7c52ad28c80b8ee9a4a"
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/reports/partial-03/comparisons.jsonl",
+    "sha256": "fe8d5add8b447cace6a9df05367d4c3e132fd5e8729ec539bf99c8958609ee63"
   },
   "checkpoint_registry": {
-    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/reports/partial-02/checkpoint-registry.jsonl",
-    "sha256": "5ef790fdd0fba36577ada4dba5209307bf5ee218410c7d0ff631f56eea4439a9"
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/reports/partial-03/checkpoint-registry.jsonl",
+    "sha256": "c16c76636936bfa715ff2411f969196cc2950ceeb02652385f7113fcf8c9a17f"
   },
   "reporter_source": {
-    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/reports/partial-02/summarize_supervised_campaign.py",
-    "sha256": "d230b9dc3aa5ce7fdc6030002083a430f55da2aa0dea38a593063b9e0a699f86"
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/reports/partial-03/summarize_supervised_campaign.py",
+    "sha256": "71e07c0d91dc4f90f212a82aae13655c3a2e35353ea9313ad3ca80d1c98eb325"
   },
   "audited_jobs": [
     {
@@ -55,6 +57,48 @@
         "selected_minus_initial_95": [
           0.32078107183580384,
           0.3751425313568985
+        ]
+      },
+      "checks": "all required flags true; selection/patience independently replayed"
+    },
+    {
+      "id": "counterfact-cutoff",
+      "base": 0.18244013683010263,
+      "initial": 0.18053971873812238,
+      "selected": 0.26415811478525275,
+      "paired_uncertainty": {
+        "method": "paired group percentile bootstrap, row-weighted original task metric",
+        "numpy_version": "2.5.4",
+        "seed": 23023,
+        "repetitions": 2000,
+        "selected_minus_base_95": [
+          0.06461421512732801,
+          0.09958190801976435
+        ],
+        "selected_minus_initial_95": [
+          0.06651463321930824,
+          0.10148232611174458
+        ]
+      },
+      "checks": "all required flags true; selection/patience independently replayed"
+    },
+    {
+      "id": "hotpotqa-independent",
+      "base": 0.10707803992740472,
+      "initial": 0.10617059891107078,
+      "selected": 0.14927404718693285,
+      "paired_uncertainty": {
+        "method": "paired group percentile bootstrap, row-weighted original task metric",
+        "numpy_version": "2.5.4",
+        "seed": 23023,
+        "repetitions": 2000,
+        "selected_minus_base_95": [
+          0.028584392014519056,
+          0.055807622504537205
+        ],
+        "selected_minus_initial_95": [
+          0.029491833030852996,
+          0.05627268602540829
         ]
       },
       "checks": "all required flags true; selection/patience independently replayed"
@@ -145,7 +189,7 @@
     }
   ],
   "reporter_validation": {
-    "tests": 8,
+    "tests": 9,
     "status": "passed",
     "ruff": "passed"
   },

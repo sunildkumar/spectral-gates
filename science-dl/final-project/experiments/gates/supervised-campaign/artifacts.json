@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "state": "campaign active; five completed fits independently checked; eleven remaining",
+  "state": "campaign active; 7 completed fits independently checked; 9 remaining; seven active GPU workers",
   "source_head": "56076109a41c1531be4175fe395301f88a4d6619",
   "plan": {
     "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/plan-v2.json",
@@ -50,7 +50,7 @@
   "cpu_validation": "cpu-validation.json",
   "runtime_overlay": "runtime-overlay.json",
   "manifest_identity_sha256": "9bf236ddf37d583cdd9cbcbe240e136e70334f8241f835e319a68b443e33999c",
-  "gpu_fits_launched": 8,
+  "gpu_fits_launched": 15,
   "scientific_status": "incomplete; actual fits and scientific verification in progress",
   "frozen_source_and_overlay_imports_verified": true,
   "dispatcher_shell_syntax_verified": true,
@@ -61,11 +61,13 @@
     "sha256": "ca39be9e9eebab8ad77f0c0fe857cd4e0aecdeae571456d9b374a52d58632033"
   },
   "partial_report": {
-    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/reports/partial-02/summary.json",
-    "sha256": "7bb2a3fe7e7270806fef5bedfa3e800a1763ea296591f378185cb5a43c7914c8"
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/reports/partial-03/summary.json",
+    "sha256": "0ff3fb66c7fc99c1cfec245fcee2c8cd9f4de4f4ec10b41aeef2ee1045975059"
   },
   "completed_verified_jobs": [
     "counterfact-independent",
+    "counterfact-cutoff",
+    "hotpotqa-independent",
     "fever-independent",
     "fever-cutoff",
     "epistemic-independent",
