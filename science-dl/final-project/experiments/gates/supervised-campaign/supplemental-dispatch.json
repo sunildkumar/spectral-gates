@@ -102,5 +102,11 @@
     "status": "13 passed; Ruff passed"
   },
   "old_worker_behavior": "Original fixed workers finish current fits and their Bios successors, then refuse the reserved tail job due to existing output or nonqueued status. This expected worker exit cannot mutate scientific job status or launch a duplicate.",
-  "startup_status": "all seven device workers active; supplemental TruthfulQA and both WikidataQA jobs passed model/factor startup and W&B initialization"
+  "startup_status": "all seven device workers active; supplemental TruthfulQA and both WikidataQA jobs passed model/factor startup and W&B initialization",
+  "original_worker_exits": [
+    {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/operations/supplement-v1/worker-exit-b1-0.json",
+      "sha256": "3549ab7d59185b2f9ecf066a66b4eef6e8f74b6ddf8bcfcbead7a44cd3fc54d6"
+    }
+  ]
 }
