@@ -139,29 +139,43 @@ def audit_selection(report, events):
     actual = report["stopping_state"]["lm_selection"]
     rule = actual["rule"]
     anchor, misses, first_stop = None, 0, None
+    diagnostic_stop_steps = []
     for event in measurements:
         ce = event["metrics"]["token_mean_ce"]
         if anchor is None or (anchor - ce) / anchor >= rule["relative_delta"]:
             anchor, misses = ce, 0
         else:
             misses += 1
-        if (
-            event["step"] >= rule["minimum_steps"]
-            and misses >= rule["patience"]
-            and first_stop is None
-        ):
-            first_stop = event["step"]
+        if event["step"] >= rule["minimum_steps"] and misses >= rule["patience"]:
+            diagnostic_stop_steps.append(event["step"])
+            if first_stop is None:
+                first_stop = event["step"]
+    first_pass = report.get("first_pass", False)
+    expected_stopped = (
+        report["final_step"] in diagnostic_stop_steps if first_pass else first_stop is not None
+    )
     if (
         anchor != actual["anchor"]
         or misses != actual["bad_measurements"]
         or actual["last_step"] != measurements[-1]["step"]
         or actual["last_ce"] != measurements[-1]["metrics"]["token_mean_ce"]
-        or actual["stopped"] != (first_stop is not None)
-        or first_stop is not None
+        or actual["stopped"] != expected_stopped
+        or not first_pass
+        and first_stop is not None
         and first_stop != report["final_step"]
     ):
         raise ValueError("LM patience/stopping state differs from independent replay")
-    return {"earliest_minimum": True, "patience_replay": True, "first_stop_step": first_stop}
+    result = {"earliest_minimum": True, "patience_replay": True, "first_stop_step": first_stop}
+    if first_pass:
+        if report["actual_exposure"] != report["planned_exposure"] or (
+            report["final_step"] != report["planned_exposure"]["optimizer_updates"]
+        ):
+            raise ValueError("First-pass execution differs from its declared exposure endpoint")
+        result.update(
+            diagnostic_stop_steps=diagnostic_stop_steps,
+            plateau_stop_effect="diagnostic only; explicit first-pass endpoint",
+        )
+    return result
 
 
 def audit_exposure(report, updates, runner):

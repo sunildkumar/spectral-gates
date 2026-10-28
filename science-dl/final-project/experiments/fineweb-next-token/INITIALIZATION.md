@@ -84,3 +84,12 @@ per-task results, matching learning/LM/downstream curves, gate distributions
 and near-zero counts. A different mask does not establish semantic knowledge
 or causal component importance. This is one paired initialization comparison,
 not a multi-seed estimate.
+
+After completion, `report_fineweb_initialization.py --root <ticket020-directory>
+--output <new-comparison-directory>` audits the fresh run and compares it with
+the immutable, previously audited 0.99 first pass. It exports paired learning
+and downstream curves, final/selected coefficient distributions and maps,
+per-matrix statistics and exact artifact references. Its diagnostic-patience
+audit explicitly distinguishes first-pass completion from the historical
+plateau stop. Historical parent-selected reloads remain in the trajectory but
+cannot substitute for the continued run's final LM selection.
