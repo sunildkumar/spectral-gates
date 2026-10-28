@@ -1,6 +1,6 @@
 # Matched reference-assessment comparisons
 
-**DO NOT MERGE — campaign verification is incomplete.**
+**DO NOT MERGE — required verification failed. Remaining fits are unverified.**
 
 Scores are percentages; parentheses show selected-minus-base percentage points. Pending means no completed, verified result yet.
 
@@ -9,7 +9,7 @@ Scores are percentages; parentheses show selected-minus-base percentage points. 
 | CounterFact | 18.24 | 53.06 (+34.82) | 26.42 (+8.17) |
 | HotpotQA | 10.71 | 14.93 (+4.22) | 14.16 (+3.45) |
 | FEVER | 52.29 | 79.99 (+27.70) | 69.04 (+16.75) |
-| Bios Gender | Pending | Pending | Pending |
+| Bios Gender | 76.26 | 99.68 (+23.42) | Pending |
 | Bios Profession | Pending | Pending | Pending |
 | Epistemic | 52.67 | 99.33 (+46.67) | 60.33 (+7.67) |
 | WikidataQA | Pending | Pending | Pending |
@@ -25,6 +25,7 @@ Scores are percentages; deltas are percentage points. Each row uses identical ba
 | hotpotqa | cutoff | 10.71 | 10.66 | 14.16 | +3.45 | +3.49 | 2.8715 | 42/105/324 | 13350 | 84.8 |
 | fever | independent | 52.29 | 53.36 | 79.99 | +27.70 | +26.63 | 0.4589 | 162/198/288 | 25232 | 35.0 |
 | fever | cutoff | 52.29 | 52.29 | 69.04 | +16.75 | +16.75 | 0.6293 | 54/126/288 | 16072 | 27.5 |
+| bios_gender | independent | 76.26 | 77.67 | 99.68 | +23.42 | +22.01 | 0.0101 | 55/220/868 | 28133 | 87.8 |
 | epistemic | independent | 52.67 | 56.00 | 99.33 | +46.67 | +43.33 | 0.0045 | 33/42/44 | 5352 | 10.2 |
 | epistemic | cutoff | 52.67 | 55.00 | 60.33 | +7.67 | +5.33 | 0.3609 | 9/18/44 | 2296 | 6.3 |
 | truthfulqa | independent | 45.62 | 45.37 | 45.37 | -0.26 | +0.00 | 1.4690 | 0/27/132 | 3456 | 10.6 |
@@ -34,7 +35,6 @@ TruthfulQA contributes MC2 once to the macro; its CE is pointwise true/false CE.
 Paired group intervals describe adaptation-disjoint assessment sampling, not seed/pretraining uncertainty.
 CounterFact and TruthfulQA assessment groups were historically monitored. One seed per task/formulation.
 Driver time includes setup, diagnostics, controls, assessment and recovery; it excludes process import/launch.
-
+Cumulative measured GPU driver time from finished reports: 8.07 hours (8.02 completed-fit hours, 2.77 qualification minutes, 0.00 failed-fit minutes). Ongoing fits, CPU preparation/tests and pre-fit PATH failures are excluded.
 truthfulqa-independent retained step 0, the untrained near-open initialization; no later checkpoint improved the declared selection rule.
-
 truthfulqa-cutoff retained step 0, the untrained near-open initialization; no later checkpoint improved the declared selection rule.

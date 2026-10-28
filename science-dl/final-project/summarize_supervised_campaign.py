@@ -505,7 +505,7 @@ def publish(summary, output):
         "",
         "Complete."
         if summary["status"] == "complete"
-        else "**DO NOT MERGE — campaign verification is incomplete.**",
+        else "**DO NOT MERGE — required verification failed. Remaining fits are unverified.**",
         "",
         "Scores are percentages; parentheses show selected-minus-base percentage points. Pending means no completed, verified result yet.",
         "",
