@@ -1,7 +1,15 @@
 # 019: Track per-task and aggregate evaluation during gate training
 
-**Status:** Planned. **Dependencies:** Reviewed 016 callback, 017 scorers/data
-contracts and 018 baseline artifacts. CPU adapter work can follow agreed APIs.
+**Status:** Implemented and verified; awaiting PR review (unmerged).
+**Dependencies:** 018 merged into `main` through
+`ce0b55da1a2c452986a2e23614eb3eab8d4ff66b`, including 016's callback and
+017's scorers/data contracts. Original verification retains reviewed 018 head
+`e69a25a744bd9b39227a7aba1362582f67672205` as execution provenance.
+**Evidence:** [API/config/output guide](../MULTIDATASET_EVALUATION.md) and
+[CPU/GPU verification, cost profile and figures](../experiments/multidataset-evaluation/README.md).
+All 378 CPU tests and 11 subtests pass; pretrained subset callback/standalone
+metrics match exactly. No scientific gate training was run. GPU 0 is released;
+GPU 1 was unused. Downstream results remain diagnostic for 020.
 
 ## Goal
 

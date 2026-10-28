@@ -42,6 +42,11 @@ def start_tracking(config, output, *, project, name, group, mode="online", resum
     run.define_metric("fitting/*", step_metric="fitting/step")
     run.define_metric("selected_reload/step")
     run.define_metric("selected_reload/*", step_metric="selected_reload/step")
+    for phase in ("training", "selected_reload"):
+        for channel in ("lm", "downstream"):
+            prefix = f"evaluation/{phase}/{channel}"
+            run.define_metric(f"{prefix}/step")
+            run.define_metric(f"{prefix}/*", step_metric=f"{prefix}/step")
     return run
 
 

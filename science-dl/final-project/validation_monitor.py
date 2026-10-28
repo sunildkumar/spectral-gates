@@ -43,9 +43,25 @@ class ValidationMonitor(TrainerCallback):
     Selected-checkpoint reloads use ``measure(phase="selected_reload")``.
     """
 
-    def __init__(self, evaluator, *, history_path, interval=100):
+    def __init__(
+        self, evaluator, *, history_path, interval=100, lm_interval=None, downstream_interval=None
+    ):
         import gate_evaluation as ge
 
+        self.channels = getattr(evaluator, "channels", None)
+        if self.channels is not None:
+            from multidataset_evaluation import EvaluationJournal
+
+            self.evaluator, self.trainer = evaluator, None
+            self.history_path = Path(history_path)
+            self.intervals = {
+                "lm": interval if lm_interval is None else lm_interval,
+                "downstream": interval if downstream_interval is None else downstream_interval,
+            }
+            if any(type(n) is not int or n < 1 for n in self.intervals.values()):
+                raise ValueError("Evaluation intervals must be positive integers")
+            self.journal = EvaluationJournal(self.history_path)
+            return
         if type(interval) is not int or interval < 1:
             raise ValueError("interval must be a positive integer")
         self.evaluator, self.interval = evaluator, interval
@@ -76,11 +92,20 @@ class ValidationMonitor(TrainerCallback):
         with self.history_path.open("a") as stream:
             stream.write(json.dumps(record, allow_nan=False) + "\n")
 
-    def measure(self, *, phase="training", step=None):
+    def measure(self, *, phase="training", step=None, channels=None, checkpoint=None):
         trainer = self.trainer
         if trainer is None:
             raise RuntimeError("Bind the monitor to its active trainer")
         step = trainer.state.global_step if step is None else step
+        if self.channels is not None:
+            return self.journal.measure(
+                self.evaluator,
+                trainer,
+                phase=phase,
+                step=step,
+                channels=self.channels if channels is None else channels,
+                checkpoint=checkpoint,
+            )
         digest = hashlib.sha256()
         digest.update(json.dumps(trainer.handle.manifest, sort_keys=True).encode())
         for name, parameter in trainer.handle.gate_parameters():
@@ -153,6 +178,11 @@ class ValidationMonitor(TrainerCallback):
         self.measure()
 
     def on_step_end(self, args, state, control, **kwargs):
+        if self.channels is not None:
+            due = [name for name in self.channels if state.global_step % self.intervals[name] == 0]
+            if due:
+                self.measure(channels=due)
+            return
         if state.global_step % self.interval == 0:
             self.measure()
 
