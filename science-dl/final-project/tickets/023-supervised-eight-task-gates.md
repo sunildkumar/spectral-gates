@@ -1,6 +1,8 @@
 # 023: Train both all-MLP gate formulations on each task
 
-**Status:** Planned. **Dependencies:** Reviewed 021 runner/stopping policy and
+**Status:** In progress; CPU implementation verified, GPU qualification and sixteen
+fits unverified — **DO NOT MERGE**. [Declared campaign and evidence](../experiments/gates/supervised-campaign/README.md).
+**Dependencies:** Reviewed 021 runner/stopping policy and
 022 adapters, partitions and baseline membership/reuse plan; reuse 016–019 components.
 
 ## Question and coverage

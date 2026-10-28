@@ -375,6 +375,7 @@ class GateTrainer(Trainer):
         selection_metric="primary_accuracy",
         selection_policy=None,
         selection_loss_metric="token_mean_answer_loss",
+        checkpoint_io=None,
     ):
         if not cpu:
             require_single_device()
@@ -387,6 +388,7 @@ class GateTrainer(Trainer):
         self.validation_hook, self.metric_sink = validation_hook, metric_sink
         self.selection = None
         self.selection_gates = None
+        self.checkpoint_io = checkpoint_io
         self.selection_metric = selection_metric
         self.selection_loss_metric = selection_loss_metric
         if selection_policy is not None:
@@ -601,7 +603,7 @@ class GateTrainer(Trainer):
                 )
                 if self.selection is None or key(candidate) < key(self.selection):
                     self.selection = candidate
-                    self.selection_gates = self.handle.checkpoint()
+                    self.selection_gates = self.gate_snapshot()
                     for envelope in self.selection_gates["targets"].values():
                         envelope["state_dict"] = {
                             name: tensor.cpu() for name, tensor in envelope["state_dict"].items()
@@ -623,6 +625,21 @@ class GateTrainer(Trainer):
         write_json(path / "selection.json", self.selection)
         write_json(path / "run.json", self.identity())
 
+    def gate_snapshot(self):
+        """Use an optional factor-reference codec for compact immutable-basis saves."""
+        return (
+            self.checkpoint_io.snapshot(self.handle)
+            if self.checkpoint_io is not None
+            else self.handle.checkpoint()
+        )
+
+    def load_gate_snapshot(self, snapshot):
+        return (
+            self.checkpoint_io.load(self.model, snapshot)
+            if self.checkpoint_io is not None
+            else load_gates(self.model, snapshot)
+        )
+
     def data_position(self):
         epoch, cursor = divmod(self.committed_examples, len(self.example_ids))
         return {
@@ -638,7 +655,7 @@ class GateTrainer(Trainer):
         # Trainer's checkpoint path calls this method instead of save_pretrained.
         path = Path(output_dir or self.args.output_dir)
         path.mkdir(parents=True, exist_ok=True)
-        torch.save(self.handle.checkpoint(), path / "gates.pt")
+        torch.save(self.gate_snapshot(), path / "gates.pt")
         if self.selection is not None:
             torch.save(self.selection_gates, path / "selected_gates.pt")
         write_json(path / "run.json", self.identity())
@@ -715,10 +732,10 @@ class GateTrainer(Trainer):
         if selected is not None:
             # Validate the selected snapshot through the same base/factor
             # contract as the current model, without recomputing an SVD.
-            selected_handle = load_gates(self.model, selected)
+            selected_handle = self.load_gate_snapshot(selected)
             selected_handle.restore()
-        self.handle = load_gates(
-            self.model, torch.load(path / "gates.pt", weights_only=True, map_location="cpu")
+        self.handle = self.load_gate_snapshot(
+            torch.load(path / "gates.pt", weights_only=True, map_location="cpu")
         )
         self.selection = saved["selection"]
         self.selection_gates = selected
