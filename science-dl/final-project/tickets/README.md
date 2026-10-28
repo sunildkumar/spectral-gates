@@ -21,6 +21,20 @@ Keep the initial scope small; add later experiments after reviewing the first re
 | [014: Combine separate interventions](014-combine-independent-interventions.md) | Complete; merged | Unchanged independent/cutoff pairs reach 31.13%/21.02% validation accuracy; both improve CE and accuracy over their singles, with exact reload and removal checks. |
 | [015: Joint two-matrix learning](015-joint-two-matrix-gate-learning.md) | Complete; merged | Joint independent/cutoff pairs reach 32.04%/21.51%; verified comparison, standalone controls and gate-value RMSE are recorded. |
 | [016: All-MLP gate learning](016-all-mlp-gate-learning.md) | Planned | Jointly train both formulations throughout the MLP stack with near-open initialization and reusable validation monitoring. |
+| [017: Evaluation suite and FineWeb data](017-evaluation-suite-and-fineweb-data.md) | Planned | Freeze task data/scorers and generic-text training/LM validation inputs. |
+| [018: Base-model suite baseline](018-base-model-evaluation-suite.md) | Planned; after 017 | Score the untouched model and freeze baseline/aggregate definitions. |
+| [019: Multi-dataset callback](019-multidataset-evaluation-callback.md) | Planned; uses 016–018 | Track per-task, aggregate and LM metrics during training. |
+| [020: FineWeb next-token training](020-fineweb-next-token-gate-training.md) | Planned; after 016–019 | Train gates on generic text and measure downstream transfer. |
+
+## Next phase: generic-text learning and transfer
+
+The sequence is **017 → 018 → 019 → 020**. Data/scorer setup in 017 can proceed
+while 016 finishes. Callback work extends 016 rather than duplicating it and
+uses frozen baselines from 018. Training selects checkpoints by document-disjoint
+LM validation loss; downstream task scores remain diagnostics. Pin one primary
+metric per task and equal task weights before baseline runs, keeping alternate
+TruthfulQA scorings separate. CounterFact's reserved final test stays untouched.
+These are planned tickets, not authorization to launch agents or GPU work.
 
 ## Next experiments: second matrix, combination, joint learning
 
