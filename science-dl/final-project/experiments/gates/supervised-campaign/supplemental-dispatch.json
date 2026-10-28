@@ -107,6 +107,10 @@
     {
       "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/operations/supplement-v1/worker-exit-b1-0.json",
       "sha256": "3549ab7d59185b2f9ecf066a66b4eef6e8f74b6ddf8bcfcbead7a44cd3fc54d6"
+    },
+    {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/operations/supplement-v1/worker-exit-b1-3.json",
+      "sha256": "619a737081831e57da44e6bd632562270a0a2b15dae648336ad958ed6f64bc6a"
     }
   ]
 }
