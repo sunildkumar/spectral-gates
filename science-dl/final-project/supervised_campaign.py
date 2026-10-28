@@ -554,6 +554,15 @@ def assessment(model, tokenizer, manifest, pools, task, output, batch_size):
     return results
 
 
+def require_checks(report):
+    """Stop at a failed verification boundary before consuming later measurements."""
+    failed = [name for name, passed in report["checks"].items() if not passed]
+    if failed:
+        raise RuntimeError(
+            "DO NOT MERGE — required scientific verification failed: " + ", ".join(failed)
+        )
+
+
 def execute(
     plan,
     job,
@@ -692,6 +701,12 @@ def execute(
                 report["adapter_smoke"] = adapter_smoke(model, tokenizer, fit, selection)
                 write_json(output / "report.json", report)
                 trainer.train(resume_from_checkpoint=str(resume_from) if resume_from else None)
+                history = output / "fit/training-history.jsonl"
+                history.write_bytes(trainer.metrics_history())
+                report["training_history"] = {
+                    "path": str(history),
+                    "sha256": file_digest(history),
+                }
                 handle = trainer.handle
                 final_vector = torch.cat(
                     [p.detach().cpu().flatten() for _, p in handle.gate_parameters()]
@@ -737,6 +752,7 @@ def execute(
                         "finite_gates": bool(final_vector.isfinite().all()),
                     }
                 )
+                require_checks(report)
                 report["final_fitting"] = fitting_loss(
                     model,
                     fit.supervised,
@@ -770,12 +786,11 @@ def execute(
                 )
                 report["checks"]["finite_training_losses"] = all(
                     math.isfinite(row["train/loss"])
-                    for row in map(
-                        json.loads, (output / "fit/metrics.jsonl").read_text().splitlines()
-                    )
+                    for row in map(json.loads, history.read_text().splitlines())
                     if "train/loss" in row
                 )
                 report["checks"]["frozen_selected"] = frozen_digest(model) == frozen
+                require_checks(report)
                 # Assessment begins only after selection and training are finished.
                 report["selected_assessment"] = assessment(
                     model,
@@ -820,6 +835,7 @@ def execute(
                 report["recovery"] = compare_recovery(output)
                 report["checks"]["resume"] = report["recovery"]["passed"]
                 report["checks"]["frozen_resume"] = frozen_digest(model) == frozen
+                require_checks(report)
                 report["update_seconds"] = probe.update_seconds
                 handle.restore()
                 handle = None
@@ -837,8 +853,7 @@ def execute(
                 handle.restore()
                 handle = None
             report["checks"]["source_restored"] = frozen_digest(model) == source_digest
-            if not all(report["checks"].values()):
-                raise RuntimeError("DO NOT MERGE — required scientific verification failed")
+            require_checks(report)
             report["status"] = "completed"
         except BaseException as error:
             report["error"] = f"{type(error).__name__}: {error}"

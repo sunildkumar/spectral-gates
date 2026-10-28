@@ -373,9 +373,12 @@ def collect(plan_path, baseline_index, *, repetitions=2000):
             raise ValueError("Unexpected trainable count")
         if len(report["factors"]["module_paths"]) != 84:
             raise ValueError("Incomplete all-MLP coverage")
-        training_records = [
-            json.loads(line) for line in (root / "fit/metrics.jsonl").read_text().splitlines()
-        ]
+        history = (
+            checked(report["training_history"])
+            if "training_history" in report
+            else root / "fit/metrics.jsonl"
+        )
+        training_records = [json.loads(line) for line in history.read_text().splitlines()]
         selection_audit = audit_selection(training_records, job, report)
         variant = "truthfulqa_mc2" if job["task"] == "truthfulqa" else job["task"]
         expected = baseline["tasks"][variant]["assessment"]["identity"]

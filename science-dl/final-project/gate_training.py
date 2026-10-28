@@ -278,7 +278,9 @@ class TrainingDiagnostics(TrainerCallback):
             "train/examples_seen": trainer.committed_examples,
         }
         diagnostic_modules = (
-            {} if hasattr(trainer.handle, "training_diagnostics") else trainer.handle.gated_modules()
+            {}
+            if hasattr(trainer.handle, "training_diagnostics")
+            else trainer.handle.gated_modules()
         )
         if hasattr(trainer.handle, "training_diagnostics"):
             record.update(
@@ -413,6 +415,9 @@ class GateTrainer(Trainer):
         self.prior_seen_ids = set()
         self.window_sum, self.window_count = 0.0, 0
         self.last_record = None
+        self.prior_metrics = b""
+        metrics_path = Path(output_dir) / "metrics.jsonl"
+        self.metrics_offset = metrics_path.stat().st_size if metrics_path.exists() else 0
         self.started = time.perf_counter()
         self.order_sampler = EpochSampler(len(train_dataset), run_config.shuffle_seed)
         self.example_ids = [row["example_id"] for row in train_dataset]
@@ -617,7 +622,8 @@ class GateTrainer(Trainer):
                     if self.checkpoint_io is None:
                         for envelope in self.selection_gates["targets"].values():
                             envelope["state_dict"] = {
-                                name: tensor.cpu() for name, tensor in envelope["state_dict"].items()
+                                name: tensor.cpu()
+                                for name, tensor in envelope["state_dict"].items()
                             }
                     self._save_selection()
                 if self.score_progress is not None and self.score_progress.observe(
@@ -660,6 +666,49 @@ class GateTrainer(Trainer):
             "committed_examples": self.committed_examples,
         }
 
+    def metrics_history(self):
+        """Return the checkpoint prefix plus this session, preserving old raw logs."""
+        path = Path(self.args.output_dir) / "metrics.jsonl"
+        session = path.read_bytes()[self.metrics_offset :] if path.exists() else b""
+        return self.prior_metrics + session
+
+    def _resume_metrics(self, checkpoint, saved):
+        """Restore portable history, accepting older checkpoints with adjacent logs."""
+        reference = saved.get("metrics_history")
+        if reference is not None:
+            path = checkpoint / "metrics-history.jsonl"
+            if (
+                reference["file"] != path.name
+                or not path.is_file()
+                or file_digest(path) != reference["sha256"]
+            ):
+                raise ValueError("Checkpoint metric history missing or changed")
+            history = path.read_bytes()
+        else:
+            # Older checkpoints did not carry logs. Keep only the committed
+            # prefix, since the source run may have advanced beyond this save.
+            path = checkpoint.parent / "metrics.jsonl"
+            if not path.exists() and self.score_progress is not None:
+                raise ValueError("Resume requires checkpoint metric history or original metrics")
+            records = (
+                [json.loads(line) for line in path.read_text().splitlines()]
+                if path.exists()
+                else []
+            )
+            history = b"".join(
+                (json.dumps(row, allow_nan=False) + "\n").encode()
+                for row in records
+                if all(
+                    row[key] <= saved["global_step"]
+                    for key in ("train/step", "validation/step", "fitting/step")
+                    if key in row
+                )
+            )
+        # Do not truncate or overwrite an interrupted run's original metrics.
+        path = Path(self.args.output_dir) / "metrics.jsonl"
+        self.prior_metrics = history
+        self.metrics_offset = path.stat().st_size if path.exists() else 0
+
     def save_model(self, output_dir=None, _internal_call=False):
         if self.pending_ids:
             raise RuntimeError("Gate snapshots must be saved at an optimizer boundary")
@@ -670,12 +719,15 @@ class GateTrainer(Trainer):
         if self.selection is not None:
             torch.save(self.selection_gates, path / "selected_gates.pt")
         write_json(path / "run.json", self.identity())
+        history = path / "metrics-history.jsonl"
+        history.write_bytes(self.metrics_history())
         write_json(
             path / "runner.json",
             {
                 "selection": self.selection,
                 "data_position": self.data_position(),
                 "global_step": self.state.global_step,
+                "metrics_history": {"file": history.name, "sha256": file_digest(history)},
                 "cumulative_exposure": {
                     "input_tokens": self.prior_input_tokens + self.input_tokens,
                     "answer_tokens": self.prior_answer_tokens + self.answer_tokens,
@@ -739,6 +791,7 @@ class GateTrainer(Trainer):
         )
         if expected_examples != self.committed_examples:
             raise ValueError("Data position does not match Trainer's resume skip position")
+        self._resume_metrics(path, saved)
         self.handle.restore()
         if selected is not None:
             # Validate the selected snapshot through the same base/factor

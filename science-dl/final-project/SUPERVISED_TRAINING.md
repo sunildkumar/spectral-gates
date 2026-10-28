@@ -128,6 +128,14 @@ rather than silently granting more patience. Identity checks bind policy and
 metric name. Interrupted partial windows replay from the preceding complete
 optimizer checkpoint.
 
+Each resumable checkpoint also carries `metrics-history.jsonl`, with its SHA256
+bound in `runner.json`. Resume restores the committed history and appends the new
+session without overwriting the interrupted run's raw metrics. Older checkpoints
+can recover the committed prefix from their original adjacent `metrics.jsonl`;
+supervised resume rejects missing history when neither source is available.
+The campaign writes the combined `fit/training-history.jsonl` and binds it in the
+report, so selection/patience audits retain measurements from before relocation.
+
 Save resumable checkpoints once per epoch by default; selected gates are saved
 at each improvement independently. A supervised stop forces a final resumable
 checkpoint, including when it falls between regular saves. Initial and
@@ -135,6 +143,11 @@ selected-reload integrity checks need not hash the entire frozen model at every
 selection event.
 
 ## Diagnostics and scope
+
+The campaign stops at each failed integrity, coverage or selected-reload check
+before entering assessment. A failed recovery check similarly blocks subsequent
+baseline assessment. Failed checks and their names remain in the incomplete run's
+report; no completed registry is published.
 
 Use frequent task selection measurements only. Full-fitting CE, full fitting
 generation, integrity hashes, selected reload and any assessment/transfer scoring

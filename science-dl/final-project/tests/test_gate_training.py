@@ -223,6 +223,7 @@ def test_resume_optimizer_scheduler_rng_order_selection_and_gate_reload(
         "rng_state.pth",
         "trainer_state.json",
         "selected_gates.pt",
+        "metrics-history.jsonl",
     }
     restored = make_handle(formulation)
     restored.restore()
@@ -301,6 +302,25 @@ def test_resume_rejects_changed_inputs_and_tampered_position(tmp_path):
     (checkpoint / "runner.json").write_text(json.dumps(position))
     with pytest.raises(ValueError, match="permutation"):
         trainer(tmp_path / "tamper").train(resume_from_checkpoint=str(checkpoint))
+
+
+@pytest.mark.parametrize("corruption", ["missing", "changed"])
+def test_resume_rejects_corrupt_metric_history_before_updates(tmp_path, corruption):
+    original = trainer(tmp_path / "original", capture=Capture(stop=1))
+    original.train()
+    checkpoint = tmp_path / "original/checkpoint-1"
+    history = checkpoint / "metrics-history.jsonl"
+    if corruption == "missing":
+        history.unlink()
+    else:
+        history.write_bytes(history.read_bytes() + b"{}\n")
+    capture = Capture()
+    resumed = trainer(tmp_path / "resumed", capture=capture)
+    before = gate_vector(resumed.handle).clone()
+    with pytest.raises(ValueError, match="metric history"):
+        resumed.train(resume_from_checkpoint=str(checkpoint))
+    assert capture.steps == []
+    assert torch.equal(before, gate_vector(resumed.handle))
 
 
 def test_validation_restores_all_modes_on_success_and_error_and_earliest_tie(tmp_path):
