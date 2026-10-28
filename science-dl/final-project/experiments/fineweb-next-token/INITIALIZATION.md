@@ -1,7 +1,9 @@
 # Independent gates initialized at 0.5
 
-**Status: prepared; execution and scientific verification pending.** The earlier
-0.99 runs and their [gate analysis](gate-movement/README.md) remain separate.
+**Status: running on GPU 0; results and final verification pending.** Actual
+initialization, matching inputs/configuration and all-open reconstruction checks
+pass. The earlier 0.99 runs and their
+[gate analysis](gate-movement/README.md) remain separate.
 
 Does starting independent spectral gates at 0.5 lead to a different learned
 distribution than starting at 0.99, at matched first-pass token exposure?
@@ -39,6 +41,31 @@ Persistent output:
 Historical runs are read only. Durable checkpoints include gate logits,
 immutable factor references, optimizer, scheduler, RNG, cursor, selection and
 diagnostic patience. The executed sources and configuration are preserved.
+
+The executed training source is commit
+`cd4dbfa637bf5cbcbf9bf46abd938930385785f7`; launch PID 2918199 owns Python
+PID 2918203. The saved initial checkpoint contains exactly 86,016 zero logits
+and normalized gates exactly 0.5. Configuration, prepared-data identity,
+original-factor references and frozen tensors match the original 0.99 run.
+The eight focused runner/continuation CPU checks pass, including exact resumed
+versus uninterrupted updates and partial-window normalization.
+
+Online W&B run `5xebyira` is available in the established CoreWeave
+`sunildkumar-nyu/qwen-spectral-gates` project. A CPU relay replays and follows
+the authoritative scalar journal without restarting or modifying training.
+Its configuration and initial LM CE **15.860717430067943** were independently
+read back from the remote API and match local records exactly. Local offline
+backup `gs457821` remains separate. The initially high CE is measured, not a
+reason to stop or change settings.
+
+Launch and startup checks live beside the run in
+`independent-init05-first-pass-launch-v1.json` and
+`independent-init05-first-pass-start-verified-v1.json`. Inside the run,
+`online-tracking-source.py`, `online-tracking.json` and
+`online-tracking-verified-v1.json` preserve the relay implementation, source
+hash, live delivery state and remote verification. The training report
+truthfully retains its original offline mode; these separate records describe
+the subsequently enabled online delivery.
 
 Reproduce with the existing general runtime, pinned cache and deterministic
 environment described in the [runner guide](../../FINEWEB_GATE_TRAINING.md):

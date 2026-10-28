@@ -2,7 +2,8 @@
 
 **Status:** Prior runs and continuation complete and verified; the requested
 [fresh 0.5 initialization comparison](../experiments/fineweb-next-token/INITIALIZATION.md)
-is prepared with results and verification pending. PR remains draft and unmerged.
+is running on GPU 0 with online tracking; results and final verification are
+pending. PR remains draft and unmerged.
 The completed
 independent continuation completes the existing first pass and selects step 956:
 CE **3.052758077**, macro **47.747731981** (**+0.088289 points** over step 400).
