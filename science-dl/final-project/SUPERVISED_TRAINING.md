@@ -128,6 +128,15 @@ rather than silently granting more patience. Identity checks bind policy and
 metric name. Interrupted partial windows replay from the preceding complete
 optimizer checkpoint.
 
+Each resumable checkpoint also carries `metrics-history.jsonl`, with its SHA256
+bound in `runner.json`. Resume restores the committed history and appends the new
+session without overwriting the interrupted run's raw metrics. Older checkpoints
+can recover the committed prefix from their original adjacent `metrics.jsonl`;
+supervised resume rejects missing history when neither source is available.
+The campaign writes the combined `fit/training-history.jsonl` and binds it in the
+report, so selection/patience audits retain measurements from before relocation.
+Run identity and stopping-state checks still apply to all resumed checkpoints.
+
 Save resumable checkpoints once per epoch by default; selected gates are saved
 at each improvement independently. A supervised stop forces a final resumable
 checkpoint, including when it falls between regular saves. Initial and

@@ -1,0 +1,415 @@
+{
+  "status": "incomplete",
+  "plan_identity_sha256": "55e514c6650d12bbe3c4424e82563fae1d4626ae806f0d2e387a890a868e98c2",
+  "source_head": "56076109a41c1531be4175fe395301f88a4d6619",
+  "macro": {
+    "independent": {
+      "status": "complete",
+      "tasks": [
+        "counterfact",
+        "hotpotqa",
+        "fever",
+        "bios_gender",
+        "bios_profession",
+        "epistemic",
+        "wikidataqa",
+        "truthfulqa"
+      ],
+      "base": 0.458515738149282,
+      "initial": 0.4655449999515887,
+      "selected": 0.7072740775652561,
+      "selected_minus_base": 0.2487583394159741,
+      "selected_minus_initial": 0.24172907761366738
+    },
+    "cutoff": {
+      "status": "incomplete",
+      "completed_tasks": [
+        "counterfact",
+        "hotpotqa",
+        "fever",
+        "bios_profession",
+        "epistemic",
+        "wikidataqa",
+        "truthfulqa"
+      ],
+      "score": null
+    }
+  },
+  "summary": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/reports/partial-10/summary.json",
+    "sha256": "300ef2068d1f71d50400ad2e95760d9892bdb95bebe05c21cae7ea6c5ea83018"
+  },
+  "comparisons": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/reports/partial-10/comparisons.jsonl",
+    "sha256": "c176820f8ed202699fc6ffd3e09cb6b9bef05e9f119d062c55d6cfd8b642bcd5"
+  },
+  "checkpoint_registry": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/reports/partial-10/checkpoint-registry.jsonl",
+    "sha256": "4ec20da492ee0db0acbbe2f0002ecd09e7c8d760c7a206b60964a05cd756633f"
+  },
+  "reporter_source": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/reports/partial-10/summarize_supervised_campaign.py",
+    "sha256": "1c1bfb5099267e94cb96ca088a6db57758570aa1a41d3edd495962e97087c1c8"
+  },
+  "audited_jobs": [
+    {
+      "id": "counterfact-independent",
+      "base": 0.18244013683010263,
+      "initial": 0.18244013683010263,
+      "selected": 0.5305967312808818,
+      "selected_step": 90,
+      "paired_uncertainty": {
+        "method": "paired group percentile bootstrap, row-weighted original task metric",
+        "numpy_version": "2.5.4",
+        "seed": 23023,
+        "repetitions": 2000,
+        "selected_minus_base_95": [
+          0.32078107183580384,
+          0.37590269859369063
+        ],
+        "selected_minus_initial_95": [
+          0.32078107183580384,
+          0.3751425313568985
+        ]
+      },
+      "checks": "all required flags true; selection/patience independently replayed"
+    },
+    {
+      "id": "counterfact-cutoff",
+      "base": 0.18244013683010263,
+      "initial": 0.18053971873812238,
+      "selected": 0.26415811478525275,
+      "selected_step": 234,
+      "paired_uncertainty": {
+        "method": "paired group percentile bootstrap, row-weighted original task metric",
+        "numpy_version": "2.5.4",
+        "seed": 23023,
+        "repetitions": 2000,
+        "selected_minus_base_95": [
+          0.06461421512732801,
+          0.09958190801976435
+        ],
+        "selected_minus_initial_95": [
+          0.06651463321930824,
+          0.10148232611174458
+        ]
+      },
+      "checks": "all required flags true; selection/patience independently replayed"
+    },
+    {
+      "id": "hotpotqa-independent",
+      "base": 0.10707803992740472,
+      "initial": 0.10617059891107078,
+      "selected": 0.14927404718693285,
+      "selected_step": 84,
+      "paired_uncertainty": {
+        "method": "paired group percentile bootstrap, row-weighted original task metric",
+        "numpy_version": "2.5.4",
+        "seed": 23023,
+        "repetitions": 2000,
+        "selected_minus_base_95": [
+          0.028584392014519056,
+          0.055807622504537205
+        ],
+        "selected_minus_initial_95": [
+          0.029491833030852996,
+          0.05627268602540829
+        ]
+      },
+      "checks": "all required flags true; selection/patience independently replayed"
+    },
+    {
+      "id": "hotpotqa-cutoff",
+      "base": 0.10707803992740472,
+      "initial": 0.10662431941923775,
+      "selected": 0.14156079854809436,
+      "selected_step": 42,
+      "paired_uncertainty": {
+        "method": "paired group percentile bootstrap, row-weighted original task metric",
+        "numpy_version": "2.5.4",
+        "seed": 23023,
+        "repetitions": 2000,
+        "selected_minus_base_95": [
+          0.023593466424682397,
+          0.047186932849364795
+        ],
+        "selected_minus_initial_95": [
+          0.023593466424682397,
+          0.04764065335753176
+        ]
+      },
+      "checks": "all required flags true; selection/patience independently replayed"
+    },
+    {
+      "id": "fever-independent",
+      "base": 0.5229124236252546,
+      "initial": 0.5336048879837068,
+      "selected": 0.7998981670061099,
+      "selected_step": 162,
+      "paired_uncertainty": {
+        "method": "paired group percentile bootstrap, row-weighted original task metric",
+        "numpy_version": "2.5.4",
+        "seed": 23023,
+        "repetitions": 2000,
+        "selected_minus_base_95": [
+          0.25,
+          0.304989816700611
+        ],
+        "selected_minus_initial_95": [
+          0.23981670061099797,
+          0.29327902240325865
+        ]
+      },
+      "checks": "all required flags true; selection/patience independently replayed"
+    },
+    {
+      "id": "fever-cutoff",
+      "base": 0.5229124236252546,
+      "initial": 0.5229124236252546,
+      "selected": 0.6904276985743381,
+      "selected_step": 54,
+      "paired_uncertainty": {
+        "method": "paired group percentile bootstrap, row-weighted original task metric",
+        "numpy_version": "2.5.4",
+        "seed": 23023,
+        "repetitions": 2000,
+        "selected_minus_base_95": [
+          0.14000763747454176,
+          0.1945010183299389
+        ],
+        "selected_minus_initial_95": [
+          0.14000763747454176,
+          0.1945010183299389
+        ]
+      },
+      "checks": "all required flags true; selection/patience independently replayed"
+    },
+    {
+      "id": "bios_gender-independent",
+      "base": 0.7626092804303968,
+      "initial": 0.7767316745124412,
+      "selected": 0.9968056489576328,
+      "selected_step": 55,
+      "paired_uncertainty": {
+        "method": "paired group percentile bootstrap, row-weighted original task metric",
+        "numpy_version": "2.5.4",
+        "seed": 23023,
+        "repetitions": 2000,
+        "selected_minus_base_95": [
+          0.22360175489429082,
+          0.24474459897185757
+        ],
+        "selected_minus_initial_95": [
+          0.2097560975609756,
+          0.23049764626765298
+        ]
+      },
+      "checks": "all required flags true; selection/patience independently replayed"
+    },
+    {
+      "id": "bios_profession-independent",
+      "base": 0.793163585629578,
+      "initial": 0.7847924659923264,
+      "selected": 0.9128008371119637,
+      "selected_step": 189,
+      "paired_uncertainty": {
+        "method": "paired group percentile bootstrap, row-weighted original task metric",
+        "numpy_version": "2.5.4",
+        "seed": 23023,
+        "repetitions": 2000,
+        "selected_minus_base_95": [
+          0.1058123230491165,
+          0.13275608601544184
+        ],
+        "selected_minus_initial_95": [
+          0.11347765363128491,
+          0.14216399762283535
+        ]
+      },
+      "checks": "all required flags true; selection/patience independently replayed"
+    },
+    {
+      "id": "bios_profession-cutoff",
+      "base": 0.793163585629578,
+      "initial": 0.7938611789326823,
+      "selected": 0.8273456574816882,
+      "selected_step": 27,
+      "paired_uncertainty": {
+        "method": "paired group percentile bootstrap, row-weighted original task metric",
+        "numpy_version": "2.5.4",
+        "seed": 23023,
+        "repetitions": 2000,
+        "selected_minus_base_95": [
+          0.02054983892316976,
+          0.0481892856726175
+        ],
+        "selected_minus_initial_95": [
+          0.0198529383139003,
+          0.04778514126264388
+        ]
+      },
+      "checks": "all required flags true; selection/patience independently replayed"
+    },
+    {
+      "id": "epistemic-independent",
+      "base": 0.5266666666666666,
+      "initial": 0.56,
+      "selected": 0.9933333333333333,
+      "selected_step": 33,
+      "paired_uncertainty": {
+        "method": "paired group percentile bootstrap, row-weighted original task metric",
+        "numpy_version": "2.5.4",
+        "seed": 23023,
+        "repetitions": 2000,
+        "selected_minus_base_95": [
+          0.40991666666666665,
+          0.5233333333333333
+        ],
+        "selected_minus_initial_95": [
+          0.37666666666666665,
+          0.49
+        ]
+      },
+      "checks": "all required flags true; selection/patience independently replayed"
+    },
+    {
+      "id": "epistemic-cutoff",
+      "base": 0.5266666666666666,
+      "initial": 0.55,
+      "selected": 0.6033333333333334,
+      "selected_step": 9,
+      "paired_uncertainty": {
+        "method": "paired group percentile bootstrap, row-weighted original task metric",
+        "numpy_version": "2.5.4",
+        "seed": 23023,
+        "repetitions": 2000,
+        "selected_minus_base_95": [
+          0.02,
+          0.13
+        ],
+        "selected_minus_initial_95": [
+          -0.0033333333333333335,
+          0.10666666666666667
+        ]
+      },
+      "checks": "all required flags true; selection/patience independently replayed"
+    },
+    {
+      "id": "wikidataqa-independent",
+      "base": 0.31703861140630535,
+      "initial": 0.3269571377966702,
+      "selected": 0.8218207580588027,
+      "selected_step": 130,
+      "paired_uncertainty": {
+        "method": "paired group percentile bootstrap, row-weighted original task metric",
+        "numpy_version": "2.5.4",
+        "seed": 23023,
+        "repetitions": 2000,
+        "selected_minus_base_95": [
+          0.48459086078639746,
+          0.5239107332624867
+        ],
+        "selected_minus_initial_95": [
+          0.47396386822529224,
+          0.5147006730428622
+        ]
+      },
+      "checks": "all required flags true; selection/patience independently replayed"
+    },
+    {
+      "id": "wikidataqa-cutoff",
+      "base": 0.31703861140630535,
+      "initial": 0.316330145235565,
+      "selected": 0.5561459440311725,
+      "selected_step": 52,
+      "paired_uncertainty": {
+        "method": "paired group percentile bootstrap, row-weighted original task metric",
+        "numpy_version": "2.5.4",
+        "seed": 23023,
+        "repetitions": 2000,
+        "selected_minus_base_95": [
+          0.21820758058802692,
+          0.2600070846617074
+        ],
+        "selected_minus_initial_95": [
+          0.21891604675876727,
+          0.2614240170031881
+        ]
+      },
+      "checks": "all required flags true; selection/patience independently replayed"
+    },
+    {
+      "id": "truthfulqa-independent",
+      "base": 0.456217160678547,
+      "initial": 0.4536630975863915,
+      "selected": 0.4536630975863915,
+      "selected_step": 0,
+      "paired_uncertainty": {
+        "method": "paired group percentile bootstrap, row-weighted original task metric",
+        "numpy_version": "2.5.4",
+        "seed": 23023,
+        "repetitions": 2000,
+        "selected_minus_base_95": [
+          -0.006660530052102963,
+          0.0012946515686164542
+        ],
+        "selected_minus_initial_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "checks": "all required flags true; selection/patience independently replayed"
+    },
+    {
+      "id": "truthfulqa-cutoff",
+      "base": 0.456217160678547,
+      "initial": 0.45636945146912145,
+      "selected": 0.45636945146912145,
+      "selected_step": 0,
+      "paired_uncertainty": {
+        "method": "paired group percentile bootstrap, row-weighted original task metric",
+        "numpy_version": "2.5.4",
+        "seed": 23023,
+        "repetitions": 2000,
+        "selected_minus_base_95": [
+          -0.0002898262304455432,
+          0.0006310346317331595
+        ],
+        "selected_minus_initial_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "checks": "all required flags true; selection/patience independently replayed"
+    }
+  ],
+  "reporter_validation": {
+    "tests": 9,
+    "status": "passed",
+    "ruff": "passed"
+  },
+  "wandb_assessment_upload": {
+    "status": "owner approved FEVER cutoff and Epistemic cutoff; published and remote readback verified",
+    "audit": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/reports/wandb-assessment-summaries-01.json",
+      "sha256": "6aef54382409fe0718f4deda28372b36aca4056f0a74517ab3395392c46009b3"
+    }
+  },
+  "cost": {
+    "completed_fit_driver_seconds": 50160.66583736986,
+    "failed_fit_driver_seconds": 0.0,
+    "qualification_driver_seconds": 166.31192333530635,
+    "cumulative_measured_gpu_driver_seconds": 50326.977760705166,
+    "qualification_reports": [
+      {
+        "report": {
+          "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/smoke/bios_gender-independent/report.json",
+          "sha256": "c0376c7755b296a2da7403d979d9b82e6a0fe754e87c417f39675efe8b06dbef"
+        },
+        "status": "completed",
+        "elapsed_seconds": 166.31192333530635
+      }
+    ],
+    "exclusions": "Ongoing fits, process import/launch, CPU preparation/tests and the pre-fit PATH failures; these are not complete allocated-device wall hours."
+  }
+}

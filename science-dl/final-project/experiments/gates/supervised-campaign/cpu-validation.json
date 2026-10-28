@@ -1,0 +1,31 @@
+{
+  "status": "CPU verified; GPU/campaign unverified",
+  "full_suite": {
+    "passed": 408,
+    "subtests": 11,
+    "seconds": 80.99,
+    "command": "CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 UV_PROJECT_ENVIRONMENT=/millcreek/home/sunil/.codex/worktrees/91bb/nyu/science-dl/final-project/.venv uv run --no-sync --locked --with pyarrow==19.0.1 pytest -q"
+  },
+  "focused": {
+    "passed": 14,
+    "seconds": 28.58,
+    "command": "pytest -q tests/test_supervised_campaign.py tests/test_supervised_training.py"
+  },
+  "runtime_synchronized": false,
+  "ruff": "check and format passed",
+  "source_sha256": {
+    "gate_training.py": "055515d395b6199e474e7bb7842447b1fd0af04d85535d587537a248f62db8c3",
+    "referenced_factors.py": "bf729a77da851917ada7487caa8b57a4478c1d60ca41a155f8f258b66a553db3",
+    "supervised_campaign.py": "cf6ef317d50b48776de09f250ae487486066739fcd3c9ce58a3c473978aee28d",
+    "tests/test_supervised_campaign.py": "e844c199e95f998ca71e1e8c7c838f18b104692b9a00fdec8541da3af0a4f0d5"
+  },
+  "implementation_fixture_failure": {
+    "observed": "Four initial new-fixture failures: requesting 20 rows from the inherited CounterFact fixture provided no assessment groups.",
+    "resolution": "Use the fixture default complete 100-row grouped pool; six new tests pass.",
+    "scientific_failure": false
+  },
+  "unverified": [
+    "3090 runtime/memory/throughput qualification",
+    "16 actual fits, selected reloads, recovery replays and fixed comparisons"
+  ]
+}

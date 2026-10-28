@@ -1,6 +1,9 @@
 # 023: Train both all-MLP gate formulations on each task
 
-**Status:** Planned. **Dependencies:** Reviewed 021 runner/stopping policy and
+**Status:** Complete; all 16 fits and independent evidence audits pass.
+PR #94 awaits owner review; nothing was merged by this work.
+[Results and checkpoint registry](../experiments/gates/supervised-campaign/README.md).
+**Dependencies:** Reviewed 021 runner/stopping policy and
 022 adapters, partitions and baseline membership/reuse plan; reuse 016–019 components.
 
 ## Question and coverage
