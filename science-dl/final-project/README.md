@@ -124,9 +124,11 @@ gate training. Downstream results remain diagnostic; 020 selects using LM CE.
 [Generic-text gate fitting](FINEWEB_GATE_TRAINING.md) adds valid-token causal CE,
 mmap-backed training input, LM-only checkpoint selection/patience and compact
 checkpoints referencing the immutable all-MLP factors.
-[FineWeb study results](experiments/fineweb-next-token/README.md) report
+[Original FineWeb study results](experiments/fineweb-next-token/README.md) report
 LM-selected macro gains of 0.7012 / 0.2401 points for independent / cutoff gates,
 alongside improved LM CE, per-task regressions, verification and limitations.
+The [independent continuation](experiments/fineweb-next-token/CONTINUATION.md)
+completes the existing first pass at step 956: CE 3.052758077 and macro 47.747731981.
 
 [Qwen controlled recovery](QWEN_RECOVERY.md) documents the fixed FineWeb sample,
 saved-basis teachers, bounded target caches and layer/logit matching protocol.

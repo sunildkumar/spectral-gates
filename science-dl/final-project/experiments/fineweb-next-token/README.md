@@ -1,8 +1,8 @@
 # FineWeb next-token gate fitting
 
-The original completed study below is preserved. A newly requested independent
-first-pass continuation is [reported separately](CONTINUATION.md); PR #89 is
-draft while that continuation is pending.
+The original plateau-stopped study below is preserved. The completed independent
+first-pass continuation is [reported separately](CONTINUATION.md). Training,
+stopping and cost statements below describe the original runs.
 
 Fresh all-MLP gates trained only on generic FineWeb next-token CE improve both
 measured LM validation and the frozen downstream macro score in this bounded

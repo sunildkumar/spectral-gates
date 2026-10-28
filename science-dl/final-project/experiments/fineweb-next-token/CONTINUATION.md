@@ -1,7 +1,17 @@
 # Independent first-pass continuation
 
-**Status: running on GPU 0; final verification pending; PR remains draft.** The original
-completed two-formulation study and its results are retained separately.
+**Status: complete and verified; awaiting PR review, unmerged. GPU 0 is released.**
+The independent continuation completes the existing first pass at step **956**,
+which LM validation selects: CE **3.052758077**, macro **47.747731981**.
+Relative to the original step-400 model, CE falls **0.000445478** and macro
+increases **0.088289 points**. The original two-formulation study is preserved.
+
+The [complete result table, regressions and curves](continuation/RESULTS.md)
+separates initialization, original step 400, selected/final step 956 and the
+descriptive macro peak at step 750. The latter does not control selection.
+This is one training lineage with modest additional gains, not a convergence
+claim. Execution takes **122.86 minutes / 2.0476 allocated GPU-hours**, including
+evaluation, with peak allocated/reserved memory **16.141 / 17.562 GB**.
 
 The owner requested that the stopped independent run consume the previously
 unseen remainder of its existing prepared training partition. This continuation
@@ -16,6 +26,8 @@ and 22,284,357 targets** across 32,768 documents. The last accumulation window
 has **13 chunks / 4,751 targets** and uses that actual target denominator.
 Microbatch 4 × accumulation 16, context 512, Adam LR 0.03 and the original
 1,000-update cosine horizon remain unchanged. No consumed chunk is replayed.
+The final saved cursor is epoch 1 / cursor 0 after 61,133 committed chunks;
+no update from the second pass is performed.
 
 This explicitly changes the effect of the original plateau rule: the new
 driver ignores its stop signal for this continuation only. The original stopped
@@ -50,17 +62,30 @@ unseen chunks / 23,817 targets at the restored LR 0.01963525491562421.
 Observed startup evidence is retained in
 `independent-first-pass-start-verified-v1.json` beside the launch record.
 
+The final audit verifies all 956 windows, 207 raw evaluation artifacts, exact
+selected-reload LM and all ten task metrics, all 84 final Adam counters and
+every learning rate against the original cosine schedule. All 161 parent-run
+files and 30 previously published result/history/gate/figure/summary references
+remain unchanged. The two new CPU continuation tests pass, and all four
+continuation figures were visually inspected.
+
+`checkpoint-956/` retains the final optimizer, scheduler and RNG state before
+end-of-run evaluation; its runner metadata still names the prior step-900 best.
+`final/runner.json` and `best/` hold the post-evaluation step-956 selection.
+The [artifact index](continuation/artifacts.json) records these phases and binds
+the full raw histories, profiles, checkpoints and closure evidence. The 956
+training-loss rows are packed into seven JSON lines with exact reconstruction
+and a recorded canonical digest.
+
 Tracking is a separate **offline** W&B run `pxajhajw` with local scalar/config
-records. Automatic approval review rejected online launch because it did not
-accept the delegated instruction as trusted authorization to export private
-experiment configuration and metrics to CoreWeave. The source chat confirms
-the owner's continuation request; the safer offline alternative was used.
-No automatic synchronization is performed. The launch record retains the
-rejection reason and actual command:
+records. Automatic approval review rejected the CoreWeave export of private
+configuration and metrics because it did not accept delegated authorization.
+No automatic synchronization is performed. The launch record retains the full
+reason and actual command:
 `/millcreek/home/sunil/nyu-artifacts/science-dl/ticket020/independent-first-pass-launch-v1.json`.
 
-Reproduce from `science-dl/final-project` using the existing general environment,
-tracking environment file and cache settings described in the
+Reproduce from `science-dl/final-project` using the existing general environment
+and cache/numerical settings described in the
 [runner guide](../../FINEWEB_GATE_TRAINING.md):
 
 ```sh
@@ -75,6 +100,7 @@ After completion, `report_fineweb_continuation.py --run <continuation-directory>
 --output <new-report-directory>` audits raw evaluation arithmetic, earliest LM
 minimum/ties, retained diagnostic patience, each seeded target window, unique
 first-pass coverage, exact partial normalization and immutable parent lineage.
+It also checks the final optimizer state and every logged learning rate.
 It exports complete scalar trajectories and standalone plots separately from
 the original report. Its selection audit reproduces the original study's
 step-400 minimum and diagnostic stop, and rejects a substituted step-300 result.
