@@ -1,7 +1,7 @@
 # Eight-task supervised spectral gates
 
-**DO NOT MERGE — required verification failed.** GPU qualification and all sixteen
-scientific fits/reload/resume checks are not yet verified. This is a campaign
+**DO NOT MERGE — required verification failed.** All sixteen scientific
+fits/reload/resume checks remain unverified. This is a campaign
 implementation and declared plan, not a result. Valid null/negative task outcomes
 will count as completed experiments; missing machinery evidence will not.
 
@@ -33,7 +33,7 @@ broad sweep, automatic extension or universal minimum step count is used.
 | WikidataQA | 13,168 | 8 × 16 | 103 | 26 | 412 |
 | TruthfulQA | 4,150 statements / 571 questions | 8 × 16 | 33 | 9 | 132 |
 
-Microbatches are conservative candidates pending the bounded 3090 qualification.
+Microbatches passed the bounded 3090 shape qualification described below.
 Batch 4 is used for selection and new assessment measurements. Reused baseline
 predictions retain their complete original software/numerics/scorer/batch
 configuration. Updates preserve actual valid-target normalization, including
@@ -68,11 +68,50 @@ either shared environment during jobs. Source snapshots are exported from a
 committed head, hashed and made read-only; each run checks the snapshot and saves
 its exact plan/config input. New code edits cannot change a running snapshot.
 Full fits require the orchestrator-reviewed exact plan digest.
+The general runtime lacks PyArrow. Both worker launchers and job subprocesses
+therefore use the smoke-qualified locked `--with pyarrow==19.0.1` overlay.
+This adds the optional dependency without synchronizing the shared `.venv`.
 
 The bounded smoke uses Bios Gender independent gates, longest-row forward/backward
 checks for Bios microbatch 4 and CounterFact microbatch 8, three effective-batch
 updates and an actual grouped adapter scoring fixture. It measures compatibility,
 memory and update time without assessment. It is not an LR-selection result.
+
+## Measured 3090 qualification
+
+The [bounded smoke](smoke-3090.json) passes on Bumbershoot1 GPU 0 with driver
+580.178.04, PyTorch 2.14.1+cu126 and CUDA runtime 12.6. All 84 original-factor
+targets are present; 86,016 independent logits are the only trainable parameters.
+Exact exposure is 384 examples / 384 valid targets / 40,147 input tokens.
+Frozen state, source restoration, finite gradients and gate-only optimization
+pass; the device lease is released. Independent CPU archive checks confirm
+three steps, 384 unique rows, unchanged factor references, changed finite gate
+logits and compact checkpoints without embedded factors.
+
+| Qualification shape | Microbatch | Tokens/sequence | Peak PyTorch allocated |
+| --- | ---: | ---: | ---: |
+| Longest CounterFact fitting row | 8 | 171 | 9.68 GiB |
+| Longest Bios Gender fitting row | 4 | 297 | 9.23 GiB |
+
+Three Bios Gender updates take **5.608 / 5.416 / 5.050 seconds**, median 5.416
+seconds per effective batch of 128 (23.64 examples/second). Driver elapsed time
+is 166.31 seconds, including setup/checks; the three-update Trainer reports
+18.01 seconds. Training-window CE is 3.73623 → 0.76485 → 0.25218. These are fitting
+windows, not held-out improvements. The smoke cosine horizon is three updates,
+distinct from the campaign horizon.
+
+At that short-profile median, the 868-update Bios Gender ceiling would require
+about **78.35 optimizer minutes per model**, before selection, full fitting loss,
+controls, assessment, checkpoint/recovery and setup costs. This is a rough
+optimizer-only projection from three updates, not a complete runtime forecast
+or cap. Other tasks/formulations and full evaluation costs remain unmeasured.
+Peak counters reset at Trainer construction; the original smaller training
+peak and 11.06 GiB reserved peak are retained separately in the evidence.
+
+The measured shapes support the declared microbatches. LR 0.3 remains the
+starting candidate; the compatibility smoke neither tunes it nor establishes
+the quality of a full fit. Every task still receives its grouped adapter smoke
+and each actual fit must pass selected reload and relocated resume checks.
 
 Each fit saves validation envelopes/rows, step scalar curves, initial/final/
 selected gates, full fitting CE at those states, selected reload, one relocated
@@ -112,7 +151,7 @@ exercise the actual TruthfulQA evaluator/Trainer boundary, pointwise versus QA
 loss, grouped roles/masks/counts, partial accumulation, selected reload, relocated
 resume of both formulations, external-factor tampering, fixed plans and leases.
 Existing policy/legacy tests cover score patience and old checkpoint behavior.
-GPU qualification and every actual fit's required checks remain unverified.
+The 3090 qualification passes; every actual fit's required checks remain unverified.
 [CPU validation](cpu-validation.json) records commands, source hashes and the
 final focused 14-test pass; durable raw console logs are bound by the index.
 

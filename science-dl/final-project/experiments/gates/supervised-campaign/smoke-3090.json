@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "status": "bounded 3090 compatibility smoke passed; full campaign unlaunched",
+  "source_head": "e1aac1200eace14203fdf76f0d167ef893da8582",
+  "plan_identity_sha256": "7af11f0286fe4ed5486d4bf66fb8f5b6930fda606710419d198a3978567f6562",
+  "raw_report": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/smoke/bios_gender-independent/report.json",
+    "sha256": "c0376c7755b296a2da7403d979d9b82e6a0fe754e87c417f39675efe8b06dbef"
+  },
+  "console": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/console/3090-smoke-v1.txt",
+    "sha256": "f2de96d406aa1277361a397ad7b26cd491a8fc8d6824adbce425c8eb00e6e9da"
+  },
+  "launch_record": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/orchestrator-smoke-launch-v1.json",
+    "sha256": "71f172a1326e32af095e69094d4c13bed85f0c224ad56a5968547a9543fc53b7"
+  },
+  "hardware": {
+    "host": "bumbershoot1",
+    "uuid": "GPU-9d7d0333-b823-a27a-69fc-70ce1a017cb4",
+    "name": "NVIDIA GeForce RTX 3090",
+    "torch": "2.14.1+cu126",
+    "cuda_runtime": "12.6",
+    "python": "3.13.1",
+    "driver": "580.178.04"
+  },
+  "raw_checks": {
+    "smoke": true,
+    "frozen": true,
+    "source_restored": true
+  },
+  "short_task_shape": {
+    "finite": true,
+    "forward_backward_seconds": 0.41071286192163825,
+    "peak_allocated_bytes": 10392432640,
+    "microbatch": 8,
+    "longest_tokens": 171
+  },
+  "bios_shape": {
+    "finite": true,
+    "forward_backward_seconds": 0.27665115613490343,
+    "peak_allocated_bytes": 9908699136,
+    "microbatch": 4,
+    "longest_tokens": 297
+  },
+  "update_seconds": [
+    5.608281900174916,
+    5.415600982028991,
+    5.049735588952899
+  ],
+  "median_update_seconds": 5.415600982028991,
+  "examples_per_second_at_median": 23.63541930521697,
+  "effective_batch": 128,
+  "microbatch": 4,
+  "accumulation": 32,
+  "committed_examples": 384,
+  "answer_tokens": 384,
+  "input_tokens": 40147,
+  "losses": [
+    3.7362263277173042,
+    0.7648466043174267,
+    0.2521752235479653
+  ],
+  "driver_elapsed_seconds": 166.31192333530635,
+  "driver_peak_allocated_bytes": 8053294080,
+  "driver_peak_reserved_bytes": 11876171776,
+  "memory_note": "Trainer resets peak counters; worst shape is preserved separately, not replaced by the smaller training-phase peak.",
+  "actual_smoke_run_config": {
+    "initialization_seed": 11,
+    "training_seed": 13,
+    "shuffle_seed": 17,
+    "learning_rate": 0.3,
+    "scheduler": "cosine",
+    "microbatch_size": 4,
+    "accumulation_steps": 32,
+    "max_steps": 3,
+    "optimizer": "adam",
+    "warmup_steps": 0,
+    "max_grad_norm": 0.0,
+    "adam_beta1": 0.9,
+    "adam_beta2": 0.999,
+    "adam_epsilon": 1e-08,
+    "save_steps": 3,
+    "validation_steps": 0,
+    "logging_steps": 1,
+    "save_total_limit": 2
+  },
+  "original_factor_targets": 84,
+  "trainable_parameters": 86016,
+  "initial_checkpoint_bytes": 455363,
+  "independent_cpu_archive_checks": {
+    "three_steps_and_384_unique_rows": true,
+    "exact_384_valid_targets": true,
+    "run_identity_matches_declared_smoke_config": true,
+    "84_reference_targets_without_embedded_factors": true,
+    "initial_and_final_reference_bindings_identical": true,
+    "finite_86016_final_gate_logits": true,
+    "gate_logits_changed": true,
+    "max_gate_logit_change": 0.6002440452575684
+  },
+  "assessment_scored": false,
+  "lease_released": true,
+  "limits": [
+    "Three updates are a compatibility/shape measurement, not steady-state throughput or an LR study.",
+    "The cosine horizon was three updates, not the campaign four-epoch horizon.",
+    "Selected reload and recovery checks remain required for every actual fit.",
+    "Only Bios Gender optimizer throughput was measured; other tasks and full evaluation costs are unmeasured."
+  ],
+  "bios_gender_optimizer_only_four_epoch_projection_minutes": 78.34569420668608
+}
