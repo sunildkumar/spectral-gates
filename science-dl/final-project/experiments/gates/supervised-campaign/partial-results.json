@@ -20,25 +20,26 @@
         "counterfact",
         "hotpotqa",
         "fever",
-        "epistemic"
+        "epistemic",
+        "truthfulqa"
       ],
       "score": null
     }
   },
   "summary": {
-    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/reports/partial-04/summary.json",
-    "sha256": "e1ccd781b71539dec8bd9160adee4d8ee529bd977a72a5a1cca075ced1a6591f"
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/reports/partial-05/summary.json",
+    "sha256": "df271c19e6581336d789dc2e47275e7e1945ab54b0f1e55c52357863c5688a9c"
   },
   "comparisons": {
-    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/reports/partial-04/comparisons.jsonl",
-    "sha256": "c57435027d09ca47f52a2df018a9572fe00c8ceec2ddce9b90e7432e110ab273"
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/reports/partial-05/comparisons.jsonl",
+    "sha256": "bf26df19923ab542c297b65dacd30439edc77f5be9460632eb1bfd4baee869b6"
   },
   "checkpoint_registry": {
-    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/reports/partial-04/checkpoint-registry.jsonl",
-    "sha256": "1577977abc5f3d862851d1ec725afefbd952dcf0bbbcf42902ae2c6853fa8711"
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/reports/partial-05/checkpoint-registry.jsonl",
+    "sha256": "9da93b1b07b0d54035550c93d47360e4e3aeae0d4cfc301a444f4381501bbccc"
   },
   "reporter_source": {
-    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/reports/partial-04/summarize_supervised_campaign.py",
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/reports/partial-05/summarize_supervised_campaign.py",
     "sha256": "71e07c0d91dc4f90f212a82aae13655c3a2e35353ea9313ad3ca80d1c98eb325"
   },
   "audited_jobs": [
@@ -232,6 +233,28 @@
         "selected_minus_base_95": [
           -0.006660530052102963,
           0.0012946515686164542
+        ],
+        "selected_minus_initial_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "checks": "all required flags true; selection/patience independently replayed"
+    },
+    {
+      "id": "truthfulqa-cutoff",
+      "base": 0.456217160678547,
+      "initial": 0.45636945146912145,
+      "selected": 0.45636945146912145,
+      "selected_step": 0,
+      "paired_uncertainty": {
+        "method": "paired group percentile bootstrap, row-weighted original task metric",
+        "numpy_version": "2.5.4",
+        "seed": 23023,
+        "repetitions": 2000,
+        "selected_minus_base_95": [
+          -0.0002898262304455432,
+          0.0006310346317331595
         ],
         "selected_minus_initial_95": [
           0.0,
