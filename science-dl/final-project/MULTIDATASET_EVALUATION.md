@@ -7,9 +7,11 @@ The suite adapter calls `suite_scoring.evaluate_manifest` and
 It resolves the active handle on each measurement, including after resume or
 selected-checkpoint reload. Single, two and all-MLP target lists use this API.
 
-The dependency is reviewed 018 commit
-`e69a25a744bd9b39227a7aba1362582f67672205`. The
-[baseline index reference](experiments/base-evaluation/artifacts.json) supplies
+Ticket 018 is merged into `main` through
+`ce0b55da1a2c452986a2e23614eb3eab8d4ff66b`; this change now targets `main`.
+The original verification used reviewed 018 commit
+`e69a25a744bd9b39227a7aba1362582f67672205`, retained as execution provenance.
+The [baseline index reference](experiments/base-evaluation/artifacts.json) supplies
 the paths, expected byte hashes and content-addressed baseline identity. Keep
 the frozen suite, protocols, monitoring membership and numerical settings.
 This adapter does not prepare new scientific datasets or select checkpoints.
