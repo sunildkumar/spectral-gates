@@ -13,13 +13,23 @@ No rank sweep or restricted-placement parameter matching is proposed.
 
 ## Implementation and contracts
 
-[`lora_adapters.py`](../../../lora_adapters.py) computes
-`base(x) + B(A(x))`: rank 1, alpha 1, scaling 1, dropout 0, Kaiming-uniform A
-and exactly zero B. Attention, original MLP weights, biases, embeddings and head
-remain frozen. All target modules are resolved before installation.
-The existing shared runtime has PyTorch 2.14.1+cu126 and Transformers 5.20.2;
-PEFT is absent. The small native PyTorch wrapper avoids a new framework or any
-shared-environment change. No quantization or mixed precision is introduced.
+[`lora_adapters.py`](../../../lora_adapters.py) uses **Hugging Face PEFT 0.21.0**
+for adapter injection, initialization, forward execution and adapter state
+extraction/loading. `LoraConfig` declares rank 1, alpha 1, scaling 1, dropout 0,
+`bias="none"` and `init_lora_weights=True` (Kaiming-uniform A, exactly zero B).
+Attention, original MLP weights, biases, embeddings and head remain frozen.
+The explicit target list covers only the 84 MLP matrices. No custom LoRA layer
+or parallel reference implementation remains.
+
+PEFT's supported `inject_adapter_in_model` API keeps the original model object
+and module paths, preserving the shared trainer's restore/resume interface.
+`get_peft_model_state_dict` and `set_peft_model_state_dict` own adapter state
+serialization. The local handle adds provenance, diagnostics and restoration,
+without implementing adapter mathematics. The optional locked `lora` dependency
+group pins PEFT; it is separate from the preserved LASER environment.
+CPU checks use PEFT 0.21.0, PyTorch 2.14.1+cu126, Transformers 5.20.2 and
+Accelerate 1.11.0 in a temporary PEFT-enabled environment. The running shared
+environment is unchanged. No quantization or mixed precision is introduced.
 
 [`lora_campaign.py`](../../../lora_campaign.py) prepares eight configurations
 from the hash-checked 023 plan and replayed 022 manifest. It deliberately leaves
@@ -53,8 +63,10 @@ Load preserves Torch RNG. Initial/final/selected integrity checks should use
 Snapshots do not repeatedly hash the backbone at each selection event.
 
 The shared trainer retains legacy filenames `best/gates.pt`, `gates.pt` and
-`selected_gates.pt`; their payload format is explicitly `qwen-mlp-lora`, not a
-spectral checkpoint. Resume preserves selection, patience, scheduler/optimizer,
+`selected_gates.pt`; their version-2 payload format is `qwen-mlp-peft-lora`.
+It contains PEFT-standard adapter tensor keys and binds PEFT's package version.
+Earlier native-wrapper artifacts are a different format and are rejected.
+Resume preserves selection, patience, scheduler/optimizer,
 RNG and data cursor through the same trainer. For 025, load a selected snapshot
 through `LoRACheckpoints` on its exact frozen base; never pass it to `qg.load_gates`.
 The eventual registry must retain source task/plan/data identities, selected
@@ -84,8 +96,9 @@ These checks establish implementation behavior, not task-performance results.
 
 1. Freeze the reviewed source/config hashes and obtain an explicit host/UUID
    allocation after prior jobs release it. Keep all outputs beneath the unique
-   persistent `ticket024` artifact root. Reuse the general environment read-only
-   with `uv run --no-sync`; do not synchronize it on either shared-NFS host.
+   persistent `ticket024` artifact root. Use a compatible PEFT-enabled runtime
+   with `uv run --no-sync`; do not synchronize a running environment on either
+   shared-NFS host.
 2. Qualify each task adapter and initial logits, then profile the longest real
    fitting row with the declared microbatch and, if feasible, one doubled
    microbatch dividing 128. Profile three effective-batch updates for throughput
@@ -110,14 +123,17 @@ These checks establish implementation behavior, not task-performance results.
 
 ## Reproduction
 
-From `science-dl/final-project`, set `UV_PROJECT_ENVIRONMENT` to the existing
-compatible general environment. Set `UV_CACHE_DIR` and `MPLCONFIGDIR` to writable
-scratch locations if necessary.
+From `science-dl/final-project`, set `UV_PROJECT_ENVIRONMENT` to a compatible
+PEFT-enabled runtime. Set `UV_CACHE_DIR` and `MPLCONFIGDIR` to writable scratch
+locations if necessary. On a fresh machine or in an unused temporary environment,
+`uv sync --locked --group lora` installs the default CUDA/dev stack plus PEFT;
+for CPU wheels use `--no-default-groups --group cpu --group dev --group lora`.
+These setup commands must not target another job's environment.
 
 ```sh
 export CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 export TOKENIZERS_PARALLELISM=false HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
-uv run --no-sync pytest -q tests/test_lora.py tests/test_gate_training.py \
+uv run --no-sync python -m pytest -q tests/test_lora.py tests/test_gate_training.py \
   tests/test_supervised_training.py tests/test_supervised_campaign.py \
   tests/test_gate_data.py tests/test_supervised_tasks.py
 uv run --no-sync python verify_lora_cpu.py --output /path/to/new/pinned-model-cpu.json
@@ -127,5 +143,13 @@ uv run --no-sync python lora_campaign.py \
 ```
 
 Set `HF_HOME` to the existing pinned-model cache for the pretrained check.
-No dependency installation, download, GPU job or benchmark assessment is needed
-for these commands.
+Once that runtime and model cache are prepared, these verification commands need
+no downloads, GPU job or benchmark assessment. LoRA fixtures skip explicitly when
+the optional dependency is absent; a skipped run does not verify LoRA.
+
+The integration follows the [PEFT 0.21.0 LoRA documentation](https://huggingface.co/docs/peft/v0.21.0/en/package_reference/lora)
+and [adapter injection guide](https://huggingface.co/docs/peft/v0.21.0/en/developer_guides/low_level_api).
+The shared `GateTrainer` is a Hugging Face `Trainer` subclass. Its ordinary Adam
+optimizer trains both A and B without weight decay. LoRA-FA (fixed A) and LoRA+
+(different A/B learning rates) are optional method variants, not part of this
+plain rank-one baseline.

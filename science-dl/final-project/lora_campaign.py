@@ -19,7 +19,7 @@ from transformers import set_seed
 import qwen_gates as qg
 from gate_evaluation import content_digest, file_digest
 from gate_training import GateTrainer
-from lora_adapters import LoRACheckpoints, install_lora
+from lora_adapters import PEFT_VERSION, LoRACheckpoints, install_lora
 from supervised_campaign import write_json
 from supervised_tasks import TASKS, checked, load_contract
 from supervised_training import ExposurePolicy
@@ -70,7 +70,14 @@ def make_plan(gate_plan_path, artifact_root, source_head):
                 "effective_batch": 128,
                 "fitting_rows": rows,
                 "evaluation_batch": reference["evaluation_batch"],
-                "adapter": {"rank": 1, "alpha": 1, "dropout": 0, "placement": "all-84-MLP"},
+                "adapter": {
+                    "library": "peft",
+                    "version": PEFT_VERSION,
+                    "rank": 1,
+                    "alpha": 1,
+                    "dropout": 0,
+                    "placement": "all-84-MLP",
+                },
                 "device": None,
                 "output": str(Path(artifact_root).resolve() / "runs" / f"{task}-lora-r1"),
             }
@@ -88,6 +95,13 @@ def make_plan(gate_plan_path, artifact_root, source_head):
         "contract": gate_plan["contract"],
         "manifest_identity_sha256": manifest["identity_sha256"],
         "runtime": gate_plan["runtime"],
+        "adapter_runtime": {
+            "peft": PEFT_VERSION,
+            "torch_base_version": "2.14.1",
+            "transformers": "5.20.2",
+            "accelerate": "1.11.0",
+            "dependency_group": "lora",
+        },
         "shared_environment_synchronized": False,
         "model": gate_plan["model"],
         "numerics": gate_plan["numerics"],

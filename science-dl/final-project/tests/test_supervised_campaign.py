@@ -52,6 +52,9 @@ def test_actual_truthful_envelope_partial_windows_reload_and_resume(tmp_path, fo
         handle = make_handle() if formulation == "lora" else make_handle(formulation)
         handle.model.config.max_position_embeddings = 2048
         if formulation == "lora":
+            pytest.importorskip(
+                "peft", reason="Use the pinned LoRA dependency group or CPU overlay"
+            )
             torch.manual_seed(11)
             handle = install_lora(handle.restore(), require_pinned_shapes=False)
             codec = LoRACheckpoints(require_pinned_shapes=False)
@@ -104,11 +107,15 @@ def test_actual_truthful_envelope_partial_windows_reload_and_resume(tmp_path, fo
     assert campaign.frozen_digest(resumed.model) == frozen
     checkpoint = torch.load(tmp_path / "full/best/gates.pt", weights_only=True)
     if formulation == "lora":
-        assert checkpoint["format"] == "qwen-mlp-lora"
-        assert all(name.endswith((".lora_A", ".lora_B")) for name in checkpoint["adapters"])
+        assert checkpoint["format"] == "qwen-mlp-peft-lora"
+        assert all(
+            name.endswith((".lora_A.weight", ".lora_B.weight")) for name in checkpoint["adapters"]
+        )
     else:
         assert checkpoint["format"] == "referenced-original-factors"
-        assert not {"U", "s", "Vh"} & next(iter(checkpoint["targets"].values()))["state_dict"].keys()
+        assert (
+            not {"U", "s", "Vh"} & next(iter(checkpoint["targets"].values()))["state_dict"].keys()
+        )
     rows = list(map(json.loads, (tmp_path / "full.jsonl").read_text().splitlines()))
     assert rows[0]["result"]["identity"] == selection.identity
     assert rows[0]["result"]["metrics"]["primary_metric"] == "mc2"

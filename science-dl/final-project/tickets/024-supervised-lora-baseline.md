@@ -1,6 +1,7 @@
 # 024: Compare supervised spectral gates with LoRA
 
-**Status:** CPU implementation verified; campaign incomplete, PR must remain draft.
+**Status:** Hugging Face PEFT 0.21.0 CPU implementation verified; campaign incomplete,
+PR must remain draft.
 [Implementation, CPU evidence and proposed GPU plan](../experiments/lora/supervised-baseline/README.md).
 GPU profiling, pilots, fitting, recovery and assessment remain unverified and
 require root review/allocation. No GPU work was run in the CPU phase.

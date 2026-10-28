@@ -50,6 +50,7 @@ def verify():
         "runtime": {
             "torch": torch.__version__,
             "transformers": __import__("transformers").__version__,
+            "peft": __import__("peft").__version__,
         },
         "device": "cpu",
         "benchmark_data_loaded": False,

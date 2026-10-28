@@ -14,13 +14,17 @@ cpu = ["torch==2.14.1", "transformers==5.20.2", "accelerate==1.11.0"]
 cuda = ["torch==2.14.1", "transformers==5.20.2", "accelerate==1.11.0"]
 laser = ["torch==2.8.0", "transformers==4.57.6"]
 dev = ["pytest>=8,<10", "ruff>=0.14,<1"]
+lora = ["peft==0.21.0"]
 recovery-data = [
     "pyarrow==19.0.1",
 ]
 
 [tool.uv]
 default-groups = ["cuda", "dev"]
-conflicts = [[{ group = "cpu" }, { group = "cuda" }, { group = "laser" }]]
+conflicts = [
+    [{ group = "cpu" }, { group = "cuda" }, { group = "laser" }],
+    [{ group = "lora" }, { group = "laser" }],
+]
 
 [tool.uv.sources]
 torch = [

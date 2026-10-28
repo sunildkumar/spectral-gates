@@ -14,6 +14,8 @@ from lora_adapters import LoRACheckpoints, backbone_digest, install_lora
 from lora_campaign import build_lora_trainer
 from supervised_training import PreparedAnswerCollator, SupervisedTask
 
+pytest.importorskip("peft", reason="Use the pinned LoRA dependency group or CPU overlay")
+
 
 def model():
     return make_handle().restore()
@@ -68,8 +70,9 @@ def test_exact_initial_identity_all_targets_and_adapter_only_gradients():
     loss = answer_loss(base(**batch_inputs(batch)).logits, batch)
     (loss["per_example_sum"].sum() / sum(batch["answer_lengths"])).backward()
     assert all(p.grad is not None and bool(p.grad.isfinite().all()) for p in parameters.values())
-    assert all(torch.count_nonzero(p.grad) == 0 for n, p in parameters.items() if n.endswith("A"))
-    assert all(torch.count_nonzero(p.grad) > 0 for n, p in parameters.items() if n.endswith("B"))
+    assert all(torch.count_nonzero(p.grad) == 0 for n, p in parameters.items() if ".lora_A." in n)
+    assert all(torch.count_nonzero(p.grad) > 0 for n, p in parameters.items() if ".lora_B." in n)
+    assert all(type(module).__module__.startswith("peft.") for module in handle.modules.values())
     assert all(p.grad is None for p in base.parameters() if not p.requires_grad)
     with pytest.raises(ValueError, match="already contains LoRA"):
         install_lora(base, require_pinned_shapes=False)
@@ -171,6 +174,7 @@ def test_relocated_resume_selection_patience_cursor_and_selected_reload(tmp_path
     resumed.model.eval()
     logits = resumed.model(**batch_inputs(batch)).logits.detach()
     loaded.restore()
+    assert not hasattr(resumed.model, "peft_config")
     reloaded = codec.load(resumed.model, expected)
     assert torch.equal(resumed.model(**batch_inputs(batch)).logits, logits)
     assert (

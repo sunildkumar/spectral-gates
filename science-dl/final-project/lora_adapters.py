@@ -1,29 +1,39 @@
-"""Apply rank-one additive MLP adapters to a frozen, revision-bound Qwen model.
+"""Inject Hugging Face PEFT LoRA into a frozen, revision-bound Qwen model.
 
-The forward path is W x + B(A x), with random A, zero B, unit scaling and no
-dropout. Small adapter-only checkpoints bind every frozen tensor and ordered
-target shape, and plug into the shared trainer's checkpoint codec. No pretrained
-weights, optimizer state or task data are embedded in adapter artifacts.
+PEFT owns adapter initialization, forward execution and adapter state loading.
+The integration handle supplies the existing trainer's parameter/restore
+interface. Its small checkpoint envelope binds PEFT's adapter-only state to every
+frozen tensor and ordered target shape, without embedding pretrained weights.
 """
 
 import hashlib
-import math
 from copy import deepcopy
 
 import torch
 from torch import nn
-from torch.nn import functional as F
 
 import qwen_gates as qg
+
+PEFT_VERSION = "0.21.0"
+ADAPTER = "default"
+
+
+def peft_library():
+    """Require the tested maintained adapter release without altering the runtime."""
+    import peft
+
+    if peft.__version__ != PEFT_VERSION:
+        raise ValueError(f"Expected peft=={PEFT_VERSION}, got {peft.__version__}")
+    return peft
 
 
 def backbone_digest(model):
     """Hash frozen state with canonical pre-wrapper names, without a model copy."""
     digest = hashlib.sha256()
     for name, tensor in model.state_dict().items():
-        if name.endswith((".lora_A", ".lora_B")):
+        if ".lora_A." in name or ".lora_B." in name:
             continue
-        name = name.replace(".base.", ".")
+        name = name.replace(".base_layer.", ".")
         digest.update(f"{name}:{tensor.dtype}:{list(tensor.shape)}".encode())
         flat = tensor.detach().reshape(-1)
         for start in range(0, flat.numel(), 262144):
@@ -31,26 +41,12 @@ def backbone_digest(model):
     return digest.hexdigest()
 
 
-class LoRALinear(nn.Module):
-    """Keep a dense projection frozen and add an identity-initialized rank-one update."""
-
-    def __init__(self, base):
-        super().__init__()
-        self.base = base
-        self.lora_A = nn.Parameter(base.weight.new_empty((1, base.in_features)))
-        self.lora_B = nn.Parameter(base.weight.new_zeros((base.out_features, 1)))
-        nn.init.kaiming_uniform_(self.lora_A, a=math.sqrt(5))
-        self.train(base.training)
-
-    def forward(self, inputs):
-        return self.base(inputs) + F.linear(F.linear(inputs, self.lora_A), self.lora_B)
-
-
 class LoRAHandle:
     """Own all installed adapters and restore original modules and gradient flags."""
 
-    def __init__(self, model, modules, flags, manifest):
+    def __init__(self, model, modules, originals, flags, manifest):
         self.model, self.modules, self.flags, self.manifest = model, modules, flags, manifest
+        self.originals = originals
         self.module_paths = list(modules)
         self.active = True
 
@@ -60,7 +56,7 @@ class LoRAHandle:
         ):
             raise RuntimeError("Owned LoRA modules are no longer installed")
         return [
-            (f"{path}.{name}", getattr(module, name))
+            (f"{path}.{name}.{ADAPTER}.weight", getattr(module, name)[ADAPTER].weight)
             for path, module in self.modules.items()
             for name in ("lora_A", "lora_B")
         ]
@@ -83,8 +79,9 @@ class LoRAHandle:
     def restore(self):
         if self.active:
             self.adapter_parameters()
-            for path, module in self.modules.items():
-                self.model.set_submodule(path, module.base)
+            for path, original in self.originals.items():
+                self.model.set_submodule(path, original)
+            del self.model.peft_config
             for parameter, flag in self.flags:
                 parameter.requires_grad_(flag)
             self.active = False
@@ -97,9 +94,10 @@ def install_lora(model, *, require_pinned_shapes=True):
     Production requires the pinned 28-layer, 1024/3072-dimensional architecture.
     Tiny Qwen fixtures may explicitly waive only that shape/count check.
     """
-    qg._validate_model(model, qg.REVISION)
-    if any(isinstance(module, LoRALinear) for module in model.modules()):
+    if hasattr(model, "peft_config"):
         raise ValueError("Model already contains LoRA")
+    qg._validate_model(model, qg.REVISION)
+    peft = peft_library()
     paths = [
         f"model.layers.{layer}.mlp.{projection}"
         for layer in range(model.config.num_hidden_layers)
@@ -121,7 +119,8 @@ def install_lora(model, *, require_pinned_shapes=True):
         raise ValueError("Expected all 84 pinned MLP shapes and 344064 rank-one parameters")
     identity = {
         "family": "lora",
-        "implementation": "native-torch-rank-one-v1",
+        "implementation": "huggingface-peft",
+        "peft_version": PEFT_VERSION,
         "model": qg.MODEL,
         "revision": qg.REVISION,
         "base_sha256": backbone_digest(model),
@@ -143,15 +142,43 @@ def install_lora(model, *, require_pinned_shapes=True):
             for path, shape in shapes.items()
         ],
     }
-    # Resolve and validate every target before mutating any model module.
-    modules = {path: LoRALinear(module) for path, module in originals.items()}
+    config = peft.LoraConfig(
+        r=1,
+        lora_alpha=1,
+        lora_dropout=0,
+        target_modules=paths,
+        bias="none",
+        modules_to_save=None,
+        init_lora_weights=True,
+        use_rslora=False,
+        use_dora=False,
+        fan_in_fan_out=False,
+    )
+    # PEFT's low-level injection preserves the original model object and paths,
+    # which the shared trainer needs when restoring and resuming checkpoints.
     flags = [(p, p.requires_grad) for p in model.parameters()]
     for p, _ in flags:
-        p.requires_grad_(False)
         p.grad = None
-    for path, module in modules.items():
-        model.set_submodule(path, module)
-    return LoRAHandle(model, modules, flags, manifest)
+    try:
+        peft.inject_adapter_in_model(config, model, adapter_name=ADAPTER)
+        modules = {path: model.get_submodule(path) for path in paths}
+        handle = LoRAHandle(model, modules, originals, flags, manifest)
+        expected = {id(p) for _, p in handle.adapter_parameters()}
+        if {id(p) for p in model.parameters() if p.requires_grad} != expected:
+            raise ValueError("PEFT trainability differs from the declared A/B tensors")
+        if any(
+            module.r[ADAPTER] != 1 or module.scaling[ADAPTER] != 1 for module in modules.values()
+        ):
+            raise ValueError("PEFT rank/scaling mismatch")
+    except BaseException:
+        for path, original in originals.items():
+            model.set_submodule(path, original)
+        if hasattr(model, "peft_config"):
+            del model.peft_config
+        for p, flag in flags:
+            p.requires_grad_(flag)
+        raise
+    return handle
 
 
 class LoRACheckpoints:
@@ -161,15 +188,19 @@ class LoRACheckpoints:
         self.require_pinned_shapes = require_pinned_shapes
 
     def snapshot(self, handle):
+        handle.adapter_parameters()
+        state = peft_library().get_peft_model_state_dict(
+            handle.model, adapter_name=ADAPTER, save_embedding_layers=False
+        )
         return {
-            "version": 1,
-            "format": "qwen-mlp-lora",
+            "version": 2,
+            "format": "qwen-mlp-peft-lora",
             "manifest": deepcopy(handle.manifest),
-            "adapters": {name: p.detach().cpu().clone() for name, p in handle.adapter_parameters()},
+            "adapters": {name: p.detach().cpu().clone() for name, p in state.items()},
         }
 
     def load(self, model, snapshot):
-        if snapshot.get("version") != 1 or snapshot.get("format") != "qwen-mlp-lora":
+        if snapshot.get("version") != 2 or snapshot.get("format") != "qwen-mlp-peft-lora":
             raise ValueError("Unsupported LoRA checkpoint")
         # Reload must not consume the training RNG during fresh A initialization.
         devices = sorted({p.device.index for p in model.parameters() if p.is_cuda})
@@ -178,7 +209,7 @@ class LoRACheckpoints:
         try:
             if handle.manifest != snapshot["manifest"]:
                 raise ValueError("LoRA frozen model, targets or adaptation identity mismatch")
-            parameters = dict(handle.adapter_parameters())
+            parameters = self.snapshot(handle)["adapters"]
             if parameters.keys() != snapshot["adapters"].keys():
                 raise ValueError("LoRA checkpoint parameter coverage mismatch")
             for name, parameter in parameters.items():
@@ -189,9 +220,13 @@ class LoRACheckpoints:
                     or not bool(value.isfinite().all())
                 ):
                     raise ValueError("Invalid LoRA tensor shape, dtype or value")
-            with torch.no_grad():
-                for name, parameter in parameters.items():
-                    parameter.copy_(snapshot["adapters"][name])
+            result = peft_library().set_peft_model_state_dict(
+                model, snapshot["adapters"], adapter_name=ADAPTER
+            )
+            if result.unexpected_keys or any(
+                ".lora_A." in key or ".lora_B." in key for key in result.missing_keys
+            ):
+                raise ValueError("PEFT adapter state was not fully restored")
         except BaseException:
             handle.restore()
             raise
