@@ -97,6 +97,12 @@ frozen-state, partition and checkpoint checks.
 [Gate training](GATE_TRAINING.md) documents ticket 008's Trainer objectives,
 token-weighted accumulation, gate-only checkpoint/resume and validation hook.
 
+[Shared supervised fitting](SUPERVISED_TRAINING.md) adds task-configured primary
+scores, a separate supervised validation-CE tie-break and resumable stopping in
+fitting-data exposure. The [procedure audit](experiments/gates/supervised-audit/README.md)
+measures microbatch throughput, evaluation/checkpoint overhead and bounded
+CounterFact pilots before the eight-task campaign.
+
 [Shared CounterFact evaluation](GATE_EVALUATION.md) evaluates base, one fixed
 LASER matrix, and saved/in-memory gates on explicit validated partitions.
 Its validation callable returns scalar metrics to the training runner, which

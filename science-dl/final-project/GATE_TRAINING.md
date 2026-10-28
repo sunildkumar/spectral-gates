@@ -81,6 +81,10 @@ loss, then favors the earliest step. Selected gates and metrics go in `best/`.
 Other metrics are logged without selection. Generation scoring is supplied
 separately by ticket 009.
 
+New task-supervised runs can opt into a named primary score and exposure-based,
+resumable early stopping using the [shared supervised contract](SUPERVISED_TRAINING.md).
+This supports scores such as MC2 probability mass without relabeling them accuracy.
+
 The CLI logs to W&B and `metrics.jsonl`. Each update records its loss, learning
 rate **used for that update**, gate-gradient/update norms, gate min/mean/max/mass,
 cutoff, throughput and peak allocated/reserved VRAM. Loss describes pre-update

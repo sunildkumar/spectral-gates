@@ -1,8 +1,18 @@
 # 021: Make supervised all-MLP training practical before scaling
 
-**Status:** Planned; initial read-only audit completed during ticket planning.
-**Dependencies:** 016 training evidence and reviewed 017–020 interfaces. The
-017–020 implementation PRs may still be unmerged; record actual dependency heads.
+**Status:** Implemented; verification complete, awaiting PR review.
+**Dependencies:** Uses merged 016–019 at main `5754afd`; 020 remains separate.
+The published 022 interface was inspected without importing its implementation.
+[Exact dependency identities](../experiments/gates/supervised-audit/dependencies.json).
+
+[Audit and evidence](../experiments/gates/supervised-audit/README.md) record both
+bounded CounterFact pilots, approximately 1.8× optimizer throughput from
+microbatch 16, validation-score selection/patience and cheaper checkpoint
+cadence. Both selected reload and resumed-update checks pass. The cutoff pilot
+stops on score plateau at step 147; independent reaches its two-epoch ceiling.
+The [shared adapter contract](../SUPERVISED_TRAINING.md) includes a separate
+supervised CE tie-break, with resolved exposure policies for all eight tasks.
+Physical GPU 1 is released; the eight-task campaign was not launched.
 
 ## Goal and evidence
 

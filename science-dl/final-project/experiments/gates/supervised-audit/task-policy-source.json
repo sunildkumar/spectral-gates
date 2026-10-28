@@ -1,0 +1,16 @@
+{
+  "source_head": "81b2d3b057bca35f9cabfded5e427c8f68a5657f",
+  "source_path": "science-dl/final-project/experiments/supervised-tasks/counts.jsonl",
+  "source_sha256": "c7a7e08acb664f7cceed60e76cb2d737411d11b019baa962e29727ebec7f88c4",
+  "policy": {
+    "evaluation_epochs": 0.25,
+    "grace_epochs": 0.5,
+    "patience_epochs": 0.75,
+    "budget_epochs": 4.0,
+    "score_min_delta": 0.001
+  },
+  "effective_batch": 128,
+  "steps_invariant_across_divisor_microbatches": true,
+  "microbatch_requires_task_length_profile": true,
+  "campaign_execution": false
+}
