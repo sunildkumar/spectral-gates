@@ -102,6 +102,13 @@ LASER matrix, and saved/in-memory gates on explicit validated partitions.
 Its validation callable returns scalar metrics to the training runner, which
 owns checkpoint selection. Final test evaluation uses a separate explicit command.
 
+[Downstream evaluation and FineWeb LM preparation](EVALUATION_SUITE.md) defines
+the eight frozen task protocols, complete processed pools and grouped monitoring
+subsets, shared likelihood/generation scoring, and document-isolated next-token
+batches. [Preparation evidence](experiments/evaluation-suite/README.md) records
+source identities, actual coverage/storage and CPU checks; base-model suite
+measurements remain separate.
+
 [Qwen controlled recovery](QWEN_RECOVERY.md) documents the fixed FineWeb sample,
 saved-basis teachers, bounded target caches and layer/logit matching protocol.
 

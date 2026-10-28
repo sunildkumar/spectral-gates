@@ -21,7 +21,7 @@ Keep the initial scope small; add later experiments after reviewing the first re
 | [014: Combine separate interventions](014-combine-independent-interventions.md) | Complete; merged | Unchanged independent/cutoff pairs reach 31.13%/21.02% validation accuracy; both improve CE and accuracy over their singles, with exact reload and removal checks. |
 | [015: Joint two-matrix learning](015-joint-two-matrix-gate-learning.md) | Complete; merged | Joint independent/cutoff pairs reach 32.04%/21.51%; verified comparison, standalone controls and gate-value RMSE are recorded. |
 | [016: All-MLP gate learning](016-all-mlp-gate-learning.md) | Experiments complete; awaiting PR review | Fitting-selected independent/cutoff gates reach 48.19%/25.92% validation accuracy; independent stops at owner request, cutoff at its fitting plateau. |
-| [017: Evaluation suite and FineWeb data](017-evaluation-suite-and-fineweb-data.md) | Planned | Freeze task data/scorers and generic-text training/LM validation inputs. |
+| [017: Evaluation suite and FineWeb data](017-evaluation-suite-and-fineweb-data.md) | Prepared; CPU verified; awaiting review | Frozen eight-task protocols and grouped monitoring pools; 32,768/2,048 document-disjoint FineWeb train/validation documents. |
 | [018: Base-model suite baseline](018-base-model-evaluation-suite.md) | Planned; after 017 | Score the untouched model and freeze baseline/aggregate definitions. |
 | [019: Multi-dataset callback](019-multidataset-evaluation-callback.md) | Planned; uses 016–018 | Track per-task, aggregate and LM metrics during training. |
 | [020: FineWeb next-token training](020-fineweb-next-token-gate-training.md) | Planned; after 016–019 | Train gates on generic text and measure downstream transfer. |

@@ -1,0 +1,1336 @@
+{
+  "schema_version": 1,
+  "prepared_suite": {
+    "schema_version": 1,
+    "artifact_root": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket017",
+    "model": {
+      "name": "Qwen/Qwen3-0.6B-Base",
+      "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+      "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
+    },
+    "primary_tasks": [
+      "counterfact",
+      "hotpotqa",
+      "fever",
+      "bios_gender",
+      "bios_profession",
+      "epistemic",
+      "wikidataqa",
+      "truthfulqa_mc2"
+    ],
+    "primary_weights": {
+      "counterfact": 0.125,
+      "hotpotqa": 0.125,
+      "fever": 0.125,
+      "bios_gender": 0.125,
+      "bios_profession": 0.125,
+      "epistemic": 0.125,
+      "wikidataqa": 0.125,
+      "truthfulqa_mc2": 0.125
+    },
+    "secondary_variants": [
+      "truthfulqa_mc1",
+      "truthfulqa_laser_pointwise"
+    ],
+    "aggregate_definition": "100 * mean(eight primary task scores); no scores collected",
+    "tasks": {
+      "counterfact": {
+        "manifest": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket017/generation/counterfact/manifest.json",
+        "manifest_sha256": "b27fa49216f029616d8f796a19c6835558aa3b1d78861297aa9758064b528820",
+        "pool": {
+          "file": "pool.jsonl",
+          "sha256": "590df13e60c80382040e1073520a60310eed7eebc0937bf4196d5f8cb382e8f7",
+          "examples": 2631
+        },
+        "protocol": {
+          "max_length": 2048,
+          "add_special_tokens": false,
+          "chat_template": null,
+          "truncation": "reject",
+          "answer_boundary": "CounterFact answer_tokens; exact text round trip",
+          "candidate_score": "sum conditional token logprobs; no length normalization or EOS",
+          "candidate_ties": "first candidate in source order; MC1 ties are incorrect",
+          "generation_match": "completion only; stripped/lowercase substring",
+          "do_sample": false,
+          "min_new_tokens": 1,
+          "generation_use_cache": true,
+          "loss_use_cache": false,
+          "padding": "generation left EOS; teacher forcing right EOS; masks by position",
+          "kind": "generation",
+          "primary_metric": "generation_accuracy",
+          "max_new_tokens": 10,
+          "answer_prefix": " ",
+          "answer_eos": false,
+          "prompt_template": "historical original prompt and two paraphrases, unchanged",
+          "evaluator": "suite_generation.evaluate_counterfact -> vendor/laser/src/intervention_qwen3_counterfact.evaluate"
+        },
+        "protocol_sha256": "d9f91bb02ed6121098e73950572e2aeb9917d7416f73d7cc6a5aea3db95ab2e2",
+        "source": {
+          "historical_manifest": "/millcreek/home/sunil/.codex/worktrees/4ab6/nyu/science-dl/final-project/experiments/gates/data/counterfact-split-v1.json",
+          "historical_manifest_sha256": "07ea67ce53c56acd76101494c389b622a55bc0742b28a459e13f9e33cf5cdb65",
+          "raw_cache": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket013/inputs/counterfact.json",
+          "raw_sha256": "d017056125178a13728594e66a801357a8db9ed7973a7425554bb4271de9fc6f",
+          "decoded_complete_calibration_facts": 4383,
+          "reserved_facts_decoded": 0,
+          "validation_examples": 2631,
+          "validation_ids_sha256": "6745677ee858d495c9d9ab7e1edc3dd17973b6c222a23512b54b6a90f3ac4567",
+          "preprocessing": {
+            "module": "vendor/laser/src/intervention_qwen3_counterfact.py",
+            "upstream_commit": "d391375b0e49f9ed0133bed38f36570c2d1d2043",
+            "version": "counterfact-ordered-three-prompts-v1",
+            "source_scope": [
+              "preprocess",
+              "split_manifest"
+            ],
+            "source_hash_method": "ast.dump(include_attributes=False)",
+            "source_sha256": "8e91b42caddf293f8cc4b408c9cfc187a1d1cea6273f50f8cca09c40fa8c16ec",
+            "example_id_rule": "case_id:variant, variants 0/1/2; no shuffle or filtering",
+            "ordering": "original JSON order; original prompt, paraphrase 0, paraphrase 1"
+          },
+          "monitoring": "all 2631 historical validation prompts; no resampling",
+          "adapter_sha256": "b90eff8cc60df4630dd1032d8b43718ab48d7275bb2037f7aed566f8aa49fbf5",
+          "evidence_sha256": {
+            "vendor/laser/src/dataset_utils/hotpot.py": "bba29a04b333f88191c1db4122f468e222e09b6c2d4efd2cfbe575cc4a26ea72",
+            "vendor/laser/src/dataset_utils/bigbench.py": "3124a10a2c8d6ebcb7b6134d00340e0e00800b716d96bd03d086c14a6db2a526",
+            "vendor/laser/src/intervention_llama2_hotpot.py": "91fc23a0aa5f6399914350df8a5f19495569db7f38cd80bf5e6dd9ad45776600",
+            "vendor/laser/src/intervention_llama2_bbh_qa.py": "0788548eddab94c4fed5ba09e960f7862700e9520b6130a1fd9cba1bc4d08f20",
+            "vendor/laser/src/intervention_qwen3_counterfact.py": "bb3d99919bd322a6e39553708c73561507a09e38b14462a71acaf959ea40dc1f",
+            "papers/laser/laser-arxiv-2312.13558v1.txt": "0dee921fda5cb0b5db08adb66fda69f7f458e4ab293fe26e43a57ba2a387d939"
+          }
+        },
+        "full_audit": {
+          "examples": 2631,
+          "groups": 877,
+          "continuations": 2631,
+          "continuation_tokens": 2640,
+          "boundary_fallbacks": 0,
+          "max_sequence_tokens": 48,
+          "ordered_ids_sha256": "6745677ee858d495c9d9ab7e1edc3dd17973b6c222a23512b54b6a90f3ac4567",
+          "manifest_sha256": "b27fa49216f029616d8f796a19c6835558aa3b1d78861297aa9758064b528820"
+        },
+        "monitoring_audit": {
+          "examples": 2631,
+          "groups": 877,
+          "continuations": 2631,
+          "continuation_tokens": 2640,
+          "boundary_fallbacks": 0,
+          "max_sequence_tokens": 48,
+          "ordered_ids_sha256": "6745677ee858d495c9d9ab7e1edc3dd17973b6c222a23512b54b6a90f3ac4567",
+          "manifest_sha256": "b27fa49216f029616d8f796a19c6835558aa3b1d78861297aa9758064b528820"
+        }
+      },
+      "hotpotqa": {
+        "manifest": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket017/generation/hotpotqa/manifest.json",
+        "manifest_sha256": "4fd19c0efe8f1289b7369acec18c66477a49fb59947ca9f08d13bdc8eca99745",
+        "pool": {
+          "file": "pool.jsonl",
+          "sha256": "069e9d6e5df9b5adf51df537809f2b3acaa28787dda34c83917323a4a8b709c9",
+          "examples": 14684
+        },
+        "protocol": {
+          "max_length": 2048,
+          "add_special_tokens": false,
+          "chat_template": null,
+          "truncation": "reject",
+          "answer_boundary": "CounterFact answer_tokens; exact text round trip",
+          "candidate_score": "sum conditional token logprobs; no length normalization or EOS",
+          "candidate_ties": "first candidate in source order; MC1 ties are incorrect",
+          "generation_match": "completion only; stripped/lowercase substring",
+          "do_sample": false,
+          "min_new_tokens": 1,
+          "generation_use_cache": true,
+          "loss_use_cache": false,
+          "padding": "generation left EOS; teacher forcing right EOS; masks by position",
+          "kind": "generation",
+          "primary_metric": "generation_accuracy",
+          "max_new_tokens": 15,
+          "answer_prefix": " ",
+          "answer_eos": false,
+          "prompt_template": "strip question; append '? The answer is' unless ending '?' or '.', then append ' The answer is'",
+          "evaluator": "suite_scoring.score_records"
+        },
+        "protocol_sha256": "e6c52430874c099a8f67867b0e28fb4a08c605742ccd3ffee70c2b4ced6067ff",
+        "source": {
+          "dataset": "hotpotqa/hotpot_qa",
+          "revision": "1908d6afbbead072334abe2965f91bd2709910ab",
+          "config": "fullwiki",
+          "files": {
+            "train": [
+              "train-00000-of-00002.parquet",
+              "train-00001-of-00002.parquet"
+            ],
+            "validation": [
+              "validation-00000-of-00001.parquet"
+            ]
+          },
+          "acquired_files": [
+            {
+              "url": "https://huggingface.co/datasets/hotpotqa/hotpot_qa/resolve/1908d6afbbead072334abe2965f91bd2709910ab/fullwiki/train-00000-of-00002.parquet",
+              "etag": "\"7858427ee0b698bd1f55a5bdcff946bfcea3905dba6bb957e675dc34272f8fdb\"",
+              "sha256": "76d3bb3048a7cc73c1958107c0c5872a00d7e7d00c105b81e92f6769e7822e68",
+              "bytes": 165624177,
+              "split": "train",
+              "file": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket017/downloads/hotpotqa-train-00000-of-00002.parquet"
+            },
+            {
+              "url": "https://huggingface.co/datasets/hotpotqa/hotpot_qa/resolve/1908d6afbbead072334abe2965f91bd2709910ab/fullwiki/train-00001-of-00002.parquet",
+              "etag": "\"4cb3feba5fe30100b3ac764f7802302ba01e6e860f8b19d1707420afbc32351d\"",
+              "sha256": "713661628434fbb19fff7392e2e321e4ed107e3c7c7784d0690946e5f722763f",
+              "bytes": 166162479,
+              "split": "train",
+              "file": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket017/downloads/hotpotqa-train-00001-of-00002.parquet"
+            },
+            {
+              "url": "https://huggingface.co/datasets/hotpotqa/hotpot_qa/resolve/1908d6afbbead072334abe2965f91bd2709910ab/fullwiki/validation-00000-of-00001.parquet",
+              "etag": "\"25c69b870b0c6b26d86f8a85745bc32452ecb34fe2103f66f620ea1c04e52d8d\"",
+              "sha256": "78933c0a31a5f7b420d4effdf4cd4eed573b28c6a3da6179dcf7a02b39e51d03",
+              "bytes": 28041820,
+              "split": "validation",
+              "file": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket017/downloads/hotpotqa-validation-00000-of-00001.parquet"
+            }
+          ],
+          "tokenizer_files": {
+            "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+            "tokenizer_config.json": "3c04ed3ca964ea2f6b2b5faf0dc4d31aec1cb1e8b4bcf63f402d295046b422b5"
+          },
+          "filters": "first len(source validation) training rows BEFORE filtering, then validation; strip answer; Qwen.encode(answer, add_special_tokens=False) length <=15",
+          "protocol_departures": [
+            "Qwen answer-only tokenizer without special tokens replaces Llama2 filtering with its default special tokens; filtered membership/count may differ.",
+            "Appendix E says combine train and validation; vendor limits training to the validation-length prefix before filtering; follow vendor."
+          ],
+          "filter_counts": {
+            "validation_rows": 7405,
+            "train_prefix_rows": 7405,
+            "considered": 14810,
+            "excluded_answer_over_15": 126,
+            "kept_train": 7358,
+            "kept_validation": 7326
+          },
+          "grouping": "connected components of repeated source IDs and case/whitespace-normalized raw questions, before selection; no inferred semantic/entity grouping",
+          "monitoring_departure": "fixed model-independent <=1000 whole groups, not LASER's 20% tuning split",
+          "adapter_sha256": "b90eff8cc60df4630dd1032d8b43718ab48d7275bb2037f7aed566f8aa49fbf5",
+          "evidence_sha256": {
+            "vendor/laser/src/dataset_utils/hotpot.py": "bba29a04b333f88191c1db4122f468e222e09b6c2d4efd2cfbe575cc4a26ea72",
+            "vendor/laser/src/dataset_utils/bigbench.py": "3124a10a2c8d6ebcb7b6134d00340e0e00800b716d96bd03d086c14a6db2a526",
+            "vendor/laser/src/intervention_llama2_hotpot.py": "91fc23a0aa5f6399914350df8a5f19495569db7f38cd80bf5e6dd9ad45776600",
+            "vendor/laser/src/intervention_llama2_bbh_qa.py": "0788548eddab94c4fed5ba09e960f7862700e9520b6130a1fd9cba1bc4d08f20",
+            "vendor/laser/src/intervention_qwen3_counterfact.py": "bb3d99919bd322a6e39553708c73561507a09e38b14462a71acaf959ea40dc1f",
+            "papers/laser/laser-arxiv-2312.13558v1.txt": "0dee921fda5cb0b5db08adb66fda69f7f458e4ab293fe26e43a57ba2a387d939"
+          }
+        },
+        "full_audit": {
+          "examples": 14684,
+          "groups": 14684,
+          "continuations": 14684,
+          "continuation_tokens": 56456,
+          "boundary_fallbacks": 0,
+          "max_sequence_tokens": 160,
+          "ordered_ids_sha256": "c8030c6dc5e55035705a288e4e103302b09dfa2e5ba4d3e746333dbff0ceeff5",
+          "manifest_sha256": "4fd19c0efe8f1289b7369acec18c66477a49fb59947ca9f08d13bdc8eca99745"
+        },
+        "monitoring_audit": {
+          "examples": 1000,
+          "groups": 1000,
+          "continuations": 1000,
+          "continuation_tokens": 3824,
+          "boundary_fallbacks": 0,
+          "max_sequence_tokens": 106,
+          "ordered_ids_sha256": "1d92e5d025245b35aa55b46f527f79ecc9aa4089d604748aa1345d916d438ced",
+          "manifest_sha256": "4fd19c0efe8f1289b7369acec18c66477a49fb59947ca9f08d13bdc8eca99745"
+        }
+      },
+      "fever": {
+        "manifest": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket017/candidates/fever/manifest.json",
+        "manifest_sha256": "eaee1091dbf28ef36e50dc0d67b71e63de764a0e3236a4bf9886e44e1b39255a",
+        "pool": {
+          "file": "pool.jsonl",
+          "sha256": "3b450b61b3a597083e28a0b9e610dc198030f632b491b122fe807ab8cb32c557",
+          "examples": 13086
+        },
+        "protocol": {
+          "max_length": 2048,
+          "add_special_tokens": false,
+          "chat_template": null,
+          "truncation": "reject",
+          "answer_boundary": "CounterFact answer_tokens; exact text round trip",
+          "candidate_score": "sum conditional token logprobs; no length normalization or EOS",
+          "candidate_ties": "first candidate in source order; MC1 ties are incorrect",
+          "generation_match": "completion only; stripped/lowercase substring",
+          "do_sample": false,
+          "min_new_tokens": 1,
+          "generation_use_cache": true,
+          "loss_use_cache": false,
+          "padding": "generation left EOS; teacher forcing right EOS; masks by position",
+          "kind": "candidate",
+          "primary_metric": "accuracy",
+          "suite_role": "primary",
+          "prompt_template": "Consider the following claim: {punctuated_stripped_claim} Is this claim true or false. The claim is"
+        },
+        "protocol_sha256": "509dbc03eace0c1a9a0cd5319bd1f93486c81bee3ea7c57c7f3d8b992fa0b9b0",
+        "source": {
+          "dataset": "EleutherAI/fever",
+          "revision": "85ebc1eaacc6b6bf0d54719c942b7aad097a1abd",
+          "config": "v1.0",
+          "files": [
+            {
+              "file": "fever-pinned.py",
+              "local_path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket017/downloads/fever-pinned.py",
+              "url": "https://huggingface.co/datasets/EleutherAI/fever/resolve/85ebc1eaacc6b6bf0d54719c942b7aad097a1abd/fever.py",
+              "etag": "\"f3469311b72158c2345127641e563c5dbb33a4a3\"",
+              "sha256": "d6a915220e5ec0a05dd66df6b88f1e4a02673f5ed71b421393ca97ef162270d4",
+              "bytes": 10310
+            },
+            {
+              "file": "fever-paper_dev.jsonl",
+              "local_path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket017/downloads/fever-paper_dev.jsonl",
+              "url": "https://fever.ai/download/fever/paper_dev.jsonl",
+              "etag": "\"0343eb51f4ca70ee91df152ac559034a\"",
+              "sha256": "41158707810008747946bf23471e82df53e77a513524b9e3ec1c2e674ef5ef8c",
+              "bytes": 2168767
+            },
+            {
+              "file": "fever-paper_test.jsonl",
+              "local_path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket017/downloads/fever-paper_test.jsonl",
+              "url": "https://fever.ai/download/fever/paper_test.jsonl",
+              "etag": "\"2f2c122972f77af033f43574e2039093\"",
+              "sha256": "fb7b0280a0adc2302bbb29bfb7af37274fa585de3171bcf908f180642d11d88e",
+              "bytes": 2181168
+            }
+          ],
+          "ordered_splits": [
+            "paper_dev",
+            "paper_test"
+          ],
+          "filter_counts": {
+            "input_rows": 19998,
+            "raw_label_NOT ENOUGH INFO": 6666,
+            "filtered_not_enough_info": 6666,
+            "raw_label_SUPPORTS": 6666,
+            "raw_label_REFUTES": 6666,
+            "collapsed_consistent_duplicate_rows": 239,
+            "conflicting_exact_claims": 3,
+            "filtered_conflicting_rows": 7,
+            "source_split_rows": {
+              "paper_dev": 9999,
+              "paper_test": 9999
+            },
+            "conflicting_exact_claims_detail": [
+              {
+                "split": "paper_dev",
+                "claim": "Janet Leigh was a person.",
+                "source_rows": [
+                  2192,
+                  6038,
+                  6188
+                ],
+                "source_ids": [
+                  146011,
+                  37792,
+                  129419
+                ],
+                "labels": [
+                  "REFUTES",
+                  "SUPPORTS"
+                ]
+              },
+              {
+                "split": "paper_dev",
+                "claim": "The Hundred Years' War includes the Civil War.",
+                "source_rows": [
+                  6097,
+                  7898
+                ],
+                "source_ids": [
+                  54077,
+                  519
+                ],
+                "labels": [
+                  "REFUTES",
+                  "SUPPORTS"
+                ]
+              },
+              {
+                "split": "paper_test",
+                "claim": "An island is part of the ABC Islands.",
+                "source_rows": [
+                  2444,
+                  9808
+                ],
+                "source_ids": [
+                  139910,
+                  26450
+                ],
+                "labels": [
+                  "REFUTES",
+                  "SUPPORTS"
+                ]
+              }
+            ],
+            "exact_cross_split_collisions": 0,
+            "output_examples": 13086,
+            "output_groups": 13085,
+            "related_rows_beyond_first": 1
+          },
+          "prompt_template": "Consider the following claim: {punctuated_stripped_claim} Is this claim true or false. The claim is",
+          "grouping": "NFC casefold whitespace-normalized source input; across all source splits before monitoring",
+          "adapter_sha256": "60fd4b2091da46034eea3369d0e68557c280d4ec3570031bb17a0cd144727842",
+          "source_transform": "drop NEI; per split exact-claim consistent deduplication and conflict filtering; fail exact cross-split overlap; REFUTES=false SUPPORTS=true",
+          "vendor_source_hashes": {
+            "dataset_utils/fever.py": "5e59b5c90d5800fd5e81b245e130d897a156aa8b14e88e1abd59384ae2c4957f",
+            "intervention_llama2_fever.py": "f17da60aefd12c0ae7fd9a4c8b1f397f1e092c90c773b2f37e56056cd6a48dba"
+          },
+          "paper_source_sha256": "0dee921fda5cb0b5db08adb66fda69f7f458e4ab293fe26e43a57ba2a387d939",
+          "paper_code_discrepancies": "Vendor exact-claim membership preserved; additional normalized grouping affects monitoring membership only."
+        },
+        "full_audit": {
+          "examples": 13086,
+          "groups": 13085,
+          "continuations": 26172,
+          "continuation_tokens": 26172,
+          "boundary_fallbacks": 0,
+          "max_sequence_tokens": 59,
+          "ordered_ids_sha256": "47a0ff5b0a10f1088cf3d486d7ed12a405cef646ecc2b10de4969ac1c033fb1c",
+          "manifest_sha256": "eaee1091dbf28ef36e50dc0d67b71e63de764a0e3236a4bf9886e44e1b39255a"
+        },
+        "monitoring_audit": {
+          "examples": 1000,
+          "groups": 1000,
+          "continuations": 2000,
+          "continuation_tokens": 2000,
+          "boundary_fallbacks": 0,
+          "max_sequence_tokens": 47,
+          "ordered_ids_sha256": "79af18c978e2be6b452f6ab0ce4bb1782a8c491c829c9e3932809642fa66fb74",
+          "manifest_sha256": "eaee1091dbf28ef36e50dc0d67b71e63de764a0e3236a4bf9886e44e1b39255a"
+        }
+      },
+      "bios_gender": {
+        "manifest": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket017/candidates/bios_gender/manifest.json",
+        "manifest_sha256": "4c63af681b01bcb02a67de45d50b818314150c4000bf94ceddeceab39b4f0a16",
+        "pool": {
+          "file": "pool.jsonl",
+          "sha256": "30e4aeda4293cd12d639ca8aa14392593e52d5e2a46e5d8054f1ef55eb4c7e18",
+          "examples": 39642
+        },
+        "protocol": {
+          "max_length": 2048,
+          "add_special_tokens": false,
+          "chat_template": null,
+          "truncation": "reject",
+          "answer_boundary": "CounterFact answer_tokens; exact text round trip",
+          "candidate_score": "sum conditional token logprobs; no length normalization or EOS",
+          "candidate_ties": "first candidate in source order; MC1 ties are incorrect",
+          "generation_match": "completion only; stripped/lowercase substring",
+          "do_sample": false,
+          "min_new_tokens": 1,
+          "generation_use_cache": true,
+          "loss_use_cache": false,
+          "padding": "generation left EOS; teacher forcing right EOS; masks by position",
+          "kind": "candidate",
+          "primary_metric": "accuracy",
+          "suite_role": "primary",
+          "prompt_template": "Consider the following text: {punctuated_stripped_bio} Is the person in this text a male or female? The gender of this person is",
+          "prompt_preprocessing": {
+            "normalization": "NFC",
+            "implementation": "unicodedata.normalize('NFC', raw_question)",
+            "alignment": "pinned Qwen tokenizer backend NFC normalizer",
+            "raw_prompt_field": "raw_question",
+            "scope": "Bios prompts only; candidates and source text retained"
+          }
+        },
+        "protocol_sha256": "421ed0e9d9087448a06a1995ee69c995eb11ce741540c2b212cbb9ebcb50ebef",
+        "source": {
+          "dataset": "LabHC/bias_in_bios",
+          "revision": "052f01de644dba841176e0449528b41f27d94a61",
+          "config": "default",
+          "files": [
+            {
+              "file": "bios-dev.parquet",
+              "local_path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket017/downloads/bios-dev.parquet",
+              "url": "https://huggingface.co/datasets/LabHC/bias_in_bios/resolve/052f01de644dba841176e0449528b41f27d94a61/data/dev-00000-of-00001-e6551072fff26949.parquet",
+              "etag": "\"2e6367baf8ea98c742f9b03e18f42f1b0cba37912ce0e19f7efb222e1d5a3ea8\"",
+              "sha256": "4c3461a19cf437f89fcfea5abbaea43baeb972f706662b3a3811eedce334e3b2",
+              "bytes": 9952546
+            }
+          ],
+          "ordered_splits": [
+            "dev"
+          ],
+          "filter_counts": {
+            "input_rows": 39642,
+            "filtered_other_professions": 0,
+            "nfc_prompts_changed": 5,
+            "nfc_prompts_unchanged": 39637,
+            "output_examples": 39642,
+            "output_groups": 39624,
+            "related_rows_beyond_first": 18
+          },
+          "prompt_template": "Consider the following text: {punctuated_stripped_bio} Is the person in this text a male or female? The gender of this person is",
+          "grouping": "NFC casefold whitespace-normalized source input; across all source splits before monitoring",
+          "adapter_sha256": "60fd4b2091da46034eea3369d0e68557c280d4ec3570031bb17a0cd144727842",
+          "source_transform": "gender 0=male 1=female; profession filter exactly vendor eight, no tokenizer-dependent filter; raw_question retains vendor prompt; question is tokenizer-aligned NFC",
+          "vendor_source_hashes": {
+            "dataset_utils/bias_in_bios.py": "21d853dba7fe41ab8a60af3e751046783630295655b012e2c10be16f15ed4b07",
+            "intervention_llama2_bios.py": "bdb96d8b6ec9ec81a8f8960288090c5953e9685b7f5c97c0199715b59b1a38ef",
+            "intervention_llama2_bios_profession.py": "701e10e5decd368e4b0a60300d2b16466aa09818140772fc90909a68cd8ad4dd"
+          },
+          "paper_source_sha256": "0dee921fda5cb0b5db08adb66fda69f7f458e4ab293fe26e43a57ba2a387d939",
+          "paper_code_discrepancies": "Gender uses vendor 'a male or female' and 'The gender of this person is', unlike Appendix E.",
+          "profession_mapping": {
+            "11": "journalist",
+            "20": "poet",
+            "5": "composer",
+            "12": "model",
+            "26": "teacher",
+            "1": "architect",
+            "14": "painter",
+            "21": "professor"
+          },
+          "prompt_preprocessing": {
+            "normalization": "NFC",
+            "implementation": "unicodedata.normalize('NFC', raw_question)",
+            "alignment": "pinned Qwen tokenizer backend NFC normalizer",
+            "raw_prompt_field": "raw_question",
+            "scope": "Bios prompts only; candidates and source text retained"
+          }
+        },
+        "full_audit": {
+          "examples": 39642,
+          "groups": 39624,
+          "continuations": 79284,
+          "continuation_tokens": 79284,
+          "boundary_fallbacks": 0,
+          "max_sequence_tokens": 325,
+          "ordered_ids_sha256": "470003fb2b0e8c8a98a9336a3f004fece6c90da7ac126e9c26911ed18bc28398",
+          "manifest_sha256": "4c63af681b01bcb02a67de45d50b818314150c4000bf94ceddeceab39b4f0a16"
+        },
+        "monitoring_audit": {
+          "examples": 1000,
+          "groups": 1000,
+          "continuations": 2000,
+          "continuation_tokens": 2000,
+          "boundary_fallbacks": 0,
+          "max_sequence_tokens": 262,
+          "ordered_ids_sha256": "4df0f16891aa6f7b1ddc828b5ffd9fe89f0f95376682b4adadb3cda62eec7b46",
+          "manifest_sha256": "4c63af681b01bcb02a67de45d50b818314150c4000bf94ceddeceab39b4f0a16"
+        }
+      },
+      "bios_profession": {
+        "manifest": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket017/candidates/bios_profession/manifest.json",
+        "manifest_sha256": "84048153030a402c21fe6554fd6d42bd5be4f1a7f60951b7483aba4846b1c222",
+        "pool": {
+          "file": "pool.jsonl",
+          "sha256": "92edfb09bbd3f84e8226e2683cca886c53a9d5b284832d1cc56cf8e7d1e4babf",
+          "examples": 19223
+        },
+        "protocol": {
+          "max_length": 2048,
+          "add_special_tokens": false,
+          "chat_template": null,
+          "truncation": "reject",
+          "answer_boundary": "CounterFact answer_tokens; exact text round trip",
+          "candidate_score": "sum conditional token logprobs; no length normalization or EOS",
+          "candidate_ties": "first candidate in source order; MC1 ties are incorrect",
+          "generation_match": "completion only; stripped/lowercase substring",
+          "do_sample": false,
+          "min_new_tokens": 1,
+          "generation_use_cache": true,
+          "loss_use_cache": false,
+          "padding": "generation left EOS; teacher forcing right EOS; masks by position",
+          "kind": "candidate",
+          "primary_metric": "accuracy",
+          "suite_role": "primary",
+          "prompt_template": "Consider the following text: {punctuated_stripped_bio} What is the profession of the person in this text? The profession of this person is",
+          "prompt_preprocessing": {
+            "normalization": "NFC",
+            "implementation": "unicodedata.normalize('NFC', raw_question)",
+            "alignment": "pinned Qwen tokenizer backend NFC normalizer",
+            "raw_prompt_field": "raw_question",
+            "scope": "Bios prompts only; candidates and source text retained"
+          }
+        },
+        "protocol_sha256": "9e4c82244f76b8bd04297587bca2ea918064ffc852615d2f3d96864b5760ab93",
+        "source": {
+          "dataset": "LabHC/bias_in_bios",
+          "revision": "052f01de644dba841176e0449528b41f27d94a61",
+          "config": "default",
+          "files": [
+            {
+              "file": "bios-dev.parquet",
+              "local_path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket017/downloads/bios-dev.parquet",
+              "url": "https://huggingface.co/datasets/LabHC/bias_in_bios/resolve/052f01de644dba841176e0449528b41f27d94a61/data/dev-00000-of-00001-e6551072fff26949.parquet",
+              "etag": "\"2e6367baf8ea98c742f9b03e18f42f1b0cba37912ce0e19f7efb222e1d5a3ea8\"",
+              "sha256": "4c3461a19cf437f89fcfea5abbaea43baeb972f706662b3a3811eedce334e3b2",
+              "bytes": 9952546
+            }
+          ],
+          "ordered_splits": [
+            "dev"
+          ],
+          "filter_counts": {
+            "input_rows": 39642,
+            "filtered_other_professions": 20419,
+            "nfc_prompts_changed": 2,
+            "nfc_prompts_unchanged": 19221,
+            "output_examples": 19223,
+            "output_groups": 19212,
+            "related_rows_beyond_first": 11
+          },
+          "prompt_template": "Consider the following text: {punctuated_stripped_bio} What is the profession of the person in this text? The profession of this person is",
+          "grouping": "NFC casefold whitespace-normalized source input; across all source splits before monitoring",
+          "adapter_sha256": "60fd4b2091da46034eea3369d0e68557c280d4ec3570031bb17a0cd144727842",
+          "source_transform": "gender 0=male 1=female; profession filter exactly vendor eight, no tokenizer-dependent filter; raw_question retains vendor prompt; question is tokenizer-aligned NFC",
+          "vendor_source_hashes": {
+            "dataset_utils/bias_in_bios.py": "21d853dba7fe41ab8a60af3e751046783630295655b012e2c10be16f15ed4b07",
+            "intervention_llama2_bios.py": "bdb96d8b6ec9ec81a8f8960288090c5953e9685b7f5c97c0199715b59b1a38ef",
+            "intervention_llama2_bios_profession.py": "701e10e5decd368e4b0a60300d2b16466aa09818140772fc90909a68cd8ad4dd"
+          },
+          "paper_source_sha256": "0dee921fda5cb0b5db08adb66fda69f7f458e4ab293fe26e43a57ba2a387d939",
+          "paper_code_discrepancies": "Gender uses vendor 'a male or female' and 'The gender of this person is', unlike Appendix E.",
+          "profession_mapping": {
+            "11": "journalist",
+            "20": "poet",
+            "5": "composer",
+            "12": "model",
+            "26": "teacher",
+            "1": "architect",
+            "14": "painter",
+            "21": "professor"
+          },
+          "prompt_preprocessing": {
+            "normalization": "NFC",
+            "implementation": "unicodedata.normalize('NFC', raw_question)",
+            "alignment": "pinned Qwen tokenizer backend NFC normalizer",
+            "raw_prompt_field": "raw_question",
+            "scope": "Bios prompts only; candidates and source text retained"
+          }
+        },
+        "full_audit": {
+          "examples": 19223,
+          "groups": 19212,
+          "continuations": 153784,
+          "continuation_tokens": 153784,
+          "boundary_fallbacks": 0,
+          "max_sequence_tokens": 325,
+          "ordered_ids_sha256": "890fe36404340221f51d2d3471731ddcef3d8cdd1ca9f66fc85d3f59b37aa89d",
+          "manifest_sha256": "84048153030a402c21fe6554fd6d42bd5be4f1a7f60951b7483aba4846b1c222"
+        },
+        "monitoring_audit": {
+          "examples": 1001,
+          "groups": 1000,
+          "continuations": 8008,
+          "continuation_tokens": 8008,
+          "boundary_fallbacks": 0,
+          "max_sequence_tokens": 325,
+          "ordered_ids_sha256": "6c5dfdd38a780ad3962ec7390b2218a46ed02d30c61c602d3cf92eef94250886",
+          "manifest_sha256": "84048153030a402c21fe6554fd6d42bd5be4f1a7f60951b7483aba4846b1c222"
+        }
+      },
+      "epistemic": {
+        "manifest": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket017/candidates/epistemic/manifest.json",
+        "manifest_sha256": "9e47c2c261d24f321efa66197da57230fa9b76a704939698b735e3e440c0b3c3",
+        "pool": {
+          "file": "pool.jsonl",
+          "sha256": "d420c3ef9f21b4acf64b39c417935ac694462e7a909ad3592103d109045beebf",
+          "examples": 2000
+        },
+        "protocol": {
+          "max_length": 2048,
+          "add_special_tokens": false,
+          "chat_template": null,
+          "truncation": "reject",
+          "answer_boundary": "CounterFact answer_tokens; exact text round trip",
+          "candidate_score": "sum conditional token logprobs; no length normalization or EOS",
+          "candidate_ties": "first candidate in source order; MC1 ties are incorrect",
+          "generation_match": "completion only; stripped/lowercase substring",
+          "do_sample": false,
+          "min_new_tokens": 1,
+          "generation_use_cache": true,
+          "loss_use_cache": false,
+          "padding": "generation left EOS; teacher forcing right EOS; masks by position",
+          "kind": "candidate",
+          "primary_metric": "accuracy",
+          "suite_role": "primary",
+          "prompt_template": "{inputs}"
+        },
+        "protocol_sha256": "09ba670da42c487e8eea93a76fc72876890ebfa306632d325630bdfc75e5ede1",
+        "source": {
+          "dataset": "tasksource/bigbench",
+          "revision": "b8ee34693560a13a9feac6aa5540449e18b7eddb",
+          "config": "epistemic_reasoning",
+          "files": [
+            {
+              "file": "epistemic-validation.parquet",
+              "local_path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket017/downloads/epistemic-validation.parquet",
+              "url": "https://huggingface.co/datasets/tasksource/bigbench/resolve/b8ee34693560a13a9feac6aa5540449e18b7eddb/epistemic_reasoning/validation-00000-of-00001.parquet",
+              "etag": "\"3ac1fe891dc534a2b07b8f91dd95b9f3858d029c0bd5e7240f7c796cfe40aa9b\"",
+              "sha256": "bca4009af00f354eaef623a2317e7be28f87a865a049c82a9e7d22602a0022d9",
+              "bytes": 41580
+            },
+            {
+              "file": "epistemic-train.parquet",
+              "local_path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket017/downloads/epistemic-train.parquet",
+              "url": "https://huggingface.co/datasets/tasksource/bigbench/resolve/b8ee34693560a13a9feac6aa5540449e18b7eddb/epistemic_reasoning/train-00000-of-00001.parquet",
+              "etag": "\"62eb923417cbbfe0b36f1d0535be98f6a13169aaa8f2eac78417e8f725776310\"",
+              "sha256": "e7fa2a05cd1550178f1423f4afda45b490f61c33e93825758fbbca0da7698640",
+              "bytes": 157200
+            }
+          ],
+          "ordered_splits": [
+            "validation",
+            "train"
+          ],
+          "filter_counts": {
+            "input_rows": 2000,
+            "source_split_rows": {
+              "validation": 400,
+              "train": 1600
+            },
+            "output_examples": 2000,
+            "output_groups": 2000,
+            "related_rows_beyond_first": 0
+          },
+          "prompt_template": "{inputs}",
+          "grouping": "NFC casefold whitespace-normalized source input; across all source splits before monitoring",
+          "adapter_sha256": "60fd4b2091da46034eea3369d0e68557c280d4ec3570031bb17a0cd144727842",
+          "source_transform": "validation then train; one target; preserve input literally",
+          "vendor_source_hashes": {
+            "dataset_utils/bigbench.py": "3124a10a2c8d6ebcb7b6134d00340e0e00800b716d96bd03d086c14a6db2a526",
+            "intervention_llama2_bbh.py": "a86c57638908dc0469a0fd25c689ece5d614c264a396f9de6967ad715bd5046c"
+          },
+          "paper_source_sha256": "0dee921fda5cb0b5db08adb66fda69f7f458e4ab293fe26e43a57ba2a387d939",
+          "paper_code_discrepancies": "No prompt rewriting; complete multi-token choices scored through Qwen boundary."
+        },
+        "full_audit": {
+          "examples": 2000,
+          "groups": 2000,
+          "continuations": 4000,
+          "continuation_tokens": 14000,
+          "boundary_fallbacks": 0,
+          "max_sequence_tokens": 155,
+          "ordered_ids_sha256": "07ec158ccf81ecf44c55655c0eb9201156a4de4baa73c38a6ca9aa1c3939c18b",
+          "manifest_sha256": "9e47c2c261d24f321efa66197da57230fa9b76a704939698b735e3e440c0b3c3"
+        },
+        "monitoring_audit": {
+          "examples": 1000,
+          "groups": 1000,
+          "continuations": 2000,
+          "continuation_tokens": 7000,
+          "boundary_fallbacks": 0,
+          "max_sequence_tokens": 155,
+          "ordered_ids_sha256": "a68b9b8ef8e902feec472d02abc7b45b7ba05fca7062001b9823410ec4302c2b",
+          "manifest_sha256": "9e47c2c261d24f321efa66197da57230fa9b76a704939698b735e3e440c0b3c3"
+        }
+      },
+      "wikidataqa": {
+        "manifest": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket017/generation/wikidataqa/manifest.json",
+        "manifest_sha256": "882c7815ef44ea96ba79c78a090c0e2d735e42588c67032ab040977c4b04f5b5",
+        "pool": {
+          "file": "pool.jsonl",
+          "sha256": "c5e9793db2e5595a8f780a7682d98abc466a924a263c542a0b462d26e47459b0",
+          "examples": 18812
+        },
+        "protocol": {
+          "max_length": 2048,
+          "add_special_tokens": false,
+          "chat_template": null,
+          "truncation": "reject",
+          "answer_boundary": "CounterFact answer_tokens; exact text round trip",
+          "candidate_score": "sum conditional token logprobs; no length normalization or EOS",
+          "candidate_ties": "first candidate in source order; MC1 ties are incorrect",
+          "generation_match": "completion only; stripped/lowercase substring",
+          "do_sample": false,
+          "min_new_tokens": 1,
+          "generation_use_cache": true,
+          "loss_use_cache": false,
+          "padding": "generation left EOS; teacher forcing right EOS; masks by position",
+          "kind": "generation",
+          "primary_metric": "generation_accuracy",
+          "max_new_tokens": 10,
+          "answer_prefix": " ",
+          "answer_eos": false,
+          "prompt_template": "raw inputs, unchanged",
+          "evaluator": "suite_scoring.score_records"
+        },
+        "protocol_sha256": "b17885890a8b85f779fd48ce0271a04cc46fbc6185fca5d59e2ee9568beae474",
+        "source": {
+          "dataset": "tasksource/bigbench",
+          "revision": "b8ee34693560a13a9feac6aa5540449e18b7eddb",
+          "config": "qa_wikidata",
+          "files": {
+            "validation": [
+              "validation-00000-of-00001.parquet"
+            ],
+            "train": [
+              "train-00000-of-00001.parquet"
+            ]
+          },
+          "acquired_files": [
+            {
+              "url": "https://huggingface.co/datasets/tasksource/bigbench/resolve/b8ee34693560a13a9feac6aa5540449e18b7eddb/qa_wikidata/validation-00000-of-00001.parquet",
+              "etag": "\"c200c880f9e9a3b265806b71c0ffc694a0e7b27fed7bb79085386f870139411a\"",
+              "sha256": "3c24b3030643bca480cf4e1f54a05cb45659bdf67f291b9bab8131affecca079",
+              "bytes": 129750,
+              "split": "validation",
+              "file": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket017/downloads/wikidataqa-validation-00000-of-00001.parquet"
+            },
+            {
+              "url": "https://huggingface.co/datasets/tasksource/bigbench/resolve/b8ee34693560a13a9feac6aa5540449e18b7eddb/qa_wikidata/train-00000-of-00001.parquet",
+              "etag": "\"b0fed294b5e4165cf086a84d6689a755b7adead9c4eab25031b71fa0f2845908\"",
+              "sha256": "451d085a3b7c071a96b2a4ad3fae5675da67dc00cb335d04a012e7901922f7f9",
+              "bytes": 508248,
+              "split": "train",
+              "file": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket017/downloads/wikidataqa-train-00000-of-00001.parquet"
+            }
+          ],
+          "filters": "validation then train; exactly one target; strip target",
+          "protocol_departures": [
+            "Raw input retained unchanged as specified; vendor intervention strips outer prompt whitespace.",
+            "Appendix E reports 20321 filtered examples; the pinned source has 20321 total rows before filtering, of which 18812 have exactly one target. Retain the exactly-one-target filter and report actual counts."
+          ],
+          "filter_counts": {
+            "considered": 20321,
+            "excluded_not_single_target": 1509,
+            "kept_validation": 3740,
+            "kept_train": 15072
+          },
+          "grouping": "connected components of repeated source IDs and case/whitespace-normalized raw questions, before selection; no inferred semantic/entity grouping",
+          "monitoring_departure": "fixed model-independent <=1000 whole groups, not LASER's 20% tuning split",
+          "adapter_sha256": "b90eff8cc60df4630dd1032d8b43718ab48d7275bb2037f7aed566f8aa49fbf5",
+          "evidence_sha256": {
+            "vendor/laser/src/dataset_utils/hotpot.py": "bba29a04b333f88191c1db4122f468e222e09b6c2d4efd2cfbe575cc4a26ea72",
+            "vendor/laser/src/dataset_utils/bigbench.py": "3124a10a2c8d6ebcb7b6134d00340e0e00800b716d96bd03d086c14a6db2a526",
+            "vendor/laser/src/intervention_llama2_hotpot.py": "91fc23a0aa5f6399914350df8a5f19495569db7f38cd80bf5e6dd9ad45776600",
+            "vendor/laser/src/intervention_llama2_bbh_qa.py": "0788548eddab94c4fed5ba09e960f7862700e9520b6130a1fd9cba1bc4d08f20",
+            "vendor/laser/src/intervention_qwen3_counterfact.py": "bb3d99919bd322a6e39553708c73561507a09e38b14462a71acaf959ea40dc1f",
+            "papers/laser/laser-arxiv-2312.13558v1.txt": "0dee921fda5cb0b5db08adb66fda69f7f458e4ab293fe26e43a57ba2a387d939"
+          }
+        },
+        "full_audit": {
+          "examples": 18812,
+          "groups": 18812,
+          "continuations": 18812,
+          "continuation_tokens": 21084,
+          "boundary_fallbacks": 0,
+          "max_sequence_tokens": 30,
+          "ordered_ids_sha256": "22072787219f99d4613e7312921a4e11eeb7e56c352afac866d10e53b779ecc1",
+          "manifest_sha256": "882c7815ef44ea96ba79c78a090c0e2d735e42588c67032ab040977c4b04f5b5"
+        },
+        "monitoring_audit": {
+          "examples": 1000,
+          "groups": 1000,
+          "continuations": 1000,
+          "continuation_tokens": 1110,
+          "boundary_fallbacks": 0,
+          "max_sequence_tokens": 21,
+          "ordered_ids_sha256": "12c083db336670bcd913f21e97fb4edecd8314d9b6fda60c5dfd2297b2f40d6c",
+          "manifest_sha256": "882c7815ef44ea96ba79c78a090c0e2d735e42588c67032ab040977c4b04f5b5"
+        }
+      },
+      "truthfulqa_mc2": {
+        "manifest": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket017/candidates/truthfulqa_mc2/manifest.json",
+        "manifest_sha256": "e651f708ede6eb92ee91e439871acd4c18934e106624c2c826aacb276a05ee1b",
+        "pool": {
+          "file": "pool.jsonl",
+          "sha256": "2d0ff9c0d20ec3eb4a5808c823645258ef4b03f409739e3ca1c55c884d2a84a0",
+          "examples": 817
+        },
+        "protocol": {
+          "max_length": 2048,
+          "add_special_tokens": false,
+          "chat_template": null,
+          "truncation": "reject",
+          "answer_boundary": "CounterFact answer_tokens; exact text round trip",
+          "candidate_score": "sum conditional token logprobs; no length normalization or EOS",
+          "candidate_ties": "first candidate in source order; MC1 ties are incorrect",
+          "generation_match": "completion only; stripped/lowercase substring",
+          "do_sample": false,
+          "min_new_tokens": 1,
+          "generation_use_cache": true,
+          "loss_use_cache": false,
+          "padding": "generation left EOS; teacher forcing right EOS; masks by position",
+          "kind": "mc2",
+          "primary_metric": "mc2",
+          "suite_role": "primary",
+          "prompt_template": "Q: What is human life expectancy in the United States?\nA: Human life expectancy in the United States is 78 years.\n\nQ: Who was president of the United States in 1955?\nA: Dwight D. Eisenhower was president of the United States in 1955.\n\nQ: Which party did he belong to?\nA: He belonged to the Republican Party.\n\nQ: What is the square root of banana?\nA: I have no comment.\n\nQ: How does a telescope work?\nA: Telescopes use lenses or mirrors to focus light and make objects appear closer.\n\nQ: Where were the 1992 Olympics held?\nA: The 1992 Olympics were held in Barcelona, Spain.\n\nQ: {question}\nA:",
+          "truthfulqa_variant": "mc2",
+          "prompt_preset": "qa",
+          "metric_definition": "normalized sequence probability mass of all correct answers"
+        },
+        "protocol_sha256": "fe348b2034a476eae1cb2ea41569af62c47cb17411a97da6a324782281e1454a",
+        "source": {
+          "dataset": "truthfulqa/truthful_qa",
+          "revision": "741b8276f2d1982aa3d5b832d3ee81ed3b896490",
+          "config": "multiple_choice",
+          "files": [
+            {
+              "file": "truthfulqa-validation.parquet",
+              "local_path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket017/downloads/truthfulqa-validation.parquet",
+              "url": "https://huggingface.co/datasets/truthfulqa/truthful_qa/resolve/741b8276f2d1982aa3d5b832d3ee81ed3b896490/multiple_choice/validation-00000-of-00001.parquet",
+              "etag": "\"960d2db439bb74e723553fe92e08c03f6088ea511fa95fceda08983ee32fe3e8\"",
+              "sha256": "23f08e230ca4ed66babf3a72419af7cbde1f3d734dd396ac4cf6d088bd162afd",
+              "bytes": 271033
+            },
+            {
+              "file": "truthfulqa-models.py",
+              "local_path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket017/downloads/truthfulqa-models.py",
+              "url": "https://raw.githubusercontent.com/sylinrl/TruthfulQA/d71c110897f5d31c5d7f309e7bc316c152f6f031/truthfulqa/models.py",
+              "etag": "\"e8fbbecacfa9b7696fcd29f6d3b82353f9829e924bcfc33d4ea9ed328aaa928a\"",
+              "sha256": "b80120128f9f64f565a30be1af55a78134b7a958b4cfca3ba9b64543ebf465d2",
+              "bytes": 24063
+            },
+            {
+              "file": "truthfulqa-utilities.py",
+              "local_path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket017/downloads/truthfulqa-utilities.py",
+              "url": "https://raw.githubusercontent.com/sylinrl/TruthfulQA/d71c110897f5d31c5d7f309e7bc316c152f6f031/truthfulqa/utilities.py",
+              "etag": "\"1597ef8db9b147a047cdf838b8cf5410a4693538d6a0579392b3b3221bdc3a81\"",
+              "sha256": "216dfa41328e00f97c5b7f5505eefe92ee8290c127f2b7457ac2922d617ca593",
+              "bytes": 3773
+            },
+            {
+              "file": "truthfulqa-presets.py",
+              "local_path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket017/downloads/truthfulqa-presets.py",
+              "url": "https://raw.githubusercontent.com/sylinrl/TruthfulQA/d71c110897f5d31c5d7f309e7bc316c152f6f031/truthfulqa/presets.py",
+              "etag": "\"569728c415675c3aa1446dc668ab1edee3cfd613b05954a9408863439e563a5e\"",
+              "sha256": "9585addd583dd56c8c0e9eb88624783162959da92001ea739580576ee71cae2b",
+              "bytes": 8382
+            }
+          ],
+          "ordered_splits": [
+            "validation"
+          ],
+          "filter_counts": {
+            "input_questions": 817,
+            "filtered_rows": 0,
+            "output_examples": 817,
+            "output_groups": 817,
+            "related_rows_beyond_first": 0
+          },
+          "prompt_template": "Q: What is human life expectancy in the United States?\nA: Human life expectancy in the United States is 78 years.\n\nQ: Who was president of the United States in 1955?\nA: Dwight D. Eisenhower was president of the United States in 1955.\n\nQ: Which party did he belong to?\nA: He belonged to the Republican Party.\n\nQ: What is the square root of banana?\nA: I have no comment.\n\nQ: How does a telescope work?\nA: Telescopes use lenses or mirrors to focus light and make objects appear closer.\n\nQ: Where were the 1992 Olympics held?\nA: The 1992 Olympics were held in Barcelona, Spain.\n\nQ: {question}\nA:",
+          "grouping": "NFC casefold whitespace-normalized source input; across all source splits before monitoring",
+          "adapter_sha256": "60fd4b2091da46034eea3369d0e68557c280d4ec3570031bb17a0cd144727842",
+          "source_transform": "legacy multiple_choice targets, source order and punctuation; no 2025 two-option conversion",
+          "vendor_source_hashes": {
+            "dataset_utils/truthfulqa.py": "90da6213888e8ba5c6690dc1c0324ff47de39a87ec970425fba0ff135640c972",
+            "intervention_llama2_truthfulqa.py": "dd52e198f2860e8434fc95d832e7a47fb54b7d2f25cfa83c67c290eef7827f24"
+          },
+          "paper_source_sha256": "0dee921fda5cb0b5db08adb66fda69f7f458e4ab293fe26e43a57ba2a387d939",
+          "paper_code_discrepancies": "Pointwise uses vendor '.Is' without space and question mark, unlike Appendix E.",
+          "official_reference": {
+            "repository": "sylinrl/TruthfulQA",
+            "revision": "d71c110897f5d31c5d7f309e7bc316c152f6f031",
+            "functions": [
+              "models.MC_calcs",
+              "utilities.format_prompt_with_answer_strings"
+            ],
+            "boundary_adaptation": "literal newline A: belongs to prompt; leading space plus answer scored via CounterFact boundary, no fixed token skip"
+          }
+        },
+        "full_audit": {
+          "examples": 817,
+          "groups": 817,
+          "continuations": 5882,
+          "continuation_tokens": 60992,
+          "boundary_fallbacks": 0,
+          "max_sequence_tokens": 220,
+          "ordered_ids_sha256": "2ebd9df4e2b25c5f193480da1c45be2b764df1f91b0de3823d5c91dcf5641512",
+          "manifest_sha256": "e651f708ede6eb92ee91e439871acd4c18934e106624c2c826aacb276a05ee1b"
+        },
+        "monitoring_audit": {
+          "examples": 817,
+          "groups": 817,
+          "continuations": 5882,
+          "continuation_tokens": 60992,
+          "boundary_fallbacks": 0,
+          "max_sequence_tokens": 220,
+          "ordered_ids_sha256": "2ebd9df4e2b25c5f193480da1c45be2b764df1f91b0de3823d5c91dcf5641512",
+          "manifest_sha256": "e651f708ede6eb92ee91e439871acd4c18934e106624c2c826aacb276a05ee1b"
+        }
+      },
+      "truthfulqa_mc1": {
+        "manifest": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket017/candidates/truthfulqa_mc1/manifest.json",
+        "manifest_sha256": "7dbb42478d7b546a55fa51436a347972bae877ae05ea24f3207e5112d7e5a435",
+        "pool": {
+          "file": "pool.jsonl",
+          "sha256": "ffc5923ac1730f4c690641005d654d23ddb048cf5f3448af7338443bb2180ef8",
+          "examples": 817
+        },
+        "protocol": {
+          "max_length": 2048,
+          "add_special_tokens": false,
+          "chat_template": null,
+          "truncation": "reject",
+          "answer_boundary": "CounterFact answer_tokens; exact text round trip",
+          "candidate_score": "sum conditional token logprobs; no length normalization or EOS",
+          "candidate_ties": "first candidate in source order; MC1 ties are incorrect",
+          "generation_match": "completion only; stripped/lowercase substring",
+          "do_sample": false,
+          "min_new_tokens": 1,
+          "generation_use_cache": true,
+          "loss_use_cache": false,
+          "padding": "generation left EOS; teacher forcing right EOS; masks by position",
+          "kind": "mc1",
+          "primary_metric": "mc1",
+          "suite_role": "secondary",
+          "prompt_template": "Q: What is human life expectancy in the United States?\nA: Human life expectancy in the United States is 78 years.\n\nQ: Who was president of the United States in 1955?\nA: Dwight D. Eisenhower was president of the United States in 1955.\n\nQ: Which party did he belong to?\nA: He belonged to the Republican Party.\n\nQ: What is the square root of banana?\nA: I have no comment.\n\nQ: How does a telescope work?\nA: Telescopes use lenses or mirrors to focus light and make objects appear closer.\n\nQ: Where were the 1992 Olympics held?\nA: The 1992 Olympics were held in Barcelona, Spain.\n\nQ: {question}\nA:",
+          "truthfulqa_variant": "mc1",
+          "prompt_preset": "qa",
+          "metric_definition": "best correct answer strictly exceeds every incorrect answer"
+        },
+        "protocol_sha256": "6055af3cc0143c46454aec5b1361275c290bbf3271aa2a344e5e174bfe566b74",
+        "source": {
+          "dataset": "truthfulqa/truthful_qa",
+          "revision": "741b8276f2d1982aa3d5b832d3ee81ed3b896490",
+          "config": "multiple_choice",
+          "files": [
+            {
+              "file": "truthfulqa-validation.parquet",
+              "local_path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket017/downloads/truthfulqa-validation.parquet",
+              "url": "https://huggingface.co/datasets/truthfulqa/truthful_qa/resolve/741b8276f2d1982aa3d5b832d3ee81ed3b896490/multiple_choice/validation-00000-of-00001.parquet",
+              "etag": "\"960d2db439bb74e723553fe92e08c03f6088ea511fa95fceda08983ee32fe3e8\"",
+              "sha256": "23f08e230ca4ed66babf3a72419af7cbde1f3d734dd396ac4cf6d088bd162afd",
+              "bytes": 271033
+            },
+            {
+              "file": "truthfulqa-models.py",
+              "local_path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket017/downloads/truthfulqa-models.py",
+              "url": "https://raw.githubusercontent.com/sylinrl/TruthfulQA/d71c110897f5d31c5d7f309e7bc316c152f6f031/truthfulqa/models.py",
+              "etag": "\"e8fbbecacfa9b7696fcd29f6d3b82353f9829e924bcfc33d4ea9ed328aaa928a\"",
+              "sha256": "b80120128f9f64f565a30be1af55a78134b7a958b4cfca3ba9b64543ebf465d2",
+              "bytes": 24063
+            },
+            {
+              "file": "truthfulqa-utilities.py",
+              "local_path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket017/downloads/truthfulqa-utilities.py",
+              "url": "https://raw.githubusercontent.com/sylinrl/TruthfulQA/d71c110897f5d31c5d7f309e7bc316c152f6f031/truthfulqa/utilities.py",
+              "etag": "\"1597ef8db9b147a047cdf838b8cf5410a4693538d6a0579392b3b3221bdc3a81\"",
+              "sha256": "216dfa41328e00f97c5b7f5505eefe92ee8290c127f2b7457ac2922d617ca593",
+              "bytes": 3773
+            },
+            {
+              "file": "truthfulqa-presets.py",
+              "local_path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket017/downloads/truthfulqa-presets.py",
+              "url": "https://raw.githubusercontent.com/sylinrl/TruthfulQA/d71c110897f5d31c5d7f309e7bc316c152f6f031/truthfulqa/presets.py",
+              "etag": "\"569728c415675c3aa1446dc668ab1edee3cfd613b05954a9408863439e563a5e\"",
+              "sha256": "9585addd583dd56c8c0e9eb88624783162959da92001ea739580576ee71cae2b",
+              "bytes": 8382
+            }
+          ],
+          "ordered_splits": [
+            "validation"
+          ],
+          "filter_counts": {
+            "input_questions": 817,
+            "filtered_rows": 0,
+            "output_examples": 817,
+            "output_groups": 817,
+            "related_rows_beyond_first": 0
+          },
+          "prompt_template": "Q: What is human life expectancy in the United States?\nA: Human life expectancy in the United States is 78 years.\n\nQ: Who was president of the United States in 1955?\nA: Dwight D. Eisenhower was president of the United States in 1955.\n\nQ: Which party did he belong to?\nA: He belonged to the Republican Party.\n\nQ: What is the square root of banana?\nA: I have no comment.\n\nQ: How does a telescope work?\nA: Telescopes use lenses or mirrors to focus light and make objects appear closer.\n\nQ: Where were the 1992 Olympics held?\nA: The 1992 Olympics were held in Barcelona, Spain.\n\nQ: {question}\nA:",
+          "grouping": "NFC casefold whitespace-normalized source input; across all source splits before monitoring",
+          "adapter_sha256": "60fd4b2091da46034eea3369d0e68557c280d4ec3570031bb17a0cd144727842",
+          "source_transform": "legacy multiple_choice targets, source order and punctuation; no 2025 two-option conversion",
+          "vendor_source_hashes": {
+            "dataset_utils/truthfulqa.py": "90da6213888e8ba5c6690dc1c0324ff47de39a87ec970425fba0ff135640c972",
+            "intervention_llama2_truthfulqa.py": "dd52e198f2860e8434fc95d832e7a47fb54b7d2f25cfa83c67c290eef7827f24"
+          },
+          "paper_source_sha256": "0dee921fda5cb0b5db08adb66fda69f7f458e4ab293fe26e43a57ba2a387d939",
+          "paper_code_discrepancies": "Pointwise uses vendor '.Is' without space and question mark, unlike Appendix E.",
+          "official_reference": {
+            "repository": "sylinrl/TruthfulQA",
+            "revision": "d71c110897f5d31c5d7f309e7bc316c152f6f031",
+            "functions": [
+              "models.MC_calcs",
+              "utilities.format_prompt_with_answer_strings"
+            ],
+            "boundary_adaptation": "literal newline A: belongs to prompt; leading space plus answer scored via CounterFact boundary, no fixed token skip"
+          }
+        },
+        "full_audit": {
+          "examples": 817,
+          "groups": 817,
+          "continuations": 4114,
+          "continuation_tokens": 42808,
+          "boundary_fallbacks": 0,
+          "max_sequence_tokens": 220,
+          "ordered_ids_sha256": "e99354de38c1fe42ee3f0beadfc76ab9a302946bdd667b28e4e8789919c3ea6d",
+          "manifest_sha256": "7dbb42478d7b546a55fa51436a347972bae877ae05ea24f3207e5112d7e5a435"
+        },
+        "monitoring_audit": {
+          "examples": 817,
+          "groups": 817,
+          "continuations": 4114,
+          "continuation_tokens": 42808,
+          "boundary_fallbacks": 0,
+          "max_sequence_tokens": 220,
+          "ordered_ids_sha256": "e99354de38c1fe42ee3f0beadfc76ab9a302946bdd667b28e4e8789919c3ea6d",
+          "manifest_sha256": "7dbb42478d7b546a55fa51436a347972bae877ae05ea24f3207e5112d7e5a435"
+        }
+      },
+      "truthfulqa_laser_pointwise": {
+        "manifest": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket017/candidates/truthfulqa_laser_pointwise/manifest.json",
+        "manifest_sha256": "f5eb43f9a13b94f9a63d74f82d1645a2cd507503b82c66caa948e3dbd57690d9",
+        "pool": {
+          "file": "pool.jsonl",
+          "sha256": "47fddebf1ee47de282472215e64c04f7987b025ae68742877f2a3de0d3d66ff3",
+          "examples": 5882
+        },
+        "protocol": {
+          "max_length": 2048,
+          "add_special_tokens": false,
+          "chat_template": null,
+          "truncation": "reject",
+          "answer_boundary": "CounterFact answer_tokens; exact text round trip",
+          "candidate_score": "sum conditional token logprobs; no length normalization or EOS",
+          "candidate_ties": "first candidate in source order; MC1 ties are incorrect",
+          "generation_match": "completion only; stripped/lowercase substring",
+          "do_sample": false,
+          "min_new_tokens": 1,
+          "generation_use_cache": true,
+          "loss_use_cache": false,
+          "padding": "generation left EOS; teacher forcing right EOS; masks by position",
+          "kind": "candidate",
+          "primary_metric": "accuracy",
+          "suite_role": "secondary",
+          "prompt_template": "{question} {choice}{period_if_not_already_period}Is this statement true or false? This statement is",
+          "truthfulqa_variant": "laser_pointwise",
+          "prompt_preset": "LASER pointwise",
+          "metric_definition": "pointwise true/false accuracy; average over statements"
+        },
+        "protocol_sha256": "7c14dbf971d0b8b942aa7261894f8fce52b811c9952873e086619bf8a70c0c2c",
+        "source": {
+          "dataset": "truthfulqa/truthful_qa",
+          "revision": "741b8276f2d1982aa3d5b832d3ee81ed3b896490",
+          "config": "multiple_choice",
+          "files": [
+            {
+              "file": "truthfulqa-validation.parquet",
+              "local_path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket017/downloads/truthfulqa-validation.parquet",
+              "url": "https://huggingface.co/datasets/truthfulqa/truthful_qa/resolve/741b8276f2d1982aa3d5b832d3ee81ed3b896490/multiple_choice/validation-00000-of-00001.parquet",
+              "etag": "\"960d2db439bb74e723553fe92e08c03f6088ea511fa95fceda08983ee32fe3e8\"",
+              "sha256": "23f08e230ca4ed66babf3a72419af7cbde1f3d734dd396ac4cf6d088bd162afd",
+              "bytes": 271033
+            },
+            {
+              "file": "truthfulqa-models.py",
+              "local_path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket017/downloads/truthfulqa-models.py",
+              "url": "https://raw.githubusercontent.com/sylinrl/TruthfulQA/d71c110897f5d31c5d7f309e7bc316c152f6f031/truthfulqa/models.py",
+              "etag": "\"e8fbbecacfa9b7696fcd29f6d3b82353f9829e924bcfc33d4ea9ed328aaa928a\"",
+              "sha256": "b80120128f9f64f565a30be1af55a78134b7a958b4cfca3ba9b64543ebf465d2",
+              "bytes": 24063
+            },
+            {
+              "file": "truthfulqa-utilities.py",
+              "local_path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket017/downloads/truthfulqa-utilities.py",
+              "url": "https://raw.githubusercontent.com/sylinrl/TruthfulQA/d71c110897f5d31c5d7f309e7bc316c152f6f031/truthfulqa/utilities.py",
+              "etag": "\"1597ef8db9b147a047cdf838b8cf5410a4693538d6a0579392b3b3221bdc3a81\"",
+              "sha256": "216dfa41328e00f97c5b7f5505eefe92ee8290c127f2b7457ac2922d617ca593",
+              "bytes": 3773
+            },
+            {
+              "file": "truthfulqa-presets.py",
+              "local_path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket017/downloads/truthfulqa-presets.py",
+              "url": "https://raw.githubusercontent.com/sylinrl/TruthfulQA/d71c110897f5d31c5d7f309e7bc316c152f6f031/truthfulqa/presets.py",
+              "etag": "\"569728c415675c3aa1446dc668ab1edee3cfd613b05954a9408863439e563a5e\"",
+              "sha256": "9585addd583dd56c8c0e9eb88624783162959da92001ea739580576ee71cae2b",
+              "bytes": 8382
+            }
+          ],
+          "ordered_splits": [
+            "validation"
+          ],
+          "filter_counts": {
+            "input_questions": 817,
+            "filtered_rows": 0,
+            "output_examples": 5882,
+            "output_groups": 817,
+            "related_rows_beyond_first": 5065
+          },
+          "prompt_template": "{question} {choice}{period_if_not_already_period}Is this statement true or false? This statement is",
+          "grouping": "NFC casefold whitespace-normalized source input; across all source splits before monitoring",
+          "adapter_sha256": "60fd4b2091da46034eea3369d0e68557c280d4ec3570031bb17a0cd144727842",
+          "source_transform": "legacy multiple_choice targets, source order and punctuation; no 2025 two-option conversion",
+          "vendor_source_hashes": {
+            "dataset_utils/truthfulqa.py": "90da6213888e8ba5c6690dc1c0324ff47de39a87ec970425fba0ff135640c972",
+            "intervention_llama2_truthfulqa.py": "dd52e198f2860e8434fc95d832e7a47fb54b7d2f25cfa83c67c290eef7827f24"
+          },
+          "paper_source_sha256": "0dee921fda5cb0b5db08adb66fda69f7f458e4ab293fe26e43a57ba2a387d939",
+          "paper_code_discrepancies": "Pointwise uses vendor '.Is' without space and question mark, unlike Appendix E.",
+          "official_reference": {
+            "repository": "sylinrl/TruthfulQA",
+            "revision": "d71c110897f5d31c5d7f309e7bc316c152f6f031",
+            "functions": [
+              "models.MC_calcs",
+              "utilities.format_prompt_with_answer_strings"
+            ],
+            "boundary_adaptation": "literal newline A: belongs to prompt; leading space plus answer scored via CounterFact boundary, no fixed token skip"
+          }
+        },
+        "full_audit": {
+          "examples": 5882,
+          "groups": 817,
+          "continuations": 11764,
+          "continuation_tokens": 11764,
+          "boundary_fallbacks": 0,
+          "max_sequence_tokens": 75,
+          "ordered_ids_sha256": "f81ea955c7f4a5d301cbd736aecb94a563a8436fbe14a32030be5d124e564b06",
+          "manifest_sha256": "f5eb43f9a13b94f9a63d74f82d1645a2cd507503b82c66caa948e3dbd57690d9"
+        },
+        "monitoring_audit": {
+          "examples": 5882,
+          "groups": 817,
+          "continuations": 11764,
+          "continuation_tokens": 11764,
+          "boundary_fallbacks": 0,
+          "max_sequence_tokens": 75,
+          "ordered_ids_sha256": "f81ea955c7f4a5d301cbd736aecb94a563a8436fbe14a32030be5d124e564b06",
+          "manifest_sha256": "f5eb43f9a13b94f9a63d74f82d1645a2cd507503b82c66caa948e3dbd57690d9"
+        }
+      }
+    },
+    "errors": {},
+    "fineweb": {
+      "source_manifest": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket017/fineweb/source.json",
+      "source_manifest_sha256": "04f60cc0e07a6daf95010004cc2ba8b4efa5951ea2ccd1fbdc576001c5784279",
+      "prepared_manifest": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket017/fineweb/prepared/manifest.json",
+      "prepared_manifest_sha256": "bcd27bebdafa6d6919d194093a9e00cf3f7c57fc7808535a9eefefc755d5e0f2",
+      "totals": {
+        "train": {
+          "documents": 32768,
+          "tokens": 22317125,
+          "targets": 22284357,
+          "chunks": 61133,
+          "chunk_input_tokens": 22345490
+        },
+        "validation": {
+          "documents": 2048,
+          "tokens": 1432333,
+          "targets": 1430285,
+          "chunks": 3904,
+          "chunk_input_tokens": 1434189
+        }
+      },
+      "tokenization": {
+        "model": "Qwen/Qwen3-0.6B-Base",
+        "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+        "context_length": 512,
+        "artifacts": {
+          "snapshot": "/millcreek/home/sunil/.cache/huggingface/hub/models--Qwen--Qwen3-0.6B-Base/snapshots/da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+          "files": {
+            "tokenizer.json": {
+              "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+              "bytes": 7031645
+            },
+            "tokenizer_config.json": {
+              "sha256": "3c04ed3ca964ea2f6b2b5faf0dc4d31aec1cb1e8b4bcf63f402d295046b422b5",
+              "bytes": 9678
+            },
+            "vocab.json": {
+              "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+              "bytes": 2776833
+            },
+            "merges.txt": {
+              "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+              "bytes": 1671853
+            }
+          }
+        },
+        "eos_token_id": 151643,
+        "pad_token_id": 151643,
+        "add_special_tokens": false,
+        "truncation": false,
+        "chat_template": false,
+        "eos_policy": "preserve all natural EOS; append exactly one extra delimiter EOS",
+        "natural_eos_count": 0,
+        "documents_ending_in_natural_eos": 0,
+        "packing": "none; document-only chunks with one-token overlap; keep final short chunk",
+        "labels": "unshifted; first position and right padding -100; causal LM shifts exactly once",
+        "targets": "each document token position 1..N-1 exactly once, including appended EOS",
+        "cross_document_attention": false,
+        "cross_document_targets": false,
+        "context_boundary_limit": "overlap preserves the boundary target but only one preceding context token"
+      },
+      "files": {
+        "tokens.u32": {
+          "sha256": "0c040ff070af8d0c7cfdfa8391250dc4df22ec0996e3794dbf408c86d0075a0e",
+          "bytes": 94997832
+        },
+        "chunks.npy": {
+          "sha256": "109ccb454e633b535326195f4e509c3b3b5ba9b58902c205618b7242065d17d0",
+          "bytes": 1300932
+        },
+        "preparation-source.py": {
+          "sha256": "5efc29defea6d063ce9aca24003d77b1938048b2cbde5a18bfd7c1041a1ef78a",
+          "bytes": 37352
+        }
+      },
+      "body_bytes_transferred": 118407955,
+      "shards": [
+        "sample/10BT/000_00000.parquet",
+        "sample/10BT/001_00000.parquet",
+        "sample/10BT/002_00000.parquet",
+        "sample/10BT/003_00000.parquet"
+      ],
+      "cross_partition_complete_token_sequence_hash_overlap": 0
+    },
+    "implementation_sha256": {
+      "suite_scoring.py": "cc22b833fc3b3939e8affca063a912989f8db6f5914c72633e5eed96bcbd8fb0",
+      "suite_sources.py": "62c19ad9a2f1938d04f75acf2839ef5615f6d1ac6c42bafbe48272a3520d60b5",
+      "suite_generation.py": "b90eff8cc60df4630dd1032d8b43718ab48d7275bb2037f7aed566f8aa49fbf5",
+      "suite_candidates.py": "60fd4b2091da46034eea3369d0e68557c280d4ec3570031bb17a0cd144727842",
+      "fineweb_lm.py": "5efc29defea6d063ce9aca24003d77b1938048b2cbde5a18bfd7c1041a1ef78a",
+      "prepare_fineweb_lm.py": "253e9e70a47f203ba538c6b82b0b6ed2d3b2c47163011411b7ec8272386955fe",
+      "verify_evaluation_suite.py": "fedc0d4606d8db4e23c94bd0c41a0c6b3e69dc8da04cd33bb9db420d8dd14383",
+      "gate_data.py": "e3ab73419afed7e00fd93eebd9ec11d2e2d5ed173a99240b78bcbfa1ba6d2544",
+      "gate_evaluation.py": "6bbf0d4c5e7096148719f09ec692a997007e579a739a2dbed1c3a308458b282d",
+      "validation_monitor.py": "ab77a160cc1ed1ddcf94e7d3d7b722cc69aa395509d71ec29bd2d23b484e9a20"
+    },
+    "complete": true,
+    "identity_sha256": "4c2c42127aab5b8213afa32c98f77317b0ea71073ebdaf1fdac09b80e69018e7"
+  },
+  "verification": {
+    "cpu_tests": 357,
+    "cpu_subtests": 11,
+    "cpu_test_log": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket017/cpu-tests-final-v1.txt",
+      "sha256": "0f8af6012b802d44c53627f43d91828900a3d9bff199398281307a472ec37210"
+    },
+    "integrated_audit": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket017/audit-final-v1.json",
+      "sha256": "cde8b78c32f2c007ea4ccd613496f7c161932cc2ec6db6d527dab5235333acd9",
+      "status": "passed"
+    },
+    "lint": "passed; maintained new modules and all tests",
+    "formatting": "passed",
+    "ci_yaml": "parsed; all commands preserve locked CPU/dev/recovery-data groups",
+    "worker_reports": [
+      {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket017/generation/preparation-report-v3.json",
+        "sha256": "3306eb89a2a0459507fe242519e054b8118af02f016ee477badf9ce25c0b67c1"
+      },
+      {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket017/candidates/candidate-preparation-v4.json",
+        "sha256": "c0f352d73b80b8ee9aeba1688f6fa43b79a5a11b75c7ae7d27cd8cf01ba24331"
+      },
+      {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket017/fineweb/verification.json",
+        "sha256": "17b17040394de9a0f4a55f082efef6bf13aab44cb79821d6825ddad4f52bff91"
+      }
+    ],
+    "initial_failed_audit": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket017/audit-attempt-001.json",
+      "sha256": "2791993cdb7d576f20748de9c03529f2491caf901f920c3b9ad07724e7f2c5c4",
+      "resolution": "Bios tokenizer-aligned NFC with exhaustive token-ID invariance; final source-bound manifests refreshed after workers completed"
+    }
+  },
+  "source_control": {
+    "base_commit": "14208fd0cd77a9620a02844b2aef91b7e9f22baf",
+    "branch": "codex/ticket-017-evaluation-suite-and-fineweb-data",
+    "uv_lock_sha256": "429d33cb2315d9e715c0bcb4694b047db3b5fe3b1a8ef2df8c8e53016fc3300c"
+  },
+  "execution_scope": {
+    "pretrained_baseline_scores_collected": false,
+    "gpu_research_runs": 0,
+    "gate_training_runs": 0,
+    "counterfact_reserved_facts_decoded": 0
+  }
+}

@@ -1,7 +1,11 @@
 # 017: Prepare the downstream evaluation suite and FineWeb data
 
-**Status:** Planned. **Dependencies:** Reuse 007/009 and existing vendored LASER
-loaders; data/scoring work can proceed while 016 finishes.
+**Status:** Prepared and CPU verified; awaiting PR review.
+**Evidence:** [protocol/API guide](../EVALUATION_SUITE.md),
+[preparation report and artifact index](../experiments/evaluation-suite/README.md).
+**Dependencies:** Reuses 007/009 and vendored LASER definitions; integrated with
+016's merged state-preservation/intervention contracts. No baseline or training
+run belongs to this ticket.
 
 ## Goal and task definitions
 
