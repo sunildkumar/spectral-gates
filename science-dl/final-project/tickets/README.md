@@ -26,7 +26,7 @@ Keep the initial scope small; add later experiments after reviewing the first re
 | [019: Multi-dataset callback](019-multidataset-evaluation-callback.md) | Planned; uses 016–018 | Track per-task, aggregate and LM metrics during training. |
 | [020: FineWeb next-token training](020-fineweb-next-token-gate-training.md) | Planned; after 016–019 | Train gates on generic text and measure downstream transfer. |
 | [021: Supervised training audit](021-supervised-training-audit.md) | Planned; initial read-only audit complete | Profile practical throughput and replace long fitting-loss tails with explicit validation-based selection/stopping. |
-| [022: Supervised task contracts](022-supervised-task-data-contracts.md) | Planned; alongside 021 | Define response targets and grouped data roles for all eight tasks, including TruthfulQA true/false fitting. |
+| [022: Supervised task contracts](022-supervised-task-data-contracts.md) | CPU complete; awaiting review | Shared gold-response adapters and frozen roles, aligned Bios groups, TruthfulQA pointwise CE/MC2 scoring, common transfer exclusions and matched baseline reuse plan. |
 | [023: Eight-task gate training](023-supervised-eight-task-gates.md) | Planned; after 021/022 | Fit both all-MLP gate formulations separately on every task and report matched held-out outcomes. |
 | [024: LoRA baseline](024-supervised-lora-baseline.md) | Planned; after 023 | Compare with placement-matched LoRA using the same data/objective/selection access and explicit parameter budgets. |
 | [025: Cross-task transfer](025-cross-task-transfer.md) | Planned; after 024 | Evaluate frozen task-trained models across all destinations, measuring transfer, regressions and intervention similarity. |
