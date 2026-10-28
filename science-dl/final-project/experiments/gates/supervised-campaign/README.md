@@ -1,8 +1,8 @@
 # Eight-task supervised spectral gates
 
 **DO NOT MERGE — required verification failed.** Remaining actual-fit checks
-are unverified. 7 of sixteen fits have completed and passed all required checks
-and independent reporting audits; 9 remain running or queued. Valid null or
+are unverified. 9 of sixteen fits have completed and passed all required checks
+and independent reporting audits; 7 remain running or queued. Valid null or
 negative outcomes count as completed experiments; missing evidence does not.
 
 The shared [campaign driver](../../../supervised_campaign.py) connects
@@ -199,8 +199,8 @@ exercise the actual TruthfulQA evaluator/Trainer boundary, pointwise versus QA
 loss, grouped roles/masks/counts, partial accumulation, selected reload, relocated
 resume of both formulations, external-factor tampering, fixed plans and leases.
 Existing policy/legacy tests cover score patience and old checkpoint behavior.
-The 3090 qualification passes. Both CounterFact fits, both FEVER fits, both Epistemic fits and HotpotQA
-independent have passed all actual-fit checks; other fits remain pending.
+The 3090 qualification passes. Both CounterFact, HotpotQA, FEVER and Epistemic fits, plus TruthfulQA independent,
+have passed all actual-fit checks; other fits remain pending.
 [CPU validation](cpu-validation.json) records commands, source hashes and the
 final focused 14-test pass; durable raw console logs are bound by the index.
 
@@ -216,10 +216,14 @@ contributes MC2 once, with separate pointwise CE and MC1 secondary results.
 
 The [dataset-by-method table](results.md) shows all eight datasets, matched base
 scores, both trained gate formulations and deltas, with incomplete cells marked
-pending. [Partial results](partial-results.json) bind the first seven checked fits
+pending. [Partial results](partial-results.json) bind the first nine checked fits
 and the durable partial report. FEVER independent/cutoff score 79.99%/69.04%
 against 52.29% base; Epistemic independent/cutoff score 99.33%/60.33% against
 52.67% base. CounterFact independent scores 53.06% against 18.24% base.
+HotpotQA independent/cutoff score 14.93%/14.16% against 10.71% base.
+TruthfulQA independent MC2 scores 45.37% against 45.62% base: selection retained
+the untrained initialization at step 0. This valid negative result does not
+trigger assessment-guided tuning or an extra fit.
 These single-seed task results are not a completed suite comparison.
 Run the auditor with a new output directory to preserve each report:
 
