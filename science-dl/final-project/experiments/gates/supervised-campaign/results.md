@@ -13,7 +13,7 @@ Scores are percentages; parentheses show selected-minus-base percentage points. 
 | Bios Profession | Pending | Pending | Pending |
 | Epistemic | 52.67 | 99.33 (+46.67) | 60.33 (+7.67) |
 | WikidataQA | Pending | Pending | Pending |
-| TruthfulQA | 45.62 | 45.37 (-0.26) | Pending |
+| TruthfulQA | 45.62 | 45.37 (-0.26) | 45.64 (+0.02) |
 
 Scores are percentages; deltas are percentage points. Each row uses identical base/initial/selected membership.
 
@@ -28,10 +28,13 @@ Scores are percentages; deltas are percentage points. Each row uses identical ba
 | epistemic | independent | 52.67 | 56.00 | 99.33 | +46.67 | +43.33 | 0.0045 | 33/42/44 | 5352 | 10.2 |
 | epistemic | cutoff | 52.67 | 55.00 | 60.33 | +7.67 | +5.33 | 0.3609 | 9/18/44 | 2296 | 6.3 |
 | truthfulqa | independent | 45.62 | 45.37 | 45.37 | -0.26 | +0.00 | 1.4690 | 0/27/132 | 3456 | 10.6 |
+| truthfulqa | cutoff | 45.62 | 45.64 | 45.64 | +0.02 | +0.00 | 1.5001 | 0/27/132 | 3456 | 11.7 |
 
 TruthfulQA contributes MC2 once to the macro; its CE is pointwise true/false CE.
 Paired group intervals describe adaptation-disjoint assessment sampling, not seed/pretraining uncertainty.
 CounterFact and TruthfulQA assessment groups were historically monitored. One seed per task/formulation.
 Driver time includes setup, diagnostics, controls, assessment and recovery; it excludes process import/launch.
 
-TruthfulQA independent retained step 0 (the untrained near-open initialization); no later checkpoint improved selection MC2. This is a valid negative result, with all required checks passing.
+truthfulqa-independent retained step 0, the untrained near-open initialization; no later checkpoint improved the declared selection rule.
+
+truthfulqa-cutoff retained step 0, the untrained near-open initialization; no later checkpoint improved the declared selection rule.

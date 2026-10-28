@@ -1,7 +1,7 @@
 # 023: Train both all-MLP gate formulations on each task
 
 **Status:** In progress; CPU implementation and bounded 3090 qualification verified,
-nine fits completed and independently checked; seven remaining — **DO NOT MERGE**.
+10 fits completed and independently checked; 6 remaining — **DO NOT MERGE**.
 [Declared campaign and evidence](../experiments/gates/supervised-campaign/README.md).
 **Dependencies:** Reviewed 021 runner/stopping policy and
 022 adapters, partitions and baseline membership/reuse plan; reuse 016–019 components.

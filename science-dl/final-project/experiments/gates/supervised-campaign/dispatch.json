@@ -1,5 +1,5 @@
 {
-  "status": "campaign active; 9 completed fits independently checked; 7 remaining; all sixteen jobs have started",
+  "status": "10/16 fits independently verified; 6 remaining; all jobs have started",
   "plan_identity_sha256": "55e514c6650d12bbe3c4424e82563fae1d4626ae806f0d2e387a890a868e98c2",
   "source_head": "56076109a41c1531be4175fe395301f88a4d6619",
   "approval": "orchestrator exact-plan approval in this chat",
