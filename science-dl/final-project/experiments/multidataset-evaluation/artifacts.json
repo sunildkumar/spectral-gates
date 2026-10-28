@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "dependency_head": "e69a25a744bd9b39227a7aba1362582f67672205",
+  "baseline_binding": {
+    "artifact_id": "base-evaluation-fef7718b26613a260267c7cb8d0bafabc668f609012a7046dd941a9301b7d057",
+    "repository_artifact_index": {
+      "repository_path": "science-dl/final-project/experiments/base-evaluation/artifacts.json",
+      "sha256": "dd24b1f7915ea443cfd82e94b5e069f80eaa16c318cc88bb30148a9df5d54416"
+    },
+    "suite": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket018/suite-v1.json",
+      "sha256": "e395ce03030303f40bc1fa1e847866989031e520aad279ef3e557188cb42bb1e",
+      "identity_sha256": "274b3c0c8a65aacd4caab4bf7c932ae008d6067f81ce86e6a8855cb796559b9d"
+    },
+    "baseline_index": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket018/baseline-index-v1.json",
+      "sha256": "bbe9fc893dd013923a2547e4477b08b22b8a9c8f8d2c72465e502b0677ee5640"
+    }
+  },
+  "final_smoke": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket019/smoke-v3/verification.json",
+    "sha256": "98b5ed4bb0717d51ba20b84d2fa1ace314c7af4d680247131fe54d7f0df87f39"
+  },
+  "final_smoke_history": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket019/smoke-v3/history.jsonl",
+    "sha256": "cd5f6ae5dcda8882fbe4efd2a3c2b22d0409361ad5cf2bd71380ac7fc78956a7"
+  },
+  "final_smoke_log": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket019/smoke-v3.log",
+    "sha256": "5ca6641603b13bb91fb361ffd484ae0b3720cc6989bb2435b746f026c41ecf04"
+  },
+  "cpu_log": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket019/cpu-tests-final-v2.log",
+    "sha256": "6c98d9ef6d700ffe086253f5e1555b981c033bda3cbb58000c0d10e206fa8b40"
+  },
+  "cpu_all_mlp_history": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket019/cpu-all-mlp-history-v2.jsonl",
+    "sha256": "db9eafcf0ea63d4e86265cb0e6756cb3001b229ee7ab09e933de4d3286609cee"
+  },
+  "execution_record": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket019/execution-record-v2.json",
+    "sha256": "dba6ca8bba48e73bd5628d389f0b21e158de3ad4b755f8db1cd69d7c61b36650"
+  },
+  "earlier_smokes": [
+    {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket019/smoke-v1/verification.json",
+      "sha256": "559175254a26866623ccfbab57b97130730f9c38139076127f9051e9b4fa37b8"
+    },
+    {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket019/smoke-v2/verification.json",
+      "sha256": "bf4b8fa33a28d7635ef5c6b786ce42066732b2616c5ff80236bbe1520b179794"
+    }
+  ],
+  "executed_sources_directory": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket019/smoke-v3/executed-sources"
+}
