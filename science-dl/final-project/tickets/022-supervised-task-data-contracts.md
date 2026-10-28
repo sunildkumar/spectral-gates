@@ -1,6 +1,9 @@
 # 022: Define supervised targets and shared task partitions
 
-**Status:** Planned. **Dependencies:** 017 prepared pools/scorers, 018 baseline
+**Status:** CPU implementation/preparation complete; awaiting PR/protocol review.
+**Evidence:** [API/protocol guide](../SUPERVISED_TASKS.md),
+[counts, checks and baseline reuse plan](../experiments/supervised-tasks/README.md).
+**Dependencies:** 017 prepared pools/scorers, 018 baseline
 identities and the task interface agreed with 021. Can proceed alongside 021.
 
 ## Goal
