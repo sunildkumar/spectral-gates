@@ -195,17 +195,30 @@ uv run --no-sync python <frozen-source>/supervised_campaign.py run \
   --resume-from-checkpoint <checkpoint> --relocated-output <new-output>
 ```
 
+The maintained Trainer now saves hash-bound `metrics-history.jsonl` inside each
+checkpoint. It restores that prefix on relocation and publishes the combined
+`fit/training-history.jsonl` for the campaign auditor, preserving per-session
+raw logs. Older compatible checkpoints can use their original adjacent metrics
+log; observations after the saved validation boundary are excluded.
+This shared implementation follows ticket 024 commit
+`354a962653681817115a29028e468ed0f91a7b60`; no LoRA changes are imported.
+The sixteen completed experiments retain their original immutable source and
+evidence. Their pre-rebase commit history remains reachable on
+`codex/ticket-023-executed-campaign`; the maintained branch is based on current
+`main`, which includes tickets 021 and 022.
+
 ## Verification and interpretation limits
 
-The integrated CPU suite passes **408 tests and 11 subtests**. The six new tests
+The rebased CPU suite passes **429 tests and 11 subtests**. Campaign tests
 exercise the actual TruthfulQA evaluator/Trainer boundary, pointwise versus QA
 loss, grouped roles/masks/counts, partial accumulation, selected reload, relocated
 resume of both formulations, external-factor tampering, fixed plans and leases.
 Existing policy/legacy tests cover score patience and old checkpoint behavior.
 The 3090 qualification and all sixteen actual fits pass their required checks.
 Every selection/patience replay and matched assessment audit passes.
-[CPU validation](cpu-validation.json) records commands, source hashes and the
-final focused 14-test pass; durable raw console logs are bound by the index.
+Historical [pre-execution CPU validation](cpu-validation.json) records commands,
+source hashes and the focused 14-test pass; its original measurements and durable
+raw console logs remain bound by the index.
 
 The standalone [results auditor](../../../summarize_supervised_campaign.py)
 recomputes assessment scores and token-weighted CE from hash-bound per-example
@@ -253,10 +266,11 @@ summary scalars; both uploads passed remote readback against local audited
 values. The upload audit is bound in `final-results.json`. Other local
 assessment reports remain available without summary uploads.
 
-Dependencies are reviewed 021 `953cf916107f450eb01e42513e3b70b2311e3d64`
-and 022 `edf90b6d30431af743d7ad49baa5bacf80ef2c8b`, preserved in integration
-`a6d49858138b0d2605d1e3f86632b045f455df7b` (integration-only PR #93).
-Neither dependency PR was merged by this work.
+The executed campaign used reviewed 021 `953cf916107f450eb01e42513e3b70b2311e3d64`
+and 022 `edf90b6d30431af743d7ad49baa5bacf80ef2c8b`, preserved in historical
+integration `a6d49858138b0d2605d1e3f86632b045f455df7b` (PR #93).
+Both tickets have since reached `main`; PR #94 now targets `main` directly.
+No merge was performed by this work.
 
 The scope is one seed per task/formulation. Reference assessment is adaptation
 disjoint, not research-project unseen: CounterFact and all TruthfulQA questions

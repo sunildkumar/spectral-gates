@@ -7,6 +7,7 @@ require neither pretrained weights nor GPUs or benchmark files.
 
 import copy
 import json
+import shutil
 from dataclasses import asdict, replace
 
 import pytest
@@ -18,6 +19,7 @@ from test_supervised_tasks import fixture_pools
 import supervised_campaign as campaign
 import supervised_tasks as st
 from gate_training import GateTrainer
+from summarize_supervised_campaign import audit_selection
 from supervised_training import ExposurePolicy
 
 
@@ -86,8 +88,11 @@ def test_actual_truthful_envelope_partial_windows_reload_and_resume(tmp_path, fo
 
     interrupted, _ = build(tmp_path / "interrupted", Capture(stop=1))
     interrupted.train()
+    relocated = tmp_path / "checkpoint-only"
+    shutil.copytree(tmp_path / "interrupted/checkpoint-1", relocated)
+    (tmp_path / "interrupted").rename(tmp_path / "original-logs")
     resumed, _ = build(tmp_path / "resumed")
-    resumed.train(resume_from_checkpoint=str(tmp_path / "interrupted/checkpoint-1"))
+    resumed.train(resume_from_checkpoint=str(relocated))
     torch.testing.assert_close(
         gate_vector(full.handle), gate_vector(resumed.handle), atol=1e-6, rtol=0
     )
@@ -96,6 +101,24 @@ def test_actual_truthful_envelope_partial_windows_reload_and_resume(tmp_path, fo
     assert resumed.selection == full.selection
     assert resumed.score_progress.state == full.score_progress.state
     assert campaign.frozen_digest(resumed.model) == frozen
+    records = list(map(json.loads, resumed.metrics_history().splitlines()))
+    assert audit_selection(
+        records,
+        {
+            "policy": asdict(policy),
+            "fitting_rows": len(fit.supervised),
+            "run_config": asdict(cfg),
+            "resolved": policy.resolve(
+                len(fit.supervised), cfg.microbatch_size, cfg.accumulation_steps
+            ),
+        },
+        {
+            "steps": resumed.state.global_step,
+            "selection": resumed.selection,
+            "patience": resumed.score_progress.state,
+            "stop_reason": resumed.score_progress.state["stop_reason"] or "four_epoch_ceiling",
+        },
+    )["passed"]
     checkpoint = torch.load(tmp_path / "full/best/gates.pt", weights_only=True)
     assert checkpoint["format"] == "referenced-original-factors"
     assert not {"U", "s", "Vh"} & next(iter(checkpoint["targets"].values()))["state_dict"].keys()
@@ -118,7 +141,7 @@ def test_actual_truthful_envelope_partial_windows_reload_and_resume(tmp_path, fo
     changed = replace(selection, identity=selection.identity | {"changed_membership": True})
     rejected, _ = build(tmp_path / "rejected", selection_data=changed)
     with pytest.raises(ValueError, match="mismatch"):
-        rejected.train(resume_from_checkpoint=str(tmp_path / "interrupted/checkpoint-1"))
+        rejected.train(resume_from_checkpoint=str(relocated))
 
 
 def test_external_factor_reload_rejects_changed_file_without_mutating_model(tmp_path):

@@ -692,6 +692,12 @@ def execute(
                 report["adapter_smoke"] = adapter_smoke(model, tokenizer, fit, selection)
                 write_json(output / "report.json", report)
                 trainer.train(resume_from_checkpoint=str(resume_from) if resume_from else None)
+                history = output / "fit/training-history.jsonl"
+                history.write_bytes(trainer.metrics_history())
+                report["training_history"] = {
+                    "path": str(history),
+                    "sha256": file_digest(history),
+                }
                 handle = trainer.handle
                 final_vector = torch.cat(
                     [p.detach().cpu().flatten() for _, p in handle.gate_parameters()]
@@ -770,9 +776,7 @@ def execute(
                 )
                 report["checks"]["finite_training_losses"] = all(
                     math.isfinite(row["train/loss"])
-                    for row in map(
-                        json.loads, (output / "fit/metrics.jsonl").read_text().splitlines()
-                    )
+                    for row in map(json.loads, history.read_text().splitlines())
                     if "train/loss" in row
                 )
                 report["checks"]["frozen_selected"] = frozen_digest(model) == frozen

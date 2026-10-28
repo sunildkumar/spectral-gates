@@ -1,6 +1,7 @@
 """Verify exposure stopping, generic score selection and resumable control on CPU."""
 
 import json
+import shutil
 
 import pytest
 import torch
@@ -130,7 +131,8 @@ def test_exact_tie_keeps_earliest_generic_score_and_requires_loss(tmp_path):
 
 
 @pytest.mark.parametrize("formulation", ["independent", "cutoff"])
-def test_resume_between_validations_preserves_selection_and_stopping(tmp_path, formulation):
+@pytest.mark.parametrize("legacy", [False, True])
+def test_resume_between_validations_preserves_selection_and_stopping(tmp_path, formulation, legacy):
     policy = ExposurePolicy(grace_epochs=0.5, patience_epochs=1)
 
     def build(path, observations):
@@ -160,10 +162,27 @@ def test_resume_between_validations_preserves_selection_and_stopping(tmp_path, f
     checkpoint = tmp_path / "reference/checkpoint-3"
     saved = json.loads((checkpoint / "runner.json").read_text())
     assert saved["supervised_control"]["last_step"] == 2
+    if legacy:
+        saved.pop("metrics_history")
+        (checkpoint / "runner.json").write_text(json.dumps(saved))
+        (checkpoint / "metrics-history.jsonl").unlink()
+        path = checkpoint.parent / "metrics.jsonl"
+        lines = path.read_bytes().splitlines(keepends=True)
+        # This observation was emitted after checkpoint-3 and must not become
+        # part of its history, even though its global step equals the boundary.
+        index = next(i for i, line in enumerate(lines) if json.loads(line).get("train/step") == 4)
+        lines.insert(index, b'{"validation/step": 3, "validation/primary_accuracy": 0.9}\n')
+        # An interrupted later write must not prevent resuming the earlier save.
+        path.write_bytes(b"".join(lines) + b'{"unfinished')
     resumed_observations = []
     resumed = build(tmp_path / "resumed", resumed_observations)
     resumed.train(resume_from_checkpoint=str(checkpoint))
     assert resumed_observations == [4]
+    assert [
+        row["validation/step"]
+        for row in map(json.loads, resumed.metrics_history().splitlines())
+        if "validation/step" in row
+    ] == [0, 2, 4]
     assert resumed.state.global_step == reference.state.global_step == 4
     assert resumed.score_progress.state == reference.score_progress.state
     assert resumed.selection == reference.selection
@@ -267,3 +286,50 @@ def test_no_score_gain_can_stop_before_a_full_epoch(tmp_path):
     assert trainer.selection["step"] == 5  # CE tie-break does not prolong the flat score
     assert trainer.score_progress.state["stop_reason"] == "validation_score_plateau"
     assert (tmp_path / "checkpoint-5/runner.json").exists()
+
+
+@pytest.mark.parametrize("legacy", [False, True])
+def test_resume_history_excludes_old_tail_and_survives_checkpoint_only_moves(tmp_path, legacy):
+    def build(path, stop=None):
+        return GateTrainer(
+            handle=make_handle(),
+            run_config=config(),
+            train_dataset=examples(),
+            data_collator=AnswerOnlyCollator(CharacterTokenizer()),
+            output_dir=path,
+            cpu=True,
+            selection_policy=ExposurePolicy(patience_epochs=10),
+            callbacks=[Capture(stop=stop)] if stop else [],
+            validation_hook=lambda model, step: {
+                "primary_accuracy": 0.5,
+                "token_mean_answer_loss": 10 - step,
+            },
+        )
+
+    original = build(tmp_path / "original", stop=3)
+    original.train()
+    raw = (tmp_path / "original/metrics.jsonl").read_bytes()
+    checkpoint = tmp_path / "original/checkpoint-1"
+    if legacy:
+        runner = json.loads((checkpoint / "runner.json").read_text())
+        runner.pop("metrics_history")
+        (checkpoint / "runner.json").write_text(json.dumps(runner))
+        (checkpoint / "metrics-history.jsonl").unlink()
+    resumed = build(tmp_path / "original", stop=2)
+    resumed.train(resume_from_checkpoint=str(checkpoint))
+    assert (tmp_path / "original/metrics.jsonl").read_bytes().startswith(raw)
+    assert [
+        row["validation/step"]
+        for row in map(json.loads, resumed.metrics_history().splitlines())
+        if "validation/step" in row
+    ] == [0, 1, 2]
+    relocated = tmp_path / "checkpoint-only"
+    shutil.copytree(tmp_path / "original/checkpoint-2", relocated)
+    shutil.rmtree(tmp_path / "original")
+    final = build(tmp_path / "final")
+    final.train(resume_from_checkpoint=str(relocated))
+    assert [
+        row["validation/step"]
+        for row in map(json.loads, final.metrics_history().splitlines())
+        if "validation/step" in row
+    ] == [0, 1, 2, 3, 4]
