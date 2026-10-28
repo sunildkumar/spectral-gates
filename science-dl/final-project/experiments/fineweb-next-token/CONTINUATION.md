@@ -109,3 +109,8 @@ The new CPU continuation fixture verifies exact resumed Adam/cosine gates
 against uninterrupted execution, unseen-only exposure, partial-window target
 normalization, restored RNG, retained plateau evidence and identity rejection.
 The original study's unrelated verification is not repeated.
+
+The [checkpoint gate analysis](gate-movement/README.md) compares initialization,
+step 400 and step 956 in the same original SVD coordinates. It finds mostly
+small adjustments near 1 with a sparse suppression tail, rather than binary
+masks: no final gate is below 0.1.
