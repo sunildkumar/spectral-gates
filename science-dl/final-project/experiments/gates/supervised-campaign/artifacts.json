@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "state": "15/16 fits independently verified; 1 remaining; all jobs have started",
+  "state": "complete; all sixteen fits and required scientific checks verified; all ticket023 leases released; PR awaiting owner review",
   "source_head": "56076109a41c1531be4175fe395301f88a4d6619",
   "plan": {
     "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/plan-v2.json",
@@ -51,7 +51,7 @@
   "runtime_overlay": "runtime-overlay.json",
   "manifest_identity_sha256": "9bf236ddf37d583cdd9cbcbe240e136e70334f8241f835e319a68b443e33999c",
   "gpu_fits_launched": 16,
-  "scientific_status": "incomplete; actual fits and scientific verification in progress",
+  "scientific_status": "complete; sixteen independently verified fits, zero failed fits",
   "frozen_source_and_overlay_imports_verified": true,
   "dispatcher_shell_syntax_verified": true,
   "credential_variable_presence_verified_without_values": true,
@@ -72,6 +72,7 @@
     "fever-independent",
     "fever-cutoff",
     "bios_gender-independent",
+    "bios_gender-cutoff",
     "bios_profession-independent",
     "bios_profession-cutoff",
     "epistemic-independent",
@@ -83,5 +84,18 @@
   ],
   "reporting_source": "../../../summarize_supervised_campaign.py",
   "results_table": "results.md",
-  "supplemental_dispatch": "supplemental-dispatch.json"
+  "supplemental_dispatch": "supplemental-dispatch.json",
+  "final_results": "final-results.json",
+  "final_report": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/reports/final-v1/summary.json",
+    "sha256": "a10351c8576c35bcfaebb215bf721a7951c093e993e07206a281b57db4dac611"
+  },
+  "checkpoint_registry": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/reports/final-v1/checkpoint-registry.jsonl",
+    "sha256": "76a88b485ade381b03ee868de3ada3309a57c35a59d6180549b51055ea502589"
+  },
+  "operational_completion": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/operations/supplement-v1/completion.json",
+    "sha256": "f1317d0aa3da60dc1ac34be9d9da7e2c660ca848dcbaf478d37ce961890819f1"
+  }
 }

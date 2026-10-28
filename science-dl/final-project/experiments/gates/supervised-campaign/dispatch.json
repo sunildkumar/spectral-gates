@@ -1,5 +1,5 @@
 {
-  "status": "15/16 fits independently verified; 1 remaining; all jobs have started",
+  "status": "complete; all sixteen fits and required scientific checks verified; all ticket023 leases released; PR awaiting owner review",
   "plan_identity_sha256": "55e514c6650d12bbe3c4424e82563fae1d4626ae806f0d2e387a890a868e98c2",
   "source_head": "56076109a41c1531be4175fe395301f88a4d6619",
   "approval": "orchestrator exact-plan approval in this chat",
@@ -171,6 +171,12 @@
     "additionally_released_after_completion": [
       {
         "host": "bumbershoot1",
+        "physical_index": 1,
+        "uuid": "GPU-d6f4515f-7164-b3ca-620a-ac9b718e9219",
+        "model": "RTX 3090"
+      },
+      {
+        "host": "bumbershoot1",
         "physical_index": 2,
         "uuid": "GPU-f5853a3d-11f2-4eb8-a689-e62bc471e8dc",
         "model": "RTX 3090"
@@ -182,13 +188,20 @@
         "model": "RTX 3090"
       }
     ],
-    "active_remaining": [
-      {
-        "host": "bumbershoot1",
-        "physical_index": 1,
-        "uuid": "GPU-d6f4515f-7164-b3ca-620a-ac9b718e9219",
-        "model": "RTX 3090"
-      }
-    ]
+    "active_remaining": [],
+    "all_ticket023_leases_released": true
+  },
+  "final_results": "final-results.json",
+  "final_report": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/reports/final-v1/summary.json",
+    "sha256": "a10351c8576c35bcfaebb215bf721a7951c093e993e07206a281b57db4dac611"
+  },
+  "checkpoint_registry": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/reports/final-v1/checkpoint-registry.jsonl",
+    "sha256": "76a88b485ade381b03ee868de3ada3309a57c35a59d6180549b51055ea502589"
+  },
+  "operational_completion": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/operations/supplement-v1/completion.json",
+    "sha256": "f1317d0aa3da60dc1ac34be9d9da7e2c660ca848dcbaf478d37ce961890819f1"
   }
 }
