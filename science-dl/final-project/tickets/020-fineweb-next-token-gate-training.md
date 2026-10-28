@@ -1,6 +1,9 @@
 # 020: Train spectral gates on FineWeb and measure downstream transfer
 
-**Status:** Complete; awaiting PR review, unmerged. Both LM-selected formulations
+**Status:** Original study complete; requested independent first-pass continuation
+pending execution/verification, PR draft and unmerged. See the
+[separate continuation protocol](../experiments/fineweb-next-token/CONTINUATION.md).
+Both original LM-selected formulations
 improve the measured LM validation CE and frozen macro score. Independent selects
 step 400: CE **3.053203555**, macro **47.659442663** (**+0.701199 points**).
 Cutoff selects step 200: CE **3.060466834**, macro **47.198324567**

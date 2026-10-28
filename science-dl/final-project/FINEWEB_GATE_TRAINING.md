@@ -150,3 +150,11 @@ Online tracking uses API host `https://api.forge.coreweave.com`, entity
 environment file. Never print or commit credentials. The verification report
 retains the initial policy-review rejection, later successful connectivity check
 and unchanged offline-profile evidence.
+
+For the specifically requested independent step-400 continuation, use
+`complete_fineweb_first_pass.py --parent <original-run> --output <new-directory>`.
+It retains the original scheduler horizon and exact resume identity, checks
+the unseen suffix and actual partial-window denominator, reuses verified
+step-400 evaluations and records its separate control/source lineage.
+Its bounded override ignores plateau stopping only for that continuation.
+See the [continuation protocol and status](experiments/fineweb-next-token/CONTINUATION.md).

@@ -1,5 +1,9 @@
 # FineWeb next-token gate fitting
 
+The original completed study below is preserved. A newly requested independent
+first-pass continuation is [reported separately](CONTINUATION.md); PR #89 is
+draft while that continuation is pending.
+
 Fresh all-MLP gates trained only on generic FineWeb next-token CE improve both
 measured LM validation and the frozen downstream macro score in this bounded
 study. Independent gates show the larger gain. These are single-seed,
