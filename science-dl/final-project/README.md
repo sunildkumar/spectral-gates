@@ -33,6 +33,10 @@ discovery, resource handoffs, and dependent ticket worktrees.
 
 ## Implementation status
 
+Ticket 023's [eight-task campaign](experiments/gates/supervised-campaign/README.md)
+joins the reviewed supervised runner and task contracts. CPU integration is
+verified; GPU qualification and the sixteen fits remain incomplete.
+
 As of October 24, 2026, tickets 002–005 are complete and merged: reusable gate
 modules, their independent numerical audit, the trained MNIST reference, and
 controlled gate-recovery checks. Ticket 001's LASER port and validation are

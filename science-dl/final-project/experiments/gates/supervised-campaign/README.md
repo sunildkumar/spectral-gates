@@ -1,0 +1,122 @@
+# Eight-task supervised spectral gates
+
+**DO NOT MERGE — required verification failed.** GPU qualification and all sixteen
+scientific fits/reload/resume checks are not yet verified. This is a campaign
+implementation and declared plan, not a result. Valid null/negative task outcomes
+will count as completed experiments; missing machinery evidence will not.
+
+The shared [campaign driver](../../../supervised_campaign.py) connects
+[022's gold-response data](../../../SUPERVISED_TASKS.md) to
+[021's validation-selected Trainer](../../../SUPERVISED_TRAINING.md).
+It fits eight independent task models for each attenuation formulation, using
+all 84 MLP projections of pinned Qwen3-0.6B Base. Original factors, backbone and
+biases stay frozen. Independent initialization is 0.99; cutoff initialization
+uses temperature 32 and the versioned last-gate-0.99 mapping. Trainable counts
+are 86,016 and 84.
+
+## Declared fitting configuration
+
+Both formulations start with Adam LR **0.3**, cosine decay, no warmup or clipping,
+effective batch **128**, and initialization/training/shuffle seeds **11/13/17**.
+This is a starting candidate inherited from the CounterFact procedure audit,
+not evidence of optimal LR across tasks. No assessment-driven adjustment,
+broad sweep, automatic extension or universal minimum step count is used.
+
+| Task | Expanded fitting rows | Microbatch × accumulation | Updates/epoch | Selection cadence | Four-epoch ceiling |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| CounterFact | 8,943 | 8 × 16 | 70 | 18 | 280 |
+| HotpotQA | 10,278 | 8 × 16 | 81 | 21 | 324 |
+| FEVER | 9,160 | 8 × 16 | 72 | 18 | 288 |
+| Bios Gender | 27,749 | 4 × 32 | 217 | 55 | 868 |
+| Bios Profession | 13,452 | 4 × 32 | 106 | 27 | 424 |
+| Epistemic | 1,400 | 8 × 16 | 11 | 3 | 44 |
+| WikidataQA | 13,168 | 8 × 16 | 103 | 26 | 412 |
+| TruthfulQA | 4,150 statements / 571 questions | 8 × 16 | 33 | 9 | 132 |
+
+Microbatches are conservative candidates pending the bounded 3090 qualification.
+Batch 4 is used for selection and new assessment measurements. Reused baseline
+predictions retain their complete original software/numerics/scorer/batch
+configuration. Updates preserve actual valid-target normalization, including
+short epoch-final windows.
+
+Selection maximizes the task primary score, breaks ties by supervised selection
+CE, then keeps the earliest exact tie. Patience has a separate meaningful-score
+anchor: reset only above anchor + 0.001, grace 0.5 epochs, patience 0.75 epochs.
+Initial, quarter-epoch and final-boundary measurements use only selection rows.
+TruthfulQA primary is MC2 probability mass; pointwise true/false CE stays distinct
+from QA-answer NLL. MC1 and pointwise scoring are secondary, with one task weight.
+
+## Execution and evidence
+
+The canonical data root is
+`/millcreek/home/sunil/nyu-artifacts/science-dl/ticket022/campaign-v3`.
+Outputs live in `/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023`.
+`plan.json` binds the full source commit/snapshot, data bytes/canonical identity,
+factor configuration, sixteen configs and host/GPU UUID assignments.
+The authoritative `queue.json` and `leases.json` serialize independent jobs.
+Five Bumbershoot1 3090s and Bumbershoot2 GPU 1 are assigned; Bumbershoot2 GPU 0
+is excluded. One local dispatcher starts one serial worker per allocated device.
+No SSH framework, DDP or model parallelism is used. A failure holds that queue
+and device lease for review instead of retrying or claiming another GPU.
+
+Use the existing general `.venv` read-only with `uv run --no-sync`; never sync
+either shared environment during jobs. Source snapshots are exported from a
+committed head, hashed and made read-only; each run checks the snapshot and saves
+its exact plan/config input. New code edits cannot change a running snapshot.
+Full fits require the orchestrator-reviewed exact plan digest.
+
+The bounded smoke uses Bios Gender independent gates, longest-row forward/backward
+checks for Bios microbatch 4 and CounterFact microbatch 8, three effective-batch
+updates and an actual grouped adapter scoring fixture. It measures compatibility,
+memory and update time without assessment. It is not an LR-selection result.
+
+Each fit saves validation envelopes/rows, step scalar curves, initial/final/
+selected gates, full fitting CE at those states, selected reload, one relocated
+optimizer-update replay, exact ID/target/input exposure and frozen/source checks.
+Reference assessment begins after selection finishes, comparing untouched base,
+untrained near-open gates and selected gates on identical rows. Complete compatible
+CounterFact/TruthfulQA predictions are reused; six other baselines are measured.
+Common-transfer destination membership remains separate for 025.
+
+The small [factor-reference codec](../../../referenced_factors.py) follows
+020's interface at `6086e783bd1fd6635835c83e8bbed28662f64b7f`.
+Only that codec and optional Trainer persistence hooks are adapted; no 020 LM
+selection policy is imported. Compact checkpoints bind original single-target
+factor files by byte hash/provenance; legacy self-contained saves stay the default.
+`registry.json` per completed fit binds selected checkpoint, factors, membership,
+selection and report for 024/025. It does not claim common-transfer scoring.
+
+Existing approved W&B project `sunildkumar-nyu/qwen-spectral-gates` receives only
+declared configs/scalars; no raw prompts, data or weights are uploaded. Load the
+existing ignored credentials into the launch environment without printing them.
+Durable local artifacts remain authoritative.
+
+Resume uses the same frozen plan/config and a new output directory to preserve
+the interrupted evidence:
+
+```sh
+uv run --no-sync python <frozen-source>/supervised_campaign.py run \
+  --plan <ticket023>/plan.json --job <task-formulation> --mode fit \
+  --approved-plan-sha256 <reviewed-digest> \
+  --resume-from-checkpoint <checkpoint> --relocated-output <new-output>
+```
+
+## Verification and interpretation limits
+
+The integrated CPU suite passes **408 tests and 11 subtests**. The six new tests
+exercise the actual TruthfulQA evaluator/Trainer boundary, pointwise versus QA
+loss, grouped roles/masks/counts, partial accumulation, selected reload, relocated
+resume of both formulations, external-factor tampering, fixed plans and leases.
+Existing policy/legacy tests cover score patience and old checkpoint behavior.
+GPU qualification and every actual fit's required checks remain unverified.
+
+Dependencies are reviewed 021 `953cf916107f450eb01e42513e3b70b2311e3d64`
+and 022 `edf90b6d30431af743d7ad49baa5bacf80ef2c8b`, preserved in integration
+`a6d49858138b0d2605d1e3f86632b045f455df7b` (integration-only PR #93).
+Neither dependency PR was merged by this work.
+
+The scope is one seed per task/formulation. Reference assessment is adaptation
+disjoint, not research-project unseen: CounterFact and all TruthfulQA questions
+were historically monitored. Comparisons across task settings do not identify
+abstract capabilities in singular coordinates. Task-size, output format,
+imbalance, ceilings and single-seed uncertainty must accompany eventual results.
