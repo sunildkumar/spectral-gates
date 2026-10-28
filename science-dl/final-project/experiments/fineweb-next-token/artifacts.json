@@ -194,5 +194,9 @@
       "independent-learning.png",
       "cutoff-gates.png"
     ]
+  },
+  "research_environment": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket020/research-environment-v1.json",
+    "sha256": "109721cdb1224ccd92c81354e853f9467a65a1de0278a52757e60d0c0ba308be"
   }
 }

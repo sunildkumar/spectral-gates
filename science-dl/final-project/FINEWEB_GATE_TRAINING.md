@@ -116,6 +116,26 @@ restart from the original near-open configuration. A measured research plan
 must be reviewed before omitting `--profile-updates` to launch a longer run.
 There is no arbitrary wall-clock cutoff.
 
+For the declared research run, select an existing general environment and the
+existing ignored tracking environment file before launching:
+
+```sh
+export UV_PROJECT_ENVIRONMENT=/path/to/existing/general/.venv
+export PROJECT_ENV_FILE=/path/to/ignored/.env
+CUDA_VISIBLE_DEVICES=0 uv run --no-sync --env-file "$PROJECT_ENV_FILE" \
+  python train_fineweb_gates.py --formulation independent --physical-gpu 0 \
+  --microbatch-size 4 --max-steps 1000 --learning-rate 0.03 \
+  --lm-interval 100 --downstream-interval 250 --wandb-mode online \
+  --output /path/to/new/independent-run
+```
+
+Repeat with cutoff/GPU 1 in a separate process. A resume adds
+`--resume /path/to/run/checkpoint-<step>` with the same configuration and output
+directory. The runner preserves the earlier report, optimizer/data state,
+selection/patience, journal and online run identity. The external
+`research-launch-v1.json` and `research-environment-v1.json` retain exact executed
+commands, runtime paths and sanitized environment settings for this study.
+
 The [declared research plan](experiments/fineweb-next-token/plan.json) uses
 microbatch 4 and accumulation 16. Ten-update comparisons achieve about 6,000
 valid targets/second with 14.73 GB allocated peak memory. Strict gradient/logit

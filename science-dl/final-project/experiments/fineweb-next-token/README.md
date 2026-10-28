@@ -95,3 +95,6 @@ regularization or new tasks/models enter this study. One model, one training
 seed and a bounded convenience sample limit generalization. Exact document
 separation does not establish pretraining purity or eliminate benchmark overlap;
 historical task access remains part of the evaluation context.
+The LM holdout selected checkpoints and supported pilot stability checks, so it
+is validation rather than an untouched test. The downstream suite is also
+repeatedly monitored, despite remaining excluded from training decisions.
