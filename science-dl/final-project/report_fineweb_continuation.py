@@ -63,6 +63,71 @@ def audit_lm_control(report, events):
     return {"earliest_minimum": True, "patience_replay": True, "diagnostic_stop_steps": would_stop}
 
 
+def plot_overview(report, updates, events, output):
+    """Show observed loss/score trajectories and the explicit continuation boundary."""
+    import matplotlib.pyplot as plt
+
+    figure, axes = plt.subplots(1, 3, figsize=(16, 4.5), constrained_layout=True)
+    losses = [row["train/loss"] for row in updates]
+    ema = [losses[0]]
+    for value in losses[1:]:
+        ema.append(0.05 * value + 0.95 * ema[-1])
+    steps = [row["train/step"] for row in updates]
+    axes[0].plot(steps, losses, alpha=0.2, linewidth=0.7, label="Raw window CE")
+    axes[0].plot(steps, ema, linewidth=1.8, label="EMA α=0.05")
+    axes[0].set(title="Training loss", ylabel="CE (nats / valid target)")
+    for axis, channel, metric, title, baseline in (
+        (axes[1], "lm", "token_mean_ce", "Fixed LM validation", report["baseline"]["lm_ce"]),
+        (
+            axes[2],
+            "downstream",
+            "macro_task_score",
+            "Eight-task macro score",
+            report["baseline"]["macro_task_score"],
+        ),
+    ):
+        measured = sorted(
+            (r for r in events if r["phase"] == "training" and r["channel"] == channel),
+            key=lambda r: r["step"],
+        )
+        axis.plot(
+            [r["step"] for r in measured],
+            [r["metrics"][metric] for r in measured],
+            "o--",
+            label="Measured checkpoints",
+        )
+        selected = next(
+            r
+            for r in reversed(events)
+            if r["phase"] == "selected_reload"
+            and r["channel"] == channel
+            and r["step"] == report["selection"]["step"]
+        )
+        axis.scatter(
+            [selected["step"]],
+            [selected["metrics"][metric]],
+            s=130,
+            facecolors="none",
+            edgecolors="tab:orange",
+            linewidths=1.7,
+            label="LM-selected reload",
+            zorder=5,
+        )
+        axis.axhline(baseline, color="black", linestyle=":", label="Untouched base")
+        axis.set(
+            title=title, ylabel="CE (nats / target)" if channel == "lm" else "Macro score (0–100)"
+        )
+    for axis in axes:
+        axis.axvline(400, color="gray", linestyle=":", label="Continuation starts")
+        axis.set(xlabel="Optimizer updates")
+        axis.grid(alpha=0.2)
+        axis.ticklabel_format(useOffset=False, axis="y")
+        axis.legend(fontsize=7)
+    figure.suptitle("Independent gates: original run and remaining first pass")
+    figure.savefig(output / "overview.png", dpi=180)
+    plt.close(figure)
+
+
 def summarize(run, output):
     report = json.loads((run / "report.json").read_text())
     lineage = json.loads((run / "lineage.json").read_text())
@@ -90,6 +155,9 @@ def summarize(run, output):
     for ref in report["factor_sources"].values():
         if file_digest(ref["path"]) != ref["sha256"]:
             raise ValueError("Original factor bytes changed")
+    ref = report["target_configuration"]
+    if file_digest(ref["path"]) != ref["sha256"]:
+        raise ValueError("Original target configuration bytes changed")
     for name in ("metrics.jsonl", "evaluation.jsonl"):
         if not (run / name).read_bytes().startswith((parent / name).read_bytes()):
             raise ValueError("Imported parent history was rewritten")
@@ -181,6 +249,33 @@ def summarize(run, output):
         != report["selection"]["token_mean_ce"]
     ):
         raise ValueError("Selected reload did not reproduce the selected LM metric")
+    reload_comparison = {}
+    for channel in ("lm", "downstream"):
+        training = [
+            event
+            for event in events
+            if event["phase"] == "training"
+            and event["channel"] == channel
+            and event["step"] == report["selection"]["step"]
+        ]
+        selected_event = next(
+            event
+            for event in reversed(events)
+            if event["phase"] == "selected_reload"
+            and event["channel"] == channel
+            and event["step"] == report["selection"]["step"]
+        )
+        exact = None
+        if training:
+            exact = training[-1]["metrics"] == selected_event["metrics"] and (
+                training[-1]["tasks"] == selected_event["tasks"]
+            )
+            if not exact:
+                raise ValueError(f"Selected reload differs from training event: {channel}")
+        reload_comparison[channel] = {
+            "training_event_exists": bool(training),
+            "metrics_exact": exact,
+        }
     parent_rows = EvaluationJournal(parent / "evaluation.jsonl").read()
     new_completed = [r for r in rows[len(parent_rows) :] if r["status"] == "completed"]
     preflights = {
@@ -212,6 +307,7 @@ def summarize(run, output):
         "selection": report["selection"],
         "stopping_state": report["stopping_state"],
         "resume_verification": verified,
+        "selected_reload_comparison": reload_comparison,
         "raw_evaluation_audit": raw_audit,
         "selection_audit": selection_audit,
         "exposure_audit": exposure_audit,
@@ -276,6 +372,7 @@ def summarize(run, output):
     plot_learning(
         run, report | {"target_manifest": prior["target_manifest"]}, updates, events, output
     )
+    plot_overview(report, updates, events, output)
     return summary
 
 
