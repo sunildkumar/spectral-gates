@@ -2,7 +2,7 @@
 
 **Status:** Implementation, profiling and pretrained reload/resume verified;
 the [measured research plan](../experiments/fineweb-next-token/plan.json) is
-approved for execution. Scientific results remain pending.
+running on both assigned GPUs. Scientific results remain pending.
 **Dependencies:** Reviewed 016 and 017–019, stacked
 on exact 019 head `fad2645c3ae81bb2a4ee6eb6af64707c3e14872e`.
 The [runner guide](../FINEWEB_GATE_TRAINING.md) defines the objective, factor

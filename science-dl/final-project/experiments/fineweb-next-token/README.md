@@ -5,7 +5,8 @@
 The experiment asks whether fresh all-MLP spectral gates trained only on generic
 text improve document-disjoint LM validation and the unchanged downstream macro
 score. Implementation and pretrained verification are complete. The
-[measured research plan](plan.json) is approved; scientific results remain pending.
+[measured research plan](plan.json) is running from committed source
+`b4a9448030a144e606bbbd76269cc63fd15b2deb`; scientific results remain pending.
 LM improvement and downstream improvement are separate outcomes.
 
 The [runner guide](../../FINEWEB_GATE_TRAINING.md) defines objective masking,
@@ -19,7 +20,7 @@ The [artifact index](artifacts.json) retains complete compact/external evidence.
 
 | Check | Result |
 | --- | --- |
-| CPU regression | 393 tests and 11 subtests pass; five added binding/memory checks also pass |
+| CPU regression | All 398 tests and 11 subtests pass |
 | Same-batch resume | All 509 independent / 593 cutoff loss, LR, target-count and per-target gate/gradient/update diagnostics reproduce exactly |
 | Resume integrity | Frozen tensors, LM selection/patience, RNG/data position and earlier callback records preserved |
 | Initial/final/selected reload | Complete LM coverage; selected reload reproduces selected CE exactly in both ten-update profiles |

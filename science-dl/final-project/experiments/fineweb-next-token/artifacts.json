@@ -1,7 +1,7 @@
 {
   "dependency_head": "fad2645c3ae81bb2a4ee6eb6af64707c3e14872e",
   "pr_base": "codex/ticket-019-multidataset-evaluation-callback",
-  "scientific_status": "approved; launch pending",
+  "scientific_status": "running",
   "plan": {
     "path": "/millcreek/home/sunil/.codex/worktrees/ee9b/nyu/science-dl/final-project/experiments/fineweb-next-token/plan.json",
     "sha256": "f80771d3361e6e0ca5db374d15f34b2c71e8829d08954a32c5b83e11330848bb",
@@ -16,17 +16,12 @@
     "sha256": "e395ce03030303f40bc1fa1e847866989031e520aad279ef3e557188cb42bb1e",
     "identity_sha256": "274b3c0c8a65aacd4caab4bf7c932ae008d6067f81ce86e6a8855cb796559b9d"
   },
-  "implementation_verification": {
-    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket020/implementation-verification-v1.json",
-    "sha256": "22447dd9d15e6a4c7f7e6f7823dc06b99e49150d28a0ac23bab58689e07797f1",
-    "bytes": 1611
-  },
   "cpu": {
-    "full_regression_tests": 393,
+    "full_regression_tests": 398,
     "subtests": 11,
     "full_log": {
-      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket020/ticket020-full-cpu-v2.log",
-      "sha256": "92e1c4b17f80710930e04e627319743ad2c3c6dcf4c969ddf3a0def955a2e7f5",
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket020/full-cpu-final.log",
+      "sha256": "d5b526d0b9d4cfb36a1088ea0ddd34fcde992aa4d26833db0ec0f16594276f08",
       "bytes": 520
     },
     "focused_tests": 20,
@@ -35,7 +30,12 @@
       "sha256": "9e8804f5000a8ff2250cdc1e351cd873b51aa92b30230f050ce63ea88bd980a2",
       "bytes": 100
     },
-    "new_binding_memory_tests": 5
+    "new_binding_memory_tests": 5,
+    "earlier_full_log": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket020/ticket020-full-cpu-v2.log",
+      "sha256": "92e1c4b17f80710930e04e627319743ad2c3c6dcf4c969ddf3a0def955a2e7f5",
+      "bytes": 520
+    }
   },
   "formulations": {
     "independent": {
@@ -90,7 +90,12 @@
       "changed_prefix_predictions": 0,
       "batch4_targets_per_second": 6118.254029140788,
       "batch4_peak_allocated_bytes": 14730698752,
-      "pilot_training_target_exposure": 513135
+      "pilot_training_target_exposure": 513135,
+      "research": {
+        "output": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket020/independent-v1",
+        "status": "running",
+        "wandb_run_id": "4a4oo1p1"
+      }
     },
     "cutoff": {
       "profile": {
@@ -144,7 +149,23 @@
       "changed_prefix_predictions": 0,
       "batch4_targets_per_second": 6046.701438629693,
       "batch4_peak_allocated_bytes": 14729322496,
-      "pilot_training_target_exposure": 513135
+      "pilot_training_target_exposure": 513135,
+      "research": {
+        "output": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket020/cutoff-v1",
+        "status": "running",
+        "wandb_run_id": "q40cclh8"
+      }
     }
+  },
+  "research_launch": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket020/research-launch-v1.json",
+    "sha256": "1ea0471adc552e58adc44ecaf3cf0daed0c3e49cf77d9120565c63bb5e310b69",
+    "bytes": 3066
+  },
+  "executed_research_head": "b4a9448030a144e606bbbd76269cc63fd15b2deb",
+  "initial_implementation_verification": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket020/implementation-verification-v1.json",
+    "sha256": "22447dd9d15e6a4c7f7e6f7823dc06b99e49150d28a0ac23bab58689e07797f1",
+    "bytes": 1611
   }
 }
