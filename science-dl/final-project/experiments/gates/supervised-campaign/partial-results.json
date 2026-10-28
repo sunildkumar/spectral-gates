@@ -6,7 +6,9 @@
     "independent": {
       "status": "incomplete",
       "completed_tasks": [
-        "fever"
+        "counterfact",
+        "fever",
+        "epistemic"
       ],
       "score": null
     },
@@ -20,22 +22,43 @@
     }
   },
   "summary": {
-    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/reports/partial-01/summary.json",
-    "sha256": "c93a88eda7ee5b125714d0d43bfe04a07db69bf6034b0402df5b3cb75aa23826"
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/reports/partial-02/summary.json",
+    "sha256": "7bb2a3fe7e7270806fef5bedfa3e800a1763ea296591f378185cb5a43c7914c8"
   },
   "comparisons": {
-    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/reports/partial-01/comparisons.jsonl",
-    "sha256": "d459dba0e69d6e80f075495be270be5742dcf9bd120e413302787adff1ad6ac2"
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/reports/partial-02/comparisons.jsonl",
+    "sha256": "1f284a3d02e06b162332e714de8a6a608960c7bd33bdd7c52ad28c80b8ee9a4a"
   },
   "checkpoint_registry": {
-    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/reports/partial-01/checkpoint-registry.jsonl",
-    "sha256": "e0c3b12b014d3c2c5eedc4017caed84ae38e792300296de8378f6006efed9f99"
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/reports/partial-02/checkpoint-registry.jsonl",
+    "sha256": "5ef790fdd0fba36577ada4dba5209307bf5ee218410c7d0ff631f56eea4439a9"
   },
   "reporter_source": {
-    "path": "/millcreek/home/sunil/.codex/worktrees/64c8/nyu/science-dl/final-project/summarize_supervised_campaign.py",
-    "sha256": "4cb75921c019233bbb4e9da66cd0ee3e82a7fabe29e215ba9f70ff71f26c5226"
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/reports/partial-02/summarize_supervised_campaign.py",
+    "sha256": "d230b9dc3aa5ce7fdc6030002083a430f55da2aa0dea38a593063b9e0a699f86"
   },
   "audited_jobs": [
+    {
+      "id": "counterfact-independent",
+      "base": 0.18244013683010263,
+      "initial": 0.18244013683010263,
+      "selected": 0.5305967312808818,
+      "paired_uncertainty": {
+        "method": "paired group percentile bootstrap, row-weighted original task metric",
+        "numpy_version": "2.5.4",
+        "seed": 23023,
+        "repetitions": 2000,
+        "selected_minus_base_95": [
+          0.32078107183580384,
+          0.37590269859369063
+        ],
+        "selected_minus_initial_95": [
+          0.32078107183580384,
+          0.3751425313568985
+        ]
+      },
+      "checks": "all required flags true; selection/patience independently replayed"
+    },
     {
       "id": "fever-independent",
       "base": 0.5229124236252546,
@@ -79,6 +102,27 @@
       "checks": "all required flags true; selection/patience independently replayed"
     },
     {
+      "id": "epistemic-independent",
+      "base": 0.5266666666666666,
+      "initial": 0.56,
+      "selected": 0.9933333333333333,
+      "paired_uncertainty": {
+        "method": "paired group percentile bootstrap, row-weighted original task metric",
+        "numpy_version": "2.5.4",
+        "seed": 23023,
+        "repetitions": 2000,
+        "selected_minus_base_95": [
+          0.40991666666666665,
+          0.5233333333333333
+        ],
+        "selected_minus_initial_95": [
+          0.37666666666666665,
+          0.49
+        ]
+      },
+      "checks": "all required flags true; selection/patience independently replayed"
+    },
+    {
       "id": "epistemic-cutoff",
       "base": 0.5266666666666666,
       "initial": 0.55,
@@ -101,9 +145,15 @@
     }
   ],
   "reporter_validation": {
-    "tests": 7,
+    "tests": 8,
     "status": "passed",
     "ruff": "passed"
   },
-  "wandb_assessment_upload": "awaiting owner approval; no assessment summary uploaded"
+  "wandb_assessment_upload": {
+    "status": "owner approved FEVER cutoff and Epistemic cutoff; published and remote readback verified",
+    "audit": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/reports/wandb-assessment-summaries-01.json",
+      "sha256": "6aef54382409fe0718f4deda28372b36aca4056f0a74517ab3395392c46009b3"
+    }
+  }
 }

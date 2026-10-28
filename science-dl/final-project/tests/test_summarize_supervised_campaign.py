@@ -163,6 +163,24 @@ def test_macro_requires_exact_eight_primary_tasks_per_family():
         report.macro(comparisons + [comparisons[0]])
 
 
+def test_dataset_overview_distinguishes_pending_and_negative_results():
+    row = {
+        "task": "fever",
+        "formulation": "independent",
+        "base": {"primary_score": 0.5},
+        "selected": {"primary_score": 0.4},
+        "selected_minus_base": -0.1,
+    }
+    table = report.overview([row])
+    assert len(table) == 10  # Header, separator and exactly eight datasets.
+    assert "| FEVER | 50.00 | 40.00 (-10.00) | Pending |" in table
+    assert "| TruthfulQA | Pending | Pending | Pending |" in table
+    with pytest.raises(ValueError, match="Duplicate"):
+        report.overview([row, row])
+    with pytest.raises(ValueError, match="base scores disagree"):
+        report.overview([row, row | {"formulation": "cutoff", "base": {"primary_score": 0.6}}])
+
+
 def test_selection_audit_keeps_ce_ties_separate_from_score_patience():
     job = {
         "fitting_rows": 5,

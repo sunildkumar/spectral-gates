@@ -180,6 +180,46 @@ def macro(comparisons):
     return result
 
 
+def overview(comparisons):
+    """Put datasets on rows and matched base/trained formulations on columns."""
+    names = {
+        "counterfact": "CounterFact",
+        "hotpotqa": "HotpotQA",
+        "fever": "FEVER",
+        "bios_gender": "Bios Gender",
+        "bios_profession": "Bios Profession",
+        "epistemic": "Epistemic",
+        "wikidataqa": "WikidataQA",
+        "truthfulqa": "TruthfulQA",
+    }
+    lines = [
+        "| Dataset | Base model | Independent gates | Cutoff gates |",
+        "| --- | ---: | ---: | ---: |",
+    ]
+    for task in TASKS:
+        rows = [row for row in comparisons if row["task"] == task]
+        by_family = {row["formulation"]: row for row in rows}
+        if len(rows) != len(by_family):
+            raise ValueError("Duplicate dataset/formulation result")
+        base = rows[0]["base"]["primary_score"] if rows else None
+        if any(
+            not math.isclose(row["base"]["primary_score"], base, rel_tol=0, abs_tol=1e-12)
+            for row in rows
+        ):
+            raise ValueError("Matched base scores disagree across formulations")
+        cells = [names[task], f"{100 * base:.2f}" if base is not None else "Pending"]
+        for family in FAMILIES:
+            row = by_family.get(family)
+            cells.append(
+                f"{100 * row['selected']['primary_score']:.2f} "
+                f"({100 * row['selected_minus_base']:+.2f})"
+                if row
+                else "Pending"
+            )
+        lines.append("| " + " | ".join(cells) + " |")
+    return lines
+
+
 def audit_selection(records, job, report):
     """Replay exact checkpoint ties and exposure-based score patience from raw logs."""
     observations = [r for r in records if "validation/step" in r]
@@ -378,6 +418,11 @@ def publish(summary, output):
     """Write a new versioned report directory; never overwrite previous evidence."""
     output = Path(output)
     output.mkdir(parents=True, exist_ok=False)
+    source = checked(summary["reporter_source"])
+    saved_source = output / "summarize_supervised_campaign.py"
+    saved_source.write_bytes(source.read_bytes())
+    saved_source.chmod(0o444)
+    summary["reporter_source"] = reference(saved_source)
     groups = summary.pop("paired_groups")
     registries = summary.pop("registry")
     for name, value in groups.items():
@@ -397,6 +442,10 @@ def publish(summary, output):
         "Complete."
         if summary["status"] == "complete"
         else "**DO NOT MERGE — campaign verification is incomplete.**",
+        "",
+        "Scores are percentages; parentheses show selected-minus-base percentage points. Pending means no completed, verified result yet.",
+        "",
+        *overview(summary["completed"]),
         "",
         "Scores are percentages; deltas are percentage points. Each row uses identical base/initial/selected membership.",
         "",
