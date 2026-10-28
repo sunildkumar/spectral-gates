@@ -1,8 +1,8 @@
 # Eight-task supervised spectral gates
 
-**DO NOT MERGE — campaign verification is incomplete.** Three of sixteen fits
+**DO NOT MERGE — campaign verification is incomplete.** Five of sixteen fits
 have completed and passed the required checks and independent reporting audit.
-The remaining thirteen fits are running or queued. Valid null/negative task
+The remaining eleven fits are running or queued. Valid null/negative task
 outcomes count as completed experiments; missing machinery evidence does not.
 
 The shared [campaign driver](../../../supervised_campaign.py) connects
@@ -178,7 +178,7 @@ exercise the actual TruthfulQA evaluator/Trainer boundary, pointwise versus QA
 loss, grouped roles/masks/counts, partial accumulation, selected reload, relocated
 resume of both formulations, external-factor tampering, fixed plans and leases.
 Existing policy/legacy tests cover score patience and old checkpoint behavior.
-The 3090 qualification passes. Both FEVER fits and Epistemic cutoff have passed
+The 3090 qualification passes. Both FEVER fits, both Epistemic fits and CounterFact independent have passed
 all actual-fit checks; remaining actual-fit checks are pending.
 [CPU validation](cpu-validation.json) records commands, source hashes and the
 final focused 14-test pass; durable raw console logs are bound by the index.
@@ -187,15 +187,18 @@ The standalone [results auditor](../../../summarize_supervised_campaign.py)
 recomputes assessment scores and token-weighted CE from hash-bound per-example
 outputs, verifies exact membership, replays checkpoint selection and
 exposure-based patience, and checks each selected checkpoint registry.
-Its seven CPU tests pass, including duplicate-group weighting, missing
+Its eight CPU tests pass, including duplicate-group weighting, missing
 measurements, short epoch boundaries and W&B run/config binding.
 It uses paired group bootstrap intervals and withholds each equal-task macro
 until all eight primary tasks in that formulation are complete. TruthfulQA
 contributes MC2 once, with separate pointwise CE and MC1 secondary results.
 
-[Partial results](partial-results.json) bind the first three audited fits and
-the durable partial report. FEVER independent/cutoff score 79.99%/69.04%
-against 52.29% base; Epistemic cutoff scores 60.33% against 52.67% base.
+The [dataset-by-method table](results.md) shows all eight datasets, matched base
+scores, both trained gate formulations and deltas, with incomplete cells marked
+pending. [Partial results](partial-results.json) bind the first five checked fits
+and the durable partial report. FEVER independent/cutoff score 79.99%/69.04%
+against 52.29% base; Epistemic independent/cutoff score 99.33%/60.33% against
+52.67% base. CounterFact independent scores 53.06% against 18.24% base.
 These single-seed task results are not a completed suite comparison.
 Run the auditor with a new output directory to preserve each report:
 
@@ -207,8 +210,10 @@ uv run --no-sync python summarize_supervised_campaign.py \
 ```
 
 Training scalars/configs are tracked on the approved W&B backend.
-Publishing additional assessment summaries is optional and awaits explicit
-owner approval; local assessment reports are already complete for these fits.
+The owner approved publishing FEVER cutoff and Epistemic cutoff assessment
+summary scalars; both uploads passed remote readback against local audited
+values. The upload audit is bound in `partial-results.json`. Other local
+assessment reports remain available without summary uploads.
 
 Dependencies are reviewed 021 `953cf916107f450eb01e42513e3b70b2311e3d64`
 and 022 `edf90b6d30431af743d7ad49baa5bacf80ef2c8b`, preserved in integration

@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "state": "campaign active; three completed fits independently audited; thirteen remaining",
+  "state": "campaign active; five completed fits independently checked; eleven remaining",
   "source_head": "56076109a41c1531be4175fe395301f88a4d6619",
   "plan": {
     "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/plan-v2.json",
@@ -61,13 +61,16 @@
     "sha256": "ca39be9e9eebab8ad77f0c0fe857cd4e0aecdeae571456d9b374a52d58632033"
   },
   "partial_report": {
-    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/reports/partial-01/summary.json",
-    "sha256": "c93a88eda7ee5b125714d0d43bfe04a07db69bf6034b0402df5b3cb75aa23826"
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/reports/partial-02/summary.json",
+    "sha256": "7bb2a3fe7e7270806fef5bedfa3e800a1763ea296591f378185cb5a43c7914c8"
   },
   "completed_verified_jobs": [
+    "counterfact-independent",
     "fever-independent",
     "fever-cutoff",
+    "epistemic-independent",
     "epistemic-cutoff"
   ],
-  "reporting_source": "../../../summarize_supervised_campaign.py"
+  "reporting_source": "../../../summarize_supervised_campaign.py",
+  "results_table": "results.md"
 }
