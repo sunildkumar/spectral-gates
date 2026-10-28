@@ -1,0 +1,68 @@
+[
+  {
+    "step": 0,
+    "fitting_CE": 6.36093523472457,
+    "answer_tokens": 10662,
+    "examples_seen": 0
+  },
+  {
+    "step": 100,
+    "fitting_CE": 4.838957789831218,
+    "answer_tokens": 10662,
+    "examples_seen": 12694
+  },
+  {
+    "step": 200,
+    "fitting_CE": 4.825149290333882,
+    "answer_tokens": 10662,
+    "examples_seen": 25388
+  },
+  {
+    "step": 300,
+    "fitting_CE": 4.770282040498547,
+    "answer_tokens": 10662,
+    "examples_seen": 38082
+  },
+  {
+    "step": 400,
+    "fitting_CE": 4.752525597360632,
+    "answer_tokens": 10662,
+    "examples_seen": 50776
+  },
+  {
+    "step": 500,
+    "fitting_CE": 4.743804985458658,
+    "answer_tokens": 10662,
+    "examples_seen": 63364
+  },
+  {
+    "step": 600,
+    "fitting_CE": 4.737581710727404,
+    "answer_tokens": 10662,
+    "examples_seen": 76058
+  },
+  {
+    "step": 700,
+    "fitting_CE": 4.727351434380028,
+    "answer_tokens": 10662,
+    "examples_seen": 88752
+  },
+  {
+    "step": 800,
+    "fitting_CE": 4.723809977432627,
+    "answer_tokens": 10662,
+    "examples_seen": 101446
+  },
+  {
+    "step": 900,
+    "fitting_CE": 4.721431807085175,
+    "answer_tokens": 10662,
+    "examples_seen": 114140
+  },
+  {
+    "step": 1000,
+    "fitting_CE": 4.720863565447804,
+    "answer_tokens": 10662,
+    "examples_seen": 126728
+  }
+]

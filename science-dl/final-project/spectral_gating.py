@@ -11,6 +11,30 @@ from torch.nn import functional as F
 Formulation = Literal["independent", "cutoff"]
 
 
+class BoundedCutoff:
+    """Map finite logits to a fixed, explicit interval in component positions.
+
+    The bound can extend beyond the spectrum without adding components.
+    SpectralLinear stores the bound as a frozen buffer in version-2 envelopes;
+    version-1 envelopes continue to use rank + 1.
+    """
+
+    @staticmethod
+    def initial_logit(cutoff: Tensor, bound: Tensor) -> Tensor:
+        if bound.ndim != 0 or not torch.isfinite(bound) or not bound > 0:
+            raise ValueError("Cutoff bound must be finite and positive")
+        if cutoff.ndim != 0 or not torch.isfinite(cutoff) or not 0 < cutoff < bound:
+            raise ValueError("Initial cutoff must be finite and strictly inside its bound")
+        logits = torch.logit(cutoff / bound)
+        if not torch.isfinite(logits):
+            raise ValueError("Initial cutoff cannot be represented by finite logits")
+        return logits
+
+    @staticmethod
+    def value(logits: Tensor, bound: Tensor | int) -> Tensor:
+        return bound * logits.sigmoid()
+
+
 class SpectralLinear(nn.Module):
     """Use ``from_linear`` or ``from_factors`` to construct a gated layer.
 
@@ -31,6 +55,7 @@ class SpectralLinear(nn.Module):
         initial_gates: float | Tensor | None = None,
         initial_cutoff: float | None = None,
         temperature: float | None = None,
+        cutoff_bound: float | None = None,
     ):
         """Initialize frozen factors and the selected gate parameterization.
 
@@ -49,9 +74,11 @@ class SpectralLinear(nn.Module):
             initial_gates: Independent-only scalar or rank-length vector of
                 finite values strictly inside (0, 1), converted to logits.
                 Required for independent gates; omit for cutoff gates.
-            initial_cutoff: Cutoff-only finite scalar strictly inside (0, r + 1),
-                converted to the logit determining c = (r + 1) sigmoid(b).
+            initial_cutoff: Cutoff-only finite scalar strictly inside (0, C),
+                converted to the logit determining c = C sigmoid(b).
                 Required for cutoff gates; omit for independent gates.
+            cutoff_bound: Optional fixed C, explicitly saved in version-2
+                checkpoints. Omission preserves the legacy C = r + 1 mapping.
             temperature: Cutoff-only finite positive scalar T in
                 g_i = sigmoid((c - i) / T), with i indexed from 1 through r.
                 Required for cutoff gates and stored as a frozen buffer.
@@ -90,7 +117,12 @@ class SpectralLinear(nn.Module):
         self._all_open = False
 
         if formulation == "independent":
-            if initial_gates is None or initial_cutoff is not None or temperature is not None:
+            if (
+                initial_gates is None
+                or initial_cutoff is not None
+                or temperature is not None
+                or cutoff_bound is not None
+            ):
                 raise ValueError("Independent gates require only initial_gates")
             gates = torch.as_tensor(initial_gates, dtype=U.dtype, device=U.device).detach()
             if gates.ndim == 0:
@@ -106,17 +138,14 @@ class SpectralLinear(nn.Module):
                 raise ValueError("Cutoff gates require initial_cutoff and temperature only")
             cutoff = U.new_tensor(initial_cutoff)
             temp = U.new_tensor(temperature)
-            if cutoff.ndim != 0 or not torch.isfinite(cutoff) or not 0 < cutoff < rank + 1:
-                raise ValueError("Initial cutoff must be finite and strictly inside (0, rank + 1)")
             if temp.ndim != 0 or not torch.isfinite(temp) or not temp > 0:
                 raise ValueError("Temperature must be finite and positive")
-            logits = torch.logit(cutoff / (rank + 1))
-            if not torch.isfinite(logits):
-                raise ValueError(
-                    "Initial cutoff cannot be represented by finite logits in this dtype"
-                )
+            bound = U.new_tensor(rank + 1 if cutoff_bound is None else cutoff_bound)
+            logits = BoundedCutoff.initial_logit(cutoff, bound)
             self.gate_logits = nn.Parameter(logits)
             self.register_buffer("temperature", temp)
+            if cutoff_bound is not None:
+                self.register_buffer("cutoff_bound", bound)
         else:
             raise ValueError(f"Unknown formulation: {formulation!r}")
 
@@ -141,7 +170,9 @@ class SpectralLinear(nn.Module):
         """Return the differentiable cutoff; raise ValueError for independent gates."""
         if self.formulation != "cutoff":
             raise ValueError("cutoff is only defined for the cutoff formulation")
-        return (self.s.numel() + 1) * self.gate_logits.sigmoid()
+        return BoundedCutoff.value(
+            self.gate_logits, getattr(self, "cutoff_bound", self.s.numel() + 1)
+        )
 
     @property
     def gates(self) -> Tensor:
@@ -185,7 +216,7 @@ class SpectralLinear(nn.Module):
         The envelope supplies formulation/version; state_dict supplies all values.
         """
         return {
-            "version": 1,
+            "version": 2 if hasattr(self, "cutoff_bound") else 1,
             "formulation": self.formulation,
             "state_dict": {key: value.detach().clone() for key, value in self.state_dict().items()},
         }
@@ -193,9 +224,11 @@ class SpectralLinear(nn.Module):
     @classmethod
     def from_checkpoint(cls, checkpoint: Mapping) -> "SpectralLinear":
         """Restore without the source layer or a new SVD; use torch.load map_location."""
-        if checkpoint["version"] != 1:
+        if checkpoint["version"] not in (1, 2):
             raise ValueError("Unsupported SpectralLinear checkpoint version")
         state = checkpoint["state_dict"]
+        if (checkpoint["version"] == 2) != ("cutoff_bound" in state):
+            raise ValueError("Cutoff bound and checkpoint version disagree")
         formulation = checkpoint["formulation"]
         if formulation not in ("independent", "cutoff"):
             raise ValueError(f"Unknown formulation: {formulation!r}")
@@ -209,6 +242,13 @@ class SpectralLinear(nn.Module):
                 "temperature": state["temperature"].item(),
             }
         )
+        if checkpoint["version"] == 2:
+            if formulation != "cutoff":
+                raise ValueError("Extended cutoff checkpoint requires cutoff formulation")
+            options.update(
+                initial_cutoff=state["cutoff_bound"].item() / 2,
+                cutoff_bound=state["cutoff_bound"].item(),
+            )
         module = cls.from_factors(
             state["U"],
             state["s"],

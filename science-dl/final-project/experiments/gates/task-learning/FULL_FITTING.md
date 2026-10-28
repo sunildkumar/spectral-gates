@@ -21,9 +21,10 @@ W&B environment variables externally. `--wandb-project`, `--wandb-group`,
 `--wandb-name`, and `--wandb-mode` configure tracking; disabled/offline modes
 remain available for local use. Scalar diagnostics include gradient and update
 norms for every target. Initial, selected and final tables contain every
-component. Post-selection validation metrics are summaries, never selection
-inputs. The Trainer hook's `validation/fitting_cross_entropy` metric measures
-the **fitting** partition; the hook name does not denote held-out validation.
+component. Validation monitoring and post-selection metrics never select gates.
+Current fitting curves use `fitting/*`; historical archives labeled the same
+fitting-only hook `validation/fitting_cross_entropy`. The historical name does
+not denote held-out validation.
 
 Ticket015 extends the runner and adds per-target gradient diagnostics to
 `gate_training.py`. Earlier measured reports retain their original hashes.
@@ -48,7 +49,8 @@ betas 0.9/0.999 and epsilon `1e-8`. Cosine scheduling spans the declared
 128. The final update of an epoch can be smaller. Weight decay, clipping,
 warmup and gate regularization are disabled.
 
-Independent gates start at 0.9. Cutoffs start at `0.9*(r+1)` with fixed
+Historical single/two-target defaults start independent gates at 0.9 and
+cutoffs at `0.9*(r+1)` with fixed
 temperature 32. Only gate logits are optimized. Original FP32 factors,
 singular values, biases and all backbone tensors remain frozen.
 
@@ -65,6 +67,41 @@ After training, reload the selected checkpoint and reproduce its full-fitting
 CE before using the shared scorer on fitting and validation. Validation
 does not select a checkpoint, stopping point or hyperparameter. The final
 test partition is never loaded or scored.
+
+## All-MLP configuration, monitoring and resume
+
+The [all-MLP protocol](all-mlp/PROTOCOL.md) uses explicit near-open target
+configurations, `--all-mlp`, `--relative-plateau`, and `--monitor-validation`.
+`--all-mlp` requires all 84 canonical paths in model order and profiles each
+formulation before fitting. Independent initialization is 0.99 following the
+fitting-only diagnostic; cutoff configurations explicitly supply the extended
+`cutoff_bound`. Legacy checkpoints retain their original mapping.
+
+`--relative-plateau` replaces the historical absolute threshold with
+`(B[t-200]-B[t])/B[t-200] < 0.001` from step 300, using best full-fitting CE.
+Zero fitting loss is terminal. `--microbatch-size` must divide 128; accumulation
+preserves that effective batch, apart from epoch-final partial windows.
+`--save-total-limit 2` uses the existing Trainer's rolling checkpoint retention.
+Validation measurements do not independently save full factor checkpoints.
+
+`--monitor-validation` attaches the reusable `ValidationMonitor` to the shared
+evaluator. Full validation runs at step 0, every 100 optimizer updates, final
+without duplicate measurement, and after selected-checkpoint reload. Local
+JSONL and W&B include CE, accuracy, correct count, coverage and duration. Fitting
+metrics retain their own axis. See the [callback contract](../../../GATE_EVALUATION.md#monitoring-without-validation-selection).
+
+`--resume path/to/checkpoint-N` restores optimizer, scheduler, RNG and data
+position with unchanged fitting settings. Monitor history uses active gate and
+implementation identities, preserves completed/partial attempts and resolves
+`trainer.handle` dynamically. Cumulative token/example exposure survives resume.
+The selected artifact is reconstructed from the retained fitting trajectory if
+resuming an earlier checkpoint; future-attempt evidence remains in the report.
+
+Use `--numerical-acceptance` only for a reviewed decision matching the exact
+factor-source hashes. This avoids replaying completed numerical controls before
+each formulation. Original strict flags and separate scientific acceptance
+evidence remain preserved. Complete commands are in
+[REPRODUCE.md](all-mlp/REPRODUCE.md).
 
 ## Commands
 

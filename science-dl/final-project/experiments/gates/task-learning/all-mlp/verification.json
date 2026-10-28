@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "formulations": {
+    "independent": true,
+    "cutoff": true
+  },
+  "references_compatible": true,
+  "shared_factor_sources": true,
+  "closure_checks": {
+    "owner_stop_recorded": true,
+    "completed_segment_restored_exactly": true,
+    "failed_attempt_preserved": true,
+    "failure_console_preserved": true,
+    "no_next_horizon_updates": true,
+    "environment_cause_reproduced_and_fresh_launch_checked": true
+  },
+  "factor_source_files_match": true,
+  "tracking": true
+}

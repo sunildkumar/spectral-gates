@@ -20,7 +20,7 @@ Keep the initial scope small; add later experiments after reviewing the first re
 | [013: Second-matrix learning](013-second-matrix-gate-learning.md) | Complete; merged | Independent gates reach 27.71% validation accuracy at layer 27 up_proj; cutoff reaches 19.88%, with verified artifacts for composition. |
 | [014: Combine separate interventions](014-combine-independent-interventions.md) | Complete; merged | Unchanged independent/cutoff pairs reach 31.13%/21.02% validation accuracy; both improve CE and accuracy over their singles, with exact reload and removal checks. |
 | [015: Joint two-matrix learning](015-joint-two-matrix-gate-learning.md) | Complete; merged | Joint independent/cutoff pairs reach 32.04%/21.51%; verified comparison, standalone controls and gate-value RMSE are recorded. |
-| [016: All-MLP gate learning](016-all-mlp-gate-learning.md) | Planned | Jointly train both formulations throughout the MLP stack with near-open initialization and reusable validation monitoring. |
+| [016: All-MLP gate learning](016-all-mlp-gate-learning.md) | Experiments complete; awaiting PR review | Fitting-selected independent/cutoff gates reach 48.19%/25.92% validation accuracy; independent stops at owner request, cutoff at its fitting plateau. |
 | [017: Evaluation suite and FineWeb data](017-evaluation-suite-and-fineweb-data.md) | Planned | Freeze task data/scorers and generic-text training/LM validation inputs. |
 | [018: Base-model suite baseline](018-base-model-evaluation-suite.md) | Planned; after 017 | Score the untouched model and freeze baseline/aggregate definitions. |
 | [019: Multi-dataset callback](019-multidataset-evaluation-callback.md) | Planned; uses 016–018 | Track per-task, aggregate and LM metrics during training. |
@@ -41,8 +41,8 @@ These are planned tickets, not authorization to launch agents or GPU work.
 Ticket 011's full-fitting extensions covered the pilot originally planned as
 012. The sequence is **013 → 014 → 015**: establish learning at the second
 matrix, measure composition without updates, then test joint optimization.
-Ticket 014's composition results are merged. Ticket 015's completed
-[joint comparison](../experiments/gates/task-learning/joint/README.md) awaits review.
+Ticket 014's composition and ticket 015's
+[joint comparison](../experiments/gates/task-learning/joint/README.md) are merged.
 Both learned cutoff and independent gates remain in scope throughout. Review
 each result before proceeding; do not presume that composition must improve.
 Correct execution with a negative research outcome is distinct from a failed
@@ -52,11 +52,14 @@ Follow the [shared-server compute guidance](../AGENTS.md#experiment-compute-budg
 with declared step budgets and no default GPU-hour cap. The remaining tickets
 plan work; they do not launch experiments or allocate GPUs.
 
-After review of 015, [016](016-all-mlp-gate-learning.md) expands placement to all
+Following 015, [016](016-all-mlp-gate-learning.md) expands placement to all
 MLP projections. It adds near-open initialization with an extended cutoff range,
 a reusable callback tracking validation loss/accuracy during training, and a
 practical relative fitting-loss plateau rule. Selection and stopping remain
-fitting-only.
+fitting-only, with the owner's final independent stopping decision recorded
+separately. Its [completed report](../experiments/gates/task-learning/all-mlp/README.md)
+includes the initial/selected/final states, full validation histories, preserved
+continuation failure, checkpoint verification and complete ordered gate vectors.
 
 ## Completed foundation: dependencies
 

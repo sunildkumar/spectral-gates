@@ -1,0 +1,14 @@
+{
+  "transformers_version": "5.20.2",
+  "library_source": "/millcreek/home/sunil/.codex/worktrees/91bb/nyu/science-dl/final-project/.venv/lib/python3.13/site-packages/transformers/trainer_utils.py",
+  "library_source_sha256": "e32c7d29cd91ac6796898f860caa74af229b4ebb1f07d7138ea71399464c21d7",
+  "initial_workspace": ":4096:8",
+  "after_actual_enable_full_determinism": ":16:8",
+  "fresh_child_workspace": ":4096:8",
+  "checks": {
+    "library_mutation_reproduced": true,
+    "fresh_launch_restores_workspace": true
+  },
+  "gpu_used": false,
+  "optimizer_updates": 0
+}

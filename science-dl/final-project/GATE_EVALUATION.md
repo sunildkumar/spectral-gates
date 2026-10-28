@@ -132,6 +132,41 @@ evaluator holds no best-checkpoint state and does not duplicate the runner.
 Do not pass a single composite metric to Trainer's ordinary best-model selector,
 which cannot represent the lexicographic rule.
 
+## Monitoring without validation selection
+
+Use `ValidationMonitor` when fitting loss owns selection. It is a separate
+Trainer callback; do not install its evaluator as `trainer.validation_hook`,
+whose accuracy/loss keys activate the legacy validation-selection rule.
+
+```python
+from validation_monitor import ValidationMonitor
+
+monitor = ValidationMonitor(
+    ValidationEvaluator(
+        tokenizer, handle=lambda: trainer.handle,
+        manifest_path=manifest_path, dataset_path=dataset_path,
+        output_dir=run_dir / "monitor", batch_size=16, max_length=2048,
+    ),
+    history_path=run_dir / "validation-history.jsonl", interval=100,
+).bind(trainer)
+trainer.add_callback(monitor)
+```
+
+This evaluates at training start, every 100 optimizer updates and training end.
+Identical final steps reuse their completed measurement. After loading the
+fitting-selected checkpoint, update `trainer.handle` and call
+`monitor.measure(phase="selected_reload", step=selected_step)`.
+All target counts use the same API. Records include answer-token CE, accuracy,
+correct count, example/token coverage and duration, with a separate validation
+step axis in local metrics and W&B.
+
+Evaluation restores mixed module modes and Python, NumPy, CPU and initialized
+CUDA RNG states on success or failure. It does not advance the training loader,
+update the optimizer or select a checkpoint. Resume resolves the current handle.
+Completed records are keyed by gates, manifest/factor identity, evaluator inputs
+and step; started/failed attempts and per-example evidence remain intact.
+Repeated validation is monitoring on reused data, not an untouched test.
+
 ## Comparison limits
 
 The historical LASER search accessed the entire calibration partition, including

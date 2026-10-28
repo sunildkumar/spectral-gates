@@ -2,7 +2,8 @@
 
 Configure one or several MLP targets and reuse the shared Trainer, answer-only collator,
 ordered full-loss batches and greedy scorer. Select checkpoints by full-fitting
-loss before any validation scoring. Original factor checkpoints and a matching
+loss; optional validation monitoring never controls selection or stopping.
+Original factor checkpoints and a matching
 fidelity decision bind every run to its frozen basis; large artifacts live in
 the caller's output directory. Historical layer-specific drivers remain intact
 to preserve their executed-source identities.
@@ -34,6 +35,7 @@ from gate_data import AnswerOnlyCollator, load_partition
 from gate_training import GateTrainer, RunConfig
 from qwen_recovery import frozen_digest
 from task_learning import MANIFEST, MANIFEST_SHA256
+from validation_monitor import ValidationMonitor
 
 
 def write_json(path, value):
@@ -75,6 +77,16 @@ class StepBudget:
         pass
 
 
+def plateau_improvement(history, step, *, intervals=2, relative=True):
+    """Compare best full-fitting CE now with best CE through the prior boundary."""
+    earlier = [row["fitting_CE"] for row in history if row["step"] <= step - intervals * 100]
+    if step < 300 or not earlier:
+        return None
+    prior = min(earlier)
+    gain = prior - min(row["fitting_CE"] for row in history)
+    return gain / prior if relative and prior > 0 else gain
+
+
 def runtime():
     """Enable the established deterministic FP32 execution protocol."""
     if os.environ.get("CUDA_VISIBLE_DEVICES") not in ("0", "1"):
@@ -107,6 +119,7 @@ def source_hashes():
                     "qwen_recovery.py",
                     "task_learning.py",
                     "experiment_tracking.py",
+                    "validation_monitor.py",
                 )
             ),
             *(
@@ -116,6 +129,7 @@ def source_hashes():
                     "fit_full_cutoff.py",
                     "scan_cutoff_full.py",
                     "combine_interventions.py",
+                    "prepare_all_mlp.py",
                 )
             ),
         ]
@@ -273,10 +287,20 @@ def score_conditional(handle, tokenizer, dataset, output):
     return results
 
 
-def score(model, tokenizer, dataset, output, method, *, handle=None, laser=None):
+def score(
+    model,
+    tokenizer,
+    dataset,
+    output,
+    method,
+    *,
+    handle=None,
+    laser=None,
+    partitions=("fitting", "validation"),
+):
     """Score fitting and validation with the same scorer and batch settings."""
     results = {}
-    for partition in ("fitting", "validation"):
+    for partition in partitions:
         result = ge.evaluate_partition(
             model,
             tokenizer,
@@ -315,6 +339,13 @@ def main():
     parser.add_argument("--formulation", choices=("independent", "cutoff"), required=True)
     parser.add_argument("--physical-gpu", choices=("0", "1"), required=True)
     parser.add_argument("--max-steps", type=int, default=1000)
+    parser.add_argument("--microbatch-size", type=int, default=8)
+    parser.add_argument("--save-total-limit", type=int)
+    parser.add_argument("--monitor-validation", action="store_true")
+    parser.add_argument("--relative-plateau", action="store_true")
+    parser.add_argument("--all-mlp", action="store_true")
+    parser.add_argument("--numerical-acceptance", type=Path)
+    parser.add_argument("--resume", type=Path)
     parser.add_argument("--wandb-project", default="qwen-spectral-gates")
     parser.add_argument("--wandb-group", default="ticket015-joint-two-matrix")
     parser.add_argument("--wandb-name")
@@ -322,6 +353,8 @@ def main():
     args = parser.parse_args()
     if args.max_steps < 300 or args.max_steps % 100:
         parser.error("--max-steps must be at least 300 and a multiple of 100")
+    if args.microbatch_size < 1 or 128 % args.microbatch_size:
+        parser.error("--microbatch-size must divide 128")
     if os.environ.get("CUDA_VISIBLE_DEVICES") != args.physical_gpu:
         parser.error("GPU selection differs from CUDA_VISIBLE_DEVICES")
     runtime()
@@ -340,7 +373,7 @@ def main():
             or verification["data"] != data
         ):
             raise ValueError("Fidelity decision, factors, target and data must match")
-    args.output.mkdir(parents=True, exist_ok=False)
+    args.output.mkdir(parents=True, exist_ok=bool(args.resume))
     started = time.monotonic()
     config = RunConfig(
         initialization_seed=11,
@@ -348,8 +381,8 @@ def main():
         shuffle_seed=17,
         learning_rate=0.3,
         scheduler="cosine",
-        microbatch_size=8,
-        accumulation_steps=16,
+        microbatch_size=args.microbatch_size,
+        accumulation_steps=128 // args.microbatch_size,
         max_steps=args.max_steps,
         optimizer="adam",
         warmup_steps=0,
@@ -360,6 +393,7 @@ def main():
         save_steps=100,
         validation_steps=100,
         logging_steps=1,
+        save_total_limit=args.save_total_limit,
     )
     report = {
         "status": "running",
@@ -396,9 +430,51 @@ def main():
         | {"python": platform.python_version(), "cuda": torch.version.cuda},
         "artifact_directory": str(args.output.resolve()),
     }
+    if args.relative_plateau:
+        report.update(
+            plateau_intervals=2,
+            plateau_min_delta=0.001,
+            plateau_mode="relative_best_fitting_CE",
+        )
+    report["validation_monitor_interval"] = 100 if args.monitor_validation else None
+    if args.resume:
+        previous = json.loads((args.output / "report.json").read_text())
+        for key in ("data", "config", "targets", "source_sha256", "factor_sources"):
+            if previous[key] != report[key]:
+                raise ValueError(f"Resume identity mismatch: {key}")
+        checkpoint_step = json.loads((args.resume / "runner.json").read_text())["global_step"]
+        report = previous
+        report.setdefault("attempts", []).append(
+            {
+                "resume": str(args.resume.resolve()),
+                "checkpoint_step": checkpoint_step,
+                "previous_status": previous["status"],
+                "previous_elapsed_seconds": previous["elapsed_seconds"],
+                "previous_evaluations": previous["evaluations"],
+            }
+        )
+        report["evaluations"] = [
+            row for row in previous["evaluations"] if row["step"] <= checkpoint_step
+        ]
+        report["best_fitting"] = min(
+            (
+                {"step": row["step"], "fitting_CE": row["fitting_CE"]}
+                for row in report["evaluations"]
+            ),
+            key=lambda row: (row["fitting_CE"], row["step"]),
+        )
+        report["status"] = "running"
+        report.pop("error", None)
+        report.pop("stop_reason", None)
 
     def save():
-        report["elapsed_seconds"] = time.monotonic() - started
+        report["elapsed_seconds"] = (
+            time.monotonic()
+            - started
+            + sum(
+                attempt["previous_elapsed_seconds"] for attempt in report.get("attempts", [])[-1:]
+            )
+        )
         report["peak_allocated_bytes"] = torch.cuda.max_memory_allocated()
         report["peak_reserved_bytes"] = torch.cuda.max_memory_reserved()
         write_json(args.output / "report.json", report)
@@ -430,14 +506,41 @@ def main():
             name=args.wandb_name or f"joint-{args.formulation}",
             group=args.wandb_group,
             mode=args.wandb_mode,
+            resume_id=report.get("tracking", {}).get("id") if args.resume else None,
         )
         report["tracking"] = {"id": tracking.id, "url": tracking.url, "mode": args.wandb_mode}
         save()
         model, tokenizer = qg.load_pretrained()
         model.to("cuda:0").eval().requires_grad_(False)
+        if args.all_mlp:
+            expected_paths = [
+                f"model.layers.{layer}.mlp.{projection}"
+                for layer in range(model.config.num_hidden_layers)
+                for projection in qg.PROJECTIONS
+            ]
+            if target_paths != expected_paths or len(target_paths) != 84:
+                raise RuntimeError("All-MLP coverage must include exactly all 84 ordered targets")
         source_before = frozen_digest(model)
         handle = install_configured(model, targets, sources)
-        if args.targets:
+        if args.all_mlp:
+            from prepare_all_mlp import profile, require_disk
+
+            report["disk_before_training"] = require_disk(args.output)
+            report["profile"] = profile(handle, tokenizer, examples, args.output)
+            if report["profile"]["chosen_microbatch_size"] != config.microbatch_size:
+                raise RuntimeError(
+                    "Profiled microbatch differs from declared training configuration"
+                )
+            save()
+        if args.numerical_acceptance:
+            acceptance = json.loads(args.numerical_acceptance.read_text())
+            if (
+                not acceptance["accepted_roundoff"]
+                or acceptance["factor_sources"] != report["factor_sources"]
+            ):
+                raise RuntimeError("Numerical acceptance does not match exact factor sources")
+            report["numerical_acceptance"] = acceptance
+        elif args.targets:
             from combine_interventions import numerical_controls
 
             from gate_data import load_manifest
@@ -455,6 +558,15 @@ def main():
                 raise RuntimeError("Joint numerical controls failed; inspect raw evidence")
         report["initialization"] = [asdict(target) for target in targets]
         report["target_manifest"] = handle.manifest
+        report["resolved_targets"] = [
+            {
+                "module_path": entry["module_path"],
+                "shape": entry["shape"],
+                "components": min(entry["shape"]),
+                "gate_parameters": entry["trainable_gate_parameters"],
+            }
+            for entry in handle.manifest["targets"]
+        ]
         report["trainable_parameters"] = sum(
             p.numel() for p in model.parameters() if p.requires_grad
         )
@@ -463,8 +575,22 @@ def main():
             raise RuntimeError("Unexpected trainable parameters")
         before = frozen_digest(model)
         report["frozen_sha256_before"] = before
-        handle.save(args.output / "initial-gates.pt")
-        log_gate_profiles(tracking, handle, "initial", 0)
+        if not args.resume:
+            handle.save(args.output / "initial-gates.pt")
+            log_gate_profiles(tracking, handle, "initial", 0)
+        else:
+            best = next(
+                row
+                for row in report["evaluations"]
+                if row["step"] == report["best_fitting"]["step"]
+            )
+            states = best.get("targets", {target_paths[0]: best})
+            with torch.no_grad():
+                for path, module in handle.gated_modules().items():
+                    module.gate_logits.copy_(
+                        module.gate_logits.new_tensor(states[path]["gate_logits"])
+                    )
+            handle.save(args.output / "best-fitting-gates.pt")
         collator = AnswerOnlyCollator(tokenizer, revision=qg.REVISION, max_length=2048)
         batches = batches_in_order(examples, collator)
         trainer = GateTrainer(
@@ -476,6 +602,17 @@ def main():
             metadata={"data": data, "evaluation_partition": "fitting", "held_out_selection": False},
             metric_sink=tracking.log,
         )
+        if args.monitor_validation and not args.resume:
+            report["initial_scores"] = score(
+                model,
+                tokenizer,
+                args.dataset,
+                args.output / "initial",
+                "learned",
+                handle=handle,
+                partitions=("fitting",),
+            )
+            save()
 
         def evaluate_fitting(live_model, step):
             ce, tokens = full_loss(live_model, batches, StepBudget())
@@ -494,13 +631,20 @@ def main():
                 trainer.handle.save(args.output / "best-fitting-gates.pt")
                 report["best_fitting"] = {"step": step, "fitting_CE": ce}
             report["evaluations"].append(record)
+            tracking.log({"fitting/step": step, "fitting/answer_CE": ce})
             history = report["evaluations"]
-            if step >= 300 and len(history) >= 4:
-                improvement = (
-                    min(p["fitting_CE"] for p in history[:-3])
-                    - report["best_fitting"]["fitting_CE"]
-                )
-                report["improvement_over_last_three_intervals"] = improvement
+            if ce == 0:
+                report["stop_reason"] = "zero_fitting_loss"
+                trainer.control.should_training_stop = True
+            intervals = report["plateau_intervals"]
+            improvement = plateau_improvement(
+                history,
+                step,
+                intervals=intervals,
+                relative=args.relative_plateau,
+            )
+            if improvement is not None:
+                report["plateau_improvement"] = improvement
                 if improvement < report["plateau_min_delta"]:
                     report["stop_reason"] = "fitting_loss_plateau"
                     trainer.control.should_training_stop = True
@@ -509,20 +653,36 @@ def main():
             return {"fitting_cross_entropy": ce}
 
         trainer.validation_hook = evaluate_fitting
-        trainer.validate()
-        trainer.train()
+        monitor = None
+        if args.monitor_validation:
+            monitor = ValidationMonitor(
+                ge.ValidationEvaluator(
+                    tokenizer,
+                    handle=lambda: trainer.handle,
+                    manifest_path=MANIFEST,
+                    dataset_path=args.dataset,
+                    output_dir=args.output / "monitor",
+                    batch_size=16,
+                    max_length=2048,
+                ),
+                history_path=args.output / "validation-history.jsonl",
+                interval=100,
+            ).bind(trainer)
+            trainer.add_callback(monitor)
+        if not args.resume:
+            trainer.validate()
+        trainer.train(resume_from_checkpoint=str(args.resume) if args.resume else None)
         handle = trainer.handle
         if report["evaluations"][-1]["step"] != trainer.state.global_step:
             trainer.validate()
         handle.save(args.output / "final-gates.pt")
         report["steps"] = trainer.state.global_step
         report["examples_seen"] = trainer.committed_examples
-        report["unique_fitting_examples_seen"] = len(set(trainer.data_trace))
-        report["all_fitting_examples_seen"] = set(trainer.data_trace) == {
-            row["example_id"] for row in examples
-        }
-        report["training_input_tokens"] = trainer.input_tokens
-        report["training_answer_tokens"] = trainer.answer_tokens
+        seen_ids = trainer.prior_seen_ids | set(trainer.data_trace)
+        report["unique_fitting_examples_seen"] = len(seen_ids)
+        report["all_fitting_examples_seen"] = seen_ids == {row["example_id"] for row in examples}
+        report["training_input_tokens"] = trainer.prior_input_tokens + trainer.input_tokens
+        report["training_answer_tokens"] = trainer.prior_answer_tokens + trainer.answer_tokens
         optimized = {
             id(parameter)
             for group in trainer.optimizer.param_groups
@@ -540,6 +700,16 @@ def main():
         report.setdefault("stop_reason", "update_budget")
         report["training_elapsed_seconds"] = time.monotonic() - started
         report["final_gate_state"] = gate_state(handle)
+        if monitor:
+            report["final_scores"] = score(
+                model,
+                tokenizer,
+                args.dataset,
+                args.output / "final",
+                "learned",
+                handle=handle,
+                partitions=("fitting",),
+            )
         log_gate_profiles(tracking, handle, "final", report["steps"])
         handle.restore()
         handle = qg.load_gates(
@@ -548,6 +718,7 @@ def main():
                 args.output / "best-fitting-gates.pt", map_location="cpu", weights_only=True
             ),
         )
+        trainer.handle = handle
         report["selected_gate_state"] = gate_state(handle)
         log_gate_profiles(tracking, handle, "selected", report["best_fitting"]["step"])
         report["selected_frozen_unchanged"] = frozen_digest(model) == before
@@ -558,9 +729,31 @@ def main():
             raise RuntimeError("Selected checkpoint does not reproduce its fitting behavior")
         save()
         report["scores"] = score(
-            model, tokenizer, args.dataset, args.output / "selected", "learned", handle=handle
+            model,
+            tokenizer,
+            args.dataset,
+            args.output / "selected",
+            "learned",
+            handle=handle,
+            partitions=("fitting",) if monitor else ("fitting", "validation"),
         )
-        if len(targets) > 1:
+        if monitor:
+            report["selected_validation_monitor"] = monitor.measure(
+                phase="selected_reload", step=report["best_fitting"]["step"]
+            )
+            measured = report["selected_validation_monitor"]
+            result_path = Path(measured["result_path"])
+            result = json.loads(result_path.read_text())
+            metadata = result["metadata"]
+            metadata.pop("example_ids")
+            report["scores"]["validation"] = {
+                "metrics": result["metrics"],
+                "metadata": metadata,
+                "correct": result["metrics"]["correct_count"],
+                "rows_sha256": ge.file_digest(result_path.parent / "examples.jsonl"),
+                "used_for_selection": False,
+            }
+        if 1 < len(targets) <= 2:
             report["conditional_scores"] = score_conditional(
                 handle, tokenizer, args.dataset, args.output / "conditional"
             )

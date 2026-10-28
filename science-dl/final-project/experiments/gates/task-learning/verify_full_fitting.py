@@ -155,12 +155,13 @@ def main():
                 handle=handle,
                 batch_size=16,
             )
-            original = [
-                json.loads(line)
-                for line in (directory / "selected/validation/examples.jsonl")
-                .read_text()
-                .splitlines()
-            ]
+            original_rows = directory / "selected/validation/examples.jsonl"
+            if "selected_validation_monitor" in expected:
+                original_rows = (
+                    Path(expected["selected_validation_monitor"]["result_path"]).parent
+                    / "examples.jsonl"
+                )
+            original = [json.loads(line) for line in original_rows.read_text().splitlines()]
             comparison = compare_rows(result["rows"], original)
             report["checks"] = {
                 "targets_preserved": handle.module_paths == expected["target_paths"],

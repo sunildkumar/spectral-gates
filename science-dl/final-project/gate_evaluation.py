@@ -289,6 +289,8 @@ def evaluate_partition(
             if [row["example_id"] for row in rows] != [ex["example_id"] for ex in examples]:
                 raise RuntimeError("Scorer returned different example IDs/order")
             metrics["answer_tokens"] = sum(row["answer_tokens"] for row in rows)
+            metrics["correct_count"] = sum(row["correct"] for row in rows)
+            metrics["coverage"] = len(rows) / available
             metrics["primary_accuracy"] = metrics["accuracy"]
             metrics["token_mean_answer_loss"] = metrics["answer_cross_entropy_token_mean"]
             checkpoint_selection_key(metrics, 0)  # Reject nonfinite primary loss/accuracy.
@@ -373,6 +375,7 @@ class ValidationEvaluator:
             handle=handle,
             **self.settings,
         )
+        self.last_result_path = destination / "result.json"
         return result["metrics"]
 
 

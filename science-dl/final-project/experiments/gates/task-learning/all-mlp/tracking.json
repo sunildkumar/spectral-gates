@@ -1,0 +1,24 @@
+{
+  "independent": {
+    "url": "https://forge.coreweave.com/wandb/sunildkumar-nyu/qwen-spectral-gates/runs/wcaeh77e",
+    "checks": {
+      "finished": true,
+      "updates": true,
+      "fitting_curve": true,
+      "validation_curve": true,
+      "all_gate_profiles": true
+    },
+    "passed": true
+  },
+  "cutoff": {
+    "url": "https://forge.coreweave.com/wandb/sunildkumar-nyu/qwen-spectral-gates/runs/gqwfr1tk",
+    "checks": {
+      "finished": true,
+      "updates": true,
+      "fitting_curve": true,
+      "validation_curve": true,
+      "all_gate_profiles": true
+    },
+    "passed": true
+  }
+}

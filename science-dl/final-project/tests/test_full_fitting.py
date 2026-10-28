@@ -58,6 +58,19 @@ def test_compact_archive_preserves_precision_order_and_nested_records(full_fitti
     assert not output.with_suffix(".json.tmp").exists()
 
 
+def test_relative_plateau_uses_best_fitting_ce_and_exact_200_update_window(full_fitting):
+    history = [
+        {"step": 0, "fitting_CE": 8.0},
+        {"step": 100, "fitting_CE": 4.0},
+        {"step": 200, "fitting_CE": 4.2},
+        {"step": 300, "fitting_CE": 3.997},
+    ]
+    assert full_fitting.plateau_improvement(history[:3], 200) is None
+    assert full_fitting.plateau_improvement(history, 300) == pytest.approx(0.00075)
+    history.append({"step": 400, "fitting_CE": 3.99})
+    assert full_fitting.plateau_improvement(history, 400) == pytest.approx(0.0025)
+
+
 def fidelity_fixture():
     comparison = lambda error: {
         "logits": {

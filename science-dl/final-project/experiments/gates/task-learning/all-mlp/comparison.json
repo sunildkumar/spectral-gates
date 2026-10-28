@@ -1,0 +1,111 @@
+{
+  "scores": {
+    "independent": {
+      "base": {
+        "CE": 6.573466115166913,
+        "accuracy": 0.18244013683010263,
+        "correct": 480,
+        "examples": 2631
+      },
+      "laser": {
+        "CE": 6.543386817358039,
+        "accuracy": 0.2170277461041429,
+        "correct": 571,
+        "examples": 2631
+      },
+      "layer26": {
+        "CE": 5.571027423608449,
+        "accuracy": 0.2588369441277081,
+        "correct": 681,
+        "examples": 2631
+      },
+      "layer27": {
+        "CE": 5.1846192601990575,
+        "accuracy": 0.27708095781071834,
+        "correct": 729,
+        "examples": 2631
+      },
+      "separate_pair": {
+        "CE": 4.690579799977201,
+        "accuracy": 0.3112884834663626,
+        "correct": 819,
+        "examples": 2631
+      },
+      "joint_pair": {
+        "CE": 4.4418958398125445,
+        "accuracy": 0.3204104903078677,
+        "correct": 843,
+        "examples": 2631
+      },
+      "all_mlp": {
+        "CE": 3.794475749271143,
+        "accuracy": 0.48194602812618775,
+        "correct": 1268,
+        "examples": 2631
+      }
+    },
+    "cutoff": {
+      "layer26": {
+        "CE": 6.275024493616851,
+        "accuracy": 0.1904218928164196,
+        "correct": 501,
+        "examples": 2631
+      },
+      "layer27": {
+        "CE": 6.529860286272102,
+        "accuracy": 0.19878373242113265,
+        "correct": 523,
+        "examples": 2631
+      },
+      "separate_pair": {
+        "CE": 6.118778740634408,
+        "accuracy": 0.21018624097301405,
+        "correct": 553,
+        "examples": 2631
+      },
+      "joint_pair": {
+        "CE": 6.101396868421668,
+        "accuracy": 0.21512732801216267,
+        "correct": 566,
+        "examples": 2631
+      },
+      "base": {
+        "CE": 6.573466115166913,
+        "accuracy": 0.18244013683010263,
+        "correct": 480,
+        "examples": 2631
+      },
+      "laser": {
+        "CE": 6.543386817358039,
+        "accuracy": 0.2170277461041429,
+        "correct": 571,
+        "examples": 2631
+      },
+      "all_mlp": {
+        "CE": 4.831709572318659,
+        "accuracy": 0.25921702774610417,
+        "correct": 682,
+        "examples": 2631
+      }
+    }
+  },
+  "compatibility": {
+    "independent/reference_integrity": true,
+    "independent/base": true,
+    "independent/laser": true,
+    "independent/layer26": true,
+    "independent/layer27": true,
+    "independent/separate_pair": true,
+    "independent/joint_pair": true,
+    "independent/all_mlp": true,
+    "cutoff/reference_integrity": true,
+    "cutoff/layer26": true,
+    "cutoff/layer27": true,
+    "cutoff/separate_pair": true,
+    "cutoff/joint_pair": true,
+    "cutoff/base": true,
+    "cutoff/laser": true,
+    "cutoff/all_mlp": true
+  },
+  "compatible": true
+}

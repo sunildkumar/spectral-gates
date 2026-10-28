@@ -1,0 +1,98 @@
+[
+  {
+    "step": 0,
+    "fitting_CE": 6.390702007290187,
+    "answer_tokens": 10662,
+    "examples_seen": 0
+  },
+  {
+    "step": 100,
+    "fitting_CE": 1.4230411904203915,
+    "answer_tokens": 10662,
+    "examples_seen": 12694
+  },
+  {
+    "step": 200,
+    "fitting_CE": 1.0846421389493224,
+    "answer_tokens": 10662,
+    "examples_seen": 25388
+  },
+  {
+    "step": 300,
+    "fitting_CE": 0.8879376770380876,
+    "answer_tokens": 10662,
+    "examples_seen": 38082
+  },
+  {
+    "step": 400,
+    "fitting_CE": 0.7075957618310563,
+    "answer_tokens": 10662,
+    "examples_seen": 50776
+  },
+  {
+    "step": 500,
+    "fitting_CE": 0.5796435071374453,
+    "answer_tokens": 10662,
+    "examples_seen": 63364
+  },
+  {
+    "step": 600,
+    "fitting_CE": 0.45457828550143675,
+    "answer_tokens": 10662,
+    "examples_seen": 76058
+  },
+  {
+    "step": 700,
+    "fitting_CE": 0.35918165408613034,
+    "answer_tokens": 10662,
+    "examples_seen": 88752
+  },
+  {
+    "step": 800,
+    "fitting_CE": 0.29844132416427854,
+    "answer_tokens": 10662,
+    "examples_seen": 101446
+  },
+  {
+    "step": 900,
+    "fitting_CE": 0.2741145508961942,
+    "answer_tokens": 10662,
+    "examples_seen": 114140
+  },
+  {
+    "step": 1000,
+    "fitting_CE": 0.2707217011983171,
+    "answer_tokens": 10662,
+    "examples_seen": 126728
+  },
+  {
+    "step": 1100,
+    "fitting_CE": 0.231649921919164,
+    "answer_tokens": 10662,
+    "examples_seen": 139422
+  },
+  {
+    "step": 1200,
+    "fitting_CE": 0.18697089964265612,
+    "answer_tokens": 10662,
+    "examples_seen": 152116
+  },
+  {
+    "step": 1300,
+    "fitting_CE": 0.16547747896073506,
+    "answer_tokens": 10662,
+    "examples_seen": 164810
+  },
+  {
+    "step": 1400,
+    "fitting_CE": 0.15771713561694958,
+    "answer_tokens": 10662,
+    "examples_seen": 177504
+  },
+  {
+    "step": 1500,
+    "fitting_CE": 0.15665225414004477,
+    "answer_tokens": 10662,
+    "examples_seen": 190092
+  }
+]

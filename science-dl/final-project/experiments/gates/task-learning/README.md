@@ -5,6 +5,13 @@ formulations at the original LASER accuracy winner. Its
 [configurable full-fitting workflow](FULL_FITTING.md) reuses the shared
 training/evaluation interfaces; the layer-26 history below remains intact.
 
+The [all-MLP study](all-mlp/README.md) subsequently fits all 84 MLP matrices:
+fitting-selected validation accuracy is 48.19% for independent gates and 25.92%
+for cutoffs. It records full validation monitoring, the owner's independent
+stop at 1,500 updates, the cutoff fitting plateau at 1,000, and checkpoint
+replay/resume evidence. The report distinguishes monitoring peaks from
+fitting-only selection and documents the continuation startup failure.
+
 **Complete: owner accepted the proof-of-learning result.** Full-data cutoff and
 independent-gate learning are demonstrated; independent gates outperform the
 original LASER search winner on the matched validation subset. Final-test

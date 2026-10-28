@@ -1,0 +1,1260 @@
+{
+  "root": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016",
+  "archives": {
+    "independent": {
+      "trajectories": {
+        "path": "independent-trajectories.json",
+        "records": 1344,
+        "parsed_sha256": "5b6e0ab59c7cab8647457239a72291a345a3f386e89c350a7989a44d16dcdc9c",
+        "jsonl_stream_sha256": "3c43481df05d28e452e84f609800ed063cbdff14407aa563b622cc8b36aa43cd",
+        "order": "Concatenate shards in listed order; original time/target/component order is unchanged",
+        "digest_method": "Parsed SHA256 uses sorted-key compact JSON allow_nan=False; stream SHA256 concatenates exact JSONL shard bytes",
+        "shards": [
+          {
+            "path": "independent-trajectories/part-000.jsonl",
+            "sha256": "4395bba656ff987800616ba4ce3e366b0536fa09dbcf66a162ed8d5f58eead63",
+            "bytes": 19111162,
+            "parsed_sha256": "14b2306c3fae0717657f56e57bf1f85388521e3456e9c691143b18c9c3609afb",
+            "records": 500,
+            "digest_method": "SHA256 sorted-key compact JSON, allow_nan=False"
+          },
+          {
+            "path": "independent-trajectories/part-001.jsonl",
+            "sha256": "4b725a3cd432e25b05f4fd72fde225b5cd06b0696fddab79b5cfd2c3f3bdaa24",
+            "bytes": 19189210,
+            "parsed_sha256": "41ae73c9f81b6a89bfe0288a14b6101f8543320a3470e911b05702f77db30ced",
+            "records": 500,
+            "digest_method": "SHA256 sorted-key compact JSON, allow_nan=False"
+          },
+          {
+            "path": "independent-trajectories/part-002.jsonl",
+            "sha256": "2c9bd94ae28ed84b884938d6405156d0061aade46d944b4f61cb330f2891b563",
+            "bytes": 13219766,
+            "parsed_sha256": "a3723c37d2dc1135947921cbf7de7e588d8993261fbb09516580d2483bf33fe8",
+            "records": 344,
+            "digest_method": "SHA256 sorted-key compact JSON, allow_nan=False"
+          }
+        ],
+        "manifest_sha256": "4421e9a293f68250548766aff2269c6005465fd43d229b6ba28d75ac8d147552"
+      },
+      "profiles": {
+        "path": "independent-profiles.jsonl",
+        "sha256": "f44743e21232f3ab7a53f1d52cb72288fc0f31f6d88fec3159146bc79729ee74",
+        "bytes": 9648902,
+        "parsed_sha256": "8fa8a559748dcd19615b0e0319fb188229542ad4ec97e9f8b42295a1e4e33118",
+        "records": 252,
+        "digest_method": "SHA256 sorted-key compact JSON, allow_nan=False"
+      }
+    },
+    "cutoff": {
+      "trajectories": {
+        "path": "cutoff-trajectories.json",
+        "records": 924,
+        "parsed_sha256": "23adae81f9e73c6e0021f6e67975be897199d3c303a7303377a47961f73325f3",
+        "jsonl_stream_sha256": "61c4fdb3b8bc5f8588dad9a5685393f0e6018331f13c4857d3c46b4551328627",
+        "order": "Concatenate shards in listed order; original time/target/component order is unchanged",
+        "digest_method": "Parsed SHA256 uses sorted-key compact JSON allow_nan=False; stream SHA256 concatenates exact JSONL shard bytes",
+        "shards": [
+          {
+            "path": "cutoff-trajectories/part-000.jsonl",
+            "sha256": "4861d2c3cdf4cc8bd4dfb030112ab5a5fceda02e088a339e1694c57111a366a9",
+            "bytes": 5312185,
+            "parsed_sha256": "956ad5b80fe7f52135cb9016aaf24719324f5a3491615092ba4e57d816de5632",
+            "records": 500,
+            "digest_method": "SHA256 sorted-key compact JSON, allow_nan=False"
+          },
+          {
+            "path": "cutoff-trajectories/part-001.jsonl",
+            "sha256": "32cf96ab62f6b1dcbac91873add4d4442a063ceddc6da1aa803e4e423d08e021",
+            "bytes": 4596821,
+            "parsed_sha256": "c57ed786741c9f3ffdef57085634c81b376bcb16e5cb19ab67696f3d619a8fed",
+            "records": 424,
+            "digest_method": "SHA256 sorted-key compact JSON, allow_nan=False"
+          }
+        ],
+        "manifest_sha256": "4d289b0c7af73cad1fbb78b85b0a21d69eef9321ed78cd2237c28ab58deef1d3"
+      },
+      "profiles": {
+        "path": "cutoff-profiles.jsonl",
+        "sha256": "d845439bf064cada7ffb11e42dcee8dd071a4b3558cc186d9d690f111953b2cd",
+        "bytes": 2659488,
+        "parsed_sha256": "a4c6ade12f1e11f70ca1e75b1640fab6b25191cc57b4711a4bedfdc33ffc88b0",
+        "records": 252,
+        "digest_method": "SHA256 sorted-key compact JSON, allow_nan=False"
+      }
+    }
+  },
+  "target_coverage_archive": {
+    "path": "targets.jsonl",
+    "sha256": "39c51f84a4ba235180088356dd22b5cec3fb2894af79d7563b523506e4b81acc",
+    "bytes": 49682,
+    "parsed_sha256": "277cb60f2f78924929919416f34ab26519d92d7d9345245658e3627673fabdca",
+    "records": 84,
+    "digest_method": "SHA256 sorted-key compact JSON, allow_nan=False"
+  },
+  "copied_evidence": {
+    "closure.json": {
+      "original_path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/closure.json",
+      "original_sha256": "bc8f5ee016e8a818bff98f0ff756cd37928c17f05cf2b98d78eee474bd667f39",
+      "archive_path": "closure.json",
+      "archive_sha256": "bc8f5ee016e8a818bff98f0ff756cd37928c17f05cf2b98d78eee474bd667f39",
+      "parsed_sha256": "fb896ac6317e07153e335eb9fe197f7f5e01b70cf0a75e91c7a47f88ff190e07",
+      "parsed_equal": true,
+      "digest_method": "SHA256 sorted-key compact JSON, allow_nan=False"
+    },
+    "closure-environment-probe.json": {
+      "original_path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/closure-environment-probe.json",
+      "original_sha256": "1bf20d5594881b83c4ba01e2128a8007a4c72e2c61a89142064ca882d930e587",
+      "archive_path": "closure-environment-probe.json",
+      "archive_sha256": "1bf20d5594881b83c4ba01e2128a8007a4c72e2c61a89142064ca882d930e587",
+      "parsed_sha256": "81049c1ce55a4f11768f8bdb2201281a318908c295e066923b0520754031f6b0",
+      "parsed_equal": true,
+      "digest_method": "SHA256 sorted-key compact JSON, allow_nan=False"
+    },
+    "numerical-acceptance.json": {
+      "original_path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/scientific-numerical-acceptance-v2.json",
+      "original_sha256": "6d7b4f0004f4f5e93dd451a58b79bd2c17db341d1612d4331d8c2138fe466e16",
+      "archive_path": "numerical-acceptance.json",
+      "archive_sha256": "6d7b4f0004f4f5e93dd451a58b79bd2c17db341d1612d4331d8c2138fe466e16",
+      "parsed_sha256": "e7ee68a65a661e22e66058ee89269d661a7e770660aad5001a601a80341566eb",
+      "parsed_equal": true,
+      "digest_method": "SHA256 sorted-key compact JSON, allow_nan=False"
+    },
+    "initialization.json": {
+      "original_path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/roundoff-v1/initialization/result.json",
+      "original_sha256": "be41f0dad8346b6567466dd4ac646f76651ccc65a9a5c002afd84304c3c4175c",
+      "archive_path": "initialization.json",
+      "archive_sha256": "be41f0dad8346b6567466dd4ac646f76651ccc65a9a5c002afd84304c3c4175c",
+      "parsed_sha256": "7c8591ce39b1cb6634d1c56416cc807e927db02293b817a33eaa7a2323420483",
+      "parsed_equal": true,
+      "digest_method": "SHA256 sorted-key compact JSON, allow_nan=False"
+    }
+  },
+  "persistent_evidence": {
+    "files": {
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket013/fidelity-v1/independent-initial-gates.pt": {
+        "sha256": "35cfc08f27742396c5d210f67b60e12bd4a07f9dc6a6a5d19f7dc301c0a28487",
+        "bytes": 16789265
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket013/upstream-ticket011/layer26-independent-selected.pt": {
+        "sha256": "e69e2c9851106bb15afcde675353a22f1dc19f27ab023f30e793ae69da35c1ed",
+        "bytes": 16789131
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/closure-environment-probe.json": {
+        "sha256": "1bf20d5594881b83c4ba01e2128a8007a4c72e2c61a89142064ca882d930e587",
+        "bytes": 569
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/closure.json": {
+        "sha256": "bc8f5ee016e8a818bff98f0ff756cd37928c17f05cf2b98d78eee474bd667f39",
+        "bytes": 2155
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/cutoff-continuation-console.txt": {
+        "sha256": "c4aa8c30fc5b406eda3a615f0612d3999cd65068c08896544e8ed14c13b8d7c5",
+        "bytes": 347
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/cutoff-reload-v1/report.json": {
+        "sha256": "ec81e00e525a74a9b5e1ec8afc4c44415c59c1774149c63775e39e5ad0b6adba",
+        "bytes": 107569
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/cutoff-rescore_all_mlp_references-console.txt": {
+        "sha256": "373aea42172f0452f06fc006724a4917cef42f6ba79a235191b9d4f4f874a301",
+        "bytes": 388
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/cutoff-resume-v1/report.json": {
+        "sha256": "6e32e8a1d7dc5c92010a4dc61a172a8657726064029d88423022c13bfc2d275c",
+        "bytes": 64844
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/cutoff-v1/continuation-evidence/decision-through-1000.json": {
+        "sha256": "6a369d75e122bb13a5575777c6067caaf7adb6aaa22879df564934544d9b4bc6",
+        "bytes": 348
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/cutoff-v1/metrics.jsonl": {
+        "sha256": "9f07dc2a6d87944488903993f160613dbcddf781d3b19a2cdbe32487639f8c77",
+        "bytes": 36167541
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/cutoff-v1/profile-evaluation.jsonl": {
+        "sha256": "3fa28e4e5a1bb344022ea8a330351ac9244c5986257c84a3b4ef7d961da16ac7",
+        "bytes": 9253
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/cutoff-v1/report.json": {
+        "sha256": "52f4cb4eba9c1227cf9741452f4775e37cf0977ccca3e202361b40d378128401",
+        "bytes": 13766944
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/cutoff-v1/validation-history.jsonl": {
+        "sha256": "747a66d389efaf40e4e9371f0c530149cca200ff309145d2eafe1d9c08ee47dc",
+        "bytes": 28646
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/cutoff-v1-console.txt": {
+        "sha256": "3484c75398c272632dcbbc7de7df51c354ab3664bf65148ab430c2dc8ea86c8c",
+        "bytes": 90294
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/cutoff-verification-executed-source/source-manifest.json": {
+        "sha256": "cb244c51b34fd9c0f55f722b44ed237977a3327c3d8a8bcf9aa82aa7a8d4724b",
+        "bytes": 1838
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/cutoff-verify_all_mlp_resume-console.txt": {
+        "sha256": "0f8ad0cf7847f68b3d811c989190d0073ac97562f877320809e2b22fcaca0582",
+        "bytes": 437
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/cutoff-verify_full_fitting-console.txt": {
+        "sha256": "1c92fefb4fa1fe44513b118f943a5401f07274cbe64406042b4003052d2b6f16",
+        "bytes": 211
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/fitting-executed-source/source-manifest.json": {
+        "sha256": "77c088d54b25eff8ec657d23a9e1b16c38a3805d4d7f248df7f9f8820527ba69",
+        "bytes": 1445
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/independent-continuation-console.txt": {
+        "sha256": "0cd5dad42563bf4e41f5b3c430afa9c12074c2b6f7549e46ff3065ba42061f95",
+        "bytes": 51215
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/independent-reload-v1/report.json": {
+        "sha256": "88912f776a2da927c4acafb1306f9bf9a8afe7f0141868929c4a4e2b8a520d49",
+        "bytes": 103795
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/independent-rescore_all_mlp_references-console.txt": {
+        "sha256": "8d6dbfe8bc7b267c975e2631f3242a7413e35225ef2073a4979ff61e9f54e741",
+        "bytes": 497
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/independent-resume-v1/report.json": {
+        "sha256": "b892fd7712c9c76eaa3713c2254caa0b0d223771735e2f4eca0d286f5d1589df",
+        "bytes": 64850
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/independent-v1/continuation-evidence/attempted-step-2000-report.json": {
+        "sha256": "b9b470d5fe6cb5b4ed8cdc22dcc83f06ef1597ee286036475ba5d3aace542886",
+        "bytes": 99283636
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/independent-v1/continuation-evidence/decision-through-1000.json": {
+        "sha256": "78f71687d82aeeb298bbbbdbd6bfdf1ad2bfa4ce93a60af32cd2bbc3ece2feaa",
+        "bytes": 345
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/independent-v1/continuation-evidence/decision-through-1500.json": {
+        "sha256": "34239cd7dd0dada5aaf1ad19e4a68ee823c5a3aeb203eeb8b0ea1239ce951ca7",
+        "bytes": 345
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/independent-v1/continuation-evidence/executed-source-through-1000/source-manifest.json": {
+        "sha256": "2a2bba1da438fef817be82e9ba7fcb5a411f4170e22be4279b1e2bb712b2adba",
+        "bytes": 1570
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/independent-v1/continuation-evidence/executed-source-through-1500/source-manifest.json": {
+        "sha256": "2a2bba1da438fef817be82e9ba7fcb5a411f4170e22be4279b1e2bb712b2adba",
+        "bytes": 1570
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/independent-v1/continuation-evidence/profile-through-step-1000.jsonl": {
+        "sha256": "883ff9fa19c72a03d79f1dad5f2c31280572ac448a9b447e840fa32e10126bad",
+        "bytes": 9222
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/independent-v1/continuation-evidence/through-step-1000-report.json": {
+        "sha256": "7090f5f02e1c04803d147d656518e5f1c01cee072a1a319f1b2b821c83fab4f5",
+        "bytes": 44942583
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/independent-v1/continuation-evidence/through-step-1500-report.json": {
+        "sha256": "434b2976ae6348fb9c3dfaa899febf37deb501d2a06d8f2fa7cf7616887834cd",
+        "bytes": 99282630
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/independent-v1/metrics.jsonl": {
+        "sha256": "bc4d70aceb6e88934addd25bbf9821862a63e3e4bd673477bbb1e469cf0f3d94",
+        "bytes": 48502565
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/independent-v1/profile-evaluation.jsonl": {
+        "sha256": "883ff9fa19c72a03d79f1dad5f2c31280572ac448a9b447e840fa32e10126bad",
+        "bytes": 9222
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/independent-v1/report.json": {
+        "sha256": "434b2976ae6348fb9c3dfaa899febf37deb501d2a06d8f2fa7cf7616887834cd",
+        "bytes": 99282630
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/independent-v1/validation-history.jsonl": {
+        "sha256": "09abd4505ff0ee6f7263c2a1d2ba3d0c3c9cf32533b53a7836b2d094282d5d4c",
+        "bytes": 43127
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/independent-v1-console.txt": {
+        "sha256": "69cbc4bb25df8929d4a6987673120db08c2aa6b915f2a5f31adf5e25c2551452",
+        "bytes": 92031
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/independent-verification-executed-source/source-manifest.json": {
+        "sha256": "cb244c51b34fd9c0f55f722b44ed237977a3327c3d8a8bcf9aa82aa7a8d4724b",
+        "bytes": 1838
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/independent-verify_all_mlp_resume-console.txt": {
+        "sha256": "5cd0bc89f075503726cc58ea6d15a0f1e1fc4f30922787fcd6446927429395fd",
+        "bytes": 442
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/independent-verify_full_fitting-console.txt": {
+        "sha256": "ca92641b2c2e1494fbc52f1cd740709e075ea6e8eac7c9f71d173d24d69ca183",
+        "bytes": 211
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer00-down_proj.pt": {
+        "sha256": "09260e4c369cd57eb2f20c3f1ce0ce07991c80806cc70d6a19fef8675ceb5fbb",
+        "bytes": 16789057
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer00-gate_proj.pt": {
+        "sha256": "6544bf5dd167378b7068693ce57e551feac8b3dd713ac97af4991bf80a7853d1",
+        "bytes": 16789057
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer00-up_proj.pt": {
+        "sha256": "a41be5402cb05a8c91d62e65fec0f0f5f323df773dd4529ed1cc91c067d8f1f1",
+        "bytes": 16789037
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer01-down_proj.pt": {
+        "sha256": "a302d61ad43e3638987ddb3d6a8f72f9b2c4fe0423015519b62fda27c187aeee",
+        "bytes": 16789057
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer01-gate_proj.pt": {
+        "sha256": "c68acd09cfed13ba057063a0860d322e1063ca401d950e5ed98db9dbb58bd2bd",
+        "bytes": 16789057
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer01-up_proj.pt": {
+        "sha256": "56e417c5c355f2ed01bfac1a2784f15a9eb2fd1e824d61ef905920baeea374e9",
+        "bytes": 16789037
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer02-down_proj.pt": {
+        "sha256": "448a81f7ca5e015c60066cf4cd90dc3aaf976595fb54ddfd5b65ff2445aac1a0",
+        "bytes": 16789057
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer02-gate_proj.pt": {
+        "sha256": "924979b929813cff8e2db1cb1f4c1e330ed9e3ccf5a2c5c2f494da95d6f21d27",
+        "bytes": 16789057
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer02-up_proj.pt": {
+        "sha256": "95db57fd18dbd024b18aaeb40345180ce675259b39a827cb5128e735b6382dfb",
+        "bytes": 16789037
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer03-down_proj.pt": {
+        "sha256": "1fa537c08d935eaea4f1c7a1c4c54f2f9330be1180872510eacf1c8cf24f82f0",
+        "bytes": 16789057
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer03-gate_proj.pt": {
+        "sha256": "11c4e5b364eada5700d7b665bf755bb08cda878c6eb5f341e63337bff32da90a",
+        "bytes": 16789057
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer03-up_proj.pt": {
+        "sha256": "daed5042e804b1bae5e1a6ef80e77feca2c93d71844d37fb40722eb0d08baa64",
+        "bytes": 16789037
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer04-down_proj.pt": {
+        "sha256": "1c67c9297186fa635330eae1bc99bf84aa2d1c3b3f3c24fd638c59056cd6d912",
+        "bytes": 16789057
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer04-gate_proj.pt": {
+        "sha256": "5e864818d467a82416528a386bffb16363647efa9dc2cd11cd88c9eb95542b74",
+        "bytes": 16789057
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer04-up_proj.pt": {
+        "sha256": "15736a2af30de45f21abce7abfddd0e37e3db40fc5c6b17820ff5c1ed9dce288",
+        "bytes": 16789037
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer05-down_proj.pt": {
+        "sha256": "c942e929c4c5c93f630f26f05e987ee2c941a0b840dd301f5dd0cfa6b9a83b20",
+        "bytes": 16789057
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer05-gate_proj.pt": {
+        "sha256": "2f013c54ee2dfbb371631018870ae58cf2bce98e63ba44a73374db0bbaa93626",
+        "bytes": 16789057
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer05-up_proj.pt": {
+        "sha256": "d37a6cd4074025166053f82a610e43d302383ae6da4eae42fd85ec89d273cf40",
+        "bytes": 16789037
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer06-down_proj.pt": {
+        "sha256": "200d733ac00f1a6ca809bd9a3144d989a66a7fd77a4cbebd2f7a5300f4dec9ea",
+        "bytes": 16789057
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer06-gate_proj.pt": {
+        "sha256": "3c803df97475d4d014c22fdacd422d514336819c9dc3deac44e7c0e3a8d7a75b",
+        "bytes": 16789057
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer06-up_proj.pt": {
+        "sha256": "789aeff575309012cf3815a3ba06a2db7cd4fdf25e19b47f938a5c8c427dbe1a",
+        "bytes": 16789037
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer07-down_proj.pt": {
+        "sha256": "b15f7d6568e43c9b4b988a4423b74d172177bdcbdd7fd753f47c55bc75762ad7",
+        "bytes": 16789057
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer07-gate_proj.pt": {
+        "sha256": "f7c8dfd15539210e922319bd577a636f4828a8eff89cf7362014891c6edf5df0",
+        "bytes": 16789057
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer07-up_proj.pt": {
+        "sha256": "336e341214aafbdc4efa15f6d8fa0c702458d7900c711ffdeef871b85e7bac73",
+        "bytes": 16789037
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer08-down_proj.pt": {
+        "sha256": "857064d7cd8a20a1e5be7c75d2f5be03590e1c8d38819b7bb3c26509ddb06ba4",
+        "bytes": 16789057
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer08-gate_proj.pt": {
+        "sha256": "850466290a83ff04127caf5b47285b0e38cfff6b1cf724e73bb787fcbde95739",
+        "bytes": 16789057
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer08-up_proj.pt": {
+        "sha256": "2f8289601d16f98ebedbd5634f7008d2f3a1e60fd8ddff2f894fc6099bf4903d",
+        "bytes": 16789037
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer09-down_proj.pt": {
+        "sha256": "3ffaf9c09968431c6090efa5f840904392e2e2dc3235d48737a1a3638fe60f00",
+        "bytes": 16789057
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer09-gate_proj.pt": {
+        "sha256": "8c9cea7a7be1194ef99755caafc808be34cd7e26a5e6a1dcb7e9cde81a6c8806",
+        "bytes": 16789057
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer09-up_proj.pt": {
+        "sha256": "61b331bb8c3b7c84958193d3e620d381c200c520b64f9fbf17338f6cd285336c",
+        "bytes": 16789037
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer10-down_proj.pt": {
+        "sha256": "be6fe5d2bd891a72539697595ffde356bf6865610637ca77a02afaaecf155e75",
+        "bytes": 16789057
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer10-gate_proj.pt": {
+        "sha256": "c445e252c8b52d103a9b79ebde6510dfefb36ada5c93f74ac63c9f498cadb130",
+        "bytes": 16789057
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer10-up_proj.pt": {
+        "sha256": "e04cfcb429cf8bf369150d0540430d102f3e39e55aa33a31a225dba46cc148e8",
+        "bytes": 16789037
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer11-down_proj.pt": {
+        "sha256": "7de232e77a59f31af7d51b510bfa3ad761ddd6826e3f3f0e389928f1ee46349d",
+        "bytes": 16789057
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer11-gate_proj.pt": {
+        "sha256": "016234c35574becf698d2a7bf7e8f7f81fcd394dc4baefef6a08f08729cb2b56",
+        "bytes": 16789057
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer11-up_proj.pt": {
+        "sha256": "c27a6dc7973a02d61833677cba28cd9d9e74c770a262d20657ce3af2d8e5510e",
+        "bytes": 16789037
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer12-down_proj.pt": {
+        "sha256": "c162977f67e43bc592b835c2ce1529b5d057fa4d874b86b63177f871d0aced1b",
+        "bytes": 16789057
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer12-gate_proj.pt": {
+        "sha256": "a8038f3a1a407492c919b1fdce6cc5af9741bfa7fedbbaaecf3662df0fde10b6",
+        "bytes": 16789057
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer12-up_proj.pt": {
+        "sha256": "b84efbd0d0ae9cc751242d5c09cdb8aac5747553744cc8fe4a8c11f4b26ab3cc",
+        "bytes": 16789037
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer13-down_proj.pt": {
+        "sha256": "e3304a0026b2da5da14ff3b20d6bf0ce67c9bd81e84f54f204d4907e62c6cb4d",
+        "bytes": 16789057
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer13-gate_proj.pt": {
+        "sha256": "0b7da41b0286f58365f721b9cf08bfd1777f4a5a73bb36b640fa3f4c50b75d61",
+        "bytes": 16789057
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer13-up_proj.pt": {
+        "sha256": "7c0068c461f7c4399c4210942432503c026200284f6afa6bb67b6d6753af930c",
+        "bytes": 16789037
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer14-down_proj.pt": {
+        "sha256": "890a21eb00f20ff58f74ae31feb7ba4d6d0ae71a2ca8eb0514c7ce2387a3a88f",
+        "bytes": 16789057
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer14-gate_proj.pt": {
+        "sha256": "7e86e7cb66320622666e195e6b41f21195f5c542d1ba1f31cccbcbdadf9e6e72",
+        "bytes": 16789057
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer14-up_proj.pt": {
+        "sha256": "fc1de45633345175d38068da47ff41647c26b58449c476e1dac590ea2b3b2d21",
+        "bytes": 16789037
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer15-down_proj.pt": {
+        "sha256": "40041ee01d8ca9034a7d2cfd17299fc8674d2f9615c3ec1bf5bea30bb5b436d2",
+        "bytes": 16789057
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer15-gate_proj.pt": {
+        "sha256": "33504b345fb86ad5c5dab1cde62ef612b1b9fb62fabc5f160fcabee1d11f6011",
+        "bytes": 16789057
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer15-up_proj.pt": {
+        "sha256": "fcca70af62fbf7dd68fc50aba3b3c361522e4ca52779a18ff76626e7cb4fef68",
+        "bytes": 16789037
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer16-down_proj.pt": {
+        "sha256": "c66f0e825b6b669e2628af5c11ecf254974c0abb8b55dd899a8ff112df0d95a9",
+        "bytes": 16789057
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer16-gate_proj.pt": {
+        "sha256": "e727ba84769a440823b6e911d83537ca47527c2c265a10618f76b6db25183eb2",
+        "bytes": 16789057
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer16-up_proj.pt": {
+        "sha256": "e3d2e692fb94e27a0e4e2c47ba6ba183b63be9afb8f39e262d2e2b202815a3db",
+        "bytes": 16789037
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer17-down_proj.pt": {
+        "sha256": "ca64b5f4240cef75d77ffa15cfa0c0af1eeeb3bc714d96f3ba667b2afa38b4c9",
+        "bytes": 16789057
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer17-gate_proj.pt": {
+        "sha256": "45ef2ca5735c3c8ce684edbde33da0a9353c56aae9fad4e882862a1886cf227c",
+        "bytes": 16789057
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer17-up_proj.pt": {
+        "sha256": "27e502405f41e63d77df660ac4c2f59fcfde582b325ec57703cff36dea9ca1c2",
+        "bytes": 16789037
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer18-down_proj.pt": {
+        "sha256": "83025418fd62090e005ea489f8aa28eee8f24727b43f1c976def3c9dbdf2b391",
+        "bytes": 16789057
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer18-gate_proj.pt": {
+        "sha256": "936cb4cff0b3450e02ec9e5f4d34514075a688bf8d402df102a5ca4447d526b1",
+        "bytes": 16789057
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer18-up_proj.pt": {
+        "sha256": "3b0ca49d3b1911dae229d7bbf88e7890cefe4e32842b9af0d87c9589e5eae502",
+        "bytes": 16789037
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer19-down_proj.pt": {
+        "sha256": "0557b7c0ff2168ae7db008b367afd54c2378162bd68d3fd629e26ec182f24f2d",
+        "bytes": 16789057
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer19-gate_proj.pt": {
+        "sha256": "4293dcbb3bae18c1c2283767ab4d42fdf5644d4088981fb2105a66ed47b1171f",
+        "bytes": 16789057
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer19-up_proj.pt": {
+        "sha256": "a29a9e723c828a8c851fe143dc9923ef41b855ffa7be378ace1878a5cce7cefb",
+        "bytes": 16789037
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer20-down_proj.pt": {
+        "sha256": "f9cf9251f6a3ebce17a549ed9cbd48cda9c87f4a835fa3a96afe7c22b7973394",
+        "bytes": 16789057
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer20-gate_proj.pt": {
+        "sha256": "ca5a9787bcfef34bdf2917e4ddb041fcdf78657bc4ae4bab47dcf401ebddc0e8",
+        "bytes": 16789057
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer20-up_proj.pt": {
+        "sha256": "a79125b07a9727aeb5d8d8d37ccdbd69b446cb4be003285dd9f34f2ec7a45fdf",
+        "bytes": 16789037
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer21-down_proj.pt": {
+        "sha256": "e4fb5947746053aafa9722d51168f81606ce8e05ba7cbbbb48b86160fa13fd23",
+        "bytes": 16789057
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer21-gate_proj.pt": {
+        "sha256": "b5a224b2e2e02c885110928c553c0fd2e00f5066fa77b9381d39b29b70d9caa5",
+        "bytes": 16789057
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer21-up_proj.pt": {
+        "sha256": "18d928825d5e643477fa2edfc0875da93b51047b973f8bae49d23e094f211807",
+        "bytes": 16789037
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer22-down_proj.pt": {
+        "sha256": "b965be8229109023affca2a481f06ee595d83983a57ba22fe71bf8ab65df511b",
+        "bytes": 16789057
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer22-gate_proj.pt": {
+        "sha256": "78451639c5a2ad8e81ba7bdbd33e2484b038ca9f0bc6c787ef167d182eb67e66",
+        "bytes": 16789057
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer22-up_proj.pt": {
+        "sha256": "36e6ddd80057983db583a912c4b7d06766d0aa3abd32bfb066c122df4a24a6d5",
+        "bytes": 16789037
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer23-down_proj.pt": {
+        "sha256": "3f3d9ec2b1488a1b5294a9389eceee5a054a09fe854fd45c8626d9922150f591",
+        "bytes": 16789057
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer23-gate_proj.pt": {
+        "sha256": "01ec3cda24763c8cc7d5417fa24d03fdbfcee593bae1840d95fa768ee4db6566",
+        "bytes": 16789057
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer23-up_proj.pt": {
+        "sha256": "0f2808bbf6b0816bdf1d83c8f51f9fcf0a07976e217889f60274da395e689847",
+        "bytes": 16789037
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer24-down_proj.pt": {
+        "sha256": "4444880ed7e8ffa1a4b1ebfe326d5d1134bcb7d026026ee414b0008ba209d1c8",
+        "bytes": 16789057
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer24-gate_proj.pt": {
+        "sha256": "e316a6a89605d2f7d21f8f616b8d6ec3cb47183285b3b2cf4acd756510da5000",
+        "bytes": 16789057
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer24-up_proj.pt": {
+        "sha256": "7fb7c34ce3a5efa358868a0f7830dca2d7728ed685139f29ad91011848cc869c",
+        "bytes": 16789037
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer25-down_proj.pt": {
+        "sha256": "24e842362e3eb2a1b10f01c8507eca7e9a03b2b40096a79afbfebb610b32508a",
+        "bytes": 16789057
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer25-gate_proj.pt": {
+        "sha256": "4c46419fc5d99fc52c58a6bcf669b2c5b5b7683bea95921e7e00a2b84b97ae3e",
+        "bytes": 16789057
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer25-up_proj.pt": {
+        "sha256": "86d5123c477a62e27eeaceb5b4a75a6c2bc535e875b60e8bcc5d512617813207",
+        "bytes": 16789037
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer26-gate_proj.pt": {
+        "sha256": "92e82e98bb5e7bf5915e5dc71232e69c6ecca27233f0ea0c561bb1b9a7381602",
+        "bytes": 16789057
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer26-up_proj.pt": {
+        "sha256": "bbc4bc83b460d419dc87a380b6dad508f5080dcd400909267d74a6cb923f20bb",
+        "bytes": 16789037
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer27-down_proj.pt": {
+        "sha256": "2c76d7628c94d0ea7614952611e2fffedae6434c8590368fba65ea7b88705ba2",
+        "bytes": 16789057
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer27-gate_proj.pt": {
+        "sha256": "018528a29f09a8c42c7663399addd2873f00724af93126cb74612cb824cfd97f",
+        "bytes": 16789057
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/preflight-executed-source-v1/source-manifest.json": {
+        "sha256": "0324a3a64b27a6d825d77b22ec63735a2a4f8807742b9a800bbe654664da92de",
+        "bytes": 1445
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/preflight-v1/report.json": {
+        "sha256": "439a9e4ed5a71804661eb9523042b630a92f0417f12fcd8f4fcd25531d4b81df",
+        "bytes": 145470
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/preflight-v1-console.txt": {
+        "sha256": "d77efb9c37a7013d0ce9042a533ba12c009889d61536563cb9027315605f764c",
+        "bytes": 5198
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/references/cutoff/executed-source/source-manifest.json": {
+        "sha256": "b9b6376aff97bad1ce3e8898c88e35544840f7fc95834487cec3c482685a6ddc",
+        "bytes": 1580
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/references/cutoff/report.json": {
+        "sha256": "44d1b909603d1c25b3df2a529456decdc1fba818a80462b8c427659be578337d",
+        "bytes": 29200
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/references/independent/executed-source/source-manifest.json": {
+        "sha256": "b9b6376aff97bad1ce3e8898c88e35544840f7fc95834487cec3c482685a6ddc",
+        "bytes": 1580
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/references/independent/report.json": {
+        "sha256": "02b4bfb849ec190db7beb90f3a0c7d3a0658a3fe8747b37f83a9b11176b75de3",
+        "bytes": 35757
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/reporting-executed-source-v1/source-manifest.json": {
+        "sha256": "e6c91f1e68552ec76fc20b12ac0b79a0e2dec5f58e95a89e7e4d6c9e8525fc7b",
+        "bytes": 1821
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/roundoff-factorized-console.txt": {
+        "sha256": "6293e1f950fb24ae5571c23dbd7c738b17f400fbd4f1fa4d1421119e7bbd3c10",
+        "bytes": 263
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/roundoff-source-dense-console.txt": {
+        "sha256": "81796140667e330571ce65023338b7711aad5ea22c2b551b139f64c5e0d8ded0",
+        "bytes": 306
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/roundoff-v1/dense/result.json": {
+        "sha256": "498bcfafa49384138dfaca3d1a5ddc71547b02437817c0ef4eece55c0ae226a2",
+        "bytes": 22342
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/roundoff-v1/factorized/result.json": {
+        "sha256": "51469a97903e84b66fa7bfddced4c10212b7e05871ff63c0c837b75a962286db",
+        "bytes": 22349
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/roundoff-v1/factorized-source/source-manifest.json": {
+        "sha256": "2f82779f19c71a149afbd892281ac761764732a4350646ac8e6021c4baab7785",
+        "bytes": 1576
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/roundoff-v1/initialization/result.json": {
+        "sha256": "be41f0dad8346b6567466dd4ac646f76651ccc65a9a5c002afd84304c3c4175c",
+        "bytes": 19645
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/roundoff-v1/source/result.json": {
+        "sha256": "452f4f1acca5e6cfde036f46d9bf69f42a331fad4a5b94a740c3806c5ccf410e",
+        "bytes": 22346
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/roundoff-v1/source-dense-source/source-manifest.json": {
+        "sha256": "2f82779f19c71a149afbd892281ac761764732a4350646ac8e6021c4baab7785",
+        "bytes": 1576
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/roundoff-v1/token-margins/executed-source/source-manifest.json": {
+        "sha256": "c2f7c128594362417a2e30f964dbf08cb5fdd9b317f343d806b43812396b1da9",
+        "bytes": 1577
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/roundoff-v1/token-margins/result.json": {
+        "sha256": "0df5ae0e5638049178df879b9edce79a5529c53e96c6fa6ba0cdafc670b2a3e7",
+        "bytes": 1626
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/roundoff-v1/token-margins-v2/executed-source/source-manifest.json": {
+        "sha256": "371a40921d15af59c78886dd4aa7093b0d087c996e60a5b745dbf7c577ead7fc",
+        "bytes": 1577
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/roundoff-v1/token-margins-v2/result.json": {
+        "sha256": "10c882d42d041fd41e389ad324eb25280020e554f21b037d27680976c122594c",
+        "bytes": 3205
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/scientific-numerical-acceptance-v2.json": {
+        "sha256": "6d7b4f0004f4f5e93dd451a58b79bd2c17db341d1612d4331d8c2138fe466e16",
+        "bytes": 26947
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/scientific-numerical-acceptance.json": {
+        "sha256": "5f3af218bb1fa3f0b537edd3cd8608fb91b242e7ee615994f464e5e6f767b440",
+        "bytes": 25343
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/token-margins-console.txt": {
+        "sha256": "94b5066bfb010aab1a557812656cd4e13f01cad6c948b786ef1d1d73958a0d51",
+        "bytes": 211
+      },
+      "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/token-margins-v2-console.txt": {
+        "sha256": "a09fc68753ba5b87f1fbf65f038ebd0456ebf5a06154dd9d3f1d37b35aac9eb4",
+        "bytes": 211
+      }
+    },
+    "factor_sources": {
+      "model.layers.0.mlp.gate_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer00-gate_proj.pt",
+        "sha256": "6544bf5dd167378b7068693ce57e551feac8b3dd713ac97af4991bf80a7853d1"
+      },
+      "model.layers.0.mlp.up_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer00-up_proj.pt",
+        "sha256": "a41be5402cb05a8c91d62e65fec0f0f5f323df773dd4529ed1cc91c067d8f1f1"
+      },
+      "model.layers.0.mlp.down_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer00-down_proj.pt",
+        "sha256": "09260e4c369cd57eb2f20c3f1ce0ce07991c80806cc70d6a19fef8675ceb5fbb"
+      },
+      "model.layers.1.mlp.gate_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer01-gate_proj.pt",
+        "sha256": "c68acd09cfed13ba057063a0860d322e1063ca401d950e5ed98db9dbb58bd2bd"
+      },
+      "model.layers.1.mlp.up_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer01-up_proj.pt",
+        "sha256": "56e417c5c355f2ed01bfac1a2784f15a9eb2fd1e824d61ef905920baeea374e9"
+      },
+      "model.layers.1.mlp.down_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer01-down_proj.pt",
+        "sha256": "a302d61ad43e3638987ddb3d6a8f72f9b2c4fe0423015519b62fda27c187aeee"
+      },
+      "model.layers.2.mlp.gate_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer02-gate_proj.pt",
+        "sha256": "924979b929813cff8e2db1cb1f4c1e330ed9e3ccf5a2c5c2f494da95d6f21d27"
+      },
+      "model.layers.2.mlp.up_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer02-up_proj.pt",
+        "sha256": "95db57fd18dbd024b18aaeb40345180ce675259b39a827cb5128e735b6382dfb"
+      },
+      "model.layers.2.mlp.down_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer02-down_proj.pt",
+        "sha256": "448a81f7ca5e015c60066cf4cd90dc3aaf976595fb54ddfd5b65ff2445aac1a0"
+      },
+      "model.layers.3.mlp.gate_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer03-gate_proj.pt",
+        "sha256": "11c4e5b364eada5700d7b665bf755bb08cda878c6eb5f341e63337bff32da90a"
+      },
+      "model.layers.3.mlp.up_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer03-up_proj.pt",
+        "sha256": "daed5042e804b1bae5e1a6ef80e77feca2c93d71844d37fb40722eb0d08baa64"
+      },
+      "model.layers.3.mlp.down_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer03-down_proj.pt",
+        "sha256": "1fa537c08d935eaea4f1c7a1c4c54f2f9330be1180872510eacf1c8cf24f82f0"
+      },
+      "model.layers.4.mlp.gate_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer04-gate_proj.pt",
+        "sha256": "5e864818d467a82416528a386bffb16363647efa9dc2cd11cd88c9eb95542b74"
+      },
+      "model.layers.4.mlp.up_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer04-up_proj.pt",
+        "sha256": "15736a2af30de45f21abce7abfddd0e37e3db40fc5c6b17820ff5c1ed9dce288"
+      },
+      "model.layers.4.mlp.down_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer04-down_proj.pt",
+        "sha256": "1c67c9297186fa635330eae1bc99bf84aa2d1c3b3f3c24fd638c59056cd6d912"
+      },
+      "model.layers.5.mlp.gate_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer05-gate_proj.pt",
+        "sha256": "2f013c54ee2dfbb371631018870ae58cf2bce98e63ba44a73374db0bbaa93626"
+      },
+      "model.layers.5.mlp.up_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer05-up_proj.pt",
+        "sha256": "d37a6cd4074025166053f82a610e43d302383ae6da4eae42fd85ec89d273cf40"
+      },
+      "model.layers.5.mlp.down_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer05-down_proj.pt",
+        "sha256": "c942e929c4c5c93f630f26f05e987ee2c941a0b840dd301f5dd0cfa6b9a83b20"
+      },
+      "model.layers.6.mlp.gate_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer06-gate_proj.pt",
+        "sha256": "3c803df97475d4d014c22fdacd422d514336819c9dc3deac44e7c0e3a8d7a75b"
+      },
+      "model.layers.6.mlp.up_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer06-up_proj.pt",
+        "sha256": "789aeff575309012cf3815a3ba06a2db7cd4fdf25e19b47f938a5c8c427dbe1a"
+      },
+      "model.layers.6.mlp.down_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer06-down_proj.pt",
+        "sha256": "200d733ac00f1a6ca809bd9a3144d989a66a7fd77a4cbebd2f7a5300f4dec9ea"
+      },
+      "model.layers.7.mlp.gate_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer07-gate_proj.pt",
+        "sha256": "f7c8dfd15539210e922319bd577a636f4828a8eff89cf7362014891c6edf5df0"
+      },
+      "model.layers.7.mlp.up_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer07-up_proj.pt",
+        "sha256": "336e341214aafbdc4efa15f6d8fa0c702458d7900c711ffdeef871b85e7bac73"
+      },
+      "model.layers.7.mlp.down_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer07-down_proj.pt",
+        "sha256": "b15f7d6568e43c9b4b988a4423b74d172177bdcbdd7fd753f47c55bc75762ad7"
+      },
+      "model.layers.8.mlp.gate_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer08-gate_proj.pt",
+        "sha256": "850466290a83ff04127caf5b47285b0e38cfff6b1cf724e73bb787fcbde95739"
+      },
+      "model.layers.8.mlp.up_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer08-up_proj.pt",
+        "sha256": "2f8289601d16f98ebedbd5634f7008d2f3a1e60fd8ddff2f894fc6099bf4903d"
+      },
+      "model.layers.8.mlp.down_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer08-down_proj.pt",
+        "sha256": "857064d7cd8a20a1e5be7c75d2f5be03590e1c8d38819b7bb3c26509ddb06ba4"
+      },
+      "model.layers.9.mlp.gate_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer09-gate_proj.pt",
+        "sha256": "8c9cea7a7be1194ef99755caafc808be34cd7e26a5e6a1dcb7e9cde81a6c8806"
+      },
+      "model.layers.9.mlp.up_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer09-up_proj.pt",
+        "sha256": "61b331bb8c3b7c84958193d3e620d381c200c520b64f9fbf17338f6cd285336c"
+      },
+      "model.layers.9.mlp.down_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer09-down_proj.pt",
+        "sha256": "3ffaf9c09968431c6090efa5f840904392e2e2dc3235d48737a1a3638fe60f00"
+      },
+      "model.layers.10.mlp.gate_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer10-gate_proj.pt",
+        "sha256": "c445e252c8b52d103a9b79ebde6510dfefb36ada5c93f74ac63c9f498cadb130"
+      },
+      "model.layers.10.mlp.up_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer10-up_proj.pt",
+        "sha256": "e04cfcb429cf8bf369150d0540430d102f3e39e55aa33a31a225dba46cc148e8"
+      },
+      "model.layers.10.mlp.down_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer10-down_proj.pt",
+        "sha256": "be6fe5d2bd891a72539697595ffde356bf6865610637ca77a02afaaecf155e75"
+      },
+      "model.layers.11.mlp.gate_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer11-gate_proj.pt",
+        "sha256": "016234c35574becf698d2a7bf7e8f7f81fcd394dc4baefef6a08f08729cb2b56"
+      },
+      "model.layers.11.mlp.up_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer11-up_proj.pt",
+        "sha256": "c27a6dc7973a02d61833677cba28cd9d9e74c770a262d20657ce3af2d8e5510e"
+      },
+      "model.layers.11.mlp.down_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer11-down_proj.pt",
+        "sha256": "7de232e77a59f31af7d51b510bfa3ad761ddd6826e3f3f0e389928f1ee46349d"
+      },
+      "model.layers.12.mlp.gate_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer12-gate_proj.pt",
+        "sha256": "a8038f3a1a407492c919b1fdce6cc5af9741bfa7fedbbaaecf3662df0fde10b6"
+      },
+      "model.layers.12.mlp.up_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer12-up_proj.pt",
+        "sha256": "b84efbd0d0ae9cc751242d5c09cdb8aac5747553744cc8fe4a8c11f4b26ab3cc"
+      },
+      "model.layers.12.mlp.down_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer12-down_proj.pt",
+        "sha256": "c162977f67e43bc592b835c2ce1529b5d057fa4d874b86b63177f871d0aced1b"
+      },
+      "model.layers.13.mlp.gate_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer13-gate_proj.pt",
+        "sha256": "0b7da41b0286f58365f721b9cf08bfd1777f4a5a73bb36b640fa3f4c50b75d61"
+      },
+      "model.layers.13.mlp.up_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer13-up_proj.pt",
+        "sha256": "7c0068c461f7c4399c4210942432503c026200284f6afa6bb67b6d6753af930c"
+      },
+      "model.layers.13.mlp.down_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer13-down_proj.pt",
+        "sha256": "e3304a0026b2da5da14ff3b20d6bf0ce67c9bd81e84f54f204d4907e62c6cb4d"
+      },
+      "model.layers.14.mlp.gate_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer14-gate_proj.pt",
+        "sha256": "7e86e7cb66320622666e195e6b41f21195f5c542d1ba1f31cccbcbdadf9e6e72"
+      },
+      "model.layers.14.mlp.up_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer14-up_proj.pt",
+        "sha256": "fc1de45633345175d38068da47ff41647c26b58449c476e1dac590ea2b3b2d21"
+      },
+      "model.layers.14.mlp.down_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer14-down_proj.pt",
+        "sha256": "890a21eb00f20ff58f74ae31feb7ba4d6d0ae71a2ca8eb0514c7ce2387a3a88f"
+      },
+      "model.layers.15.mlp.gate_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer15-gate_proj.pt",
+        "sha256": "33504b345fb86ad5c5dab1cde62ef612b1b9fb62fabc5f160fcabee1d11f6011"
+      },
+      "model.layers.15.mlp.up_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer15-up_proj.pt",
+        "sha256": "fcca70af62fbf7dd68fc50aba3b3c361522e4ca52779a18ff76626e7cb4fef68"
+      },
+      "model.layers.15.mlp.down_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer15-down_proj.pt",
+        "sha256": "40041ee01d8ca9034a7d2cfd17299fc8674d2f9615c3ec1bf5bea30bb5b436d2"
+      },
+      "model.layers.16.mlp.gate_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer16-gate_proj.pt",
+        "sha256": "e727ba84769a440823b6e911d83537ca47527c2c265a10618f76b6db25183eb2"
+      },
+      "model.layers.16.mlp.up_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer16-up_proj.pt",
+        "sha256": "e3d2e692fb94e27a0e4e2c47ba6ba183b63be9afb8f39e262d2e2b202815a3db"
+      },
+      "model.layers.16.mlp.down_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer16-down_proj.pt",
+        "sha256": "c66f0e825b6b669e2628af5c11ecf254974c0abb8b55dd899a8ff112df0d95a9"
+      },
+      "model.layers.17.mlp.gate_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer17-gate_proj.pt",
+        "sha256": "45ef2ca5735c3c8ce684edbde33da0a9353c56aae9fad4e882862a1886cf227c"
+      },
+      "model.layers.17.mlp.up_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer17-up_proj.pt",
+        "sha256": "27e502405f41e63d77df660ac4c2f59fcfde582b325ec57703cff36dea9ca1c2"
+      },
+      "model.layers.17.mlp.down_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer17-down_proj.pt",
+        "sha256": "ca64b5f4240cef75d77ffa15cfa0c0af1eeeb3bc714d96f3ba667b2afa38b4c9"
+      },
+      "model.layers.18.mlp.gate_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer18-gate_proj.pt",
+        "sha256": "936cb4cff0b3450e02ec9e5f4d34514075a688bf8d402df102a5ca4447d526b1"
+      },
+      "model.layers.18.mlp.up_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer18-up_proj.pt",
+        "sha256": "3b0ca49d3b1911dae229d7bbf88e7890cefe4e32842b9af0d87c9589e5eae502"
+      },
+      "model.layers.18.mlp.down_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer18-down_proj.pt",
+        "sha256": "83025418fd62090e005ea489f8aa28eee8f24727b43f1c976def3c9dbdf2b391"
+      },
+      "model.layers.19.mlp.gate_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer19-gate_proj.pt",
+        "sha256": "4293dcbb3bae18c1c2283767ab4d42fdf5644d4088981fb2105a66ed47b1171f"
+      },
+      "model.layers.19.mlp.up_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer19-up_proj.pt",
+        "sha256": "a29a9e723c828a8c851fe143dc9923ef41b855ffa7be378ace1878a5cce7cefb"
+      },
+      "model.layers.19.mlp.down_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer19-down_proj.pt",
+        "sha256": "0557b7c0ff2168ae7db008b367afd54c2378162bd68d3fd629e26ec182f24f2d"
+      },
+      "model.layers.20.mlp.gate_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer20-gate_proj.pt",
+        "sha256": "ca5a9787bcfef34bdf2917e4ddb041fcdf78657bc4ae4bab47dcf401ebddc0e8"
+      },
+      "model.layers.20.mlp.up_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer20-up_proj.pt",
+        "sha256": "a79125b07a9727aeb5d8d8d37ccdbd69b446cb4be003285dd9f34f2ec7a45fdf"
+      },
+      "model.layers.20.mlp.down_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer20-down_proj.pt",
+        "sha256": "f9cf9251f6a3ebce17a549ed9cbd48cda9c87f4a835fa3a96afe7c22b7973394"
+      },
+      "model.layers.21.mlp.gate_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer21-gate_proj.pt",
+        "sha256": "b5a224b2e2e02c885110928c553c0fd2e00f5066fa77b9381d39b29b70d9caa5"
+      },
+      "model.layers.21.mlp.up_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer21-up_proj.pt",
+        "sha256": "18d928825d5e643477fa2edfc0875da93b51047b973f8bae49d23e094f211807"
+      },
+      "model.layers.21.mlp.down_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer21-down_proj.pt",
+        "sha256": "e4fb5947746053aafa9722d51168f81606ce8e05ba7cbbbb48b86160fa13fd23"
+      },
+      "model.layers.22.mlp.gate_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer22-gate_proj.pt",
+        "sha256": "78451639c5a2ad8e81ba7bdbd33e2484b038ca9f0bc6c787ef167d182eb67e66"
+      },
+      "model.layers.22.mlp.up_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer22-up_proj.pt",
+        "sha256": "36e6ddd80057983db583a912c4b7d06766d0aa3abd32bfb066c122df4a24a6d5"
+      },
+      "model.layers.22.mlp.down_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer22-down_proj.pt",
+        "sha256": "b965be8229109023affca2a481f06ee595d83983a57ba22fe71bf8ab65df511b"
+      },
+      "model.layers.23.mlp.gate_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer23-gate_proj.pt",
+        "sha256": "01ec3cda24763c8cc7d5417fa24d03fdbfcee593bae1840d95fa768ee4db6566"
+      },
+      "model.layers.23.mlp.up_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer23-up_proj.pt",
+        "sha256": "0f2808bbf6b0816bdf1d83c8f51f9fcf0a07976e217889f60274da395e689847"
+      },
+      "model.layers.23.mlp.down_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer23-down_proj.pt",
+        "sha256": "3f3d9ec2b1488a1b5294a9389eceee5a054a09fe854fd45c8626d9922150f591"
+      },
+      "model.layers.24.mlp.gate_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer24-gate_proj.pt",
+        "sha256": "e316a6a89605d2f7d21f8f616b8d6ec3cb47183285b3b2cf4acd756510da5000"
+      },
+      "model.layers.24.mlp.up_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer24-up_proj.pt",
+        "sha256": "7fb7c34ce3a5efa358868a0f7830dca2d7728ed685139f29ad91011848cc869c"
+      },
+      "model.layers.24.mlp.down_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer24-down_proj.pt",
+        "sha256": "4444880ed7e8ffa1a4b1ebfe326d5d1134bcb7d026026ee414b0008ba209d1c8"
+      },
+      "model.layers.25.mlp.gate_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer25-gate_proj.pt",
+        "sha256": "4c46419fc5d99fc52c58a6bcf669b2c5b5b7683bea95921e7e00a2b84b97ae3e"
+      },
+      "model.layers.25.mlp.up_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer25-up_proj.pt",
+        "sha256": "86d5123c477a62e27eeaceb5b4a75a6c2bc535e875b60e8bcc5d512617813207"
+      },
+      "model.layers.25.mlp.down_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer25-down_proj.pt",
+        "sha256": "24e842362e3eb2a1b10f01c8507eca7e9a03b2b40096a79afbfebb610b32508a"
+      },
+      "model.layers.26.mlp.gate_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer26-gate_proj.pt",
+        "sha256": "92e82e98bb5e7bf5915e5dc71232e69c6ecca27233f0ea0c561bb1b9a7381602"
+      },
+      "model.layers.26.mlp.up_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer26-up_proj.pt",
+        "sha256": "bbc4bc83b460d419dc87a380b6dad508f5080dcd400909267d74a6cb923f20bb"
+      },
+      "model.layers.26.mlp.down_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket013/upstream-ticket011/layer26-independent-selected.pt",
+        "sha256": "e69e2c9851106bb15afcde675353a22f1dc19f27ab023f30e793ae69da35c1ed"
+      },
+      "model.layers.27.mlp.gate_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer27-gate_proj.pt",
+        "sha256": "018528a29f09a8c42c7663399addd2873f00724af93126cb74612cb824cfd97f"
+      },
+      "model.layers.27.mlp.up_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket013/fidelity-v1/independent-initial-gates.pt",
+        "sha256": "35cfc08f27742396c5d210f67b60e12bd4a07f9dc6a6a5d19f7dc301c0a28487"
+      },
+      "model.layers.27.mlp.down_proj": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/original-factors-v1/layer27-down_proj.pt",
+        "sha256": "2c76d7628c94d0ea7614952611e2fffedae6434c8590368fba65ea7b88705ba2"
+      }
+    },
+    "factor_source_files_match": true,
+    "raw_preflight_status": "running",
+    "raw_preflight_status_explanation": "The first preflight exited on inherited strict thresholds before updating its running status. The raw report remains unchanged. Expanded controls and the separate v2 scientific decision authorize fitting; v1 was superseded."
+  },
+  "report_files": {
+    "PROTOCOL.md": {
+      "sha256": "6e453e6083a1d4f2f6edd76ce8c1f3ced2ab77d202b9fe364021e28fd7a24d19",
+      "bytes": 7279
+    },
+    "README.md": {
+      "sha256": "fbab2639d96917ddbcca739dddba4a389a035283606ac537ad350dcb97cc885b",
+      "bytes": 11835
+    },
+    "REPRODUCE.md": {
+      "sha256": "ecaf9d675cead86fc26ffa6c1a0bcc859df0400a69ed2dbdb232be1b7f78c7de",
+      "bytes": 7623
+    },
+    "closure-environment-probe.json": {
+      "sha256": "1bf20d5594881b83c4ba01e2128a8007a4c72e2c61a89142064ca882d930e587",
+      "bytes": 569
+    },
+    "closure.json": {
+      "sha256": "bc8f5ee016e8a818bff98f0ff756cd37928c17f05cf2b98d78eee474bd667f39",
+      "bytes": 2155
+    },
+    "comparison.json": {
+      "sha256": "2dc50cae2172152146a7632bfeccaf4603ab7a0bc201ba5160bc1c631593530e",
+      "bytes": 2756
+    },
+    "comparison.pdf": {
+      "sha256": "5917bcb432e91cee5c9c56b06f8fdd50af07fa13522f2dec5d2800e1be4c2229",
+      "bytes": 19092
+    },
+    "comparison.png": {
+      "sha256": "9e36ad464c6862fd349aadf830c0b667ea05fa842e2019c2002846d578b6eff3",
+      "bytes": 65390
+    },
+    "continuations.json": {
+      "sha256": "faffdfae825ecf8c00528df2d2d605754f8b47a08f905e5f1bdb32be648be589",
+      "bytes": 2051
+    },
+    "costs.json": {
+      "sha256": "899db33d82dcfb4a125bc1747434e48a6efd8f138615ee57c2759ee9cff415a5",
+      "bytes": 39018
+    },
+    "cutoff-assessment.json": {
+      "sha256": "bf08e2ca8f55858ebdcdc3b2684ebd2233ee10dd16f7c790331de6cc0e4f154a",
+      "bytes": 27707
+    },
+    "cutoff-fitting.json": {
+      "sha256": "13f6582743d3509effeffd91049b81678f638ded2a0f2903b02d6aad1809bc13",
+      "bytes": 1298
+    },
+    "cutoff-profiles.jsonl": {
+      "sha256": "d845439bf064cada7ffb11e42dcee8dd071a4b3558cc186d9d690f111953b2cd",
+      "bytes": 2659488
+    },
+    "cutoff-trajectories/part-000.jsonl": {
+      "sha256": "4861d2c3cdf4cc8bd4dfb030112ab5a5fceda02e088a339e1694c57111a366a9",
+      "bytes": 5312185
+    },
+    "cutoff-trajectories/part-001.jsonl": {
+      "sha256": "32cf96ab62f6b1dcbac91873add4d4442a063ceddc6da1aa803e4e423d08e021",
+      "bytes": 4596821
+    },
+    "cutoff-trajectories.json": {
+      "sha256": "4d289b0c7af73cad1fbb78b85b0a21d69eef9321ed78cd2237c28ab58deef1d3",
+      "bytes": 1208
+    },
+    "cutoff-validation.json": {
+      "sha256": "ec7a409510249c1bcea25a5c42eed6c5e854a39356f9e5e543589de3c73fbda0",
+      "bytes": 6666
+    },
+    "gate-maps.pdf": {
+      "sha256": "e53ffab43d13e49429077cc70da70e83e8349681e6026a418829f6ffc12fa526",
+      "bytes": 1063469
+    },
+    "gate-maps.png": {
+      "sha256": "4cb5349f512b320e93e87613b2089959a6a22c0b9a636f4eac34596e6a79b895",
+      "bytes": 1339101
+    },
+    "independent-assessment.json": {
+      "sha256": "4399f2daab5dc1e9f6cd1e25ff515772bfe9dcfc21e068b0a04458e4d7335706",
+      "bytes": 29945
+    },
+    "independent-fitting.json": {
+      "sha256": "ce6bc8c36470b8ffa5104648a9414c93348231b42c344f0207b41e253e4a3c6f",
+      "bytes": 1920
+    },
+    "independent-profiles.jsonl": {
+      "sha256": "f44743e21232f3ab7a53f1d52cb72288fc0f31f6d88fec3159146bc79729ee74",
+      "bytes": 9648902
+    },
+    "independent-trajectories/part-000.jsonl": {
+      "sha256": "4395bba656ff987800616ba4ce3e366b0536fa09dbcf66a162ed8d5f58eead63",
+      "bytes": 19111162
+    },
+    "independent-trajectories/part-001.jsonl": {
+      "sha256": "4b725a3cd432e25b05f4fd72fde225b5cd06b0696fddab79b5cfd2c3f3bdaa24",
+      "bytes": 19189210
+    },
+    "independent-trajectories/part-002.jsonl": {
+      "sha256": "2c9bd94ae28ed84b884938d6405156d0061aade46d944b4f61cb330f2891b563",
+      "bytes": 13219766
+    },
+    "independent-trajectories.json": {
+      "sha256": "4421e9a293f68250548766aff2269c6005465fd43d229b6ba28d75ac8d147552",
+      "bytes": 1591
+    },
+    "independent-validation.json": {
+      "sha256": "b23d153ccf76f0f9171c98ad7625efd310f52a2c1a3220b3ad790d5671d9a3cc",
+      "bytes": 9739
+    },
+    "initialization.json": {
+      "sha256": "be41f0dad8346b6567466dd4ac646f76651ccc65a9a5c002afd84304c3c4175c",
+      "bytes": 19645
+    },
+    "learning.pdf": {
+      "sha256": "ffb71683f28d13853f78efba8aec9e6195506fedf0358d0a94d80c9df3a1568c",
+      "bytes": 23172
+    },
+    "learning.png": {
+      "sha256": "2ae9bc1d464ea97ab9664b67028dcca8190195919fe6da430d13908a2142bd4e",
+      "bytes": 197336
+    },
+    "numerical-acceptance.json": {
+      "sha256": "6d7b4f0004f4f5e93dd451a58b79bd2c17db341d1612d4331d8c2138fe466e16",
+      "bytes": 26947
+    },
+    "prediction-turnover.json": {
+      "sha256": "b87759925118d183f3ec76c8ba56b8eaa6119ce2308f75a743cee9871140f6e8",
+      "bytes": 7659
+    },
+    "stopping.pdf": {
+      "sha256": "fa6181e292506662520d53e57fa8fb3ad4e6a2665c1aef1963bebeccb72de350",
+      "bytes": 18375
+    },
+    "stopping.png": {
+      "sha256": "7d8602e189d2f58d32a5729dae006a0a1bd7b95250486f711637f8b4998abb0c",
+      "bytes": 127289
+    },
+    "summary.json": {
+      "sha256": "988bfb66e0566d4c99fa12d888907aafd303e0f24fd2680c6ea001157c7c0ae6",
+      "bytes": 2864
+    },
+    "target-trajectories.pdf": {
+      "sha256": "1a873f29e8b283dc03dd62d2367ae35c501a093aea23aa4c723cb01301862169",
+      "bytes": 37172
+    },
+    "target-trajectories.png": {
+      "sha256": "f49a3b0c076ed021eeb4a619b8be2b0b947bf9d2d80d1993b88364e580636375",
+      "bytes": 202970
+    },
+    "targets.jsonl": {
+      "sha256": "39c51f84a4ba235180088356dd22b5cec3fb2894af79d7563b523506e4b81acc",
+      "bytes": 49682
+    },
+    "tracking.json": {
+      "sha256": "b51e6c55b324edb7ee3f7dce1296bfb0ec6cf72064ffffb17c12322d0ac3b525",
+      "bytes": 606
+    },
+    "verification.json": {
+      "sha256": "970d0a95e0f054df30aff35503abd1e19c11aa244dc17c65b245d79b493379e5",
+      "bytes": 501
+    }
+  },
+  "runs": {
+    "independent": {
+      "directory": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/independent-v1",
+      "tracking": {
+        "id": "wcaeh77e",
+        "url": "https://forge.coreweave.com/wandb/sunildkumar-nyu/qwen-spectral-gates/runs/wcaeh77e",
+        "mode": "online"
+      },
+      "report_sha256": "434b2976ae6348fb9c3dfaa899febf37deb501d2a06d8f2fa7cf7616887834cd",
+      "checkpoint_sha256": {
+        "initial-gates.pt": "b79d5f38cba44d133280807e57a272d22cb8bd317579892f44b0686820790d82",
+        "best-fitting-gates.pt": "99d4524a84eb0c51c3f0bf0d862fb62357b5624a23be3f76fa84fda9a84a2a4b",
+        "final-gates.pt": "2bee6de8dbc5034d2625457b6160fa5243947fef90e787d2ca52dea1272c64a4"
+      },
+      "updates": 1500,
+      "examples": 190092,
+      "input_tokens": 3216940,
+      "answer_tokens": 192695,
+      "elapsed_seconds": 6909.56736060977,
+      "peak_allocated_bytes": 11005386752,
+      "peak_reserved_bytes": 15265169408
+    },
+    "cutoff": {
+      "directory": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/cutoff-v1",
+      "tracking": {
+        "id": "gqwfr1tk",
+        "url": "https://forge.coreweave.com/wandb/sunildkumar-nyu/qwen-spectral-gates/runs/gqwfr1tk",
+        "mode": "online"
+      },
+      "report_sha256": "52f4cb4eba9c1227cf9741452f4775e37cf0977ccca3e202361b40d378128401",
+      "checkpoint_sha256": {
+        "initial-gates.pt": "82dd01b603bd202557946f476046dcd69bbd01b49d7eff06567fef505e7742f7",
+        "best-fitting-gates.pt": "09d767faea0c332da07e85a699328ae6d897fe443bb08794b1e09e2ecb979564",
+        "final-gates.pt": "2e73195fa577d2da0eb65b354c24d6030b9e05d3ce4f30e3e14e4d2e4d484a3c"
+      },
+      "updates": 1000,
+      "examples": 126728,
+      "input_tokens": 2144749,
+      "answer_tokens": 128463,
+      "elapsed_seconds": 5340.785527183674,
+      "peak_allocated_bytes": 9594614784,
+      "peak_reserved_bytes": 13736345600
+    }
+  }
+}
