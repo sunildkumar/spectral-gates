@@ -18,6 +18,7 @@ from test_supervised_tasks import fixture_pools
 import supervised_campaign as campaign
 import supervised_tasks as st
 from gate_training import GateTrainer
+from lora_adapters import LoRACheckpoints, install_lora
 from supervised_training import ExposurePolicy
 
 
@@ -38,7 +39,7 @@ def data():
     return fit, selection
 
 
-@pytest.mark.parametrize("formulation", ["independent", "cutoff"])
+@pytest.mark.parametrize("formulation", ["independent", "cutoff", "lora"])
 def test_actual_truthful_envelope_partial_windows_reload_and_resume(tmp_path, formulation):
     fit, selection = data()
     tokenizer = CharacterTokenizer()
@@ -48,12 +49,17 @@ def test_actual_truthful_envelope_partial_windows_reload_and_resume(tmp_path, fo
     policy = ExposurePolicy(patience_epochs=10)
 
     def build(path, capture=None, selection_data=selection):
-        handle = make_handle(formulation)
+        handle = make_handle() if formulation == "lora" else make_handle(formulation)
         handle.model.config.max_position_embeddings = 2048
-        source = tmp_path / "original-factor.pt"
-        if not source.exists():
-            handle.save(source)
-        codec = campaign.ReferencedFactors([(handle.module_paths[0], source)])
+        if formulation == "lora":
+            torch.manual_seed(11)
+            handle = install_lora(handle.restore(), require_pinned_shapes=False)
+            codec = LoRACheckpoints(require_pinned_shapes=False)
+        else:
+            source = tmp_path / "original-factor.pt"
+            if not source.exists():
+                handle.save(source)
+            codec = campaign.ReferencedFactors([(handle.module_paths[0], source)])
         task = campaign.build_task(
             fit, selection_data, tokenizer, path.parent / f"{path.name}.jsonl", batch_size=2
         )
@@ -97,8 +103,12 @@ def test_actual_truthful_envelope_partial_windows_reload_and_resume(tmp_path, fo
     assert resumed.score_progress.state == full.score_progress.state
     assert campaign.frozen_digest(resumed.model) == frozen
     checkpoint = torch.load(tmp_path / "full/best/gates.pt", weights_only=True)
-    assert checkpoint["format"] == "referenced-original-factors"
-    assert not {"U", "s", "Vh"} & next(iter(checkpoint["targets"].values()))["state_dict"].keys()
+    if formulation == "lora":
+        assert checkpoint["format"] == "qwen-mlp-lora"
+        assert all(name.endswith((".lora_A", ".lora_B")) for name in checkpoint["adapters"])
+    else:
+        assert checkpoint["format"] == "referenced-original-factors"
+        assert not {"U", "s", "Vh"} & next(iter(checkpoint["targets"].values()))["state_dict"].keys()
     rows = list(map(json.loads, (tmp_path / "full.jsonl").read_text().splitlines()))
     assert rows[0]["result"]["identity"] == selection.identity
     assert rows[0]["result"]["metrics"]["primary_metric"] == "mc2"

@@ -1,8 +1,12 @@
 # 024: Compare supervised spectral gates with LoRA
 
-**Status:** Planned. **Dependencies:** Reviewed 021/022 protocol and 023 selected
-gate runs. CPU integration can start once interfaces stabilize; comparisons use
-completed gate results. No expansion into unrelated PEFT methods.
+**Status:** CPU implementation verified; campaign incomplete, PR must remain draft.
+[Implementation, CPU evidence and proposed GPU plan](../experiments/lora/supervised-baseline/README.md).
+GPU profiling, pilots, fitting, recovery and assessment remain unverified and
+require root review/allocation. No GPU work was run in the CPU phase.
+**Dependencies:** Reviewed 021/022 protocol and 023 selected gate runs.
+CPU integration is stacked on 023 head `3042017a433eb9da84953025b2640fd5377cb1c3`;
+comparisons wait for completed, reviewed 023 results. No expansion into unrelated PEFT methods.
 
 ## Question and comparison contract
 

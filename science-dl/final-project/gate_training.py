@@ -277,7 +277,14 @@ class TrainingDiagnostics(TrainerCallback):
             "train/gradient_norm": self.gradient_norm,
             "train/examples_seen": trainer.committed_examples,
         }
-        for path, module in trainer.handle.gated_modules().items():
+        diagnostic_modules = (
+            {} if hasattr(trainer.handle, "training_diagnostics") else trainer.handle.gated_modules()
+        )
+        if hasattr(trainer.handle, "training_diagnostics"):
+            record.update(
+                trainer.handle.training_diagnostics(self.before, self.target_gradient_norms)
+            )
+        for path, module in diagnostic_modules.items():
             gates = module.gates.detach()
             record.update(
                 {
@@ -480,6 +487,8 @@ class GateTrainer(Trainer):
             identity.setdefault("supervised_selection", {})["loss_metric"] = (
                 self.selection_loss_metric
             )
+        if "adaptation_identity" in self.handle.manifest:
+            identity["adaptation"] = self.handle.manifest["adaptation_identity"]
         return identity
 
     def _compatible_identity(self, saved):
@@ -604,10 +613,12 @@ class GateTrainer(Trainer):
                 if self.selection is None or key(candidate) < key(self.selection):
                     self.selection = candidate
                     self.selection_gates = self.gate_snapshot()
-                    for envelope in self.selection_gates["targets"].values():
-                        envelope["state_dict"] = {
-                            name: tensor.cpu() for name, tensor in envelope["state_dict"].items()
-                        }
+                    # Codecs own their envelope and must return detached CPU state.
+                    if self.checkpoint_io is None:
+                        for envelope in self.selection_gates["targets"].values():
+                            envelope["state_dict"] = {
+                                name: tensor.cpu() for name, tensor in envelope["state_dict"].items()
+                            }
                     self._save_selection()
                 if self.score_progress is not None and self.score_progress.observe(
                     metrics[self.selection_metric],
