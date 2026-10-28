@@ -58,11 +58,46 @@ class ProfileBoundary(TrainerCallback):
             control.should_training_stop = True
 
 
-class ProfileMonitor(LMSelectionMonitor):
+class MemoryMonitor(LMSelectionMonitor):
+    """Retain process peaks across the LM evaluator's local counter resets."""
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.peak_allocated = self.peak_reserved = 0
+
+    def observe_memory(self):
+        if torch.cuda.is_initialized():
+            self.peak_allocated = max(self.peak_allocated, torch.cuda.max_memory_allocated())
+            self.peak_reserved = max(self.peak_reserved, torch.cuda.max_memory_reserved())
+
+    def measure(self, **kwargs):
+        self.observe_memory()
+        try:
+            return super().measure(**kwargs)
+        finally:
+            self.observe_memory()
+
+
+class ProfileMonitor(MemoryMonitor):
     """Measure full downstream cost initially and LM change after diagnostic updates."""
 
     def on_train_end(self, args, state, control, **kwargs):
         self.measure(channels=("lm",))
+
+
+def validate_training_binding(prepared, artifacts):
+    """Require training to use the same prepared bytes as the frozen LM baseline."""
+    if file_digest(artifacts["suite"]["path"]) != artifacts["suite"]["sha256"]:
+        raise ValueError("Frozen suite bytes changed")
+    if file_digest(artifacts["baseline_index"]["path"]) != artifacts["baseline_index"]["sha256"]:
+        raise ValueError("Baseline bytes changed")
+    baseline = json.loads(Path(artifacts["baseline_index"]["path"]).read_text())
+    if (
+        file_digest(Path(prepared) / "manifest.json")
+        != baseline["lm"]["metadata"]["prepared_manifest_sha256"]
+    ):
+        raise ValueError("FineWeb training must use the frozen baseline prepared manifest")
+    return baseline
 
 
 def source_records():
@@ -222,7 +257,7 @@ def main():
     parser.add_argument("--max-steps", type=int, default=1000)
     parser.add_argument("--learning-rate", type=float, default=0.03)
     parser.add_argument("--lm-interval", type=int, default=100)
-    parser.add_argument("--downstream-interval", type=int, default=100)
+    parser.add_argument("--downstream-interval", type=int, default=250)
     parser.add_argument("--profile-updates", type=int, default=0)
     parser.add_argument("--resume", type=Path)
     parser.add_argument("--wandb-mode", choices=("online", "offline", "disabled"), default="online")
@@ -262,6 +297,14 @@ def main():
         ):
             raise ValueError("Cutoff mapping differs from the versioned near-open protocol")
     args.output.mkdir(parents=True, exist_ok=bool(args.resume))
+    prior_report = None
+    prior_report_reference = None
+    if args.resume and (args.output / "report.json").exists():
+        previous = args.output / "report.json"
+        prior_report = json.loads(previous.read_text())
+        archived = args.output / f"report-before-resume-{time.time_ns()}.json"
+        shutil.copyfile(previous, archived)
+        prior_report_reference = {"path": str(archived.resolve()), "sha256": file_digest(archived)}
     disk = shutil.disk_usage(args.output)
     config = RunConfig(
         initialization_seed=11,
@@ -283,15 +326,34 @@ def main():
         "physical_gpu": args.physical_gpu,
         "diagnostic_only": bool(args.profile_updates),
         "profile_updates": args.profile_updates,
-        "profile_disposition": "discard; restart fresh research gates",
+        "profile_disposition": "discard; restart fresh research gates"
+        if args.profile_updates
+        else None,
         "config": asdict(config),
         "sources": source_records(),
         "disk_free_before": disk.free,
         "output": str(args.output.resolve()),
+        "objective": "next_token_cross_entropy",
+        "regularization": None,
+        "prior_attempt": prior_report_reference,
+        "target_configuration": {
+            "path": str(args.targets.resolve()),
+            "sha256": file_digest(args.targets),
+        },
     }
     tracking = None
     trainer = None
+    monitor = None
     try:
+        baseline = json.loads(ARTIFACTS.read_text())
+        baseline_index = validate_training_binding(args.prepared, baseline)
+        report["baseline"] = {
+            "artifact_id": baseline["artifact_id"],
+            "suite": baseline["suite"],
+            "index": baseline["baseline_index"],
+            "lm_ce": baseline_index["lm"]["metrics"]["token_mean_ce"],
+            "macro_task_score": baseline_index["aggregate"]["macro_task_score"],
+        }
         data = load_prepared(args.prepared)
         report["data"] = {
             "totals": data.manifest["totals"],
@@ -313,6 +375,7 @@ def main():
         model, tokenizer = qg.load_pretrained()
         model.to("cuda:0").eval().requires_grad_(False)
         source_before = frozen_digest(model)
+        report["source_before"] = source_before
         handle = install_configured(model, targets, sources)
         report["target_manifest"] = handle.manifest
         report["trainable_parameters"] = sum(p.numel() for _, p in handle.gate_parameters())
@@ -325,6 +388,8 @@ def main():
             raise RuntimeError("LM numerical controls require diagnosis")
         frozen_before = frozen_digest(model)
         report["frozen_before"] = frozen_before
+        report["setup_peak_allocated_bytes"] = torch.cuda.max_memory_allocated()
+        report["setup_peak_reserved_bytes"] = torch.cuda.max_memory_reserved()
         if not args.resume:
             torch.save(codec.snapshot(handle), args.output / "initial-gates.pt")
             write_json(args.output / "initial-profile.json", gate_state(handle))
@@ -351,8 +416,14 @@ def main():
             name=f"fineweb-{args.formulation}" + ("-profile" if args.profile_updates else ""),
             group="ticket020-fineweb",
             mode=args.wandb_mode,
+            resume_id=(
+                prior_report["tracking"]["id"]
+                if prior_report
+                and args.wandb_mode == prior_report.get("tracking", {}).get("mode") == "online"
+                else None
+            ),
         )
-        report["tracking"] = {"id": tracking.id, "url": tracking.url}
+        report["tracking"] = {"id": tracking.id, "url": tracking.url, "mode": args.wandb_mode}
         trainer = GateTrainer(
             handle=handle,
             run_config=config,
@@ -364,7 +435,6 @@ def main():
             metric_sink=tracking.log,
             checkpoint_io=codec,
         )
-        baseline = json.loads(ARTIFACTS.read_text())
         evaluator = SuiteEvaluator(
             tokenizer,
             suite_path=baseline["suite"]["path"],
@@ -375,7 +445,7 @@ def main():
             batch_size=4,
             lm_batch_size=4,
         )
-        monitor_class = ProfileMonitor if args.profile_updates else LMSelectionMonitor
+        monitor_class = ProfileMonitor if args.profile_updates else MemoryMonitor
         monitor = monitor_class(
             evaluator,
             history_path=args.output / "evaluation.jsonl",
@@ -409,6 +479,7 @@ def main():
         # only need LM here, after timing the full initial downstream suite.
         selected = monitor.measure(
             phase="selected_reload",
+            step=trainer.selection["step"],
             checkpoint=args.output / "best/gates.pt",
             channels=("lm",) if args.profile_updates else ("lm", "downstream"),
         )
@@ -440,13 +511,28 @@ def main():
         report.update(status="failed", error=f"{type(error).__name__}: {error}")
         raise
     finally:
-        report["elapsed_seconds"] = time.monotonic() - started
-        report["peak_allocated_bytes"] = torch.cuda.max_memory_allocated()
-        report["peak_reserved_bytes"] = torch.cuda.max_memory_reserved()
+        report["session_elapsed_seconds"] = time.monotonic() - started
+        report["elapsed_seconds"] = report["session_elapsed_seconds"] + (
+            prior_report.get("elapsed_seconds", 0) if prior_report else 0
+        )
+        report["peak_allocated_bytes"] = max(
+            torch.cuda.max_memory_allocated(),
+            report.get("setup_peak_allocated_bytes", 0),
+            monitor.peak_allocated if monitor else 0,
+            prior_report.get("peak_allocated_bytes", 0) if prior_report else 0,
+        )
+        report["peak_reserved_bytes"] = max(
+            torch.cuda.max_memory_reserved(),
+            report.get("setup_peak_reserved_bytes", 0),
+            monitor.peak_reserved if monitor else 0,
+            prior_report.get("peak_reserved_bytes", 0) if prior_report else 0,
+        )
         report["disk_free_after"] = shutil.disk_usage(args.output).free
         write_json(args.output / "report.json", report)
         if tracking:
-            tracking.finish()
+            tracking.finish(
+                exit_code=0 if report["status"] in ("complete", "profile_complete") else 1
+            )
 
 
 if __name__ == "__main__":

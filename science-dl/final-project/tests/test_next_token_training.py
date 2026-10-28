@@ -272,7 +272,10 @@ def test_real_suite_journal_lm_selection_and_resume(tmp_path, suite_fixture, for
     selected = resumed.selection_gates
     resumed.handle.restore()
     resumed.handle = resumed.load_gate_snapshot(selected)
-    event = monitor.measure(phase="selected_reload", channels=("lm",))
+    event = monitor.measure(
+        phase="selected_reload", step=resumed.selection["step"], channels=("lm",)
+    )
+    assert event["lm"]["key"]["step"] == resumed.selection["step"]
     assert event["lm"]["result"]["metrics"]["token_mean_ce"] == resumed.selection["token_mean_ce"]
 
 

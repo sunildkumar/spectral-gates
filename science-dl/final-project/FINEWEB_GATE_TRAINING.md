@@ -39,7 +39,7 @@ checks it against the Trainer's observed cumulative count.
 
 `LMSelectionMonitor` extends the existing `ValidationMonitor` and reuses its
 `SuiteEvaluator` and append-only journal. Default LM and downstream intervals
-are independently 100 updates, with initial/final measurements and a separate
+are 100 and 250 updates in the approved research plan, with initial/final measurements and a separate
 selected-reload phase. The complete downstream suite remains diagnostic.
 
 Minimum LM validation CE selects the checkpoint; step zero is eligible and an
@@ -105,6 +105,23 @@ resume verification. Diagnostic learned gates are discarded; research runs
 restart from the original near-open configuration. A measured research plan
 must be reviewed before omitting `--profile-updates` to launch a longer run.
 There is no arbitrary wall-clock cutoff.
+
+The [declared research plan](experiments/fineweb-next-token/plan.json) uses
+microbatch 4 and accumulation 16. Ten-update comparisons achieve about 6,000
+valid targets/second with 14.73 GB allocated peak memory. Strict gradient/logit
+flags remain in the external comparison records; separate behavioral controls
+accept ordinary FP32 batching differences: maximum normalized gate difference
+6.04e-5, full LM CE difference 3.44e-7, and zero changed predictions over 650
+checked targets per formulation. Full initial downstream timing is 991–1,091
+seconds, motivating the declared interval of 250 rather than 100. Neither
+downstream scores nor a broader LR search informed these choices.
+
+Both formulations' one-update checkpoint-5 resume replays reproduce all target
+diagnostics exactly and preserve LM selection/stopping state and prior journal
+records. Use `verify_fineweb_resume.py` to replay that check and
+`verify_fineweb_batch.py` for the bounded batching comparison.
+`diagnose_fineweb_batch.py` retains raw strict flags and measures their actual
+gate/loss/prediction effects without optimizer updates.
 
 The initial profiles retain offline W&B files and durable local metrics. Their
 online launch was rejected before execution because automatic approval review

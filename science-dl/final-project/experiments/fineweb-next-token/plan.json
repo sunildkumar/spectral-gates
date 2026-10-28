@@ -1,0 +1,65 @@
+{
+  "dependency_head": "fad2645c3ae81bb2a4ee6eb6af64707c3e14872e",
+  "pr_base": "codex/ticket-019-multidataset-evaluation-callback",
+  "model": "Qwen/Qwen3-0.6B-Base",
+  "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+  "numerics": {"dtype": "float32", "attention": "eager", "tf32": false},
+  "targets": {"matrices": 84, "components_each": 1024, "scope": "all gate_proj/up_proj/down_proj across 28 blocks"},
+  "initialization": {
+    "independent": {"gate": 0.99, "parameters": 86016},
+    "cutoff": {"temperature": 32, "initial_cutoff": 1171.0438352043068, "bound": 1318.0876704086138, "parameters": 84}
+  },
+  "training": {
+    "objective": "all valid next-token cross-entropy; shift once",
+    "documents": 32768,
+    "chunks": 61133,
+    "targets_per_epoch": 22284357,
+    "context_length": 512,
+    "effective_batch_chunks": 64,
+    "microbatch_chunks": 4,
+    "accumulation_steps": 16,
+    "normalization": "valid targets across complete accumulation window, including partial epoch windows",
+    "optimizer": "Adam",
+    "learning_rate": 0.03,
+    "betas": [0.9, 0.999],
+    "epsilon": 1e-8,
+    "weight_decay": 0,
+    "warmup_steps": 0,
+    "gradient_clipping": 0,
+    "regularization": null,
+    "scheduler": "cosine",
+    "horizon_updates": 1000,
+    "wall_clock_cap": null,
+    "seeds": {"initialization": 11, "training": 13, "shuffle": 17},
+    "full_horizon_exposure": {"chunks": 63949, "valid_targets": 23295947, "target_epochs": 1.045394623681536}
+  },
+  "evaluation": {
+    "lm": {"documents": 2048, "chunks": 3904, "valid_targets": 1430285, "interval_updates": 100},
+    "downstream": {"primary_tasks": 8, "secondary_variants": 2, "interval_updates": 250},
+    "phases": ["initial", "cadence", "final without duplicate", "reloaded LM-selected"],
+    "batch_sizes": {"lm": 4, "downstream": 4},
+    "suite_sha256": "e395ce03030303f40bc1fa1e847866989031e520aad279ef3e557188cb42bb1e",
+    "baseline_index_sha256": "bbe9fc893dd013923a2547e4477b08b22b8a9c8f8d2c72465e502b0677ee5640",
+    "downstream_use": "diagnostics only; never LR, stopping or checkpoint selection"
+  },
+  "selection": {"metric": "LM validation token_mean_ce", "direction": "minimum", "ties": "earliest exact tie", "step_zero_eligible": true},
+  "stopping": {
+    "minimum_updates": 300,
+    "consecutive_misses": 3,
+    "relative_anchor_improvement": 0.001,
+    "anchor_reset": "replace anchor and clear misses only on at least 0.1% relative CE improvement; true minimum selects independently",
+    "extensions": "none without evidence and review"
+  },
+  "checkpoints": {"save_interval": 100, "periodic_retention": 2, "retain": ["initial", "final", "LM-selected"], "factors": "hashed references to shared immutable original files"},
+  "gpu_assignment": {"independent": 0, "cutoff": 1, "processes_per_gpu": 1},
+  "tracking": {"api": "https://api.forge.coreweave.com", "entity": "sunildkumar-nyu", "project": "qwen-spectral-gates", "mode": "online"},
+  "pilot_disposition": {
+    "research_restart": "fresh original near-open gates; discard all diagnostic optimizer state",
+    "training_updates_per_formulation": 21,
+    "training_target_exposure_per_formulation": 513135,
+    "distinct_training_chunks_per_formulation": 640,
+    "unique_chunk_target_coverage_per_formulation": 244388,
+    "additional_batch_shape_diagnostic_updates": 0,
+    "hyperparameter_search": "LR 0.03 only; one microbatch 1 versus 4 comparison, same effective batch"
+  }
+}

@@ -73,12 +73,12 @@ def summarize(run, output):
         ("training", 0, "lm"),
         ("training", 0, "downstream"),
         ("training", report["final_step"], "lm"),
-        ("selected_reload", report["final_step"], "lm"),
+        ("selected_reload", report["selection"]["step"], "lm"),
     }
     if not report["diagnostic_only"]:
         required |= {
             ("training", report["final_step"], "downstream"),
-            ("selected_reload", report["final_step"], "downstream"),
+            ("selected_reload", report["selection"]["step"], "downstream"),
         }
     actual = {(r["phase"], r["step"], r["channel"]) for r in events}
     if not required <= actual:
