@@ -26,6 +26,51 @@ Reuse correct existing components, adapting tokenization to pinned Qwen rather
 than copying Llama-specific token IDs or implementation bugs. Do not use a chat
 template for the base model unless explicitly recorded as a protocol change.
 
+## Lead agent and built-in subagent workflow
+
+One lead agent owns this ticket's integration and PR. Use Codex's built-in
+subagent tooling (`collaboration.spawn_agent`, or the corresponding `spawn_agent`
+tool exposed in that session), as with the code-review subagent workflow.
+Do not create separate user-owned chats for these implementation workstreams.
+
+1. First inspect existing interfaces and establish a thin shared contract:
+   manifest/example/group IDs, adapter inputs, generation/candidate-scoring
+   configuration, primary/secondary metric names, loss sums/token counts and
+   output schema. Implement the minimal common scaffolding and CPU fixtures
+   before delegating dependent adapters. Avoid a new general-purpose framework.
+2. Then delegate up to three focused workers, within available concurrency:
+
+   | Worker | Scope |
+   | --- | --- |
+   | Generation evaluations | CounterFact reuse, HotpotQA and WikidataQA adapters and fixtures. |
+   | Candidate evaluations | FEVER, both Bios tasks, Epistemic Reasoning and TruthfulQA scoring variants and fixtures. |
+   | FineWeb data | Acquisition, document-disjoint manifests, tokenization and plain-text batches. |
+
+3. Give fresh workers focused context (`fork_turns: none` where supported):
+   repository instructions, this ticket, the actual common contract and file
+   locations, relevant source evidence, owned paths, validation requirements and
+   explicit exclusions. Workers must not spawn further agents, open separate
+   PRs, commit shared work, or change dependencies/shared interfaces independently.
+   Route needed contract changes through the lead.
+4. Assign distinct files/output locations. Shared-directory workers must not
+   edit each other's paths or run conflicting Git/environment operations. The
+   lead owns shared scorers, integration, dependency declarations and lockfiles;
+   workers consume those interfaces and report proposed shared changes. Reuse
+   suitable existing workers rather than spawning duplicates when waiting.
+5. Use built-in messaging/wait tools to collect results and handle blockers;
+   do not simulate delegation in prose. If subagent tooling is unavailable,
+   report that limitation and request an alternative rather than creating new
+   chats or silently pretending parallel work occurred.
+6. The lead reviews each contribution, reconciles protocol decisions, runs the
+   integrated CPU checks and exact-coverage/manifest checks, and produces one
+   concise protocol report and PR. A worker saying "done" is not integration
+   evidence. Preserve unavailable-data and failed-check status explicitly.
+
+This work is CPU/data preparation while 016 runs. Do not use its GPUs, change
+its environments or touch its processes. Coordinate acquisition/storage needs
+and shared dependency setup before parallel workers begin; no full GPU baselines
+or training belong in this ticket.
+
 ## Data and scoring contracts
 
 - Pin dataset/config revisions, source splits, acquisition/preprocessing code,
