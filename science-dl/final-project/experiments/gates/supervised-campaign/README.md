@@ -51,6 +51,10 @@ from QA-answer NLL. MC1 and pointwise scoring are secondary, with one task weigh
 The canonical data root is
 `/millcreek/home/sunil/nyu-artifacts/science-dl/ticket022/campaign-v3`.
 Outputs live in `/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023`.
+The [artifact index](artifacts.json) binds frozen source commit
+`e1aac1200eace14203fdf76f0d167ef893da8582`, source/config byte hashes and the
+bounded smoke launcher. [Declared jobs](declared-jobs.jsonl) retain every exact
+run config and UUID assignment in one record per job.
 `plan.json` binds the full source commit/snapshot, data bytes/canonical identity,
 factor configuration, sixteen configs and host/GPU UUID assignments.
 The authoritative `queue.json` and `leases.json` serialize independent jobs.
@@ -109,6 +113,8 @@ loss, grouped roles/masks/counts, partial accumulation, selected reload, relocat
 resume of both formulations, external-factor tampering, fixed plans and leases.
 Existing policy/legacy tests cover score patience and old checkpoint behavior.
 GPU qualification and every actual fit's required checks remain unverified.
+[CPU validation](cpu-validation.json) records commands, source hashes and the
+final focused 14-test pass; durable raw console logs are bound by the index.
 
 Dependencies are reviewed 021 `953cf916107f450eb01e42513e3b70b2311e3d64`
 and 022 `edf90b6d30431af743d7ad49baa5bacf80ef2c8b`, preserved in integration
