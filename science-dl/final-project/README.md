@@ -120,6 +120,12 @@ task score, reusable next-token LM evaluator, immutable baseline outputs and
 verification commands. [Baseline evidence](experiments/base-evaluation/README.md)
 records the task and LM measurements for callback reuse.
 
+[Supervised task contracts](SUPERVISED_TASKS.md) define one gold-response adapter,
+grouped fitting/selection/assessment roles and the common transfer exclusions for
+all eight tasks. [Preparation evidence](experiments/supervised-tasks/README.md)
+records exact counts, literal tokenized examples and the matched baseline
+reuse/missing plan for the supervised gates and LoRA campaigns.
+
 [Training-time multidataset evaluation](MULTIDATASET_EVALUATION.md) extends the
 shared validation callback with independent LM/downstream cadence, frozen
 baseline deltas, complete-suite macro scores, durable retry/resume and existing

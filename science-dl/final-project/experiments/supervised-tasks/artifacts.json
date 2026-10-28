@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "dependency_head": "5754afdd257d33e811ae5b54bbae7b5e78083b1b",
+  "artifact_root": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket022/campaign-v3",
+  "manifest": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket022/campaign-v3/manifest.json",
+    "sha256": "5dd3276c58412f72c3fa10b77996075c0ca1838d5e020e35a9df0259fb0890f5"
+  },
+  "manifest_canonical_identity_sha256": "9bf236ddf37d583cdd9cbcbe240e136e70334f8241f835e319a68b443e33999c",
+  "preparation": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket022/campaign-v3/preparation.json",
+    "sha256": "099fdb4c08088e2dbeafe8e398e0684f5b1f2945471737f88cb9a184139c0b78"
+  },
+  "artifacts": {
+    "manifest.json": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket022/campaign-v3/manifest.json",
+      "sha256": "5dd3276c58412f72c3fa10b77996075c0ca1838d5e020e35a9df0259fb0890f5"
+    },
+    "counterfact-source.json": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket022/campaign-v3/counterfact-source.json",
+      "sha256": "3136bb75eb388c35a04944ef1c8c3cede748bd005cde6f3bb9463aa621e0dd97"
+    },
+    "counterfact-calibration.jsonl": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket022/campaign-v3/counterfact-calibration.jsonl",
+      "sha256": "6a63f11477b7bb3297b173bcd07a23efe08ce8b946fbe2c7122b1c172756969e"
+    },
+    "token-audit.json": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket022/campaign-v3/token-audit.json",
+      "sha256": "7dddad0ed3e68488d88b29cd1e48b11f3098546920f4e27905bfcd13cfc6b9ec"
+    },
+    "tokenized-examples.jsonl": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket022/campaign-v3/tokenized-examples.jsonl",
+      "sha256": "b1c4ef7980900310e704d185d21092946a26f3c64e03f4f1e6ecfcfc4ed9d6ed"
+    },
+    "baseline-plan.json": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket022/campaign-v3/baseline-plan.json",
+      "sha256": "0cd4a6b81c6a9320a3606146ff21ecaf036f63c92f9cbc0f5b27245f8cc29f70"
+    }
+  },
+  "prepared_index": {
+    "path": "/millcreek/home/sunil/.codex/worktrees/6fab/nyu/science-dl/final-project/experiments/evaluation-suite/artifacts.json",
+    "sha256": "b683816380dba70a59c8eb428a9b14d3c5599664380880f210ae6ec29288b4d1"
+  },
+  "baseline_index": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket018/baseline-index-v1.json",
+    "sha256": "bbe9fc893dd013923a2547e4477b08b22b8a9c8f8d2c72465e502b0677ee5640"
+  },
+  "implementation_sha256": {
+    "supervised_tasks.py": "396576ce0bb00e5c130e28defe5034026550888c679c5818346589d88a7647c5",
+    "gate_data.py": "e3ab73419afed7e00fd93eebd9ec11d2e2d5ed173a99240b78bcbfa1ba6d2544",
+    "suite_scoring.py": "cc22b833fc3b3939e8affca063a912989f8db6f5914c72633e5eed96bcbd8fb0",
+    "suite_candidates.py": "60fd4b2091da46034eea3369d0e68557c280d4ec3570031bb17a0cd144727842",
+    "suite_generation.py": "b90eff8cc60df4630dd1032d8b43718ab48d7275bb2037f7aed566f8aa49fbf5"
+  },
+  "verification": {
+    "pytest": "65 passed, 6 subtests passed in 51.54s",
+    "pytest_command": "pytest -q tests/test_supervised_tasks.py tests/test_gate_data.py tests/test_suite_candidates.py tests/test_suite_generation.py tests/test_suite_scoring.py",
+    "test_source_sha256": "1ff0f3c462cda2db1061e932ba2f9b210b940223e25719c732567d45ee344746",
+    "ruff": "check and format passed",
+    "saved_manifest_replay": true,
+    "all_variant_reconstruction": true,
+    "reserved_counterfact_facts_decoded": 0,
+    "real_batch_mask_audits": 24,
+    "source_matches_executed_preparation": true,
+    "v2_v3_role_and_token_counts_identical": true
+  },
+  "environment": {
+    "host": "bumbershoot2",
+    "runtime": "/millcreek/home/sunil/.codex/worktrees/4ab6/nyu/science-dl/final-project/.venv",
+    "execution": "uv run --no-sync; CUDA_VISIBLE_DEVICES empty; OMP/MKL=1",
+    "torch": "2.14.1+cpu",
+    "transformers": "5.20.2"
+  },
+  "published_metadata": {
+    "counts.jsonl": "d53047d1f9fe13690d9ed9759c439cbbef8b03b930e77792cb318e87ecdc2f14",
+    "tokenized-examples.jsonl": "b1c4ef7980900310e704d185d21092946a26f3c64e03f4f1e6ecfcfc4ed9d6ed"
+  }
+}
