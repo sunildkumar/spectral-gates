@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "phase": "CPU implementation verified; GPU research campaign incomplete",
+  "source_head": "81d17f9d7ce413411f05d1c1b7f8d4d74c8518be",
+  "dependency_head": "3042017a433eb9da84953025b2640fd5377cb1c3",
+  "observed_origin_main": "eb6cd5629df361fd7059bbeb1f90abed9f7f5cf9",
+  "source_sha256": {
+    "gate_training.py": "beee203890e2f47be8683ab86145c1309ab148c7a2c64f216977ca1fe3742e56",
+    "lora_adapters.py": "06ef921b1a762966c989ad1ad44cd0eeb6a11d97844bcd8f49eac0228c106ac9",
+    "lora_campaign.py": "10dd9c21221e340bad7a8eecb82b68c647aaf1c30d9d2428cdf963955c27a1fd",
+    "verify_lora_cpu.py": "2a9353160c91e0a2d19ce1d825e981b95c7cb3dc2e5a042d1d3d59e1ac02c806",
+    "supervised_campaign.py": "6a413f94d8438c81916f3cff1d3377ac7153b89d10f3c214ac8c73352baf578d",
+    "supervised_training.py": "5241dcc37a67b6f603ed3f17de14068c40a269a57af9665e65b40c88d10c6d2c",
+    "supervised_tasks.py": "396576ce0bb00e5c130e28defe5034026550888c679c5818346589d88a7647c5",
+    "gate_data.py": "e3ab73419afed7e00fd93eebd9ec11d2e2d5ed173a99240b78bcbfa1ba6d2544",
+    "tests/test_lora.py": "d39b4d14ad71902e4cc42b7dd40f1a134b093c4f5a1b6197abf823fee6a52a0f",
+    "tests/test_supervised_campaign.py": "8819f09453c5d318a2590a5a7fb87a3bb40c0ef39be151979c548832ec5c4e8a"
+  },
+  "environment": {
+    "path": "/millcreek/home/sunil/.codex/worktrees/91bb/nyu/science-dl/final-project/.venv",
+    "execution": "uv run --no-sync",
+    "synchronized": false,
+    "torch": "2.14.1+cu126",
+    "transformers": "5.20.2",
+    "peft_installed": false,
+    "new_dependencies": [],
+    "CUDA_VISIBLE_DEVICES": "",
+    "cpu_threads": 1
+  },
+  "tests": {
+    "command": "uv run --no-sync pytest -q tests/test_lora.py tests/test_gate_training.py tests/test_supervised_training.py tests/test_supervised_campaign.py tests/test_gate_data.py tests/test_supervised_tasks.py --junitxml=/tmp/ticket024-cpu-tests.xml",
+    "passed": 99,
+    "failed": 0,
+    "subtests_passed": 6,
+    "seconds": 39.36,
+    "log": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket024/cpu-81d17f9/cpu-tests.txt",
+      "sha256": "932a4251c745aef8c65a8f0b53cded15ed03507d7d87bd71d275303c37f41510"
+    },
+    "junit": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket024/cpu-81d17f9/cpu-tests.xml",
+      "sha256": "ccca3eb09d41e5395d182d7b62a2488faf3104a8bafb9a5f288b6c486b68a495"
+    },
+    "initial_implementation_failure": {
+      "passed": 53,
+      "failed": 3,
+      "cause": "Shared selected-checkpoint code assumed a spectral targets envelope despite the custom codec.",
+      "resolution": "Custom codecs own detached CPU snapshots; default spectral behavior is retained.",
+      "final_status": "resolved; all affected tests pass"
+    }
+  },
+  "lint": {
+    "result": "passed",
+    "files": [
+      "gate_training.py",
+      "lora_adapters.py",
+      "lora_campaign.py",
+      "verify_lora_cpu.py",
+      "tests/test_lora.py",
+      "tests/test_supervised_campaign.py"
+    ]
+  },
+  "git_diff_check": "passed",
+  "pinned_model": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket024/cpu-81d17f9/pinned-model-cpu.json",
+    "sha256": "b5bbb8143861d48139fe7c6d301a20c5b66f9c1734d2ffa7ffaa9ac6ea1aea96"
+  },
+  "tracked_pinned_model": {
+    "sha256": "411b91f9d4951bb6d5ea461df6c2951432643c985eb43abf03151cb73f0dd157",
+    "parsed_data_equal_to_persistent": true,
+    "canonical_json_sha256": "6fdc098e2bba459527f5f32ad6cca17d84acd1f2e1f6def04cda88d70f70a26a",
+    "canonical_serialization": "json.dumps(sort_keys=True, separators=(comma, colon)), UTF-8"
+  },
+  "plan": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket024/cpu-81d17f9/plan.json",
+    "sha256": "e5e10307b03f2bba37d42387e4e0bb49139afdab78b744abef87fc40f98c24eb"
+  },
+  "plan_identity_sha256": "d63b8a7fa18e3bc5ff33cd699c995cbc95d0d12eaf96433dbaa4898768a7e3b8",
+  "manifest_identity_sha256": "9bf236ddf37d583cdd9cbcbe240e136e70334f8241f835e319a68b443e33999c",
+  "gate_plan": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/plan-v2.json",
+    "sha256": "51d3bbcdc1b7d96734f031f165991ac8b9e376be5409bf1e0152552217d62f90"
+  },
+  "declared_jobs": {
+    "path": "declared-jobs.jsonl",
+    "sha256": "903e9acc8987f8f681d2363caa63cc9b5dd33951a32f9e8c6dc9316aa548c50c",
+    "count": 8
+  },
+  "gpu_jobs_launched": 0,
+  "assessment_measurements": 0,
+  "remaining_unverified": [
+    "GPU shape/throughput profiling",
+    "bounded LR pilots after root approval",
+    "actual-model selected reload and resumed-update verification",
+    "eight task fits and matched assessment comparisons",
+    "completed/reviewed Ticket023 selected results"
+  ]
+}

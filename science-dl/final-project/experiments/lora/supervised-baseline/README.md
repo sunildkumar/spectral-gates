@@ -24,6 +24,7 @@ shared-environment change. No quantization or mixed precision is introduced.
 [`lora_campaign.py`](../../../lora_campaign.py) prepares eight configurations
 from the hash-checked 023 plan and replayed 022 manifest. It deliberately leaves
 LRs and devices null and provides no training/dispatch CLI.
+[`declared-jobs.jsonl`](declared-jobs.jsonl) retains one configuration per task.
 Use `supervised_campaign.build_task` to construct a task from its fitting and
 selection roles, then `build_lora_trainer` with an explicitly resolved `RunConfig`.
 This uses `GateTrainer` and its ordinary answer-only CE, whole-window target
