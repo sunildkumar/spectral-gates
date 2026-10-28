@@ -22,8 +22,9 @@ tuning opportunity and report all pilot/selection cost for both methods.
 
 ## Parameter and compute fairness
 
-Do not equate matching placement, trainable count, updates and wall time. State
-which is controlled and disclose the rest. Compute counts from resolved shapes
+The owner accepts unequal parameter counts; an exact parameter-matched control
+is not required. Match the data, objective, placement and selection procedure,
+and report parameter and compute differences. Compute counts from resolved shapes
 before fitting. LoRA rank k adds k(m+n) parameters to an m-by-n matrix.
 
 For this model, rank-1 LoRA on all 84 MLP matrices already has **344,064**
@@ -31,9 +32,8 @@ parameters, compared with **86,016** independent logits or **84** cutoff logits.
 Verify these counts from actual modules. Fractional LoRA rank is not an exact
 budget match. Use all-MLP rank 1 as the initial placement-matched baseline and
 label its larger budget honestly. Do not present it as parameter-matched.
-A subset/rank allocation for exact budget matching would change placement;
-propose it as a separate optional control rather than silently changing coverage
-or multiplying the campaign into a rank sweep.
+Do not reduce placement just to match counts or multiply the campaign into a
+rank sweep.
 Interpret this as a rank-1 baseline, not a claim about the best attainable LoRA
 performance across ranks.
 
