@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "state": "12/16 fits independently verified; 4 remaining; all jobs have started",
+  "state": "13/16 fits independently verified; 3 remaining; all jobs have started",
   "source_head": "56076109a41c1531be4175fe395301f88a4d6619",
   "plan": {
     "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/plan-v2.json",
@@ -61,8 +61,8 @@
     "sha256": "ca39be9e9eebab8ad77f0c0fe857cd4e0aecdeae571456d9b374a52d58632033"
   },
   "partial_report": {
-    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/reports/partial-07/summary.json",
-    "sha256": "2dbd6c27cf7d4d8656add4a77e04cc738d20d1177cdfce0980d0f2fa6ad0b432"
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/reports/partial-08/summary.json",
+    "sha256": "189c5056fbcf6e7c722061f21aa480b1ecf1cde94ab63464764ef772f84d7215"
   },
   "completed_verified_jobs": [
     "counterfact-independent",
@@ -75,6 +75,7 @@
     "epistemic-independent",
     "epistemic-cutoff",
     "wikidataqa-independent",
+    "wikidataqa-cutoff",
     "truthfulqa-independent",
     "truthfulqa-cutoff"
   ],
