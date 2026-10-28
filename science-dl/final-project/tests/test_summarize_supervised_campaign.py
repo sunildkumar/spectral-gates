@@ -181,6 +181,52 @@ def test_dataset_overview_distinguishes_pending_and_negative_results():
         report.overview([row, row | {"formulation": "cutoff", "base": {"primary_score": 0.6}}])
 
 
+def test_device_transfer_binds_original_job_and_actual_hardware(tmp_path):
+    original = {"host": "old", "uuid": "GPU-old"}
+    actual = {"host": "new", "uuid": "GPU-new"}
+    job = {"id": "tail", "device": original, "run_config": {"learning_rate": 0.3}}
+    hardware = {"hardware": actual}
+    manifest = {
+        "original_plan_identity_sha256": "plan",
+        "original_plan": {"path": "original.json", "sha256": "bound"},
+        "original_jobs": {"tail": {"sha256": report.digest(job), "device": original}},
+        "workers": [{"jobs": ["tail"], "device": actual}],
+    }
+    identity = report.digest(manifest)
+    manifest["identity_sha256"] = identity
+    path = tmp_path / "manifest.json"
+    path.write_text(json.dumps(manifest))
+    sidecar = tmp_path / "operational-transfer.json"
+    sidecar.write_text(
+        json.dumps(
+            {
+                "manifest": identity,
+                "original_plan": manifest["original_plan"],
+                "original_job_sha256": report.digest(job),
+                "original_device": original,
+                "execution_device": actual,
+            }
+        )
+    )
+    item = {
+        "operational_transfer": identity,
+        "operational_manifest": report.reference(path),
+        "execution_device": actual,
+    }
+    assert (
+        report.execution_provenance(item, job, hardware, tmp_path, "plan")["execution_device"]
+        == actual
+    )
+    with pytest.raises(ValueError, match="original job"):
+        report.execution_provenance(
+            item, job | {"run_config": {"learning_rate": 1}}, hardware, tmp_path, "plan"
+        )
+    with pytest.raises(ValueError, match="Actual GPU"):
+        report.execution_provenance(item, job, {"hardware": original}, tmp_path, "plan")
+    with pytest.raises(ValueError, match="Actual GPU"):
+        report.execution_provenance({}, job, hardware, tmp_path, "plan")
+
+
 def test_selection_audit_keeps_ce_ties_separate_from_score_patience():
     job = {
         "fitting_rows": 5,

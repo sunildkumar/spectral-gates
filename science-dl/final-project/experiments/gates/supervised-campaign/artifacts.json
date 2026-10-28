@@ -72,5 +72,6 @@
     "epistemic-cutoff"
   ],
   "reporting_source": "../../../summarize_supervised_campaign.py",
-  "results_table": "results.md"
+  "results_table": "results.md",
+  "supplemental_dispatch": "supplemental-dispatch.json"
 }

@@ -1,0 +1,102 @@
+{
+  "manifest": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/operations/supplement-v1/manifest.json",
+    "sha256": "226e2faf130d159d299bd3135e1d8d48a58120d64f3ff4506357548b16cbca59"
+  },
+  "identity_sha256": "129b3ada04b3a8e429dacd3191601c2718e06bfc6c937bf7c607de17b6119d5a",
+  "original_plan_identity_sha256": "55e514c6650d12bbe3c4424e82563fae1d4626ae806f0d2e387a890a868e98c2",
+  "controller": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/operations/supplement-v1/supplemental_supervised_dispatch.py",
+    "sha256": "ce4738a01c412a94a207dea5ab02e692a222c6170644d7407da57790052aa017"
+  },
+  "controller_source_head": "eeef1eff82eed75eaa07cc2cd16dbe34d30ff30b",
+  "workers": [
+    {
+      "device": {
+        "host": "bumbershoot2",
+        "physical_index": 0,
+        "uuid": "GPU-e2e1e952-fb87-773e-ce18-ef4b1fe0acb6",
+        "model": "RTX 4090"
+      },
+      "jobs": [
+        "wikidataqa-independent"
+      ]
+    },
+    {
+      "device": {
+        "host": "bumbershoot2",
+        "physical_index": 1,
+        "uuid": "GPU-78f61f97-3526-216d-f682-95adf299afe8",
+        "model": "RTX 4090"
+      },
+      "jobs": [
+        "wikidataqa-cutoff"
+      ]
+    },
+    {
+      "device": {
+        "host": "bumbershoot1",
+        "physical_index": 4,
+        "uuid": "GPU-749650cd-55ef-f3a8-a825-05b9d14bc496",
+        "model": "RTX 3090"
+      },
+      "jobs": [
+        "truthfulqa-independent",
+        "truthfulqa-cutoff"
+      ]
+    }
+  ],
+  "original_jobs": {
+    "wikidataqa-independent": {
+      "sha256": "eec1b3308b4d068db4107d0dcf74324896a931f11c0e399d1d14572a8629c821",
+      "device": {
+        "host": "bumbershoot1",
+        "physical_index": 0,
+        "uuid": "GPU-9d7d0333-b823-a27a-69fc-70ce1a017cb4",
+        "model": "RTX 3090"
+      }
+    },
+    "wikidataqa-cutoff": {
+      "sha256": "74c7c4d9bb058efc2110204781adc5bc7ed79ea0b297e82d5bac35e1001fb4b0",
+      "device": {
+        "host": "bumbershoot1",
+        "physical_index": 1,
+        "uuid": "GPU-d6f4515f-7164-b3ca-620a-ac9b718e9219",
+        "model": "RTX 3090"
+      }
+    },
+    "truthfulqa-independent": {
+      "sha256": "4728baae1168b345a27a9815df305d7859fdf8bc03cde5292a46107e76bac471",
+      "device": {
+        "host": "bumbershoot1",
+        "physical_index": 2,
+        "uuid": "GPU-f5853a3d-11f2-4eb8-a689-e62bc471e8dc",
+        "model": "RTX 3090"
+      }
+    },
+    "truthfulqa-cutoff": {
+      "sha256": "f1249bc655d8b1e52be48401f7c4f8acc89c5d2ec63f0c24ae82f1dbf0df53cf",
+      "device": {
+        "host": "bumbershoot1",
+        "physical_index": 3,
+        "uuid": "GPU-f7e4ab6a-cbae-86d5-300c-d0acd872e784",
+        "model": "RTX 3090"
+      }
+    }
+  },
+  "preparation": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/operations/supplement-v1/preparation.json",
+    "sha256": "861f926a082523a7e4b29046cf1f9823de6295c814f079fe8324c76e130a2fb1"
+  },
+  "bumbershoot2_launch": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/operations/supplement-v1/bumbershoot2-launch.json",
+    "sha256": "dfcd7665682492e9e5930f36b529ad7687ba5f5d4da43c9fe4702f57a22b596b"
+  },
+  "bumbershoot1_launch": "prepared; exact launcher/hash sent to orchestrator for Mac launch",
+  "validation": {
+    "controller_tests": 4,
+    "reporter_tests": 9,
+    "status": "13 passed; Ruff passed"
+  },
+  "old_worker_behavior": "Original fixed workers finish current fits and their Bios successors, then refuse the reserved tail job due to existing output or nonqueued status. This expected worker exit cannot mutate scientific job status or launch a duplicate."
+}

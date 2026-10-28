@@ -282,6 +282,45 @@ def audit_selection(records, job, report):
     }
 
 
+def execution_provenance(item, job, report, root, plan_identity):
+    """Verify any operational device override against its reserved tail-job mapping."""
+    device = job["device"]
+    provenance = None
+    if "operational_transfer" in item:
+        ref = item["operational_manifest"]
+        manifest = read(checked(ref))
+        identity = manifest["identity_sha256"]
+        if digest({k: v for k, v in manifest.items() if k != "identity_sha256"}) != identity:
+            raise ValueError("Operational transfer identity mismatch")
+        matches = [w for w in manifest["workers"] if job["id"] in w["jobs"]]
+        if (
+            identity != item["operational_transfer"]
+            or manifest["original_plan_identity_sha256"] != plan_identity
+            or manifest["original_jobs"][job["id"]]
+            != {"sha256": digest(job), "device": job["device"]}
+            or len(matches) != 1
+            or matches[0]["device"] != item["execution_device"]
+        ):
+            raise ValueError("Operational transfer changed the original job or device mapping")
+        device = matches[0]["device"]
+        sidecar = reference(root / "operational-transfer.json")
+        if read(checked(sidecar)) != {
+            "manifest": identity,
+            "original_plan": manifest["original_plan"],
+            "original_job_sha256": digest(job),
+            "original_device": job["device"],
+            "execution_device": device,
+        }:
+            raise ValueError("Actual transfer sidecar disagrees with reserved mapping")
+        provenance = {"manifest": ref, "sidecar": sidecar, "execution_device": device}
+    if (
+        report["hardware"]["uuid"] != device["uuid"]
+        or report["hardware"]["host"].split(".")[0].lower() != device["host"]
+    ):
+        raise ValueError("Actual GPU does not match the execution allocation")
+    return provenance
+
+
 def collect(plan_path, baseline_index, *, repetitions=2000):
     """Audit only completed runs; retain failures and leave incomplete macros unset."""
     plan = read(plan_path)
@@ -311,6 +350,7 @@ def collect(plan_path, baseline_index, *, repetitions=2000):
             continue
         report_ref = reference(root / "report.json")
         report, entry = read(root / "report.json"), read(root / "registry.json")
+        execution = execution_provenance(queue["jobs"][job["id"]], job, report, root, identity)
         if (
             report["status"] != "completed"
             or report["mode"] != "fit"
@@ -372,6 +412,7 @@ def collect(plan_path, baseline_index, *, repetitions=2000):
             },
             "driver_elapsed_seconds": report["elapsed_seconds"],
             "hardware": report["hardware"],
+            "operational_transfer": execution,
             "raw_final_phase_peak_allocated_bytes": report["peak_allocated_bytes"],
             "raw_final_phase_peak_reserved_bytes": report["peak_reserved_bytes"],
             "training_peak_allocated_bytes": max(
