@@ -1,0 +1,224 @@
+"""Check matched-score arithmetic and coverage without a model or GPU."""
+
+import copy
+import json
+import sys
+from types import SimpleNamespace
+
+import pytest
+
+import summarize_supervised_campaign as report
+
+
+def test_wandb_summary_requires_matching_run_and_sends_only_explicit_scalars(tmp_path, monkeypatch):
+    raw = tmp_path / "report.json"
+    raw.write_text(json.dumps({"tracking": {"id": "run-123"}}))
+    item = {
+        "id": "fever-cutoff",
+        "report": report.reference(raw),
+        **{
+            stage: {"primary_score": score, "groups": 10, "rows": 10}
+            for stage, score in (("base", 0.5), ("initial", 0.5), ("selected", 0.7))
+        },
+        "selected_minus_base": 0.2,
+        "selected_minus_initial": 0.2,
+        "supervised_assessment_ce": {"selected": 0.6},
+        "selection_audit": {"passed": True},
+        "selection": {"step": 4},
+        "steps": 8,
+        "ceiling": 12,
+        "exposure": {"committed_examples": 100, "answer_tokens": 200},
+        "driver_elapsed_seconds": 10,
+    }
+    run = SimpleNamespace(config={"plan": "bound-plan", "job": {"id": item["id"]}}, summary={})
+    paths = []
+
+    def get_run(path):
+        paths.append(path)
+        return run
+
+    monkeypatch.setitem(
+        sys.modules, "wandb", SimpleNamespace(Api=lambda: SimpleNamespace(run=get_run))
+    )
+    monkeypatch.setenv("WANDB_BASE_URL", "https://api.forge.coreweave.com")
+    summary = {"plan_identity_sha256": "bound-plan", "completed": [item]}
+    updates = report.publish_wandb_summaries(summary)
+    assert paths == ["sunildkumar-nyu/qwen-spectral-gates/run-123"]
+    assert updates[0]["values"] == run.summary
+    assert run.summary["assessment/selected_primary"] == 0.7
+    assert all(type(value) in (str, int, float, bool) for value in run.summary.values())
+    run.summary.clear()
+    run.config["job"]["id"] = "another-job"
+    with pytest.raises(ValueError, match="does not match"):
+        report.publish_wandb_summaries(summary)
+    assert run.summary == {}
+    monkeypatch.setenv("WANDB_BASE_URL", "https://another-backend")
+    with pytest.raises(ValueError, match="approved"):
+        report.publish_wandb_summaries(summary)
+
+
+def rows():
+    return [
+        {
+            "example_id": "a",
+            "group_id": "shared",
+            "primary_score": 0.0,
+            "answer_nll": 1.0,
+            "answer_tokens": 1,
+        },
+        {
+            "example_id": "b",
+            "group_id": "shared",
+            "primary_score": 1.0,
+            "answer_nll": 8.0,
+            "answer_tokens": 2,
+        },
+        {
+            "example_id": "c",
+            "group_id": "other",
+            "primary_score": 0.5,
+            "answer_nll": 3.0,
+            "answer_tokens": 3,
+        },
+    ]
+
+
+def test_actual_token_denominator_and_unique_group_counts():
+    result = report.metrics(rows())
+    assert result["primary_score"] == 0.5
+    assert result["scorer_ce"] == 2
+    assert result["groups"] == 2 and result["rows"] == 3
+    assert report.metrics(rows()[:2])["scorer_ce"] == 3
+    with pytest.raises(ValueError, match="duplicate"):
+        report.metrics(rows() + rows()[:1])
+
+
+def test_assessment_binds_role_order_digest_and_recorded_metrics(tmp_path):
+    records = rows()
+    identity = {
+        "role": "assessment",
+        "common_transfer_assessment": False,
+        "evaluation_ids_sha256": report.digest([row["example_id"] for row in records]),
+    }
+    result = {"identity": identity, "rows": records, "metrics": report.metrics(records)}
+    path = tmp_path / "assessment.json"
+    path.write_text(json.dumps(result))
+    # Evaluation indices have extra identity/metric fields beyond path and SHA.
+    ref = report.reference(path) | {"identity": identity, "metrics": result["metrics"]}
+    assert report.assessment(ref, identity)[1]["primary_score"] == 0.5
+    with pytest.raises(ValueError, match="membership"):
+        report.assessment(ref, identity | {"role": "selection_validation"})
+    result["rows"].reverse()
+    path.write_text(json.dumps(result))
+    with pytest.raises(ValueError, match="coverage"):
+        report.assessment(report.reference(path), identity)
+    result["rows"].reverse()
+    result["metrics"]["primary_score"] = 0.6
+    path.write_text(json.dumps(result))
+    with pytest.raises(ValueError, match="metric"):
+        report.assessment(report.reference(path), identity)
+
+
+def test_paired_group_bootstrap_retains_duplicate_row_weights_and_negative_deltas():
+    base = rows()
+    initial = copy.deepcopy(base)
+    selected = copy.deepcopy(base)
+    selected[0]["primary_score"] = 0.5
+    selected[1]["primary_score"] = 1.0
+    selected[2]["primary_score"] = 0.0
+    groups = report.paired_groups(base, initial, selected)
+    assert [r["rows"] for r in groups] == [2, 1]
+    interval = report.bootstrap(groups, repetitions=200)
+    assert interval["selected_minus_base_95"] == pytest.approx([-0.5, 0.25])
+    assert interval == report.bootstrap(groups, repetitions=200)
+    selected[1]["group_id"] = "wrong"
+    with pytest.raises(ValueError, match="paired"):
+        report.paired_groups(base, initial, selected)
+
+
+def test_macro_requires_exact_eight_primary_tasks_per_family():
+    comparisons = []
+    for family in report.FAMILIES:
+        for task in report.TASKS:
+            comparisons.append(
+                {
+                    "task": task,
+                    "formulation": family,
+                    "base": {"primary_score": 0.5},
+                    "initial": {"primary_score": 0.45},
+                    "selected": {"primary_score": 0.4},
+                    "selected_minus_base": -0.1,
+                    "selected_minus_initial": -0.05,
+                }
+            )
+    complete = report.macro(comparisons)
+    assert complete["independent"]["selected"] == 0.4
+    assert complete["cutoff"]["selected_minus_base"] == -0.1
+    incomplete = report.macro(comparisons[:-1])
+    assert incomplete["cutoff"]["status"] == "incomplete"
+    assert incomplete["cutoff"]["score"] is None
+    extra = comparisons + [comparisons[0] | {"task": "truthfulqa_mc1"}]
+    assert report.macro(extra)["independent"]["status"] == "incomplete"
+    with pytest.raises(ValueError, match="Duplicate"):
+        report.macro(comparisons + [comparisons[0]])
+
+
+def test_selection_audit_keeps_ce_ties_separate_from_score_patience():
+    job = {
+        "fitting_rows": 5,
+        "resolved": {"updates_per_epoch": 2},
+        "run_config": {"microbatch_size": 1, "accumulation_steps": 3, "validation_steps": 1},
+        "policy": {"grace_epochs": 0.5, "patience_epochs": 0.75, "score_min_delta": 0.001},
+    }
+    observations = [
+        {"validation/step": step, "validation/primary_score": score, "validation/selection_ce": ce}
+        for step, score, ce in ((0, 0.5, 3), (1, 0.502, 2), (2, 0.502, 1), (3, 0.502, 0.5))
+    ]
+    actual = {
+        "steps": 3,
+        "selection": {"step": 3, "primary_score": 0.502, "selection_ce": 0.5},
+        "patience": {
+            "anchor_score": 0.502,
+            "anchor_examples": 3,
+            "last_step": 3,
+            "stop_reason": "validation_score_plateau",
+        },
+        "stop_reason": "validation_score_plateau",
+    }
+    assert report.audit_selection(observations, job, actual)["passed"]
+    bad = copy.deepcopy(actual)
+    bad["patience"]["anchor_examples"] = 8
+    with pytest.raises(ValueError, match="replay"):
+        report.audit_selection(observations, job, bad)
+    with pytest.raises(ValueError, match="measurements"):
+        report.audit_selection(observations[:-1], job, actual)
+
+
+def test_selection_patience_uses_actual_short_epoch_exposure():
+    job = {
+        "fitting_rows": 9160,
+        "resolved": {"updates_per_epoch": 72},
+        "run_config": {"microbatch_size": 8, "accumulation_steps": 16, "validation_steps": 18},
+        "policy": {"grace_epochs": 0.5, "patience_epochs": 0.75, "score_min_delta": 0.001},
+    }
+    observations = [
+        {
+            "validation/step": step,
+            "validation/primary_score": 0.5 if step < 54 else 0.7,
+            "validation/selection_ce": 2 - step / 100,
+        }
+        for step in range(0, 127, 18)
+    ]
+    actual = {
+        "steps": 126,
+        "selection": {"step": 126, "primary_score": 0.7, "selection_ce": 0.74},
+        "patience": {
+            "anchor_score": 0.7,
+            "anchor_examples": 54 * 128,
+            "last_step": 126,
+            "stop_reason": "validation_score_plateau",
+        },
+        "stop_reason": "validation_score_plateau",
+    }
+    # Step 108 has only 6,856 examples since the anchor, 14 short of patience.
+    assert report.audit_selection(observations, job, actual)["passed"]

@@ -1,5 +1,5 @@
 {
-  "status": "exact scientific plan approved; B2 worker launched; B1 v3 prepared after pre-fit PATH failure",
+  "status": "campaign active; three completed fits independently audited; thirteen remaining",
   "plan_identity_sha256": "55e514c6650d12bbe3c4424e82563fae1d4626ae806f0d2e387a890a868e98c2",
   "source_head": "56076109a41c1531be4175fe395301f88a4d6619",
   "approval": "orchestrator exact-plan approval in this chat",
@@ -113,5 +113,9 @@
     ],
     "training_scoring_policy_and_checkpoint_code_unchanged": true,
     "comparison": "file SHA256; ast.dump(include_attributes=False) for all top-level functions/classes"
+  },
+  "b1_successful_launch": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/orchestrator-campaign-launch-v3.json",
+    "sha256": "ca39be9e9eebab8ad77f0c0fe857cd4e0aecdeae571456d9b374a52d58632033"
   }
 }

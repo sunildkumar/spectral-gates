@@ -27,7 +27,7 @@ Keep the initial scope small; add later experiments after reviewing the first re
 | [020: FineWeb next-token training](020-fineweb-next-token-gate-training.md) | Planned; after 016–019 | Train gates on generic text and measure downstream transfer. |
 | [021: Supervised training audit](021-supervised-training-audit.md) | Implemented; verification complete, awaiting review | Measured throughput, shared task-validation selection/stopping, and bounded verified CounterFact pilots. |
 | [022: Supervised task contracts](022-supervised-task-data-contracts.md) | CPU complete; awaiting review | Shared gold-response adapters and frozen roles, aligned Bios groups, TruthfulQA pointwise CE/MC2 scoring, common transfer exclusions and matched baseline reuse plan. |
-| [023: Eight-task gate training](023-supervised-eight-task-gates.md) | In progress; CPU + 3090 smoke verified, fits unverified | Shared campaign runner and declared sixteen fits; DO NOT MERGE until actual scientific checks pass. |
+| [023: Eight-task gate training](023-supervised-eight-task-gates.md) | In progress; 3/16 fits verified, 13 remaining | Shared campaign runner and independent matched-assessment audit; DO NOT MERGE until actual scientific checks pass. |
 | [024: LoRA baseline](024-supervised-lora-baseline.md) | Planned; after 023 | Compare with placement-matched LoRA using the same data/objective/selection access and explicit parameter budgets. |
 | [025: Cross-task transfer](025-cross-task-transfer.md) | Planned; after 024 | Evaluate frozen task-trained models across all destinations, measuring transfer, regressions and intervention similarity. |
 

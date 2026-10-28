@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "state": "exact scientific plan approved; B2 worker launched; B1 v3 prepared after pre-fit PATH failure",
+  "state": "campaign active; three completed fits independently audited; thirteen remaining",
   "source_head": "56076109a41c1531be4175fe395301f88a4d6619",
   "plan": {
     "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/plan-v2.json",
@@ -50,10 +50,24 @@
   "cpu_validation": "cpu-validation.json",
   "runtime_overlay": "runtime-overlay.json",
   "manifest_identity_sha256": "9bf236ddf37d583cdd9cbcbe240e136e70334f8241f835e319a68b443e33999c",
-  "gpu_fits_launched": 1,
+  "gpu_fits_launched": 8,
   "scientific_status": "incomplete; actual fits and scientific verification in progress",
   "frozen_source_and_overlay_imports_verified": true,
   "dispatcher_shell_syntax_verified": true,
   "credential_variable_presence_verified_without_values": true,
-  "scientific_plan_approved": true
+  "scientific_plan_approved": true,
+  "b1_successful_launch": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/orchestrator-campaign-launch-v3.json",
+    "sha256": "ca39be9e9eebab8ad77f0c0fe857cd4e0aecdeae571456d9b374a52d58632033"
+  },
+  "partial_report": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/reports/partial-01/summary.json",
+    "sha256": "c93a88eda7ee5b125714d0d43bfe04a07db69bf6034b0402df5b3cb75aa23826"
+  },
+  "completed_verified_jobs": [
+    "fever-independent",
+    "fever-cutoff",
+    "epistemic-cutoff"
+  ],
+  "reporting_source": "../../../summarize_supervised_campaign.py"
 }

@@ -1,9 +1,9 @@
 # Eight-task supervised spectral gates
 
-**DO NOT MERGE — required verification failed.** All sixteen scientific
-fits/reload/resume checks remain unverified. This is a campaign
-implementation and declared plan, not a result. Valid null/negative task outcomes
-will count as completed experiments; missing machinery evidence will not.
+**DO NOT MERGE — campaign verification is incomplete.** Three of sixteen fits
+have completed and passed the required checks and independent reporting audit.
+The remaining thirteen fits are running or queued. Valid null/negative task
+outcomes count as completed experiments; missing machinery evidence does not.
 
 The shared [campaign driver](../../../supervised_campaign.py) connects
 [022's gold-response data](../../../SUPERVISED_TASKS.md) to
@@ -81,7 +81,8 @@ the qualified smoke source.
 The [dispatch record](dispatch.json) binds approved plan-v2 digest
 `55e514c6650d12bbe3c4424e82563fae1d4626ae806f0d2e387a890a868e98c2`,
 the five fixed Bumbershoot1 host/UUID workers, Bumbershoot2 GPU 1, launcher hashes
-and unique worker/job logs. Bumbershoot2's worker has launched.
+and unique worker/job logs. Both hosts launched successfully; Bumbershoot2 has
+finished its two assigned fits. Bumbershoot1's serial workers remain active.
 The old plan and queued manifest are preserved separately. Both launchers use
 the same qualified overlay, load existing ignored credentials without printing
 them and keep controller CUDA visibility empty; each job exposes only its
@@ -177,9 +178,37 @@ exercise the actual TruthfulQA evaluator/Trainer boundary, pointwise versus QA
 loss, grouped roles/masks/counts, partial accumulation, selected reload, relocated
 resume of both formulations, external-factor tampering, fixed plans and leases.
 Existing policy/legacy tests cover score patience and old checkpoint behavior.
-The 3090 qualification passes; every actual fit's required checks remain unverified.
+The 3090 qualification passes. Both FEVER fits and Epistemic cutoff have passed
+all actual-fit checks; remaining actual-fit checks are pending.
 [CPU validation](cpu-validation.json) records commands, source hashes and the
 final focused 14-test pass; durable raw console logs are bound by the index.
+
+The standalone [results auditor](../../../summarize_supervised_campaign.py)
+recomputes assessment scores and token-weighted CE from hash-bound per-example
+outputs, verifies exact membership, replays checkpoint selection and
+exposure-based patience, and checks each selected checkpoint registry.
+Its seven CPU tests pass, including duplicate-group weighting, missing
+measurements, short epoch boundaries and W&B run/config binding.
+It uses paired group bootstrap intervals and withholds each equal-task macro
+until all eight primary tasks in that formulation are complete. TruthfulQA
+contributes MC2 once, with separate pointwise CE and MC1 secondary results.
+
+[Partial results](partial-results.json) bind the first three audited fits and
+the durable partial report. FEVER independent/cutoff score 79.99%/69.04%
+against 52.29% base; Epistemic cutoff scores 60.33% against 52.67% base.
+These single-seed task results are not a completed suite comparison.
+Run the auditor with a new output directory to preserve each report:
+
+```sh
+uv run --no-sync python summarize_supervised_campaign.py \
+  --plan /millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/plan-v2.json \
+  --task-artifact-index experiments/supervised-tasks/artifacts.json \
+  --output <new-report-directory>
+```
+
+Training scalars/configs are tracked on the approved W&B backend.
+Publishing additional assessment summaries is optional and awaits explicit
+owner approval; local assessment reports are already complete for these fits.
 
 Dependencies are reviewed 021 `953cf916107f450eb01e42513e3b70b2311e3d64`
 and 022 `edf90b6d30431af743d7ad49baa5bacf80ef2c8b`, preserved in integration
