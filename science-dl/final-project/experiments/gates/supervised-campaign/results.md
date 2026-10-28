@@ -12,7 +12,7 @@ Scores are percentages; parentheses show selected-minus-base percentage points. 
 | Bios Gender | 76.26 | 99.68 (+23.42) | Pending |
 | Bios Profession | Pending | Pending | Pending |
 | Epistemic | 52.67 | 99.33 (+46.67) | 60.33 (+7.67) |
-| WikidataQA | 31.70 | 82.18 (+50.48) | Pending |
+| WikidataQA | 31.70 | 82.18 (+50.48) | 55.61 (+23.91) |
 | TruthfulQA | 45.62 | 45.37 (-0.26) | 45.64 (+0.02) |
 
 Scores are percentages; deltas are percentage points. Each row uses identical base/initial/selected membership.
@@ -29,6 +29,7 @@ Scores are percentages; deltas are percentage points. Each row uses identical ba
 | epistemic | independent | 52.67 | 56.00 | 99.33 | +46.67 | +43.33 | 0.0045 | 33/42/44 | 5352 | 10.2 |
 | epistemic | cutoff | 52.67 | 55.00 | 60.33 | +7.67 | +5.33 | 0.3609 | 9/18/44 | 2296 | 6.3 |
 | wikidataqa | independent | 31.70 | 32.70 | 82.18 | +50.48 | +49.49 | 0.7991 | 130/208/412 | 26592 | 73.8 |
+| wikidataqa | cutoff | 31.70 | 31.63 | 55.61 | +23.91 | +23.98 | 2.7479 | 52/130/412 | 16624 | 77.8 |
 | truthfulqa | independent | 45.62 | 45.37 | 45.37 | -0.26 | +0.00 | 1.4690 | 0/27/132 | 3456 | 10.6 |
 | truthfulqa | cutoff | 45.62 | 45.64 | 45.64 | +0.02 | +0.00 | 1.5001 | 0/27/132 | 3456 | 11.7 |
 
@@ -36,6 +37,6 @@ TruthfulQA contributes MC2 once to the macro; its CE is pointwise true/false CE.
 Paired group intervals describe adaptation-disjoint assessment sampling, not seed/pretraining uncertainty.
 CounterFact and TruthfulQA assessment groups were historically monitored. One seed per task/formulation.
 Driver time includes setup, diagnostics, controls, assessment and recovery; it excludes process import/launch.
-Cumulative measured GPU driver time from finished reports: 9.30 hours (9.25 completed-fit hours, 2.77 qualification minutes, 0.00 failed-fit minutes). Ongoing fits, CPU preparation/tests and pre-fit PATH failures are excluded.
+Cumulative measured GPU driver time from finished reports: 10.59 hours (10.55 completed-fit hours, 2.77 qualification minutes, 0.00 failed-fit minutes). Ongoing fits, CPU preparation/tests and pre-fit PATH failures are excluded.
 truthfulqa-independent retained step 0, the untrained near-open initialization; no later checkpoint improved the declared selection rule.
 truthfulqa-cutoff retained step 0, the untrained near-open initialization; no later checkpoint improved the declared selection rule.
