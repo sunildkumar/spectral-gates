@@ -1,8 +1,8 @@
 # Rank-one supervised LoRA preparation
 
-**CPU implementation verified; research campaign incomplete. Keep the PR draft.**
-GPU profiling, LR pilots, real-task recovery checks, fitting and assessment remain
-unverified. Bounded GPU qualification uses the shared supervised campaign runner.
+**CPU implementation and bounded GPU qualification verified; research campaign
+incomplete. Keep the PR draft.** LR pilots, full fits and matched assessment remain
+unverified. GPU qualification uses the shared supervised campaign runner.
 
 The comparison fits rank-one additive adapters on all 84 MLP projections of
 Qwen3-0.6B-Base revision `da87bfb608c14b7cf20ba1ce41287e8de496c0cd`.
@@ -111,6 +111,26 @@ Full fits retain the full fitting diagnostic role and shared assessment protocol
 Execution plans bind committed source snapshots, runtime versions, PEFT source
 hashes and explicit host/GPU UUIDs. Launchers reuse the shared worker and device
 leases. The temporary PEFT overlay leaves the general runtime untouched.
+
+On October 28, 2026, frozen source
+`c3b8bd35f0e6812ae38dcaaf06d804f33fca9467` passed both three-update
+qualification jobs on B2 RTX 4090s. Both had zero initial-logit error, all 15
+required checks passing, and zero adapter/optimizer error after resumed updates.
+Assessments were not accessed.
+
+| Task | Declared / doubled microbatch | Longest row tokens | Peak GiB, declared / doubled | Update seconds |
+| --- | --- | --- | --- | --- |
+| CounterFact | 8 / 16 | 171 | 8.51 / 14.73 | 2.30, 2.05, 2.14 |
+| Bios gender | 4 / 8 | 297 | 8.02 / 13.65 | 4.05, 3.99, 3.88 |
+
+Raw reports and frozen configuration live beneath
+`/millcreek/home/sunil/nyu-artifacts/science-dl/ticket024/execution-v1/qualification/`:
+`runs/counterfact-lora-r1-qualify/report.json`,
+`runs/bios_gender-lora-r1-qualify/report.json`, and `plan.json`.
+The separate `execution-v1/pilots/plan.json` and `launch-handoff.json` bind the
+proposed 24-candidate queue and four host launchers. That queue has not started.
+Two bounded task checks establish execution/recovery fidelity, not all-task
+capacity or comparable held-out accuracy.
 
 ## Pilot and fitting sequence
 
