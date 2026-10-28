@@ -2,7 +2,8 @@
 
 Configure one or several MLP targets and reuse the shared Trainer, answer-only collator,
 ordered full-loss batches and greedy scorer. Select checkpoints by full-fitting
-loss before any validation scoring. Original factor checkpoints and a matching
+loss; optional validation monitoring never controls selection or stopping.
+Original factor checkpoints and a matching
 fidelity decision bind every run to its frozen basis; large artifacts live in
 the caller's output directory. Historical layer-specific drivers remain intact
 to preserve their executed-source identities.

@@ -1,8 +1,9 @@
 """Track configurable spectral-gate fits without uploading model or data files.
 
 The shared Trainer sends scalar diagnostics through this optional metric sink.
-Fitting curves use optimizer updates as their axis; held-out metrics are logged
-only after fitting-based selection. Configuration and summary fields are supplied
+Fitting and optional validation-monitor curves use optimizer updates as their
+axes; selected-state metrics are logged after fitting-based selection.
+Configuration and summary fields are supplied
 explicitly, so environment variables and authentication material are never
 copied into run metadata. Local scientific evidence remains authoritative.
 """

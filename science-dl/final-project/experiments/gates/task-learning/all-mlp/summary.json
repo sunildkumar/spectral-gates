@@ -1,0 +1,94 @@
+{
+  "independent": {
+    "states": {
+      "initial": {
+        "step": 0,
+        "fitting_CE": 6.390701978793569,
+        "fitting_accuracy": 0.20203460733979844,
+        "fitting_correct": 2125,
+        "validation_CE": 6.613921845642229,
+        "validation_accuracy": 0.18244013683010263,
+        "validation_correct": 480
+      },
+      "selected": {
+        "step": 1500,
+        "fitting_CE": 0.1566522686228268,
+        "fitting_accuracy": 0.9831717056474615,
+        "fitting_correct": 10341,
+        "validation_CE": 3.794475749271143,
+        "validation_accuracy": 0.48194602812618775,
+        "validation_correct": 1268
+      },
+      "final": {
+        "step": 1500,
+        "fitting_CE": 0.1566522686228268,
+        "fitting_accuracy": 0.9831717056474615,
+        "fitting_correct": 10341,
+        "validation_CE": 3.794475749271143,
+        "validation_accuracy": 0.48194602812618775,
+        "validation_correct": 1268
+      }
+    },
+    "stop_reason": "update_budget",
+    "final_relative_gain_over_200_updates": 0.05333187861040812,
+    "maximum_observed_validation": {
+      "step": 100,
+      "accuracy": 0.5150133029266438,
+      "correct": 1355,
+      "used_for_selection": false
+    },
+    "minimum_observed_validation_CE": {
+      "step": 100,
+      "CE": 2.446400952875168,
+      "used_for_selection": false
+    },
+    "study_stop_reason": "owner_requested_stop",
+    "fitting_plateau_reached": false
+  },
+  "cutoff": {
+    "states": {
+      "initial": {
+        "step": 0,
+        "fitting_CE": 6.3609351874818305,
+        "fitting_accuracy": 0.20155923179311655,
+        "fitting_correct": 2120,
+        "validation_CE": 6.58539160265813,
+        "validation_accuracy": 0.18053971873812238,
+        "validation_correct": 475
+      },
+      "selected": {
+        "step": 1000,
+        "fitting_CE": 4.720863482592763,
+        "fitting_accuracy": 0.28170754896368133,
+        "fitting_correct": 2963,
+        "validation_CE": 4.831709572318659,
+        "validation_accuracy": 0.25921702774610417,
+        "validation_correct": 682
+      },
+      "final": {
+        "step": 1000,
+        "fitting_CE": 4.720863482592763,
+        "fitting_accuracy": 0.28170754896368133,
+        "fitting_correct": 2963,
+        "validation_CE": 4.831709572318659,
+        "validation_accuracy": 0.25921702774610417,
+        "validation_correct": 682
+      }
+    },
+    "stop_reason": "fitting_loss_plateau",
+    "final_relative_gain_over_200_updates": 0.0006237363481807683,
+    "maximum_observed_validation": {
+      "step": 400,
+      "accuracy": 0.2671987837324211,
+      "correct": 703,
+      "used_for_selection": false
+    },
+    "minimum_observed_validation_CE": {
+      "step": 1000,
+      "CE": 4.831709572318659,
+      "used_for_selection": false
+    },
+    "study_stop_reason": "fitting_loss_plateau",
+    "fitting_plateau_reached": true
+  }
+}

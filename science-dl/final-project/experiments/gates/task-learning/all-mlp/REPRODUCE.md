@@ -129,5 +129,13 @@ finalizer, `--dataset`. Inspect the resulting evidence; do not bypass a failed
 check or treat a historical acceptance decision as applicable to a different
 basis, runtime or dataset.
 
+The reported independent study ends at 1,500 updates by owner request. Its
+attempted 2,000-update extension failed before training because Transformers
+changed the in-process cuBLAS environment. The current helper restarts each
+later horizon in a fresh process using its original launch environment; the
+historical helper and failure remain in the executed-source archives.
+Running the corrected helper to convergence would be a new execution and would
+not reproduce the owner's stopping decision. See [closure.json](closure.json).
+
 The complete [protocol](PROTOCOL.md) defines stopping, initialization and scope.
 Neither preparation, fitting nor verification scores the reserved final test.

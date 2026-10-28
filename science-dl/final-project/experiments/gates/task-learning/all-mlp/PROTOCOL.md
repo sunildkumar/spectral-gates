@@ -68,6 +68,23 @@ For future studies, choose a longer fixed horizon before launch and allow the
 existing full-fitting-loss callback to stop the run, avoiding adaptive changes
 to the cosine period.
 
+### Recorded end of this study
+
+On October 28, 2026, the owner requested that independent fitting stop and the
+ticket be reported. Its last completed segment reaches 1,500 updates; the
+fitting criterion has not converged. An attempted extension to 2,000 had
+already failed a startup environment check before any additional updates.
+The exact completed report, attempted configuration, decision and console are
+preserved separately in [closure evidence](closure.json). Cutoff fitting ends
+at 1,000 updates under the declared fitting-loss plateau rule.
+
+The original continuation process reused Python after Transformers changed
+`CUBLAS_WORKSPACE_CONFIG` to `:16:8`; the next driver invocation required the
+launch value `:4096:8` and rejected the mutation. The corrected helper starts
+each subsequent horizon in a fresh process with its original launch environment.
+This correction was not used for the reported fits. Historical executed-source
+snapshots and hashes remain distinct from current code.
+
 Monitor all 2,631 validation prompts at step 0, every 100 updates, final without
 duplicate evaluation, and after fitting-selected checkpoint reload. Log
 token-weighted answer CE, greedy accuracy, correct count, coverage and duration.

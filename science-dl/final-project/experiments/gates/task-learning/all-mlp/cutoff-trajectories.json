@@ -1,0 +1,26 @@
+{
+  "path": "cutoff-trajectories.json",
+  "records": 924,
+  "parsed_sha256": "23adae81f9e73c6e0021f6e67975be897199d3c303a7303377a47961f73325f3",
+  "jsonl_stream_sha256": "61c4fdb3b8bc5f8588dad9a5685393f0e6018331f13c4857d3c46b4551328627",
+  "order": "Concatenate shards in listed order; original time/target/component order is unchanged",
+  "digest_method": "Parsed SHA256 uses sorted-key compact JSON allow_nan=False; stream SHA256 concatenates exact JSONL shard bytes",
+  "shards": [
+    {
+      "path": "cutoff-trajectories/part-000.jsonl",
+      "sha256": "4861d2c3cdf4cc8bd4dfb030112ab5a5fceda02e088a339e1694c57111a366a9",
+      "bytes": 5312185,
+      "parsed_sha256": "956ad5b80fe7f52135cb9016aaf24719324f5a3491615092ba4e57d816de5632",
+      "records": 500,
+      "digest_method": "SHA256 sorted-key compact JSON, allow_nan=False"
+    },
+    {
+      "path": "cutoff-trajectories/part-001.jsonl",
+      "sha256": "32cf96ab62f6b1dcbac91873add4d4442a063ceddc6da1aa803e4e423d08e021",
+      "bytes": 4596821,
+      "parsed_sha256": "c57ed786741c9f3ffdef57085634c81b376bcb16e5cb19ab67696f3d619a8fed",
+      "records": 424,
+      "digest_method": "SHA256 sorted-key compact JSON, allow_nan=False"
+    }
+  ]
+}

@@ -12,8 +12,8 @@ continuation of the exhausted original cosine.
 
 import argparse
 import copy
-import gc
 import json
+import os
 import shutil
 import sys
 from pathlib import Path
@@ -22,7 +22,6 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
 import full_fitting as fitting
-import torch
 from prepare_all_mlp import require_disk, snapshot
 
 import gate_evaluation as ge
@@ -68,6 +67,10 @@ def decision(report, increment=500):
 
 
 def main():
+    # Trainer's full-determinism helper changes process environment variables.
+    # Each subsequent horizon must start before CUDA initialization with the
+    # original launch environment, rather than reentering an altered process.
+    startup_environment = dict(os.environ)
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--dataset", type=Path, required=True)
@@ -187,8 +190,9 @@ def main():
             patch.object(fitting, "start_tracking", tracking),
         ):
             fitting.main()
-        gc.collect()
-        torch.cuda.empty_cache()
+        sys.stdout.flush()
+        sys.stderr.flush()
+        os.execve(sys.executable, [sys.executable, *sys.argv], startup_environment)
 
 
 if __name__ == "__main__":

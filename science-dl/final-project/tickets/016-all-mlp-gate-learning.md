@@ -1,7 +1,27 @@
 # 016: Jointly learn spectral gates across all MLP matrices
 
-**Status:** Planned; execution follows review of 015. Reuse 006–009 and the
-configurable full-fitting workflow extended in 013/015.
+**Status:** Experiments complete; awaiting PR review. Independent fitting ends
+at 1,500 updates by owner request, without claiming convergence; cutoff reaches
+the declared fitting-loss plateau at 1,000. Both fitting-selected checkpoints
+are retained. Nothing is merged by this ticket's implementation.
+
+The [report and figures](../experiments/gates/task-learning/all-mlp/README.md)
+record fitting-selected validation accuracy **48.19%** for independent gates
+and **25.92%** for cutoffs, versus **32.04%/21.51%** for the jointly fitted pair.
+Independent fitting CE reaches **0.156652**, while validation CE worsens after
+its early minimum; the **51.50%** monitored accuracy peak is not selected.
+The [verification](../experiments/gates/task-learning/all-mlp/verification.json),
+[artifact index](../experiments/gates/task-learning/all-mlp/artifacts.json) and
+[reproduction guide](../experiments/gates/task-learning/all-mlp/REPRODUCE.md)
+retain coverage, frozen-state, reload/resume, tracking and numerical evidence.
+
+An attempted 2,000-update independent extension failed its environment startup
+check before any updates. The completed 1,500-step report was restored exactly,
+preserving the failed attempt separately. The continuation helper now starts
+later horizons in fresh processes with the original launch environment;
+this correction was not used to extend the results. See
+[closure evidence](../experiments/gates/task-learning/all-mlp/closure.json).
+Final test remains unscored. The specification below preserves the agreed scope.
 
 ## Question and coverage
 

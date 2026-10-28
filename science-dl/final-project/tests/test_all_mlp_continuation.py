@@ -2,7 +2,10 @@
 
 import copy
 import importlib
+import json
 import math
+import os
+import sys
 from pathlib import Path
 
 import pytest
@@ -85,3 +88,68 @@ def test_extended_cosine_restores_adam_and_data_exactly(tmp_path, monkeypatch):
     saved["config"]["learning_rate"] = 0.1
     saved["config"]["max_steps"] = 7
     assert not resumed[0]._compatible_identity(saved)
+
+
+def test_next_horizon_restarts_with_original_environment(tmp_path, monkeypatch):
+    module = continuation(monkeypatch)
+    directory = tmp_path / "independent-v1"
+    directory.mkdir()
+    (directory / "checkpoint-1000").mkdir()
+    report = {
+        "status": "completed",
+        "stop_reason": "update_budget",
+        "steps": 1000,
+        "config": {
+            "max_steps": 1000,
+            "scheduler": "cosine",
+            "microbatch_size": 8,
+            "save_total_limit": 2,
+        },
+        "plateau_mode": "relative_best_fitting_CE",
+        "checkpoint_selection_partition": "fitting",
+        "evaluations": [{"step": 800, "fitting_CE": 0.3}, {"step": 1000, "fitting_CE": 0.25}],
+    }
+    (directory / "report.json").write_text(json.dumps(report))
+    monkeypatch.setenv("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
+    monkeypatch.setattr(module, "require_disk", lambda _: {"free_bytes": 30 * 2**30})
+    monkeypatch.setattr(
+        module,
+        "snapshot",
+        lambda *args: {"experiments/gates/task-learning/continue_all_mlp.py": "test-source"},
+    )
+    seen = []
+
+    def run_segment():
+        # This is the environment mutation in Transformers enable_full_determinism.
+        os.environ["CUBLAS_WORKSPACE_CONFIG"] = ":16:8"
+        seen.append(list(sys.argv))
+
+    class Restarted(Exception):
+        pass
+
+    def restart(executable, argv, environment):
+        assert executable == sys.executable
+        assert argv == [sys.executable, *original_argv]
+        assert environment["CUBLAS_WORKSPACE_CONFIG"] == ":4096:8"
+        assert os.environ["CUBLAS_WORKSPACE_CONFIG"] == ":16:8"
+        assert json.loads((directory / "report.json").read_text())["config"]["max_steps"] == 1500
+        raise Restarted
+
+    original_argv = [
+        str(Path(module.__file__)),
+        "--root",
+        str(tmp_path),
+        "--dataset",
+        str(tmp_path / "data.json"),
+        "--formulation",
+        "independent",
+        "--physical-gpu",
+        "0",
+    ]
+    monkeypatch.setattr(sys, "argv", original_argv)
+    monkeypatch.setattr(module.fitting, "main", run_segment)
+    monkeypatch.setattr(module.os, "execve", restart)
+    with pytest.raises(Restarted):
+        module.main()
+    assert len(seen) == 1
+    assert seen[0][seen[0].index("--max-steps") + 1] == "1500"

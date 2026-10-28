@@ -63,6 +63,16 @@ improving on the unchanged pairs. Scientific checks, fresh checkpoint replay,
 standalone controls, W&B tracking and gate RMSE are recorded; the study is merged.
 The pilot planned as 012 is superseded by 011. Final test remains unscored.
 
+Ticket 016's [all-MLP study](experiments/gates/task-learning/all-mlp/README.md)
+fits all 84 MLP matrices with near-open initialization and reusable validation
+monitoring. Fitting-selected independent/cutoff gates reach **48.19%/25.92%**
+validation accuracy. Independent fitting stops at the owner's request after
+1,500 updates; cutoff reaches its fitting-loss plateau at 1,000. The report
+distinguishes the earlier 51.50% monitored peak from fitting-only selection,
+records the failed subsequent extension and its startup correction, and
+preserves verification, figures, full gate trajectories and factor provenance.
+This work awaits PR review; final test remains unscored.
+
 [CounterFact fitting/validation data and answer-only batches](experiments/gates/README.md)
 provide the ticket-007 shared manifest and interfaces for 008–012.
 

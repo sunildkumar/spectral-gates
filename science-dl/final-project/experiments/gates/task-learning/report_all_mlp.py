@@ -69,12 +69,16 @@ def archive_json(source, destination):
 def persistent_evidence(root, runs):
     """Index existing evidence without rewriting raw flags or historical sources."""
     paths = {
+        root / "closure.json",
+        root / "closure-environment-probe.json",
         root / "preflight-v1/report.json",
         root / "scientific-numerical-acceptance.json",
         root / "scientific-numerical-acceptance-v2.json",
         *root.glob("roundoff-v1/*/result.json"),
         *root.glob("**/source-manifest.json"),
         *root.glob("*-v1/continuation-evidence/*.json"),
+        *root.glob("*-v1/continuation-evidence/*.jsonl"),
+        *root.glob("*-console.txt"),
     }
     for name in FORMULATIONS:
         directory = root / f"{name}-v1"
@@ -84,6 +88,7 @@ def persistent_evidence(root, runs):
                 "report.json",
                 "metrics.jsonl",
                 "validation-history.jsonl",
+                "profile-evaluation.jsonl",
             )
         )
         paths.update(root / f"{name}-{suffix}-v1/report.json" for suffix in ("reload", "resume"))
@@ -132,9 +137,7 @@ def continuation_evidence(report):
             "fitting_core_unchanged": all(
                 manifest[name] == digest for name, digest in report["source_sha256"].items()
             ),
-            "driver_bytes": manifest[relative]
-            == entry["driver_sha256"]
-            == ge.file_digest(Path(qg.__file__).parent / relative),
+            "driver_bytes": manifest[relative] == entry["driver_sha256"],
             "segment_completed": previous["status"] == "completed",
             "frozen_state": all(
                 previous[key]
@@ -149,7 +152,20 @@ def continuation_evidence(report):
         if previous_config is not None:
             checks["only_horizon_changes"] = config == previous_config
         previous_config = config
-        rows.append({"decision": entry, "checks": checks, "passed": all(checks.values())})
+        rows.append(
+            {
+                "decision": entry,
+                "checks": checks,
+                "passed": all(checks.values()),
+                "executed_driver_sha256": manifest[relative],
+                "current_driver_sha256": ge.file_digest(Path(qg.__file__).parent / relative),
+                "driver_revision_note": (
+                    "Executed sources retain their original identities. The current driver "
+                    "starts later horizons in fresh processes to avoid Trainer's environment "
+                    "mutation; that correction was not used for these fitted states."
+                ),
+            }
+        )
     if previous_config is not None:
         current = {key: value for key, value in report["config"].items() if key != "max_steps"}
         rows[-1]["checks"]["final_configuration"] = current == previous_config
@@ -207,10 +223,40 @@ def archive_records(path, rows):
     return {
         "path": path.name,
         "sha256": ge.file_digest(path),
+        "bytes": path.stat().st_size,
         "parsed_sha256": canonical_digest(rows),
         "records": len(rows),
         "digest_method": "SHA256 sorted-key compact JSON, allow_nan=False",
     }
+
+
+def archive_trajectories(output, formulation, rows, chunk_records=500):
+    """Keep complete vectors in ordered JSONL chunks below Git's file-size limit."""
+    directory = output / f"{formulation}-trajectories"
+    directory.mkdir(exist_ok=True)
+    shards, restored = [], []
+    stream = hashlib.sha256()
+    for index, start in enumerate(range(0, len(rows), chunk_records)):
+        path = directory / f"part-{index:03d}.jsonl"
+        metadata = archive_records(path, rows[start : start + chunk_records])
+        metadata["path"] = str(path.relative_to(output))
+        shards.append(metadata)
+        restored.extend(records(path))
+        stream.update(path.read_bytes())
+    if restored != rows:
+        raise RuntimeError("Trajectory chunks changed record order or scientific values")
+    manifest = output / f"{formulation}-trajectories.json"
+    metadata = {
+        "path": manifest.name,
+        "records": len(rows),
+        "parsed_sha256": canonical_digest(rows),
+        "jsonl_stream_sha256": stream.hexdigest(),
+        "order": "Concatenate shards in listed order; original time/target/component order is unchanged",
+        "digest_method": "Parsed SHA256 uses sorted-key compact JSON allow_nan=False; stream SHA256 concatenates exact JSONL shard bytes",
+        "shards": shards,
+    }
+    write_json(manifest, metadata)
+    return metadata | {"manifest_sha256": ge.file_digest(manifest)}
 
 
 def execution_sources(root, expected):
@@ -425,13 +471,20 @@ def assess(root, formulation, output):
         for path in PATHS
     ]
     archives = {
-        "trajectories": archive_records(output / f"{formulation}-trajectories.jsonl", trajectories),
+        "trajectories": archive_trajectories(output, formulation, trajectories),
         "profiles": archive_records(output / f"{formulation}-profiles.jsonl", profiles),
     }
     evaluation = [
         {"step": row["key"]["step"], **row["metrics"], "duration_seconds": row["duration_seconds"]}
         for row in history
     ]
+    write_json(
+        output / f"{formulation}-fitting.json",
+        [
+            {key: point[key] for key in ("step", "fitting_CE", "answer_tokens", "examples_seen")}
+            for point in points
+        ],
+    )
     write_json(output / f"{formulation}-validation.json", evaluation)
     write_json(
         output / f"{formulation}-assessment.json",
@@ -610,6 +663,15 @@ def comparisons(root, runs):
     references = {name: read(root / "references" / name / "report.json") for name in FORMULATIONS}
     result, compatibility = {}, {}
     for formulation, report in runs.items():
+        reference = references[formulation]
+        compatibility[f"{formulation}/reference_integrity"] = (
+            reference["status"] == "completed"
+            and reference["source_frozen_unchanged"]
+            and all(
+                ge.file_digest(Path(row["path"])) == row["sha256"]
+                for row in reference["sources"].values()
+            )
+        )
         fixed = {**references[formulation]["scores"]}
         for common in ("base", "laser"):
             fixed[common] = references["independent"]["scores"][common]
@@ -830,7 +892,7 @@ def tracking(runs, histories):
     return result
 
 
-def write_report(output, runs, histories, comparison, verification):
+def write_report(output, runs, histories, comparison, verification, closure):
     summaries = {name: state_summary(runs[name], histories[name]) for name in FORMULATIONS}
     lines = [
         "# Spectral gates across the complete MLP stack",
@@ -860,9 +922,30 @@ def write_report(output, runs, histories, comparison, verification):
     lines += [
         "",
         (
+            f"Independent fitting ends at **{closure['last_completed_step']} updates by owner "
+            "request**, while fitting CE is still improving; it has not met the plateau "
+            "criterion. The next 2,000-update horizon had already failed its environment "
+            "startup check before executing any updates. The exact completed 1,500-step "
+            "report was restored from its immutable archive; attempted configuration, "
+            "decision and failure log remain preserved. A subsequent driver correction "
+            "uses a fresh process and the original launch environment for each horizon. "
+            "It was not used to extend these results. "
+            "[Stop, failure and restoration evidence](closure.json)."
+        ),
+        "",
+        (
             "Validation is monitoring on a repeatedly observed partition that also belonged "
             "to historical LASER calibration selection. It is not an untouched test. The final "
             "test remains unscored."
+        ),
+        "",
+        (
+            "Independent gates fit the training prompts closely, but continued fitting does "
+            "not produce sustained validation gains: validation CE rises after its early low "
+            "while accuracy changes comparatively little. This is consistent with overfitting "
+            "in reference-answer probabilities and hidden turnover in correct answers. These "
+            "runs do not establish that more data would resolve it. The cutoff formulation "
+            "instead reaches its fitting plateau with substantially higher training loss."
         ),
         "",
         "## Fixed validation comparison",
@@ -939,7 +1022,7 @@ def write_report(output, runs, histories, comparison, verification):
         minimum = summary["minimum_observed_validation_CE"]
         gain = summary["final_relative_gain_over_200_updates"]
         lines.append(
-            f"{name.capitalize()} stops at step {runs[name]['steps']} "
+            f"{name.capitalize()} completes its last segment at step {runs[name]['steps']} "
             f"(`{summary['stop_reason']}`), with a final 200-update relative gain "
             f"of {gain:.8f}. Its fitting-selected step is "
             f"{runs[name]['best_fitting']['step']}; maximum observed validation accuracy "
@@ -960,6 +1043,7 @@ def write_report(output, runs, histories, comparison, verification):
         "",
         (
             "[Exact initial/selected/final states](summary.json) · "
+            "[Independent fitting](independent-fitting.json) · [Cutoff fitting](cutoff-fitting.json) · "
             "[Independent validation](independent-validation.json) · [Cutoff validation](cutoff-validation.json)"
         ),
         "",
@@ -978,7 +1062,8 @@ def write_report(output, runs, histories, comparison, verification):
             "84 targets, each with 1,024 reduced-SVD components. Independent runs train "
             "86,016 logits; cutoff runs train 84. Backbone weights, original biases, "
             "singular values and singular vectors remain frozen. No attention, embedding, "
-            "normalization or output-head intervention occurs."
+            "normalization or output-head intervention occurs. "
+            "[Resolved targets, shapes, counts and exact factor identities](targets.jsonl)."
         ),
         "",
         (
@@ -994,7 +1079,7 @@ def write_report(output, runs, histories, comparison, verification):
             "`C=r+64*log(99)`, with `c=C*sigmoid(b)`. The last initial gate is 0.99. "
             "The new bound is explicitly serialized/versioned; legacy checkpoints retain `C=r+1`. "
             "Earlier single/two-matrix fits used independent initialization 0.9 and the old cutoff "
-            "range. Coverage, initialization, cutoff range, stopping and compute differ, so "
+            "range. Coverage, initialization, cutoff range, schedule, stopping and compute differ, so "
             "this comparison does not isolate placement."
         ),
         "",
@@ -1010,12 +1095,19 @@ def write_report(output, runs, histories, comparison, verification):
         "",
         (
             "Complete ordered vectors and logits are retained in "
-            "[independent trajectories](independent-trajectories.jsonl), "
-            "[cutoff trajectories](cutoff-trajectories.jsonl), "
+            "[independent trajectories](independent-trajectories.json), "
+            "[cutoff trajectories](cutoff-trajectories.json), "
             "[independent initial/selected/final profiles](independent-profiles.jsonl) and "
             "[cutoff profiles](cutoff-profiles.jsonl). Component order and full numeric precision "
             "are preserved and checked after parsing. Soft gate mass is not hard rank; these "
             "patterns do not identify semantic knowledge stores."
+        ),
+        "",
+        (
+            "Trajectory manifests list ordered JSONL chunks of at most 500 complete records, "
+            "keeping individual files small as the run grows. Concatenation reproduces every "
+            "original record in order; separate byte, stream and canonical parsed-data digests "
+            "identify the archives without relabeling historical report hashes."
         ),
         "",
         "## Numerical fidelity and verification",
@@ -1107,14 +1199,45 @@ def main():
     parser.add_argument("--verify-tracking", action="store_true")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
+    closure = read(args.root / "closure.json")
     runs, histories, checks, archives = {}, {}, {}, {}
     for name in FORMULATIONS:
         runs[name], histories[name], checks[name], archives[name] = assess(
             args.root, name, args.output
         )
+    target_archive = archive_records(
+        args.output / "targets.jsonl",
+        [
+            {
+                "module_path": path,
+                "shape": runs["independent"]["resolved_targets"][index]["shape"],
+                "components": runs["independent"]["resolved_targets"][index]["components"],
+                "trainable_parameters": {
+                    name: report["resolved_targets"][index]["gate_parameters"]
+                    for name, report in runs.items()
+                },
+                "factor_source": runs["independent"]["factor_sources"][path],
+                "factor_tensor_sha256": runs["independent"]["target_manifest"]["targets"][index][
+                    "provenance"
+                ]["factor_sha256"],
+            }
+            for index, path in enumerate(PATHS)
+        ],
+    )
     write_json(
         args.output / "summary.json",
-        {name: state_summary(runs[name], histories[name]) for name in FORMULATIONS},
+        {
+            name: state_summary(runs[name], histories[name])
+            | {
+                "study_stop_reason": (
+                    closure["study_stop_reason"]
+                    if name == "independent"
+                    else runs[name]["stop_reason"]
+                ),
+                "fitting_plateau_reached": runs[name]["stop_reason"] == "fitting_loss_plateau",
+            }
+            for name in FORMULATIONS
+        },
     )
     write_json(
         args.output / "continuations.json",
@@ -1134,6 +1257,8 @@ def main():
     )
     copied_evidence = {}
     for source, filename in (
+        (args.root / "closure.json", "closure.json"),
+        (args.root / "closure-environment-probe.json", "closure-environment-probe.json"),
         (args.root / "scientific-numerical-acceptance-v2.json", "numerical-acceptance.json"),
         (args.root / "roundoff-v1/initialization/result.json", "initialization.json"),
     ):
@@ -1150,6 +1275,37 @@ def main():
         == runs["cutoff"]["factor_sources"],
     }
     verification["passed"] &= verification["shared_factor_sources"]
+    failed_start = closure["failed_startup"]
+    correction = closure["continuation_correction"]
+    environment_probe = read(correction["environment_probe"])
+    attempted = read(failed_start["attempted_report"])
+    closure_checks = {
+        "owner_stop_recorded": closure["owner_requested_stop"]
+        and not closure["further_fitting_authorized"]
+        and not closure["training_converged"],
+        "completed_segment_restored_exactly": ge.file_digest(
+            args.root / "independent-v1/report.json"
+        )
+        == closure["restored_completed_report_sha256"]
+        == ge.file_digest(closure["restored_completed_report"]),
+        "failed_attempt_preserved": ge.file_digest(failed_start["attempted_report"])
+        == failed_start["attempted_report_sha256"],
+        "failure_console_preserved": ge.file_digest(failed_start["console"])
+        == failed_start["console_sha256"],
+        "no_next_horizon_updates": closure["next_horizon_updates_executed"] == 0
+        and attempted["steps"] == runs["independent"]["steps"] == closure["last_completed_step"]
+        and attempted["config"]["max_steps"] == closure["attempted_next_horizon"] == 2000,
+        "environment_cause_reproduced_and_fresh_launch_checked": all(
+            environment_probe["checks"].values()
+        )
+        and ge.file_digest(correction["environment_probe"])
+        == correction["environment_probe_sha256"]
+        and ge.file_digest(Path(__file__).with_name("continue_all_mlp.py"))
+        == correction["current_driver_sha256"]
+        and not correction["applied_to_reported_fit"],
+    }
+    verification["closure_checks"] = closure_checks
+    verification["passed"] &= all(closure_checks.values())
     evidence = persistent_evidence(args.root, runs)
     verification["factor_source_files_match"] = evidence["factor_source_files_match"]
     verification["passed"] &= verification["factor_source_files_match"]
@@ -1159,15 +1315,19 @@ def main():
         verification["tracking"] = all(row["passed"] for row in remote.values())
         verification["passed"] &= verification["tracking"]
     write_json(args.output / "verification.json", verification)
-    write_report(args.output, runs, histories, comparison, verification)
+    write_report(args.output, runs, histories, comparison, verification, closure)
     artifacts = {
         "root": str(args.root.resolve()),
         "archives": archives,
+        "target_coverage_archive": target_archive,
         "copied_evidence": copied_evidence,
         "persistent_evidence": evidence,
         "report_files": {
-            path.name: {"sha256": ge.file_digest(path), "bytes": path.stat().st_size}
-            for path in sorted(args.output.iterdir())
+            str(path.relative_to(args.output)): {
+                "sha256": ge.file_digest(path),
+                "bytes": path.stat().st_size,
+            }
+            for path in sorted(args.output.rglob("*"))
             if path.is_file() and path.name != "artifacts.json"
         },
         "runs": {

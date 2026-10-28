@@ -1,0 +1,194 @@
+{
+  "independent": {
+    "600": {
+      "steps": [100, 600],
+      "groups": {
+        "correct_to_correct": {
+          "examples": 1104,
+          "answer_tokens": 1104,
+          "CE_before": 0.306472739500337,
+          "CE_after": 0.2865925515301012,
+          "contribution_to_global_CE_change": -0.008313533151189486
+        },
+        "wrong_to_correct": {
+          "examples": 185,
+          "answer_tokens": 186,
+          "CE_before": 2.2739340496319596,
+          "CE_after": 1.132840491445755,
+          "contribution_to_global_CE_change": -0.08039522796311896
+        },
+        "correct_to_wrong": {
+          "examples": 251,
+          "answer_tokens": 252,
+          "CE_before": 1.0235944576598408,
+          "CE_after": 3.095301779253142,
+          "contribution_to_global_CE_change": 0.1977538806975424
+        },
+        "wrong_to_wrong": {
+          "examples": 1091,
+          "answer_tokens": 1098,
+          "CE_before": 4.953784220965616,
+          "CE_after": 6.836267162270451,
+          "contribution_to_global_CE_change": 0.782941768769965
+        }
+      },
+      "examples": 2631,
+      "answer_tokens": 2640,
+      "source_rows": [
+        {
+          "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/independent-v1/monitor/step-100/attempt-000/examples.jsonl",
+          "sha256": "0b71d03fc2988e4a884370c082549474bdfd5398fbc58e7564dd176d2179f87d"
+        },
+        {
+          "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/independent-v1/monitor/step-600/attempt-000/examples.jsonl",
+          "sha256": "34c7074f09dcf3637e953a1cb230d95bae5ea785786c4be026df865bc640c3ad"
+        }
+      ],
+      "used_for_selection": false,
+      "interpretation": "Exploratory comparison of saved predictions after observing flat aggregate accuracy; CE measures teacher-forced reference-answer probability, not confidence assigned to the generated completion"
+    },
+    "1500": {
+      "steps": [100, 1500],
+      "groups": {
+        "correct_to_correct": {
+          "examples": 1096,
+          "answer_tokens": 1096,
+          "CE_before": 0.32921395777000484,
+          "CE_after": 0.2892753934566497,
+          "contribution_to_global_CE_change": -0.016580555487665613
+        },
+        "wrong_to_correct": {
+          "examples": 172,
+          "answer_tokens": 173,
+          "CE_before": 2.1904108734489176,
+          "CE_after": 1.0495118411322464,
+          "contribution_to_global_CE_change": -0.07476345931469096
+        },
+        "correct_to_wrong": {
+          "examples": 259,
+          "answer_tokens": 260,
+          "CE_before": 0.9056661923951022,
+          "CE_after": 3.7792373473827654,
+          "contribution_to_global_CE_change": 0.2830032198093911
+        },
+        "wrong_to_wrong": {
+          "examples": 1104,
+          "answer_tokens": 1111,
+          "CE_before": 4.9354326973403495,
+          "CE_after": 7.68335093430417,
+          "contribution_to_global_CE_change": 1.156415591388941
+        }
+      },
+      "examples": 2631,
+      "answer_tokens": 2640,
+      "source_rows": [
+        {
+          "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/independent-v1/monitor/step-100/attempt-000/examples.jsonl",
+          "sha256": "0b71d03fc2988e4a884370c082549474bdfd5398fbc58e7564dd176d2179f87d"
+        },
+        {
+          "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/independent-v1/monitor/step-1500/attempt-000/examples.jsonl",
+          "sha256": "0835c8c1fba9134603151bf6d52408a480f8c270188870a26806784bb567a7fb"
+        }
+      ],
+      "used_for_selection": false,
+      "interpretation": "Exploratory comparison of saved predictions after observing flat aggregate accuracy; CE measures teacher-forced reference-answer probability, not confidence assigned to the generated completion"
+    }
+  },
+  "cutoff": {
+    "600": {
+      "steps": [100, 600],
+      "groups": {
+        "correct_to_correct": {
+          "examples": 558,
+          "answer_tokens": 558,
+          "CE_before": 1.2605489069348916,
+          "CE_after": 1.093816371921677,
+          "contribution_to_global_CE_change": -0.03524119490052037
+        },
+        "wrong_to_correct": {
+          "examples": 123,
+          "answer_tokens": 123,
+          "CE_before": 3.0885121420146975,
+          "CE_after": 2.4634726003902716,
+          "contribution_to_global_CE_change": -0.029121160462047116
+        },
+        "correct_to_wrong": {
+          "examples": 100,
+          "answer_tokens": 100,
+          "CE_before": 2.751871029138565,
+          "CE_after": 3.0381697744131086,
+          "contribution_to_global_CE_change": 0.010844649442217566
+        },
+        "wrong_to_wrong": {
+          "examples": 1850,
+          "answer_tokens": 1859,
+          "CE_before": 6.372236298193785,
+          "CE_after": 6.224967853300926,
+          "contribution_to_global_CE_change": -0.10370152994538799
+        }
+      },
+      "examples": 2631,
+      "answer_tokens": 2640,
+      "source_rows": [
+        {
+          "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/cutoff-v1/monitor/step-100/attempt-000/examples.jsonl",
+          "sha256": "daaf4d04f804720a6b3fc72efe942e1691d4b8e975d6e23a263b96b42f3f05b0"
+        },
+        {
+          "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/cutoff-v1/monitor/step-600/attempt-000/examples.jsonl",
+          "sha256": "a92492dc1bfd4df4baa334a200246b2455d8088535d2fb9bc8459482cc2ed3d7"
+        }
+      ],
+      "used_for_selection": false,
+      "interpretation": "Exploratory comparison of saved predictions after observing flat aggregate accuracy; CE measures teacher-forced reference-answer probability, not confidence assigned to the generated completion"
+    },
+    "1000": {
+      "steps": [100, 1000],
+      "groups": {
+        "correct_to_correct": {
+          "examples": 562,
+          "answer_tokens": 562,
+          "CE_before": 1.271402337578427,
+          "CE_after": 1.063018815830562,
+          "contribution_to_global_CE_change": -0.044360431523598504
+        },
+        "wrong_to_correct": {
+          "examples": 120,
+          "answer_tokens": 120,
+          "CE_before": 3.007943330705166,
+          "CE_after": 2.4093684698144595,
+          "contribution_to_global_CE_change": -0.027207948222304837
+        },
+        "correct_to_wrong": {
+          "examples": 96,
+          "answer_tokens": 96,
+          "CE_before": 2.7504716590046883,
+          "CE_after": 2.9274927930285535,
+          "contribution_to_global_CE_change": 0.006437132146322366
+        },
+        "wrong_to_wrong": {
+          "examples": 1853,
+          "answer_tokens": 1862,
+          "CE_before": 6.372138062365969,
+          "CE_after": 6.22348720296241,
+          "contribution_to_global_CE_change": -0.10484390159447989
+        }
+      },
+      "examples": 2631,
+      "answer_tokens": 2640,
+      "source_rows": [
+        {
+          "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/cutoff-v1/monitor/step-100/attempt-000/examples.jsonl",
+          "sha256": "daaf4d04f804720a6b3fc72efe942e1691d4b8e975d6e23a263b96b42f3f05b0"
+        },
+        {
+          "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/cutoff-v1/monitor/step-1000/attempt-000/examples.jsonl",
+          "sha256": "488e4840b436d478efb284cdd5d9e5619b327b2431c5b826f8bbedd609c0d1cd"
+        }
+      ],
+      "used_for_selection": false,
+      "interpretation": "Exploratory comparison of saved predictions after observing flat aggregate accuracy; CE measures teacher-forced reference-answer probability, not confidence assigned to the generated completion"
+    }
+  }
+}

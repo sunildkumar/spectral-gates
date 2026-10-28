@@ -1,0 +1,30 @@
+{
+  "time_utc": "2026-10-28T01:01:24.394233+00:00",
+  "owner_requested_stop": true,
+  "further_fitting_authorized": false,
+  "last_completed_step": 1500,
+  "training_converged": false,
+  "completed_segment_stop_reason": "update_budget",
+  "study_stop_reason": "owner_requested_stop",
+  "attempted_next_horizon": 2000,
+  "next_horizon_updates_executed": 0,
+  "failed_startup": {
+    "exception": "ValueError: Set CUBLAS_WORKSPACE_CONFIG=:4096:8 before startup",
+    "cause": "Transformers enable_full_determinism overwrites the process environment to :16:8 during Trainer construction; the next in-process fitting call rejects that changed environment before loading or training.",
+    "console": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/independent-continuation-console.txt",
+    "console_sha256": "0cd5dad42563bf4e41f5b3c430afa9c12074c2b6f7549e46ff3065ba42061f95",
+    "attempted_report": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/independent-v1/continuation-evidence/attempted-step-2000-report.json",
+    "attempted_report_sha256": "b9b470d5fe6cb5b4ed8cdc22dcc83f06ef1597ee286036475ba5d3aace542886"
+  },
+  "restored_completed_report": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/independent-v1/continuation-evidence/through-step-1500-report.json",
+  "restored_completed_report_sha256": "434b2976ae6348fb9c3dfaa899febf37deb501d2a06d8f2fa7cf7616887834cd",
+  "restoration": "Restored the exact completed 1500-step report bytes; the attempted 2000-step report and decision remain preserved separately. No gate, factor, optimizer or score bytes changed.",
+  "continuation_correction": {
+    "current_driver_sha256": "e2981e3122bf52ad84e0947fdec03b7f1ac1ecfe92a84f3a4a824c8ab8439610",
+    "applied_to_reported_fit": false,
+    "regression_test": "tests/test_all_mlp_continuation.py::test_next_horizon_restarts_with_original_environment",
+    "environment_probe": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/closure-environment-probe.json",
+    "environment_probe_sha256": "1bf20d5594881b83c4ba01e2128a8007a4c72e2c61a89142064ca882d930e587",
+    "cpu_suite": "313 tests and 11 subtests passed"
+  }
+}

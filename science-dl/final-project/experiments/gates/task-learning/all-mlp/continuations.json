@@ -1,0 +1,47 @@
+{
+  "independent": {
+    "passed": true,
+    "segments": [
+      {
+        "decision": {
+          "extend": true,
+          "partition": "fitting",
+          "through_step": 1000,
+          "relative_best_CE_gain_over_200_updates": 0.09288131609650349,
+          "threshold": 0.001,
+          "previous_horizon": 1000,
+          "new_horizon": 1500,
+          "increment": 500,
+          "schedule": "Same Adam state/base LR; cosine recomputed with extended total horizon",
+          "validation_used": false,
+          "previous_report": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/independent-v1/continuation-evidence/through-step-1000-report.json",
+          "previous_report_sha256": "7090f5f02e1c04803d147d656518e5f1c01cee072a1a319f1b2b821c83fab4f5",
+          "executed_source": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/independent-v1/continuation-evidence/executed-source-through-1000",
+          "driver_sha256": "7424bc549ff9f0341c14c91d931b2ed10e9300887359baa7c1773cd76c83f2e5",
+          "disk_before_continuation": {
+            "free_bytes": 49868570624,
+            "required_bytes": 19327352832
+          }
+        },
+        "checks": {
+          "fitting_only_decision": true,
+          "completed_report_bytes": true,
+          "executed_sources_preserved": true,
+          "fitting_core_unchanged": true,
+          "driver_bytes": true,
+          "segment_completed": true,
+          "frozen_state": true,
+          "final_configuration": true
+        },
+        "passed": true,
+        "executed_driver_sha256": "7424bc549ff9f0341c14c91d931b2ed10e9300887359baa7c1773cd76c83f2e5",
+        "current_driver_sha256": "e2981e3122bf52ad84e0947fdec03b7f1ac1ecfe92a84f3a4a824c8ab8439610",
+        "driver_revision_note": "Executed sources retain their original identities. The current driver starts later horizons in fresh processes to avoid Trainer's environment mutation; that correction was not used for these fitted states."
+      }
+    ]
+  },
+  "cutoff": {
+    "passed": true,
+    "segments": []
+  }
+}

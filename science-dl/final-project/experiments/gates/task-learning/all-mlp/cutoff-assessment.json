@@ -1,0 +1,688 @@
+{
+  "passed": true,
+  "checks": {
+    "completed": true,
+    "exact_84_targets": true,
+    "all_shapes_and_ranks": true,
+    "homogeneous_formulation": true,
+    "parameter_count": true,
+    "gate_only_optimizer": true,
+    "frozen_state": true,
+    "full_fitting_coverage": true,
+    "all_updates": true,
+    "finite_update_metrics": true,
+    "fitting_only_selection": true,
+    "selected_fitting_reload": true,
+    "selected_scorer_matches_fitting": true,
+    "monitor_cadence": true,
+    "monitor_complete": true,
+    "selected_monitor": true,
+    "numerical_acceptance": true,
+    "fresh_reload": true,
+    "fresh_resume": true,
+    "test_unscored": true,
+    "rolling_checkpoint_limit": true,
+    "source_snapshot": true,
+    "executed_sources_preserved_and_current_program_matches": true,
+    "continuations": true,
+    "revised_plateau": true,
+    "learning_at_every_target": true,
+    "initial-gates.pt/target_coverage": true,
+    "initial-gates.pt/bytes": true,
+    "initial-gates.pt/factors": true,
+    "initial-gates.pt/original_provenance": true,
+    "initial_parameterization": true,
+    "best-fitting-gates.pt/target_coverage": true,
+    "best-fitting-gates.pt/bytes": true,
+    "best-fitting-gates.pt/factors": true,
+    "best-fitting-gates.pt/original_provenance": true,
+    "final-gates.pt/target_coverage": true,
+    "final-gates.pt/bytes": true,
+    "final-gates.pt/factors": true,
+    "final-gates.pt/original_provenance": true
+  },
+  "activity": {
+    "model.layers.0.mlp.gate_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 991,
+      "maximum_gradient_norm": 0.03018861636519432,
+      "maximum_update_norm": 0.2997351884841919
+    },
+    "model.layers.0.mlp.up_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 995,
+      "maximum_gradient_norm": 0.000665114785078913,
+      "maximum_update_norm": 0.29999542236328125
+    },
+    "model.layers.0.mlp.down_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 993,
+      "maximum_gradient_norm": 0.0004105987027287483,
+      "maximum_update_norm": 0.29999256134033203
+    },
+    "model.layers.1.mlp.gate_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 992,
+      "maximum_gradient_norm": 0.0031929032411426306,
+      "maximum_update_norm": 0.2999924421310425
+    },
+    "model.layers.1.mlp.up_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 996,
+      "maximum_gradient_norm": 0.0011337276082485914,
+      "maximum_update_norm": 0.29999732971191406
+    },
+    "model.layers.1.mlp.down_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 1000,
+      "maximum_gradient_norm": 0.21340526640415192,
+      "maximum_update_norm": 0.29996728897094727
+    },
+    "model.layers.2.mlp.gate_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 989,
+      "maximum_gradient_norm": 0.0005853556795045733,
+      "maximum_update_norm": 0.29999494552612305
+    },
+    "model.layers.2.mlp.up_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 997,
+      "maximum_gradient_norm": 0.00022226707369554788,
+      "maximum_update_norm": 0.2999866008758545
+    },
+    "model.layers.2.mlp.down_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 986,
+      "maximum_gradient_norm": 0.44779181480407715,
+      "maximum_update_norm": 0.2999992370605469
+    },
+    "model.layers.3.mlp.gate_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 995,
+      "maximum_gradient_norm": 0.0013518767664209008,
+      "maximum_update_norm": 0.29999780654907227
+    },
+    "model.layers.3.mlp.up_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 991,
+      "maximum_gradient_norm": 0.0013966229744255543,
+      "maximum_update_norm": 0.2999957799911499
+    },
+    "model.layers.3.mlp.down_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 995,
+      "maximum_gradient_norm": 0.0003398189728613943,
+      "maximum_update_norm": 0.2999911308288574
+    },
+    "model.layers.4.mlp.gate_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 995,
+      "maximum_gradient_norm": 0.015575576573610306,
+      "maximum_update_norm": 0.29999518394470215
+    },
+    "model.layers.4.mlp.up_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 911,
+      "maximum_gradient_norm": 0.08110299706459045,
+      "maximum_update_norm": 0.3338630199432373
+    },
+    "model.layers.4.mlp.down_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 1000,
+      "maximum_gradient_norm": 0.14478667080402374,
+      "maximum_update_norm": 0.2998464107513428
+    },
+    "model.layers.5.mlp.gate_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 994,
+      "maximum_gradient_norm": 0.06233914941549301,
+      "maximum_update_norm": 0.3121911287307739
+    },
+    "model.layers.5.mlp.up_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 962,
+      "maximum_gradient_norm": 0.06075726076960564,
+      "maximum_update_norm": 0.29998600482940674
+    },
+    "model.layers.5.mlp.down_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 984,
+      "maximum_gradient_norm": 0.09460955113172531,
+      "maximum_update_norm": 0.4862591028213501
+    },
+    "model.layers.6.mlp.gate_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 1000,
+      "maximum_gradient_norm": 0.26485615968704224,
+      "maximum_update_norm": 0.29997122287750244
+    },
+    "model.layers.6.mlp.up_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 991,
+      "maximum_gradient_norm": 0.00037841839366592467,
+      "maximum_update_norm": 0.29999208450317383
+    },
+    "model.layers.6.mlp.down_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 987,
+      "maximum_gradient_norm": 0.00033620678004808724,
+      "maximum_update_norm": 0.2999911308288574
+    },
+    "model.layers.7.mlp.gate_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 995,
+      "maximum_gradient_norm": 0.0001141102984547615,
+      "maximum_update_norm": 0.29995226860046387
+    },
+    "model.layers.7.mlp.up_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 1000,
+      "maximum_gradient_norm": 0.10068154335021973,
+      "maximum_update_norm": 0.5472311973571777
+    },
+    "model.layers.7.mlp.down_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 992,
+      "maximum_gradient_norm": 4.995019844500348e-05,
+      "maximum_update_norm": 0.29985737800598145
+    },
+    "model.layers.8.mlp.gate_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 995,
+      "maximum_gradient_norm": 0.0005669804522767663,
+      "maximum_update_norm": 0.29999470710754395
+    },
+    "model.layers.8.mlp.up_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 993,
+      "maximum_gradient_norm": 0.0010169926099479198,
+      "maximum_update_norm": 0.29999709129333496
+    },
+    "model.layers.8.mlp.down_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 997,
+      "maximum_gradient_norm": 0.00010178348020417616,
+      "maximum_update_norm": 0.2999706268310547
+    },
+    "model.layers.9.mlp.gate_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 1000,
+      "maximum_gradient_norm": 0.11795514076948166,
+      "maximum_update_norm": 0.2999933958053589
+    },
+    "model.layers.9.mlp.up_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 995,
+      "maximum_gradient_norm": 0.0008595998515374959,
+      "maximum_update_norm": 0.29999661445617676
+    },
+    "model.layers.9.mlp.down_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 995,
+      "maximum_gradient_norm": 0.0001800947793526575,
+      "maximum_update_norm": 0.29998326301574707
+    },
+    "model.layers.10.mlp.gate_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 992,
+      "maximum_gradient_norm": 0.0031150297727435827,
+      "maximum_update_norm": 0.2999840974807739
+    },
+    "model.layers.10.mlp.up_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 996,
+      "maximum_gradient_norm": 0.0008124650921672583,
+      "maximum_update_norm": 0.29999637603759766
+    },
+    "model.layers.10.mlp.down_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 1000,
+      "maximum_gradient_norm": 0.13368813693523407,
+      "maximum_update_norm": 0.2999844551086426
+    },
+    "model.layers.11.mlp.gate_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 995,
+      "maximum_gradient_norm": 0.0002848842414095998,
+      "maximum_update_norm": 0.2999894618988037
+    },
+    "model.layers.11.mlp.up_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 995,
+      "maximum_gradient_norm": 0.000167028876603581,
+      "maximum_update_norm": 0.2999746799468994
+    },
+    "model.layers.11.mlp.down_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 998,
+      "maximum_gradient_norm": 9.382107964484021e-05,
+      "maximum_update_norm": 0.29996800422668457
+    },
+    "model.layers.12.mlp.gate_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 993,
+      "maximum_gradient_norm": 0.0002112621150445193,
+      "maximum_update_norm": 0.2999858856201172
+    },
+    "model.layers.12.mlp.up_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 1000,
+      "maximum_gradient_norm": 0.06593233346939087,
+      "maximum_update_norm": 0.2999762296676636
+    },
+    "model.layers.12.mlp.down_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 1000,
+      "maximum_gradient_norm": 0.11714998632669449,
+      "maximum_update_norm": 0.2998605966567993
+    },
+    "model.layers.13.mlp.gate_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 995,
+      "maximum_gradient_norm": 0.0002455707872286439,
+      "maximum_update_norm": 0.29998779296875
+    },
+    "model.layers.13.mlp.up_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 996,
+      "maximum_gradient_norm": 0.0004691525246016681,
+      "maximum_update_norm": 0.29999351501464844
+    },
+    "model.layers.13.mlp.down_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 973,
+      "maximum_gradient_norm": 0.004331677220761776,
+      "maximum_update_norm": 0.46173202991485596
+    },
+    "model.layers.14.mlp.gate_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 999,
+      "maximum_gradient_norm": 0.11719750612974167,
+      "maximum_update_norm": 0.3097383975982666
+    },
+    "model.layers.14.mlp.up_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 995,
+      "maximum_gradient_norm": 0.014417548663914204,
+      "maximum_update_norm": 0.2992684841156006
+    },
+    "model.layers.14.mlp.down_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 967,
+      "maximum_gradient_norm": 0.08675508201122284,
+      "maximum_update_norm": 0.29988980293273926
+    },
+    "model.layers.15.mlp.gate_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 912,
+      "maximum_gradient_norm": 0.002389566507190466,
+      "maximum_update_norm": 0.4432111978530884
+    },
+    "model.layers.15.mlp.up_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 989,
+      "maximum_gradient_norm": 0.0002060539263766259,
+      "maximum_update_norm": 0.299985408782959
+    },
+    "model.layers.15.mlp.down_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 999,
+      "maximum_gradient_norm": 0.10910160839557648,
+      "maximum_update_norm": 0.2998703718185425
+    },
+    "model.layers.16.mlp.gate_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 998,
+      "maximum_gradient_norm": 0.08740052580833435,
+      "maximum_update_norm": 0.4159517288208008
+    },
+    "model.layers.16.mlp.up_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 995,
+      "maximum_gradient_norm": 0.0006098552257753909,
+      "maximum_update_norm": 0.29999494552612305
+    },
+    "model.layers.16.mlp.down_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 996,
+      "maximum_gradient_norm": 0.0002446924918331206,
+      "maximum_update_norm": 0.29998779296875
+    },
+    "model.layers.17.mlp.gate_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 999,
+      "maximum_gradient_norm": 0.1647438108921051,
+      "maximum_update_norm": 0.29999351501464844
+    },
+    "model.layers.17.mlp.up_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 1000,
+      "maximum_gradient_norm": 0.08481588959693909,
+      "maximum_update_norm": 0.2999969720840454
+    },
+    "model.layers.17.mlp.down_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 980,
+      "maximum_gradient_norm": 0.02393394708633423,
+      "maximum_update_norm": 0.29997313022613525
+    },
+    "model.layers.18.mlp.gate_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 1000,
+      "maximum_gradient_norm": 0.10469640046358109,
+      "maximum_update_norm": 0.29999566078186035
+    },
+    "model.layers.18.mlp.up_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 993,
+      "maximum_gradient_norm": 0.0002084770385408774,
+      "maximum_update_norm": 0.2999856472015381
+    },
+    "model.layers.18.mlp.down_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 996,
+      "maximum_gradient_norm": 2.2661266484647058e-05,
+      "maximum_update_norm": 0.2998318672180176
+    },
+    "model.layers.19.mlp.gate_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 994,
+      "maximum_gradient_norm": 0.0006475360714830458,
+      "maximum_update_norm": 0.29999542236328125
+    },
+    "model.layers.19.mlp.up_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 955,
+      "maximum_gradient_norm": 0.09342446178197861,
+      "maximum_update_norm": 0.29999613761901855
+    },
+    "model.layers.19.mlp.down_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 999,
+      "maximum_gradient_norm": 0.26742643117904663,
+      "maximum_update_norm": 0.31560730934143066
+    },
+    "model.layers.20.mlp.gate_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 1000,
+      "maximum_gradient_norm": 0.10171325504779816,
+      "maximum_update_norm": 0.29996752738952637
+    },
+    "model.layers.20.mlp.up_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 993,
+      "maximum_gradient_norm": 0.012731469236314297,
+      "maximum_update_norm": 0.2999922037124634
+    },
+    "model.layers.20.mlp.down_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 991,
+      "maximum_gradient_norm": 0.00011160368740092963,
+      "maximum_update_norm": 0.2999730110168457
+    },
+    "model.layers.21.mlp.gate_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 996,
+      "maximum_gradient_norm": 0.10940662771463394,
+      "maximum_update_norm": 0.2999385595321655
+    },
+    "model.layers.21.mlp.up_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 1000,
+      "maximum_gradient_norm": 0.12243150174617767,
+      "maximum_update_norm": 0.2999941110610962
+    },
+    "model.layers.21.mlp.down_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 974,
+      "maximum_gradient_norm": 0.04733572155237198,
+      "maximum_update_norm": 0.29999542236328125
+    },
+    "model.layers.22.mlp.gate_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 993,
+      "maximum_gradient_norm": 0.00025152822490781546,
+      "maximum_update_norm": 0.2999880313873291
+    },
+    "model.layers.22.mlp.up_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 995,
+      "maximum_gradient_norm": 0.055238448083400726,
+      "maximum_update_norm": 0.29996728897094727
+    },
+    "model.layers.22.mlp.down_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 981,
+      "maximum_gradient_norm": 0.055395595729351044,
+      "maximum_update_norm": 0.29999351501464844
+    },
+    "model.layers.23.mlp.gate_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 1000,
+      "maximum_gradient_norm": 0.10895052552223206,
+      "maximum_update_norm": 0.5055109262466431
+    },
+    "model.layers.23.mlp.up_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 986,
+      "maximum_gradient_norm": 0.00037727528251707554,
+      "maximum_update_norm": 0.29999208450317383
+    },
+    "model.layers.23.mlp.down_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 957,
+      "maximum_gradient_norm": 0.04353097826242447,
+      "maximum_update_norm": 0.2999904155731201
+    },
+    "model.layers.24.mlp.gate_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 994,
+      "maximum_gradient_norm": 0.039043694734573364,
+      "maximum_update_norm": 0.299968957901001
+    },
+    "model.layers.24.mlp.up_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 989,
+      "maximum_gradient_norm": 0.03193361684679985,
+      "maximum_update_norm": 0.2999807596206665
+    },
+    "model.layers.24.mlp.down_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 1000,
+      "maximum_gradient_norm": 0.13990838825702667,
+      "maximum_update_norm": 0.41785115003585815
+    },
+    "model.layers.25.mlp.gate_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 994,
+      "maximum_gradient_norm": 0.0004050568968523294,
+      "maximum_update_norm": 0.29999256134033203
+    },
+    "model.layers.25.mlp.up_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 994,
+      "maximum_gradient_norm": 0.0007016015588305891,
+      "maximum_update_norm": 0.29999566078186035
+    },
+    "model.layers.25.mlp.down_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 999,
+      "maximum_gradient_norm": 0.14275908470153809,
+      "maximum_update_norm": 0.2999870777130127
+    },
+    "model.layers.26.mlp.gate_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 994,
+      "maximum_gradient_norm": 0.00019439194875303656,
+      "maximum_update_norm": 0.30030012130737305
+    },
+    "model.layers.26.mlp.up_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 988,
+      "maximum_gradient_norm": 0.16865777969360352,
+      "maximum_update_norm": 0.2999989986419678
+    },
+    "model.layers.26.mlp.down_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 1000,
+      "maximum_gradient_norm": 0.36228516697883606,
+      "maximum_update_norm": 0.2999997138977051
+    },
+    "model.layers.27.mlp.gate_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 981,
+      "maximum_gradient_norm": 0.005801565479487181,
+      "maximum_update_norm": 0.299999475479126
+    },
+    "model.layers.27.mlp.up_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 1000,
+      "maximum_gradient_norm": 0.3114168047904968,
+      "maximum_update_norm": 0.2999986410140991
+    },
+    "model.layers.27.mlp.down_proj": {
+      "nonzero_gradient_updates": 1000,
+      "nonzero_parameter_updates": 993,
+      "maximum_gradient_norm": 0.06666018068790436,
+      "maximum_update_norm": 0.2999999523162842
+    }
+  },
+  "archives": {
+    "trajectories": {
+      "path": "cutoff-trajectories.json",
+      "records": 924,
+      "parsed_sha256": "23adae81f9e73c6e0021f6e67975be897199d3c303a7303377a47961f73325f3",
+      "jsonl_stream_sha256": "61c4fdb3b8bc5f8588dad9a5685393f0e6018331f13c4857d3c46b4551328627",
+      "order": "Concatenate shards in listed order; original time/target/component order is unchanged",
+      "digest_method": "Parsed SHA256 uses sorted-key compact JSON allow_nan=False; stream SHA256 concatenates exact JSONL shard bytes",
+      "shards": [
+        {
+          "path": "cutoff-trajectories/part-000.jsonl",
+          "sha256": "4861d2c3cdf4cc8bd4dfb030112ab5a5fceda02e088a339e1694c57111a366a9",
+          "bytes": 5312185,
+          "parsed_sha256": "956ad5b80fe7f52135cb9016aaf24719324f5a3491615092ba4e57d816de5632",
+          "records": 500,
+          "digest_method": "SHA256 sorted-key compact JSON, allow_nan=False"
+        },
+        {
+          "path": "cutoff-trajectories/part-001.jsonl",
+          "sha256": "32cf96ab62f6b1dcbac91873add4d4442a063ceddc6da1aa803e4e423d08e021",
+          "bytes": 4596821,
+          "parsed_sha256": "c57ed786741c9f3ffdef57085634c81b376bcb16e5cb19ab67696f3d619a8fed",
+          "records": 424,
+          "digest_method": "SHA256 sorted-key compact JSON, allow_nan=False"
+        }
+      ],
+      "manifest_sha256": "4d289b0c7af73cad1fbb78b85b0a21d69eef9321ed78cd2237c28ab58deef1d3"
+    },
+    "profiles": {
+      "path": "cutoff-profiles.jsonl",
+      "sha256": "d845439bf064cada7ffb11e42dcee8dd071a4b3558cc186d9d690f111953b2cd",
+      "bytes": 2659488,
+      "parsed_sha256": "a4c6ade12f1e11f70ca1e75b1640fab6b25191cc57b4711a4bedfdc33ffc88b0",
+      "records": 252,
+      "digest_method": "SHA256 sorted-key compact JSON, allow_nan=False"
+    }
+  },
+  "source_compatibility": {
+    "passed": true,
+    "method": "Compare exact snapshot hashes and Python AST without docstrings/locations; documentation hashes retain distinct identities",
+    "files": {
+      "gate_training.py": {
+        "executed_sha256": "7ff225c5739ab097ca2d5c6888167bae2f2ff48bc74b03c1c92d85e02f52409b",
+        "current_sha256": "7ff225c5739ab097ca2d5c6888167bae2f2ff48bc74b03c1c92d85e02f52409b",
+        "snapshot_bytes_match": true,
+        "program_ast_excluding_docstrings_equal": true
+      },
+      "gate_data.py": {
+        "executed_sha256": "e3ab73419afed7e00fd93eebd9ec11d2e2d5ed173a99240b78bcbfa1ba6d2544",
+        "current_sha256": "e3ab73419afed7e00fd93eebd9ec11d2e2d5ed173a99240b78bcbfa1ba6d2544",
+        "snapshot_bytes_match": true,
+        "program_ast_excluding_docstrings_equal": true
+      },
+      "qwen_gates.py": {
+        "executed_sha256": "471fce1e1cd269d7f4e0e64242800570042dcd0b88256c3c6a5dd0fd942bf624",
+        "current_sha256": "471fce1e1cd269d7f4e0e64242800570042dcd0b88256c3c6a5dd0fd942bf624",
+        "snapshot_bytes_match": true,
+        "program_ast_excluding_docstrings_equal": true
+      },
+      "spectral_gating.py": {
+        "executed_sha256": "8c6a9803155c6d886fec8462b125d3d239125af5afece5a4e0799599f14a523f",
+        "current_sha256": "8c6a9803155c6d886fec8462b125d3d239125af5afece5a4e0799599f14a523f",
+        "snapshot_bytes_match": true,
+        "program_ast_excluding_docstrings_equal": true
+      },
+      "gate_evaluation.py": {
+        "executed_sha256": "6bbf0d4c5e7096148719f09ec692a997007e579a739a2dbed1c3a308458b282d",
+        "current_sha256": "6bbf0d4c5e7096148719f09ec692a997007e579a739a2dbed1c3a308458b282d",
+        "snapshot_bytes_match": true,
+        "program_ast_excluding_docstrings_equal": true
+      },
+      "qwen_recovery.py": {
+        "executed_sha256": "386978c25448b8f552b0f146d7665b39857d6a867b515bd8eb8b0702f36ef75d",
+        "current_sha256": "386978c25448b8f552b0f146d7665b39857d6a867b515bd8eb8b0702f36ef75d",
+        "snapshot_bytes_match": true,
+        "program_ast_excluding_docstrings_equal": true
+      },
+      "task_learning.py": {
+        "executed_sha256": "0aea5c34bfa884bfc057bf921eb6dbd6fe9147264b4d182d4b1cc594bf017339",
+        "current_sha256": "0aea5c34bfa884bfc057bf921eb6dbd6fe9147264b4d182d4b1cc594bf017339",
+        "snapshot_bytes_match": true,
+        "program_ast_excluding_docstrings_equal": true
+      },
+      "experiment_tracking.py": {
+        "executed_sha256": "48012ed95957f06b77e7146ac67b4c7e13ded0d27db32f3697423340add577fa",
+        "current_sha256": "3c9dbdcf019f1177e82a1d084d12fd8734958fbd50f0680278f7d2ef31385d62",
+        "snapshot_bytes_match": true,
+        "program_ast_excluding_docstrings_equal": true
+      },
+      "validation_monitor.py": {
+        "executed_sha256": "ab77a160cc1ed1ddcf94e7d3d7b722cc69aa395509d71ec29bd2d23b484e9a20",
+        "current_sha256": "ab77a160cc1ed1ddcf94e7d3d7b722cc69aa395509d71ec29bd2d23b484e9a20",
+        "snapshot_bytes_match": true,
+        "program_ast_excluding_docstrings_equal": true
+      },
+      "experiments/gates/task-learning/full_fitting.py": {
+        "executed_sha256": "f148240706ff92205d9ee51b137f3f8bbb6b08218cd18e0d9ab6dbae73851fae",
+        "current_sha256": "31e93b7d15df91330e84e8928c6f0b36d23dfd7389c7d764dd920895f7fe7aa6",
+        "snapshot_bytes_match": true,
+        "program_ast_excluding_docstrings_equal": true
+      },
+      "experiments/gates/task-learning/fit_full_cutoff.py": {
+        "executed_sha256": "e49b35cb1023a2a8f4d009b48f678ffe8a6c8a764afdcbed61225769a3045b7e",
+        "current_sha256": "e49b35cb1023a2a8f4d009b48f678ffe8a6c8a764afdcbed61225769a3045b7e",
+        "snapshot_bytes_match": true,
+        "program_ast_excluding_docstrings_equal": true
+      },
+      "experiments/gates/task-learning/scan_cutoff_full.py": {
+        "executed_sha256": "2e52dfba45e8d0a11e72aa96710622842c79cf2384c6b55c2a924d1b551194c3",
+        "current_sha256": "2e52dfba45e8d0a11e72aa96710622842c79cf2384c6b55c2a924d1b551194c3",
+        "snapshot_bytes_match": true,
+        "program_ast_excluding_docstrings_equal": true
+      },
+      "experiments/gates/task-learning/combine_interventions.py": {
+        "executed_sha256": "2e623335579b845b7ee604527c3a733a61510f1806cdc228ecad57482e6c889b",
+        "current_sha256": "2e623335579b845b7ee604527c3a733a61510f1806cdc228ecad57482e6c889b",
+        "snapshot_bytes_match": true,
+        "program_ast_excluding_docstrings_equal": true
+      },
+      "experiments/gates/task-learning/prepare_all_mlp.py": {
+        "executed_sha256": "28865312f97a061dee488dbf32034d7e4ac430c9b09ad760382bfa567ea990c3",
+        "current_sha256": "28865312f97a061dee488dbf32034d7e4ac430c9b09ad760382bfa567ea990c3",
+        "snapshot_bytes_match": true,
+        "program_ast_excluding_docstrings_equal": true
+      }
+    }
+  },
+  "continuations": {
+    "passed": true,
+    "segments": []
+  },
+  "original_report": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/cutoff-v1/report.json",
+  "original_report_sha256": "52f4cb4eba9c1227cf9741452f4775e37cf0977ccca3e202361b40d378128401",
+  "raw_update_records": 1000,
+  "active_update_records": 1000,
+  "raw_completed_monitor_records": 11,
+  "active_monitor_records": 11,
+  "resume_history_interpretation": "Last completed record per step through the active final step; raw attempts remain in persistent logs"
+}
