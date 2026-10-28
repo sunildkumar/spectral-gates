@@ -14,7 +14,7 @@ import shutil
 import sys
 import time
 from contextlib import ExitStack
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from pathlib import Path
 
 import torch
@@ -41,7 +41,7 @@ from next_token_training import (
     TrainingNextTokenCollator,
 )
 from qwen_recovery import frozen_digest
-from validation_monitor import preserve_evaluation_state
+from validation_monitor import ValidationMonitor, preserve_evaluation_state
 
 DEPENDENCY_HEAD = "fad2645c3ae81bb2a4ee6eb6af64707c3e14872e"
 ARTIFACTS = Path(__file__).parent / "experiments/base-evaluation/artifacts.json"
@@ -83,6 +83,64 @@ class ProfileMonitor(MemoryMonitor):
 
     def on_train_end(self, args, state, control, **kwargs):
         self.measure(channels=("lm",))
+
+
+class MatchedFirstPassMonitor(MemoryMonitor):
+    """Keep LM selection while consuming exactly one seeded training permutation.
+
+    Patience remains diagnostic: only the data endpoint stops this fit. Each
+    optimizer window is checked before its IDs are committed, including the
+    target denominator of the partial final window. The scheduler retains its
+    independently declared horizon.
+    """
+
+    def bind(self, trainer):
+        super().bind(trainer)
+        effective = trainer.run_config.microbatch_size * trainer.run_config.accumulation_steps
+        self.endpoint = (len(trainer.train_dataset) + effective - 1) // effective
+        if self.endpoint >= trainer.run_config.max_steps:
+            raise ValueError("First-pass endpoint must precede the scheduler horizon")
+        self.effective = effective
+        return self
+
+    def on_train_begin(self, args, state, control, optimizer=None, **kwargs):
+        trainer = self.trainer
+        gates = [p for _, p in trainer.handle.gate_parameters()]
+        optimized = [p for group in optimizer.param_groups for p in group["params"]]
+        if len(gates) != len(optimized) or {id(p) for p in gates} != {id(p) for p in optimized}:
+            raise RuntimeError("Optimizer membership differs from the gate parameters")
+        if {id(p) for p in trainer.model.parameters() if p.requires_grad} != {id(p) for p in gates}:
+            raise RuntimeError("Trainable parameters include frozen backbone or factors")
+        if state.global_step == 0 and optimizer.state:
+            raise RuntimeError("A fresh run must have fresh optimizer state")
+        trainer.control_state["first_pass"] = {
+            "endpoint_step": self.endpoint,
+            "scheduler_horizon": trainer.run_config.max_steps,
+            "plateau_stop_effect": "diagnostic only; train through one complete data pass",
+        }
+        ValidationMonitor.on_train_begin(self, args, state, control, **kwargs)
+
+    def on_pre_optimizer_step(self, args, state, control, **kwargs):
+        trainer = self.trainer
+        start = trainer.committed_examples
+        order = trainer.order_sampler.order(0)
+        expected = [
+            trainer.example_ids[i] for i in order[start : min(start + self.effective, len(order))]
+        ]
+        if not expected or trainer.pending_ids != expected:
+            raise RuntimeError("First-pass data order skipped, repeated or exceeded its endpoint")
+        # Prepared rows expose the target counts checked by the causal collator.
+        expected_targets = sum(
+            trainer.train_dataset[i]["valid_token_count"]
+            for i in order[start : start + len(expected)]
+        )
+        if trainer.window_count != expected_targets:
+            raise RuntimeError("Accumulation denominator differs from valid next-token targets")
+
+    def on_step_end(self, args, state, control, **kwargs):
+        ValidationMonitor.on_step_end(self, args, state, control, **kwargs)
+        if state.global_step >= self.endpoint:
+            control.should_training_stop = control.should_save = True
 
 
 def validate_training_binding(prepared, artifacts):
@@ -259,6 +317,10 @@ def main():
     parser.add_argument("--lm-interval", type=int, default=100)
     parser.add_argument("--downstream-interval", type=int, default=250)
     parser.add_argument("--profile-updates", type=int, default=0)
+    parser.add_argument("--initial-gate", type=float, default=0.99)
+    parser.add_argument(
+        "--first-pass", action="store_true", help="Ignore plateau stopping; end at one data pass"
+    )
     parser.add_argument("--resume", type=Path)
     parser.add_argument("--wandb-mode", choices=("online", "offline", "disabled"), default="online")
     args = parser.parse_args()
@@ -270,9 +332,17 @@ def main():
         parser.error("Independent uses GPU0; cutoff uses GPU1")
     if args.profile_updates and not 10 <= args.profile_updates <= 20:
         parser.error("The diagnostic profile requires 10–20 updates")
+    if not 0 < args.initial_gate < 1:
+        parser.error("Initial normalized gates must be strictly inside (0, 1)")
+    if args.formulation != "independent" and (args.initial_gate != 0.99 or args.first_pass):
+        parser.error("Configurable initialization and first-pass mode require independent gates")
+    if args.first_pass and args.profile_updates:
+        parser.error("A scientific first-pass run cannot also be a diagnostic profile")
     runtime()
     args.targets = args.input_root / f"{args.formulation}-targets.json"
     targets, sources = target_configuration(args)
+    if args.formulation == "independent":
+        targets = [replace(target, initial_gates=args.initial_gate) for target in targets]
     expected = [f"model.layers.{i}.mlp.{p}" for i in range(28) for p in qg.PROJECTIONS]
     if [p for p, _ in sources] != expected or any(
         t.formulation != args.formulation for t in targets
@@ -280,8 +350,8 @@ def main():
         raise ValueError("Expected exactly all 84 ordered original MLP targets")
     for target in targets:
         if args.formulation == "independent":
-            if target.initial_gates != 0.99:
-                raise ValueError("Expected fresh independent .99 initialization")
+            if target.initial_gates != args.initial_gate:
+                raise ValueError("Independent initialization differs from the declared value")
         elif (
             target.temperature != 32
             or abs(
@@ -323,6 +393,8 @@ def main():
         "status": "running",
         "dependency_head": DEPENDENCY_HEAD,
         "formulation": args.formulation,
+        "initial_gate": args.initial_gate if args.formulation == "independent" else None,
+        "first_pass": args.first_pass,
         "physical_gpu": args.physical_gpu,
         "diagnostic_only": bool(args.profile_updates),
         "profile_updates": args.profile_updates,
@@ -361,6 +433,10 @@ def main():
             "tokenization": data.manifest["tokenization"],
         }
         report["declared_horizon_exposure"] = token_exposure(data, config, config.max_steps)
+        if args.first_pass:
+            effective = config.microbatch_size * config.accumulation_steps
+            endpoint = (len(data) + effective - 1) // effective
+            report["planned_exposure"] = token_exposure(data, config, endpoint)
         codec = ReferencedFactors(sources)
         report["factor_sources"] = codec.references
         snapshot_dir = args.output / "executed-source"
@@ -383,6 +459,15 @@ def main():
             raise RuntimeError("Unexpected trainable gate count")
         collator = TrainingNextTokenCollator(tokenizer.pad_token_id or tokenizer.eos_token_id)
         report["numerical_controls"] = numerical_controls(handle, data, collator)
+        if args.formulation == "independent" and args.initial_gate != 0.99:
+            report["numerical_controls"]["initialized_vs_source"] = report[
+                "numerical_controls"
+            ].pop("near_open_vs_source")
+            report["initialization_interpretation"] = (
+                f"Each targeted matrix is intentionally multiplied by {args.initial_gate:g}; "
+                "its difference from the source is an intervention, not reconstruction error. "
+                "Only source-repeat, dense-SVD and all-open controls test reconstruction."
+            )
         if not report["numerical_controls"]["accepted_roundoff"]:
             write_json(args.output / "report.json", report)
             raise RuntimeError("LM numerical controls require diagnosis")
@@ -391,6 +476,14 @@ def main():
         report["setup_peak_allocated_bytes"] = torch.cuda.max_memory_allocated()
         report["setup_peak_reserved_bytes"] = torch.cuda.max_memory_reserved()
         if not args.resume:
+            for module in handle.gated_modules().values():
+                expected = torch.tensor(args.initial_gate, dtype=torch.float32, device="cuda:0")
+                if args.formulation == "independent" and not torch.equal(
+                    module.gate_logits.detach(), torch.logit(expected).expand_as(module.gate_logits)
+                ):
+                    raise RuntimeError(
+                        "Fresh independent logits differ from declared initialization"
+                    )
             torch.save(codec.snapshot(handle), args.output / "initial-gates.pt")
             write_json(args.output / "initial-profile.json", gate_state(handle))
         metadata = {
@@ -405,15 +498,20 @@ def main():
                 "minimum_steps": 300,
                 "patience": 3,
                 "relative_anchor_improvement": 0.001,
+                "plateau_stop_effect": "diagnostic only" if args.first_pass else "stop training",
             },
             "cadence": {"lm": args.lm_interval, "downstream": args.downstream_interval},
             "diagnostic_profile_updates": args.profile_updates,
+            "initial_gate": report["initial_gate"],
+            "first_pass": args.first_pass,
         }
         tracking = start_tracking(
             metadata | {"config": asdict(config)},
             args.output,
             project="qwen-spectral-gates",
-            name=f"fineweb-{args.formulation}" + ("-profile" if args.profile_updates else ""),
+            name=f"fineweb-{args.formulation}"
+            + (f"-init{args.initial_gate:g}-first-pass" if args.first_pass else "")
+            + ("-profile" if args.profile_updates else ""),
             group="ticket020-fineweb",
             mode=args.wandb_mode,
             resume_id=(
@@ -445,7 +543,13 @@ def main():
             batch_size=4,
             lm_batch_size=4,
         )
-        monitor_class = ProfileMonitor if args.profile_updates else MemoryMonitor
+        monitor_class = (
+            ProfileMonitor
+            if args.profile_updates
+            else MatchedFirstPassMonitor
+            if args.first_pass
+            else MemoryMonitor
+        )
         monitor = monitor_class(
             evaluator,
             history_path=args.output / "evaluation.jsonl",
@@ -461,6 +565,14 @@ def main():
         trainer.save_model(args.output / "final")
         report["final_step"] = trainer.state.global_step
         report["actual_exposure"] = token_exposure(data, config, trainer.state.global_step)
+        if args.first_pass and (
+            trainer.state.global_step != monitor.endpoint
+            or trainer.committed_examples != len(data)
+            or len(set(trainer.data_trace) | trainer.prior_seen_ids) != len(data)
+        ):
+            raise RuntimeError(
+                "First-pass endpoint did not consume every training chunk exactly once"
+            )
         actual_targets = trainer.prior_answer_tokens + trainer.answer_tokens
         if actual_targets != report["actual_exposure"]["valid_targets"]:
             raise RuntimeError("Observed target exposure differs from exact data order")

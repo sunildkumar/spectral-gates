@@ -61,7 +61,8 @@ coverage, failure behavior, journal recovery and state preservation.
 
 All 84 original MLP factors from ticket016 are shared immutable inputs. The
 runner checks original/unscaled provenance and exact target coverage. Fresh
-independent gates start at 0.99. Cutoffs use the recorded extended version:
+independent gates default to 0.99; `--initial-gate` selects another uniform
+interior value and records it in the manifest and run metadata. Cutoffs use the recorded extended version:
 `g_i = sigmoid((c-i)/32)`, `c = C*sigmoid(b)`,
 `c_init = 1024 + 32*logit(.99)`, and
 `C = 1024 + 64*logit(.99)`. The last gate starts at 0.99.
@@ -115,6 +116,15 @@ resume verification. Diagnostic learned gates are discarded; research runs
 restart from the original near-open configuration. A measured research plan
 must be reviewed before omitting `--profile-updates` to launch a longer run.
 There is no arbitrary wall-clock cutoff.
+
+For a matched initialization comparison, `--first-pass` retains LM-only minimum
+CE selection (including step zero) and diagnostic patience, but trains through
+exactly one seeded data permutation. The scheduler horizon stays at
+`--max-steps 1000`; the data endpoint is step 956, including the final 13 chunks.
+Every window checks IDs and its valid-target denominator. Fresh optimizer
+membership is checked, and ordinary identity-checked resume remains available.
+The [0.5 comparison plan](experiments/fineweb-next-token/INITIALIZATION.md)
+records the currently requested comparison.
 
 For the declared research run, select an existing general environment and the
 existing ignored tracking environment file before launching:

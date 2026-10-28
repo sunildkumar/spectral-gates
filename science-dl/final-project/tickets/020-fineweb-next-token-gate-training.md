@@ -1,6 +1,9 @@
 # 020: Train spectral gates on FineWeb and measure downstream transfer
 
-**Status:** Complete and verified; awaiting PR review, unmerged. The requested
+**Status:** Prior runs and continuation complete and verified; the requested
+[fresh 0.5 initialization comparison](../experiments/fineweb-next-token/INITIALIZATION.md)
+is prepared with results and verification pending. PR remains draft and unmerged.
+The completed
 independent continuation completes the existing first pass and selects step 956:
 CE **3.052758077**, macro **47.747731981** (**+0.088289 points** over step 400).
 All 61,133 chunks / 22,284,357 targets are consumed once, including the final
