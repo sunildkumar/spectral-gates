@@ -146,6 +146,7 @@ Set `HF_HOME` to the existing pinned-model cache for the pretrained check.
 Once that runtime and model cache are prepared, these verification commands need
 no downloads, GPU job or benchmark assessment. LoRA fixtures skip explicitly when
 the optional dependency is absent; a skipped run does not verify LoRA.
+CI installs the `lora` group for a dedicated adapter integration check.
 
 The integration follows the [PEFT 0.21.0 LoRA documentation](https://huggingface.co/docs/peft/v0.21.0/en/package_reference/lora)
 and [adapter injection guide](https://huggingface.co/docs/peft/v0.21.0/en/developer_guides/low_level_api).

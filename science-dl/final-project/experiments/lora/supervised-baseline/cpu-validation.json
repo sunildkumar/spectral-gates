@@ -1,52 +1,72 @@
 {
-  "schema_version": 1,
-  "phase": "CPU implementation verified; GPU research campaign incomplete",
-  "source_head": "81d17f9d7ce413411f05d1c1b7f8d4d74c8518be",
+  "schema_version": 2,
+  "phase": "PEFT CPU implementation verified; GPU research campaign incomplete",
+  "source_head": "d4c5f0e189b8a9732b4cd056e9c5dab842fcfefd",
   "dependency_head": "3042017a433eb9da84953025b2640fd5377cb1c3",
-  "observed_origin_main": "eb6cd5629df361fd7059bbeb1f90abed9f7f5cf9",
   "source_sha256": {
     "gate_training.py": "beee203890e2f47be8683ab86145c1309ab148c7a2c64f216977ca1fe3742e56",
-    "lora_adapters.py": "06ef921b1a762966c989ad1ad44cd0eeb6a11d97844bcd8f49eac0228c106ac9",
-    "lora_campaign.py": "10dd9c21221e340bad7a8eecb82b68c647aaf1c30d9d2428cdf963955c27a1fd",
-    "verify_lora_cpu.py": "2a9353160c91e0a2d19ce1d825e981b95c7cb3dc2e5a042d1d3d59e1ac02c806",
+    "lora_adapters.py": "0ff8108d1b949486cf8155b44df09f01516947b43282f556b07ba59b7b1c9cc9",
+    "lora_campaign.py": "0f91ffbe467f1dfd1a325579242617ff2e0ea695fc0d6a38812adf0d2ddbed0d",
+    "verify_lora_cpu.py": "261f8684592edd3939c6589c356729bc6c4cfb0938918739d6b83f0e4084c9b2",
     "supervised_campaign.py": "6a413f94d8438c81916f3cff1d3377ac7153b89d10f3c214ac8c73352baf578d",
     "supervised_training.py": "5241dcc37a67b6f603ed3f17de14068c40a269a57af9665e65b40c88d10c6d2c",
     "supervised_tasks.py": "396576ce0bb00e5c130e28defe5034026550888c679c5818346589d88a7647c5",
     "gate_data.py": "e3ab73419afed7e00fd93eebd9ec11d2e2d5ed173a99240b78bcbfa1ba6d2544",
-    "tests/test_lora.py": "d39b4d14ad71902e4cc42b7dd40f1a134b093c4f5a1b6197abf823fee6a52a0f",
-    "tests/test_supervised_campaign.py": "8819f09453c5d318a2590a5a7fb87a3bb40c0ef39be151979c548832ec5c4e8a"
+    "pyproject.toml": "f898f227396e556471d2f0fad4e448c6c724fc19140a03e0c8d93eba8434ece1",
+    "uv.lock": "cbd529dd9385e330ee0e8cac062daf4ed4b31eba0bc778a0f23239698f270cb9",
+    "tests/test_lora.py": "d0d12022f525d39750680c0b1ec6ab75c8504d6cf0e0ad4f132a93d895367c23",
+    "tests/test_supervised_campaign.py": "23f638ae88f2289253b6110d44366377203cfbd547f5043bd922c4582426bfde"
   },
   "environment": {
-    "path": "/millcreek/home/sunil/.codex/worktrees/91bb/nyu/science-dl/final-project/.venv",
-    "execution": "uv run --no-sync",
-    "synchronized": false,
-    "torch": "2.14.1+cu126",
-    "transformers": "5.20.2",
-    "peft_installed": false,
-    "new_dependencies": [],
+    "temporary_test_environment": "/tmp/ticket024-peft-test",
+    "read_only_core_reference": "/millcreek/home/sunil/.codex/worktrees/91bb/nyu/science-dl/final-project/.venv",
+    "setup": "uv venv; uv pip install --no-deps peft==0.21.0; .pth points to existing core site-packages",
+    "shared_environment_synchronized": false,
+    "actual_versions": {
+      "peft": "0.21.0",
+      "torch": "2.14.1+cu126",
+      "transformers": "5.20.2",
+      "accelerate": "1.11.0",
+      "huggingface-hub": "2.3.0",
+      "tokenizers": "0.23.3",
+      "safetensors": "0.8.0",
+      "numpy": "2.5.4"
+    },
+    "base_packages_with_changed_versions": [],
+    "peft_required_dependencies_satisfied": true,
+    "existing_locked_package_versions_retained": true,
     "CUDA_VISIBLE_DEVICES": "",
-    "cpu_threads": 1
+    "cpu_threads": 1,
+    "host": "bumbershoot2"
+  },
+  "implementation": {
+    "library": "peft",
+    "version": "0.21.0",
+    "apis": [
+      "LoraConfig",
+      "inject_adapter_in_model",
+      "get_peft_model_state_dict",
+      "set_peft_model_state_dict"
+    ],
+    "custom_lora_forward_present": false,
+    "checkpoint_format": "qwen-mlp-peft-lora",
+    "checkpoint_version": 2,
+    "optimizer": "existing shared Adam; both A and B trainable; no LoRA-FA/LoRA+ variant"
   },
   "tests": {
-    "command": "uv run --no-sync pytest -q tests/test_lora.py tests/test_gate_training.py tests/test_supervised_training.py tests/test_supervised_campaign.py tests/test_gate_data.py tests/test_supervised_tasks.py --junitxml=/tmp/ticket024-cpu-tests.xml",
+    "command": "uv run --no-sync python -m pytest -q tests/test_lora.py tests/test_gate_training.py tests/test_supervised_training.py tests/test_supervised_campaign.py tests/test_gate_data.py tests/test_supervised_tasks.py --junitxml=/tmp/ticket024-peft-cpu-tests.xml",
     "passed": 99,
     "failed": 0,
+    "skipped": 0,
     "subtests_passed": 6,
-    "seconds": 39.36,
+    "seconds": 45.99,
     "log": {
-      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket024/cpu-81d17f9/cpu-tests.txt",
-      "sha256": "932a4251c745aef8c65a8f0b53cded15ed03507d7d87bd71d275303c37f41510"
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket024/cpu-peft-d4c5f0e/cpu-tests.txt",
+      "sha256": "e163856ed64ef3c8b51754c87a80cbb089cfaa888d6749e641e9cd6657ff5587"
     },
     "junit": {
-      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket024/cpu-81d17f9/cpu-tests.xml",
-      "sha256": "ccca3eb09d41e5395d182d7b62a2488faf3104a8bafb9a5f288b6c486b68a495"
-    },
-    "initial_implementation_failure": {
-      "passed": 53,
-      "failed": 3,
-      "cause": "Shared selected-checkpoint code assumed a spectral targets envelope despite the custom codec.",
-      "resolution": "Custom codecs own detached CPU snapshots; default spectral behavior is retained.",
-      "final_status": "resolved; all affected tests pass"
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket024/cpu-peft-d4c5f0e/cpu-tests.xml",
+      "sha256": "6839f8a56108ebe9e47606edf7108f71df4a520a8d4211697d840265cc1cd340"
     }
   },
   "lint": {
@@ -62,20 +82,33 @@
   },
   "git_diff_check": "passed",
   "pinned_model": {
-    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket024/cpu-81d17f9/pinned-model-cpu.json",
-    "sha256": "b5bbb8143861d48139fe7c6d301a20c5b66f9c1734d2ffa7ffaa9ac6ea1aea96"
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket024/cpu-peft-d4c5f0e/pinned-model-cpu.json",
+    "sha256": "4406cdf50d5632e59b41be3157bf2c3c066677e378899eab7e615c58b0dff9d6"
   },
   "tracked_pinned_model": {
-    "sha256": "411b91f9d4951bb6d5ea461df6c2951432643c985eb43abf03151cb73f0dd157",
+    "sha256": "06d01cefc86c351ca507cb1af909bcecf531b58b44e78d9257b67a1958d4e250",
     "parsed_data_equal_to_persistent": true,
-    "canonical_json_sha256": "6fdc098e2bba459527f5f32ad6cca17d84acd1f2e1f6def04cda88d70f70a26a",
+    "canonical_json_sha256": "1ac751bfdb05e2020e65d386ddd6429ccb7046b6bb96a9d10b21949bfa0b3762",
     "canonical_serialization": "json.dumps(sort_keys=True, separators=(comma, colon)), UTF-8"
   },
-  "plan": {
-    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket024/cpu-81d17f9/plan.json",
-    "sha256": "e5e10307b03f2bba37d42387e4e0bb49139afdab78b744abef87fc40f98c24eb"
+  "historical_native_cpu_evidence": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket024/cpu-81d17f9/cpu-validation.json",
+    "sha256": "5386b4ab72b566f0ba22d3f8c73f0ad9359cba2082c0623b68d04fd0810235dd"
   },
-  "plan_identity_sha256": "d63b8a7fa18e3bc5ff33cd699c995cbc95d0d12eaf96433dbaa4898768a7e3b8",
+  "gpu_jobs_launched": 0,
+  "assessment_measurements": 0,
+  "remaining_unverified": [
+    "GPU shape/throughput profiling",
+    "bounded LR pilots after root approval",
+    "actual-model training selected reload and resumed-update verification",
+    "eight task fits and matched assessment comparisons",
+    "completed/reviewed Ticket023 selected results"
+  ],
+  "plan": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket024/cpu-peft-d4c5f0e/plan.json",
+    "sha256": "790b835faa762193297faaed29652754c482f15908a996a2bae093061207ff56"
+  },
+  "plan_identity_sha256": "e09ebe850fe191e9942de39ef6fdb9035ad9756910cc761cc2d0c15bafe48325",
   "manifest_identity_sha256": "9bf236ddf37d583cdd9cbcbe240e136e70334f8241f835e319a68b443e33999c",
   "gate_plan": {
     "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/plan-v2.json",
@@ -83,16 +116,17 @@
   },
   "declared_jobs": {
     "path": "declared-jobs.jsonl",
-    "sha256": "903e9acc8987f8f681d2363caa63cc9b5dd33951a32f9e8c6dc9316aa548c50c",
+    "sha256": "e14a363e7c01b33701375e8d75d29ed65c01c2f1344174bd57edb02e9776b862",
     "count": 8
   },
-  "gpu_jobs_launched": 0,
-  "assessment_measurements": 0,
-  "remaining_unverified": [
-    "GPU shape/throughput profiling",
-    "bounded LR pilots after root approval",
-    "actual-model selected reload and resumed-update verification",
-    "eight task fits and matched assessment comparisons",
-    "completed/reviewed Ticket023 selected results"
-  ]
+  "ci": {
+    "workflow": ".github/workflows/final-project.yml",
+    "sha256": "c79eb066eb43eb7c4ba373b9c437bad0486a5f42e00d84ab0bf0219479b4f62f",
+    "checks": [
+      "YAML parsing",
+      "PEFT group required by each dedicated check",
+      "bash syntax"
+    ],
+    "github_execution_verified": false
+  }
 }

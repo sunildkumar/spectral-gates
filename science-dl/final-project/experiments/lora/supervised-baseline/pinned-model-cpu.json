@@ -5,14 +5,16 @@
   },
   "runtime": {
     "torch": "2.14.1+cu126",
-    "transformers": "5.20.2"
+    "transformers": "5.20.2",
+    "peft": "0.21.0"
   },
   "device": "cpu",
   "benchmark_data_loaded": false,
   "optimizer_updates": 0,
   "adaptation_identity": {
     "family": "lora",
-    "implementation": "native-torch-rank-one-v1",
+    "implementation": "huggingface-peft",
+    "peft_version": "0.21.0",
     "model": "Qwen/Qwen3-0.6B-Base",
     "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
     "base_sha256": "cf526b7b44dfe23145445abd5004ad7e9e306f53f72f52a0735fecc5a20bcc35",
