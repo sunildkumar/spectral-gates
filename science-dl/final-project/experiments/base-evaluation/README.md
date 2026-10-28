@@ -4,7 +4,8 @@ The unchanged pinned Qwen3-0.6B Base scores **46.95824329** on the eight-task
 macro convention. FineWeb validation CE is **3.060711653**, with perplexity
 **21.34274038**. All required measurements and verification pass. This establishes
 a fixed reference for later interventions; it does not measure gate-training gains.
-The implementation is published separately from its unmerged dependency.
+The data/scorer dependency was merged into `main` through
+`8b79af973bd32577715b2fa7a2b2e70464bca1d0`; the baseline PR targets `main`.
 
 | Task | Fixed scoring protocol | Score sum / rows | Primary score |
 | --- | --- | ---: | ---: |
@@ -53,7 +54,9 @@ The model is
 `Qwen/Qwen3-0.6B-Base@da87bfb608c14b7cf20ba1ce41287e8de496c0cd`.
 Dependency head is `25c0459217e9a8e3327e72c2c32b331212e401f9`
 on `codex/ticket-017-evaluation-suite-and-fineweb-data`.
-Code head is `039bbec` on `codex/ticket-018-base-evaluation-baselines`.
+The original executed-code publication head is `039bbec` on
+`codex/ticket-018-base-evaluation-baselines`; this historical provenance remains
+fixed after rebasing the branch onto `main`.
 The [frozen suite](suite-v1.json) predates scoring and binds all manifests,
 ordered monitoring IDs, protocols and weights.
 
