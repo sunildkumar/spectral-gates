@@ -1,8 +1,9 @@
-# Rank-one supervised LoRA preparation
+# Rank-one supervised LoRA baseline
 
-**CPU implementation and bounded GPU qualification verified; research campaign
-incomplete. Keep the PR draft.** LR pilots, full fits and matched assessment remain
-unverified. GPU qualification uses the shared supervised campaign runner.
+**CPU implementation, bounded GPU qualification and all 24 LR pilots verified;
+research campaign incomplete. Keep the PR draft.** Full fits and matched
+assessment remain unverified. All stages use the shared supervised campaign
+runner.
 
 The comparison fits rank-one additive adapters on all 84 MLP projections of
 Qwen3-0.6B-Base revision `da87bfb608c14b7cf20ba1ce41287e8de496c0cd`.
@@ -31,10 +32,12 @@ CPU checks use PEFT 0.21.0, PyTorch 2.14.1+cu126, Transformers 5.20.2 and
 Accelerate 1.11.0 in a temporary PEFT-enabled environment. The running shared
 environment is unchanged. No quantization or mixed precision is introduced.
 
-[`lora_campaign.py`](../../../lora_campaign.py) prepares eight configurations
-from the hash-checked 023 plan and replayed 022 manifest. It deliberately leaves
-LRs and devices null and provides no training/dispatch CLI.
-[`declared-jobs.jsonl`](declared-jobs.jsonl) retains one configuration per task.
+[`lora_campaign.py`](../../../lora_campaign.py) prepares configurations
+from the hash-checked 023 plan and replayed 022 manifest. CPU preparation leaves
+LRs and devices null; execution planning resolves them and seals configuration,
+runtime and source references for the existing shared worker.
+[`declared-jobs.jsonl`](declared-jobs.jsonl) retains the historical CPU
+configuration per task.
 Use `supervised_campaign.build_task` to construct a task from its fitting and
 selection roles, then `build_lora_trainer` with an explicitly resolved `RunConfig`.
 This uses `GateTrainer` and its ordinary answer-only CE, whole-window target
@@ -127,10 +130,80 @@ Raw reports and frozen configuration live beneath
 `/millcreek/home/sunil/nyu-artifacts/science-dl/ticket024/execution-v1/qualification/`:
 `runs/counterfact-lora-r1-qualify/report.json`,
 `runs/bios_gender-lora-r1-qualify/report.json`, and `plan.json`.
-The separate `execution-v1/pilots/plan.json` and `launch-handoff.json` bind the
-proposed 24-candidate queue and four host launchers. That queue has not started.
+The original four-device `execution-v1/pilots/plan.json` is preserved unlaunched.
+The completed seven-device revision is `execution-v1/pilots-seven-v1/plan.json`,
+identity `c111c24a3204640490d2682a010bd40bde16c3674ecd91d706106fbb4e3bc3b8`.
+It preserves every scientific job, runtime and executed source; only device
+assignments and operational paths differ. Its `launch-handoff.json` binds the
+seven launcher hashes. All candidates use the shared executor and worker.
 Two bounded task checks establish execution/recovery fidelity, not all-task
 capacity or comparable held-out accuracy.
+
+### Bounded pilot results
+
+All 24 candidates passed the required integrity, coverage, selected-reload and
+resumed-update checks. Their initial adapter parameter hashes are identical;
+resumed adapter and optimizer errors are zero. Replaying the hash-bound metric
+histories reproduces checkpoint selection and patience, and every candidate
+stays within its half-epoch exposure cap. No assessment was evaluated.
+
+| Task | LR | Selected / ceiling update | Initial selection | Selected selection | Selection CE |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| counterfact | 1e-03 | 34 / 34 | 20.44% | 52.89% | 2.51714 |
+| hotpotqa | 1e-03 | 40 / 40 | 10.67% | 15.26% | 2.57600 |
+| fever | 1e-03 | 35 / 35 | 54.38% | 74.92% | 0.48647 |
+| bios_gender | 1e-03 | 108 / 108 | 76.15% | 99.61% | 0.01219 |
+| bios_profession | 1e-03 | 52 / 52 | 79.72% | 89.50% | 0.33513 |
+| epistemic | 1e-03 | 5 / 5 | 60.67% | 61.67% | 0.25932 |
+| wikidataqa | 1e-03 | 51 / 51 | 30.38% | 81.18% | 0.84277 |
+| truthfulqa | 1e-03 | 0 / 16 | 53.25% | 53.25% | 1.48029 |
+
+These are selection scores, not final assessment. TruthfulQA reports MC2
+probability mass; its CE is the separate pointwise training objective. All
+three TruthfulQA candidates select their zero-update initialization. The exact
+ranking chooses `1e-3` by an initial MC2 difference of about `2e-7` across GPU
+types. Since there have been no updates, this cannot establish an LR benefit.
+No TruthfulQA candidate improves its initial MC2 score. All proposed rates are
+at the upper tested boundary, so a global LR optimum is not established.
+
+The pilots total 1,023 optimizer updates and 130,944 committed fitting examples.
+Summed candidate wall time is 32,389.60 seconds, including selection, recovery
+and I/O; optimizer-update windows total 3,560.23 seconds. Different GPU types
+were used, so these totals are not a controlled speed comparison.
+[`pilot-candidates.jsonl`](pilot-candidates.jsonl) retains full-precision scalar
+measurements and raw-report hashes, while [`pilot-summary.json`](pilot-summary.json)
+binds the selection evidence, runtime and proposed full-fit plan.
+
+The unlaunched eight-fit proposal is `execution-v1/fits-seven-v1/plan.json`,
+identity `cb6a79c52d43cfa42175c47204f53e00deaf67da8d12085543daa0e4066049af`.
+It reuses the qualified source/runtime, starts fresh with seeds 11/13/17, and
+retains the four-epoch ceiling, full fitting diagnostics and full selection
+role. Matched assessment occurs after checkpoint selection. Its
+`launch-handoff.json` binds all seven launchers; `review-notes.json` flags the
+TruthfulQA null result. Full fits await review of this exact plan.
+
+### Bios gender: fast convergence and generalization
+
+The `1e-3` pilot's training answer-token CE falls from 3.924 at update 1 to
+0.0155 at update 10, after 1,280 fitting examples. Its selection CE falls from
+3.973 initially to 0.01514 at update 55 and 0.01219 at update 108; selection
+accuracy rises from 76.15% to 99.61%. At the selected checkpoint, CE on the
+256-row fitting diagnostic is 0.00245. This is a positive diagnostic
+generalization gap, while all three LR candidates' selection-loss curves
+continue improving through the pilot ceiling. The fitting diagnostic is a
+subset, so its CE is not the full fitting-role mean.
+
+This binary, one-token task has strong direct cues. A rule matching unambiguous
+`he/his/him/himself` versus `she/her/hers/herself` in biography text covers
+94.86% of fitting examples and 94.67% of selection examples, with 100% accuracy
+on the covered examples in each role. This supports an easy, ceiling-limited
+within-dataset classification interpretation. The first trained selection
+measurement is at update 55, so selection accuracy at update 10 is unmeasured.
+These observations do not establish absence of later overfitting or
+out-of-domain robustness. Assessment has not been evaluated.
+
+Detailed measurements and methods are in `execution-v1/pilots-seven-v1/`:
+`bios-gender-loss-diagnostic.json` and `bios-gender-generalization-gap.json`.
 
 ## Pilot and fitting sequence
 
@@ -144,13 +217,13 @@ capacity or comparable held-out accuracy.
    microbatch dividing 128. Profile three effective-batch updates for throughput
    and memory; distinguish tokenization, validation and I/O. Preserve target
    counts/order. Initial capacity failures stop qualification for review.
-3. Proposed bounded LR tuning: `1e-4`, `3e-4`, `1e-3`, each at most 0.5 fitting
+3. Bounded LR tuning uses `1e-4`, `3e-4`, `1e-3`, each at most 0.5 fitting
    epochs per task (24 candidate fits total). Use identical initialization and
    seed roles, fitting/selection only, default quarter-epoch measurements and
    actual rounded update counts. Compare selected primary scores, then CE,
    earliest selected step and lower LR on exact ties. Record all candidate
    curves, exposure, validation access, runtime and VRAM, including failures.
-   This is a proposal, not approval for those runs.
+   Pilot evidence and costs remain separate from the subsequent full fits.
 4. Restart each winner from its zero-update initialization and fit with the
    frozen four-epoch policy. Verify initial/final/selected integrity, exact
    exposure, selected reload and a relocated resumed-update comparison on the
