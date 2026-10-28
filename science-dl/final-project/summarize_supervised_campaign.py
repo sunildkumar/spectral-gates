@@ -342,9 +342,11 @@ def collect(plan_path, baseline_index, *, repetitions=2000):
         if status != "completed":
             item = {"id": job["id"], "status": status, "output": str(root)}
             if status == "failed" and (root / "report.json").exists():
+                failed_report = read(root / "report.json")
                 item.update(
                     report=reference(root / "report.json"),
-                    error=read(root / "report.json").get("error"),
+                    error=failed_report.get("error"),
+                    elapsed_seconds=failed_report.get("elapsed_seconds", 0),
                 )
             (failures if status == "failed" else pending).append(item)
             continue
@@ -439,6 +441,19 @@ def collect(plan_path, baseline_index, *, repetitions=2000):
             }
         comparisons.append(comparison)
         registry.append(entry)
+    qualification = []
+    for path in sorted((Path(plan["artifact_root"]) / "smoke").glob("*/report.json")):
+        raw = read(path)
+        qualification.append(
+            {
+                "report": reference(path),
+                "status": raw["status"],
+                "elapsed_seconds": raw.get("elapsed_seconds", 0),
+            }
+        )
+    fit_seconds = math.fsum(row["driver_elapsed_seconds"] for row in comparisons)
+    failed_seconds = math.fsum(row.get("elapsed_seconds", 0) for row in failures)
+    smoke_seconds = math.fsum(row["elapsed_seconds"] for row in qualification)
     return {
         "status": "complete" if len(comparisons) == 16 and not failures else "incomplete",
         "plan": reference(plan_path),
@@ -451,6 +466,14 @@ def collect(plan_path, baseline_index, *, repetitions=2000):
         "macro": macro(comparisons),
         "registry": registry,
         "paired_groups": groups,
+        "cost": {
+            "completed_fit_driver_seconds": fit_seconds,
+            "failed_fit_driver_seconds": failed_seconds,
+            "qualification_driver_seconds": smoke_seconds,
+            "cumulative_measured_gpu_driver_seconds": fit_seconds + failed_seconds + smoke_seconds,
+            "qualification_reports": qualification,
+            "exclusions": "Ongoing fits, process import/launch, CPU preparation/tests and the pre-fit PATH failures; these are not complete allocated-device wall hours.",
+        },
         "reporter_source": reference(__file__),
     }
 
@@ -488,11 +511,36 @@ def publish(summary, output):
         "",
         *overview(summary["completed"]),
         "",
-        "Scores are percentages; deltas are percentage points. Each row uses identical base/initial/selected membership.",
-        "",
-        "| Task | Gates | Base | Initial | Selected | Δ base | Δ initial | Selected CE | Selected/stop/ceiling | Seen rows | Driver min |",
-        "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
+    complete_macros = [
+        (family, value)
+        for family, value in summary["macro"].items()
+        if value["status"] == "complete"
+    ]
+    if complete_macros:
+        lines.extend(
+            [
+                "Equal-task means across all eight primary metrics (one seed per task/formulation):",
+                "",
+                "| Gates | Base | Initial | Selected | Δ base | Δ initial |",
+                "| --- | ---: | ---: | ---: | ---: | ---: |",
+                *[
+                    f"| {family} | {100 * value['base']:.2f} | {100 * value['initial']:.2f} "
+                    f"| {100 * value['selected']:.2f} | {100 * value['selected_minus_base']:+.2f} "
+                    f"| {100 * value['selected_minus_initial']:+.2f} |"
+                    for family, value in complete_macros
+                ],
+                "",
+            ]
+        )
+    lines.extend(
+        [
+            "Scores are percentages; deltas are percentage points. Each row uses identical base/initial/selected membership.",
+            "",
+            "| Task | Gates | Base | Initial | Selected | Δ base | Δ initial | Selected CE | Selected/stop/ceiling | Seen rows | Driver min |",
+            "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+        ]
+    )
     for row in summary["completed"]:
         lines.append(
             f"| {row['task']} | {row['formulation']} | {100 * row['base']['primary_score']:.2f} "
@@ -509,6 +557,19 @@ def publish(summary, output):
             "Paired group intervals describe adaptation-disjoint assessment sampling, not seed/pretraining uncertainty.",
             "CounterFact and TruthfulQA assessment groups were historically monitored. One seed per task/formulation.",
             "Driver time includes setup, diagnostics, controls, assessment and recovery; it excludes process import/launch.",
+            (
+                f"Cumulative measured GPU driver time from finished reports: {summary['cost']['cumulative_measured_gpu_driver_seconds'] / 3600:.2f} hours "
+                f"({summary['cost']['completed_fit_driver_seconds'] / 3600:.2f} completed-fit hours, "
+                f"{summary['cost']['qualification_driver_seconds'] / 60:.2f} qualification minutes, "
+                f"{summary['cost']['failed_fit_driver_seconds'] / 60:.2f} failed-fit minutes). "
+                "Ongoing fits, CPU preparation/tests and pre-fit PATH failures are excluded."
+            ),
+            *[
+                f"{row['id']} retained step 0, the untrained near-open initialization; "
+                "no later checkpoint improved the declared selection rule."
+                for row in summary["completed"]
+                if row["selection"]["step"] == 0
+            ],
         ]
     )
     (output / "README.md").write_text("\n".join(lines) + "\n")
