@@ -114,6 +114,13 @@ task score, reusable next-token LM evaluator, immutable baseline outputs and
 verification commands. [Baseline evidence](experiments/base-evaluation/README.md)
 records the task and LM measurements for callback reuse.
 
+[Training-time multidataset evaluation](MULTIDATASET_EVALUATION.md) extends the
+shared validation callback with independent LM/downstream cadence, frozen
+baseline deltas, complete-suite macro scores, durable retry/resume and existing
+W&B tracking. [Callback verification](experiments/multidataset-evaluation/README.md)
+separates CPU integration and pretrained subset smoke evidence from scientific
+gate training. Downstream results remain diagnostic; 020 selects using LM CE.
+
 [Qwen controlled recovery](QWEN_RECOVERY.md) documents the fixed FineWeb sample,
 saved-basis teachers, bounded target caches and layer/logit matching protocol.
 
