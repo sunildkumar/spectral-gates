@@ -76,6 +76,16 @@ The standard Trainer checkpoint also retains optimizer, scheduler, RNG,
 permutation/cursor, selection and LM stopping state. A resume must use the same
 configuration, inputs and executed sources. Initial, final and selected gate
 files remain separate from rotating periodic checkpoints.
+The shared checkpoint's legacy `answer_tokens` counter stores valid next-token
+targets for this objective; public diagnostics use `valid_targets_seen`.
+
+`report_fineweb_gates.py --runs <completed-run> ... --output <new-report-root>`
+audits raw example sums/counts, macro arithmetic, checkpoint selection/patience,
+every seeded chunk window and the final data cursor. It verifies retained
+artifact/source/factor hashes and exports per-task curves, fitting/LM curves and
+initial/selected/final maps containing all 84 × 1,024 gates. The output retains
+its exact reporting source and complete numeric summaries. Incomplete research
+runs fail rather than producing a partial comparison.
 
 ## Execution
 

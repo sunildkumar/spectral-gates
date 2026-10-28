@@ -167,5 +167,32 @@
     "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket020/implementation-verification-v1.json",
     "sha256": "22447dd9d15e6a4c7f7e6f7823dc06b99e49150d28a0ac23bab58689e07797f1",
     "bytes": 1611
+  },
+  "reporting_verification": {
+    "source": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket020/profile-summary-audited-v3/reporting-source.py",
+      "sha256": "f92ba85f35014216d5838b173d850f960e9e87112cbbcd20f5d71a3c3eb2e2ca"
+    },
+    "profiles": {
+      "independent": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket020/profile-summary-audited-v3/independent-summary.json",
+        "sha256": "ae1c175acac317a19839e290523431c77bf211d66365079314b95c461528e55c"
+      },
+      "cutoff": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket020/profile-summary-audited-v3/cutoff-summary.json",
+        "sha256": "9e9b750f310eb3bc3e8cdd33ead6e8ebf37da87e3cb799aba1242b9f29e1cb8f"
+      }
+    },
+    "checks": [
+      "all retained artifact hashes",
+      "independent row sums and macro arithmetic",
+      "minimum/tie and patience replay",
+      "every seeded chunk/target window and final cursor",
+      "source/factor provenance"
+    ],
+    "inspected_figures": [
+      "independent-learning.png",
+      "cutoff-gates.png"
+    ]
   }
 }
