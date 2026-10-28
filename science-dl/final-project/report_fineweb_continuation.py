@@ -11,6 +11,8 @@ import json
 import math
 from pathlib import Path
 
+import torch
+
 from complete_fineweb_first_pass import parent_files
 from gate_training import file_digest
 from multidataset_evaluation import EvaluationJournal
@@ -128,6 +130,58 @@ def plot_overview(report, updates, events, output):
     plt.close(figure)
 
 
+def audit_optimizer_scheduler(run, report, updates):
+    """Check Adam's final clock and every update's original cosine learning rate."""
+    config = report["config"]
+    step = report["final_step"]
+    checkpoint = run / f"checkpoint-{step}"
+    optimizer = torch.load(checkpoint / "optimizer.pt", map_location="cpu", weights_only=True)
+    scheduler = torch.load(checkpoint / "scheduler.pt", map_location="cpu", weights_only=True)
+    groups = optimizer["param_groups"]
+    if (
+        config["scheduler"] != "cosine"
+        or config["warmup_steps"] != 0
+        or len(groups) != 1
+        or len(groups[0]["params"]) != 84
+        or set(groups[0]["params"]) != set(optimizer["state"])
+        or any(float(state["step"]) != step for state in optimizer["state"].values())
+        or scheduler["last_epoch"] != step
+        or scheduler["_step_count"] != step + 1
+        or groups[0]["betas"] != (config["adam_beta1"], config["adam_beta2"])
+        or groups[0]["eps"] != config["adam_epsilon"]
+        or groups[0]["weight_decay"] != 0
+        or groups[0]["initial_lr"] != config["learning_rate"]
+    ):
+        raise ValueError("Final Adam/scheduler state differs from the original continued schedule")
+
+    def expected_lr(clock):
+        return config["learning_rate"] * 0.5 * (1 + math.cos(math.pi * clock / config["max_steps"]))
+
+    if any(
+        not math.isclose(
+            row["train/learning_rate"],
+            expected_lr(row["train/step"] - 1),
+            rel_tol=0,
+            abs_tol=1e-15,
+        )
+        for row in updates
+    ) or any(
+        not math.isclose(value, expected_lr(step), rel_tol=0, abs_tol=1e-15)
+        for value in (groups[0]["lr"], *scheduler["_last_lr"])
+    ):
+        raise ValueError("Learning rates changed or restarted across the continuation")
+    return {
+        "adam_parameter_tensors": len(optimizer["state"]),
+        "all_adam_steps": step,
+        "scheduler_last_epoch": scheduler["last_epoch"],
+        "scheduler_horizon": config["max_steps"],
+        "all_update_learning_rates_match_original_cosine": True,
+        "first_resumed_learning_rate": updates[400]["train/learning_rate"],
+        "last_update_learning_rate": updates[-1]["train/learning_rate"],
+        "next_scheduled_learning_rate": groups[0]["lr"],
+    }
+
+
 def summarize(run, output):
     report = json.loads((run / "report.json").read_text())
     lineage = json.loads((run / "lineage.json").read_text())
@@ -217,6 +271,7 @@ def summarize(run, output):
         for path in paths
     ):
         raise ValueError("Missing/nonfinite all-target learning diagnostics")
+    optimizer_audit = audit_optimizer_scheduler(run, report, updates)
     runner = json.loads((run / "final/runner.json").read_text())
     exposure_audit = audit_exposure(report, updates, runner)
     if (
@@ -307,6 +362,7 @@ def summarize(run, output):
         "selection": report["selection"],
         "stopping_state": report["stopping_state"],
         "resume_verification": verified,
+        "optimizer_scheduler_audit": optimizer_audit,
         "selected_reload_comparison": reload_comparison,
         "raw_evaluation_audit": raw_audit,
         "selection_audit": selection_audit,
