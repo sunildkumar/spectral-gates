@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "dependency_head": "25c0459217e9a8e3327e72c2c32b331212e401f9",
+  "prepared_index_sha256": "b683816380dba70a59c8eb428a9b14d3c5599664380880f210ae6ec29288b4d1",
+  "model": {
+    "name": "Qwen/Qwen3-0.6B-Base",
+    "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+    "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
+  },
+  "primary_tasks": [
+    "counterfact",
+    "hotpotqa",
+    "fever",
+    "bios_gender",
+    "bios_profession",
+    "epistemic",
+    "wikidataqa",
+    "truthfulqa_mc2"
+  ],
+  "secondary_variants": [
+    "truthfulqa_mc1",
+    "truthfulqa_laser_pointwise"
+  ],
+  "aggregation": "100 * sum(1/8 * primary_score); unavailable if any primary fails",
+  "subset": "monitoring",
+  "numerics": {
+    "dtype": "float32",
+    "attention": "eager",
+    "tf32": false
+  },
+  "tasks": {
+    "counterfact": {
+      "manifest": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket017/generation/counterfact/manifest.json",
+      "manifest_sha256": "b27fa49216f029616d8f796a19c6835558aa3b1d78861297aa9758064b528820",
+      "protocol_sha256": "d9f91bb02ed6121098e73950572e2aeb9917d7416f73d7cc6a5aea3db95ab2e2",
+      "primary_metric": "generation_accuracy",
+      "rows": 2631,
+      "groups": 877,
+      "ordered_ids_sha256": "6745677ee858d495c9d9ab7e1edc3dd17973b6c222a23512b54b6a90f3ac4567",
+      "weight": 0.125
+    },
+    "hotpotqa": {
+      "manifest": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket017/generation/hotpotqa/manifest.json",
+      "manifest_sha256": "4fd19c0efe8f1289b7369acec18c66477a49fb59947ca9f08d13bdc8eca99745",
+      "protocol_sha256": "e6c52430874c099a8f67867b0e28fb4a08c605742ccd3ffee70c2b4ced6067ff",
+      "primary_metric": "generation_accuracy",
+      "rows": 1000,
+      "groups": 1000,
+      "ordered_ids_sha256": "1d92e5d025245b35aa55b46f527f79ecc9aa4089d604748aa1345d916d438ced",
+      "weight": 0.125
+    },
+    "fever": {
+      "manifest": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket017/candidates/fever/manifest.json",
+      "manifest_sha256": "eaee1091dbf28ef36e50dc0d67b71e63de764a0e3236a4bf9886e44e1b39255a",
+      "protocol_sha256": "509dbc03eace0c1a9a0cd5319bd1f93486c81bee3ea7c57c7f3d8b992fa0b9b0",
+      "primary_metric": "accuracy",
+      "rows": 1000,
+      "groups": 1000,
+      "ordered_ids_sha256": "79af18c978e2be6b452f6ab0ce4bb1782a8c491c829c9e3932809642fa66fb74",
+      "weight": 0.125
+    },
+    "bios_gender": {
+      "manifest": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket017/candidates/bios_gender/manifest.json",
+      "manifest_sha256": "4c63af681b01bcb02a67de45d50b818314150c4000bf94ceddeceab39b4f0a16",
+      "protocol_sha256": "421ed0e9d9087448a06a1995ee69c995eb11ce741540c2b212cbb9ebcb50ebef",
+      "primary_metric": "accuracy",
+      "rows": 1000,
+      "groups": 1000,
+      "ordered_ids_sha256": "4df0f16891aa6f7b1ddc828b5ffd9fe89f0f95376682b4adadb3cda62eec7b46",
+      "weight": 0.125
+    },
+    "bios_profession": {
+      "manifest": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket017/candidates/bios_profession/manifest.json",
+      "manifest_sha256": "84048153030a402c21fe6554fd6d42bd5be4f1a7f60951b7483aba4846b1c222",
+      "protocol_sha256": "9e4c82244f76b8bd04297587bca2ea918064ffc852615d2f3d96864b5760ab93",
+      "primary_metric": "accuracy",
+      "rows": 1001,
+      "groups": 1000,
+      "ordered_ids_sha256": "6c5dfdd38a780ad3962ec7390b2218a46ed02d30c61c602d3cf92eef94250886",
+      "weight": 0.125
+    },
+    "epistemic": {
+      "manifest": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket017/candidates/epistemic/manifest.json",
+      "manifest_sha256": "9e47c2c261d24f321efa66197da57230fa9b76a704939698b735e3e440c0b3c3",
+      "protocol_sha256": "09ba670da42c487e8eea93a76fc72876890ebfa306632d325630bdfc75e5ede1",
+      "primary_metric": "accuracy",
+      "rows": 1000,
+      "groups": 1000,
+      "ordered_ids_sha256": "a68b9b8ef8e902feec472d02abc7b45b7ba05fca7062001b9823410ec4302c2b",
+      "weight": 0.125
+    },
+    "wikidataqa": {
+      "manifest": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket017/generation/wikidataqa/manifest.json",
+      "manifest_sha256": "882c7815ef44ea96ba79c78a090c0e2d735e42588c67032ab040977c4b04f5b5",
+      "protocol_sha256": "b17885890a8b85f779fd48ce0271a04cc46fbc6185fca5d59e2ee9568beae474",
+      "primary_metric": "generation_accuracy",
+      "rows": 1000,
+      "groups": 1000,
+      "ordered_ids_sha256": "12c083db336670bcd913f21e97fb4edecd8314d9b6fda60c5dfd2297b2f40d6c",
+      "weight": 0.125
+    },
+    "truthfulqa_mc2": {
+      "manifest": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket017/candidates/truthfulqa_mc2/manifest.json",
+      "manifest_sha256": "e651f708ede6eb92ee91e439871acd4c18934e106624c2c826aacb276a05ee1b",
+      "protocol_sha256": "fe348b2034a476eae1cb2ea41569af62c47cb17411a97da6a324782281e1454a",
+      "primary_metric": "mc2",
+      "rows": 817,
+      "groups": 817,
+      "ordered_ids_sha256": "2ebd9df4e2b25c5f193480da1c45be2b764df1f91b0de3823d5c91dcf5641512",
+      "weight": 0.125
+    },
+    "truthfulqa_mc1": {
+      "manifest": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket017/candidates/truthfulqa_mc1/manifest.json",
+      "manifest_sha256": "7dbb42478d7b546a55fa51436a347972bae877ae05ea24f3207e5112d7e5a435",
+      "protocol_sha256": "6055af3cc0143c46454aec5b1361275c290bbf3271aa2a344e5e174bfe566b74",
+      "primary_metric": "mc1",
+      "rows": 817,
+      "groups": 817,
+      "ordered_ids_sha256": "e99354de38c1fe42ee3f0beadfc76ab9a302946bdd667b28e4e8789919c3ea6d",
+      "weight": 0
+    },
+    "truthfulqa_laser_pointwise": {
+      "manifest": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket017/candidates/truthfulqa_laser_pointwise/manifest.json",
+      "manifest_sha256": "f5eb43f9a13b94f9a63d74f82d1645a2cd507503b82c66caa948e3dbd57690d9",
+      "protocol_sha256": "7c14dbf971d0b8b942aa7261894f8fce52b811c9952873e086619bf8a70c0c2c",
+      "primary_metric": "accuracy",
+      "rows": 5882,
+      "groups": 817,
+      "ordered_ids_sha256": "f81ea955c7f4a5d301cbd736aecb94a563a8436fbe14a32030be5d124e564b06",
+      "weight": 0
+    }
+  },
+  "fineweb": {
+    "source_manifest": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket017/fineweb/source.json",
+    "source_manifest_sha256": "04f60cc0e07a6daf95010004cc2ba8b4efa5951ea2ccd1fbdc576001c5784279",
+    "prepared_manifest": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket017/fineweb/prepared/manifest.json",
+    "prepared_manifest_sha256": "bcd27bebdafa6d6919d194093a9e00cf3f7c57fc7808535a9eefefc755d5e0f2",
+    "totals": {
+      "train": {
+        "documents": 32768,
+        "tokens": 22317125,
+        "targets": 22284357,
+        "chunks": 61133,
+        "chunk_input_tokens": 22345490
+      },
+      "validation": {
+        "documents": 2048,
+        "tokens": 1432333,
+        "targets": 1430285,
+        "chunks": 3904,
+        "chunk_input_tokens": 1434189
+      }
+    },
+    "tokenization": {
+      "model": "Qwen/Qwen3-0.6B-Base",
+      "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+      "context_length": 512,
+      "artifacts": {
+        "snapshot": "/millcreek/home/sunil/.cache/huggingface/hub/models--Qwen--Qwen3-0.6B-Base/snapshots/da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+        "files": {
+          "tokenizer.json": {
+            "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+            "bytes": 7031645
+          },
+          "tokenizer_config.json": {
+            "sha256": "3c04ed3ca964ea2f6b2b5faf0dc4d31aec1cb1e8b4bcf63f402d295046b422b5",
+            "bytes": 9678
+          },
+          "vocab.json": {
+            "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+            "bytes": 2776833
+          },
+          "merges.txt": {
+            "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+            "bytes": 1671853
+          }
+        }
+      },
+      "eos_token_id": 151643,
+      "pad_token_id": 151643,
+      "add_special_tokens": false,
+      "truncation": false,
+      "chat_template": false,
+      "eos_policy": "preserve all natural EOS; append exactly one extra delimiter EOS",
+      "natural_eos_count": 0,
+      "documents_ending_in_natural_eos": 0,
+      "packing": "none; document-only chunks with one-token overlap; keep final short chunk",
+      "labels": "unshifted; first position and right padding -100; causal LM shifts exactly once",
+      "targets": "each document token position 1..N-1 exactly once, including appended EOS",
+      "cross_document_attention": false,
+      "cross_document_targets": false,
+      "context_boundary_limit": "overlap preserves the boundary target but only one preceding context token"
+    },
+    "files": {
+      "tokens.u32": {
+        "sha256": "0c040ff070af8d0c7cfdfa8391250dc4df22ec0996e3794dbf408c86d0075a0e",
+        "bytes": 94997832
+      },
+      "chunks.npy": {
+        "sha256": "109ccb454e633b535326195f4e509c3b3b5ba9b58902c205618b7242065d17d0",
+        "bytes": 1300932
+      },
+      "preparation-source.py": {
+        "sha256": "5efc29defea6d063ce9aca24003d77b1938048b2cbde5a18bfd7c1041a1ef78a",
+        "bytes": 37352
+      }
+    },
+    "body_bytes_transferred": 118407955,
+    "shards": [
+      "sample/10BT/000_00000.parquet",
+      "sample/10BT/001_00000.parquet",
+      "sample/10BT/002_00000.parquet",
+      "sample/10BT/003_00000.parquet"
+    ],
+    "cross_partition_complete_token_sequence_hash_overlap": 0
+  },
+  "identity_sha256": "274b3c0c8a65aacd4caab4bf7c932ae008d6067f81ce86e6a8855cb796559b9d"
+}
