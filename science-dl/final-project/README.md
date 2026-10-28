@@ -109,6 +109,11 @@ batches. [Preparation evidence](experiments/evaluation-suite/README.md) records
 source identities, actual coverage/storage and CPU checks; base-model suite
 measurements remain separate.
 
+[Fixed base-model evaluation](BASE_EVALUATION.md) documents the frozen macro
+task score, reusable next-token LM evaluator, immutable baseline outputs and
+verification commands. [Baseline evidence](experiments/base-evaluation/README.md)
+records the task and LM measurements for callback reuse.
+
 [Qwen controlled recovery](QWEN_RECOVERY.md) documents the fixed FineWeb sample,
 saved-basis teachers, bounded target caches and layer/logit matching protocol.
 

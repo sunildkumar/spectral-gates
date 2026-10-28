@@ -1,6 +1,15 @@
 # 018: Establish fixed base-model evaluation baselines
 
-**Status:** Planned. **Dependencies:** Reviewed data/scorers/manifests from 017.
+**Status:** Measured and verified; awaiting PR review (unmerged).
+**Dependencies:** Reviewed 017 head `25c0459217e9a8e3327e72c2c32b331212e401f9`.
+
+The [baseline report](../experiments/base-evaluation/README.md) records all eight
+primary tasks and both secondary TruthfulQA variants. Macro task score is
+**46.95824329**; FineWeb validation CE is **3.060711653**, perplexity **21.34274038**,
+over exactly **1,430,285** targets. Source/coverage, deterministic repeat,
+CounterFact reference, native causal CE and unchanged-state checks pass.
+See the [artifact index](../experiments/base-evaluation/artifacts.json) and
+[reusable interface](../BASE_EVALUATION.md). Both physical GPUs are released.
 
 ## Goal
 
