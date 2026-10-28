@@ -25,6 +25,40 @@ Keep the initial scope small; add later experiments after reviewing the first re
 | [018: Base-model suite baseline](018-base-model-evaluation-suite.md) | Planned; after 017 | Score the untouched model and freeze baseline/aggregate definitions. |
 | [019: Multi-dataset callback](019-multidataset-evaluation-callback.md) | Planned; uses 016–018 | Track per-task, aggregate and LM metrics during training. |
 | [020: FineWeb next-token training](020-fineweb-next-token-gate-training.md) | Planned; after 016–019 | Train gates on generic text and measure downstream transfer. |
+| [021: Supervised training audit](021-supervised-training-audit.md) | Planned; initial read-only audit complete | Profile practical throughput and replace long fitting-loss tails with explicit validation-based selection/stopping. |
+| [022: Supervised task contracts](022-supervised-task-data-contracts.md) | Planned; alongside 021 | Define response targets and grouped data roles for all eight tasks, including TruthfulQA true/false fitting. |
+| [023: Eight-task gate training](023-supervised-eight-task-gates.md) | Planned; after 021/022 | Fit both all-MLP gate formulations separately on every task and report matched held-out outcomes. |
+| [024: LoRA baseline](024-supervised-lora-baseline.md) | Planned; after 023 | Compare with placement-matched LoRA using the same data/objective/selection access and explicit parameter budgets. |
+| [025: Cross-task transfer](025-cross-task-transfer.md) | Planned; after 024 | Evaluate frozen task-trained models across all destinations, measuring transfer, regressions and intervention similarity. |
+
+## Next phase: supervised scaling, comparison and transfer
+
+The owner-selected sequence is **021 + 022 → 023 → 024 → 025**. A focused agent
+reviewed the existing supervised runner while these tickets were drafted; no GPU
+profiling or training was run for that review. The audit found that historical
+016 fitting-loss selection deliberately continued after validation peaked.
+New supervised runs will use reviewed task-validation policies scaled to dataset
+exposure, rather than inherit that historical rule or FineWeb's LM-only rule.
+
+The 017 implementation is merged in
+[PR 86](https://github.com/sunildkumar/nyu/pull/86). The 018–020 implementations
+are available in unmerged PRs
+[87](https://github.com/sunildkumar/nyu/pull/87),
+[88](https://github.com/sunildkumar/nyu/pull/88) and
+[89](https://github.com/sunildkumar/nyu/pull/89) at planning time. Record reviewed
+dependency heads before implementation; this documentation PR does not fold in
+their unmerged code or imply a merge. The earlier phase's planned-status text below is
+its historical specification, not the current execution queue.
+
+Most task targets are straightforward gold response strings. TruthfulQA fitting
+will use the owner's chosen LASER-style true/false statements; MC2 remains its
+primary evaluation. Its existing 817-question monitoring pool needs explicit
+new fitting/selection/assessment roles. Shared Bios identities also need aligned
+splits before cross-task training. See 022 for the full contract and limitations.
+
+Both existing attenuation formulations remain in scope. Suppression versus
+amplification is postponed. Creating these tickets does not launch the campaign,
+allocate GPUs, merge dependencies or authorize reserved-test scoring.
 
 ## Next phase: generic-text learning and transfer
 
