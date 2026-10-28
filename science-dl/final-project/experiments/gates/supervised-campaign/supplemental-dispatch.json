@@ -92,11 +92,15 @@
     "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/operations/supplement-v1/bumbershoot2-launch.json",
     "sha256": "dfcd7665682492e9e5930f36b529ad7687ba5f5d4da43c9fe4702f57a22b596b"
   },
-  "bumbershoot1_launch": "prepared; exact launcher/hash sent to orchestrator for Mac launch",
+  "bumbershoot1_launch": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/operations/supplement-v1/orchestrator-b1-launch.json",
+    "sha256": "4adc191ab3c6c8f0ccb4e064b060aa7dbdeeb8020c6e7c7825f94f7edb87a2ac"
+  },
   "validation": {
     "controller_tests": 4,
     "reporter_tests": 9,
     "status": "13 passed; Ruff passed"
   },
-  "old_worker_behavior": "Original fixed workers finish current fits and their Bios successors, then refuse the reserved tail job due to existing output or nonqueued status. This expected worker exit cannot mutate scientific job status or launch a duplicate."
+  "old_worker_behavior": "Original fixed workers finish current fits and their Bios successors, then refuse the reserved tail job due to existing output or nonqueued status. This expected worker exit cannot mutate scientific job status or launch a duplicate.",
+  "startup_status": "all seven device workers active; supplemental TruthfulQA and both WikidataQA jobs passed model/factor startup and W&B initialization"
 }
