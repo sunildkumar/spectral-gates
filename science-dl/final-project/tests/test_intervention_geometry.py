@@ -2,8 +2,10 @@
 
 import numpy as np
 import pytest
+import torch
 
 import intervention_geometry as analysis
+from analyze_transfer_gates import normalized_gates
 from supervised_tasks import TASKS
 
 
@@ -96,6 +98,73 @@ def test_near_degenerate_axis_and_coincident_pair_ratios():
     assert r["nearest"][0]["full"] == [TASKS[1]]
 
 
+@pytest.mark.parametrize("scale", [1e-6, 1e-15])
+def test_nearly_shared_normalized_directions_obey_centered_structural_rank(scale):
+    rng = np.random.default_rng(26)
+    points = np.ones((7, 1024)) + scale * rng.normal(size=(7, 1024))
+    points /= np.sqrt(np.mean(points**2, axis=1))[:, None]
+    g = analysis.geometry(points, TASKS[:7])
+    assert g["numerical_rank"] == 6
+    assert g["uncapped_svd_rank"] == 6
+    assert g["near_roundoff_scale"] is (scale == 1e-15)
+    np.testing.assert_allclose(
+        np.array(g["points"]) - np.array(g["centering_anchor"]) - np.array(g["mean_offset"]),
+        (points - points[0]) - (points - points[0]).mean(axis=0),
+        atol=0,
+    )
+
+
+def test_summary_retains_fully_undefined_variance_groups():
+    initial = np.ones(5)
+    records = [
+        analysis.comparison(np.tile(initial, (8, 1)), initial, f, 0, p)
+        for f in analysis.FAMILIES
+        for p in analysis.PROJECTIONS
+    ]
+    summary = analysis.summarize(records)
+    assert len(summary) == 6
+    for group in summary:
+        for view in ("raw", "pattern"):
+            assert group["views"][view]["pc12_fraction_range"] is None
+            assert group["views"][view]["variance_defined_comparisons"] == 0
+            assert group["views"][view]["variance_undefined_comparisons"] == 1
+
+
+def test_seven_nearly_identical_saved_cutoff_directions():
+    def outputs(logit):
+        return normalized_gates(
+            {
+                "version": 2,
+                "formulation": "cutoff",
+                "state_dict": {
+                    "gate_logits": torch.tensor(logit),
+                    "temperature": torch.tensor(16.0),
+                    "cutoff_bound": torch.tensor(2048.0),
+                },
+            },
+            1024,
+        )
+
+    initial = outputs(0.0)
+    changes = np.stack([outputs(-0.001 + i * 1e-6) - initial for i in range(7)])
+    patterns = changes / np.sqrt(np.mean(changes**2, axis=1))[:, None]
+    assert np.max(analysis.distances(patterns)) < 0.01
+    result = analysis.geometry(patterns, TASKS[:7])
+    assert result["numerical_rank"] <= 6
+    assert len(result["singular_values"]) == 7
+    assert result["centered_rms_spread"] > 0
+
+
+def test_small_distance_colorbar_text_fits_figure(tmp_path):
+    rng = np.random.default_rng(26)
+    initial = np.ones(1024)
+    points = initial - 1e-5 * rng.random((8, 1024))
+    points[-1] = initial
+    record = analysis.comparison(points, initial, "cutoff", 0, "up_proj")
+    # This synthetic geometry exercises formatting only, not cutoff reconstruction.
+    analysis.plot_record(record, tmp_path / "small.png")
+
+
 def test_archive_plot_agreement_including_all_task_labels(tmp_path):
     rng = np.random.default_rng(7)
     initial = np.ones(1024)
@@ -107,3 +176,44 @@ def test_archive_plot_agreement_including_all_task_labels(tmp_path):
     assert audit["checked_artists"] == 9 + 7 + 128
     assert audit["record_digest"] == analysis.content_digest(record)
     assert path.stat().st_size > 10000
+
+
+def test_original_coordinate_order_and_factor_identity(tmp_path):
+    """A readable checkpoint fixture detects swapped matrices or spectral bases."""
+    paths = [f"model.layers.{n}.mlp.{p}" for n in range(28) for p in analysis.PROJECTIONS]
+    factors = {p: {"path": f"basis-{i}", "sha256": str(i)} for i, p in enumerate(paths)}
+    snapshot = {
+        "format": "referenced-original-factors",
+        "version": 1,
+        "manifest": {
+            "module_paths": paths.copy(),
+            "targets": [
+                {"module_path": p, "shape": [1024, 1024], "provenance": {"spectrum_scale": 1}}
+                for p in paths
+            ],
+        },
+        "targets": {
+            p: {
+                "formulation": "independent",
+                "factor_reference": factors[p].copy(),
+                "state_dict": {"gate_logits": torch.full((1024,), i / 84)},
+            }
+            for i, p in enumerate(paths)
+        },
+    }
+    path = tmp_path / "checkpoint.pt"
+    torch.save(snapshot, path)
+    output = analysis.checkpoint_outputs(analysis.reference(path), "independent", factors)
+    expected = 1 / (1 + np.exp(-np.arange(84) / 84))
+    # Matrix order is the invariant; FP32 sigmoid kernels can differ by one
+    # ulp with vector shape, so use an independent float64 formula here.
+    np.testing.assert_allclose(output[:, 0], expected, rtol=0, atol=np.finfo(np.float32).eps)
+    snapshot["manifest"]["module_paths"][0:2] = paths[1::-1]
+    torch.save(snapshot, path)
+    with pytest.raises(ValueError, match="ordered"):
+        analysis.checkpoint_outputs(analysis.reference(path), "independent", factors)
+    snapshot["manifest"]["module_paths"] = paths.copy()
+    snapshot["targets"][paths[0]]["factor_reference"] = factors[paths[1]]
+    torch.save(snapshot, path)
+    with pytest.raises(ValueError, match="basis"):
+        analysis.checkpoint_outputs(analysis.reference(path), "independent", factors)

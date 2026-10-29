@@ -14,6 +14,7 @@ import itertools
 import json
 import os
 import platform
+import shutil
 import time
 from pathlib import Path
 
@@ -69,14 +70,20 @@ def geometry(points, labels, initial=None):
     if x.ndim != 2 or len(x) != len(labels) or not np.isfinite(x).all():
         raise ValueError("Expected finite aligned rows")
     n, d = x.shape
-    mean = x.mean(axis=0) if n else np.zeros(d)
-    centered = x - mean
+    # Center differences from one observed row to avoid subtracting nearly
+    # equal order-one values when all normalized cutoff directions coincide.
+    anchor = x[0] if n else np.zeros(d)
+    shifted = x - anchor
+    mean_offset = shifted.mean(axis=0) if n else np.zeros(d)
+    mean = anchor + mean_offset
+    centered = shifted - mean_offset
     if n:
         _, singular, loadings = np.linalg.svd(centered, full_matrices=False)
     else:
         singular, loadings = np.empty(0), np.empty((0, d))
     tolerance = (singular[0] * max(n, d) * np.finfo(float).eps) if n else 0.0
-    rank = int(np.count_nonzero(singular > tolerance))
+    svd_rank = int(np.count_nonzero(singular > tolerance))
+    rank = min(max(n - 1, 0), svd_rank)
     # Zero unresolved axes rather than displaying roundoff as a direction.
     basis = np.zeros((2, d))
     basis[: min(2, rank)] = loadings[: min(2, rank)]
@@ -87,6 +94,8 @@ def geometry(points, labels, initial=None):
     projected = np.linalg.norm(coordinates[:, None] - coordinates[None, :], axis=2)
     energies = singular**2
     total = float(energies.sum())
+    spread = float(np.sqrt(np.mean(centered**2))) if n else None
+    resolution = float(np.max(np.abs(x)) * max(n, d) * np.finfo(float).eps) if n else None
     fractions = (energies / total).tolist() if total else None
     pairs = []
     for a, b in itertools.combinations(range(n), 2):
@@ -133,17 +142,23 @@ def geometry(points, labels, initial=None):
         "labels": list(labels),
         "points": x.tolist(),
         "mean": mean.tolist(),
+        "centering_anchor": anchor.tolist(),
+        "mean_offset": mean_offset.tolist(),
         "loadings_2d": basis.tolist(),
         "coordinates_rmse": coordinates.tolist(),
         "initial_coordinates_rmse": None
         if initial is None
-        else ((initial - mean) @ basis.T / np.sqrt(d)).tolist(),
+        else (((initial - anchor) - mean_offset) @ basis.T / np.sqrt(d)).tolist(),
         "singular_values": singular.tolist(),
         "explained_variance": (energies / (n - 1)).tolist() if n > 1 else None,
         "variance_fractions": fractions,
         "numerical_rank": rank,
+        "uncapped_svd_rank": svd_rank,
         "rank_tolerance": tolerance,
         "zero_variance": total == 0,
+        "centered_rms_spread": spread,
+        "conservative_float64_resolution": resolution,
+        "near_roundoff_scale": None if n == 0 else spread <= resolution,
         "pc12_fraction": float(energies[: min(2, rank)].sum() / total) if total else None,
         "residual_variance_fraction": float(np.square(residual).sum() / total) if total else None,
         "reconstruction_rmse_by_task": np.sqrt(np.mean(residual**2, axis=1)).tolist(),
@@ -318,7 +333,7 @@ def plot_record(record, output):
     import matplotlib.pyplot as plt
 
     fig, axes = plt.subplots(2, 2, figsize=(17, 12), width_ratios=(1.35, 1))
-    fig.subplots_adjust(left=0.06, right=0.97, top=0.88, bottom=0.18, hspace=0.65, wspace=0.22)
+    fig.subplots_adjust(left=0.06, right=0.94, top=0.88, bottom=0.18, hspace=0.65, wspace=0.22)
     fig.suptitle(
         f"Layer {record['layer']:02d} · {record['projection']} · {record['family']}\n"
         + (
@@ -392,7 +407,8 @@ def plot_record(record, output):
         ax.text(
             0,
             -0.30,
-            "Variance fractions: "
+            f"Centered RMS spread: {g['centered_rms_spread']}; "
+            f"near float64 roundoff scale: {g['near_roundoff_scale']}\nVariance fractions: "
             + spectrum
             + "\n"
             + f"Residual variance: {'undefined' if residual is None else f'{residual:.1%}'}; "
@@ -442,8 +458,17 @@ def plot_record(record, output):
     )
     fig.canvas.draw()
     renderer = fig.canvas.get_renderer()
+    # Matplotlib instantiates tick Text objects outside the view interval but
+    # does not draw them. Audit only ticks that are actually displayed.
+    undrawn_ticks = set()
+    for panel in fig.axes:
+        for axis in (panel.xaxis, panel.yaxis):
+            lower, upper = sorted(axis.get_view_interval())
+            for tick in [*axis.get_major_ticks(), *axis.get_minor_ticks()]:
+                if not lower <= tick.get_loc() <= upper:
+                    undrawn_ticks.update((tick.label1, tick.label2))
     for text in fig.findobj(matplotlib.text.Text):
-        if text.get_visible() and text.get_text():
+        if text not in undrawn_ticks and text.get_visible() and text.get_text():
             box = text.get_window_extent(renderer)
             if box.x0 < 0 or box.y0 < 0 or box.x1 > fig.bbox.width or box.y1 > fig.bbox.height:
                 raise ValueError(f"Clipped figure text: {text.get_text()}")
@@ -463,6 +488,12 @@ def summarize(records):
         for projection in PROJECTIONS:
             rows = [r for r in records if r["family"] == family and r["projection"] == projection]
             rho = [r["hypotheses"]["raw_pattern_distance_spearman"] for r in rows]
+            fractions = {
+                view: [
+                    r[view]["pc12_fraction"] for r in rows if r[view]["pc12_fraction"] is not None
+                ]
+                for view in ("raw", "pattern")
+            }
             summaries.append(
                 {
                     "family": family,
@@ -484,18 +515,14 @@ def summarize(records):
                     else None,
                     "views": {
                         view: {
-                            "pc12_fraction_range": [
-                                min(
-                                    r[view]["pc12_fraction"]
-                                    for r in rows
-                                    if r[view]["pc12_fraction"] is not None
-                                ),
-                                max(
-                                    r[view]["pc12_fraction"]
-                                    for r in rows
-                                    if r[view]["pc12_fraction"] is not None
-                                ),
-                            ],
+                            "pc12_fraction_range": [min(fractions[view]), max(fractions[view])]
+                            if fractions[view]
+                            else None,
+                            "variance_defined_comparisons": len(fractions[view]),
+                            "variance_undefined_comparisons": len(rows) - len(fractions[view]),
+                            "near_roundoff_comparisons": sum(
+                                r[view]["near_roundoff_scale"] is True for r in rows
+                            ),
                             "nearest_overlap": sum(
                                 n["overlap"] is True for r in rows for n in r[view]["nearest"]
                             ),
@@ -548,6 +575,17 @@ def run(plan_path, output):
     torch.set_num_threads(2)
     output = Path(output)
     output.mkdir(parents=True, exist_ok=False)
+    source_files = (
+        "intervention_geometry.py",
+        "analyze_transfer_gates.py",
+        "transfer_campaign.py",
+        "spectral_gating.py",
+        "uv.lock",
+        "pyproject.toml",
+    )
+    (output / "sources").mkdir()
+    for name in source_files:
+        shutil.copyfile(Path(__file__).parent / name, output / "sources" / name)
     plan, values, provenance, refs, coordinate_identity = load_inputs(plan_path)
     config = {
         "tasks": list(TASKS),
@@ -561,7 +599,8 @@ def run(plan_path, output):
         "feature_standardization": False,
         "pattern": "initialization-centered / per-row RMS; exact zero excluded",
         "distance": "componentwise RMSE; plotted PCA scores divided by sqrt(1024)",
-        "rank_tolerance": "largest singular value * max(n,d) * float64 epsilon",
+        "rank_tolerance": "largest singular value * max(n,d) * float64 epsilon; "
+        "capped by centered structural rank n-1; center row differences for stability",
         "determinism": "no random solver; two BLAS/torch threads; signs/orientations arbitrary",
         "hypotheses": [
             "Bios pattern pair vs all other eligible pairs",
@@ -627,17 +666,8 @@ def run(plan_path, output):
         "plan": reference(plan_path),
         "plan_identity": plan["identity_sha256"],
         "config": reference(output / "config.json"),
-        "sources": {
-            name: reference(Path(__file__).parent / name)
-            for name in (
-                "intervention_geometry.py",
-                "analyze_transfer_gates.py",
-                "transfer_campaign.py",
-                "spectral_gating.py",
-                "uv.lock",
-                "pyproject.toml",
-            )
-        },
+        "sources": {name: reference(Path(__file__).parent / name) for name in source_files},
+        "source_snapshot": {name: reference(output / "sources" / name) for name in source_files},
         "software": {
             "python": platform.python_version(),
             "numpy": np.__version__,
