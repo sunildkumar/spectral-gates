@@ -63,11 +63,15 @@
   "reporting_and_analysis_fixture_tests": 20,
   "optional_gate_analysis": "Prepared and unit-checked; execution requires the audited complete 192-cell transfer report.",
   "reporting_source": {
-    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket025/execution-v1/reporting-source.json",
-    "sha256": "f46fc608470059c3843e6c50d4d29d796181abdf69c34e30d45292707451b281"
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket025/execution-v1/reporting-source-v2.json",
+    "sha256": "35c64d82187d2bb4f90e10ccbc1f5bd109cea7299bad13f47dee3a7e61110726"
   },
   "completed_model_audit": {
     "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket025/execution-v1/report-preparation/completed-model-audit-v1.json",
     "sha256": "d4030375f3390a55c7879f618efae1a22be439cda809bbb7cc5d5b317c9d75dd"
+  },
+  "final_report_auditor": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket025/execution-v1/report-preparation/finalize-report-v1.py",
+    "sha256": "4a34654ba5e4ee75a92a2baf951350708a67e2f6dd5526c3c56aeee090d39cb7"
   }
 }
