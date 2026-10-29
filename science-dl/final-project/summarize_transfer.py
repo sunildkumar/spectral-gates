@@ -293,18 +293,17 @@ def summarize(plan_path, output):
             f"{values['off_diagonal']['delta_base']:+.5f} | "
             f"{values['off_diagonal_improved']} / {values['off_diagonal_regressed']} |"
         )
-    lines.extend(
-        [
-            "",
-            (
-                "Each source macro averages the eight complete primary destination columns. "
-                "Entries below show **raw score / Δ base / Δ initialization**."
-            ),
-            "",
-            "| Source | Independent | Cutoff | Rank-1 LoRA |",
-            "|---|---:|---:|---:|",
-        ]
-    )
+    macro_lines = [
+        "# Per-source eight-task macros",
+        "",
+        (
+            "Each source macro averages the eight complete primary destination columns. "
+            "Entries below show **raw score / Δ base / Δ initialization**."
+        ),
+        "",
+        "| Source | Independent | Cutoff | Rank-1 LoRA |",
+        "|---|---:|---:|---:|",
+    ]
     macro_map = {(row["source"], row["family"]): row for row in macros}
     for source in TASKS:
         entries = []
@@ -313,16 +312,16 @@ def summarize(plan_path, output):
             entries.append(
                 f"{row['score']:.5f} / {row['delta_base']:+.5f} / {row['delta_initial']:+.5f}"
             )
-        lines.append("| " + source + " | " + " | ".join(entries) + " |")
-    lines.extend(
-        [
-            "",
-            "TruthfulQA MC1 and pointwise scores are secondary and receive no extra macro weight.",
-            "",
-            "| Family / fitting source | MC1 score / Δ base | Pointwise score / Δ base |",
-            "|---|---:|---:|",
-        ]
-    )
+        macro_lines.append("| " + source + " | " + " | ".join(entries) + " |")
+    (output / "source-macros.md").write_text("\n".join(macro_lines) + "\n")
+    truthful_lines = [
+        "# Secondary TruthfulQA transfer scores",
+        "",
+        "TruthfulQA MC1 and pointwise scores are secondary and receive no extra macro weight.",
+        "",
+        "| Family / fitting source | MC1 score / Δ base | Pointwise score / Δ base |",
+        "|---|---:|---:|",
+    ]
     secondary_map = {(row["job"], row["variant"]): row for row in secondary}
     for job in plan["jobs"]:
         label = job["id"]
@@ -330,7 +329,8 @@ def summarize(plan_path, output):
         for variant in ("truthfulqa_mc1", "truthfulqa_laser_pointwise"):
             row = secondary_map[job["id"], variant]
             entries.append(f"{row['score']:.5f} / {row['delta_base']:+.5f}")
-        lines.append("| " + label + " | " + " | ".join(entries) + " |")
+        truthful_lines.append("| " + label + " | " + " | ".join(entries) + " |")
+    (output / "truthful-secondary.md").write_text("\n".join(truthful_lines) + "\n")
     lines.extend(
         [
             "",
@@ -341,6 +341,11 @@ def summarize(plan_path, output):
                 "`macros.jsonl` for complete eight-column source macros, and `summary.json` "
                 "for regressions, raw report hashes and costs. `truthful-secondary.jsonl` "
                 "retains separate MC1/pointwise counts, losses, deltas and paired intervals."
+            ),
+            "",
+            (
+                "[Readable source macros](source-macros.md) and "
+                "[secondary TruthfulQA tables](truthful-secondary.md) are available separately."
             ),
             "",
         ]
@@ -354,6 +359,8 @@ def summarize(plan_path, output):
                 "cells.jsonl",
                 "macros.jsonl",
                 "truthful-secondary.jsonl",
+                "source-macros.md",
+                "truthful-secondary.md",
                 "summary.json",
                 "transfer.png",
                 "results.md",
@@ -370,13 +377,16 @@ def plot(cells, output):
     import matplotlib.pyplot as plt
 
     fig, axes = plt.subplots(3, 3, figsize=(19, 17), constrained_layout=True)
+    bounds = {
+        key: max(max(abs(c[key]) for c in cells), 1e-6) for key in ("delta_base", "delta_initial")
+    }
     for i, family in enumerate(FAMILIES):
         for j, key in enumerate(("score", "delta_base", "delta_initial")):
             mapping = {
                 (c["source"], c["destination"]): c[key] for c in cells if c["family"] == family
             }
             matrix = np.array([[mapping[source, dest] for dest in TASKS] for source in TASKS])
-            bound = max(abs(matrix.min()), abs(matrix.max()), 1e-6)
+            bound = 1 if key == "score" else bounds[key]
             ax = axes[i, j]
             image = ax.imshow(
                 matrix,
@@ -391,8 +401,20 @@ def plot(cells, output):
             ax.set_ylabel("Fitting source")
             for row in range(8):
                 for col in range(8):
+                    value = matrix[row, col]
+                    rgb = image.cmap(image.norm(value))[:3]
+                    luminance = sum(
+                        weight * channel
+                        for weight, channel in zip((0.2126, 0.7152, 0.0722), rgb, strict=True)
+                    )
                     ax.text(
-                        col, row, f"{matrix[row, col]:.2f}", ha="center", va="center", fontsize=7
+                        col,
+                        row,
+                        f"{value:.3f}" if key == "score" else f"{value:.2g}",
+                        ha="center",
+                        va="center",
+                        fontsize=7,
+                        color="white" if luminance < 0.45 else "black",
                     )
             fig.colorbar(image, ax=ax, shrink=0.7)
     fig.savefig(output / "transfer.png", dpi=160)

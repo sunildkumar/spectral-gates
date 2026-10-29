@@ -75,6 +75,23 @@ Disclose coordinate weighting and avoid semantic localization, causal,
 dataset-cluster or single-seed robustness claims. No clustering/embedding study,
 suppression/amplification experiment or new fitting is included.
 
+`analyze_transfer_gates.py` enforces the complete-report prerequisite before
+loading learned gates. It reconstructs the existing spectral layer's normalized
+FP32 gate outputs, then uses float64 descriptive arithmetic. Every one of the
+84×1,024 original coordinates has equal weight; no singular-value, activation
+or output-sensitivity weighting is implied. Pattern distances divide each
+initialization-centered change vector by its RMS. A no-op has no normalized
+direction and is excluded from those pair comparisons, while its raw distance
+remains defined.
+
+Concentration profiles partition squared gate-output changes by 28 layers,
+three projections and four fixed contiguous rank quartiles. Raw and normalized
+distances are related descriptively to mean bidirectional learned transfer and
+absolute directional asymmetry. All declared Pearson/Spearman views are retained,
+without independence p-values: pairs share tasks. The Bios comparison is one
+pair against the remaining defined pairs, not evidence for a dataset cluster.
+The generated report states what would support or oppose each hypothesis.
+
 ## Reproduction
 
 From the project directory and qualified existing runtime:
@@ -86,6 +103,8 @@ uv run --no-sync python transfer_campaign.py qualify \
   --plan PLAN_JSON --device DEVICE_INDEX --approved-plan-sha256 REVIEWED_PLAN_HASH
 bash DURABLE_NEW_DIRECTORY/launchers/HOST-gpuINDEX.sh
 uv run --no-sync python summarize_transfer.py --plan PLAN_JSON --output NEW_REPORT_DIRECTORY
+uv run --no-sync python analyze_transfer_gates.py --plan PLAN_JSON \
+  --transfer-summary NEW_REPORT_DIRECTORY/summary.json --output NEW_GATE_ANALYSIS_DIRECTORY
 ```
 
 The generated plan and launchers contain concrete absolute paths and identities.
