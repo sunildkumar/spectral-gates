@@ -170,6 +170,17 @@ def neighborhoods(distances, rows):
     return outcomes, summaries
 
 
+def pack_neighbors(rows):
+    """Group statistics by point without dropping or recomputing any measurement."""
+    return [
+        {
+            "id": point_id,
+            "outcomes": [{k: v for k, v in row.items() if k != "id"} for row in group],
+        }
+        for point_id, group in itertools.groupby(rows, key=lambda r: r["id"])
+    ]
+
+
 def matrix_coherence(distances, rows):
     """Compare task pairs within a matrix to projection/task-pair matched pairs."""
     matrices = list(dict.fromkeys(r["matrix"] for r in rows))
@@ -460,7 +471,7 @@ def run(publication, output, publish):
             active_distance = full[np.ix_(active, active)] if view == "raw" else full
             point_results, exact_summary = neighborhoods(active_distance, active_rows)
             coherence = matrix_coherence(active_distance, active_rows)
-            jsonl(publish / f"neighbors-{view}.jsonl", point_results)
+            jsonl(publish / f"neighbors-{view}.jsonl", pack_neighbors(point_results))
             jsonl(publish / f"matrix-coherence-{view}.jsonl", coherence)
             summaries[view] = {
                 "exact_active_neighborhoods": exact_summary,

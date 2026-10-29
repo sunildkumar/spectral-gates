@@ -1,0 +1,37 @@
+{
+  "files": {
+    "neighbors-raw.jsonl": {
+      "original": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket026/matrix-identity-v1-formatting/neighbors-raw.jsonl",
+        "sha256": "d0cdbdb6e452f05f94881bfb1281b17a73e4796afd057ae7de9a9febbabe0832"
+      },
+      "grouped": {
+        "path": "/millcreek/home/sunil/.codex/worktrees/71f9/nyu/science-dl/final-project/experiments/matrix-identity/neighbors-raw.jsonl",
+        "sha256": "d46bc996e556605aee1c09bfa558c3f11920231661ea95c43b21b856b313be72"
+      },
+      "original_records": 4704,
+      "grouped_records": 588,
+      "parsed_records_identical_after_flattening": true,
+      "canonical_flat_records_digest": "214d61b2f79c4c381d29f54c9ecd57c94b6e97e19c27946a9841446d11f7c645"
+    },
+    "neighbors-pattern.jsonl": {
+      "original": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket026/matrix-identity-v1-formatting/neighbors-pattern.jsonl",
+        "sha256": "f2ef9dce1c621c25caa8bcb1ecaf6ab271f9c392576cc5a5bde67ecf681179a3"
+      },
+      "grouped": {
+        "path": "/millcreek/home/sunil/.codex/worktrees/71f9/nyu/science-dl/final-project/experiments/matrix-identity/neighbors-pattern.jsonl",
+        "sha256": "f37d56738089433771731b3d8a161652779b042269bb2e92b32c89c55d08c619"
+      },
+      "original_records": 4704,
+      "grouped_records": 588,
+      "parsed_records_identical_after_flattening": true,
+      "canonical_flat_records_digest": "294dd52f265cb5acb38e915e0d82f3fafd36d85ce162e7ff99005df2079f98eb"
+    }
+  },
+  "canonical_serialization": "Existing transfer content_digest: sorted-key compact JSON of the original ordered flat record list, without rounding.",
+  "source": {
+    "path": "/millcreek/home/sunil/.codex/worktrees/71f9/nyu/science-dl/final-project/compact_matrix_identity.py",
+    "sha256": "a3aecc489b5c65109ca8bd1414431001cdb638a330da7ea83a77cef61b64d937"
+  }
+}

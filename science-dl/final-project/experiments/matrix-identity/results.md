@@ -61,6 +61,10 @@ It does not establish that every matrix learns one task-independent intervention
 The full per-point k=1/k=5, matrix/task-label and projection-control outcomes are
 in [neighbors-pattern.jsonl](neighbors-pattern.jsonl) and
 [neighbors-raw.jsonl](neighbors-raw.jsonl).
+Each point groups its eight statistics in one readable record. The
+[formatting proof](archive-formatting.json) verifies all 9,408 original records
+are recovered exactly by flattening the 1,176 grouped records, retaining the
+original byte hashes and canonical parsed-data digests.
 
 ## Projection fidelity and sensitivity
 

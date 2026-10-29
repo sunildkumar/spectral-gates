@@ -34,7 +34,8 @@
   "files": {
     "README.md": "42db0b4c687b0c37821c6e5e67277bd1640cc18e568170be56a80e2642d28cf7",
     "active-embedding-diagnostics.jsonl": "cd050bebc67b263f6e3f4b96b91b5aac309e98b4962dc9b6580e6f1edb7167ac",
-    "audit.json": "cdd66268d96b43c58e2504a73b11e5996fadf6031d4a51c56c7175a9648c4d9c",
+    "archive-formatting.json": "3fe7fe590ab017407deeab9a58cac2a344128ffbc5ee313f74b2af62fa3eac4d",
+    "audit.json": "771c9b878c1d372beacc8110c976651010eda17dff9c132657459e3d26742b83",
     "embeddings.jsonl": "a4a69118d53e030369e0699cfcaad2f09d67f98c2ba575df4f3c4e2d8f96101e",
     "figure-index.md": "f41387cf1d59a960ff99c8cbfc0ce4e982baba0df66b1ec0c85d87967032ea4b",
     "figures/pattern-pca.png": "01f8f19fb75854d9b0595cb15ce6fb680ef87cf1bc93b26822a7118fb8a6414e",
@@ -54,19 +55,19 @@
     "index.html": "f7a4275b4522c6db9aa797c2af938692fa8b66d682aec0b105ddd4e02df4f4ef",
     "matrix-coherence-pattern.jsonl": "7102f23203f2e617d8c73bff061af206d53188b55544b91f6682b7c5683b7e22",
     "matrix-coherence-raw.jsonl": "c5fa175846c3d64e749384b6029ee6468b8a31b4baa48530091e62a7067684f8",
-    "neighbors-pattern.jsonl": "f2ef9dce1c621c25caa8bcb1ecaf6ab271f9c392576cc5a5bde67ecf681179a3",
-    "neighbors-raw.jsonl": "d0cdbdb6e452f05f94881bfb1281b17a73e4796afd057ae7de9a9febbabe0832",
+    "neighbors-pattern.jsonl": "f37d56738089433771731b3d8a161652779b042269bb2e92b32c89c55d08c619",
+    "neighbors-raw.jsonl": "d46bc996e556605aee1c09bfa558c3f11920231661ea95c43b21b856b313be72",
     "plan.md": "9e97e492c25ea13877f67dd956fa912f4cbefd614827435ec189fd2826174110",
     "plot-audit.jsonl": "55cb9327dafa03b375ed5ac096279156b302a65be58366fc4f3c0d6589e3fa41",
     "points.jsonl": "b5acaaca72ea95ebedffa10ca641060fcadeb624a83bde695c630782a21ebbaa",
-    "results.md": "2711941472ed9d4affbfb12e0f69895a3ab5b70df700a29316f0bce4870f7959",
+    "results.md": "aef53449bb44086606e6883a2d2a4d1d734f65229e3a4f037dfa32d813bb9e3a",
     "summary.json": "cf34dcc4c79ca95e2f974fc5dcab5dd71c542109f51e1e6215398976dd460324",
     "task-summary.jsonl": "67ec5959af04f8a85ff85a217895ad2a5fe321857dd4d17cac478c84e1437d7e",
     "visual-review.json": "48589623c265ba7573ac1cc6e7d294d67e86fea70baaf6cc51f9b29ae4569a9d"
   },
   "audit_source": {
     "path": "/millcreek/home/sunil/.codex/worktrees/71f9/nyu/science-dl/final-project/audit_matrix_identity.py",
-    "sha256": "e3efbae49a581a913aaffbc96caa8447df428dd2084aaef24fff3841c59554ae"
+    "sha256": "abd5d60ac34fe2a7a025464bf2149c54aeef002e0541fec73e04bc05dbe093fe"
   },
   "fixture_tests": 7,
   "ruff": "passed",

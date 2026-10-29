@@ -73,13 +73,27 @@ def audit(publication):
     active_diagnostics = []
     active = np.array([not p["no_op"] for p in points])
     active_rows = [r for r in metadata if not r["no_op"]]
+    formatting_path = publication / "archive-formatting.json"
+    formatting = json.loads(formatting_path.read_text()) if formatting_path.exists() else None
+    for view in ("raw", "pattern"):
+        name = f"neighbors-{view}.jsonl"
+        grouped = records(publication / name)
+        assert [r["id"] for r in grouped] == [r["id"] for r in active_rows]
+        assert all(len(r["outcomes"]) == 8 for r in grouped)
+        flat = [{"id": group["id"], **row} for group in grouped for row in group["outcomes"]]
+        if formatting:
+            proof = formatting["files"][name]
+            assert content_digest(flat) == proof["canonical_flat_records_digest"]
+            assert reference(proof["original"]["path"]) == proof["original"]
+            assert reference(publication / name)["sha256"] == proof["grouped"]["sha256"]
     for full, small, plot in zip(embeddings, plotted, plot_audits):
         assert {k: v for k, v in full.items() if k not in ("mean", "loadings")} == small
         assert content_digest(full["coordinates"]) == plot["coordinates_digest"]
         assert content_digest(full["point_ids"]) == plot["point_ids_digest"]
         expected = [p["id"] for p in points if full["view"] == "raw" or not p["no_op"]]
         assert full["point_ids"] == expected
-        assert reference(plot["figure"]["path"]) == plot["figure"]
+        published_figure = publication / "figures" / Path(plot["figure"]["path"]).name
+        assert reference(published_figure)["sha256"] == plot["figure"]["sha256"]
         xy = np.asarray(full["coordinates"])
         distance = distance_matrices[full["view"]]
         if full["view"] == "raw":
@@ -105,6 +119,7 @@ def audit(publication):
         "figures_and_embedding_coordinate_sets_checked": 14,
         "browser_ids_and_coordinates_match_archive": True,
         "source_archive_unchanged": True,
+        "all_9408_neighbor_statistics_retained": True,
         "source": reference(__file__),
     }
     dump(publication / "audit.json", result)
