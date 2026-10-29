@@ -1,6 +1,10 @@
 # 026: Visualize task-intervention geometry within individual MLP matrices
 
-**Status:** Planned; specification only. **Dependencies:** Reviewed 023 selected
+**Status:** Executed; complete CPU analysis and figure archive in
+[the results report](../experiments/intervention-geometry/results.md) and
+[all-layer navigator](../experiments/intervention-geometry/index.html).
+[PR #99](https://github.com/sunildkumar/nyu/pull/99) awaits review; unmerged.
+**Dependencies:** Reviewed 023 selected
 gate checkpoints and 025 provenance/analysis utilities. The completed 025 work
 is published in [PR #97](https://github.com/sunildkumar/nyu/pull/97), reviewed at
 `45906cec80b054c9f556ecddd7b3a94ff04402df`. Resolve the current published dependency

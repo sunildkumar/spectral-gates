@@ -30,16 +30,17 @@ Keep the initial scope small; add later experiments after reviewing the first re
 | [023: Eight-task gate training](023-supervised-eight-task-gates.md) | Complete; 16/16 fits verified, PR #94 awaiting owner review | Both gate formulations, matched controls, uncertainty/cost and consolidated checkpoint registry; no merge performed. |
 | [024: LoRA baseline](024-supervised-lora-baseline.md) | Complete; 8/8 fits verified, PR #95 awaiting owner review | PEFT rank-one LoRA, matched gate comparison, per-evaluation plots, costs and selected-checkpoint registry; no merge performed. |
 | [025: Cross-task transfer](025-cross-task-transfer.md) | Planned; after 024 | Evaluate frozen task-trained models across all destinations, measuring transfer, regressions and intervention similarity. |
-| [026: Within-layer intervention geometry](026-layerwise-intervention-geometry.md) | Planned; specification only | Compare task-trained gate vectors at fixed layers/projections/families using PCA, exact distances and projection-fidelity diagnostics. |
+| [026: Within-layer intervention geometry](026-layerwise-intervention-geometry.md) | Executed; PR #99 awaiting review, unmerged | All 168 fixed comparisons and 336 raw/pattern views, exact distances and projection-fidelity diagnostics; [results](../experiments/intervention-geometry/results.md). |
 
 ## Follow-up analysis: within-layer intervention geometry
 
-[026](026-layerwise-intervention-geometry.md) specifies an exploratory CPU-only
+[026](026-layerwise-intervention-geometry.md) provides an exploratory CPU-only
 analysis of existing selected checkpoints: compare `gate_proj`, `up_proj` and
 `down_proj` across tasks at each of all 28 layers, separately within each gate
 family. Raw and RMS-normalized change views
 separate strength from pattern; exact-distance checks constrain interpretation
-of PCA plots. Creating the ticket does not launch analysis or new training.
+of PCA plots. The [complete navigator](../experiments/intervention-geometry/index.html)
+retains every comparison. No new training or model evaluation was performed.
 
 ## Next phase: supervised scaling, comparison and transfer
 
