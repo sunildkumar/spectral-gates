@@ -35,8 +35,9 @@ Keep the initial scope small; add later experiments after reviewing the first re
 ## Follow-up analysis: within-layer intervention geometry
 
 [026](026-layerwise-intervention-geometry.md) specifies an exploratory CPU-only
-analysis of existing selected checkpoints: compare `up_proj` across tasks at each
-layer, separately within each gate family. Raw and RMS-normalized change views
+analysis of existing selected checkpoints: compare `gate_proj`, `up_proj` and
+`down_proj` across tasks at each of all 28 layers, separately within each gate
+family. Raw and RMS-normalized change views
 separate strength from pattern; exact-distance checks constrain interpretation
 of PCA plots. Creating the ticket does not launch analysis or new training.
 

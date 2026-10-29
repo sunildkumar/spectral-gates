@@ -20,14 +20,17 @@ hypothesis, not a required outcome or evidence of mathematical/semantic structur
 
 ## Fixed comparison and coverage
 
-- One comparison fixes **layer n, projection `up_proj`, and gate family**. Its
+- One comparison fixes **layer n, one MLP projection (`gate_proj`, `up_proj` or
+  `down_proj`), and gate family**. Its
   eight labeled points come from the existing fitting/selection-chosen models,
   one per supervised task. For example, compare layer 12 `up_proj` across all
   eight independent-gate checkpoints. Do not pool layers, projections or families.
-- Primary coverage is `up_proj` at **all 28 layers**, for independent gates.
-  Produce an equally specified, separate cutoff-family comparison. Do not select
-  layers because a preliminary scatterplot appears to show interesting clusters.
-  Additional projections are not required by this ticket.
+- Required coverage is **all three MLP projections at all 28 layers**, separately
+  for independent and cutoff gates: 84 fixed-matrix comparisons per family,
+  168 in total. Each comparison has separate raw and normalized-pattern views.
+  Do not concatenate the three matrices into one layer vector or pool them as
+  observations. Do not select layers or projection types because a preliminary
+  scatterplot appears to show interesting clusters.
 - Each point is the 1,024 **effective gate outputs in [0,1]**, reconstructed using
   the saved formulation, temperature and cutoff bound, not logits or singular
   values. Bind every coordinate to the same ordered original singular factors
@@ -89,8 +92,11 @@ cluster assignments are not required in this initial analysis.
 
 - Provide labeled task scatterplots and exact-distance heatmaps, separately
   for raw and normalized views and for each family. Include readable layer
-  small multiples and an index for all 28 layers; summaries must retain every
-  layer, not just visually compelling examples. Use collision-aware labels.
+  small multiples and an index for all 28 layers and all three projection types;
+  summaries must retain every layer/projection/family combination, not just
+  visually compelling examples. Verify all 168 comparisons are accounted for,
+  with any degenerate raw or pattern views explicitly recorded. Use
+  collision-aware labels.
 - Predeclare descriptive comparisons: the Bios pair versus other eligible
   pairs, nearest-task relationships across depth, raw-versus-pattern distance
   ordering, and whether apparent 2D neighbors remain neighbors in full space.
