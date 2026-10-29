@@ -18,6 +18,9 @@ lora = ["peft==0.21.0"]
 recovery-data = [
     "pyarrow==19.0.1",
 ]
+geometry-analysis = [
+    "scikit-learn>=1.7,<2",
+]
 
 [tool.uv]
 default-groups = ["cuda", "dev"]
