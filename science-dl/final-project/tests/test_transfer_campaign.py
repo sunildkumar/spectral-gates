@@ -168,3 +168,31 @@ def test_full_scoring_requires_all_family_qualifications(tmp_path):
     transfer.write_json(tmp_path / "qualification" / job["id"] / "report.json", report)
     with pytest.raises(ValueError, match="qualification"):
         transfer.require_qualification(plan)
+
+
+def test_secondary_truthful_uses_family_control_without_extra_macro_weight():
+    from summarize_transfer import secondary_truthful
+
+    jobs = [
+        {"id": "base", "family": "base", "source": None},
+        {"id": "independent-initial", "family": "independent", "source": None},
+        {"id": "counterfact-independent", "family": "independent", "source": "counterfact"},
+    ]
+    results, reports = {}, {}
+    variants = ("truthfulqa_mc1", "truthfulqa_laser_pointwise")
+    for job, score in zip(jobs, (0.25, 0.5, 0.75), strict=True):
+        reports[job["id"]] = {"columns": {variant: {} for variant in variants}}
+        for variant in variants:
+            results[job["id"], variant] = {
+                "identity": {"variant": variant},
+                "rows": [
+                    {"example_id": str(i), "group_id": str(i), "primary_score": score}
+                    for i in range(3)
+                ],
+                "metrics": {"primary_score": score},
+            }
+    secondary = secondary_truthful({"jobs": jobs}, results, reports)
+    selected = [r for r in secondary if r["source"] == "counterfact"]
+    assert len(selected) == 2
+    assert all(r["macro_weight"] == 0 for r in secondary)
+    assert all(r["delta_base"] == 0.5 and r["delta_initial"] == 0.25 for r in selected)

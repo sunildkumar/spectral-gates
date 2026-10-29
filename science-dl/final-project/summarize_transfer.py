@@ -78,6 +78,37 @@ def group_metrics(result):
         }
 
 
+def secondary_truthful(plan, results, reports):
+    """Keep MC1/pointwise evidence separate from the single MC2 macro column."""
+    records = []
+    for job in plan["jobs"]:
+        control = "base" if job["family"] in ("base", "lora") else job["family"] + "-initial"
+        for variant in ("truthfulqa_mc1", "truthfulqa_laser_pointwise"):
+            selected = results[job["id"], variant]
+            base = results["base", variant]
+            initial = results[control, variant]
+            paired_base = paired(selected, base)
+            paired_initial = paired(selected, initial)
+            records.append(
+                {
+                    "job": job["id"],
+                    "family": job["family"],
+                    "source": job["source"],
+                    "variant": variant,
+                    "macro_weight": 0,
+                    "score": selected["metrics"]["primary_score"],
+                    "delta_base": paired_base["mean"],
+                    "delta_initial": paired_initial["mean"],
+                    "paired_base": paired_base,
+                    "paired_initial": paired_initial,
+                    "metrics": selected["metrics"],
+                    "identity": selected["identity"],
+                    "evidence": reports[job["id"]]["columns"][variant],
+                }
+            )
+    return records
+
+
 def summarize(plan_path, output):
     plan = load_plan(plan_path)
     root, output = Path(plan["artifact_root"]), Path(output)
@@ -185,7 +216,12 @@ def summarize(plan_path, output):
         cells.extend(family_cells)
     if len(cells) != 192 or len(macros) != 24:
         raise ValueError("All three 8x8 selected matrices required")
-    for filename, records in (("cells.jsonl", cells), ("macros.jsonl", macros)):
+    secondary = secondary_truthful(plan, results, reports)
+    for filename, records in (
+        ("cells.jsonl", cells),
+        ("macros.jsonl", macros),
+        ("truthful-secondary.jsonl", secondary),
+    ):
         (output / filename).write_text(
             "".join(json.dumps(r, allow_nan=False) + "\n" for r in records)
         )
@@ -198,6 +234,7 @@ def summarize(plan_path, output):
         for name, r in reports.items()
     }
     summary = {
+        "reporting_source": reference(__file__),
         "plan": reference(plan_path),
         "selected_cells": 192,
         "shared_controls": 3,
@@ -209,7 +246,8 @@ def summarize(plan_path, output):
         "total_process_seconds": math.fsum(c["seconds"] for c in costs.values()),
         "limits": "Single selected seed per source/family; tasks are heterogeneous, not independent replicates. "
         "Intervals resample paired destination groups conditional on fixed checkpoints. "
-        "Assessment has historical project access; exact overlap exclusions do not prove semantic or pretraining decontamination.",
+        "Assessment has historical project access; exact overlap exclusions do not prove semantic or pretraining decontamination. "
+        "Positive/negative counts include tiny numerical differences and are sign counts, not significance counts.",
         "reports": {name: reference(root / "runs" / name / "report.json") for name in reports},
     }
     write_json(output / "summary.json", summary)
@@ -236,12 +274,51 @@ def summarize(plan_path, output):
     lines.extend(
         [
             "",
+            (
+                "Each source macro averages the eight complete primary destination columns. "
+                "Entries below show **raw score / Δ base / Δ initialization**."
+            ),
+            "",
+            "| Source | Independent | Cutoff | Rank-1 LoRA |",
+            "|---|---:|---:|---:|",
+        ]
+    )
+    macro_map = {(row["source"], row["family"]): row for row in macros}
+    for source in TASKS:
+        entries = []
+        for family in FAMILIES:
+            row = macro_map[source, family]
+            entries.append(
+                f"{row['score']:.5f} / {row['delta_base']:+.5f} / {row['delta_initial']:+.5f}"
+            )
+        lines.append("| " + source + " | " + " | ".join(entries) + " |")
+    lines.extend(
+        [
+            "",
+            "TruthfulQA MC1 and pointwise scores are secondary and receive no extra macro weight.",
+            "",
+            "| Family / fitting source | MC1 score / Δ base | Pointwise score / Δ base |",
+            "|---|---:|---:|",
+        ]
+    )
+    secondary_map = {(row["job"], row["variant"]): row for row in secondary}
+    for job in plan["jobs"]:
+        label = job["id"]
+        entries = []
+        for variant in ("truthfulqa_mc1", "truthfulqa_laser_pointwise"):
+            row = secondary_map[job["id"], variant]
+            entries.append(f"{row['score']:.5f} / {row['delta_base']:+.5f}")
+        lines.append("| " + label + " | " + " | ".join(entries) + " |")
+    lines.extend(
+        [
+            "",
             summary["limits"],
             "",
             (
                 "See `cells.jsonl` for counts, losses and paired group intervals, "
                 "`macros.jsonl` for complete eight-column source macros, and `summary.json` "
-                "for regressions, raw report hashes and costs."
+                "for regressions, raw report hashes and costs. `truthful-secondary.jsonl` "
+                "retains separate MC1/pointwise counts, losses, deltas and paired intervals."
             ),
             "",
         ]
@@ -254,6 +331,7 @@ def summarize(plan_path, output):
             for name in (
                 "cells.jsonl",
                 "macros.jsonl",
+                "truthful-secondary.jsonl",
                 "summary.json",
                 "transfer.png",
                 "results.md",
