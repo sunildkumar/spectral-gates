@@ -1,10 +1,15 @@
 # 025: Measure transfer and interference between supervised task interventions
 
-**Status:** All four GPU qualifications pass. The frozen transfer grid is
-running on all seven allocated GPUs; full 192-cell results remain unverified.
+**Status:** Complete. All four qualifications, 192 selected cells, three shared
+controls and 54 secondary measurements pass verification. The bounded optional
+gate analysis is complete; all seven GPU leases are released.
+[Verified results](../experiments/transfer/results.md) and
+[gate analysis](../experiments/transfer/gate-analysis/results.md).
 [Protocol and analysis specification](../experiments/transfer/README.md).
 [Frozen source/plan identities and CPU validation](../experiments/transfer/artifacts.json).
-Draft PR #97 awaits scientific execution and verification.
+PR #97 awaits owner review and remains unmerged. Twenty targeted tests pass;
+the root agent independently verified all 270 raw destination outputs, 192
+selected cells and 24 complete source macros.
 **Dependencies:** Reviewed 022/023 artifacts and reviewed 024 comparison at
 `db5719d45d410e3ba0a13ca403ac3f50ba377933`. The implementation branches from that
 published commit; no PR is merged by this work.

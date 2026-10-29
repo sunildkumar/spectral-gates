@@ -1,5 +1,10 @@
 # Frozen cross-task transfer
 
+[Verified results](results.md): all 192 selected cells, three shared controls,
+secondary TruthfulQA variants and the bounded [gate analysis](gate-analysis/results.md)
+are complete. [Artifact references](artifacts.json) retain exact executed sources,
+raw reports, checks, costs and checkpoint identities. PR #97 remains unmerged.
+
 Evaluate the eight selected independent-gate models, eight selected cutoff
 models and eight selected rank-1 PEFT LoRA models on the same eight destinations.
 The required result is three separate 8×8 matrices (192 selected cells), without
@@ -94,7 +99,8 @@ distances are related descriptively to mean bidirectional learned transfer and
 absolute directional asymmetry. All declared Pearson/Spearman views are retained,
 without independence p-values: pairs share tasks. The Bios comparison is one
 pair against the remaining defined pairs, not evidence for a dataset cluster.
-The generated report states what would support or oppose each hypothesis.
+The published gate report states the actual evidence for and against each
+hypothesis, with every declared association retained.
 
 ## Reproduction
 

@@ -1,0 +1,191 @@
+{
+  "analysis_source": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket025/execution-v1/reporting-sources/19a88476e2ff7b68bd275e44d7ce05be480afffe/analyze_transfer_gates.py",
+    "sha256": "b263dc910ff1e6d6df56aae3dc5509fede38eefc875ecfb82425620619143b7f"
+  },
+  "plan": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket025/execution-v1/plan.json",
+    "sha256": "3d3cac443139428ffb78e943adb3a20f07b3339632e986037b02556615e6d1dc"
+  },
+  "transfer_summary": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket025/execution-v1/reports/final-v1/summary.json",
+    "sha256": "5306be59e7b2598c96c5fd1c14863fcf61c3efbba01b659791171967efa0e32a"
+  },
+  "hypotheses": [
+    "Bios interventions may be more similar than unrelated task pairs; a larger distance refutes this descriptive ordering.",
+    "Changes may concentrate by layer, projection or spectral rank; diffuse profiles oppose concentration.",
+    "Magnitude and normalized pattern similarity may differ; report both and initialization-centered changes.",
+    "Gate distances may associate with symmetric or asymmetric transfer; weak associations oppose this single-seed description."
+  ],
+  "families": {
+    "independent": {
+      "bios_pair": {
+        "family": "independent",
+        "left": "bios_gender",
+        "right": "bios_profession",
+        "raw_rmse": 0.23868118088338114,
+        "initialization_centered_rmse": 0.23868118088338114,
+        "pattern_rmse": 1.3075796270711864,
+        "absolute_delta_rms_difference": 0.12239113560012488,
+        "left_to_right_delta_initial": -0.056505057551447524,
+        "right_to_left_delta_initial": -0.15332885003362473,
+        "left_to_right_paired_ci95": [
+          -0.06983240223463687,
+          -0.04255207947216251
+        ],
+        "right_to_left_paired_ci95": [
+          -0.1724971324226843,
+          -0.1347333725763457
+        ],
+        "symmetric_mean_transfer_delta_initial": -0.10491695379253613,
+        "absolute_transfer_asymmetry": 0.0968237924821772
+      },
+      "nonzero_pair_count": 21,
+      "other_nonzero_pair_pattern_distance_median": 1.342008811357077,
+      "bios_pattern_distance_rank_among_nonzero_pairs": 2,
+      "no_op_tasks": [
+        "truthfulqa"
+      ],
+      "associations": [
+        {
+          "distance": "raw_rmse",
+          "outcome": "symmetric_mean_transfer_delta_initial",
+          "pairs": 28,
+          "pearson": -0.19236398886408865,
+          "spearman": -0.0963327859879584,
+          "inference": "Descriptive; pairs share tasks, no independence p-value or seed-robustness inference."
+        },
+        {
+          "distance": "raw_rmse",
+          "outcome": "absolute_transfer_asymmetry",
+          "pairs": 28,
+          "pearson": 0.27723899441239735,
+          "spearman": 0.1384783798576902,
+          "inference": "Descriptive; pairs share tasks, no independence p-value or seed-robustness inference."
+        },
+        {
+          "distance": "pattern_rmse",
+          "outcome": "symmetric_mean_transfer_delta_initial",
+          "pairs": 21,
+          "pearson": -0.12817234598720312,
+          "spearman": -0.0025974025974025974,
+          "inference": "Descriptive; pairs share tasks, no independence p-value or seed-robustness inference."
+        },
+        {
+          "distance": "pattern_rmse",
+          "outcome": "absolute_transfer_asymmetry",
+          "pairs": 21,
+          "pearson": -0.13203317463983472,
+          "spearman": -0.187012987012987,
+          "inference": "Descriptive; pairs share tasks, no independence p-value or seed-robustness inference."
+        },
+        {
+          "distance": "absolute_delta_rms_difference",
+          "outcome": "symmetric_mean_transfer_delta_initial",
+          "pairs": 28,
+          "pearson": -0.10504968861096521,
+          "spearman": -0.3448275862068966,
+          "inference": "Descriptive; pairs share tasks, no independence p-value or seed-robustness inference."
+        },
+        {
+          "distance": "absolute_delta_rms_difference",
+          "outcome": "absolute_transfer_asymmetry",
+          "pairs": 28,
+          "pearson": -0.22908659635556308,
+          "spearman": -0.044882320744389706,
+          "inference": "Descriptive; pairs share tasks, no independence p-value or seed-robustness inference."
+        }
+      ],
+      "raw_vs_pattern_distance_spearman": -0.3038961038961039
+    },
+    "cutoff": {
+      "bios_pair": {
+        "family": "cutoff",
+        "left": "bios_gender",
+        "right": "bios_profession",
+        "raw_rmse": 0.421812119264438,
+        "initialization_centered_rmse": 0.421812119264438,
+        "pattern_rmse": 1.2648907139096177,
+        "absolute_delta_rms_difference": 0.005160995886317965,
+        "left_to_right_delta_initial": -0.12417160795256366,
+        "right_to_left_delta_initial": -0.05615332885003366,
+        "left_to_right_paired_ci95": [
+          -0.13777467736309731,
+          -0.11068566097474658
+        ],
+        "right_to_left_paired_ci95": [
+          -0.07326592129831418,
+          -0.03733809924306142
+        ],
+        "symmetric_mean_transfer_delta_initial": -0.09016246840129866,
+        "absolute_transfer_asymmetry": 0.06801827910253
+      },
+      "nonzero_pair_count": 21,
+      "other_nonzero_pair_pattern_distance_median": 1.2207217108974624,
+      "bios_pattern_distance_rank_among_nonzero_pairs": 14,
+      "no_op_tasks": [
+        "truthfulqa"
+      ],
+      "associations": [
+        {
+          "distance": "raw_rmse",
+          "outcome": "symmetric_mean_transfer_delta_initial",
+          "pairs": 28,
+          "pearson": 0.015734969098202743,
+          "spearman": -0.014230979748221127,
+          "inference": "Descriptive; pairs share tasks, no independence p-value or seed-robustness inference."
+        },
+        {
+          "distance": "raw_rmse",
+          "outcome": "absolute_transfer_asymmetry",
+          "pairs": 28,
+          "pearson": 0.4267014577496111,
+          "spearman": 0.5002736726874657,
+          "inference": "Descriptive; pairs share tasks, no independence p-value or seed-robustness inference."
+        },
+        {
+          "distance": "pattern_rmse",
+          "outcome": "symmetric_mean_transfer_delta_initial",
+          "pairs": 21,
+          "pearson": -0.47480137460686855,
+          "spearman": -0.525974025974026,
+          "inference": "Descriptive; pairs share tasks, no independence p-value or seed-robustness inference."
+        },
+        {
+          "distance": "pattern_rmse",
+          "outcome": "absolute_transfer_asymmetry",
+          "pairs": 21,
+          "pearson": 0.15429921809654784,
+          "spearman": 0.20129870129870128,
+          "inference": "Descriptive; pairs share tasks, no independence p-value or seed-robustness inference."
+        },
+        {
+          "distance": "absolute_delta_rms_difference",
+          "outcome": "symmetric_mean_transfer_delta_initial",
+          "pairs": 28,
+          "pearson": -0.25794196127380115,
+          "spearman": -0.20908593322386423,
+          "inference": "Descriptive; pairs share tasks, no independence p-value or seed-robustness inference."
+        },
+        {
+          "distance": "absolute_delta_rms_difference",
+          "outcome": "absolute_transfer_asymmetry",
+          "pairs": 28,
+          "pearson": -0.32289953100295493,
+          "spearman": -0.28790366721401206,
+          "inference": "Descriptive; pairs share tasks, no independence p-value or seed-robustness inference."
+        }
+      ],
+      "raw_vs_pattern_distance_spearman": 0.35194805194805195
+    }
+  },
+  "weighting": "Equal weight per original component: 84 matrices x 1024 coordinates. All matrices have equal rank, so matrix, layer and projection dimension weights are balanced. No singular-value, activation or output-sensitivity weighting is used. Distances use CPU FP32 sigmoid outputs cast to float64. Pattern vectors divide initialization-centered changes by their RMS; no additional component-mean centering. Raw pairwise gate RMSE equals initialization-centered pair RMSE because the initialization is shared. Zero-change directions are undefined.",
+  "profile_definition": "Fractions of total squared initialization-centered change by 28 layers, three projections and four contiguous original-rank quartiles; entropy effective-unit counts have uniform references 28, 3 and 4. No-op fractions and effective counts are undefined.",
+  "limits": "One Bios pair and one selected seed per task/family; no independent task-pair replication, clustering, semantic localization, causal attribution or robustness claim. Task settings mix differences in data, prompts, labels and objectives. Associations use learned transfer relative to initialization and do not choose checkpoints or tune an intervention.",
+  "hypothesis_evidence": [
+    "Bios similarity: a smaller normalized-pattern distance than the other-pair median supports the declared descriptive direction; a larger distance opposes it.",
+    "Concentration: energy shares and entropy effective-unit counts near the uniform references oppose concentration; concentrated shares and fewer effective units support it descriptively.",
+    "Magnitude versus pattern: compare raw and normalized distance ordering directly; ordering agreement weakens a claim of separation, while changed ordering shows that normalization matters here.",
+    "Behavioral association: retain every declared Pearson/Spearman view; correlations near zero oppose a descriptive association here. Nonzero correlations cannot establish causality, significance or seed robustness."
+  ]
+}
