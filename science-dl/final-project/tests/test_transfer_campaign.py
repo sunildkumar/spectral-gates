@@ -1,5 +1,7 @@
 """Check common-membership isolation, phase ordering and frozen-score guards."""
 
+import copy
+
 import pytest
 import torch
 from test_supervised_tasks import fixture_pools
@@ -196,3 +198,52 @@ def test_secondary_truthful_uses_family_control_without_extra_macro_weight():
     assert len(selected) == 2
     assert all(r["macro_weight"] == 0 for r in secondary)
     assert all(r["delta_base"] == 0.5 and r["delta_initial"] == 0.25 for r in selected)
+
+
+def test_report_audit_recomputes_coverage_and_scorer_loss():
+    from summarize_transfer import audit_result
+
+    rows = [
+        {
+            "example_id": "a",
+            "group_id": "g1",
+            "primary_score": 0.5,
+            "answer_nll": 2.0,
+            "answer_tokens": 1,
+        },
+        {
+            "example_id": "b",
+            "group_id": "g2",
+            "primary_score": 1.0,
+            "answer_nll": 4.0,
+            "answer_tokens": 3,
+        },
+    ]
+    identity = {"evaluation_ids_sha256": transfer.content_digest(["a", "b"])}
+    config = {"batch_size": 4}
+    result = {
+        "identity": identity,
+        "rows": rows,
+        "measurement_configuration": config,
+        "metrics": {
+            "primary_score": 0.75,
+            "answer_nll": 6.0,
+            "answer_tokens": 4,
+            "token_mean_answer_loss": 1.5,
+        },
+    }
+    audit = {
+        "identity": identity,
+        "rows": 2,
+        "groups": 2,
+        "ordered_group_ids_sha256": transfer.content_digest(["g1", "g2"]),
+    }
+    audit_result(result, audit, config)
+    corrupt = copy.deepcopy(result)
+    corrupt["rows"].reverse()
+    with pytest.raises(ValueError, match="coverage"):
+        audit_result(corrupt, audit, config)
+    corrupt = copy.deepcopy(result)
+    corrupt["metrics"]["token_mean_answer_loss"] = 0.2
+    with pytest.raises(ValueError, match="loss"):
+        audit_result(corrupt, audit, config)

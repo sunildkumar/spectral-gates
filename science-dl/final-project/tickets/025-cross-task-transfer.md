@@ -1,7 +1,7 @@
 # 025: Measure transfer and interference between supervised task interventions
 
-**Status:** CPU implementation and frozen-plan preparation complete; GPU
-qualification and all 192 selected transfer cells remain unverified.
+**Status:** All four GPU qualifications pass. The frozen transfer grid is
+running on all seven allocated GPUs; full 192-cell results remain unverified.
 [Protocol and analysis specification](../experiments/transfer/README.md).
 [Frozen source/plan identities and CPU validation](../experiments/transfer/artifacts.json).
 Draft PR #97 awaits scientific execution and verification.

@@ -14,9 +14,10 @@ from pathlib import Path
 
 import numpy as np
 
+from summarize_supervised_campaign import metrics as row_metrics
 from supervised_campaign import write_json
 from supervised_tasks import TASKS, checked
-from transfer_campaign import load_plan, reference
+from transfer_campaign import content_digest, load_plan, reference
 
 FAMILIES = ("independent", "cutoff", "lora")
 
@@ -109,6 +110,33 @@ def secondary_truthful(plan, results, reports):
     return records
 
 
+def audit_result(result, audit, config):
+    """Recompute exact ordered coverage and scorer metrics from the saved rows."""
+    if result["measurement_configuration"] != config or result["identity"] != audit["identity"]:
+        raise ValueError("Scored identity or measurement configuration mismatch")
+    rows = result["rows"]
+    if (
+        len(rows) != audit["rows"]
+        or content_digest([r["example_id"] for r in rows])
+        != audit["identity"]["evaluation_ids_sha256"]
+        or content_digest([r["group_id"] for r in rows]) != audit["ordered_group_ids_sha256"]
+    ):
+        raise ValueError("Exact ordered destination coverage mismatch")
+    actual = row_metrics(rows)
+    if actual["groups"] != audit["groups"]:
+        raise ValueError("Destination group count mismatch")
+    for key in ("primary_score", "answer_nll", "answer_tokens"):
+        if not math.isclose(actual[key], result["metrics"][key], rel_tol=1e-12, abs_tol=1e-9):
+            raise ValueError("Saved scorer metric arithmetic mismatch: " + key)
+    if not math.isclose(
+        actual["scorer_ce"],
+        result["metrics"]["token_mean_answer_loss"],
+        rel_tol=1e-12,
+        abs_tol=1e-9,
+    ):
+        raise ValueError("Saved scorer loss arithmetic mismatch")
+
+
 def summarize(plan_path, output):
     plan = load_plan(plan_path)
     root, output = Path(plan["artifact_root"]), Path(output)
@@ -138,14 +166,8 @@ def summarize(plan_path, output):
             raise ValueError("Incomplete primary/secondary columns")
         for key, ref in report["columns"].items():
             result = json.loads(checked(ref).read_text())
-            if result["measurement_configuration"] != config:
-                raise ValueError("Scored measurement configuration mismatch")
             audit = plan["audit"]["columns"][key]
-            if result["identity"] != audit["identity"] or len(result["rows"]) != audit["rows"]:
-                raise ValueError("Destination membership mismatch")
-            expected = math.fsum(r["primary_score"] for r in result["rows"]) / len(result["rows"])
-            if abs(expected - result["metrics"]["primary_score"]) > 1e-12:
-                raise ValueError("Primary arithmetic mismatch")
+            audit_result(result, audit, config)
             group_path = output / "groups" / job["id"] / (key + ".jsonl")
             group_path.parent.mkdir(parents=True, exist_ok=True)
             group_path.write_text(
