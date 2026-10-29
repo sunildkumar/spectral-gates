@@ -102,5 +102,27 @@
     "status": "13 passed; Ruff passed"
   },
   "old_worker_behavior": "Original fixed workers finish current fits and their Bios successors, then refuse the reserved tail job due to existing output or nonqueued status. This expected worker exit cannot mutate scientific job status or launch a duplicate.",
-  "startup_status": "all seven device workers active; supplemental TruthfulQA and both WikidataQA jobs passed model/factor startup and W&B initialization"
+  "startup_status": "all four supplemental fits completed and independently verified",
+  "original_worker_exits": [
+    {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/operations/supplement-v1/worker-exit-b1-0.json",
+      "sha256": "3549ab7d59185b2f9ecf066a66b4eef6e8f74b6ddf8bcfcbead7a44cd3fc54d6"
+    },
+    {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/operations/supplement-v1/worker-exit-b1-1.json",
+      "sha256": "b3df0ae3526c18476757eb5506075f94e588ab38c629419f861df50970654a30"
+    },
+    {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/operations/supplement-v1/worker-exit-b1-2.json",
+      "sha256": "60b76c83b15555f0b40dbac4ac1de33eade4f6fecc9ca909ff46f4c6a0b7cdc2"
+    },
+    {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/operations/supplement-v1/worker-exit-b1-3.json",
+      "sha256": "619a737081831e57da44e6bd632562270a0a2b15dae648336ad958ed6f64bc6a"
+    }
+  ],
+  "completion": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/operations/supplement-v1/completion.json",
+    "sha256": "f1317d0aa3da60dc1ac34be9d9da7e2c660ca848dcbaf478d37ce961890819f1"
+  }
 }

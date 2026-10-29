@@ -135,6 +135,7 @@ can recover the committed prefix from their original adjacent `metrics.jsonl`;
 supervised resume rejects missing history when neither source is available.
 The campaign writes the combined `fit/training-history.jsonl` and binds it in the
 report, so selection/patience audits retain measurements from before relocation.
+Run identity and stopping-state checks still apply to all resumed checkpoints.
 
 Save resumable checkpoints once per epoch by default; selected gates are saved
 at each improvement independently. A supervised stop forces a final resumable

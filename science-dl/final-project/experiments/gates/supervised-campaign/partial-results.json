@@ -4,15 +4,22 @@
   "source_head": "56076109a41c1531be4175fe395301f88a4d6619",
   "macro": {
     "independent": {
-      "status": "incomplete",
-      "completed_tasks": [
+      "status": "complete",
+      "tasks": [
         "counterfact",
         "hotpotqa",
         "fever",
+        "bios_gender",
+        "bios_profession",
         "epistemic",
+        "wikidataqa",
         "truthfulqa"
       ],
-      "score": null
+      "base": 0.458515738149282,
+      "initial": 0.4655449999515887,
+      "selected": 0.7072740775652561,
+      "selected_minus_base": 0.2487583394159741,
+      "selected_minus_initial": 0.24172907761366738
     },
     "cutoff": {
       "status": "incomplete",
@@ -20,26 +27,29 @@
         "counterfact",
         "hotpotqa",
         "fever",
-        "epistemic"
+        "bios_profession",
+        "epistemic",
+        "wikidataqa",
+        "truthfulqa"
       ],
       "score": null
     }
   },
   "summary": {
-    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/reports/partial-04/summary.json",
-    "sha256": "e1ccd781b71539dec8bd9160adee4d8ee529bd977a72a5a1cca075ced1a6591f"
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/reports/partial-10/summary.json",
+    "sha256": "300ef2068d1f71d50400ad2e95760d9892bdb95bebe05c21cae7ea6c5ea83018"
   },
   "comparisons": {
-    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/reports/partial-04/comparisons.jsonl",
-    "sha256": "c57435027d09ca47f52a2df018a9572fe00c8ceec2ddce9b90e7432e110ab273"
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/reports/partial-10/comparisons.jsonl",
+    "sha256": "c176820f8ed202699fc6ffd3e09cb6b9bef05e9f119d062c55d6cfd8b642bcd5"
   },
   "checkpoint_registry": {
-    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/reports/partial-04/checkpoint-registry.jsonl",
-    "sha256": "1577977abc5f3d862851d1ec725afefbd952dcf0bbbcf42902ae2c6853fa8711"
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/reports/partial-10/checkpoint-registry.jsonl",
+    "sha256": "4ec20da492ee0db0acbbe2f0002ecd09e7c8d760c7a206b60964a05cd756633f"
   },
   "reporter_source": {
-    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/reports/partial-04/summarize_supervised_campaign.py",
-    "sha256": "71e07c0d91dc4f90f212a82aae13655c3a2e35353ea9313ad3ca80d1c98eb325"
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/reports/partial-10/summarize_supervised_campaign.py",
+    "sha256": "1c1bfb5099267e94cb96ca088a6db57758570aa1a41d3edd495962e97087c1c8"
   },
   "audited_jobs": [
     {
@@ -175,6 +185,72 @@
       "checks": "all required flags true; selection/patience independently replayed"
     },
     {
+      "id": "bios_gender-independent",
+      "base": 0.7626092804303968,
+      "initial": 0.7767316745124412,
+      "selected": 0.9968056489576328,
+      "selected_step": 55,
+      "paired_uncertainty": {
+        "method": "paired group percentile bootstrap, row-weighted original task metric",
+        "numpy_version": "2.5.4",
+        "seed": 23023,
+        "repetitions": 2000,
+        "selected_minus_base_95": [
+          0.22360175489429082,
+          0.24474459897185757
+        ],
+        "selected_minus_initial_95": [
+          0.2097560975609756,
+          0.23049764626765298
+        ]
+      },
+      "checks": "all required flags true; selection/patience independently replayed"
+    },
+    {
+      "id": "bios_profession-independent",
+      "base": 0.793163585629578,
+      "initial": 0.7847924659923264,
+      "selected": 0.9128008371119637,
+      "selected_step": 189,
+      "paired_uncertainty": {
+        "method": "paired group percentile bootstrap, row-weighted original task metric",
+        "numpy_version": "2.5.4",
+        "seed": 23023,
+        "repetitions": 2000,
+        "selected_minus_base_95": [
+          0.1058123230491165,
+          0.13275608601544184
+        ],
+        "selected_minus_initial_95": [
+          0.11347765363128491,
+          0.14216399762283535
+        ]
+      },
+      "checks": "all required flags true; selection/patience independently replayed"
+    },
+    {
+      "id": "bios_profession-cutoff",
+      "base": 0.793163585629578,
+      "initial": 0.7938611789326823,
+      "selected": 0.8273456574816882,
+      "selected_step": 27,
+      "paired_uncertainty": {
+        "method": "paired group percentile bootstrap, row-weighted original task metric",
+        "numpy_version": "2.5.4",
+        "seed": 23023,
+        "repetitions": 2000,
+        "selected_minus_base_95": [
+          0.02054983892316976,
+          0.0481892856726175
+        ],
+        "selected_minus_initial_95": [
+          0.0198529383139003,
+          0.04778514126264388
+        ]
+      },
+      "checks": "all required flags true; selection/patience independently replayed"
+    },
+    {
       "id": "epistemic-independent",
       "base": 0.5266666666666666,
       "initial": 0.56,
@@ -219,6 +295,50 @@
       "checks": "all required flags true; selection/patience independently replayed"
     },
     {
+      "id": "wikidataqa-independent",
+      "base": 0.31703861140630535,
+      "initial": 0.3269571377966702,
+      "selected": 0.8218207580588027,
+      "selected_step": 130,
+      "paired_uncertainty": {
+        "method": "paired group percentile bootstrap, row-weighted original task metric",
+        "numpy_version": "2.5.4",
+        "seed": 23023,
+        "repetitions": 2000,
+        "selected_minus_base_95": [
+          0.48459086078639746,
+          0.5239107332624867
+        ],
+        "selected_minus_initial_95": [
+          0.47396386822529224,
+          0.5147006730428622
+        ]
+      },
+      "checks": "all required flags true; selection/patience independently replayed"
+    },
+    {
+      "id": "wikidataqa-cutoff",
+      "base": 0.31703861140630535,
+      "initial": 0.316330145235565,
+      "selected": 0.5561459440311725,
+      "selected_step": 52,
+      "paired_uncertainty": {
+        "method": "paired group percentile bootstrap, row-weighted original task metric",
+        "numpy_version": "2.5.4",
+        "seed": 23023,
+        "repetitions": 2000,
+        "selected_minus_base_95": [
+          0.21820758058802692,
+          0.2600070846617074
+        ],
+        "selected_minus_initial_95": [
+          0.21891604675876727,
+          0.2614240170031881
+        ]
+      },
+      "checks": "all required flags true; selection/patience independently replayed"
+    },
+    {
       "id": "truthfulqa-independent",
       "base": 0.456217160678547,
       "initial": 0.4536630975863915,
@@ -239,6 +359,28 @@
         ]
       },
       "checks": "all required flags true; selection/patience independently replayed"
+    },
+    {
+      "id": "truthfulqa-cutoff",
+      "base": 0.456217160678547,
+      "initial": 0.45636945146912145,
+      "selected": 0.45636945146912145,
+      "selected_step": 0,
+      "paired_uncertainty": {
+        "method": "paired group percentile bootstrap, row-weighted original task metric",
+        "numpy_version": "2.5.4",
+        "seed": 23023,
+        "repetitions": 2000,
+        "selected_minus_base_95": [
+          -0.0002898262304455432,
+          0.0006310346317331595
+        ],
+        "selected_minus_initial_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "checks": "all required flags true; selection/patience independently replayed"
     }
   ],
   "reporter_validation": {
@@ -252,5 +394,22 @@
       "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/reports/wandb-assessment-summaries-01.json",
       "sha256": "6aef54382409fe0718f4deda28372b36aca4056f0a74517ab3395392c46009b3"
     }
+  },
+  "cost": {
+    "completed_fit_driver_seconds": 50160.66583736986,
+    "failed_fit_driver_seconds": 0.0,
+    "qualification_driver_seconds": 166.31192333530635,
+    "cumulative_measured_gpu_driver_seconds": 50326.977760705166,
+    "qualification_reports": [
+      {
+        "report": {
+          "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/smoke/bios_gender-independent/report.json",
+          "sha256": "c0376c7755b296a2da7403d979d9b82e6a0fe754e87c417f39675efe8b06dbef"
+        },
+        "status": "completed",
+        "elapsed_seconds": 166.31192333530635
+      }
+    ],
+    "exclusions": "Ongoing fits, process import/launch, CPU preparation/tests and the pre-fit PATH failures; these are not complete allocated-device wall hours."
   }
 }

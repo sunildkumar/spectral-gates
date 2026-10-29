@@ -345,7 +345,7 @@ class TrainingDiagnostics(TrainerCallback):
         if trainer.score_progress is not None:
             if trainer.score_progress.state["stop_reason"]:
                 raise ValueError("Checkpoint already reached validation-score stopping criterion")
-            if trainer.score_progress.state["last_step"] != state.global_step:
+            if trainer.score_progress.state["last_step"] is None:
                 trainer.validate()
 
     def on_train_end(self, args, state, control, **kwargs):
@@ -690,20 +690,27 @@ class GateTrainer(Trainer):
             path = checkpoint.parent / "metrics.jsonl"
             if not path.exists() and self.score_progress is not None:
                 raise ValueError("Resume requires checkpoint metric history or original metrics")
-            records = (
-                [json.loads(line) for line in path.read_text().splitlines()]
-                if path.exists()
-                else []
+            validation_boundary = saved.get("supervised_control", {}).get(
+                "last_step", saved["global_step"]
             )
-            history = b"".join(
-                (json.dumps(row, allow_nan=False) + "\n").encode()
-                for row in records
-                if all(
-                    row[key] <= saved["global_step"]
-                    for key in ("train/step", "validation/step", "fitting/step")
-                    if key in row
-                )
-            )
+            records = []
+            if path.exists():
+                with path.open("rb") as stream:
+                    for line in stream:
+                        row = json.loads(line)
+                        if any(
+                            row[key] > saved["global_step"]
+                            for key in ("train/step", "validation/step", "fitting/step")
+                            if key in row
+                        ):
+                            break
+                        if "validation/step" in row and (
+                            validation_boundary is None
+                            or row["validation/step"] > validation_boundary
+                        ):
+                            continue
+                        records.append(line)
+            history = b"".join(records)
         # Do not truncate or overwrite an interrupted run's original metrics.
         path = Path(self.args.output_dir) / "metrics.jsonl"
         self.prior_metrics = history
