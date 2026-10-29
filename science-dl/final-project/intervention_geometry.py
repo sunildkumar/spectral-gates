@@ -345,6 +345,7 @@ def plot_record(record, output):
     )
     colors = plt.get_cmap("tab10").colors
     count = 0
+    cell_text = []
     for row, view in enumerate(("raw", "pattern")):
         g = record[view]
         ax, heat = axes[row]
@@ -427,12 +428,22 @@ def plot_record(record, output):
         np.testing.assert_array_equal(image.get_array().filled(np.nan), matrix)
         heat.set_xticks(range(8), SHORT, rotation=35, ha="right", fontsize=8)
         heat.set_yticks(range(8), SHORT, fontsize=8)
-        heat.set_title(f"{view.title()} exact 1024D pairwise RMSE", fontsize=11)
         vmax = np.nanmax(matrix) if np.isfinite(matrix).any() else 0
+        annotation_scale = 10.0 ** np.floor(np.log10(vmax)) if vmax > 0 else 1.0
+        heat.set_title(
+            f"{view.title()} exact 1024D pairwise RMSE\n"
+            f"Cell labels × {annotation_scale:.0e} (rounded)",
+            fontsize=11,
+        )
         for i in range(8):
             for j in range(8):
                 value = matrix[i, j]
-                text = "—" if np.isnan(value) else f"{value:.3g}"
+                scaled = value / annotation_scale
+                text = (
+                    "—"
+                    if np.isnan(value)
+                    else ("0" if value == 0 else ("<.01" if scaled < 0.005 else f"{scaled:.2f}"))
+                )
                 label = heat.text(
                     j,
                     i,
@@ -443,6 +454,7 @@ def plot_record(record, output):
                     color="black" if np.isnan(value) or value > 0.55 * vmax else "white",
                 )
                 assert label.get_text() == text
+                cell_text.append((heat, label))
                 count += 1
         fig.colorbar(image, ax=heat, fraction=0.035, pad=0.02)
     rms = " · ".join(f"{t}: {record['change_rms'][t]:.3g}" for t in TASKS)
@@ -458,6 +470,16 @@ def plot_record(record, output):
     )
     fig.canvas.draw()
     renderer = fig.canvas.get_renderer()
+    for panel, label in cell_text:
+        cell_width = abs(
+            panel.transData.transform((1, 0))[0] - panel.transData.transform((0, 0))[0]
+        )
+        cell_height = abs(
+            panel.transData.transform((0, 1))[1] - panel.transData.transform((0, 0))[1]
+        )
+        box = label.get_window_extent(renderer)
+        if box.width >= 0.95 * cell_width or box.height >= 0.95 * cell_height:
+            raise ValueError(f"Overlapping heatmap annotation: {label.get_text()}")
     # Matplotlib instantiates tick Text objects outside the view interval but
     # does not draw them. Audit only ticks that are actually displayed.
     undrawn_ticks = set()
