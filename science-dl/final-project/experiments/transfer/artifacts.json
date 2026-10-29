@@ -60,6 +60,14 @@
     "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket025/execution-v1/report-preparation/early-row-audit-v1.json",
     "sha256": "29cf565b00ffc11a4c601c0e623db7ca9412f8f5dbe774d7bc9f1da27491266c"
   },
-  "reporting_and_analysis_fixture_tests": 19,
-  "optional_gate_analysis": "Prepared and unit-checked; execution requires the audited complete 192-cell transfer report."
+  "reporting_and_analysis_fixture_tests": 20,
+  "optional_gate_analysis": "Prepared and unit-checked; execution requires the audited complete 192-cell transfer report.",
+  "reporting_source": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket025/execution-v1/reporting-source.json",
+    "sha256": "f46fc608470059c3843e6c50d4d29d796181abdf69c34e30d45292707451b281"
+  },
+  "completed_model_audit": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket025/execution-v1/report-preparation/completed-model-audit-v1.json",
+    "sha256": "d4030375f3390a55c7879f618efae1a22be439cda809bbb7cc5d5b317c9d75dd"
+  }
 }

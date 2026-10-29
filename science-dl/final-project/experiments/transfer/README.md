@@ -56,6 +56,10 @@ arithmetic before producing separate raw, base-delta and initialization-delta
 heatmaps. It retains per-cell scores, supervised/scorer losses, row/group
 counts, paired intervals, exact report/checkpoint/config references, costs,
 source macros, diagonal/off-diagonal summaries and regressions.
+Durations cover each model job's loading, fixture and scoring work. CUDA
+allocated-memory counters accumulate within a persistent worker, so reported
+running peaks bound individual-job memory use. Qualification durations and
+memory observations remain separate from the full-grid costs.
 
 Paired 95% percentile intervals use 2,000 bootstrap draws with seed 25, resampling
 whole destination groups with replacement and retaining their row counts.

@@ -247,3 +247,19 @@ def test_report_audit_recomputes_coverage_and_scorer_loss():
     corrupt["metrics"]["token_mean_answer_loss"] = 0.2
     with pytest.raises(ValueError, match="loss"):
         audit_result(corrupt, audit, config)
+
+
+def test_paired_bootstrap_preserves_unequal_cluster_weights():
+    from summarize_transfer import paired
+
+    rows = [{"example_id": str(i), "group_id": "large", "primary_score": 1.0} for i in range(9)] + [
+        {"example_id": "9", "group_id": "small", "primary_score": 0.0}
+    ]
+    selected = {"identity": {"task": "fixture"}, "rows": rows}
+    base = {"identity": selected["identity"], "rows": [dict(r, primary_score=0.0) for r in rows]}
+    result = paired(selected, base)
+    assert result["mean"] == pytest.approx(0.9)
+    # Two clusters, not ten independent rows: resampling can select only the
+    # singleton or only the nine-row cluster, while mixed draws keep row weights.
+    assert result["ci95"] == [0.0, 1.0]
+    assert result["groups"] == 2 and result["rows"] == 10

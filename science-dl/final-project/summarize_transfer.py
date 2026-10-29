@@ -17,7 +17,7 @@ import numpy as np
 from summarize_supervised_campaign import metrics as row_metrics
 from supervised_campaign import write_json
 from supervised_tasks import TASKS, checked
-from transfer_campaign import content_digest, load_plan, reference
+from transfer_campaign import content_digest, load_plan, reference, require_qualification
 
 FAMILIES = ("independent", "cutoff", "lora")
 
@@ -139,6 +139,7 @@ def audit_result(result, audit, config):
 
 def summarize(plan_path, output):
     plan = load_plan(plan_path)
+    require_qualification(plan)
     root, output = Path(plan["artifact_root"]), Path(output)
     output.mkdir(parents=True, exist_ok=False)
     reports, results, group_files = {}, {}, {}
@@ -250,11 +251,21 @@ def summarize(plan_path, output):
     costs = {
         name: {
             "seconds": r["seconds"],
-            "peak_vram_bytes": r["peak_vram_bytes"],
+            "worker_running_peak_vram_bytes": r["peak_vram_bytes"],
             "device": r["device"],
         }
         for name, r in reports.items()
     }
+    qualification = {}
+    for job in ("base", "counterfact-independent", "counterfact-cutoff", "counterfact-lora"):
+        path = root / "qualification" / job / "report.json"
+        report = json.loads(path.read_text())
+        qualification[job] = {
+            "seconds": report["seconds"],
+            "peak_vram_bytes": report["peak_vram_bytes"],
+            "report": reference(path),
+            "memory_scope": "Running peak within the qualification worker process.",
+        }
     summary = {
         "reporting_source": reference(__file__),
         "plan": reference(plan_path),
@@ -265,6 +276,11 @@ def summarize(plan_path, output):
         "overview": overview,
         "group_evidence": group_files,
         "costs": costs,
+        "qualification_costs": qualification,
+        "qualification_process_seconds": math.fsum(c["seconds"] for c in qualification.values()),
+        "memory_measurement": "CUDA allocated-memory counters accumulate within each persistent worker. "
+        "Each listed running peak bounds the individual job; exact per-job maxima are unavailable. "
+        "Original raw reports retain their recorded peak_vram_bytes values.",
         "total_process_seconds": math.fsum(c["seconds"] for c in costs.values()),
         "limits": "Single selected seed per source/family; tasks are heterogeneous, not independent replicates. "
         "Intervals resample paired destination groups conditional on fixed checkpoints. "
