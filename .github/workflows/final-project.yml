@@ -53,3 +53,8 @@ jobs:
           uv run --locked --no-default-groups --group cpu --group dev --group lora ruff check lora_adapters.py lora_campaign.py verify_lora_cpu.py tests/test_lora.py tests/test_supervised_campaign.py
           uv run --locked --no-default-groups --group cpu --group dev --group lora ruff format --check lora_adapters.py lora_campaign.py verify_lora_cpu.py tests/test_lora.py tests/test_supervised_campaign.py
           CUDA_VISIBLE_DEVICES='' uv run --locked --no-default-groups --group cpu --group dev --group lora pytest -q tests/test_lora.py tests/test_supervised_campaign.py
+      - name: Verify individual intervention geometry
+        run: |
+          uv run --locked --no-default-groups --group cpu --group dev --group geometry-analysis ruff check matrix_identity_geometry.py audit_matrix_identity.py compact_matrix_identity.py tests/test_matrix_identity_geometry.py
+          uv run --locked --no-default-groups --group cpu --group dev --group geometry-analysis ruff format --check matrix_identity_geometry.py audit_matrix_identity.py compact_matrix_identity.py tests/test_matrix_identity_geometry.py
+          CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 MKL_NUM_THREADS=2 uv run --locked --no-default-groups --group cpu --group dev --group geometry-analysis pytest -q tests/test_matrix_identity_geometry.py

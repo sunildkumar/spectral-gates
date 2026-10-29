@@ -3,6 +3,10 @@
 import numpy as np
 import pytest
 
+pytest.importorskip("sklearn", reason="Joint geometry fixtures use the geometry-analysis group")
+pytest.importorskip("scipy", reason="Joint geometry fixtures use the geometry-analysis group")
+
+# Skip before importing the optional numerical analysis module in base environments.
 import matrix_identity_geometry as analysis
 
 

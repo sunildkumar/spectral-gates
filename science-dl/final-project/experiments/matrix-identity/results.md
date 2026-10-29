@@ -126,6 +126,7 @@ CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 MKL_NUM_THREADS
   MPLCONFIGDIR=/tmp/matrix-identity-mpl UV_CACHE_DIR=/tmp/matrix-identity-uv \
   UV_PROJECT_ENVIRONMENT=/tmp/ticket024-peft-test \
   uv run --offline --no-sync --with 'scikit-learn==1.9.1' \
+  --with 'scipy==1.18.1' --with 'numpy==2.5.4' \
   --project science-dl/final-project python \
   science-dl/final-project/matrix_identity_geometry.py \
   --source-publication science-dl/final-project/experiments/intervention-geometry \
