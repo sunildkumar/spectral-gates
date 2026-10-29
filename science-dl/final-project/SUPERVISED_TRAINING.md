@@ -149,6 +149,17 @@ before entering assessment. A failed recovery check similarly blocks subsequent
 baseline assessment. Failed checks and their names remain in the incomplete run's
 report; no completed registry is published.
 
+`summarize_supervised_campaign.py` audits completed registries for the families
+declared in a plan: independent gates, cutoff gates, or rank-one PEFT LoRA.
+Each declared family must contain all eight primary tasks exactly once. A
+LoRA-only campaign therefore completes at eight verified fits; the two gate
+families complete at sixteen. Pending or failed runs leave the corresponding
+eight-task macro unset. LoRA registries additionally bind the adapter identity,
+declared PEFT version, zero-update identity, 344,064 trainable parameters and
+84 distinct MLP targets. All families use the same selection-history replay,
+matched assessment membership, paired group bootstrap and TruthfulQA secondary
+metrics. Published reports preserve a copy of the reporter source.
+
 Use frequent task selection measurements only. Full-fitting CE, full fitting
 generation, integrity hashes, selected reload and any assessment/transfer scoring
 are distinct diagnostics with explicit timing. Initial/final/selected fitting CE

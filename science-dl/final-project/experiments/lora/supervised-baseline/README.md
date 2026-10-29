@@ -1,9 +1,9 @@
 # Rank-one supervised LoRA baseline
 
 **CPU implementation, bounded GPU qualification and all 24 LR pilots verified;
-research campaign incomplete. Keep the PR draft.** Full fits and matched
-assessment remain unverified. All stages use the shared supervised campaign
-runner.
+research campaign incomplete. Keep the PR draft.** The eight full fits are
+running; matched assessment and final recovery remain unverified. All stages
+use the shared supervised campaign runner.
 
 The comparison fits rank-one additive adapters on all 84 MLP projections of
 Qwen3-0.6B-Base revision `da87bfb608c14b7cf20ba1ce41287e8de496c0cd`.
@@ -174,13 +174,15 @@ were used, so these totals are not a controlled speed comparison.
 measurements and raw-report hashes, while [`pilot-summary.json`](pilot-summary.json)
 binds the selection evidence, runtime and proposed full-fit plan.
 
-The unlaunched eight-fit proposal is `execution-v1/fits-seven-v1/plan.json`,
+The running eight-fit plan is `execution-v1/fits-seven-v1/plan.json`,
 identity `cb6a79c52d43cfa42175c47204f53e00deaf67da8d12085543daa0e4066049af`.
 It reuses the qualified source/runtime, starts fresh with seeds 11/13/17, and
 retains the four-epoch ceiling, full fitting diagnostics and full selection
 role. Matched assessment occurs after checkpoint selection. Its
 `launch-handoff.json` binds all seven launchers; `review-notes.json` flags the
-TruthfulQA null result. Full fits await review of this exact plan.
+TruthfulQA null result. The earlier `pilot-summary.json` records the proposal
+before launch; `orchestrator-b1-launch.json` and `orchestrator-b2-launch.json`
+in the fit artifact root record the actual worker launches.
 
 ### Bios gender: fast convergence and generalization
 
