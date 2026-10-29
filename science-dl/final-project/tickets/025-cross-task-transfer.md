@@ -1,7 +1,11 @@
 # 025: Measure transfer and interference between supervised task interventions
 
-**Status:** Planned. **Dependencies:** Reviewed 022/023 artifacts; execute after
-024's comparison is reviewed, following the owner's requested sequence.
+**Status:** CPU implementation and frozen-plan preparation in progress; GPU
+qualification and all 192 selected transfer cells remain unverified.
+[Protocol and analysis specification](../experiments/transfer/README.md).
+**Dependencies:** Reviewed 022/023 artifacts and reviewed 024 comparison at
+`db5719d45d410e3ba0a13ca403ac3f50ba377933`. The implementation branches from that
+published commit; no PR is merged by this work.
 
 ## Question
 
