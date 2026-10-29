@@ -1,0 +1,74 @@
+{
+  "raw_points": 672,
+  "pattern_points": 588,
+  "components_per_point": 1024,
+  "embeddings": 14,
+  "individual_vectors_preserved": true,
+  "durable_archive": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket026/matrix-identity-v1",
+  "full_arrays": {
+    "config.json": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket026/matrix-identity-v1/config.json",
+      "sha256": "011e03fb674a6de797294efbd6a5cda0a549152289661bcb27b5c6eb8a324ece"
+    },
+    "distances-pattern.jsonl": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket026/matrix-identity-v1/distances-pattern.jsonl",
+      "sha256": "d22df4dfa62982c1c44ae1c2dca19a26d92bdb14f0f6e9e9e9b25d5fe521e247"
+    },
+    "distances-raw.jsonl": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket026/matrix-identity-v1/distances-raw.jsonl",
+      "sha256": "b650d303f8fd1a279f86ace50cb7807dc796f35079c9a60125fef4f001248223"
+    },
+    "embeddings.jsonl": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket026/matrix-identity-v1/embeddings.jsonl",
+      "sha256": "9c621fb3bf1d4b0e19d5ad423d7dfee4d25b1c199e84577da1aa3b5a07e10b4b"
+    },
+    "points.jsonl": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket026/matrix-identity-v1/points.jsonl",
+      "sha256": "0aed9c5343eda64b1c4819b246259f6befdc7d7539267b744366a916d9f1621b"
+    },
+    "summary.json": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket026/matrix-identity-v1/summary.json",
+      "sha256": "cf34dcc4c79ca95e2f974fc5dcab5dd71c542109f51e1e6215398976dd460324"
+    }
+  },
+  "files": {
+    "README.md": "42db0b4c687b0c37821c6e5e67277bd1640cc18e568170be56a80e2642d28cf7",
+    "active-embedding-diagnostics.jsonl": "cd050bebc67b263f6e3f4b96b91b5aac309e98b4962dc9b6580e6f1edb7167ac",
+    "audit.json": "cdd66268d96b43c58e2504a73b11e5996fadf6031d4a51c56c7175a9648c4d9c",
+    "embeddings.jsonl": "a4a69118d53e030369e0699cfcaad2f09d67f98c2ba575df4f3c4e2d8f96101e",
+    "figure-index.md": "f41387cf1d59a960ff99c8cbfc0ce4e982baba0df66b1ec0c85d87967032ea4b",
+    "figures/pattern-pca.png": "01f8f19fb75854d9b0595cb15ce6fb680ef87cf1bc93b26822a7118fb8a6414e",
+    "figures/pattern-perplexity15-seed0.png": "32893319f2145dcc23d9f8626b4b71a8f848cb9652988d9f648840a65d18b116",
+    "figures/pattern-perplexity15-seed1.png": "0afca1e8c2ee123ed63741ab976bd32c031c9cb9ee215871dbe3ba7d1c5c841a",
+    "figures/pattern-perplexity30-seed0.png": "5e940d624fcb0dc776adc3c6d56182037d8a45ef1644f188082971b7483a02ea",
+    "figures/pattern-perplexity30-seed1.png": "7f78aa16de6a9bbe74e65464025eb3b388057082c94949d04cf8ec6d6a12c657",
+    "figures/pattern-perplexity5-seed0.png": "63cca9a47b73e6e3294418a42ced9ee1c08fb5d711dcadf5ef1e10d3e366867b",
+    "figures/pattern-perplexity5-seed1.png": "aa11c085355419243ab215099ec8d2a5086d6704fc52fcc20628312f1303c55a",
+    "figures/raw-pca.png": "b8fb5c4f36030d1fba2cca8801b1a988d3cf043b3f9441945cb5e5994e4cb5fc",
+    "figures/raw-perplexity15-seed0.png": "33cf7eab42bb72a4b5b27cc271126d563802814878ddc3d358e0dad3f77610bd",
+    "figures/raw-perplexity15-seed1.png": "f6c9c0b19ef709e9056a97bbb9fe51a3e958ae56a015c8381ce6837a1888e314",
+    "figures/raw-perplexity30-seed0.png": "ee03b3dc1b138204d85e31d746af57454c13e73ed2c7b47069c748f316ecd50a",
+    "figures/raw-perplexity30-seed1.png": "8887c8e97c6b5bbe4846143a04f86e6ef62520f58cb5755e02e9de944de30713",
+    "figures/raw-perplexity5-seed0.png": "aaed8299227d2e50305d29c90dfbb97e99750d434850ad75398ea2f6231f9ab5",
+    "figures/raw-perplexity5-seed1.png": "40b27dd04c6096912f32b7620f5bcf09e8192fee2c18107422fe6bcec66c1731",
+    "index.html": "f7a4275b4522c6db9aa797c2af938692fa8b66d682aec0b105ddd4e02df4f4ef",
+    "matrix-coherence-pattern.jsonl": "7102f23203f2e617d8c73bff061af206d53188b55544b91f6682b7c5683b7e22",
+    "matrix-coherence-raw.jsonl": "c5fa175846c3d64e749384b6029ee6468b8a31b4baa48530091e62a7067684f8",
+    "neighbors-pattern.jsonl": "f2ef9dce1c621c25caa8bcb1ecaf6ab271f9c392576cc5a5bde67ecf681179a3",
+    "neighbors-raw.jsonl": "d0cdbdb6e452f05f94881bfb1281b17a73e4796afd057ae7de9a9febbabe0832",
+    "plan.md": "9e97e492c25ea13877f67dd956fa912f4cbefd614827435ec189fd2826174110",
+    "plot-audit.jsonl": "55cb9327dafa03b375ed5ac096279156b302a65be58366fc4f3c0d6589e3fa41",
+    "points.jsonl": "b5acaaca72ea95ebedffa10ca641060fcadeb624a83bde695c630782a21ebbaa",
+    "results.md": "2711941472ed9d4affbfb12e0f69895a3ab5b70df700a29316f0bce4870f7959",
+    "summary.json": "cf34dcc4c79ca95e2f974fc5dcab5dd71c542109f51e1e6215398976dd460324",
+    "task-summary.jsonl": "67ec5959af04f8a85ff85a217895ad2a5fe321857dd4d17cac478c84e1437d7e",
+    "visual-review.json": "48589623c265ba7573ac1cc6e7d294d67e86fea70baaf6cc51f9b29ae4569a9d"
+  },
+  "audit_source": {
+    "path": "/millcreek/home/sunil/.codex/worktrees/71f9/nyu/science-dl/final-project/audit_matrix_identity.py",
+    "sha256": "e3efbae49a581a913aaffbc96caa8447df428dd2084aaef24fff3841c59554ae"
+  },
+  "fixture_tests": 7,
+  "ruff": "passed",
+  "all_figures_visually_inspected": true
+}

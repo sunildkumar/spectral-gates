@@ -33,6 +33,12 @@ discovery, resource handoffs, and dependent ticket worktrees.
 
 ## Implementation status
 
+The [matrix-identity follow-up](experiments/matrix-identity/results.md) jointly
+displays all 672 independent-gate interventions as separate 1024-component
+observations. Its [hover viewer](experiments/matrix-identity/index.html) compares
+matrix/task labels and t-SNE settings, while exact distances quantify matrix
+similarity across tasks. Original vectors and identities remain intact.
+
 Ticket 026's [fixed-matrix intervention geometry](experiments/intervention-geometry/results.md)
 compares all 28 layers, three MLP projections and two gate families, using the
 eight selected task checkpoints from Ticket 025. Its
