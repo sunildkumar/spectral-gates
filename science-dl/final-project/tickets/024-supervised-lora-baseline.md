@@ -1,13 +1,13 @@
 # 024: Compare supervised spectral gates with LoRA
 
-**Status:** Hugging Face PEFT 0.21.0 CPU implementation verified; campaign incomplete,
-PR must remain draft.
-[Implementation, CPU evidence and proposed GPU plan](../experiments/lora/supervised-baseline/README.md).
-GPU profiling, pilots, fitting, recovery and assessment remain unverified and
-require root review/allocation. No GPU work was run in the CPU phase.
-**Dependencies:** Reviewed 021/022 protocol and 023 selected gate runs.
-CPU integration is stacked on 023 head `3042017a433eb9da84953025b2640fd5377cb1c3`;
-comparisons wait for completed, reviewed 023 results. No expansion into unrelated PEFT methods.
+**Status:** Complete: eight full fits pass all 15 checks and independent assessment,
+selection/stopping and exposure audits. All 24 pilots and both GPU qualifications
+passed. PR95 awaits owner review; no merge performed.
+[Final comparison, plots and costs](../experiments/lora/supervised-baseline/results.md).
+[Selected checkpoint registry and raw identities](../experiments/lora/supervised-baseline/artifacts.json).
+**Dependencies:** Reviewed 021/022 protocol and completed 023 gate results.
+The maintained integration includes 023 head `01b7810`; actual GPU execution
+retains frozen source `c3b8bd3`. No expansion into unrelated PEFT methods.
 
 ## Question and comparison contract
 

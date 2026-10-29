@@ -1,9 +1,12 @@
 # Rank-one supervised LoRA baseline
 
-**CPU implementation, bounded GPU qualification and all 24 LR pilots verified;
-research campaign incomplete. Keep the PR draft.** The eight full fits are
-running; matched assessment and final recovery remain unverified. All stages
-use the shared supervised campaign runner.
+**All eight full fits, 24 LR pilots and two GPU qualifications are verified.**
+The [final comparison](results.md) includes matched base/gate/LoRA assessment,
+per-evaluation bar graphs, learning curves, full-role Bios gender losses and
+separate tuning/fitting costs. The [selected-checkpoint registry](checkpoint-registry.jsonl)
+and [artifact identities](artifacts.json) retain the transfer inputs and raw evidence.
+PR95 awaits owner review; no merge has been performed. All stages use the shared
+supervised campaign runner.
 
 The comparison fits rank-one additive adapters on all 84 MLP projections of
 Qwen3-0.6B-Base revision `da87bfb608c14b7cf20ba1ce41287e8de496c0cd`.
@@ -72,7 +75,7 @@ Earlier native-wrapper artifacts are a different format and are rejected.
 Resume preserves selection, patience, scheduler/optimizer,
 RNG and data cursor through the same trainer. For 025, load a selected snapshot
 through `LoRACheckpoints` on its exact frozen base; never pass it to `qg.load_gates`.
-The eventual registry must retain source task/plan/data identities, selected
+The consolidated registry retains source task/plan/data identities, selected
 step/metrics, checkpoint/report hashes and per-group evaluation references.
 Transfer uses 022 common-assessment subsets and cannot reuse incompatible
 reference-assessment diagonals.
@@ -174,7 +177,7 @@ were used, so these totals are not a controlled speed comparison.
 measurements and raw-report hashes, while [`pilot-summary.json`](pilot-summary.json)
 binds the selection evidence, runtime and proposed full-fit plan.
 
-The running eight-fit plan is `execution-v1/fits-seven-v1/plan.json`,
+The completed eight-fit plan is `execution-v1/fits-seven-v1/plan.json`,
 identity `cb6a79c52d43cfa42175c47204f53e00deaf67da8d12085543daa0e4066049af`.
 It reuses the qualified source/runtime, starts fresh with seeds 11/13/17, and
 retains the four-epoch ceiling, full fitting diagnostics and full selection
@@ -201,8 +204,10 @@ This binary, one-token task has strong direct cues. A rule matching unambiguous
 on the covered examples in each role. This supports an easy, ceiling-limited
 within-dataset classification interpretation. The first trained selection
 measurement is at update 55, so selection accuracy at update 10 is unmeasured.
-These observations do not establish absence of later overfitting or
-out-of-domain robustness. Assessment has not been evaluated.
+These pilot observations do not establish absence of later overfitting or
+out-of-domain robustness. The [completed full fit](results.md#bios-gender)
+measures full fitting CE 0.00560, selection CE 0.00625 and assessment CE 0.00555
+at 99.73% assessment accuracy; the full-role losses are closely matched.
 
 Detailed measurements and methods are in `execution-v1/pilots-seven-v1/`:
 `bios-gender-loss-diagnostic.json` and `bios-gender-generalization-gap.json`.
@@ -269,3 +274,19 @@ The shared `GateTrainer` is a Hugging Face `Trainer` subclass. Its ordinary Adam
 optimizer trains both A and B without weight decay. LoRA-FA (fixed A) and LoRA+
 (different A/B learning rates) are optional method variants, not part of this
 plain rank-one baseline.
+
+To regenerate the final figures from the verified archive without loading models:
+
+```sh
+CUDA_VISIBLE_DEVICES='' uv run --no-sync python \
+  experiments/lora/supervised-baseline/plot_results.py \
+  --summary /path/to/full-fit-summary-final-v1/summary.json \
+  --output /path/to/new/figures
+```
+
+The [plot data](plot-data.jsonl) retain every plotted scalar. The persistent
+figure manifest binds source reports, histories, plotting source and library
+versions; [artifacts.json](artifacts.json) points to that manifest. GPU execution
+retains frozen source `c3b8bd35f0e6812ae38dcaaf06d804f33fca9467`. Maintained
+code also includes Ticket023's later portable/legacy resume fixes, verified
+by 87 affected CPU tests; these do not rewrite the executed source snapshot.

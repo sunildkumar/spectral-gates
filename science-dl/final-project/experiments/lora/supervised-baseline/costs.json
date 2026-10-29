@@ -1,0 +1,165 @@
+{
+  "lora": {
+    "qualification": {
+      "jobs": [
+        {"id":"bios_gender-lora-r1-qualify","hardware":{"host":"bumbershoot2","uuid":"GPU-78f61f97-3526-216d-f682-95adf299afe8","name":"NVIDIA GeForce RTX 4090","torch":"2.14.1+cu126","cuda_runtime":"12.6","python":"3.13.1","driver":"560.35.05"},"driver_seconds":158.75390571542084,"main_optimizer_updates":3,"main_optimizer_window_seconds":11.911888288334012,"recovery_optimizer_updates":1,"report":{"path":"/millcreek/home/sunil/nyu-artifacts/science-dl/ticket024/execution-v1/qualification/runs/bios_gender-lora-r1-qualify/report.json","sha256":"d1e73a92603556075fa85f4a6ca8208aedf0c7df9693b054fbc9e56b045c7e1a"}},
+        {"id":"counterfact-lora-r1-qualify","hardware":{"host":"bumbershoot2","uuid":"GPU-e2e1e952-fb87-773e-ce18-ef4b1fe0acb6","name":"NVIDIA GeForce RTX 4090","torch":"2.14.1+cu126","cuda_runtime":"12.6","python":"3.13.1","driver":"560.35.05"},"driver_seconds":131.5903989514336,"main_optimizer_updates":3,"main_optimizer_window_seconds":6.491064160130918,"recovery_optimizer_updates":1,"report":{"path":"/millcreek/home/sunil/nyu-artifacts/science-dl/ticket024/execution-v1/qualification/runs/counterfact-lora-r1-qualify/report.json","sha256":"b994c14a96c5e9c5b2ef3fec40cdffada225b998a0a9d441358d3d22ff9c19c3"}}
+      ],
+      "driver_seconds_sum": 290.34430466685444,
+      "main_optimizer_updates": 6,
+      "main_optimizer_window_seconds_sum": 18.40295244846493,
+      "recovery_optimizer_updates": 2,
+      "by_hardware": {
+        "NVIDIA GeForce RTX 4090": {
+          "jobs": 2,
+          "driver_seconds_sum": 290.34430466685444,
+          "main_optimizer_window_seconds_sum": 18.40295244846493
+        }
+      }
+    },
+    "lr_pilots": {
+      "jobs": [
+        {"id":"counterfact-lora-r1-lr1e-04","hardware":{"host":"bumbershoot2","uuid":"GPU-e2e1e952-fb87-773e-ce18-ef4b1fe0acb6","name":"NVIDIA GeForce RTX 4090","torch":"2.14.1+cu126","cuda_runtime":"12.6","python":"3.13.1","driver":"560.35.05"},"driver_seconds":1113.1347749121487,"main_optimizer_updates":34,"main_optimizer_window_seconds":76.05789819546044,"recovery_optimizer_updates":1,"report":{"path":"/millcreek/home/sunil/nyu-artifacts/science-dl/ticket024/execution-v1/pilots-seven-v1/runs/counterfact-lora-r1-lr1e-04/report.json","sha256":"b9d6927b61dfc317e0efc55b6935b602478d0fcd0372060a574f432dfd2a6ab8"}},
+        {"id":"counterfact-lora-r1-lr3e-04","hardware":{"host":"bumbershoot2","uuid":"GPU-78f61f97-3526-216d-f682-95adf299afe8","name":"NVIDIA GeForce RTX 4090","torch":"2.14.1+cu126","cuda_runtime":"12.6","python":"3.13.1","driver":"560.35.05"},"driver_seconds":1239.414687286131,"main_optimizer_updates":34,"main_optimizer_window_seconds":78.76774155069143,"recovery_optimizer_updates":1,"report":{"path":"/millcreek/home/sunil/nyu-artifacts/science-dl/ticket024/execution-v1/pilots-seven-v1/runs/counterfact-lora-r1-lr3e-04/report.json","sha256":"1f469d7df20e3b5c5aea038df89b6adf74e8770cb5e2db3f35dfa7f379467d5b"}},
+        {"id":"counterfact-lora-r1-lr1e-03","hardware":{"host":"bumbershoot1","uuid":"GPU-9d7d0333-b823-a27a-69fc-70ce1a017cb4","name":"NVIDIA GeForce RTX 3090","torch":"2.14.1+cu126","cuda_runtime":"12.6","python":"3.13.1","driver":"580.178.04"},"driver_seconds":1134.4372539739124,"main_optimizer_updates":34,"main_optimizer_window_seconds":67.96393140498549,"recovery_optimizer_updates":1,"report":{"path":"/millcreek/home/sunil/nyu-artifacts/science-dl/ticket024/execution-v1/pilots-seven-v1/runs/counterfact-lora-r1-lr1e-03/report.json","sha256":"4e1d7457f3e209d618b18238263411c3a2544c81abf9eaf4d876a1c5adb91ac8"}},
+        {"id":"hotpotqa-lora-r1-lr1e-04","hardware":{"host":"bumbershoot1","uuid":"GPU-749650cd-55ef-f3a8-a825-05b9d14bc496","name":"NVIDIA GeForce RTX 3090","torch":"2.14.1+cu126","cuda_runtime":"12.6","python":"3.13.1","driver":"580.178.04"},"driver_seconds":2144.14519244805,"main_optimizer_updates":40,"main_optimizer_window_seconds":88.40848062140867,"recovery_optimizer_updates":1,"report":{"path":"/millcreek/home/sunil/nyu-artifacts/science-dl/ticket024/execution-v1/pilots-seven-v1/runs/hotpotqa-lora-r1-lr1e-04/report.json","sha256":"096b1c830becb7c72bbc0d5ad5599989fdac08c55c4e34c11d2b32397a9338fd"}},
+        {"id":"hotpotqa-lora-r1-lr3e-04","hardware":{"host":"bumbershoot1","uuid":"GPU-d6f4515f-7164-b3ca-620a-ac9b718e9219","name":"NVIDIA GeForce RTX 3090","torch":"2.14.1+cu126","cuda_runtime":"12.6","python":"3.13.1","driver":"580.178.04"},"driver_seconds":2194.5241895560175,"main_optimizer_updates":40,"main_optimizer_window_seconds":85.94091553706676,"recovery_optimizer_updates":1,"report":{"path":"/millcreek/home/sunil/nyu-artifacts/science-dl/ticket024/execution-v1/pilots-seven-v1/runs/hotpotqa-lora-r1-lr3e-04/report.json","sha256":"219663998c8fa4d597abc3d34608f0df206fd1b314e174ff8f87431cc6c3abc5"}},
+        {"id":"hotpotqa-lora-r1-lr1e-03","hardware":{"host":"bumbershoot1","uuid":"GPU-f5853a3d-11f2-4eb8-a689-e62bc471e8dc","name":"NVIDIA GeForce RTX 3090","torch":"2.14.1+cu126","cuda_runtime":"12.6","python":"3.13.1","driver":"580.178.04"},"driver_seconds":2146.840598351322,"main_optimizer_updates":40,"main_optimizer_window_seconds":87.74191962182522,"recovery_optimizer_updates":1,"report":{"path":"/millcreek/home/sunil/nyu-artifacts/science-dl/ticket024/execution-v1/pilots-seven-v1/runs/hotpotqa-lora-r1-lr1e-03/report.json","sha256":"1d885620f64bd9631794b6089ecb5ed4350ca3aa46ef41fd23f4cc48c8273452"}},
+        {"id":"fever-lora-r1-lr1e-04","hardware":{"host":"bumbershoot1","uuid":"GPU-f7e4ab6a-cbae-86d5-300c-d0acd872e784","name":"NVIDIA GeForce RTX 3090","torch":"2.14.1+cu126","cuda_runtime":"12.6","python":"3.13.1","driver":"580.178.04"},"driver_seconds":686.5266895759851,"main_optimizer_updates":35,"main_optimizer_window_seconds":81.20061277132481,"recovery_optimizer_updates":1,"report":{"path":"/millcreek/home/sunil/nyu-artifacts/science-dl/ticket024/execution-v1/pilots-seven-v1/runs/fever-lora-r1-lr1e-04/report.json","sha256":"e69b93a25335bf0f213fb09b9309713b95049986d38c41bf4efa37df3f52980d"}},
+        {"id":"fever-lora-r1-lr3e-04","hardware":{"host":"bumbershoot2","uuid":"GPU-e2e1e952-fb87-773e-ce18-ef4b1fe0acb6","name":"NVIDIA GeForce RTX 4090","torch":"2.14.1+cu126","cuda_runtime":"12.6","python":"3.13.1","driver":"560.35.05"},"driver_seconds":642.6656150305644,"main_optimizer_updates":35,"main_optimizer_window_seconds":80.62698690593243,"recovery_optimizer_updates":1,"report":{"path":"/millcreek/home/sunil/nyu-artifacts/science-dl/ticket024/execution-v1/pilots-seven-v1/runs/fever-lora-r1-lr3e-04/report.json","sha256":"f94fa6eef9026f71182264da8c22f15a083309c5ef2dff6d0db19816d2be1664"}},
+        {"id":"fever-lora-r1-lr1e-03","hardware":{"host":"bumbershoot2","uuid":"GPU-78f61f97-3526-216d-f682-95adf299afe8","name":"NVIDIA GeForce RTX 4090","torch":"2.14.1+cu126","cuda_runtime":"12.6","python":"3.13.1","driver":"560.35.05"},"driver_seconds":638.2009114194661,"main_optimizer_updates":35,"main_optimizer_window_seconds":81.18562860507518,"recovery_optimizer_updates":1,"report":{"path":"/millcreek/home/sunil/nyu-artifacts/science-dl/ticket024/execution-v1/pilots-seven-v1/runs/fever-lora-r1-lr1e-03/report.json","sha256":"e706e1bee2635f3531b6910134c43c26457a4ab8075748a3d346f91f92e329a0"}},
+        {"id":"bios_gender-lora-r1-lr1e-04","hardware":{"host":"bumbershoot1","uuid":"GPU-9d7d0333-b823-a27a-69fc-70ce1a017cb4","name":"NVIDIA GeForce RTX 3090","torch":"2.14.1+cu126","cuda_runtime":"12.6","python":"3.13.1","driver":"580.178.04"},"driver_seconds":2127.931935276836,"main_optimizer_updates":108,"main_optimizer_window_seconds":520.7652907148004,"recovery_optimizer_updates":1,"report":{"path":"/millcreek/home/sunil/nyu-artifacts/science-dl/ticket024/execution-v1/pilots-seven-v1/runs/bios_gender-lora-r1-lr1e-04/report.json","sha256":"d5128443663c1b20760df3b4d6e16a095d469bbea98da4db58122353e7cddeb1"}},
+        {"id":"bios_gender-lora-r1-lr3e-04","hardware":{"host":"bumbershoot1","uuid":"GPU-749650cd-55ef-f3a8-a825-05b9d14bc496","name":"NVIDIA GeForce RTX 3090","torch":"2.14.1+cu126","cuda_runtime":"12.6","python":"3.13.1","driver":"580.178.04"},"driver_seconds":2220.7567629870027,"main_optimizer_updates":108,"main_optimizer_window_seconds":574.0390762547031,"recovery_optimizer_updates":1,"report":{"path":"/millcreek/home/sunil/nyu-artifacts/science-dl/ticket024/execution-v1/pilots-seven-v1/runs/bios_gender-lora-r1-lr3e-04/report.json","sha256":"dbfc77a0c1ae47404ea986eaaab68e59384d41174eae021f8c3fe14c9b85010e"}},
+        {"id":"bios_gender-lora-r1-lr1e-03","hardware":{"host":"bumbershoot1","uuid":"GPU-d6f4515f-7164-b3ca-620a-ac9b718e9219","name":"NVIDIA GeForce RTX 3090","torch":"2.14.1+cu126","cuda_runtime":"12.6","python":"3.13.1","driver":"580.178.04"},"driver_seconds":2208.00507274922,"main_optimizer_updates":108,"main_optimizer_window_seconds":536.0869826171547,"recovery_optimizer_updates":1,"report":{"path":"/millcreek/home/sunil/nyu-artifacts/science-dl/ticket024/execution-v1/pilots-seven-v1/runs/bios_gender-lora-r1-lr1e-03/report.json","sha256":"3487d3d90366028fab29e291f6ddd6cd00ae0cd7257732b498fa63e7beadb28c"}},
+        {"id":"bios_profession-lora-r1-lr1e-04","hardware":{"host":"bumbershoot1","uuid":"GPU-f5853a3d-11f2-4eb8-a689-e62bc471e8dc","name":"NVIDIA GeForce RTX 3090","torch":"2.14.1+cu126","cuda_runtime":"12.6","python":"3.13.1","driver":"580.178.04"},"driver_seconds":2276.8498618020676,"main_optimizer_updates":52,"main_optimizer_window_seconds":258.6871106438339,"recovery_optimizer_updates":1,"report":{"path":"/millcreek/home/sunil/nyu-artifacts/science-dl/ticket024/execution-v1/pilots-seven-v1/runs/bios_profession-lora-r1-lr1e-04/report.json","sha256":"df8986165e4a7adfea132e795e50b8bb63c136a0d0b0e0e322e753d0fcac0f19"}},
+        {"id":"bios_profession-lora-r1-lr3e-04","hardware":{"host":"bumbershoot1","uuid":"GPU-f7e4ab6a-cbae-86d5-300c-d0acd872e784","name":"NVIDIA GeForce RTX 3090","torch":"2.14.1+cu126","cuda_runtime":"12.6","python":"3.13.1","driver":"580.178.04"},"driver_seconds":2411.8503996408544,"main_optimizer_updates":52,"main_optimizer_window_seconds":272.0193566358648,"recovery_optimizer_updates":1,"report":{"path":"/millcreek/home/sunil/nyu-artifacts/science-dl/ticket024/execution-v1/pilots-seven-v1/runs/bios_profession-lora-r1-lr3e-04/report.json","sha256":"477e7e88bb2a754d99fc7eb7485aed4fb7202c116142e5e7d6704851824b9db3"}},
+        {"id":"bios_profession-lora-r1-lr1e-03","hardware":{"host":"bumbershoot2","uuid":"GPU-e2e1e952-fb87-773e-ce18-ef4b1fe0acb6","name":"NVIDIA GeForce RTX 4090","torch":"2.14.1+cu126","cuda_runtime":"12.6","python":"3.13.1","driver":"560.35.05"},"driver_seconds":1884.749395254068,"main_optimizer_updates":52,"main_optimizer_window_seconds":200.57563530653715,"recovery_optimizer_updates":1,"report":{"path":"/millcreek/home/sunil/nyu-artifacts/science-dl/ticket024/execution-v1/pilots-seven-v1/runs/bios_profession-lora-r1-lr1e-03/report.json","sha256":"fa66fc09ce0c0f712b59df6daccf5e0b9dbb80b701a171fddec30dc024c03dd5"}},
+        {"id":"epistemic-lora-r1-lr1e-04","hardware":{"host":"bumbershoot2","uuid":"GPU-78f61f97-3526-216d-f682-95adf299afe8","name":"NVIDIA GeForce RTX 4090","torch":"2.14.1+cu126","cuda_runtime":"12.6","python":"3.13.1","driver":"560.35.05"},"driver_seconds":198.68167348299176,"main_optimizer_updates":5,"main_optimizer_window_seconds":11.167331679724157,"recovery_optimizer_updates":1,"report":{"path":"/millcreek/home/sunil/nyu-artifacts/science-dl/ticket024/execution-v1/pilots-seven-v1/runs/epistemic-lora-r1-lr1e-04/report.json","sha256":"bc27e5ff2d3cba754361f5ac6135fe5681a1ebe30a16044892b08ad6281c9893"}},
+        {"id":"epistemic-lora-r1-lr3e-04","hardware":{"host":"bumbershoot1","uuid":"GPU-9d7d0333-b823-a27a-69fc-70ce1a017cb4","name":"NVIDIA GeForce RTX 3090","torch":"2.14.1+cu126","cuda_runtime":"12.6","python":"3.13.1","driver":"580.178.04"},"driver_seconds":209.4121555518359,"main_optimizer_updates":5,"main_optimizer_window_seconds":16.536428556311876,"recovery_optimizer_updates":1,"report":{"path":"/millcreek/home/sunil/nyu-artifacts/science-dl/ticket024/execution-v1/pilots-seven-v1/runs/epistemic-lora-r1-lr3e-04/report.json","sha256":"daf65551f713e148343588c413dd64e857bf35bef96835231769b4ad28e61b07"}},
+        {"id":"epistemic-lora-r1-lr1e-03","hardware":{"host":"bumbershoot1","uuid":"GPU-749650cd-55ef-f3a8-a825-05b9d14bc496","name":"NVIDIA GeForce RTX 3090","torch":"2.14.1+cu126","cuda_runtime":"12.6","python":"3.13.1","driver":"580.178.04"},"driver_seconds":215.6879486409016,"main_optimizer_updates":5,"main_optimizer_window_seconds":16.94215919682756,"recovery_optimizer_updates":1,"report":{"path":"/millcreek/home/sunil/nyu-artifacts/science-dl/ticket024/execution-v1/pilots-seven-v1/runs/epistemic-lora-r1-lr1e-03/report.json","sha256":"e9bd2fbb79839fb55b671a635435ac16af5e10bedfdc2a48cc824973d201f526"}},
+        {"id":"wikidataqa-lora-r1-lr1e-04","hardware":{"host":"bumbershoot1","uuid":"GPU-d6f4515f-7164-b3ca-620a-ac9b718e9219","name":"NVIDIA GeForce RTX 3090","torch":"2.14.1+cu126","cuda_runtime":"12.6","python":"3.13.1","driver":"580.178.04"},"driver_seconds":1978.1284465147182,"main_optimizer_updates":51,"main_optimizer_window_seconds":119.59990416839719,"recovery_optimizer_updates":1,"report":{"path":"/millcreek/home/sunil/nyu-artifacts/science-dl/ticket024/execution-v1/pilots-seven-v1/runs/wikidataqa-lora-r1-lr1e-04/report.json","sha256":"d4699cad973a3f1fd3926b6df0cb710ba135e1e581bcdf57d6be440e3cc1df44"}},
+        {"id":"wikidataqa-lora-r1-lr3e-04","hardware":{"host":"bumbershoot1","uuid":"GPU-f5853a3d-11f2-4eb8-a689-e62bc471e8dc","name":"NVIDIA GeForce RTX 3090","torch":"2.14.1+cu126","cuda_runtime":"12.6","python":"3.13.1","driver":"580.178.04"},"driver_seconds":1875.789635558147,"main_optimizer_updates":51,"main_optimizer_window_seconds":100.22020566882566,"recovery_optimizer_updates":1,"report":{"path":"/millcreek/home/sunil/nyu-artifacts/science-dl/ticket024/execution-v1/pilots-seven-v1/runs/wikidataqa-lora-r1-lr3e-04/report.json","sha256":"a22de3f497aa7600aecc8d1c4724b5b94879693214f212ad9c59f77a50b4e088"}},
+        {"id":"wikidataqa-lora-r1-lr1e-03","hardware":{"host":"bumbershoot1","uuid":"GPU-f7e4ab6a-cbae-86d5-300c-d0acd872e784","name":"NVIDIA GeForce RTX 3090","torch":"2.14.1+cu126","cuda_runtime":"12.6","python":"3.13.1","driver":"580.178.04"},"driver_seconds":1959.1268590423279,"main_optimizer_updates":51,"main_optimizer_window_seconds":106.64599624555558,"recovery_optimizer_updates":1,"report":{"path":"/millcreek/home/sunil/nyu-artifacts/science-dl/ticket024/execution-v1/pilots-seven-v1/runs/wikidataqa-lora-r1-lr1e-03/report.json","sha256":"25539c22a93c763195770866f54a21db590e7564e5f2528c0b2c797c59ad1d29"}},
+        {"id":"truthfulqa-lora-r1-lr1e-04","hardware":{"host":"bumbershoot2","uuid":"GPU-e2e1e952-fb87-773e-ce18-ef4b1fe0acb6","name":"NVIDIA GeForce RTX 4090","torch":"2.14.1+cu126","cuda_runtime":"12.6","python":"3.13.1","driver":"560.35.05"},"driver_seconds":272.82270440645516,"main_optimizer_updates":16,"main_optimizer_window_seconds":31.429077862761915,"recovery_optimizer_updates":1,"report":{"path":"/millcreek/home/sunil/nyu-artifacts/science-dl/ticket024/execution-v1/pilots-seven-v1/runs/truthfulqa-lora-r1-lr1e-04/report.json","sha256":"6231fa40a3976862a1e2092bfb235a4fb445b2391726cc188707baabe741933d"}},
+        {"id":"truthfulqa-lora-r1-lr3e-04","hardware":{"host":"bumbershoot2","uuid":"GPU-78f61f97-3526-216d-f682-95adf299afe8","name":"NVIDIA GeForce RTX 4090","torch":"2.14.1+cu126","cuda_runtime":"12.6","python":"3.13.1","driver":"560.35.05"},"driver_seconds":282.2342543117702,"main_optimizer_updates":16,"main_optimizer_window_seconds":34.083471096120775,"recovery_optimizer_updates":1,"report":{"path":"/millcreek/home/sunil/nyu-artifacts/science-dl/ticket024/execution-v1/pilots-seven-v1/runs/truthfulqa-lora-r1-lr3e-04/report.json","sha256":"839cffa7be369e9ea0837cf172f357c209c9b67f9e0e79dd4f59b677b0f01d65"}},
+        {"id":"truthfulqa-lora-r1-lr1e-03","hardware":{"host":"bumbershoot1","uuid":"GPU-9d7d0333-b823-a27a-69fc-70ce1a017cb4","name":"NVIDIA GeForce RTX 3090","torch":"2.14.1+cu126","cuda_runtime":"12.6","python":"3.13.1","driver":"580.178.04"},"driver_seconds":327.6802731589414,"main_optimizer_updates":16,"main_optimizer_window_seconds":33.53482519462705,"recovery_optimizer_updates":1,"report":{"path":"/millcreek/home/sunil/nyu-artifacts/science-dl/ticket024/execution-v1/pilots-seven-v1/runs/truthfulqa-lora-r1-lr1e-03/report.json","sha256":"683e693d95eaac1fd298a916893efd8fef1331cefe799560bf4eeda0b472db74"}}
+      ],
+      "driver_seconds_sum": 32389.597290931735,
+      "main_optimizer_updates": 1023,
+      "main_optimizer_window_seconds_sum": 3560.226967055816,
+      "recovery_optimizer_updates": 24,
+      "by_hardware": {
+        "NVIDIA GeForce RTX 3090": {
+          "jobs": 16,
+          "driver_seconds_sum": 26117.69327482814,
+          "main_optimizer_window_seconds_sum": 2966.3331958535127
+        },
+        "NVIDIA GeForce RTX 4090": {
+          "jobs": 8,
+          "driver_seconds_sum": 6271.9040161035955,
+          "main_optimizer_window_seconds_sum": 593.8937712023035
+        }
+      }
+    },
+    "full_fits": {
+      "jobs": [
+        {"id":"counterfact-lora-r1","hardware":{"host":"bumbershoot2","uuid":"GPU-e2e1e952-fb87-773e-ce18-ef4b1fe0acb6","name":"NVIDIA GeForce RTX 4090","torch":"2.14.1+cu126","cuda_runtime":"12.6","python":"3.13.1","driver":"560.35.05"},"driver_seconds":3491.297148213722,"main_optimizer_updates":144,"main_optimizer_window_seconds":309.3077730713412,"recovery_optimizer_updates":1,"report":{"path":"/millcreek/home/sunil/nyu-artifacts/science-dl/ticket024/execution-v1/fits-seven-v1/runs/counterfact-lora-r1/report.json","sha256":"141dbc19d381427a78c11b61544d6d9a02c029724957151464b5e4634599598a"}},
+        {"id":"hotpotqa-lora-r1","hardware":{"host":"bumbershoot2","uuid":"GPU-78f61f97-3526-216d-f682-95adf299afe8","name":"NVIDIA GeForce RTX 4090","torch":"2.14.1+cu126","cuda_runtime":"12.6","python":"3.13.1","driver":"560.35.05"},"driver_seconds":4826.838993026875,"main_optimizer_updates":147,"main_optimizer_window_seconds":289.0390576571226,"recovery_optimizer_updates":1,"report":{"path":"/millcreek/home/sunil/nyu-artifacts/science-dl/ticket024/execution-v1/fits-seven-v1/runs/hotpotqa-lora-r1/report.json","sha256":"90d81ae54e448c0b046bafb5dc38d819eaf6cc6618871e7334895300cfb8e7c2"}},
+        {"id":"fever-lora-r1","hardware":{"host":"bumbershoot1","uuid":"GPU-9d7d0333-b823-a27a-69fc-70ce1a017cb4","name":"NVIDIA GeForce RTX 3090","torch":"2.14.1+cu126","cuda_runtime":"12.6","python":"3.13.1","driver":"580.178.04"},"driver_seconds":2381.5007406258956,"main_optimizer_updates":234,"main_optimizer_window_seconds":513.6611201860942,"recovery_optimizer_updates":1,"report":{"path":"/millcreek/home/sunil/nyu-artifacts/science-dl/ticket024/execution-v1/fits-seven-v1/runs/fever-lora-r1/report.json","sha256":"d54db1f877e7b9adb993c6ea3f456501e6eb2e45e3edaf82ce1478b49f610986"}},
+        {"id":"bios_gender-lora-r1","hardware":{"host":"bumbershoot1","uuid":"GPU-749650cd-55ef-f3a8-a825-05b9d14bc496","name":"NVIDIA GeForce RTX 3090","torch":"2.14.1+cu126","cuda_runtime":"12.6","python":"3.13.1","driver":"580.178.04"},"driver_seconds":5793.050055992324,"main_optimizer_updates":275,"main_optimizer_window_seconds":1364.2961608883925,"recovery_optimizer_updates":1,"report":{"path":"/millcreek/home/sunil/nyu-artifacts/science-dl/ticket024/execution-v1/fits-seven-v1/runs/bios_gender-lora-r1/report.json","sha256":"b8acfeb91e14d29e74a5027bde009527c6c8dd3a688032c0cdcd1574df8ef703"}},
+        {"id":"bios_profession-lora-r1","hardware":{"host":"bumbershoot1","uuid":"GPU-d6f4515f-7164-b3ca-620a-ac9b718e9219","name":"NVIDIA GeForce RTX 3090","torch":"2.14.1+cu126","cuda_runtime":"12.6","python":"3.13.1","driver":"580.178.04"},"driver_seconds":8910.663149191998,"main_optimizer_updates":351,"main_optimizer_window_seconds":1762.3159613320604,"recovery_optimizer_updates":1,"report":{"path":"/millcreek/home/sunil/nyu-artifacts/science-dl/ticket024/execution-v1/fits-seven-v1/runs/bios_profession-lora-r1/report.json","sha256":"d1f654685aec77b75e807661bfe9ab51b661d626278927ba9efcd594042c8988"}},
+        {"id":"epistemic-lora-r1","hardware":{"host":"bumbershoot1","uuid":"GPU-f5853a3d-11f2-4eb8-a689-e62bc471e8dc","name":"NVIDIA GeForce RTX 3090","torch":"2.14.1+cu126","cuda_runtime":"12.6","python":"3.13.1","driver":"580.178.04"},"driver_seconds":590.6150119043887,"main_optimizer_updates":44,"main_optimizer_window_seconds":142.89892239915207,"recovery_optimizer_updates":1,"report":{"path":"/millcreek/home/sunil/nyu-artifacts/science-dl/ticket024/execution-v1/fits-seven-v1/runs/epistemic-lora-r1/report.json","sha256":"65d5624becd9168ca1954e31bcac8fda5398c5ecb64fc73d00791cb6d7784a60"}},
+        {"id":"wikidataqa-lora-r1","hardware":{"host":"bumbershoot1","uuid":"GPU-f7e4ab6a-cbae-86d5-300c-d0acd872e784","name":"NVIDIA GeForce RTX 3090","torch":"2.14.1+cu126","cuda_runtime":"12.6","python":"3.13.1","driver":"580.178.04"},"driver_seconds":7102.260418082122,"main_optimizer_updates":338,"main_optimizer_window_seconds":715.9786114674062,"recovery_optimizer_updates":1,"report":{"path":"/millcreek/home/sunil/nyu-artifacts/science-dl/ticket024/execution-v1/fits-seven-v1/runs/wikidataqa-lora-r1/report.json","sha256":"f3633e59554b617b15c950a71d9c9d3fbf00025087f7c712c94536fd66564bae"}},
+        {"id":"truthfulqa-lora-r1","hardware":{"host":"bumbershoot1","uuid":"GPU-f5853a3d-11f2-4eb8-a689-e62bc471e8dc","name":"NVIDIA GeForce RTX 3090","torch":"2.14.1+cu126","cuda_runtime":"12.6","python":"3.13.1","driver":"580.178.04"},"driver_seconds":607.5220737457275,"main_optimizer_updates":27,"main_optimizer_window_seconds":58.294130525086075,"recovery_optimizer_updates":1,"report":{"path":"/millcreek/home/sunil/nyu-artifacts/science-dl/ticket024/execution-v1/fits-seven-v1/runs/truthfulqa-lora-r1/report.json","sha256":"3f4e10899ca7c7471cc03583e7e0f5b94bfa3fc2402475461454b7ad87a28338"}}
+      ],
+      "driver_seconds_sum": 33703.74759078305,
+      "main_optimizer_updates": 1560,
+      "main_optimizer_window_seconds_sum": 5155.791737526655,
+      "recovery_optimizer_updates": 8,
+      "by_hardware": {
+        "NVIDIA GeForce RTX 3090": {
+          "jobs": 6,
+          "driver_seconds_sum": 25385.611449542455,
+          "main_optimizer_window_seconds_sum": 4557.444906798191
+        },
+        "NVIDIA GeForce RTX 4090": {
+          "jobs": 2,
+          "driver_seconds_sum": 8318.136141240597,
+          "main_optimizer_window_seconds_sum": 598.3468307284638
+        }
+      }
+    },
+    "scope": [
+      "Driver wall time includes setup, diagnostics, selection, assessment, recovery, I/O and tracking.",
+      "Python import/launcher overhead and idle worker reservations are not timed by the driver.",
+      "Main optimizer windows exclude recovery-replay optimizer updates, whose cost remains included in driver time.",
+      "Qualification additionally performs backward-only memory probes.",
+      "GPU kernel utilization and isolated assessment/recovery timing are not fully instrumented.",
+      "Different GPU models are shown separately; job wall time is not a controlled speed comparison."
+    ]
+  },
+  "gate_full_fits": {
+    "independent": {
+      "jobs": 8,
+      "learning_rate": 0.3,
+      "driver_seconds_sum": 27762.86860102834,
+      "main_optimizer_updates": 1202,
+      "main_optimizer_window_seconds_sum": 3728.2913644793443,
+      "recovery_optimizer_updates": 8,
+      "reports": [
+        {"path":"/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/runs/counterfact-independent/report.json","sha256":"20b19e54e6bdb7d3e8c41b2c5c8c20e5bf8265a8d4dc6806f81297b5779b729d"},
+        {"path":"/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/runs/hotpotqa-independent/report.json","sha256":"b3299513a7c7513fdc3e8bfc6aa0f19808796bc8ab4f5947d6ba5a3f4afd0b35"},
+        {"path":"/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/runs/fever-independent/report.json","sha256":"dd840a7c22db70cd88a10a9a300e7f0eca293b541648828dc064ff26c001fbb5"},
+        {"path":"/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/runs/bios_gender-independent/report.json","sha256":"b50ef59848b337a38fea08f01a9cc44156777de8bdaa366db291b24ce8f6f8f8"},
+        {"path":"/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/runs/bios_profession-independent/report.json","sha256":"d3276e4897c81e0af8600747d044f3334403da3de541a9be121492fe2310e7d7"},
+        {"path":"/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/runs/epistemic-independent/report.json","sha256":"0765a4a658e0017279816288265da7cf71c5ea05f78e625ee136b049f01aaa4e"},
+        {"path":"/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/runs/wikidataqa-independent/report.json","sha256":"30f8d634ded6c94fc56e638c7c04ddfb9872e28169b041c01414f159675659df"},
+        {"path":"/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/runs/truthfulqa-independent/report.json","sha256":"0dcb450af0faca9e523d26084b39b2b707f83377280e7f394c2ef217681a5f27"}
+      ]
+    },
+    "cutoff": {
+      "jobs": 8,
+      "learning_rate": 0.3,
+      "driver_seconds_sum": 29855.517202846706,
+      "main_optimizer_updates": 1133,
+      "main_optimizer_window_seconds_sum": 3934.7088005542755,
+      "recovery_optimizer_updates": 8,
+      "reports": [
+        {"path":"/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/runs/counterfact-cutoff/report.json","sha256":"8903f85ad51ea0a2613e470def02ea7a159159c5eee88da3694c37d9e777ed7a"},
+        {"path":"/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/runs/hotpotqa-cutoff/report.json","sha256":"55171304becb4bceee4e6cb95f7e49f17d34779ab20524726a01c5934f71dab7"},
+        {"path":"/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/runs/fever-cutoff/report.json","sha256":"dce817932b3c04da03539e0c242501ffd2d6722e76cc344caacc0cdb36ae78a8"},
+        {"path":"/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/runs/bios_gender-cutoff/report.json","sha256":"50aa0c7bb5547fcee8470e22129e11f56c32c869b28e857b3f0e13d13cd99ee0"},
+        {"path":"/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/runs/bios_profession-cutoff/report.json","sha256":"b0dea3f685bcdbef24fb9b937c4f6dd465cd4223763f7fb2be4a7d2a962417d9"},
+        {"path":"/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/runs/epistemic-cutoff/report.json","sha256":"afb88c7d0f756e45eab6813f5925f4eaa39a3e4b6649a2d940ffa4bb7474dd27"},
+        {"path":"/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/runs/wikidataqa-cutoff/report.json","sha256":"6d784d8c4916694256ed52590fb3b0a0ed87ebb9aee7a249dd203ffcb4523b39"},
+        {"path":"/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/runs/truthfulqa-cutoff/report.json","sha256":"c6aa0d0b0195fa989546b28ecb27bda957d248086a8129f79c80da6d7af0066f"}
+      ]
+    }
+  },
+  "gate_campaign": {
+    "evidence": {
+      "path": "/millcreek/home/sunil/.codex/worktrees/da5f/nyu/science-dl/final-project/experiments/gates/supervised-campaign/final-results.json",
+      "sha256": "37dc055f85848161fd0baedce311fcf8d68c6bb1142cdc57a5b65fb1c4e44d29"
+    },
+    "completed_fit_driver_seconds": 57618.38580387505,
+    "failed_fit_driver_seconds": 0.0,
+    "qualification_driver_seconds": 166.31192333530635,
+    "cumulative_measured_gpu_driver_seconds": 57784.697727210354,
+    "qualification_reports": [
+      {"report":{"path":"/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/smoke/bios_gender-independent/report.json","sha256":"c0376c7755b296a2da7403d979d9b82e6a0fe754e87c417f39675efe8b06dbef"},"status":"completed","elapsed_seconds":166.31192333530635}
+    ],
+    "exclusions": "Ongoing fits, process import/launch, CPU preparation/tests and the pre-fit PATH failures; these are not complete allocated-device wall hours."
+  },
+  "prior_gate_procedure_development": [
+    {"family":"independent","main_optimizer_updates":166,"profile_optimizer_updates":16,"driver_seconds":1626.4757654182613,"report":{"path":"/millcreek/home/sunil/nyu-artifacts/science-dl/ticket021/independent-v1/report.json","sha256":"092577873727484deb6d4a7d6d8d51d836a364292babaf1cf159d5cb9ce5e4f3","parsed_sha256":"981897ae93a6f4b3309d83c39c45b42864896d327ec1ef173f11fc0ecfa4565a"}},
+    {"family":"cutoff","main_optimizer_updates":147,"profile_optimizer_updates":16,"driver_seconds":1449.433930048719,"report":{"path":"/millcreek/home/sunil/nyu-artifacts/science-dl/ticket021/cutoff-v1/report.json","sha256":"b80513fef7c8880b14eb1c82b87c8369165b606143ba7adf24b04f1a7ea250d2","parsed_sha256":"0f9c2dbdc88464eb4b45c40e48947f5b0841eadd69556968197b68d614e258d6"}}
+  ],
+  "limits": [
+    "Gate fits use fixed LR 0.3 from procedure development; LoRA has three candidates per task.",
+    "Prior gate procedure jobs reuse historical CounterFact roles, not the full eight-task LR search.",
+    "Driver time includes verification and evaluation; optimizer-window times are not isolated GPU kernel timings.",
+    "Final tracking flush follows the recorded driver end and is excluded.",
+    "Hardware and measured timing boundaries differ; totals do not establish a controlled speed comparison.",
+    "Earlier exploratory gate research and baseline/factor preparation are not included in these fitting totals."
+  ]
+}
