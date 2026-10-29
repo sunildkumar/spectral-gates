@@ -402,10 +402,15 @@ def plot(pairs, profiles, output):
                 ]
             )
             ax = axes[i, j]
-            image = ax.imshow(np.ma.masked_invalid(matrix), aspect="auto", vmin=0, cmap="magma")
+            color = plt.get_cmap("magma").copy()
+            color.set_bad("#dddddd")
+            image = ax.imshow(np.ma.masked_invalid(matrix), aspect="auto", vmin=0, cmap=color)
             ax.set_title(f"{family}: fraction of squared change by {key}")
             ax.set_yticks(range(8), TASKS)
-            ax.set_xticks(range(len(labels)), labels, rotation=65 if j == 1 else 0)
+            positions = (0, 4, 8, 12, 16, 20, 24, 27) if j == 0 else range(len(labels))
+            ax.set_xticks(positions, [labels[p] for p in positions], rotation=65 if j == 1 else 0)
+            if j == 0:
+                ax.set_xlabel("Model layer (0–27); gray rows have no learned change")
             fig.colorbar(image, ax=ax, shrink=0.7)
     fig.savefig(output / "profiles.png", dpi=160)
     plt.close(fig)
