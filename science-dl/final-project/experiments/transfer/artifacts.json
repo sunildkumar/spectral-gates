@@ -1,0 +1,29 @@
+{
+  "source_head": "c383321496da87f0c2ef34b6181a3740e6c4f59b",
+  "plan": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket025/execution-v1/plan.json",
+    "sha256": "3d3cac443139428ffb78e943adb3a20f07b3339632e986037b02556615e6d1dc"
+  },
+  "identity_sha256": "ead78d4e28a1d4788c5cef84824dfbe949f380bf68941ca6fa5ce3962b01cf4b",
+  "source_snapshot": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket025/execution-v1/sources/c383321496da87f0c2ef34b6181a3740e6c4f59b/source-manifest.json",
+    "sha256": "0ccc3b40a65bae675b6893f12cf885ed32431051a900e0de105188132756fc4b"
+  },
+  "cpu_validation": {
+    "affected_tests": 76,
+    "final_transfer_tests": 10,
+    "ruff": "passed"
+  },
+  "status": "CPU preparation complete; GPU qualification and all 192 selected cells unverified",
+  "dependency_head": "db5719d45d410e3ba0a13ca403ac3f50ba377933",
+  "pull_request": 97,
+  "selected_cells": 192,
+  "selected_models": 24,
+  "shared_controls": 3,
+  "primary_measurements_including_controls": 216,
+  "secondary_measurements_including_controls": 54,
+  "review_handoff": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket025/execution-v1/review-handoff.json",
+    "sha256": "8f8d40a959b8a16de3ce7be833fda0d383d86bc08e62b2d7fabf38ddf1e20b7a"
+  }
+}
