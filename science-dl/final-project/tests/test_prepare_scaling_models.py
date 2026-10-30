@@ -118,7 +118,10 @@ def test_streamed_all_projection_preparation_and_tamper_rejection(tmp_path, svd_
     # A resume cannot relabel existing FP32 factors as FP64-computed, or vice versa.
     with pytest.raises(ValueError, match="identity changed"):
         prep.prepare_factors(
-            record, tmp_path, threads=1, device="cpu",
+            record,
+            tmp_path,
+            threads=1,
+            device="cpu",
             svd_compute_dtype="float64" if svd_compute_dtype == "float32" else "float32",
         )
     # Existing immutable evidence is checked instead of silently recomputing SVDs.
@@ -135,8 +138,10 @@ def test_fp64_svd_computes_double_and_preserves_fp32_codec_identity(shape, monke
     weight = torch.randn(*shape)
     before = weight.clone()
     target = {
-        "module_path": "model.layers.0.mlp.up_proj", "shape": list(shape),
-        "rank": min(shape), "bias": False,
+        "module_path": "model.layers.0.mlp.up_proj",
+        "shape": list(shape),
+        "rank": min(shape),
+        "bias": False,
     }
     record = {"model": {"name": qg.MODEL, "revision": qg.REVISION}}
     actual_svd = torch.linalg.svd
@@ -174,10 +179,14 @@ def test_fp64_svd_computes_double_and_preserves_fp32_codec_identity(shape, monke
     assert prep.content_digest(changed_identity) != prep.content_digest(checkpoint["manifest"])
 
 
-@pytest.mark.parametrize("dtype,device,transpose", [
-    ("float16", "cpu", False), ("float64", "cuda:0", False),
-    ("float64", "cpu", True),
-])
+@pytest.mark.parametrize(
+    "dtype,device,transpose",
+    [
+        ("float16", "cpu", False),
+        ("float64", "cuda:0", False),
+        ("float64", "cpu", True),
+    ],
+)
 def test_fp64_svd_rejects_invalid_settings(dtype, device, transpose):
     with pytest.raises(ValueError):
         prep.validate_svd_settings(dtype, device, transpose)
@@ -185,13 +194,16 @@ def test_fp64_svd_rejects_invalid_settings(dtype, device, transpose):
 
 def test_fp64_svd_retains_original_reconstruction_guard(monkeypatch):
     target = {
-        "module_path": "model.layers.0.mlp.up_proj", "shape": [3, 2],
-        "rank": 2, "bias": False,
+        "module_path": "model.layers.0.mlp.up_proj",
+        "shape": [3, 2],
+        "rank": 2,
+        "bias": False,
     }
     record = {"model": {"name": qg.MODEL, "revision": qg.REVISION}}
     weight = torch.ones(3, 2)
     monkeypatch.setattr(
-        torch.linalg, "svd",
+        torch.linalg,
+        "svd",
         lambda value, **kwargs: (
             torch.zeros(3, 2, dtype=torch.float64),
             torch.ones(2, dtype=torch.float64),
