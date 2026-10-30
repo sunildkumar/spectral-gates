@@ -30,7 +30,7 @@ Keep the initial scope small; add later experiments after reviewing the first re
 | [023: Eight-task gate training](023-supervised-eight-task-gates.md) | Complete; 16/16 fits verified, PR #94 awaiting owner review | Both gate formulations, matched controls, uncertainty/cost and consolidated checkpoint registry; no merge performed. |
 | [024: LoRA baseline](024-supervised-lora-baseline.md) | Complete; 8/8 fits verified, PR #95 awaiting owner review | PEFT rank-one LoRA, matched gate comparison, per-evaluation plots, costs and selected-checkpoint registry; no merge performed. |
 | [025: Cross-task transfer](025-cross-task-transfer.md) | Planned; after 024 | Evaluate frozen task-trained models across all destinations, measuring transfer, regressions and intervention similarity. |
-| [026: Within-layer intervention geometry](026-layerwise-intervention-geometry.md) | Planned; specification only | Compare task-trained gate vectors at fixed layers/projections/families using PCA, exact distances and projection-fidelity diagnostics. |
+| [026: Within-layer intervention geometry](026-layerwise-intervention-geometry.md) | Executed; PR #99 awaiting review, unmerged | All 168 fixed comparisons and 336 raw/pattern views, exact distances and projection-fidelity diagnostics; [results](../experiments/intervention-geometry/results.md). |
 | [027: Model-configured supervised runner](027-model-configured-supervised-runner.md) | Planned | Reuse one verified runner across 0.6B, 1.7B and 4B, with discovered targets and immutable model identities. |
 | [028: Scaling model preparation](028-scaling-model-preparation.md) | Planned | Prepare full SVDs and qualify numerics, precision, memory and throughput for 1.7B/4B. |
 | [029: Independent scaling training audit](029-independent-scaling-training-audit.md) | Planned | Independently review correctness, convergence, stopping and practical efficiency throughout both campaigns. |
@@ -69,12 +69,13 @@ push main or enable auto-merge; preserve owner review of every PR.
 
 ## Follow-up analysis: within-layer intervention geometry
 
-[026](026-layerwise-intervention-geometry.md) specifies an exploratory CPU-only
+[026](026-layerwise-intervention-geometry.md) provides an exploratory CPU-only
 analysis of existing selected checkpoints: compare `gate_proj`, `up_proj` and
 `down_proj` across tasks at each of all 28 layers, separately within each gate
 family. Raw and RMS-normalized change views
 separate strength from pattern; exact-distance checks constrain interpretation
-of PCA plots. Creating the ticket does not launch analysis or new training.
+of PCA plots. The [complete navigator](../experiments/intervention-geometry/index.html)
+retains every comparison. No new training or model evaluation was performed.
 
 ## Next phase: supervised scaling, comparison and transfer
 

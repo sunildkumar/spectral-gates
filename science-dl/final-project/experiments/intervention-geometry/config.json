@@ -1,0 +1,65 @@
+{
+  "tasks": [
+    "counterfact",
+    "hotpotqa",
+    "fever",
+    "bios_gender",
+    "bios_profession",
+    "epistemic",
+    "wikidataqa",
+    "truthfulqa"
+  ],
+  "families": [
+    "independent",
+    "cutoff"
+  ],
+  "projections": [
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "layers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27
+  ],
+  "rank": 1024,
+  "solver": "numpy.linalg.svd full_matrices=False (LAPACK gesdd)",
+  "precision": "saved CPU FP32 formula then float64",
+  "centering": "across eligible task rows only",
+  "feature_standardization": false,
+  "pattern": "initialization-centered / per-row RMS; exact zero excluded",
+  "distance": "componentwise RMSE; plotted PCA scores divided by sqrt(1024)",
+  "rank_tolerance": "largest singular value * max(n,d) * float64 epsilon; capped by centered structural rank n-1; center row differences for stability",
+  "determinism": "no random solver; two BLAS/torch threads; signs/orientations arbitrary",
+  "hypotheses": [
+    "Bios pattern pair vs all other eligible pairs",
+    "nearest neighbors in exact and projected spaces across depth",
+    "raw vs pattern pair-distance rank ordering"
+  ]
+}

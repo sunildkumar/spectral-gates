@@ -33,6 +33,13 @@ discovery, resource handoffs, and dependent ticket worktrees.
 
 ## Implementation status
 
+Ticket 026's [fixed-matrix intervention geometry](experiments/intervention-geometry/results.md)
+compares all 28 layers, three MLP projections and two gate families, using the
+eight selected task checkpoints from Ticket 025. Its
+[complete figure navigator](experiments/intervention-geometry/index.html) covers
+168 comparisons and 336 raw/pattern views, with exact distances and projection
+fidelity beside each PCA. The analysis is CPU-only; no new fitting or evaluation.
+
 Ticket 023's [eight-task campaign](experiments/gates/supervised-campaign/README.md)
 joins the reviewed supervised runner and task contracts. CPU integration and
 bounded 3090 qualification pass; the sixteen fits remain incomplete.

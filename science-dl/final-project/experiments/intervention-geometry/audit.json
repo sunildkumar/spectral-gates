@@ -1,0 +1,22 @@
+{
+  "comparisons": 168,
+  "views": 336,
+  "figures": 168,
+  "full_numeric_archive": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket026/geometry-v3/geometry.jsonl",
+    "sha256": "31fa1567534af603f627a11afbedd75f8f1c93f9474a0ae32416859e5586688f"
+  },
+  "checks": {
+    "complete_fixed_matrix_coverage": true,
+    "record_and_figure_hashes": true,
+    "all_plotted_values_match_full_archive": true,
+    "torch_independent_full_and_projected_distances": true,
+    "coordinate_transform_and_mean": true,
+    "per_matrix_normalized_directions": true
+  },
+  "source": {
+    "path": "/millcreek/home/sunil/.codex/worktrees/71f9/nyu/science-dl/final-project/audit_intervention_geometry.py",
+    "sha256": "6e070defa1247e9b450376498a7f36a0f967e3cd46a2ce069a5691d0818d1b13"
+  },
+  "torch": "2.14.1+cu126"
+}

@@ -1,0 +1,22 @@
+{
+  "numerical_archive": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket026/geometry-v3/geometry.jsonl",
+    "sha256": "31fa1567534af603f627a11afbedd75f8f1c93f9474a0ae32416859e5586688f"
+  },
+  "unchanged_record_digests": true,
+  "figures": 168,
+  "views": 336,
+  "sources": {
+    "render_intervention_geometry.py": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket026/figures-v4/sources/render_intervention_geometry.py",
+      "sha256": "967f29223321ad6f6001cba6edac8a8e40390d653297a7b0ab9ee0e103259543"
+    },
+    "intervention_geometry.py": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket026/figures-v4/sources/intervention_geometry.py",
+      "sha256": "e794ca352a2cf95d14e4828139b571d4b6f4260948370a839aa97f1fddd40ba5"
+    }
+  },
+  "wall_seconds": 287.6395281003788,
+  "process_cpu_seconds": 281.41653531699995,
+  "annotation": "Heatmap data remain exact RMSE; cell annotations use the displayed common scale with two decimals. Positive values below .005 scaled units show <.01."
+}
