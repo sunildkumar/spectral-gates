@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "status": "incomplete; GPU execution and required qualification unverified",
+  "models": [
+    {
+      "model": {
+        "name": "Qwen/Qwen3-1.7B-Base",
+        "revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1"
+      },
+      "preparation_root": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/1.7B",
+      "metadata_sha256": "5eee9b84d836d2a9c1b46572c966474b808b298b2a398710d34c8bb36893a9fc",
+      "download_sha256": "a1350406ece43839d60754156779013b5a9291ab6126a8a72fe94a0807ebfb71",
+      "expected_targets": 84,
+      "prepared_factors": 84,
+      "factor_bytes": 5638841944,
+      "storage_estimate": {
+        "weight_download_bytes": 3441185608,
+        "fp32_factor_tensor_bytes": 5637832704,
+        "largest_matrix_fp32_bytes": 50331648,
+        "per_matrix_workspace_admission_bytes": 503324672,
+        "persistent_bytes_with_5pct_factor_serialization_margin": 9360909948,
+        "fp32_backbone_estimate_bytes": 6882371216,
+        "fp32_backbone_plus_factors_without_activations_bytes": 12520203920,
+        "execution_memory_status": "unmeasured; activations/optimizer/original retention excluded"
+      },
+      "cutoff_temperature_fraction": 0.03125,
+      "qualified": false,
+      "manifest": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/1.7B/model-manifest.json",
+        "sha256": "4ca8878d57aaa5473c5329dd9be6c378a2f6ffabd90902a625f9c0f50cc37555",
+        "identity_sha256": "0ce20df5718d4eaaaf8f453b86e22db7b3b096411200d016a07499752d5b59ae"
+      },
+      "svd_seconds": 235.17944833822548,
+      "max_weight_reconstruction_relative_error": 2.798565901684924e-06,
+      "actual_model_cpu": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/1.7B/actual-model-cpu.json",
+        "sha256": "b1e39fa173dad5afec40a4498db52bba38dfc7ad51b76b03e8950387980ee371",
+        "values": {
+          "model_identity_sha256": "0ce20df5718d4eaaaf8f453b86e22db7b3b096411200d016a07499752d5b59ae",
+          "actual_targets_verified": 84,
+          "total_parameters": 1720574976,
+          "source_backbone_bytes_fp32": 6882299904,
+          "independent_parameters": 172032,
+          "cutoff_parameters": 84,
+          "rank_one_lora_parameters": 688128,
+          "model_class": "Qwen3ForCausalLM",
+          "tokenizer_class": "Qwen2Tokenizer",
+          "torch_version": "2.14.1+cu126",
+          "device": "cpu",
+          "qualification_status": "architecture/source-factor identity passed; execution unqualified"
+        }
+      }
+    },
+    {
+      "model": {
+        "name": "Qwen/Qwen3-4B-Base",
+        "revision": "906bfd4b4dc7f14ee4320094d8b41684abff8539"
+      },
+      "preparation_root": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/4B",
+      "metadata_sha256": "c626afe72875b429406ee2b1feedd2c018a27c4a5cedf6159dd31153af0bf5b9",
+      "download_sha256": "874a2a7882ed516ff072f5d91b12849bc9e7d72cb2577bedee4167968b9b8bf6",
+      "expected_targets": 108,
+      "prepared_factors": 52,
+      "factor_bytes": 6544378900,
+      "storage_estimate": {
+        "weight_download_bytes": 8044982000,
+        "fp32_factor_tensor_bytes": 13590650880,
+        "largest_matrix_fp32_bytes": 99614720,
+        "per_matrix_workspace_admission_bytes": 933242880,
+        "persistent_bytes_with_5pct_factor_serialization_margin": 22315165424,
+        "fp32_backbone_estimate_bytes": 16089964000,
+        "fp32_backbone_plus_factors_without_activations_bytes": 29680614880,
+        "execution_memory_status": "unmeasured; activations/optimizer/original retention excluded"
+      },
+      "cutoff_temperature_fraction": 0.03125,
+      "qualified": false,
+      "svd_seconds": 212.4230025196448,
+      "max_weight_reconstruction_relative_error": 3.1400015814142535e-06
+    }
+  ],
+  "cpu_checks": {
+    "pytest": "11 passed",
+    "ruff": "passed"
+  },
+  "qualification_status": "unverified; no GPU launch",
+  "source_snapshot": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/sources/cpu-preparation-v3/SHA256SUMS",
+  "historical_failures": [
+    {
+      "model": "Qwen/Qwen3-4B-Base",
+      "target": "model.layers.1.mlp.down_proj",
+      "expected_relative_error_max": 1e-05,
+      "observed_relative_error": 1.0726783330028411e-05,
+      "evidence": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/4B/cpu-full-v2.log",
+      "resolution": "Exact transpose/reorientation CPU recovery passes original threshold; original failing log retained",
+      "diagnostic_evidence": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/4B/cpu-failed-matrix-diagnostic-v1.json"
+    }
+  ],
+  "qualification_fixture_declaration": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/fixtures/task-fixture-declaration-v1.json",
+    "sha256": "d9562cc2d053e40bddd72aaa26af0fbf4b1d7dfde1a106bb6b87ba58a50deaeb"
+  }
+}
