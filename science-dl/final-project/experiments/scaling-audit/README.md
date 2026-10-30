@@ -1,12 +1,15 @@
 # Independent scaling training review
 
-**Actual bounded 0.6B regression: accepted. 1.7B numerical floor: accepted with
-stated limitations.** The [actual diagnostic review](actual-diagnostics-review.md)
-covers all three completed regression methods and the short-shape numerical floor.
-Scientific roundoff acceptance remains false pending prediction/init controls.
-Campaign and merge readiness remain unverified pending larger-model qualification,
-pilots and 48 full-fit reviews. Pending experiments have not been classified as
-failed measurements.
+**DO NOT MERGE — required verification failed.** Actual 1.7B dense prediction
+controls stopped on one Bios profession row: CE difference `1.0728836e-4`
+exceeds the required `<1e-4`. The [failure review](dense-control-failure-r1.md)
+preserves raw arithmetic and the bounded next diagnosis. Scientific acceptance
+remains false; four remaining control forms are unverified.
+
+The earlier [bounded diagnostics](actual-diagnostics-review.md) retain their
+gate-specific verdicts: all three 0.6B regression methods accepted, and 1.7B
+short-shape numerical floor accepted with limitations. Larger-model qualification,
+pilots and 48 full-fit reviews remain pending, not measured failures.
 
 The [review requirements](review-requirements.md) predeclare correctness,
 selection, precision and practical efficiency gates for tickets 027–032.
@@ -22,7 +25,8 @@ The auditor owns no training source changes or GPU allocations.
 | Actual 0.6B regression | Accepted for sealed `b854bd5` | All three methods pass direct old/new and exact replay checks; counts reconstruct to 8 examples / 100 input / 14 target tokens each. | Review later source changes independently; this fixture is not full-training equivalence. |
 | Actual 1.7B numerical floor | Accepted with stated limitations | Finite actual outputs/losses; CE discrepancy 3.21865e-5; frozen checks pass. Strict flags remain false and scientific acceptance remains pending. | Review all-eight-task prediction/init controls, then training/reload/long-shape qualification. |
 | Prediction/fitting preflight on frozen CPU review copy | Accepted with stated limitations | 61 tests and 6 subtests pass; factor lifetime and tokenizer identity fixes are exercised; real eight-task bundle resolves to 174 continuations at the actual pinned tokenizer identity. | Preserve the reviewed source/fixture identities for actual execution. |
-| Exact 1.7B prediction-control launch | Accepted with stated limitations | All 210 sealed files and declared inputs match; bundle is auditor-identical; bounded changes and 28-test production equivalence are verified. | Root has launched the exact zero-update r2 command; review actual controls before scientific acceptance. |
+| Exact 1.7B prediction-control launch | Accepted with stated limitations | All 210 sealed files and declared inputs match; bundle is auditor-identical; bounded changes and 28-test production equivalence are verified. | The actual run stopped as required on the measured CE failure below. |
+| Actual 1.7B prediction controls | Blocking | Dense/source CE differs by `1.0728836e-4` on `bios_profession:dev:46`; bound `<1e-4`. All 40 raw predictions match and frozen state passes. Four subsequent forms remain unverified. | Preparation owns a narrow numerical diagnosis; preserve factors/criterion/failures and review the new plan before further execution. |
 | Scaling launch readiness | Blocking: unverified | Both full model qualifications and frozen pilot/full-fit plans are pending. No new fits reviewed. | Submit evidence at each gate; no broad queue expansion on this review alone. |
 
 The baseline trainer computes each microbatch's summed answer-token CE divided

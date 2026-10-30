@@ -1,0 +1,151 @@
+{
+  "verdict": "blocking_required_per_row_CE_check_failed",
+  "expected_absolute_per_row_CE_difference_less_than": 0.0001,
+  "observed_CE_difference": 0.00010728836059570312,
+  "overshoot": 7.28836059570312e-06,
+  "affected_task": "bios_profession",
+  "affected_example": "bios_profession:dev:46",
+  "raw_rows": {
+    "source": {
+      "example_id": "bios_profession:dev:46",
+      "group_id": "bios:b1bf75653d450459baa3977e453b6adeb08e8bbd453f89a7a977e89e1b5b61b7",
+      "answer_tokens": 1,
+      "answer_nll": 6.103207111358643,
+      "primary_score": 1.0,
+      "prediction_index": 7
+    },
+    "dense_svd": {
+      "example_id": "bios_profession:dev:46",
+      "group_id": "bios:b1bf75653d450459baa3977e453b6adeb08e8bbd453f89a7a977e89e1b5b61b7",
+      "answer_tokens": 1,
+      "answer_nll": 6.103314399719238,
+      "primary_score": 1.0,
+      "prediction_index": 7
+    }
+  },
+  "failed_row_comparison": {
+    "example_id": "bios_profession:dev:46",
+    "group_id": "bios:b1bf75653d450459baa3977e453b6adeb08e8bbd453f89a7a977e89e1b5b61b7",
+    "prediction_equal": true,
+    "primary_score_difference": 0.0,
+    "token_mean_CE_difference": 0.00010728836059570312,
+    "candidate_logprob_differences": [
+      -2.384185791015625e-05,
+      -9.059906005859375e-05,
+      -5.14984130859375e-05,
+      -9.5367431640625e-07,
+      -3.4809112548828125e-05,
+      9.5367431640625e-07,
+      -1.049041748046875e-05,
+      -0.00010728836059570312
+    ]
+  },
+  "comparison_checks": {
+    "strict_all_valid_outputs": false,
+    "strict_all_positions_outputs": false,
+    "exact_all_positions_outputs": false,
+    "valid_output_relative_floor": true,
+    "answer_CE_floor": true,
+    "all_task_predictions_equal": true,
+    "all_task_CE_floor": false,
+    "all_task_primary_floor": true,
+    "exact_all_task_scores": false,
+    "expected_exact_identity": false,
+    "candidate_passed": false
+  },
+  "source_repeat_candidate_passed": true,
+  "numerical_fixture_max_CE_difference": 5.507469177246094e-05,
+  "task_selection_CE_differences": {
+    "counterfact": -4.728635150996752e-06,
+    "hotpotqa": -1.6450881958007812e-05,
+    "fever": 8.23289155960083e-06,
+    "bios_gender": -1.8715858459472656e-05,
+    "bios_profession": 6.54458999633789e-05,
+    "epistemic": -4.2599790236463875e-06,
+    "wikidataqa": 2.1845102310180664e-05,
+    "truthfulqa": 7.498648859627366e-07
+  },
+  "task_primary_score_differences": {
+    "counterfact": 0.0,
+    "hotpotqa": 0.0,
+    "fever": 0.0,
+    "bios_gender": 0.0,
+    "bios_profession": 0.0,
+    "epistemic": 0.0,
+    "wikidataqa": 0.0,
+    "truthfulqa": 1.0675914795532648e-06
+  },
+  "failure": {
+    "exception": "ValueError",
+    "message": "Required numerical/prediction control failed: dense_svd",
+    "original_cpu_factors_unchanged": true,
+    "optimizer_steps": 0,
+    "accepted_roundoff": false
+  },
+  "completed_forms": [
+    "source",
+    "source_repeat",
+    "dense_svd"
+  ],
+  "unverified_forms": [
+    "factorized_open",
+    "independent_near_open",
+    "cutoff_near_open",
+    "lora_zero"
+  ],
+  "accepted_roundoff": false,
+  "evidence_hashes": {
+    "dense_svd/comparison-versus-source.json": "c77be7f206b242e39c7c63b49b4ced491365fb26c375b6af4c1c42f8f0695a43",
+    "failure.json": "3733c7f7bcc19adbfb896ee18564760c636f0c884ae037c4cdea9de2d9305101",
+    "source/task-rows.jsonl": "54380489d940a9acb2919026d6c78f94bac3adc15bb8270f52a4462d3217b8ec",
+    "dense_svd/task-rows.jsonl": "f1eb3bdb373fc1a1e710bef4abad8d45910b60574cf0494a13b82585970d3999",
+    "source_repeat/comparison-versus-source.json": "8ebe10dcf8dd0912bc852a265e3354fe9a763c0a69602c339caf3f22bd284331"
+  },
+  "independently_verified_raw_prediction_pairs": 40,
+  "all_raw_predictions_equal": true,
+  "raw_input_group_token_count_fields_equal": true,
+  "raw_answer_NLLs_and_primary_scores_finite": true,
+  "source_repeat_raw_task_rows_byte_identical": true,
+  "failed_row_candidate_margins": {
+    "source": {
+      "top_index": 7,
+      "second_index": 4,
+      "top_two_logprob_margin": 0.5681056976318359
+    },
+    "dense_svd": {
+      "top_index": 7,
+      "second_index": 4,
+      "top_two_logprob_margin": 0.5680332183837891
+    }
+  },
+  "prior_floor_scalar_comparison": {
+    "single_row_CE_values_checked": 6,
+    "single_row_values_exactly_equal": true,
+    "maximum_three_row_mean_difference": 3.9736429924275285e-08,
+    "old_floor_raw_sha256": "1b44094ce6715dd7738abba2fccf559976f68f2fe8a4e021a07583412ccb63c2",
+    "details": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/audit/review-v6/prior-floor-comparison.json"
+  },
+  "model_identity_sha256": "0ce20df5718d4eaaaf8f453b86e22db7b3b096411200d016a07499752d5b59ae",
+  "source_manifest_sha256": "b8a050ee341bab429e310fb648dc122b54744d3bab19d3ee897f2df720b2921e",
+  "run_declaration_sha256": "a47bd96e5bdc02083b83484b7abe0e638995cfe0054a500d1b1f88e68d90a90c",
+  "proposed_collector_review": {
+    "scope": "focused CPU guard/summary review; exact diagnostic launch plan not yet reviewed",
+    "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "keeps_failed_candidate_flags": true,
+    "scientific_acceptance_stays_false": true,
+    "finite_relative_prediction_primary_and_exact_identity_guards_retained": true,
+    "requires_sealed_plan_and_focused_tests": true,
+    "preparation_head": "da5378e852c957b10c672de5b9a0990dd5145749",
+    "source_overlay_sha256": {
+      "qualify_scaling_controls.py": "6112f6b68d1c5faf3d9008d142d719e35fcc73acd5bcbe39055a11dcf703b8ea",
+      "scaling_control_helpers.py": "4559b11c95a0ec39d6bb6dec886591a2300de4969dce045e7fffe70d62a2b257",
+      "tests/test_scaling_controls.py": "3fe8e5855c734ad3c659824240d6866aca1d7a6db0e4610be84ee1e9467ea103"
+    },
+    "focused_cpu_tests": {
+      "passed": 3,
+      "deselected": 17,
+      "seconds": 32.22,
+      "log_sha256": "5e01b7985ecc936bd9cfc47910f070ca28ff118adbd9e0f88134d4e81559d6ab"
+    }
+  }
+}
