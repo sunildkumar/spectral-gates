@@ -13,7 +13,7 @@
 \newcommand{\running}{\textit{Running}}
 \newcommand{\retrying}{\textit{Retrying}}
 \begin{document}
-{\large\bfseries Spectral gates and LoRA: scaling progress}\hfill 30 October 2026
+{\large\bfseries Spectral gates and LoRA: scaling progress}\hfill 30 October 2026, 06:11 PM EDT
 
 \vspace{3pt}
 {\small Selected-checkpoint assessment scores (\%; higher is better). Parameter counts refer to the learned intervention; the backbone is frozen.}
@@ -40,7 +40,7 @@ TruthfulQA MC2  & 45.62 & 45.37 & 45.64 & 45.62 \\
 \end{tabularx}
 
 \vspace{10pt}
-\textbf{Qwen3-1.7B}\hfill\textit{15/24 full fits complete}
+\textbf{Qwen3-1.7B}\hfill\textit{16/24 full fits complete}
 \vspace{3pt}
 \begin{tabularx}{\linewidth}{@{}lCCCC@{}}
 \toprule
@@ -53,7 +53,7 @@ Bios Profession & 79.98 & 92.43 & \pending  & \retrying \\
 HotpotQA        & 16.42 & 20.05 & \pending  & \running \\
 WikidataQA      & 53.74 & 85.26 & \pending  & \retrying \\
 Epistemic       & 56.67 & 99.67 & 66.33     & 99.00 \\
-TruthfulQA MC2  & 47.64 & 47.42\textsuperscript{*} & \retrying & 47.64\textsuperscript{*} \\
+TruthfulQA MC2  & 47.64 & 47.42\textsuperscript{*} & 47.70\textsuperscript{*} & 47.64\textsuperscript{*} \\
 \bottomrule
 \end{tabularx}
 
@@ -76,8 +76,9 @@ TruthfulQA MC2  & --- & \pending & \pending & \pending \\
 \end{tabularx}
 
 \vspace{7pt}
-{\footnotesize\textsuperscript{*}Selected initialization: training did not improve validation. Retrying denotes an unchanged-configuration infrastructure retry; failed attempts remain preserved. No pilot or qualification score is presented as a full-fit result. Scores use separate assessment groups, with historical monitoring exposure. Single-seed results and different tuning budgets across sizes limit comparisons.}
+{\footnotesize\textsuperscript{*}Selected intervention initialization: training did not improve validation; initialized gates can differ from the frozen base. Retrying denotes an unchanged-configuration infrastructure retry; failed attempts remain preserved. No pilot or qualification score is presented as a full-fit result. Scores use separate assessment groups, with historical monitoring exposure. Single-seed results and different tuning budgets across sizes limit comparisons.}
 
+% New cutoff TruthfulQA: runtime-incident-retries/root-identical-r1/truthfulqa-cutoff/fit/truthfulqa-cutoff-fit-lr0.3/report.json; selected MC2 archive SHA256 8df04b51528b0e6f280069ab653bfed8ec95c76757740e1a8a1815a15fd32a45.
 % Snapshot transcribed from the owner's progress tables, 30 October 2026.
 % 0.6B: experiments/lora/supervised-baseline/results.md (published Ticket 024).
 % 1.7B: completed reports under nyu-artifacts/science-dl/scaling/full-fits/.
