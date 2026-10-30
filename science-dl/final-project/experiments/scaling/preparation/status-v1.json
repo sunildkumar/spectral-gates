@@ -217,10 +217,14 @@
         "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/fp64-4B-strict-controls-review-r1/plan.json",
         "sha256": "d5c7c100fed642209e7ba484f3230fa22fb3a9d7dda3c473dabc3365a04c2330"
       },
-      "status": "CPUfixturesfrozen; exactstrictseven-formproposalawaitingroot/029actualreviewandSEPARATEexplicitGPUallocation",
+      "status": "RootconditionalGPU0allocation+actual029PASS received; oneexactstrictzero-update runactive,uv3970601/python3970604; no4Btraining/campaignpermission",
       "proposed_device": "B2GPU0 GPU-e2e1e952-fb87-773e-ce18-ef4b1fe0acb6 ONLY; NOTALLOCATED",
       "maximum_forecast_device_GiB": 23.0,
-      "accepted_roundoff": false
+      "accepted_roundoff": false,
+      "launch_record": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/fp64-4B-strict-controls-review-r1/launch-r1.json",
+        "sha256": "f335e66fab9defa5f20ad7475934701b5f00e693d08def3d19e7327a56fe01f5"
+      }
     }
   }
 }
