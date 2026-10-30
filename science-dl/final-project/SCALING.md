@@ -166,6 +166,13 @@ cost separately, and records the replacement's actual execution identity. It doe
 not edit historical queues, manufacture missing checks, or count retries as new
 task/seed results.
 
+For an admitted move of an unstarted queued job, use `--resource-review`.
+The receipt binds the original plan, alternative plan and root admission record
+(canonical identity, UUID and PID). Only device/output may differ within the
+original device pool; scientific settings and runtime versions/source hashes must
+match. The original entry remains recorded as queued, separately from failed
+attempts and their costs.
+
 ## Regression and qualification evidence
 
 CPU tests cover multiple architectures, both gate families and PEFT, full

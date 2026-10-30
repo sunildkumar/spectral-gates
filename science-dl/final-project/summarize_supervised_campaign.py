@@ -407,8 +407,8 @@ def required_checks(raw, job):
     )
 
 
-def replace_failed_attempts(contexts, review_paths):
-    """Replace explicit failed jobs while retaining their evidence and measured cost."""
+def replace_declared_jobs(contexts, review_paths, *, resource_only=False):
+    """Apply reviewed retries or queued resource moves, preserving original identities."""
     contexts = list(contexts)
     superseded, replacements, seen = [], [], set()
     for review_path in review_paths:
@@ -430,16 +430,25 @@ def replace_failed_attempts(contexts, review_paths):
             index = matches[0]
             old_path, old_plan, old_queue, old_job = contexts[index]
             old_status = old_queue["jobs"][old_job["id"]]
-            failed_path = Path(old_status["output"]) / "report.json"
-            failed = read(checked(binding["original_failed_report"]))
-            if (
-                old_status["status"] != "failed"
-                or reference(failed_path) != binding["original_failed_report"]
-                or failed["plan"] != old_plan["identity_sha256"]
-                or failed["job"] != old_job
-                or not failed.get("error")
-            ):
-                raise ValueError("Retry does not identify the original failed attempt")
+            if resource_only:
+                if (
+                    old_status["status"] != "queued"
+                    or Path(old_status["output"]).exists()
+                    or reference(old_path) != binding["original_plan"]
+                ):
+                    raise ValueError("Resource move must identify an unstarted queued job")
+                admission = read(checked(binding["admission"]))
+            else:
+                failed_path = Path(old_status["output"]) / "report.json"
+                failed = read(checked(binding["original_failed_report"]))
+                if (
+                    old_status["status"] != "failed"
+                    or reference(failed_path) != binding["original_failed_report"]
+                    or failed["plan"] != old_plan["identity_sha256"]
+                    or failed["job"] != old_job
+                    or not failed.get("error")
+                ):
+                    raise ValueError("Retry does not identify the original failed attempt")
             new_path = checked(binding["plan"])
             _, new_plan, new_queue = campaign_plans([new_path])[0]
             if (
@@ -449,13 +458,22 @@ def replace_failed_attempts(contexts, review_paths):
             ):
                 raise ValueError("Retry plan/queue identity mismatch")
             new_job = new_plan["jobs"][0]
+            excluded = {"device", "output"} if resource_only else {"output"}
             if (
                 binding.get("job", old_job["id"]) != old_job["id"]
-                or {k: v for k, v in new_job.items() if k != "output"}
-                != {k: v for k, v in old_job.items() if k != "output"}
+                or {k: v for k, v in new_job.items() if k not in excluded}
+                != {k: v for k, v in old_job.items() if k not in excluded}
                 or new_job["output"] == old_job["output"]
             ):
                 raise ValueError("Retry changed scientific job settings or reused its output")
+            if resource_only and (
+                new_job["device"] not in old_plan["devices"]
+                or admission["identity"] != new_plan["identity_sha256"]
+                or admission["uuid"] != new_job["device"]["uuid"]
+                or type(admission.get("pid")) is not int
+                or admission["pid"] < 1
+            ):
+                raise ValueError("Resource move lacks matching admission or approved device")
             for key in (
                 "contract",
                 "model",
@@ -476,20 +494,26 @@ def replace_failed_attempts(contexts, review_paths):
                 for key in ("python", "packages", "peft_sources")
             ):
                 raise ValueError("Retry changed qualified runtime versions or PEFT source")
-            superseded.append(
-                {
-                    "id": old_job["id"],
-                    "status": "failed",
-                    "execution_plan": reference(old_path),
-                    "execution_plan_identity_sha256": old_plan["identity_sha256"],
-                    "report": reference(failed_path),
-                    "error": failed["error"],
-                    "elapsed_seconds": failed.get("elapsed_seconds", 0),
-                    "replacement_plan": reference(new_path),
-                    "replacement_plan_identity_sha256": new_plan["identity_sha256"],
-                    "review": reference(review_path),
-                }
-            )
+            original = {
+                "id": old_job["id"],
+                "status": old_status["status"],
+                "execution_plan": reference(old_path),
+                "execution_plan_identity_sha256": old_plan["identity_sha256"],
+                "replacement_plan": reference(new_path),
+                "replacement_plan_identity_sha256": new_plan["identity_sha256"],
+                "review": reference(review_path),
+            }
+            if resource_only:
+                original.update(
+                    original_output=old_status["output"], admission=binding["admission"]
+                )
+            else:
+                original.update(
+                    report=reference(failed_path),
+                    error=failed["error"],
+                    elapsed_seconds=failed.get("elapsed_seconds", 0),
+                )
+            superseded.append(original)
             replacement = (new_path, new_plan, new_queue)
             replacements.append(replacement)
             contexts[index] = (*replacement, new_job)
@@ -503,6 +527,7 @@ def collect(
     repetitions=2000,
     additional_plans=(),
     retry_reviews=(),
+    resource_reviews=(),
 ):
     """Audit only completed runs; retain failures and leave incomplete macros unset."""
     plans = campaign_plans((plan_path, *additional_plans))
@@ -520,8 +545,12 @@ def collect(
         raise ValueError("Campaign must declare each primary task once per family")
     if any(queue["plan"] != source["identity_sha256"] for _, source, queue in plans):
         raise ValueError("Queue does not belong to the declared plan")
-    contexts, superseded, replacement_plans = replace_failed_attempts(contexts, retry_reviews)
+    contexts, superseded, replacement_plans = replace_declared_jobs(contexts, retry_reviews)
     plans.extend(replacement_plans)
+    contexts, resource_entries, resource_plans = replace_declared_jobs(
+        contexts, resource_reviews, resource_only=True
+    )
+    plans.extend(resource_plans)
     counts, target_paths = expected_geometry(plan)
     baseline_ref = read(baseline_index)["artifacts"]["baseline-plan.json"]
     baseline = read(checked(baseline_ref))
@@ -710,6 +739,8 @@ def collect(
         "failures": failures,
         "superseded_failed_attempts": superseded,
         "retry_reviews": [reference(path) for path in retry_reviews],
+        "superseded_queued_resource_entries": resource_entries,
+        "resource_reviews": [reference(path) for path in resource_reviews],
         "macro": macro(comparisons, families=families),
         "registry": registry,
         "paired_groups": groups,
@@ -875,6 +906,7 @@ def main():
     parser.add_argument("--plan", type=Path, required=True)
     parser.add_argument("--additional-plan", type=Path, action="append", default=[])
     parser.add_argument("--retry-review", type=Path, action="append", default=[])
+    parser.add_argument("--resource-review", type=Path, action="append", default=[])
     parser.add_argument("--task-artifact-index", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--bootstrap-repetitions", type=int, default=2000)
@@ -892,6 +924,7 @@ def main():
         repetitions=args.bootstrap_repetitions,
         additional_plans=args.additional_plan,
         retry_reviews=args.retry_review,
+        resource_reviews=args.resource_review,
     )
     if args.publish_wandb_summaries:
         summary["wandb_updates"] = publish_wandb_summaries(summary)
