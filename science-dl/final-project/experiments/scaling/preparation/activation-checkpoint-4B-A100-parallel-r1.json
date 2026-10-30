@@ -1,5 +1,5 @@
 {
-  "status": "CPU resource binding and launcher syntax PASS; remote runtime materialization/preflight and actual A100 qualification pending",
+  "status": "SUPERSEDED NEVER LAUNCH: owner authorizes floodcityGPU0/1 ONLY; all3oldlauncher paths disabled before runtime/CUDA; original text archived",
   "plan": {
     "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-checkpoint325-A100-micro1-r1/plan.json",
     "sha256": "eb6008b8d16b127b6e00a28cc86167eb20e5f5c600ee30a1cefe9b4531b8bd67"
@@ -117,5 +117,14 @@
     "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-checkpoint325-A100-micro1-r1/resource-binding-receipt.json",
     "sha256": "091b100121a9d5bc8ebfffaa8e93a655d3b95425e12f05dc9580969dc2f61d5f"
   },
-  "PR": "https://github.com/sunildkumar/nyu/pull/105"
+  "PR": "https://github.com/sunildkumar/nyu/pull/105",
+  "superseded_by": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-checkpoint325-A100-twoGPU-micro1-r2/plan.json",
+    "sha256": "b9d52ec376cde87b654f5191beb6f4789393552b13547273e0dcb464e856c254"
+  },
+  "new_plan_identity_sha256": "62fa76bb4b93719a51f3a2965e5e0372263e2daed4967d7d797b749a3d4b2259",
+  "retirement": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-checkpoint325-A100-micro1-r1/SUPERSEDED-NEVER-LAUNCH.json",
+    "sha256": "b29bd7f48d5f0fb68e95e6754b7e3952f9041f841f25d8c5bb203fde9086311a"
+  }
 }
