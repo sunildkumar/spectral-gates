@@ -17,6 +17,7 @@ import json
 import math
 import os
 import platform
+import random
 import shutil
 import socket
 import subprocess
@@ -36,6 +37,7 @@ from experiment_tracking import start_tracking
 from gate_data import AnswerOnlyCollator, answer_loss
 from gate_evaluation import content_digest, file_digest
 from gate_training import EpochSampler, GateTrainer, RunConfig, require_single_device
+from gate_training import content_digest as tensor_content_digest
 from model_spec import discover_targets, load_spec, near_open_settings
 from qwen_recovery import frozen_digest
 from referenced_factors import ReferencedFactors
@@ -205,6 +207,9 @@ def load_plan(path):
     checked(plan["contract"])
     for ref in plan.get("factor_configuration", {}).values():
         checked(ref)
+    for name in ("qualification_settings", "fixture_declaration"):
+        if name in plan:
+            checked(plan[name])
     spec = plan_model_spec(plan)
     if plan["model"] != (
         {"name": qg.MODEL, "revision": qg.REVISION} if spec is None else spec["model"]
@@ -427,7 +432,7 @@ def verify_snapshot(plan):
             raise ValueError("PEFT implementation bytes changed")
 
 
-def build_task(fitting, selection, tokenizer, journal, *, batch_size=4):
+def build_task(fitting, selection, tokenizer, journal, *, batch_size=4, spec=None):
     """Join the 022 evaluator envelope to the 021 numeric validation interface."""
     if fitting.task != selection.task or fitting.role != "fitting":
         raise ValueError("Fitting and selection must belong to the same task")
@@ -450,12 +455,21 @@ def build_task(fitting, selection, tokenizer, journal, *, batch_size=4):
         )
         return validation_metrics(result)
 
+    identity = {"fitting": fitting.identity, "selection": selection.identity}
+    if spec is not None:
+        metadata = collator.collator.tokenization_metadata()
+        if (
+            metadata["model"] != spec["tokenizer"]["name"]
+            or metadata["tokenizer_revision"] != spec["tokenizer"]["revision"]
+        ):
+            raise ValueError("Task tokenization identity disagrees with model manifest")
+        identity.update(tokenization=metadata, model_manifest=spec["identity_sha256"])
     return SupervisedTask(
         fitting.task,
         fitting.supervised,
         collator,
         validation,
-        {"fitting": fitting.identity, "selection": selection.identity},
+        identity,
     )
 
 
@@ -638,6 +652,10 @@ def lease(root, device, job):
         lock.close()
 
 
+class RecoveryComplete(RuntimeError):
+    """End the diagnostic immediately after its compared complete checkpoint."""
+
+
 class RecoveryProbe(TrainerCallback):
     """Persist one update and its predecessor for exact relocated replay."""
 
@@ -645,6 +663,7 @@ class RecoveryProbe(TrainerCallback):
         self.output, self.boundary, self.replay = Path(output), boundary, replay
         self.trainer = None
         self.update_seconds = []
+        self.save_overhead_seconds = []
 
     def on_step_begin(self, args, state, control, **kwargs):
         if torch.cuda.is_available():
@@ -655,10 +674,22 @@ class RecoveryProbe(TrainerCallback):
         if torch.cuda.is_available():
             torch.cuda.synchronize()
         self.update_seconds.append(time.perf_counter() - self.started)
+        self.update_ended = time.perf_counter()
         if state.global_step == self.boundary and not self.replay:
             control.should_save = True
         if state.global_step == self.boundary + 1:
+            control.should_save = True
+
+    def on_save(self, args, state, control, optimizer=None, **kwargs):
+        self.save_overhead_seconds.append(time.perf_counter() - self.update_ended)
+        if state.global_step == self.boundary and not self.replay:
+            shutil.copytree(
+                Path(args.output_dir) / f"checkpoint-{self.boundary}",
+                self.output / "resume-input",
+            )
+        if state.global_step == self.boundary + 1:
             trainer = self.trainer
+            numpy_state = __import__("numpy").random.get_state()
             torch.save(
                 {
                     "gates": torch.cat(
@@ -667,18 +698,30 @@ class RecoveryProbe(TrainerCallback):
                     "optimizer": optimizer.state_dict(),
                     "position": trainer.data_position(),
                     "scheduler": trainer.lr_scheduler.state_dict(),
+                    "exposure": {
+                        "examples": trainer.committed_examples,
+                        "input_tokens": trainer.prior_input_tokens + trainer.input_tokens,
+                        "answer_tokens": trainer.prior_answer_tokens + trainer.answer_tokens,
+                    },
+                    "selection": trainer.selection,
+                    "patience": trainer.score_progress.state,
+                    "selected_snapshot_sha256": tensor_content_digest(trainer.selection_gates),
+                    "tokenization": trainer.metadata.get("task_identity", {}).get("tokenization"),
+                    "rng_sha256": tensor_content_digest(
+                        {
+                            "torch": torch.get_rng_state(),
+                            "cuda": torch.cuda.get_rng_state_all()
+                            if torch.cuda.is_available()
+                            else [],
+                            "python": random.getstate(),
+                            "numpy": [numpy_state[0], numpy_state[1].tolist(), *numpy_state[2:]],
+                        }
+                    ),
                 },
                 self.output / ("replayed.pt" if self.replay else "next.pt"),
             )
             if self.replay:
-                control.should_training_stop = True
-
-    def on_save(self, args, state, control, **kwargs):
-        if state.global_step == self.boundary and not self.replay:
-            shutil.copytree(
-                Path(args.output_dir) / f"checkpoint-{self.boundary}",
-                self.output / "resume-input",
-            )
+                raise RecoveryComplete("Compared resumed next update after its complete checkpoint")
 
 
 def compare_recovery(output):
@@ -690,15 +733,28 @@ def compare_recovery(output):
         for key, state in reference["optimizer"]["state"].items()
         for name, value in state.items()
     )
+    state_checks = {
+        name: name in reference and name in actual and reference[name] == actual[name]
+        for name in (
+            "exposure",
+            "selection",
+            "patience",
+            "rng_sha256",
+            "selected_snapshot_sha256",
+            "tokenization",
+        )
+    }
     return {
         "gate_max_abs_error": gate_error,
         "optimizer_max_abs_error": optimizer_error,
         "position_equal": reference["position"] == actual["position"],
         "scheduler_equal": reference["scheduler"] == actual["scheduler"],
+        "state_checks": state_checks,
         "passed": gate_error <= 1e-6
         and optimizer_error <= 1e-6
         and reference["position"] == actual["position"]
         and reference["scheduler"] == actual["scheduler"],
+        "extended_state_passed": all(state_checks.values()),
     }
 
 
@@ -746,6 +802,66 @@ def qualification_selection(selection, groups=4):
             "evaluation_ids_sha256": content_digest([r["example_id"] for r in evaluation]),
         },
     )
+
+
+def placement_report(model, handle, *, device, originals_on_cpu):
+    """Check registered execution tensors separately from retained dense originals."""
+    execution = sorted({str(t.device) for t in [*model.parameters(), *model.buffers()]})
+    originals = getattr(handle, "originals", {})
+    original_devices = sorted({str(t.device) for m in originals.values() for t in m.parameters()})
+    expected_original = "cpu" if originals_on_cpu else str(torch.device(device))
+    return {
+        "execution_devices": execution,
+        "original_devices": original_devices,
+        "original_bytes": sum(
+            t.numel() * t.element_size() for m in originals.values() for t in m.parameters()
+        ),
+        "coherent": execution == [str(torch.device(device))]
+        and original_devices == [expected_original],
+    }
+
+
+def qualification_shapes(model, handle, tokenizer, manifest, pools, job, *, output=None):
+    """Measure declared fitting examples without changing their valid tokens."""
+    report = {}
+    collator = AnswerOnlyCollator(tokenizer)
+    for name, reference in job["qualification_shapes"].items():
+        data = task_data(manifest, pools, reference["task"], "fitting")
+        row = next(r for r in data.supervised if r["example_id"] == reference["example_id"])
+        if content_digest(row) != reference["row_sha256"]:
+            raise ValueError("Qualification shape fitting row changed")
+        try:
+            report[name] = shape_probe(
+                model,
+                handle,
+                [row],
+                collator,
+                job["run_config"]["microbatch_size"],
+                padded_length=reference.get("padded_length"),
+                batch_output=None if output is None else Path(output) / f"shape-{name}.pt",
+            ) | {"fixture": reference, "tokenization": collator.tokenization_metadata()}
+        except BaseException as error:
+            if output is not None:
+                write_json(
+                    Path(output) / "shape-results.json",
+                    {
+                        "completed": report,
+                        "failed_shape": name,
+                        "error": f"{type(error).__name__}: {error}",
+                    },
+                )
+            raise
+        if output is not None:
+            write_json(Path(output) / "shape-results.json", report)
+    if "supported_2048" in report and "longest_observed" in report:
+        original, padded = report["longest_observed"], report["supported_2048"]
+        if (
+            original["target_tokens"] != padded["target_tokens"]
+            or original["actual_input_tokens"] != padded["actual_input_tokens"]
+            or abs(original["answer_ce"] - padded["answer_ce"]) > 1e-4
+        ):
+            raise RuntimeError("Right-padding changed valid-token normalization or answer CE")
+    return report
 
 
 def execute(
@@ -823,6 +939,18 @@ def execute(
                 selection = qualification_selection(
                     selection, groups=job["qualification_selection_groups"]
                 )
+                if "fixture_declaration" in plan:
+                    declaration = json.loads(checked(plan["fixture_declaration"]).read_text())
+                    expected_fixture = next(
+                        e for e in declaration["tasks"] if e["task"] == job["task"]
+                    )
+                    if (
+                        selection.identity["qualification_groups"]
+                        != expected_fixture["selection_group_ids"]
+                        or [r["example_id"] for r in selection.evaluation]
+                        != expected_fixture["selection_example_ids"]
+                    ):
+                        raise ValueError("Frozen qualification selection fixture changed")
             spec = plan_model_spec(plan)
             model, tokenizer = qg.load_pretrained(**({} if spec is None else {"spec": spec}))
             offload_originals = (
@@ -868,6 +996,16 @@ def execute(
                     **({"execution_device": "cuda:0"} if offload_originals else {}),
                 )
             frozen = frozen_model_digest(model)
+            if spec is not None:
+                report["placement"] = {
+                    "initial": placement_report(
+                        model, handle, device="cuda:0", originals_on_cpu=offload_originals
+                    )
+                }
+                report["checks"]["initial_device_coherence"] = report["placement"]["initial"][
+                    "coherent"
+                ]
+                require_checks(report)
             torch.save(codec.snapshot(handle), output / "initial-gates.pt")
             initial_vector = torch.cat(
                 [p.detach().cpu().flatten() for _, p in handle.gate_parameters()]
@@ -879,6 +1017,7 @@ def execute(
                 tokenizer,
                 output / "validation.jsonl",
                 batch_size=job["evaluation_batch"],
+                **({} if spec is None else {"spec": spec}),
             )
             task.identity.update(
                 campaign_plan=plan["identity_sha256"],
@@ -893,6 +1032,23 @@ def execute(
                 "task_identity": task.identity,
                 "source_head": plan["source_head"],
             }
+            if "qualification_training" in job:
+                expected = expected_exposure(
+                    fit.supervised, task.collator, config, config.max_steps
+                )
+                frozen_training = job["qualification_training"]
+                if expected != {k: frozen_training[k] for k in expected}:
+                    raise ValueError("Frozen qualification tokenization/exposure changed")
+                report["qualification_training"] = frozen_training
+                first_ids = expected["ids"][: config.microbatch_size]
+                by_id = {row["example_id"]: row for row in fit.supervised}
+                batch_path = output / "first-training-microbatch.pt"
+                torch.save(task.collator([by_id[key] for key in first_ids]), batch_path)
+                report["first_training_microbatch"] = {
+                    "path": str(batch_path),
+                    "sha256": file_digest(batch_path),
+                    "tokenization": task.identity["tokenization"],
+                }
             if mode == "smoke":
                 report["adapter_smoke"] = adapter_smoke(model, tokenizer, fit, selection)
                 short = task_data(manifest, pools, "counterfact", "fitting")
@@ -945,11 +1101,20 @@ def execute(
                 # Each task's real adapter gets a bounded end-to-end check before fitting.
                 report["adapter_smoke"] = adapter_smoke(model, tokenizer, fit, selection)
                 if mode == "qualify":
-                    report["qualification_shape"] = shape_probe(
-                        model, handle, fit.supervised, task.collator, config.microbatch_size
-                    )
+                    if "qualification_shapes" in job:
+                        report["qualification_shapes"] = qualification_shapes(
+                            model, handle, tokenizer, manifest, pools, job, output=output
+                        )
+                    else:
+                        report["qualification_shape"] = shape_probe(
+                            model, handle, fit.supervised, task.collator, config.microbatch_size
+                        )
                     total = torch.cuda.get_device_properties(0).total_memory
-                    if (
+                    if "qualification_shapes" in job:
+                        report["larger_microbatch_shape"] = {
+                            "separate_job": "Every microbatch candidate has its own frozen qualification job"
+                        }
+                    elif (
                         config.microbatch_size * 2 <= 128
                         and 2 * report["qualification_shape"]["peak_allocated_bytes"] < 0.8 * total
                     ):
@@ -977,6 +1142,8 @@ def execute(
                     [p.detach().cpu().flatten() for _, p in handle.gate_parameters()]
                 )
                 difference = final_vector - initial_vector
+                if mode == "qualify":
+                    report["checks"]["actual_adapter_update"] = bool(difference.ne(0).any())
                 report["adapter_parameter_change" if lora else "gate_logit_change"] = {
                     "max_abs": float(difference.abs().max()),
                     "l2": float(difference.norm()),
@@ -992,6 +1159,10 @@ def execute(
                     else "four_epoch_ceiling"
                 )
                 report["steps"] = trainer.state.global_step
+                if mode == "qualify":
+                    report["checks"]["three_declared_updates"] = (
+                        trainer.state.global_step == config.max_steps == 3
+                    )
                 expected = expected_exposure(
                     fit.supervised, task.collator, config, trainer.state.global_step
                 )
@@ -1032,6 +1203,12 @@ def execute(
                 )
                 torch.save(codec.snapshot(handle), output / "final-gates.pt")
                 handle.restore()
+                if spec is not None and offload_originals:
+                    report["checks"]["restored_originals_on_cpu"] = all(
+                        p.device.type == "cpu"
+                        for path in handle.module_paths
+                        for p in model.get_submodule(path).parameters()
+                    )
                 handle = codec.load(
                     model,
                     torch.load(
@@ -1040,6 +1217,13 @@ def execute(
                         weights_only=True,
                     ),
                 )
+                if spec is not None:
+                    report["placement"]["selected_reload"] = placement_report(
+                        model, handle, device="cuda:0", originals_on_cpu=offload_originals
+                    )
+                    report["checks"]["selected_reload_device_coherence"] = report["placement"][
+                        "selected_reload"
+                    ]["coherent"]
                 report["selected_reload"] = task.validation(model, trainer.selection["step"])
                 report["checks"]["selected_reload"] = all(
                     abs(report["selected_reload"][key] - trainer.selection[key]) <= 1e-6
@@ -1055,11 +1239,29 @@ def execute(
                     math.isfinite(report[key]["ce"])
                     for key in ("initial_fitting", "final_fitting", "selected_fitting")
                 )
-                report["checks"]["finite_training_losses"] = all(
-                    math.isfinite(row["train/loss"])
+                training_rows = [
+                    row
                     for row in map(json.loads, history.read_text().splitlines())
                     if "train/loss" in row
+                ]
+                report["checks"]["finite_training_losses"] = bool(training_rows) and all(
+                    math.isfinite(row["train/loss"]) for row in training_rows
                 )
+                if mode == "qualify" and lora:
+                    report["checks"]["lora_A_learning"] = any(
+                        value > 0
+                        for row in training_rows
+                        for key, value in row.items()
+                        if ".lora_A." in key
+                        and key.endswith("/update_norm")
+                        and row["train/step"] > 1
+                    )
+                    report["checks"]["lora_B_learning"] = any(
+                        value > 0
+                        for row in training_rows
+                        for key, value in row.items()
+                        if ".lora_B." in key and key.endswith("/update_norm")
+                    )
                 report["checks"]["frozen_selected"] = frozen_model_digest(model) == frozen
                 require_checks(report)
                 # Assessment begins only after selection and training are finished.
@@ -1105,13 +1307,43 @@ def execute(
                     checkpoint_io=codec,
                 )
                 replay.trainer = recovery
-                recovery.train(resume_from_checkpoint=str(output / "resume-input"))
+                try:
+                    recovery.train(resume_from_checkpoint=str(output / "resume-input"))
+                except RecoveryComplete:
+                    pass
+                else:
+                    raise RuntimeError("Recovery probe exceeded its declared one-update replay")
                 handle = recovery.handle
                 report["recovery"] = compare_recovery(output)
                 report["checks"]["resume"] = report["recovery"]["passed"]
+                if spec is not None:
+                    report["checks"]["resume_extended_state"] = report["recovery"][
+                        "extended_state_passed"
+                    ]
                 report["checks"]["frozen_resume"] = frozen_model_digest(model) == frozen
+                if spec is not None:
+                    report["placement"]["resumed"] = placement_report(
+                        model, handle, device="cuda:0", originals_on_cpu=offload_originals
+                    )
+                    report["checks"]["resumed_device_coherence"] = report["placement"]["resumed"][
+                        "coherent"
+                    ]
                 require_checks(report)
                 report["update_seconds"] = probe.update_seconds
+                if mode == "qualify":
+                    report["throughput"] = {
+                        "training_update_seconds": probe.update_seconds,
+                        "recovery_update_seconds": replay.update_seconds,
+                        "validation_and_checkpoint_seconds": probe.save_overhead_seconds,
+                        "training_target_tokens_per_update_second": report["exposure"][
+                            "answer_tokens"
+                        ]
+                        / sum(probe.update_seconds),
+                        "training_examples_per_update_second": report["exposure"][
+                            "committed_examples"
+                        ]
+                        / sum(probe.update_seconds),
+                    }
                 handle.restore()
                 handle = None
                 if mode == "fit":
@@ -1242,7 +1474,9 @@ def adapter_smoke(model, tokenizer, fitting, selection):
     }
 
 
-def shape_probe(model, handle, rows, collator, microbatch):
+def shape_probe(
+    model, handle, rows, collator, microbatch, *, padded_length=None, batch_output=None
+):
     """Bound activation/logit memory by repeating the longest real fitting row."""
     worst = max(rows, key=lambda row: sum(len(x) for x in collator.encode(row)[:2]))
     torch.cuda.reset_peak_memory_stats()
@@ -1250,6 +1484,24 @@ def shape_probe(model, handle, rows, collator, microbatch):
         k: v.to("cuda:0") if torch.is_tensor(v) else v
         for k, v in collator([worst] * microbatch).items()
     }
+    if padded_length is not None:
+        extra = padded_length - batch["input_ids"].shape[1]
+        if extra < 0:
+            raise ValueError("Shape qualification must not truncate a real fitting example")
+        base = getattr(collator, "collator", collator)
+        for name, value in (("input_ids", base.pad_id), ("attention_mask", 0), ("labels", -100)):
+            batch[name] = torch.nn.functional.pad(batch[name], (0, extra), value=value)
+    actual_inputs = int(batch["attention_mask"].sum())
+    padded_inputs = batch["input_ids"].numel()
+    targets = sum(batch["answer_lengths"])
+    if batch_output is not None:
+        torch.save(
+            {
+                name: value.detach().cpu() if torch.is_tensor(value) else value
+                for name, value in batch.items()
+            },
+            batch_output,
+        )
     inputs = {
         k: v.to("cuda:0")
         for k, v in AnswerOnlyCollator.model_inputs(batch).items()
@@ -1265,16 +1517,34 @@ def shape_probe(model, handle, rows, collator, microbatch):
     finite = math.isfinite(float(loss.detach())) and all(
         p.grad is not None and bool(p.grad.isfinite().all()) for _, p in handle.gate_parameters()
     )
+    answer_ce = float(loss.detach())
     model.zero_grad(set_to_none=True)
     del logits, loss, inputs, batch
     if not finite:
         raise RuntimeError("Nonfinite shape qualification")
     return {
         "finite": finite,
+        "answer_ce": answer_ce,
         "forward_backward_seconds": longest_seconds,
         "peak_allocated_bytes": longest_memory,
+        "peak_reserved_bytes": torch.cuda.max_memory_reserved(),
         "microbatch": microbatch,
         "longest_tokens": sum(len(x) for x in collator.encode(worst)[:2]),
+        "batch_shape": [
+            microbatch,
+            padded_length or sum(len(x) for x in collator.encode(worst)[:2]),
+        ],
+        "actual_input_tokens": actual_inputs,
+        "padded_input_tokens": padded_inputs,
+        "target_tokens": targets,
+        "padding_fraction": 1 - actual_inputs / padded_inputs,
+        "examples_per_second": microbatch / longest_seconds,
+        "target_tokens_per_second": targets / longest_seconds,
+        **(
+            {"batch": {"path": str(batch_output), "sha256": file_digest(batch_output)}}
+            if batch_output is not None
+            else {}
+        ),
     }
 
 

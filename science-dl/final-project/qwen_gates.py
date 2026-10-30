@@ -42,15 +42,8 @@ CHECKPOINT_VERSION = 1
 DIAGNOSTIC_TOLERANCES = {"weight_relative": 1e-5, "output_atol": 1e-4, "output_rtol": 1e-4}
 
 
-def load_pretrained(*, allow_download=False, spec=None):
-    """Load the pinned FP32 Qwen model/tokenizer on CPU with verified provenance.
-
-    Verify both cached configuration paths against the immutable snapshot SHA.
-    Transformers 5 no longer populates config._commit_hash; supply the verified
-    marker used by the integration/checkpoint contract after loading that exact
-    revision. Loading is cache-only unless downloads are explicitly enabled.
-    """
-    from transformers import AutoModelForCausalLM, AutoTokenizer
+def _pretrained_identity_options(spec, allow_download):
+    """Bind model and tokenizer loaders to the same verified immutable snapshot."""
     from transformers.utils.hub import cached_file, extract_commit_hash
 
     identity = {"name": MODEL, "revision": REVISION} if spec is None else spec["model"]
@@ -72,6 +65,31 @@ def load_pretrained(*, allow_download=False, spec=None):
         path = cached_file(name, filename, **options)
         if extract_commit_hash(path, None) != revision:
             raise ValueError(f"Resolved {filename} does not match immutable revision")
+    return identity, options
+
+
+def load_tokenizer(*, allow_download=False, spec=None):
+    """Load the verified tokenizer alone for CPU task/shape preparation."""
+    from transformers import AutoTokenizer
+
+    identity, options = _pretrained_identity_options(spec, allow_download)
+    tokenizer = AutoTokenizer.from_pretrained(identity["name"], **options)
+    tokenizer._nyu_model_identity = dict(identity)
+    return tokenizer
+
+
+def load_pretrained(*, allow_download=False, spec=None):
+    """Load FP32/eager Qwen and its tokenizer from verified immutable files on CPU.
+
+    Both cache resolution and the resolved architecture are checked against the
+    prepared manifest. Transformers 5 no longer sets config._commit_hash, so
+    the verified revision is attached for the factor/checkpoint contract.
+    Loading is cache-only unless downloads are explicitly enabled.
+    """
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+
+    identity, options = _pretrained_identity_options(spec, allow_download)
+    name, revision = identity["name"], identity["revision"]
     tokenizer = AutoTokenizer.from_pretrained(name, **options)
     model = AutoModelForCausalLM.from_pretrained(
         name, dtype=torch.float32, attn_implementation="eager", **options
@@ -82,6 +100,7 @@ def load_pretrained(*, allow_download=False, spec=None):
     model.config.use_cache = False
     if spec is not None:
         validate_resolved(model, spec)
+    tokenizer._nyu_model_identity = dict(identity)
     return model, tokenizer
 
 
@@ -387,7 +406,8 @@ class GatedModelHandle:
         """Restore original linear modules and requires_grad flags, and return the model.
 
         Repeated calls are harmless. After restoration, this handle can no
-        longer provide gated modules or create gate checkpoints.
+        longer provide gated modules or create gate checkpoints. It releases
+        replaced factors even when a trainer retains the inactive handle.
         """
         if self._active:
             self.gated_modules()
@@ -396,6 +416,9 @@ class GatedModelHandle:
             for parameter, flag in self._trainability:
                 parameter.requires_grad_(flag)
             self._active = False
+            # Inactive handles can remain referenced by a Trainer during reload.
+            # Their replaced modules must not retain a second full GPU basis.
+            self._replacements.clear()
         return self.model
 
     def checkpoint(self) -> dict:

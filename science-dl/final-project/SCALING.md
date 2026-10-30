@@ -145,3 +145,60 @@ No alternative precision/kernel is qualified by this implementation. A precision
 bridge, any necessary execution fixes, LR pilots, first full fits and broad queues
 require their respective independent reviews. Missing required evidence blocks
 readiness; failures and prior attempts remain archived.
+
+## Fit/recovery and shape qualification
+
+`prepare_scaling_qualification.py` prepares inputs for the existing worker. Its
+`prepare` command loads only the verified tokenizer, audits all eight fitting
+roles without truncation, verifies preparation's fixed selection groups, and
+seals source plus the exact shuffled three-update exposure for CounterFact and
+FEVER. It adds no trainer or execution queue.
+
+```sh
+CUDA_VISIBLE_DEVICES='' uv run --no-sync python prepare_scaling_qualification.py prepare \
+  --model-spec "$MODEL_MANIFEST" --fixtures "$TASK_FIXTURE_DECLARATION" \
+  --devices "$PROPOSED_DEVICES" --runtime "$QUALIFIED_RUNTIME" \
+  --lease-root "$SHARED_DEVICE_LEASES" --output "$UNIQUE_QUALIFICATION_ROOT"
+```
+
+The proposed device file contains one HOST+UUID for each of RTX 3090 and RTX
+4090. These are proposed placements, not allocations. Preparation produces
+`settings.json` and an immutable source snapshot. `freeze` is a separate CPU step
+that requires the actual independently accepted
+`scientific-numerical-acceptance-v2.json`; it never creates or edits that artifact:
+
+```sh
+CUDA_VISIBLE_DEVICES='' uv run --no-sync python prepare_scaling_qualification.py freeze \
+  --settings "$UNIQUE_QUALIFICATION_ROOT/settings.json" \
+  --acceptance "$ACCEPTED_NUMERICAL_ARTIFACT"
+```
+
+It creates four existing-worker plans/queues: GPU class × microbatch 1/2. Each
+contains two fitting tasks × three methods, with effective batch 128 and three
+updates plus one resumed next-update check. The total ceiling is 72 fitting and
+24 recovery optimizer updates per size; shape probes perform backward passes
+without optimizer steps. Full fitting data remains unchanged. Diagnostic CE is
+limited to the first 32 fitting rows, while fitting exposure uses the complete
+frozen role and fixed shuffle.
+
+Each job archives its first actual training microbatch and three shape batches:
+representative fitting row, the longest fitting row across all eight tasks, and
+that same row right-padded to 2048 with valid tokens/labels preserved. Shape
+records include masks, target counts, padding, loss, peak allocated/reserved
+memory and forward/backward throughput. Padded versus unpadded valid-token CE
+must differ by at most `1e-4`; OOMs and partial measurements are retained for
+review. Candidate microbatches use separate jobs rather than a peak-doubling
+heuristic.
+
+Registered tensors must be on the execution device; unused gate originals stay
+on CPU. Inactive handles release their former factors before a new factor copy
+is installed. Selected reload and resumed replay check placement again. Replay
+captures optimizer/scheduler, selection/patience, cumulative input/target/example
+counts, RNG and model-specific tokenization after a complete checkpoint, then
+interrupts without adding an unscheduled final validation. A/B LoRA learning,
+nonempty finite training history and real adapter changes are required.
+
+The verified tokenizer name/revision propagate through shared collators,
+evaluation records and manifest-bound task/checkpoint metadata. Explicit
+conflicting collator identity is rejected; legacy unbound 0.6B callers keep
+their historical metadata.

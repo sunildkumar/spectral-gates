@@ -448,6 +448,22 @@ class AnswerOnlyCollatorChecks(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.collator([{"example_id": "x:0", "question": "", "answer": " a"}])
 
+    def test_verified_larger_tokenizer_identity_preserves_encodings(self):
+        tokenizer = CharacterTokenizer()
+        rows = [{"example_id": "fixture", "question": "q", "answer": " answer"}]
+        before = gate_data.AnswerOnlyCollator(tokenizer)(rows)
+        tokenizer._nyu_model_identity = {"name": "Qwen/Qwen3-1.7B-Base", "revision": "a" * 40}
+        collator = gate_data.AnswerOnlyCollator(tokenizer)
+        after = collator(rows)
+        for key in ("input_ids", "attention_mask", "labels"):
+            torch.testing.assert_close(before[key], after[key], rtol=0, atol=0)
+        self.assertEqual(
+            collator.tokenization_metadata()["model"], tokenizer._nyu_model_identity["name"]
+        )
+        self.assertEqual(collator.tokenization_metadata()["tokenizer_revision"], "a" * 40)
+        with self.assertRaises(ValueError):
+            gate_data.AnswerOnlyCollator(tokenizer, revision=gate_data.MODEL_REVISION)
+
 
 if __name__ == "__main__":
     unittest.main()

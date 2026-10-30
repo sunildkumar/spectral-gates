@@ -88,7 +88,11 @@ class ReferencedFactors:
 
     def load(self, model, snapshot):
         handle = qg.load_gates(model, self.expand(snapshot))
-        if self.execution_device is not None:
-            for module in handle.gated_modules().values():
-                module.to(self.execution_device)
+        try:
+            if self.execution_device is not None:
+                for module in handle.gated_modules().values():
+                    module.to(self.execution_device)
+        except BaseException:
+            handle.restore()
+            raise
         return handle

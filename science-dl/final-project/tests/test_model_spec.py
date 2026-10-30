@@ -267,11 +267,14 @@ def test_loader_binds_actual_cache_files_and_resolved_architecture(tmp_path, mon
         return str(snapshot / filename)
 
     monkeypatch.setattr(hub, "cached_file", cached)
-    monkeypatch.setattr(AutoTokenizer, "from_pretrained", lambda *a, **kw: object())
+    from types import SimpleNamespace
+
+    monkeypatch.setattr(AutoTokenizer, "from_pretrained", lambda *a, **kw: SimpleNamespace())
     monkeypatch.setattr(
         AutoModelForCausalLM, "from_pretrained", lambda *a, **kw: copy.deepcopy(base)
     )
-    loaded, _ = qg.load_pretrained(spec=spec)
+    loaded, tokenizer = qg.load_pretrained(spec=spec)
+    assert tokenizer._nyu_model_identity == spec["tokenizer"]
     assert discover_targets(loaded) == spec["targets"]
     assert all(c[1]["cache_dir"] == str(snapshot.parents[2]) for c in cache_calls)
     monkeypatch.setattr(hub, "cached_file", lambda *a, **kw: str(tmp_path / "other" / a[1]))
