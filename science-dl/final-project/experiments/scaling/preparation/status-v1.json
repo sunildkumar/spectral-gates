@@ -131,13 +131,12 @@
     "sha256": "ad0bd945368b8f7afa1fe87ff853d20131686f0722e185aeaeac4c83ab32b9d1"
   },
   "remaining_checks": [
-    "actual model all-open/near-open outputs, losses and predictions",
-    "LoRA zero-update identity and all-method finite learning/frozen state",
-    "selected checkpoint reload and optimizer/exposure resume",
-    "all-eight-task adapter/scorer smokes and tokenization identity",
-    "3090 and 4090 memory/throughput qualification with effective batch 128",
-    "precision bridge if execution precision changes",
-    "independent audit acceptance"
+    "Lead/root review and consumption of the CPU-only 4B fixture/length/exposure equivalence receipt; final support/stress/source/runtime/device policies remain unfrozen",
+    "Remaining actual fit qualification: finite adapter learning, frozen state, selected reload and complete optimizer/exposure/RNG/selection resume on the chosen GPU/microbatch settings",
+    "Actual backward/long-shape memory and training throughput qualification for 4B; no allocation granted here",
+    "First 1.7B full-fit audit before 4B campaign execution; exact future plans and root allocations remain separate",
+    "Any precision bridge if a future model execution precision changes; current FP32 execution is unchanged",
+    "Independent audit of actual fitting/campaign coverage; bounded zero-update numerical acceptance is already complete for both fresh bases"
   ],
   "cost_limitations": "Passing SVD seconds exclude download/hashing overhead and initial failed calls; separate diagnostic timings retained.",
   "preparation_gpu_seconds": 0,
@@ -281,5 +280,14 @@
       "campaign_permission": false
     }
   },
-  "original_basis_qualification_status": "All seven 1.7B zero-update forms collected; source-repeat/LoRA exact and state checks pass, but original task CE bound fails for dense and factorized; no scientific acceptance"
+  "original_basis_qualification_status": "All seven 1.7B zero-update forms collected; source-repeat/LoRA exact and state checks pass, but original task CE bound fails for dense and factorized; no scientific acceptance",
+  "original_preparation_remaining_checklist": [
+    "actual model all-open/near-open outputs, losses and predictions",
+    "LoRA zero-update identity and all-method finite learning/frozen state",
+    "selected checkpoint reload and optimizer/exposure resume",
+    "all-eight-task adapter/scorer smokes and tokenization identity",
+    "3090 and 4090 memory/throughput qualification with effective batch 128",
+    "precision bridge if execution precision changes",
+    "independent audit acceptance"
+  ]
 }
