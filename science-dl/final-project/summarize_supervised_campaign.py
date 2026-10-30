@@ -407,7 +407,103 @@ def required_checks(raw, job):
     )
 
 
-def collect(plan_path, baseline_index, *, repetitions=2000, additional_plans=()):
+def replace_failed_attempts(contexts, review_paths):
+    """Replace explicit failed jobs while retaining their evidence and measured cost."""
+    contexts = list(contexts)
+    superseded, replacements, seen = [], [], set()
+    for review_path in review_paths:
+        review = read(review_path)
+        if "runtime_restoration" in review:
+            checked(review["runtime_restoration"])
+        for binding in review["jobs"]:
+            pair = (binding["task"], binding["method"])
+            if pair in seen:
+                raise ValueError("Duplicate retry replacement")
+            seen.add(pair)
+            matches = [
+                i
+                for i, (_, _, _, job) in enumerate(contexts)
+                if (job["task"], job["formulation"]) == pair
+            ]
+            if len(matches) != 1:
+                raise ValueError("Retry must replace exactly one declared task/method")
+            index = matches[0]
+            old_path, old_plan, old_queue, old_job = contexts[index]
+            old_status = old_queue["jobs"][old_job["id"]]
+            failed_path = Path(old_status["output"]) / "report.json"
+            failed = read(checked(binding["original_failed_report"]))
+            if (
+                old_status["status"] != "failed"
+                or reference(failed_path) != binding["original_failed_report"]
+                or failed["plan"] != old_plan["identity_sha256"]
+                or failed["job"] != old_job
+                or not failed.get("error")
+            ):
+                raise ValueError("Retry does not identify the original failed attempt")
+            new_path = checked(binding["plan"])
+            _, new_plan, new_queue = campaign_plans([new_path])[0]
+            if (
+                new_plan["identity_sha256"] != binding["identity"]
+                or new_queue["plan"] != new_plan["identity_sha256"]
+                or len(new_plan["jobs"]) != 1
+            ):
+                raise ValueError("Retry plan/queue identity mismatch")
+            new_job = new_plan["jobs"][0]
+            if (
+                binding.get("job", old_job["id"]) != old_job["id"]
+                or {k: v for k, v in new_job.items() if k != "output"}
+                != {k: v for k, v in old_job.items() if k != "output"}
+                or new_job["output"] == old_job["output"]
+            ):
+                raise ValueError("Retry changed scientific job settings or reused its output")
+            for key in (
+                "contract",
+                "model",
+                "model_spec",
+                "source_head",
+                "source_snapshot",
+                "factors_root",
+                "factor_configuration",
+                "numerics",
+                "execution",
+            ):
+                if new_plan.get(key) != old_plan.get(key):
+                    raise ValueError(f"Retry changed scientific plan binding: {key}")
+            old_runtime = read(checked(old_plan["runtime_manifest"]))
+            new_runtime = read(checked(new_plan["runtime_manifest"]))
+            if any(
+                old_runtime[key] != new_runtime[key]
+                for key in ("python", "packages", "peft_sources")
+            ):
+                raise ValueError("Retry changed qualified runtime versions or PEFT source")
+            superseded.append(
+                {
+                    "id": old_job["id"],
+                    "status": "failed",
+                    "execution_plan": reference(old_path),
+                    "execution_plan_identity_sha256": old_plan["identity_sha256"],
+                    "report": reference(failed_path),
+                    "error": failed["error"],
+                    "elapsed_seconds": failed.get("elapsed_seconds", 0),
+                    "replacement_plan": reference(new_path),
+                    "replacement_plan_identity_sha256": new_plan["identity_sha256"],
+                    "review": reference(review_path),
+                }
+            )
+            replacement = (new_path, new_plan, new_queue)
+            replacements.append(replacement)
+            contexts[index] = (*replacement, new_job)
+    return contexts, superseded, replacements
+
+
+def collect(
+    plan_path,
+    baseline_index,
+    *,
+    repetitions=2000,
+    additional_plans=(),
+    retry_reviews=(),
+):
     """Audit only completed runs; retain failures and leave incomplete macros unset."""
     plans = campaign_plans((plan_path, *additional_plans))
     plan = plans[0][1]
@@ -424,6 +520,8 @@ def collect(plan_path, baseline_index, *, repetitions=2000, additional_plans=())
         raise ValueError("Campaign must declare each primary task once per family")
     if any(queue["plan"] != source["identity_sha256"] for _, source, queue in plans):
         raise ValueError("Queue does not belong to the declared plan")
+    contexts, superseded, replacement_plans = replace_failed_attempts(contexts, retry_reviews)
+    plans.extend(replacement_plans)
     counts, target_paths = expected_geometry(plan)
     baseline_ref = read(baseline_index)["artifacts"]["baseline-plan.json"]
     baseline = read(checked(baseline_ref))
@@ -589,7 +687,10 @@ def collect(plan_path, baseline_index, *, repetitions=2000, additional_plans=())
             }
         )
     fit_seconds = math.fsum(row["driver_elapsed_seconds"] for row in comparisons)
-    failed_seconds = math.fsum(row.get("elapsed_seconds", 0) for row in failures)
+    superseded_seconds = math.fsum(row["elapsed_seconds"] for row in superseded)
+    failed_seconds = (
+        math.fsum(row.get("elapsed_seconds", 0) for row in failures) + superseded_seconds
+    )
     smoke_seconds = math.fsum(row["elapsed_seconds"] for row in qualification)
     return {
         "status": "complete"
@@ -607,12 +708,15 @@ def collect(plan_path, baseline_index, *, repetitions=2000, additional_plans=())
         "completed": comparisons,
         "pending": pending,
         "failures": failures,
+        "superseded_failed_attempts": superseded,
+        "retry_reviews": [reference(path) for path in retry_reviews],
         "macro": macro(comparisons, families=families),
         "registry": registry,
         "paired_groups": groups,
         "cost": {
             "completed_fit_driver_seconds": fit_seconds,
             "failed_fit_driver_seconds": failed_seconds,
+            "superseded_failed_fit_driver_seconds": superseded_seconds,
             "qualification_driver_seconds": smoke_seconds,
             "cumulative_measured_gpu_driver_seconds": fit_seconds + failed_seconds + smoke_seconds,
             "qualification_reports": qualification,
@@ -770,6 +874,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--plan", type=Path, required=True)
     parser.add_argument("--additional-plan", type=Path, action="append", default=[])
+    parser.add_argument("--retry-review", type=Path, action="append", default=[])
     parser.add_argument("--task-artifact-index", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--bootstrap-repetitions", type=int, default=2000)
@@ -786,6 +891,7 @@ def main():
         args.task_artifact_index,
         repetitions=args.bootstrap_repetitions,
         additional_plans=args.additional_plan,
+        retry_reviews=args.retry_review,
     )
     if args.publish_wandb_summaries:
         summary["wandb_updates"] = publish_wandb_summaries(summary)

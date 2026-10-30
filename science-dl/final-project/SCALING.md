@@ -157,6 +157,15 @@ exports contain only completed, verified checkpoint entries; pending fits leave
 equal-task macros unset. They do not constitute an executable transfer plan,
 which still requires all 24 selected checkpoints.
 
+Use repeated `--retry-review` arguments for explicit infrastructure-retry review
+receipts. Each replacement must identify a preserved failed report and a unique
+fresh-output plan with the same scientific job settings. Runtime paths may differ
+only when Python/package versions and PEFT source hashes match. The collector
+counts the replacement once, retains the failed attempt and its measured driver
+cost separately, and records the replacement's actual execution identity. It does
+not edit historical queues, manufacture missing checks, or count retries as new
+task/seed results.
+
 ## Regression and qualification evidence
 
 CPU tests cover multiple architectures, both gate families and PEFT, full

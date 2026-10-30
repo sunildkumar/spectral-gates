@@ -46,6 +46,7 @@ def lora_campaign_fixture(tmp_path):
             "id": task + "-lora",
             "task": task,
             "formulation": "lora",
+            "output": str(tmp_path / "runs" / (task + "-lora")),
             "device": device,
             "run_config": {
                 "max_steps": 1,
@@ -72,6 +73,15 @@ def lora_campaign_fixture(tmp_path):
         "artifact_root": str(tmp_path),
         "jobs": jobs,
         "adapter_runtime": {"peft": "0.21.0"},
+        "runtime": str(tmp_path / "old-runtime"),
+        "runtime_manifest": write(
+            tmp_path / "runtime.json",
+            {
+                "python": "fixture-python",
+                "packages": {"torch": "fixture-version"},
+                "peft_sources": {"fixture.py": "fixture-source"},
+            },
+        ),
     }
     plan["identity_sha256"] = report.digest(plan)
     plan_path = tmp_path / "plan.json"
@@ -223,6 +233,130 @@ def test_collect_split_plans_preserves_original_execution_identities(tmp_path):
     second.write_text(json.dumps(changed))
     with pytest.raises(ValueError, match="Split plans must share model"):
         report.collect(first, index, additional_plans=[second])
+
+
+def retry_fixture(plan_path):
+    """Bind a fresh synthetic retry to one preserved failed original attempt."""
+    old = report.read(plan_path)
+    job = old["jobs"][0]
+    output = report.Path(job["output"])
+    original_raw = report.read(output / "report.json")
+    entry = report.read(output / "registry.json")
+    failed = copy.deepcopy(original_raw)
+    failed.update(status="incomplete", error="PackageNotFoundError: fixture", elapsed_seconds=2.5)
+    (output / "report.json").write_text(json.dumps(failed))
+    queue_path = plan_path.parent / "queue.json"
+    queue = report.read(queue_path)
+    queue["jobs"][job["id"]]["status"] = "failed"
+    queue_path.write_text(json.dumps(queue))
+    retry_root = plan_path.parent / "retry"
+    retry_root.mkdir()
+    new = copy.deepcopy(old)
+    new["artifact_root"] = str(retry_root)
+    new["runtime"] = str(retry_root / "durable-runtime")
+    runtime_path = retry_root / "runtime.json"
+    runtime_path.write_text(json.dumps(report.read(report.checked(old["runtime_manifest"]))))
+    new["runtime_manifest"] = report.reference(runtime_path)
+    new["jobs"] = [copy.deepcopy(job)]
+    new["jobs"][0]["output"] = str(retry_root / "run")
+    new.pop("identity_sha256")
+    new["identity_sha256"] = report.digest(new)
+    retry_plan = retry_root / "plan.json"
+    retry_plan.write_text(json.dumps(new))
+    retry_output = retry_root / "run"
+    retry_output.mkdir()
+    original_raw.update(plan=new["identity_sha256"], job=new["jobs"][0])
+    (retry_output / "report.json").write_text(json.dumps(original_raw))
+    entry.update(plan=new["identity_sha256"], report=report.reference(retry_output / "report.json"))
+    (retry_output / "registry.json").write_text(json.dumps(entry))
+    (retry_root / "queue.json").write_text(
+        json.dumps(
+            {
+                "plan": new["identity_sha256"],
+                "jobs": {job["id"]: {"status": "completed", "output": str(retry_output)}},
+            }
+        )
+    )
+    review_path = retry_root / "review.json"
+    review_path.write_text(
+        json.dumps(
+            {
+                "jobs": [
+                    {
+                        "task": job["task"],
+                        "method": job["formulation"],
+                        "plan": report.reference(retry_plan),
+                        "identity": new["identity_sha256"],
+                        "original_failed_report": report.reference(output / "report.json"),
+                    }
+                ]
+            }
+        )
+    )
+    return review_path, retry_plan
+
+
+def test_retry_replaces_one_fit_and_retains_failed_cost_and_identity(tmp_path):
+    plan, index = lora_campaign_fixture(tmp_path)
+    review, retry_plan = retry_fixture(plan)
+    summary = report.collect(plan, index, retry_reviews=[review], repetitions=10)
+    assert summary["status"] == "complete" and len(summary["completed"]) == 8
+    assert len(summary["registry"]) == 8 and not summary["failures"]
+    assert len(summary["superseded_failed_attempts"]) == 1
+    assert summary["cost"]["failed_fit_driver_seconds"] == 2.5
+    assert summary["cost"]["cumulative_measured_gpu_driver_seconds"] == 10.5
+    identity = report.read(retry_plan)["identity_sha256"]
+    assert summary["completed"][0]["execution_plan_identity_sha256"] == identity
+    assert summary["registry"][0]["plan"] == identity
+    assert summary["superseded_failed_attempts"][0]["error"] == "PackageNotFoundError: fixture"
+    queue_path = retry_plan.parent / "queue.json"
+    queue = report.read(queue_path)
+    queue["jobs"][report.TASKS[0] + "-lora"]["status"] = "running"
+    queue_path.write_text(json.dumps(queue))
+    partial = report.collect(plan, index, retry_reviews=[review], repetitions=10)
+    assert len(partial["completed"]) == 7 and len(partial["pending"]) == 1
+    assert not partial["failures"] and partial["macro"]["lora"]["score"] is None
+
+
+@pytest.mark.parametrize(
+    "defect", ["seed", "source", "runtime", "output", "duplicate", "not_failed"]
+)
+def test_retry_rejects_changed_protocol_or_unmatched_attempt(tmp_path, defect):
+    plan, index = lora_campaign_fixture(tmp_path)
+    review_path, retry_path = retry_fixture(plan)
+    new = report.read(retry_path)
+    review = report.read(review_path)
+    if defect == "duplicate":
+        review["jobs"].append(copy.deepcopy(review["jobs"][0]))
+    elif defect == "not_failed":
+        queue_path = plan.parent / "queue.json"
+        queue = report.read(queue_path)
+        queue["jobs"][new["jobs"][0]["id"]]["status"] = "completed"
+        queue_path.write_text(json.dumps(queue))
+    else:
+        if defect == "seed":
+            new["jobs"][0]["run_config"]["training_seed"] = 99
+        elif defect == "source":
+            new["source_head"] = "different-source"
+        elif defect == "output":
+            new["jobs"][0]["output"] = report.read(plan)["jobs"][0]["output"]
+        else:
+            runtime_path = report.Path(new["runtime_manifest"]["path"])
+            runtime = report.read(runtime_path)
+            runtime["packages"]["torch"] = "different-version"
+            runtime_path.write_text(json.dumps(runtime))
+            new["runtime_manifest"] = report.reference(runtime_path)
+        new.pop("identity_sha256")
+        new["identity_sha256"] = report.digest(new)
+        retry_path.write_text(json.dumps(new))
+        queue_path = retry_path.parent / "queue.json"
+        queue = report.read(queue_path)
+        queue["plan"] = new["identity_sha256"]
+        queue_path.write_text(json.dumps(queue))
+        review["jobs"][0].update(plan=report.reference(retry_path), identity=new["identity_sha256"])
+    review_path.write_text(json.dumps(review))
+    with pytest.raises(ValueError):
+        report.collect(plan, index, retry_reviews=[review_path], repetitions=10)
 
 
 def test_explicit_replay_omission_requires_all_other_checks():
