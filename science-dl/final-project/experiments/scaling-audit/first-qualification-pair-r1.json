@@ -198,5 +198,20 @@
   ],
   "efficiency_interpretation": "Both jobs progress and complete. Update-only throughput is separate from total wall time. Repeated full84-matrix CPU factor reconstruction on reload is a source-based overhead candidate; no stack profile or pure phase timing attribution was made. The one-thread reload path performs about4.329e12 dense reconstruction FLOPs per pass plus factor-file hashes/loading. Do not bypass provenance or modify live queues.",
   "remaining_qualification": "Cutoff,LoRA,FEVER and micro2 remain pending independent actual review; no family/queue-wide acceptance inferred.",
-  "no_pilots_or_fullfits_authorized": true
+  "no_pilots_or_fullfits_authorized": true,
+  "additional_source_efficiency_review": {
+    "startup_weight_file_hash_passes_per_child": 4,
+    "weight_hash_call_paths": [
+      "child main.load_plan -> plan_model_spec -> load_spec -> validate_files",
+      "execute -> plan_model_spec -> load_spec -> validate_files",
+      "qwen_gates.load_pretrained -> _pretrained_identity_options -> validate_files",
+      "_pretrained_identity_options second loop -> checked_file for every already-validated model file"
+    ],
+    "parent_worker_plan_validation": "One additional load_spec weight/factor scan per worker invocation, before serial queue processing",
+    "initial_factor_reconstruction_passes": 2,
+    "initial_factor_call_path": "full_fitting.install_configured first calls load_gates on each of84single-target checkpoints, extracts artifacts and restores; then apply_gates revalidates the same84artifacts before combined installation",
+    "reload_factor_work": "ReferencedFactors construction hashes all84files; each expand hashes and reloads files; load_gates repeats source/factor-tensor digests and fullCPUreconstruction for selected reload, initial reload and checkpoint resume",
+    "measurement_limit": "These are static call paths, not profiling counts or attributed timings. Fixed validation/recovery overhead is deliberately exercised in qualification and can amortize over longer fits. This does not block healthy queues or CPU pilot preparation.",
+    "recommendation": "No live source/runtime changes or interruptions. Consider consolidating only demonstrably redundant validation in a separate reviewed change after current correctness evidence; preserve tamper/provenance and portable reload guarantees."
+  }
 }

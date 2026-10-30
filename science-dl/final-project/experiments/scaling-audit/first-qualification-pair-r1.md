@@ -45,6 +45,16 @@ artifact intervals make this a plausible major overhead source. No stack profile
 or isolated phase timing establishes how much of the remainder belongs to
 hashing, matrix validation, other diagnostics or cleanup.
 
+There is concrete repetition in the startup call graph: the child hashes all
+model files through two `load_spec` calls and twice inside pretrained identity
+resolution. Initial spectral installation also validates each single-target
+checkpoint, restores it, then validates all84 extracted artifacts again during
+combined installation. These are static source observations, not attributed
+runtime measurements. Consolidating redundant work is a possible later
+optimization, with provenance/tamper guarantees retained; it is not a prerequisite
+for healthy queues or CPU pilot-input preparation. Longer runs can amortize fixed
+qualification costs, without this report predicting full-fit wall time.
+
 Logged GateTrainer cumulative rates also include its pretraining diagnostics and
 subsequent validation/checkpoint work; they are not pure update throughput.
 The table uses the separate completed RecoveryProbe timings. Three-update
