@@ -1,0 +1,167 @@
+{
+  "scope": "Two newly completed micro2 cases only; earlier first RTX4090 independent review preserved separately",
+  "records": [
+    {
+      "verdict": "PASS this completed CounterFact-independent micro2 case and scoped comparison; no global microbatch choice",
+      "hardware": "rtx3090-micro2",
+      "formulation": "independent",
+      "report": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/1.7B-bounded325-stress512-r1/rtx3090-micro2/qualify/counterfact-independent-qualify-lr0.3/report.json",
+        "sha256": "64c47873bcef122ef355950c23d3ef2d99cbfcd1d1ac9d493b56af829b0e68bd"
+      },
+      "plan_identity_sha256": "783097d866424723737943fed9864a0add93f4e869bdf0630df6a850f4da3512",
+      "all21_checks": {
+        "initial_device_coherence": true,
+        "actual_adapter_update": true,
+        "three_declared_updates": true,
+        "target_coverage": true,
+        "input_coverage": true,
+        "data_order": true,
+        "committed_exposure": true,
+        "optimizer_only_gates": true,
+        "frozen_training": true,
+        "finite_gates": true,
+        "restored_originals_on_cpu": true,
+        "selected_reload_device_coherence": true,
+        "selected_reload": true,
+        "finite_learning": true,
+        "finite_training_losses": true,
+        "frozen_selected": true,
+        "resume": true,
+        "resume_extended_state": true,
+        "frozen_resume": true,
+        "resumed_device_coherence": true,
+        "source_restored": true
+      },
+      "raw_extended_replay_every_field_exact": true,
+      "reference_sha256": "b0c3dc2836813d2632559bc50b38f0e18e0426b17bce4498d1b8fd9be36838ad",
+      "replay_sha256": "878b25329839c0cc9b8a74f3e4370ddf95880e8a553ae4f33dc1d933ffe69756",
+      "raw_gate_components_changed_finitely": 172032,
+      "raw84_optimizer_states_finite_and_exact": true,
+      "raw297_512_prefix_mask_target_invariance_verified": true,
+      "same_source_basis_fitting_order_exposure_selection_protocol_and_initial_state_as_micro1": true,
+      "effective_batch": 128,
+      "micro2_accumulation": 64,
+      "training_examples": 384,
+      "input_tokens": 6545,
+      "answer_tokens": 390,
+      "fresh_updates": 3,
+      "replay_updates": 1,
+      "comparison": {
+        "micro1_report": {
+          "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/1.7B-bounded325-stress512-r1/rtx3090-micro1/qualify/counterfact-independent-qualify-lr0.3/report.json",
+          "sha256": "8456f5deefe9b3dc385cb07d08c8ce12a5ccc72cdc767103cef884184cd05dbb"
+        },
+        "micro1_update_only_examples_per_second": 8.570784903627883,
+        "micro2_update_only_examples_per_second": 15.419755953770496,
+        "observed_update_throughput_ratio": 1.7991066310908757,
+        "micro1_max_phase_allocated_bytes": 11703006720,
+        "micro2_max_phase_allocated_bytes": 15683921920,
+        "micro1_wall_seconds": 970.0287590920925,
+        "micro2_wall_seconds": 946.9582736329176,
+        "micro1_selection": {
+          "step": 3,
+          "primary_score": 0.3333333333333333,
+          "selection_ce": 7.075185154875119
+        },
+        "micro2_selection": {
+          "step": 3,
+          "primary_score": 0.3333333333333333,
+          "selection_ce": 7.07518403728803
+        },
+        "selection_CE_abs_difference": 1.1175870895385742e-06,
+        "max_final_gate_logit_abs_difference": 0.015401363372802734,
+        "limits": "Three fresh updates; differing execution times/possible host and GPU contention are not controlled repetitions. Microbatch arithmetic is not required exact across plans; within-plan replay is exact. No general hardware benchmark or all-method microbatch recommendation."
+      },
+      "pending": "Other micro2 cases and final all24 checks/resource recommendation. No pilot/fullfit release.",
+      "GPU_launched_by_auditor": false
+    },
+    {
+      "verdict": "PASS this completed CounterFact-cutoff micro2 case and scoped comparison; no global microbatch choice",
+      "hardware": "rtx4090-micro2",
+      "formulation": "cutoff",
+      "report": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/1.7B-bounded325-stress512-r1/rtx4090-micro2/qualify/counterfact-cutoff-qualify-lr0.3/report.json",
+        "sha256": "03154ec4b93af00a39c8c3f3866c72b5ba54f53124a852f0130595b3feb4c120"
+      },
+      "plan_identity_sha256": "2fbd2c8b782c11b5c827d314e29671ecb11ab105a885205e492848984f705c6e",
+      "all21_checks": {
+        "initial_device_coherence": true,
+        "actual_adapter_update": true,
+        "three_declared_updates": true,
+        "target_coverage": true,
+        "input_coverage": true,
+        "data_order": true,
+        "committed_exposure": true,
+        "optimizer_only_gates": true,
+        "frozen_training": true,
+        "finite_gates": true,
+        "restored_originals_on_cpu": true,
+        "selected_reload_device_coherence": true,
+        "selected_reload": true,
+        "finite_learning": true,
+        "finite_training_losses": true,
+        "frozen_selected": true,
+        "resume": true,
+        "resume_extended_state": true,
+        "frozen_resume": true,
+        "resumed_device_coherence": true,
+        "source_restored": true
+      },
+      "raw_extended_replay_every_field_exact": true,
+      "reference_sha256": "c743fe181c87a65275a4c92514feedd00dcea65389d12637ff242248bb059d4c",
+      "replay_sha256": "630591a53c93f74b69321df17b87b75342462200f173717cc46321f27d46a5d3",
+      "raw_gate_components_changed_finitely": 84,
+      "raw84_optimizer_states_finite_and_exact": true,
+      "raw297_512_prefix_mask_target_invariance_verified": true,
+      "same_source_basis_fitting_order_exposure_selection_protocol_and_initial_state_as_micro1": true,
+      "effective_batch": 128,
+      "micro2_accumulation": 64,
+      "training_examples": 384,
+      "input_tokens": 6545,
+      "answer_tokens": 390,
+      "fresh_updates": 3,
+      "replay_updates": 1,
+      "comparison": {
+        "micro1_report": {
+          "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/1.7B-bounded325-stress512-r1/rtx4090-micro1/qualify/counterfact-cutoff-qualify-lr0.3/report.json",
+          "sha256": "5b7b5f0e08df11ae7d1246e1d6e035a4da767911d0f88f80f50f8208aebbc7a6"
+        },
+        "micro1_update_only_examples_per_second": 7.9731986261919845,
+        "micro2_update_only_examples_per_second": 15.615037551405834,
+        "observed_update_throughput_ratio": 1.958440806944202,
+        "micro1_max_phase_allocated_bytes": 11702490624,
+        "micro2_max_phase_allocated_bytes": 15683405824,
+        "micro1_wall_seconds": 1055.3136017797515,
+        "micro2_wall_seconds": 950.3860728796571,
+        "micro1_selection": {
+          "step": 3,
+          "primary_score": 0.3333333333333333,
+          "selection_ce": 7.958573927481969
+        },
+        "micro2_selection": {
+          "step": 3,
+          "primary_score": 0.3333333333333333,
+          "selection_ce": 7.95856973528862
+        },
+        "selection_CE_abs_difference": 4.1921933489064145e-06,
+        "max_final_gate_logit_abs_difference": 0.00021147727966308594,
+        "limits": "Three fresh updates; differing execution times/possible host and GPU contention are not controlled repetitions. Microbatch arithmetic is not required exact across plans; within-plan replay is exact. No general hardware benchmark or all-method microbatch recommendation."
+      },
+      "pending": "Other micro2 cases and final all24 checks/resource recommendation. No pilot/fullfit release.",
+      "GPU_launched_by_auditor": false
+    }
+  ],
+  "total_cases_independently_reviewed": 15,
+  "total_fresh_updates": 45,
+  "total_replay_updates": 15,
+  "training_objective_source_review": "GateTrainer.get_batch_samples sums objective.count across all microbatches; compute_loss returns summed answer NLL divided by that full-window denominator; loss_is_scaled_for_ga avoids a second accumulation division. Both plans preserve128example update windows and token weighting.",
+  "other_cases_pending": 9,
+  "global_microbatch_choice": null,
+  "pilot_execution_released": false,
+  "four_B_scientific_controls": "Pending all7 forms and actual result review; observed partial progress grants no acceptance.",
+  "training_objective_source": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/1.7B-bounded325-stress512-r1/sources/c075ee9f2342d4e88f69a0a851ac6cca97adab6c/gate_training.py",
+    "sha256": "4a289b592b65665f7d02502ef1a48716ea9c9242447772e82fe379dfd7f30df7"
+  }
+}

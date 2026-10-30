@@ -6,7 +6,8 @@ before training. Those failures remain preserved in the
 [actual failure review](qualification-OOM-r1.md). Root subsequently authorized
 the separate bounded325/stress512 plans. All twelve micro1 cases now pass
 independent raw review, including 36 fresh and 12 replay updates. The first
-RTX4090 CounterFact-independent micro2 case also passes; eleven micro2 cases
+three micro2 cases also pass (CounterFact-independent on both cards and
+RTX4090 CounterFact-cutoff), bringing coverage to15/24. Nine micro2 cases
 and the comparative resource choice remain pending. This does not
 establish masked-2048 training feasibility.
 
@@ -58,6 +59,7 @@ The auditor owns no training source changes or GPU allocations.
 | FEVER-cutoff micro1 | Two cases pass raw review | Both cards, all84cutoffs learn finitely; exact extended replay and512masked invariance. Reviewed10/24cases, each micro1queue5/6. | FEVERLoRA and micro2 pending; no final comparative choice. See [review](fever-cutoff-qualification-r1.md). |
 | FEVER-LoRA micro1 | Two cases pass raw review; all12 micro1 cases reviewed | All84 A/B pairs learn; initial B zero and first-step A unchanged. All168 optimizer states and extended replay exact;297/512 raw invariance passes. | Micro2 comparisons pending; no pilot/full-fit release. See [review](fever-lora-qualification-r1.md). |
 | First micro2 actual comparison | RTX4090 CounterFact independent passes | All21 checks/raw replay and2x297/512 invariance pass;18.366 vs7.677 update-only examples/s,15.684 vs11.703GB phase allocation. Total13/24 cases reviewed. | Three-step observation; remaining11 micro2 cases needed before global recommendation. See [comparison](micro2-first-case-review-r1.md). |
+| Two more micro2 cases | RTX3090 independent and RTX4090 cutoff pass | Exact raw replay/learning/shape checks;15.420 and15.615 update-only examples/s, about15.68GB phase allocation. Full-window answer-token normalization preserved. Total15/24 cases. | Nine remaining cases and final recommendation pending. See [progress review](micro2-progress-review-r2.md). |
 | CPU pilot protocol r3 | Identity/search/warmup/parameterization consistent | Original grids and warmup0 restored; all288preview configurations independently matched. Declare3069fresh+72replay work and disclose/configure fitting diagnostics. | Finish actual qualification and review final placement/cost/plan; no pilot execution approval. See [r3 review](pilot-protocol-r3-review.md); [r1 findings](pilot-proposal-review-r1.md) preserved. |
 | Pilot freeze-input costs/scope | Corrected declarations pass; root approved pilot-only sampling scope | 3069 main+72 replay=3141 operations. Explicit first32 fitting diagnostics:6912 forward examples; all8 memberships independently matched. Full training and selection roles remain intact. | Bind all72 final jobs before canonical identity and review chosen placement/executable plan after all24 qualification cases. Separate root final-plan review before GPU. See [cost review](pilot-cost-scope-review-r1.md). |
 | Fresh CPU4B factor preparation | Completed; preparation identity passes | All108rank2560 factor/source hashes/layouts verified; maintained CPU model verification and preservation evidence checked. New529d3e42basis; max residual4.01e-7. | Review separate strict GPU proposal; no4BGPU or scientific acceptance. See [basis review](fp64-4B-factor-basis-review-r1.md). |
