@@ -1,0 +1,65 @@
+{
+  "verdict": "r3 model/source/search/warmup/parameterization proposal consistency passes; execution remains gated on completed qualification, final resource choices and explicit cost accounting",
+  "proposal": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-bounded325-preparation-r3/pilot-inputs.json",
+    "sha256": "0851993a7e22fe2261f84d3685f2b9a59fe15b89c0bacbd840395502317d8ab3"
+  },
+  "identity_sha256": "c96a06eecd7994eb13785f3698a98af9bb6412c65659a086e181416a142a5094",
+  "source": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-bounded325-preparation-r3/finalize-pilot-protocol.py",
+    "sha256": "9f58253e91ca737f9d333a4ca2aa994d8bfd50ea4bb023798bde72d1ee3a3ce5"
+  },
+  "all_declared_evidence_hashes_verified": true,
+  "all_four_preview_run_config_digests_independently_recomputed": [
+    {
+      "label": "rtx3090-micro1",
+      "input": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-bounded325-preparation-r3/execution-inputs/rtx3090-micro1.json",
+        "sha256": "9c25b8715e0a8cc5aa8548efa83afcd184542a64150d11bafabc56f466d9eacc"
+      },
+      "preview_run_config_digest": "803822d1878182a9fcc329d18ee6948c74a6d25913c743afe778726acd4c2249",
+      "all72_configs_independently_recomputed_and_matched": true
+    },
+    {
+      "label": "rtx3090-micro2",
+      "input": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-bounded325-preparation-r3/execution-inputs/rtx3090-micro2.json",
+        "sha256": "dde726447cdd1ab12bf65dd12fd36c567e0273c66e3d2efb465fda8797b97770"
+      },
+      "preview_run_config_digest": "32b5e107b9a96f2ef36e7d23a90684f24d86be35bea703d65a13578e76ce41bb",
+      "all72_configs_independently_recomputed_and_matched": true
+    },
+    {
+      "label": "rtx4090-micro1",
+      "input": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-bounded325-preparation-r3/execution-inputs/rtx4090-micro1.json",
+        "sha256": "b0f0fc3d7ad1ff9d99864a58d32b5d104c04f9d1ca40384b3231f352f2c6c0ef"
+      },
+      "preview_run_config_digest": "803822d1878182a9fcc329d18ee6948c74a6d25913c743afe778726acd4c2249",
+      "all72_configs_independently_recomputed_and_matched": true
+    },
+    {
+      "label": "rtx4090-micro2",
+      "input": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-bounded325-preparation-r3/execution-inputs/rtx4090-micro2.json",
+        "sha256": "81a9e4d877dcd2cf97249cabe5bd88fd36f12e595dda4df270f46e91a9fa77e8"
+      },
+      "preview_run_config_digest": "32b5e107b9a96f2ef36e7d23a90684f24d86be35bea703d65a13578e76ce41bb",
+      "all72_configs_independently_recomputed_and_matched": true
+    }
+  ],
+  "same_original_fixed_rate_grids_and_warmup0": true,
+  "cutoff_logit_chain_rule_and_sensitivity_arithmetic_verified": true,
+  "no_assessment_scoring_or_outcome_retuning": true,
+  "prior_r1_warmup_and_units_findings_resolved": true,
+  "resource_items_still_to_declare_in_final_plan": {
+    "fresh_training_update_ceiling": 3069,
+    "existing_worker_recovery_update_ceiling": 72,
+    "total_optimizer_updates_if_existing_worker_unchanged": 3141,
+    "default_full_fitting_diagnostic_forward_examples": 2384100,
+    "option": "Disclose full diagnostics or freeze supported diagnostic prefix; preserve full selection/training."
+  },
+  "final_plans_or_queues_present": false,
+  "pilot_execution_approved": false,
+  "no_model_load_retokenization_or_GPU_work": true
+}
