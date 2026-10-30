@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "All required strict 1.7B checks passed; independent scientific acceptance pending",
+  "status": "All required strict1.7B checks passed; independently accepted boundednumericalfixtures",
   "launcher": "root orchestrator",
   "uv_pid": 3621448,
   "python_pid": 3621451,
@@ -3049,5 +3049,18 @@
     "Near-open changes are intentional initialization effects",
     "No training, long-context, performance, 4B GPU or campaign qualification claimed"
   ],
-  "conditional_4B_CPU_gate": "Do not prepare or launch until029 independently accepts actual strict 1.7B evidence under root delegation; no such acceptance recorded here"
+  "conditional_4B_CPU_gate": "Actual029boundednumericalacceptance received and exactartifactverified; onefreshCPU4Bplanpublished, buildstillpending029exactplanreview",
+  "independent_scientific_acceptance": {
+    "scope": "Bounded1.7Bzero-update numerical/prediction/initialization/statefixtures only; nottraining/4BGPU/campaignqualification",
+    "artifact": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/1.7B-fp64-svd-cast-r1/scientific-numerical-acceptance-v2.json",
+      "sha256": "dac56bc9477bf659d3be78439273b4cf58fb4b36763eb00aacac50d33c380f5c"
+    },
+    "independent_actual_review": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/audit/review-v13/actual-strict-controls-r1.json",
+      "sha256": "e9ed7e50b02ef4396f5c575c8374d4dd97a86f0115d8c5573b518dce623b7dfd"
+    },
+    "accepted_roundoff": true,
+    "raw_controls_accepted_roundoff": false
+  }
 }

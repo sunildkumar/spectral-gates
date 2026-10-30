@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "status": "NOT LAUNCHED \u2014 awaiting029exactCPUplanreview",
+  "conditional_root_scope": "One8threadCPUbuildonly afteractual1.7Bstrictnumericalpass+independentacceptance and029exact4Bsource/command/resourcereview",
+  "prerequisite_1_7B_acceptance": {
+    "scope": "Bounded1.7Bzero-update numerical/prediction/initialization/statefixtures only; nottraining/4BGPU/campaignqualification",
+    "artifact": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/1.7B-fp64-svd-cast-r1/scientific-numerical-acceptance-v2.json",
+      "sha256": "dac56bc9477bf659d3be78439273b4cf58fb4b36763eb00aacac50d33c380f5c"
+    },
+    "independent_actual_review": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/audit/review-v13/actual-strict-controls-r1.json",
+      "sha256": "e9ed7e50b02ef4396f5c575c8374d4dd97a86f0115d8c5573b518dce623b7dfd"
+    },
+    "accepted_roundoff": true,
+    "raw_controls_accepted_roundoff": false
+  },
+  "plan": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/fp64-4B-preparation-review-r1/plan.json",
+    "sha256": "c77968789174cb892d72af914e42f1734aa6d7c91f30fe9caac60183bcc19390"
+  },
+  "script": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/fp64-4B-preparation-review-r1/run-cpu.sh",
+    "sha256": "810eddd91c254bd2fce9ad4d64e722894bfc5a5d5912b5687425a4a9e146e514"
+  },
+  "source_manifest": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/sources/fp64-preparation-r1/source-manifest.json",
+    "sha256": "ba172fbadc1d0abe5e1bf8681ac5e263d8221f22af07b0505850c2ad589c68e1"
+  },
+  "output": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/4B-fp64-svd-cast-r1",
+  "target_count": 108,
+  "rank_per_matrix": 2560,
+  "original_weights_and_factors_immutable": true,
+  "new_code_or_tests": false,
+  "svd_compute_dtype": "float64",
+  "factor_storage_dtype": "float32",
+  "model_execution_dtype": "float32",
+  "GPU_authorized": false,
+  "accepted_roundoff": false
+}

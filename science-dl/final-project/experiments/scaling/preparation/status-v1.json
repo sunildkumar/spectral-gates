@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "DO NOT MERGE \u2014 fresh 1.7B strict controls pass required checks; independent acceptance and remaining qualifications unverified",
+  "status": "DO NOT MERGE \u2014 fresh1.7B boundednumericalcontrols accepted; remainingtraining/4Bqualificationunverified",
   "models": [
     {
       "model": {
@@ -183,9 +183,27 @@
   "higher_accuracy_basis_recovery": {
     "registry": "fp64-preparation-r1.json",
     "status": "84 full-rank FP64-SVD/FP32-stored factors and actual CPU model-source identity passed; original factors/failures preserved",
-    "strict_GPU_controls": "Root-launched strict run completed all7forms; all5requiredcomparisons pass, noCEbypass, exactrepeat/LoRA, immutablefactors/frozenstate. Independent scientific acceptance pending.",
-    "accepted_roundoff": false,
+    "strict_GPU_controls": "All7forms and5requiredcomparisons passed;029independently accepted boundednumericalfixtures. Rawcontrolsaccepted_roundoff=false remainsunchanged.",
+    "accepted_roundoff": true,
     "strict_results_registry": "fp64-strict-results-r1.json",
-    "roundoff_candidate_checks_passed": true
+    "roundoff_candidate_checks_passed": true,
+    "independent_scientific_acceptance": {
+      "scope": "Bounded1.7Bzero-update numerical/prediction/initialization/statefixtures only; nottraining/4BGPU/campaignqualification",
+      "artifact": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/1.7B-fp64-svd-cast-r1/scientific-numerical-acceptance-v2.json",
+        "sha256": "dac56bc9477bf659d3be78439273b4cf58fb4b36763eb00aacac50d33c380f5c"
+      },
+      "independent_actual_review": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/audit/review-v13/actual-strict-controls-r1.json",
+        "sha256": "e9ed7e50b02ef4396f5c575c8374d4dd97a86f0115d8c5573b518dce623b7dfd"
+      },
+      "accepted_roundoff": true,
+      "raw_controls_accepted_roundoff": false
+    }
+  },
+  "fresh_4B_CPU_preparation": {
+    "registry": "fp64-4B-preparation-r1.json",
+    "status": "Plansealed; no buildlaunched; awaiting029exactsource/command/resourceacceptance",
+    "GPU_authorization": false
   }
 }
