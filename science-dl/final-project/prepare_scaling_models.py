@@ -281,9 +281,7 @@ def checkpoint_for_matrix(
             u, s, vh = torch.linalg.svd(original.weight.double(), full_matrices=False)
             state = {"U": u.float(), "s": s.float(), "Vh": vh.float(), "bias": original.bias}
             relative_error = float(
-                torch.linalg.vector_norm(
-                    (state["U"] * state["s"]) @ state["Vh"] - original.weight
-                )
+                torch.linalg.vector_norm((state["U"] * state["s"]) @ state["Vh"] - original.weight)
                 / torch.linalg.vector_norm(original.weight).clamp_min(1e-30)
             )
         if not math.isfinite(relative_error) or relative_error > qg.SVD_RELATIVE_ERROR_TOLERANCE:
@@ -463,7 +461,13 @@ def verify_model_cpu(record, root, cache):
 
 
 def prepare_factors(
-    record, root, *, threads, device, limit=None, transpose_wide=False,
+    record,
+    root,
+    *,
+    threads,
+    device,
+    limit=None,
+    transpose_wide=False,
     svd_compute_dtype="float32",
 ):
     """Stream original full matrices, retaining immutable per-target cost evidence."""
@@ -498,8 +502,7 @@ def prepare_factors(
             if (
                 evidence["sha256"] != digest_file(destination)
                 or evidence["model"] != record["model"]
-                or evidence["provenance"].get("svd_compute_dtype", "float32")
-                != svd_compute_dtype
+                or evidence["provenance"].get("svd_compute_dtype", "float32") != svd_compute_dtype
             ):
                 raise ValueError(f"Immutable factor identity changed: {destination}")
             references[path] = {"path": str(destination.resolve()), "sha256": evidence["sha256"]}
@@ -625,7 +628,9 @@ def main():
     parser.add_argument("--threads", type=int, default=8)
     parser.add_argument("--device", default="cpu")
     parser.add_argument(
-        "--svd-compute-dtype", choices=("float32", "float64"), default="float32",
+        "--svd-compute-dtype",
+        choices=("float32", "float64"),
+        default="float32",
         help="SVD arithmetic only; float64 requires CPU/original orientation and stores FP32 factors",
     )
     parser.add_argument(
