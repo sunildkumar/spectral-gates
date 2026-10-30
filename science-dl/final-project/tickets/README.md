@@ -31,6 +31,41 @@ Keep the initial scope small; add later experiments after reviewing the first re
 | [024: LoRA baseline](024-supervised-lora-baseline.md) | Complete; 8/8 fits verified, PR #95 awaiting owner review | PEFT rank-one LoRA, matched gate comparison, per-evaluation plots, costs and selected-checkpoint registry; no merge performed. |
 | [025: Cross-task transfer](025-cross-task-transfer.md) | Planned; after 024 | Evaluate frozen task-trained models across all destinations, measuring transfer, regressions and intervention similarity. |
 | [026: Within-layer intervention geometry](026-layerwise-intervention-geometry.md) | Executed; PR #99 awaiting review, unmerged | All 168 fixed comparisons and 336 raw/pattern views, exact distances and projection-fidelity diagnostics; [results](../experiments/intervention-geometry/results.md). |
+| [027: Model-configured supervised runner](027-model-configured-supervised-runner.md) | Planned | Reuse one verified runner across 0.6B, 1.7B and 4B, with discovered targets and immutable model identities. |
+| [028: Scaling model preparation](028-scaling-model-preparation.md) | Planned | Prepare full SVDs and qualify numerics, precision, memory and throughput for 1.7B/4B. |
+| [029: Independent scaling training audit](029-independent-scaling-training-audit.md) | Planned | Independently review correctness, convergence, stopping and practical efficiency throughout both campaigns. |
+| [030: Qwen3-1.7B scaling campaign](030-qwen3-1.7b-supervised-scaling.md) | Planned | Run 24 task-specific fits and all three 8×8 transfer matrices with matched controls. |
+| [031: Qwen3-4B scaling campaign](031-qwen3-4b-supervised-scaling.md) | Planned | Instantiate the same reviewed protocol at 4B with size-specific qualification and bounded LR pilots. |
+| [032: Cross-scale comparison](032-cross-scale-adaptation-comparison.md) | Planned | Compare own-task gains, interference, regressions and costs across three sizes. |
+
+## Model scaling: 0.6B → 1.7B → 4B
+
+The owner approved a scaling study with both gate families and rank-1 all-MLP
+LoRA, shared infrastructure and an independent training auditor. The sequence is
+**027 + 028, reviewed by 029 → 030 → 031 → 032**. Preparation for 1.7B/4B can
+overlap runner work once the artifact interface is agreed. One campaign lead owns
+the shared queue, one preparation agent owns model/factor artifacts, and one
+independent auditor reviews actual code and execution evidence. These roles are
+not one agent per GPU.
+
+Qualify 1.7B end to end and audit its first full fits before expanding the method
+queues or starting the 4B campaign. Qualified jobs across sizes can then overlap
+on separately allocated GPUs; final 1.7B reporting need not block 4B. Reuse the
+completed 0.6B scientific results, with a bounded implementation/precision bridge
+where needed. There are **48 new full fits and 384 selected transfer cells**
+across the two new sizes, plus bounded pilots and matched controls.
+
+Reuse 021–025's data, training/selection and behavioral evaluation protocols.
+Do not replay synthetic/MNIST recovery research, single/two-matrix placement
+studies, LASER searches or FineWeb training. Observability/geometry is paused.
+8B, additional seeds, new ranks/tasks and amplification are outside this phase.
+Historical status rows below describe prior plans; verify actual dependency
+heads/PR states before implementation rather than assuming they remain current.
+
+These tickets specify the approved direction; this documentation change launches
+no agents, claims no GPU leases and runs no experiments. Exact plans and sources
+must pass the stated review gates. Never merge dependencies to unblock work,
+push main or enable auto-merge; preserve owner review of every PR.
 
 ## Follow-up analysis: within-layer intervention geometry
 
