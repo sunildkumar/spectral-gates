@@ -1,0 +1,121 @@
+{
+  "status": "CPU resource binding and launcher syntax PASS; remote runtime materialization/preflight and actual A100 qualification pending",
+  "plan": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-checkpoint325-A100-micro1-r1/plan.json",
+    "sha256": "eb6008b8d16b127b6e00a28cc86167eb20e5f5c600ee30a1cefe9b4531b8bd67"
+  },
+  "plan_identity_sha256": "9984f5828e7436c335fb842432ece3bcac25996d914d59f28446007286deb37f",
+  "settings": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-checkpoint325-A100-micro1-r1/settings.json",
+    "sha256": "a69e4fc1e679aed8560a5ca9d514f34c3f36a926b243689da828978589ebc179"
+  },
+  "runtime_expected": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-checkpoint325-A100-micro1-r1/runtime-expected.json",
+    "sha256": "e1ee12be0d8218a43068ebfba80a91f355ab42efa9e848d85e828dde86696d6c"
+  },
+  "runtime_path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/runtimes/floodcity-peft-0.21.0-r1",
+  "runtime_materialization": "Root-owned. This expected manifest preserves exact Python/package versions and PEFT source hashes; only paths change. No runtime install, import or mutation performed here. Each launcher verifies exact source/runtime on floodcity with CUDA hidden before exposing its UUID.",
+  "source_snapshot": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-checkpoint325-micro1-r1/sources/5653643700886f251564e96275732dc45605f078/source-manifest.json",
+    "sha256": "0395689f4e0dee690d843f8044b21cfb89c8975817761b3629becd8cea132fb2"
+  },
+  "source_head": "5653643700886f251564e96275732dc45605f078",
+  "normalized_scientific_plan_and_settings_equal_original": true,
+  "schedule": "Exactly3CounterFact cases, independent/cutoff/LoRA in parallel on A100 indices0/1/2; micro1/acc128/effective128;3main+1exact replay each (12optimizer operations total); representative10/actual297/padded325; no assessment, grid expansion or batch changes",
+  "devices": [
+    {
+      "host": "floodcity",
+      "physical_index": 0,
+      "uuid": "GPU-99a8056a-a202-2247-a469-58244896e077",
+      "model": "A100 80GB"
+    },
+    {
+      "host": "floodcity",
+      "physical_index": 1,
+      "uuid": "GPU-f38c793b-d973-d002-d3fa-bf991b31a8c2",
+      "model": "A100 80GB"
+    },
+    {
+      "host": "floodcity",
+      "physical_index": 2,
+      "uuid": "GPU-8a91270a-7895-efc2-ee25-18d4439e055e",
+      "model": "A100 80GB"
+    }
+  ],
+  "launchers": [
+    {
+      "method": "independent",
+      "job": "counterfact-independent-qualify-lr0.3",
+      "device": {
+        "host": "floodcity",
+        "physical_index": 0,
+        "uuid": "GPU-99a8056a-a202-2247-a469-58244896e077",
+        "model": "A100 80GB"
+      },
+      "script": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-checkpoint325-A100-micro1-r1/commands/run-independent.sh",
+        "sha256": "8ae34daeba947385eaf51529149e32ffa911ab29be6dc1e35a5a0ec80d161670"
+      },
+      "root_Mac_command_after_review": "ssh floodcity-p bash /millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-checkpoint325-A100-micro1-r1/commands/run-independent.sh 9984f5828e7436c335fb842432ece3bcac25996d914d59f28446007286deb37f",
+      "args": {
+        "mode": "qualify",
+        "microbatch": 1,
+        "accumulation": 128,
+        "main_updates": 3,
+        "exact_replay_updates": 1
+      }
+    },
+    {
+      "method": "cutoff",
+      "job": "counterfact-cutoff-qualify-lr0.3",
+      "device": {
+        "host": "floodcity",
+        "physical_index": 1,
+        "uuid": "GPU-f38c793b-d973-d002-d3fa-bf991b31a8c2",
+        "model": "A100 80GB"
+      },
+      "script": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-checkpoint325-A100-micro1-r1/commands/run-cutoff.sh",
+        "sha256": "31a7038ca4c3c6bedcf2012707b6ea1a01f0a1ef07eae318a340f16169d26ddc"
+      },
+      "root_Mac_command_after_review": "ssh floodcity-p bash /millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-checkpoint325-A100-micro1-r1/commands/run-cutoff.sh 9984f5828e7436c335fb842432ece3bcac25996d914d59f28446007286deb37f",
+      "args": {
+        "mode": "qualify",
+        "microbatch": 1,
+        "accumulation": 128,
+        "main_updates": 3,
+        "exact_replay_updates": 1
+      }
+    },
+    {
+      "method": "lora",
+      "job": "counterfact-lora-qualify-lr0.0003",
+      "device": {
+        "host": "floodcity",
+        "physical_index": 2,
+        "uuid": "GPU-8a91270a-7895-efc2-ee25-18d4439e055e",
+        "model": "A100 80GB"
+      },
+      "script": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-checkpoint325-A100-micro1-r1/commands/run-lora.sh",
+        "sha256": "aba78ecdbef5cf8918f7f0bca630d350dcd3f23f6630aa93e5614c533f9cc00d"
+      },
+      "root_Mac_command_after_review": "ssh floodcity-p bash /millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-checkpoint325-A100-micro1-r1/commands/run-lora.sh 9984f5828e7436c335fb842432ece3bcac25996d914d59f28446007286deb37f",
+      "args": {
+        "mode": "qualify",
+        "microbatch": 1,
+        "accumulation": 128,
+        "main_updates": 3,
+        "exact_replay_updates": 1
+      }
+    }
+  ],
+  "bash_n": "PASS all3; no launchers executed",
+  "admission": "Owner authorized expanded resources; root reported idle GPUs/driver575.57.08. These are root observations, not a live check by this agent. Root exact review/runtime materialization/admission and Mac SSH floodcity-p launch only.",
+  "GPU_actions_by_this_agent": 0,
+  "resource_binding_receipt": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-checkpoint325-A100-micro1-r1/resource-binding-receipt.json",
+    "sha256": "091b100121a9d5bc8ebfffaa8e93a655d3b95425e12f05dc9580969dc2f61d5f"
+  },
+  "PR": "https://github.com/sunildkumar/nyu/pull/105"
+}
