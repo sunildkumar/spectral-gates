@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "DO NOT MERGE \u2014 1.7B numericalcontrols accepted, separate GPUshapequalificationfailed; fresh4B CPUbuildrunning",
+  "status": "DO NOT MERGE \u2014 fresh1.7B numericalcontrols accepted; fresh4B CPUidentitypassed, remainingGPU/trainingqualificationunverified",
   "models": [
     {
       "model": {
@@ -203,7 +203,13 @@
   },
   "fresh_4B_CPU_preparation": {
     "registry": "fp64-4B-preparation-r1.json",
-    "status": "Oneexact029reviewedCPUbuildrunning,uvPID3645727/python3645734,8threads,CUDAhidden; noGPU4Bpermission",
-    "GPU_authorization": false
+    "status": "All108 full-rank FP64-SVD/FP32stored factors and maintained actual-model CPUsource-factor verification passed; oldfactorsunchanged",
+    "GPU_authorization": false,
+    "model_manifest": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/4B-fp64-svd-cast-r1/model-manifest.json",
+      "sha256": "d04528b1c10d3f6b40e2c2282129043cdfabdd99935d58f328bf256a1e63f720"
+    },
+    "model_identity_sha256": "529d3e42e24332d3f232eea50a31d1786a59b7c3991691fafb6ff1f09adadb98",
+    "accepted_roundoff": false
   }
 }
