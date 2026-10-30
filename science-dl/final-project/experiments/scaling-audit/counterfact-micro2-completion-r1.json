@@ -1,0 +1,243 @@
+{
+  "scope": "New completed RTX3090 cutoff and both LoRA CounterFact micro2 cases",
+  "gate_record": {
+    "verdict": "PASS this completed CounterFact-cutoff micro2 case and scoped comparison; no global microbatch choice",
+    "hardware": "rtx3090-micro2",
+    "formulation": "cutoff",
+    "report": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/1.7B-bounded325-stress512-r1/rtx3090-micro2/qualify/counterfact-cutoff-qualify-lr0.3/report.json",
+      "sha256": "ab26987c88f511d85c05f6ba157951429e852290578bb122260dc4c503806a79"
+    },
+    "plan_identity_sha256": "783097d866424723737943fed9864a0add93f4e869bdf0630df6a850f4da3512",
+    "all21_checks": {
+      "initial_device_coherence": true,
+      "actual_adapter_update": true,
+      "three_declared_updates": true,
+      "target_coverage": true,
+      "input_coverage": true,
+      "data_order": true,
+      "committed_exposure": true,
+      "optimizer_only_gates": true,
+      "frozen_training": true,
+      "finite_gates": true,
+      "restored_originals_on_cpu": true,
+      "selected_reload_device_coherence": true,
+      "selected_reload": true,
+      "finite_learning": true,
+      "finite_training_losses": true,
+      "frozen_selected": true,
+      "resume": true,
+      "resume_extended_state": true,
+      "frozen_resume": true,
+      "resumed_device_coherence": true,
+      "source_restored": true
+    },
+    "raw_extended_replay_every_field_exact": true,
+    "reference_sha256": "323aaf360df37b06b3fa9eba52cfc0754c39ead086470134a9ebd21081fdea46",
+    "replay_sha256": "6b26d8be7e8b8c778912c0df3c35a2adfa4fd502b677977932b6e6199ad740ba",
+    "raw_gate_components_changed_finitely": 84,
+    "raw84_optimizer_states_finite_and_exact": true,
+    "raw297_512_prefix_mask_target_invariance_verified": true,
+    "same_source_basis_fitting_order_exposure_selection_protocol_and_initial_state_as_micro1": true,
+    "effective_batch": 128,
+    "micro2_accumulation": 64,
+    "training_examples": 384,
+    "input_tokens": 6545,
+    "answer_tokens": 390,
+    "fresh_updates": 3,
+    "replay_updates": 1,
+    "comparison": {
+      "micro1_report": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/1.7B-bounded325-stress512-r1/rtx3090-micro1/qualify/counterfact-cutoff-qualify-lr0.3/report.json",
+        "sha256": "0bc12f7e23595e7fc11c1a5100a2c124c73c6037e55068e8e8f6616f4d50b25a"
+      },
+      "micro1_update_only_examples_per_second": 7.665277055436641,
+      "micro2_update_only_examples_per_second": 14.415717525564908,
+      "observed_update_throughput_ratio": 1.8806518565875554,
+      "micro1_max_phase_allocated_bytes": 11702490624,
+      "micro2_max_phase_allocated_bytes": 15683405824,
+      "micro1_wall_seconds": 983.9195547406562,
+      "micro2_wall_seconds": 960.685852997005,
+      "micro1_selection": {
+        "step": 3,
+        "primary_score": 0.3333333333333333,
+        "selection_ce": 7.958572467168172
+      },
+      "micro2_selection": {
+        "step": 3,
+        "primary_score": 0.3333333333333333,
+        "selection_ce": 7.95857372879982
+      },
+      "selection_CE_abs_difference": 1.2616316480418277e-06,
+      "max_final_gate_logit_abs_difference": 7.128715515136719e-05,
+      "limits": "Three fresh updates; differing execution times/possible host and GPU contention are not controlled repetitions. Microbatch arithmetic is not required exact across plans; within-plan replay is exact. No general hardware benchmark or all-method microbatch recommendation."
+    },
+    "pending": "Other micro2 cases and final all24 checks/resource recommendation. No pilot/fullfit release.",
+    "GPU_launched_by_auditor": false
+  },
+  "lora_pair": {
+    "scope": "Completed CounterFact-LoRA micro2 pair only; final remaining qualification and resource choice pending.",
+    "completed_cases_reviewed": 2,
+    "fresh_updates": 6,
+    "replay_updates": 2,
+    "records": [
+      {
+        "comparison": {
+          "micro1_report": {
+            "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/1.7B-bounded325-stress512-r1/rtx3090-micro1/qualify/counterfact-lora-qualify-lr0.0003/report.json",
+            "sha256": "7c22d965831863c372562fb77b01e8263fe92961c53f6be3dbbcdd3bb0f9a176"
+          },
+          "micro1_examples_per_update_second": 7.928568815658418,
+          "micro2_examples_per_update_second": 12.897906261842849,
+          "observed_update_throughput_ratio": 1.6267634880547805,
+          "micro1_max_phase_allocated_bytes": 10478196736,
+          "micro2_max_phase_allocated_bytes": 14576724480,
+          "micro1_selection": {
+            "step": 3,
+            "primary_score": 0.3333333333333333,
+            "selection_ce": 8.173341711362204
+          },
+          "micro2_selection": {
+            "step": 3,
+            "primary_score": 0.3333333333333333,
+            "selection_ce": 8.173342714707056
+          },
+          "selection_CE_abs_difference": 1.0033448525348376e-06,
+          "max_final_adapter_abs_difference": 0.0002697906456887722,
+          "same_initial_state_config_exposure_fitting_order_selection_protocol": true,
+          "limits": "Three-step observations under potentially different contention; within-plan replay exact, cross-microbatch arithmetic not required exact. No blanket resource choice."
+        },
+        "hardware": "rtx3090-micro2",
+        "report": {
+          "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/1.7B-bounded325-stress512-r1/rtx3090-micro2/qualify/counterfact-lora-qualify-lr0.0003/report.json",
+          "sha256": "14dc6989ea57517ba9982c7bd65a3cbcce2fbd19bdb0a1e344f96db2d77dd298"
+        },
+        "plan_identity_sha256": "783097d866424723737943fed9864a0add93f4e869bdf0630df6a850f4da3512",
+        "all23_checks": {
+          "zero_update_identity": true,
+          "initial_device_coherence": true,
+          "actual_adapter_update": true,
+          "three_declared_updates": true,
+          "target_coverage": true,
+          "input_coverage": true,
+          "data_order": true,
+          "committed_exposure": true,
+          "optimizer_only_gates": true,
+          "frozen_training": true,
+          "finite_gates": true,
+          "selected_reload_device_coherence": true,
+          "selected_reload": true,
+          "finite_learning": true,
+          "finite_training_losses": true,
+          "lora_A_learning": true,
+          "lora_B_learning": true,
+          "frozen_selected": true,
+          "resume": true,
+          "resume_extended_state": true,
+          "frozen_resume": true,
+          "resumed_device_coherence": true,
+          "source_restored": true
+        },
+        "raw_replay_every_field_exact": true,
+        "reference_sha256": "d79610410d93de9a080b1fdf4b6957e80b5418874d58b6d13e2bb02fa0a1fccf",
+        "replay_sha256": "ccb121dffb3f395d881995159a3a6398d0c695238ee1e428624b5ce57499c2bc",
+        "raw_initial_final_adapters_and_all84_A_B_learning_verified": true,
+        "optimizer_states": 168,
+        "trainable_parameters": 688128,
+        "training_examples": 384,
+        "input_tokens": 6545,
+        "answer_tokens": 390,
+        "raw_shape_prefix_masks_counts_invariance_verified": true,
+        "update_only_examples_per_second": 12.897906261842849,
+        "training_update_seconds": 29.772274057846516,
+        "wall_seconds": 404.09609597502276,
+        "maximum_phase_peak_allocated_bytes": 14576724480,
+        "final_report_peak_allocated_bytes": 7484581888
+      },
+      {
+        "comparison": {
+          "micro1_report": {
+            "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/1.7B-bounded325-stress512-r1/rtx4090-micro1/qualify/counterfact-lora-qualify-lr0.0003/report.json",
+            "sha256": "c7818db145fdd782b6c1ddd4b159e898399b34bee37939629277aa1c5b61f1ba"
+          },
+          "micro1_examples_per_update_second": 6.139407997387247,
+          "micro2_examples_per_update_second": 15.757499389710691,
+          "observed_update_throughput_ratio": 2.566615445074936,
+          "micro1_max_phase_allocated_bytes": 10478196736,
+          "micro2_max_phase_allocated_bytes": 14576724480,
+          "micro1_selection": {
+            "step": 3,
+            "primary_score": 0.3333333333333333,
+            "selection_ce": 8.173343966404596
+          },
+          "micro2_selection": {
+            "step": 3,
+            "primary_score": 0.3333333333333333,
+            "selection_ce": 8.173341621955236
+          },
+          "selection_CE_abs_difference": 2.3444493599811267e-06,
+          "max_final_adapter_abs_difference": 0.00010614655911922455,
+          "same_initial_state_config_exposure_fitting_order_selection_protocol": true,
+          "limits": "Three-step observations under potentially different contention; within-plan replay exact, cross-microbatch arithmetic not required exact. No blanket resource choice."
+        },
+        "hardware": "rtx4090-micro2",
+        "report": {
+          "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/1.7B-bounded325-stress512-r1/rtx4090-micro2/qualify/counterfact-lora-qualify-lr0.0003/report.json",
+          "sha256": "fd347d72a8dc04122e673d9098fb97649a7dc781ad4899fd2458697feda1103c"
+        },
+        "plan_identity_sha256": "2fbd2c8b782c11b5c827d314e29671ecb11ab105a885205e492848984f705c6e",
+        "all23_checks": {
+          "zero_update_identity": true,
+          "initial_device_coherence": true,
+          "actual_adapter_update": true,
+          "three_declared_updates": true,
+          "target_coverage": true,
+          "input_coverage": true,
+          "data_order": true,
+          "committed_exposure": true,
+          "optimizer_only_gates": true,
+          "frozen_training": true,
+          "finite_gates": true,
+          "selected_reload_device_coherence": true,
+          "selected_reload": true,
+          "finite_learning": true,
+          "finite_training_losses": true,
+          "lora_A_learning": true,
+          "lora_B_learning": true,
+          "frozen_selected": true,
+          "resume": true,
+          "resume_extended_state": true,
+          "frozen_resume": true,
+          "resumed_device_coherence": true,
+          "source_restored": true
+        },
+        "raw_replay_every_field_exact": true,
+        "reference_sha256": "f1cc165ad51f6e6133349fe2ed75d2d45ccf649d27159f2c2c8581ba65e4a51b",
+        "replay_sha256": "dcbb7e5f875e3df3b557e852daf3b7d62e71b9405188162ab7544c811edfe145",
+        "raw_initial_final_adapters_and_all84_A_B_learning_verified": true,
+        "optimizer_states": 168,
+        "trainable_parameters": 688128,
+        "training_examples": 384,
+        "input_tokens": 6545,
+        "answer_tokens": 390,
+        "raw_shape_prefix_masks_counts_invariance_verified": true,
+        "update_only_examples_per_second": 15.757499389710691,
+        "training_update_seconds": 24.369348873384297,
+        "wall_seconds": 382.3716284511611,
+        "maximum_phase_peak_allocated_bytes": 14576724480,
+        "final_report_peak_allocated_bytes": 7484581888
+      }
+    ],
+    "total_qualification_cases_reviewed": 18,
+    "total_fresh_updates_reviewed": 54,
+    "total_replay_updates_reviewed": 18,
+    "GPU_work_by_auditor": false
+  },
+  "total_cases_reviewed": 18,
+  "total_fresh_updates": 54,
+  "total_replay_updates": 18,
+  "counterfact_all_methods_all_cards_both_microbatches_reviewed": true,
+  "remaining_cases": "Six FEVER micro2 cases",
+  "global_resource_recommendation": null,
+  "pilot_execution_released": false
+}
