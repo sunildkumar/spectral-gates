@@ -1,21 +1,23 @@
 # Independent scaling training review
 
-**DO NOT MERGE — revised qualification and final execution plans remain incomplete.** Both original
+**DO NOT MERGE — final execution plans and root launch approval remain pending.** Both original
 microbatch-1 CounterFact-independent jobs OOM in the masked-2048 LM-head forward,
 before training. Those failures remain preserved in the
 [actual failure review](qualification-OOM-r1.md). Root subsequently authorized
-the separate bounded325/stress512 plans. All twelve micro1 cases now pass
-independent raw review, including 36 fresh and 12 replay updates. The first
-six micro2 CounterFact cases and both FEVER independent micro2 cases also pass,
-bringing coverage to20/24 (60 fresh and20 replay updates). Four FEVER micro2 cases
-and the comparative resource choice remain pending. This does not
-establish masked-2048 training feasibility.
+the separate bounded325/stress512 plans. All 24 cases now pass independent raw
+review, including 72 fresh and 24 exact replay updates. The recommendation is
+microbatch 2, accumulation 64, effective batch 128 for all three methods on both
+GPU classes. Root's conditional gate for CPU final pilot freezing is satisfied;
+the exact final plan and GPU launch still require root review and approval.
+This does not establish masked-2048 training feasibility. See the
+[complete verdict and comparison](qualification-all24-verdict-r1.md).
 
 The fresh 1.7B `6ef72ee…` basis has
 [accepted numerical controls](actual-strict-controls-r1.md) under unchanged
 criteria. All seven forms, eight tasks and required raw checks pass. Its
-immutable acceptance permits CPU qualification-plan freezing; GPU fit
-qualification and broader campaign launch still require root review.
+immutable acceptance permitted CPU qualification-plan freezing. The subsequently
+root-authorized bounded fit qualification is complete; broader campaign launch
+remains gated on final plans and root review.
 
 The old `0ce20df…` basis remains failed and unaccepted. Its
 [original CE failure](dense-control-failure-r1.md) and
@@ -62,12 +64,14 @@ The auditor owns no training source changes or GPU allocations.
 | Two more micro2 cases | RTX3090 independent and RTX4090 cutoff pass | Exact raw replay/learning/shape checks;15.420 and15.615 update-only examples/s, about15.68GB phase allocation. Full-window answer-token normalization preserved. Total15/24 cases. | Nine remaining cases and final recommendation pending. See [progress review](micro2-progress-review-r2.md). |
 | CounterFact micro2 complete | RTX3090 cutoff and both LoRA cases also pass | All21/23 checks, raw replay/learning/profile and2x297/512 invariance pass. All12 CounterFact cases reviewed; total18/24 qualification cases. | Six FEVER micro2 cases and final recommendation pending. See [completion review](counterfact-micro2-completion-r1.md). |
 | FEVER independent micro2 | Both cards pass | Raw replay,172032 finite changed logits,84 optimizer states and2x297/512 invariance verify. Update-only16.389/15.636 examples/s; phase allocation15.684GB. Total20/24 cases. | FEVER cutoff/LoRA pairs and final recommendation pending. See [review](fever-independent-micro2-review-r1.md). |
+| FEVER cutoff pair and RTX4090 LoRA micro2 | Three more cases pass | Raw21/23 checks, learning, exact replay and2x297/512 invariance pass;23/24 cases reviewed at this stage. | Historical incremental evidence; see [review](fever-micro2-progress-r2.md). |
+| All24 qualification and resource recommendation | Complete; every raw case passes | 72 fresh+24 exact replay updates; finite learning/shape/state checks pass. Recommend2/64/effective128 for all three methods on both3090/4090 classes; useful gains1.627–2.567x with measured phase memory fitting tested24GiB cards. | CPU final-freeze gate satisfied. Final canonical pilot plan/root review/live resource checks and GPU approval remain required. See [complete verdict](qualification-all24-verdict-r1.md). |
 | CPU pilot protocol r3 | Identity/search/warmup/parameterization consistent | Original grids and warmup0 restored; all288preview configurations independently matched. Declare3069fresh+72replay work and disclose/configure fitting diagnostics. | Finish actual qualification and review final placement/cost/plan; no pilot execution approval. See [r3 review](pilot-protocol-r3-review.md); [r1 findings](pilot-proposal-review-r1.md) preserved. |
 | Pilot freeze-input costs/scope | Corrected declarations pass; root approved pilot-only sampling scope | 3069 main+72 replay=3141 operations. Explicit first32 fitting diagnostics:6912 forward examples; all8 memberships independently matched. Full training and selection roles remain intact. | Bind all72 final jobs before canonical identity and review chosen placement/executable plan after all24 qualification cases. Separate root final-plan review before GPU. See [cost review](pilot-cost-scope-review-r1.md). |
 | Fresh CPU4B factor preparation | Completed; preparation identity passes | All108rank2560 factor/source hashes/layouts verified; maintained CPU model verification and preservation evidence checked. New529d3e42basis; max residual4.01e-7. | Review separate strict GPU proposal; no4BGPU or scientific acceptance. See [basis review](fp64-4B-factor-basis-review-r1.md). |
 | 4B strict zero-update proposal | Exact CPU review passes | Nine references, 210 source files, original-equivalent fixtures and unchanged seven-form command verify. Forecast24.696GB leaves1.061GB nominal headroom; actual feasibility unmeasured. | Root conditionally allocated one run, subject to028live prechecks. No training/campaign or scientific acceptance. See [plan review](4B-strict-plan-review-r1.md). |
 | Fresh4B actual strict controls | All required original criteria pass; root reviewed basis-only acceptance | Seven forms,280rows,4numericalcases/108targets; source-repeat/zeroLoRA exact. Factorized/dense validrel9.554e-6<1e-5; allCE/prediction/state checks pass. Postrun210source/108factorhashes match; rawstrictfalse flags unchanged. | Short zero-update basis scope only. No4B training/campaign or long-shape approval. See [actual review](actual-4B-strict-controls-r1.md). |
-| Scaling launch readiness | Blocking: unverified | Both full model qualifications and frozen pilot/full-fit plans are pending. No new fits reviewed. | Submit evidence at each gate; no broad queue expansion on this review alone. |
+| Scaling launch readiness | Final execution plan pending | All24 bounded1.7B qualification cases reviewed; class/method recommendations permit root-authorized CPU final pilot freeze. Pilot/full-fit GPU execution and4B fitting remain unapproved. | Review the final exact plan and resource bindings before root launch approval; this audit alone expands no GPU queue. |
 
 The baseline trainer computes each microbatch's summed answer-token CE divided
 by the **whole optimizer window's** target count. It disables extra accumulation
