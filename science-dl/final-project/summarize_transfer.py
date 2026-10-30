@@ -1,0 +1,445 @@
+"""Audit complete transfer reports and compare paired common-group scores.
+
+Outputs retain three separate eight-by-eight intervention matrices, their base
+and initialization deltas, per-source macros, group-bootstrap intervals, loss
+and count summaries, runtime costs and heatmaps. Intervals resample destination
+groups, not the eight heterogeneous tasks, and do not establish seed robustness.
+"""
+
+import argparse
+import json
+import math
+from collections import defaultdict
+from pathlib import Path
+
+import numpy as np
+
+from summarize_supervised_campaign import metrics as row_metrics
+from supervised_campaign import write_json
+from supervised_tasks import TASKS, checked
+from transfer_campaign import content_digest, load_plan, reference, require_qualification
+
+FAMILIES = ("independent", "cutoff", "lora")
+
+
+def paired(selected, control, *, repeats=2000, seed=25):
+    """Bootstrap paired whole groups, retaining row weights within each group."""
+    if selected["identity"] != control["identity"]:
+        raise ValueError("Incompatible paired assessment identity")
+    left, right = selected["rows"], control["rows"]
+    if [r["example_id"] for r in left] != [r["example_id"] for r in right]:
+        raise ValueError("Incomplete paired coverage")
+    groups = defaultdict(lambda: [0.0, 0])
+    for lrow, rrow in zip(left, right):
+        if lrow["group_id"] != rrow["group_id"]:
+            raise ValueError("Paired group disagreement")
+        groups[lrow["group_id"]][0] += lrow["primary_score"] - rrow["primary_score"]
+        groups[lrow["group_id"]][1] += 1
+    values = np.array(list(groups.values()), dtype=np.float64)
+    rng = np.random.default_rng(seed)
+    samples = []
+    for start in range(0, repeats, 100):
+        indices = rng.integers(len(values), size=(min(100, repeats - start), len(values)))
+        sums = values[indices].sum(axis=1)
+        samples.extend(sums[:, 0] / sums[:, 1])
+    return {
+        "mean": float(values[:, 0].sum() / values[:, 1].sum()),
+        "ci95": np.quantile(samples, [0.025, 0.975]).tolist(),
+        "groups": len(groups),
+        "rows": len(left),
+        "bootstrap_repeats": repeats,
+        "seed": seed,
+    }
+
+
+def complete_macro(cells):
+    if len(cells) != 8 or {c["destination"] for c in cells} != set(TASKS):
+        raise ValueError("Macro requires exactly eight compatible destination columns")
+    return {
+        key: math.fsum(c[key] for c in cells) / 8
+        for key in ("score", "base", "initial", "delta_base", "delta_initial")
+    }
+
+
+def group_metrics(result):
+    """Aggregate scorer rows without exposing prompts or conflating CE objectives."""
+    groups = defaultdict(list)
+    for row in result["rows"]:
+        groups[row["group_id"]].append(row)
+    for group, rows in groups.items():
+        nll = math.fsum(row["answer_nll"] for row in rows)
+        tokens = sum(row["answer_tokens"] for row in rows)
+        yield {
+            "group_id": group,
+            "rows": len(rows),
+            "primary_score": math.fsum(row["primary_score"] for row in rows) / len(rows),
+            "answer_nll": nll,
+            "answer_tokens": tokens,
+            "token_mean_scorer_answer_loss": nll / tokens,
+        }
+
+
+def secondary_truthful(plan, results, reports):
+    """Keep MC1/pointwise evidence separate from the single MC2 macro column."""
+    records = []
+    for job in plan["jobs"]:
+        control = "base" if job["family"] in ("base", "lora") else job["family"] + "-initial"
+        for variant in ("truthfulqa_mc1", "truthfulqa_laser_pointwise"):
+            selected = results[job["id"], variant]
+            base = results["base", variant]
+            initial = results[control, variant]
+            paired_base = paired(selected, base)
+            paired_initial = paired(selected, initial)
+            records.append(
+                {
+                    "job": job["id"],
+                    "family": job["family"],
+                    "source": job["source"],
+                    "variant": variant,
+                    "macro_weight": 0,
+                    "score": selected["metrics"]["primary_score"],
+                    "delta_base": paired_base["mean"],
+                    "delta_initial": paired_initial["mean"],
+                    "paired_base": paired_base,
+                    "paired_initial": paired_initial,
+                    "metrics": selected["metrics"],
+                    "identity": selected["identity"],
+                    "evidence": reports[job["id"]]["columns"][variant],
+                }
+            )
+    return records
+
+
+def audit_result(result, audit, config):
+    """Recompute exact ordered coverage and scorer metrics from the saved rows."""
+    if result["measurement_configuration"] != config or result["identity"] != audit["identity"]:
+        raise ValueError("Scored identity or measurement configuration mismatch")
+    rows = result["rows"]
+    if (
+        len(rows) != audit["rows"]
+        or content_digest([r["example_id"] for r in rows])
+        != audit["identity"]["evaluation_ids_sha256"]
+        or content_digest([r["group_id"] for r in rows]) != audit["ordered_group_ids_sha256"]
+    ):
+        raise ValueError("Exact ordered destination coverage mismatch")
+    actual = row_metrics(rows)
+    if actual["groups"] != audit["groups"]:
+        raise ValueError("Destination group count mismatch")
+    for key in ("primary_score", "answer_nll", "answer_tokens"):
+        if not math.isclose(actual[key], result["metrics"][key], rel_tol=1e-12, abs_tol=1e-9):
+            raise ValueError("Saved scorer metric arithmetic mismatch: " + key)
+    if not math.isclose(
+        actual["scorer_ce"],
+        result["metrics"]["token_mean_answer_loss"],
+        rel_tol=1e-12,
+        abs_tol=1e-9,
+    ):
+        raise ValueError("Saved scorer loss arithmetic mismatch")
+
+
+def summarize(plan_path, output):
+    plan = load_plan(plan_path)
+    require_qualification(plan)
+    root, output = Path(plan["artifact_root"]), Path(output)
+    output.mkdir(parents=True, exist_ok=False)
+    reports, results, group_files = {}, {}, {}
+    measurement = None
+    for job in plan["jobs"]:
+        path = root / "runs" / job["id"] / "report.json"
+        report = json.loads(path.read_text())
+        if report["job"] != job or report["plan"] != plan["identity_sha256"]:
+            raise ValueError("Report job/plan mismatch")
+        if (
+            report.get("qualification_only")
+            or not report["checks"]
+            or not all(report["checks"].values())
+        ):
+            raise ValueError("Required full scoring verification missing")
+        config = report["measurement_configuration"]
+        if (
+            config["model"] != plan["model"]
+            or config["batch_size"] != plan["batch_size"]
+            or (measurement is not None and config != measurement)
+        ):
+            raise ValueError("Incompatible model/scorer/runtime measurement configuration")
+        measurement = config
+        if set(report["columns"]) != set(plan["audit"]["columns"]):
+            raise ValueError("Incomplete primary/secondary columns")
+        for key, ref in report["columns"].items():
+            result = json.loads(checked(ref).read_text())
+            audit = plan["audit"]["columns"][key]
+            audit_result(result, audit, config)
+            group_path = output / "groups" / job["id"] / (key + ".jsonl")
+            group_path.parent.mkdir(parents=True, exist_ok=True)
+            group_path.write_text(
+                "".join(json.dumps(row, allow_nan=False) + "\n" for row in group_metrics(result))
+            )
+            group_files[job["id"] + "/" + key] = reference(group_path)
+            results[job["id"], key] = result
+        reports[job["id"]] = report
+    cells, macros, overview = [], [], {}
+    for family in FAMILIES:
+        family_cells = []
+        initial_job = "base" if family == "lora" else family + "-initial"
+        for source in TASKS:
+            source_cells = []
+            for destination in TASKS:
+                key = plan["truthful_primary"] if destination == "truthfulqa" else destination
+                selected = results[source + "-" + family, key]
+                base = results["base", key]
+                initial = results[initial_job, key]
+                score, base_score, initial_score = (
+                    r["metrics"]["primary_score"] for r in (selected, base, initial)
+                )
+                cell = {
+                    "family": family,
+                    "source": source,
+                    "destination": destination,
+                    "score": score,
+                    "base": base_score,
+                    "initial": initial_score,
+                    "delta_base": score - base_score,
+                    "delta_initial": score - initial_score,
+                    "paired_base": paired(selected, base),
+                    "paired_initial": paired(selected, initial),
+                    "metrics": selected["metrics"],
+                    "identity": selected["identity"],
+                    "rows": len(selected["rows"]),
+                    "groups": len({r["group_id"] for r in selected["rows"]}),
+                    "evidence": reports[source + "-" + family]["columns"][key],
+                }
+                family_cells.append(cell)
+                source_cells.append(cell)
+            macros.append({"family": family, "source": source, **complete_macro(source_cells)})
+        diagonal = [c for c in family_cells if c["source"] == c["destination"]]
+        off = [c for c in family_cells if c["source"] != c["destination"]]
+        overview[family] = {
+            "parameters": {"independent": 86016, "cutoff": 84, "lora": 344064}[family],
+            "diagonal": {
+                key: math.fsum(c[key] for c in diagonal) / 8
+                for key in ("score", "delta_base", "delta_initial")
+            },
+            "off_diagonal": {
+                key: math.fsum(c[key] for c in off) / 56
+                for key in ("score", "delta_base", "delta_initial")
+            },
+            "off_diagonal_improved": sum(c["delta_base"] > 0 for c in off),
+            "off_diagonal_regressed": sum(c["delta_base"] < 0 for c in off),
+            "negative_delta_cells": [
+                {
+                    "source": c["source"],
+                    "destination": c["destination"],
+                    "delta_base": c["delta_base"],
+                    "ci95": c["paired_base"]["ci95"],
+                }
+                for c in family_cells
+                if c["delta_base"] < 0
+            ],
+        }
+        cells.extend(family_cells)
+    if len(cells) != 192 or len(macros) != 24:
+        raise ValueError("All three 8x8 selected matrices required")
+    secondary = secondary_truthful(plan, results, reports)
+    for filename, records in (
+        ("cells.jsonl", cells),
+        ("macros.jsonl", macros),
+        ("truthful-secondary.jsonl", secondary),
+    ):
+        (output / filename).write_text(
+            "".join(json.dumps(r, allow_nan=False) + "\n" for r in records)
+        )
+    costs = {
+        name: {
+            "seconds": r["seconds"],
+            "worker_running_peak_vram_bytes": r["peak_vram_bytes"],
+            "device": r["device"],
+        }
+        for name, r in reports.items()
+    }
+    qualification = {}
+    for job in ("base", "counterfact-independent", "counterfact-cutoff", "counterfact-lora"):
+        path = root / "qualification" / job / "report.json"
+        report = json.loads(path.read_text())
+        qualification[job] = {
+            "seconds": report["seconds"],
+            "peak_vram_bytes": report["peak_vram_bytes"],
+            "report": reference(path),
+            "memory_scope": "Running peak within the qualification worker process.",
+        }
+    summary = {
+        "reporting_source": reference(__file__),
+        "plan": reference(plan_path),
+        "selected_cells": 192,
+        "shared_controls": 3,
+        "primary_columns": list(TASKS),
+        "truthful_macro_weight": 1,
+        "overview": overview,
+        "group_evidence": group_files,
+        "costs": costs,
+        "qualification_costs": qualification,
+        "qualification_process_seconds": math.fsum(c["seconds"] for c in qualification.values()),
+        "memory_measurement": "CUDA allocated-memory counters accumulate within each persistent worker. "
+        "Each listed running peak bounds the individual job; exact per-job maxima are unavailable. "
+        "Original raw reports retain their recorded peak_vram_bytes values.",
+        "total_process_seconds": math.fsum(c["seconds"] for c in costs.values()),
+        "limits": "Single selected seed per source/family; tasks are heterogeneous, not independent replicates. "
+        "Intervals resample paired destination groups conditional on fixed checkpoints. "
+        "Assessment has historical project access; exact overlap exclusions do not prove semantic or pretraining decontamination. "
+        "Positive/negative counts include tiny numerical differences and are sign counts, not significance counts.",
+        "reports": {name: reference(root / "runs" / name / "report.json") for name in reports},
+    }
+    write_json(output / "summary.json", summary)
+    plot(cells, output)
+    lines = [
+        "# Cross-task transfer of frozen selected interventions",
+        "",
+        (
+            "All 192 selected cells use the same eight common-transfer destinations. "
+            "Three shared controls separate untouched-base, initialization and learning effects. "
+            "No checkpoint was selected or refitted from transfer scores."
+        ),
+        "",
+        "| Family | Parameters | Diagonal Δ base | Off-diagonal Δ base | Off-diagonal improved / regressed |",
+        "|---|---:|---:|---:|---:|",
+    ]
+    for family, values in overview.items():
+        lines.append(
+            f"| {family} | {values['parameters']:,} | "
+            f"{values['diagonal']['delta_base']:+.5f} | "
+            f"{values['off_diagonal']['delta_base']:+.5f} | "
+            f"{values['off_diagonal_improved']} / {values['off_diagonal_regressed']} |"
+        )
+    macro_lines = [
+        "# Per-source eight-task macros",
+        "",
+        (
+            "Each source macro averages the eight complete primary destination columns. "
+            "Entries below show **raw score / Δ base / Δ initialization**."
+        ),
+        "",
+        "| Source | Independent | Cutoff | Rank-1 LoRA |",
+        "|---|---:|---:|---:|",
+    ]
+    macro_map = {(row["source"], row["family"]): row for row in macros}
+    for source in TASKS:
+        entries = []
+        for family in FAMILIES:
+            row = macro_map[source, family]
+            entries.append(
+                f"{row['score']:.5f} / {row['delta_base']:+.5f} / {row['delta_initial']:+.5f}"
+            )
+        macro_lines.append("| " + source + " | " + " | ".join(entries) + " |")
+    (output / "source-macros.md").write_text("\n".join(macro_lines) + "\n")
+    truthful_lines = [
+        "# Secondary TruthfulQA transfer scores",
+        "",
+        "TruthfulQA MC1 and pointwise scores are secondary and receive no extra macro weight.",
+        "",
+        "| Family / fitting source | MC1 score / Δ base | Pointwise score / Δ base |",
+        "|---|---:|---:|",
+    ]
+    secondary_map = {(row["job"], row["variant"]): row for row in secondary}
+    for job in plan["jobs"]:
+        label = job["id"]
+        entries = []
+        for variant in ("truthfulqa_mc1", "truthfulqa_laser_pointwise"):
+            row = secondary_map[job["id"], variant]
+            entries.append(f"{row['score']:.5f} / {row['delta_base']:+.5f}")
+        truthful_lines.append("| " + label + " | " + " | ".join(entries) + " |")
+    (output / "truthful-secondary.md").write_text("\n".join(truthful_lines) + "\n")
+    lines.extend(
+        [
+            "",
+            summary["limits"],
+            "",
+            (
+                "See `cells.jsonl` for counts, losses and paired group intervals, "
+                "`macros.jsonl` for complete eight-column source macros, and `summary.json` "
+                "for regressions, raw report hashes and costs. `truthful-secondary.jsonl` "
+                "retains separate MC1/pointwise counts, losses, deltas and paired intervals."
+            ),
+            "",
+            (
+                "[Readable source macros](source-macros.md) and "
+                "[secondary TruthfulQA tables](truthful-secondary.md) are available separately."
+            ),
+            "",
+        ]
+    )
+    (output / "results.md").write_text("\n".join(lines))
+    write_json(
+        output / "artifacts.json",
+        {
+            name: reference(output / name)
+            for name in (
+                "cells.jsonl",
+                "macros.jsonl",
+                "truthful-secondary.jsonl",
+                "source-macros.md",
+                "truthful-secondary.md",
+                "summary.json",
+                "transfer.png",
+                "results.md",
+            )
+        },
+    )
+    return summary
+
+
+def plot(cells, output):
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    fig, axes = plt.subplots(3, 3, figsize=(19, 17), constrained_layout=True)
+    bounds = {
+        key: max(max(abs(c[key]) for c in cells), 1e-6) for key in ("delta_base", "delta_initial")
+    }
+    for i, family in enumerate(FAMILIES):
+        for j, key in enumerate(("score", "delta_base", "delta_initial")):
+            mapping = {
+                (c["source"], c["destination"]): c[key] for c in cells if c["family"] == family
+            }
+            matrix = np.array([[mapping[source, dest] for dest in TASKS] for source in TASKS])
+            bound = 1 if key == "score" else bounds[key]
+            ax = axes[i, j]
+            image = ax.imshow(
+                matrix,
+                cmap="viridis" if key == "score" else "RdBu",
+                vmin=0 if key == "score" else -bound,
+                vmax=1 if key == "score" else bound,
+            )
+            ax.set_title(f"{family}: {key}")
+            ax.set_xticks(range(8), TASKS, rotation=65, ha="right")
+            ax.set_yticks(range(8), TASKS)
+            ax.set_xlabel("Evaluation destination")
+            ax.set_ylabel("Fitting source")
+            for row in range(8):
+                for col in range(8):
+                    value = matrix[row, col]
+                    rgb = image.cmap(image.norm(value))[:3]
+                    luminance = sum(
+                        weight * channel
+                        for weight, channel in zip((0.2126, 0.7152, 0.0722), rgb, strict=True)
+                    )
+                    ax.text(
+                        col,
+                        row,
+                        f"{value:.3f}" if key == "score" else f"{value:.2g}",
+                        ha="center",
+                        va="center",
+                        fontsize=7,
+                        color="white" if luminance < 0.45 else "black",
+                    )
+            fig.colorbar(image, ax=ax, shrink=0.7)
+    fig.savefig(output / "transfer.png", dpi=160)
+    plt.close(fig)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--plan", required=True)
+    parser.add_argument("--output", required=True)
+    args = parser.parse_args()
+    summarize(args.plan, args.output)
