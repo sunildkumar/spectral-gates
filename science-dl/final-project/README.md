@@ -137,6 +137,11 @@ all eight tasks. [Preparation evidence](experiments/supervised-tasks/README.md)
 records exact counts, literal tokenized examples and the matched baseline
 reuse/missing plan for the supervised gates and LoRA campaigns.
 
+[Model-configured scaling](SCALING.md) documents the versioned model/factor
+manifest, shared supervised and transfer workers, configuration examples and
+bounded old/new 0.6B regression. Actual-model qualification and independent
+launch reviews remain separate evidence gates.
+
 [Training-time multidataset evaluation](MULTIDATASET_EVALUATION.md) extends the
 shared validation callback with independent LM/downstream cadence, frozen
 baseline deltas, complete-suite macro scores, durable retry/resume and existing

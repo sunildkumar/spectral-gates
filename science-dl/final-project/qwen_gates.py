@@ -30,6 +30,7 @@ from pathlib import Path
 import torch
 from torch import Tensor, nn
 
+from model_spec import MODELS, model_identity, validate_resolved
 from spectral_gating import Formulation, SpectralLinear
 
 MODEL = "Qwen/Qwen3-0.6B-Base"
@@ -41,7 +42,7 @@ CHECKPOINT_VERSION = 1
 DIAGNOSTIC_TOLERANCES = {"weight_relative": 1e-5, "output_atol": 1e-4, "output_rtol": 1e-4}
 
 
-def load_pretrained(*, allow_download=False):
+def load_pretrained(*, allow_download=False, spec=None):
     """Load the pinned FP32 Qwen model/tokenizer on CPU with verified provenance.
 
     Verify both cached configuration paths against the immutable snapshot SHA.
@@ -52,19 +53,35 @@ def load_pretrained(*, allow_download=False):
     from transformers import AutoModelForCausalLM, AutoTokenizer
     from transformers.utils.hub import cached_file, extract_commit_hash
 
-    options = {"revision": REVISION, "local_files_only": not allow_download}
+    identity = {"name": MODEL, "revision": REVISION} if spec is None else spec["model"]
+    name, revision = identity["name"], identity["revision"]
+    if name not in MODELS or re.fullmatch(r"[0-9a-f]{40}", revision) is None:
+        raise ValueError("Expected supported checkpoint and immutable revision")
+    options = {"revision": revision, "local_files_only": not allow_download}
+    if spec is not None:
+        from model_spec import checked_file, validate_files
+
+        snapshot = validate_files(spec)
+        options["cache_dir"] = str(snapshot.parents[2])
+        for reference in spec["files"]:
+            expected = checked_file(reference)
+            actual = cached_file(name, expected.name, **options)
+            if Path(actual).resolve() != expected.resolve():
+                raise ValueError("Loaded cache files differ from the prepared model manifest")
     for filename in ("config.json", "tokenizer_config.json"):
-        path = cached_file(MODEL, filename, **options)
-        if extract_commit_hash(path, None) != REVISION:
+        path = cached_file(name, filename, **options)
+        if extract_commit_hash(path, None) != revision:
             raise ValueError(f"Resolved {filename} does not match immutable revision")
-    tokenizer = AutoTokenizer.from_pretrained(MODEL, **options)
+    tokenizer = AutoTokenizer.from_pretrained(name, **options)
     model = AutoModelForCausalLM.from_pretrained(
-        MODEL, dtype=torch.float32, attn_implementation="eager", **options
+        name, dtype=torch.float32, attn_implementation="eager", **options
     )
-    if model.config._name_or_path != MODEL or model.config.model_type != "qwen3":
+    if model.config._name_or_path != name or model.config.model_type != "qwen3":
         raise ValueError("Loaded model identity disagrees with the pinned checkpoint")
-    model.config._commit_hash = REVISION
+    model.config._commit_hash = revision
     model.config.use_cache = False
+    if spec is not None:
+        validate_resolved(model, spec)
     return model, tokenizer
 
 
@@ -125,7 +142,7 @@ def _validate_model(model: nn.Module, revision: str) -> None:
     config = getattr(model, "config", None)
     if (
         getattr(config, "model_type", None) != "qwen3"
-        or getattr(config, "_name_or_path", None) != MODEL
+        or getattr(config, "_name_or_path", None) not in MODELS
         or getattr(config, "_commit_hash", None) != revision
     ):
         raise ValueError("Base model identity/revision does not match the declared Qwen checkpoint")
@@ -458,7 +475,7 @@ def apply_gates(
     model: nn.Module,
     targets: list[GateTarget],
     *,
-    model_revision: str = REVISION,
+    model_revision: str | None = None,
     factor_artifacts: dict[str, dict] | None = None,
 ) -> GatedModelHandle:
     """Replace the configured linear layers with spectral gates and return their handle.
@@ -472,6 +489,9 @@ def apply_gates(
     logits remain trainable. A failure during installation restores the original
     modules and requires_grad flags.
     """
+    identity = model_identity(model)
+    if model_revision is None:
+        model_revision = REVISION if identity["name"] == MODEL else identity["revision"]
     _validate_model(model, model_revision)
     resolved = resolve_targets(model, targets)
     paths = [entry.module_path for entry in resolved]
@@ -497,9 +517,9 @@ def apply_gates(
         entries.append(_manifest_entry(entry, original, module, artifact["provenance"]))
     manifest = {
         "format_version": CHECKPOINT_VERSION,
-        "model": MODEL,
+        "model": identity["name"],
         "model_revision": model_revision,
-        "tokenizer": MODEL,
+        "tokenizer": identity["name"],
         "tokenizer_revision": model_revision,
         "dtype": "float32",
         "module_paths": paths,
@@ -510,7 +530,7 @@ def apply_gates(
 
 
 def load_gates(
-    model: nn.Module, checkpoint: dict, *, expected_revision: str = REVISION
+    model: nn.Module, checkpoint: dict, *, expected_revision: str | None = None
 ) -> GatedModelHandle:
     """Install saved factors and learned gates into an ungated copy of the base model.
 
@@ -522,6 +542,9 @@ def load_gates(
     Validate and construct every replacement before changing the model. Loading
     reuses the exact saved factors and does not compute an SVD.
     """
+    identity = model_identity(model)
+    if expected_revision is None:
+        expected_revision = REVISION if identity["name"] == MODEL else identity["revision"]
     _validate_model(model, expected_revision)
     if checkpoint.get("version") != CHECKPOINT_VERSION:
         raise ValueError("Unsupported gate checkpoint version")
@@ -530,9 +553,9 @@ def load_gates(
         manifest.get(key) != expected
         for key, expected in {
             "format_version": CHECKPOINT_VERSION,
-            "model": MODEL,
+            "model": identity["name"],
             "model_revision": expected_revision,
-            "tokenizer": MODEL,
+            "tokenizer": identity["name"],
             "tokenizer_revision": expected_revision,
             "dtype": "float32",
         }.items()

@@ -30,6 +30,7 @@ from supervised_campaign import (
     hardware,
     lease,
     measurement_configuration,
+    plan_model_spec,
     snapshot_sources,
     verify_snapshot,
     write_json,
@@ -93,16 +94,30 @@ def audit_membership(manifest, pools):
     }
 
 
-def make_plan(output, head):
+def make_plan(output, head, *, gate_artifacts_path=None, lora_artifacts_path=None):
     """Bind published checkpoint registries and all destination identities."""
     gate_artifacts = json.loads(
-        (PROJECT / "experiments/gates/supervised-campaign/artifacts.json").read_text()
+        Path(
+            gate_artifacts_path or PROJECT / "experiments/gates/supervised-campaign/artifacts.json"
+        ).read_text()
     )
     lora_artifacts = json.loads(
-        (PROJECT / "experiments/lora/supervised-baseline/artifacts.json").read_text()
+        Path(
+            lora_artifacts_path or PROJECT / "experiments/lora/supervised-baseline/artifacts.json"
+        ).read_text()
     )
     gate_plan = json.loads(checked(gate_artifacts["plan"]).read_text())
     old_plan = json.loads(checked(lora_artifacts["plan"]).read_text())
+    spec = plan_model_spec(gate_plan)
+    if gate_plan["model"] != old_plan["model"] or gate_plan.get("model_spec") != old_plan.get(
+        "model_spec"
+    ):
+        raise ValueError("Gate/LoRA model manifest mismatch")
+    expected_paths = (
+        [t["module_path"] for t in spec["targets"]]
+        if spec is not None
+        else [f"model.layers.{i}.mlp.{p}" for i in range(28) for p in qg.PROJECTIONS]
+    )
     manifest, pools = load_contract(checked(old_plan["contract"]))
     jobs = []
     initial_hashes = {}
@@ -113,6 +128,11 @@ def make_plan(output, head):
         for entry in entries:
             checked(entry["selected"])
             report = json.loads(checked(entry["report"]).read_text())
+            if spec is not None and (
+                entry.get("model") != spec["model"]
+                or entry.get("model_spec") != gate_plan["model_spec"]
+            ):
+                raise ValueError("Registry model identity mismatch")
             if not report["checks"] or not all(report["checks"].values()):
                 raise ValueError("Upstream required checks failed")
             family = entry["formulation"]
@@ -168,11 +188,10 @@ def make_plan(output, head):
                 "source": None,
                 "family": family,
                 "phase": "gates",
-                "checkpoint": reference(
-                    Path(gate_plan["artifact_root"])
-                    / "runs"
-                    / ("counterfact-" + family)
-                    / "initial-gates.pt"
+                "checkpoint": next(
+                    e["checkpoint"]
+                    for e in initial_checkpoints
+                    if e["source"] == "counterfact" and e["family"] == family
                 ),
             }
             for family in ("independent", "cutoff")
@@ -196,8 +215,12 @@ def make_plan(output, head):
             if snapshot.get("format") != "referenced-original-factors":
                 raise ValueError("Expected original-factor gate checkpoint")
             refs = {path: e["factor_reference"] for path, e in snapshot["targets"].items()}
-            if len(refs) != 84 or (factor_references is not None and refs != factor_references):
-                raise ValueError("Gate models do not share all 84 original factors")
+            if list(refs) != expected_paths or (
+                factor_references is not None and refs != factor_references
+            ):
+                raise ValueError("Gate models do not share all ordered original factors")
+            if spec is not None and refs != spec["factors"]:
+                raise ValueError("Transfer factor/model manifest mismatch")
             factor_references = refs
     for ref in factor_references.values():
         checked(ref)
@@ -225,7 +248,9 @@ def make_plan(output, head):
         "devices": devices,
         "jobs": jobs,
         "batch_size": 4,
-        "model": {"name": qg.MODEL, "revision": qg.REVISION},
+        "model": gate_plan["model"],
+        **({"model_spec": gate_plan["model_spec"]} if spec is not None else {}),
+        **({"execution": gate_plan["execution"]} if "execution" in gate_plan else {}),
         "audit": audit_membership(manifest, pools),
         "factor_references": factor_references,
         "shared_initial_parameter_hashes": initial_hashes,
@@ -291,6 +316,11 @@ def load_plan(path):
     if content_digest(plan) != identity:
         raise ValueError("Transfer plan identity mismatch")
     plan["identity_sha256"] = identity
+    spec = plan_model_spec(plan)
+    if ("model" in plan or spec is not None) and plan["model"] != (
+        spec["model"] if spec is not None else {"name": qg.MODEL, "revision": qg.REVISION}
+    ):
+        raise ValueError("Transfer model identity mismatch")
     return plan
 
 
@@ -360,14 +390,29 @@ def execute(plan, job, device, *, qualification=False):
     data = destinations(manifest, pools)
     if audit_membership(manifest, pools) != plan["audit"]:
         raise ValueError("Common membership changed")
-    model, tokenizer = qg.load_pretrained()
-    model.to("cuda:0").eval().requires_grad_(False)
+    spec = plan_model_spec(plan)
+    model, tokenizer = qg.load_pretrained(**({} if spec is None else {"spec": spec}))
+    expected_paths = (
+        [t["module_path"] for t in spec["targets"]]
+        if spec is not None
+        else [
+            f"model.layers.{i}.mlp.{p}"
+            for i in range(model.config.num_hidden_layers)
+            for p in qg.PROJECTIONS
+        ]
+    )
+    offload_originals = plan.get("execution", {}).get("originals_on_cpu", False) and job[
+        "family"
+    ] in ("independent", "cutoff")
+    model.to("cpu" if offload_originals else "cuda:0").eval().requires_grad_(False)
     original = frozen_digest(model)
     handle = None
     if job["family"] != "base":
         snapshot = torch.load(checked(job["checkpoint"]), map_location="cpu", weights_only=True)
         if job["family"] == "lora":
-            handle = LoRACheckpoints().load(model, snapshot)
+            handle = LoRACheckpoints(**({} if spec is None else {"spec": spec})).load(
+                model, snapshot
+            )
         else:
             if {e["formulation"] for e in snapshot["targets"].values()} != {job["family"]}:
                 raise ValueError("Gate family identity mismatch")
@@ -375,18 +420,21 @@ def execute(plan, job, device, *, qualification=False):
                 [
                     (path, envelope["factor_reference"]["path"])
                     for path, envelope in snapshot["targets"].items()
-                ]
+                ],
+                **({"execution_device": "cuda:0"} if offload_originals else {}),
             )
             handle = codec.load(model, snapshot)
-        if len(handle.module_paths) != 84:
-            raise ValueError("Expected 84 original MLP targets")
+        if handle.module_paths != expected_paths:
+            raise ValueError("Expected all ordered original MLP targets")
+    if offload_originals:
+        model.to("cuda:0")
     model.eval().requires_grad_(False)
     before = state_digest(model)
     report = {
         "job": job,
         "plan": plan["identity_sha256"],
         "device": device,
-        "measurement_configuration": measurement_configuration(plan["batch_size"]),
+        "measurement_configuration": measurement_configuration(plan["batch_size"], spec=spec),
         "columns": {},
         "checks": {},
         "repeat_fixtures": {},

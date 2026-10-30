@@ -23,6 +23,7 @@ import subprocess
 import sys
 import tarfile
 import time
+from copy import deepcopy
 from dataclasses import asdict, replace
 from importlib.metadata import distribution, version
 from pathlib import Path
@@ -35,6 +36,7 @@ from experiment_tracking import start_tracking
 from gate_data import AnswerOnlyCollator, answer_loss
 from gate_evaluation import content_digest, file_digest
 from gate_training import EpochSampler, GateTrainer, RunConfig, require_single_device
+from model_spec import discover_targets, load_spec, near_open_settings
 from qwen_recovery import frozen_digest
 from referenced_factors import ReferencedFactors
 from supervised_tasks import TASKS, TRUTHFUL, checked, evaluate_task, load_contract, task_data
@@ -87,9 +89,9 @@ def append_json(path, value):
         stream.write(json.dumps(value, ensure_ascii=False, allow_nan=False) + "\n")
 
 
-def measurement_configuration(batch_size):
+def measurement_configuration(batch_size, spec=None):
     return {
-        "model": {"name": qg.MODEL, "revision": qg.REVISION},
+        "model": {"name": qg.MODEL, "revision": qg.REVISION} if spec is None else spec["model"],
         "batch_size": batch_size,
         "max_length": 2048,
         "software": {
@@ -203,8 +205,153 @@ def load_plan(path):
     checked(plan["contract"])
     for ref in plan.get("factor_configuration", {}).values():
         checked(ref)
-    if plan["model"] != {"name": qg.MODEL, "revision": qg.REVISION}:
+    spec = plan_model_spec(plan)
+    if plan["model"] != (
+        {"name": qg.MODEL, "revision": qg.REVISION} if spec is None else spec["model"]
+    ):
         raise ValueError("Pinned model mismatch")
+    return plan
+
+
+def plan_model_spec(plan):
+    """Resolve the optional hashed scaling manifest without altering legacy plans."""
+    reference = plan.get("model_spec")
+    return None if reference is None else load_spec(checked(reference))
+
+
+def configure_model_plan(base, spec_path, execution):
+    """Configure the existing worker's jobs for bounded scaling preparation.
+
+    Execution settings declare HOST+UUID devices, task/method microbatches and
+    candidate rates. Pilots restart independently and never assess held-out rows.
+    Full fits require one selected rate and a hashed pilot-review record per job.
+    This function prepares a plan; it does not allocate devices or launch work.
+    """
+    spec = load_spec(spec_path)
+    if execution.get("example_model", spec["model"]) != spec["model"]:
+        raise ValueError("Execution example model identity mismatch")
+    if type(execution.get("originals_on_cpu", False)) is not bool:
+        raise ValueError("originals_on_cpu must be an explicit boolean")
+    stage = execution["stage"]
+    if stage not in ("qualify", "pilot", "fit"):
+        raise ValueError("Expected qualify, pilot or fit")
+    plan = deepcopy(base)
+    plan.pop("identity_sha256")
+    devices = execution["devices"]
+    if not devices or len({(d["host"], d["uuid"]) for d in devices}) != len(devices):
+        raise ValueError("Declare unique host-qualified GPU devices")
+    jobs = []
+    expected = {(t, f) for t in TASKS for f in ("independent", "cutoff", "lora")}
+    settings = execution["jobs"]
+    if (
+        len(settings) != len(expected)
+        or {(s["task"], s["formulation"]) for s in settings} != expected
+    ):
+        raise ValueError("Declare exactly eight tasks and three methods")
+    for setting in settings:
+        task, family = setting["task"], setting["formulation"]
+        template = next(
+            j for j in base["jobs"] if j["task"] == task and j["formulation"] == "independent"
+        )
+        micro = setting["microbatch_size"]
+        if type(micro) is not int or micro < 1 or 128 % micro:
+            raise ValueError("Microbatch must divide effective batch 128")
+        rates = setting["learning_rates"]
+        if (
+            not 1 <= len(rates) <= 3
+            or len(set(rates)) != len(rates)
+            or any(
+                isinstance(r, bool)
+                or not isinstance(r, (float, int))
+                or not math.isfinite(r)
+                or r <= 0
+                for r in rates
+            )
+        ):
+            raise ValueError("Declare one to three finite positive LR candidates")
+        if stage == "fit":
+            if len(rates) != 1:
+                raise ValueError("Full fit requires one selected learning rate")
+            checked(setting["pilot_review"])
+            checked(setting["qualification_review"])
+        for rate in rates:
+            job = deepcopy(template)
+            job.update(formulation=family, mode=stage, effective_batch=128)
+            policy = ExposurePolicy(
+                **(
+                    {"budget_epochs": 0.5}
+                    if stage == "pilot"
+                    else {"patience_epochs": 10}
+                    if stage == "qualify"
+                    else {}
+                )
+            )
+            resolved = policy.resolve(job["fitting_rows"], micro, 128 // micro)
+            ceiling = (
+                3
+                if stage == "qualify"
+                else int(0.5 * job["fitting_rows"] // 128)
+                if stage == "pilot"
+                else resolved["max_steps"]
+            )
+            if ceiling < 1:
+                raise ValueError("Insufficient rows for a bounded pilot")
+            job["run_config"].update(
+                microbatch_size=micro,
+                accumulation_steps=128 // micro,
+                learning_rate=rate,
+                max_steps=ceiling,
+                validation_steps=1 if stage == "qualify" else resolved["validation_steps"],
+                save_steps=1 if stage == "qualify" else min(resolved["updates_per_epoch"], ceiling),
+            )
+            job.update(
+                policy=asdict(policy),
+                resolved=resolved,
+                evaluation_batch=setting["evaluation_batch"],
+                id=f"{task}-{family}-{stage}-lr{rate:g}",
+                model=spec["model"],
+                resource_requirements=setting["resource_requirements"],
+            )
+            job["device"] = devices[setting["device_index"]]
+            if stage == "qualify":
+                job["qualification_selection_groups"] = 4
+            job["output"] = str(Path(plan["artifact_root"]) / stage / job["id"])
+            job["initialization"] = (
+                {
+                    "mapping": "fractional-rank-last-gate-0.99-v1",
+                    "temperature_fraction": 32 / 1024,
+                    "last_gate": 0.99,
+                }
+                if family == "cutoff"
+                else (
+                    {"independent_gates": 0.99}
+                    if family == "independent"
+                    else {"implementation": "peft", "version": "0.21.0", "rank": 1, "alpha": 1}
+                )
+            )
+            job["review"] = {
+                k: setting[k] for k in ("pilot_review", "qualification_review") if k in setting
+            }
+            jobs.append(job)
+    plan.update(
+        schema_version=3,
+        execution_stage=stage,
+        jobs=jobs,
+        devices=devices,
+        model=spec["model"],
+        model_spec={"path": str(Path(spec_path).resolve()), "sha256": file_digest(spec_path)},
+        numerics=spec["execution"],
+        execution={"originals_on_cpu": bool(execution.get("originals_on_cpu", False))},
+        lease_root=str(
+            Path(
+                execution.get("lease_root", Path(base["artifact_root"]).parent / "device-leases")
+            ).resolve()
+        ),
+        runtime_overlay={"packages": []},
+        scope="frozen eight-task scaling; no assessment during pilots/qualification",
+        pilot_selection="primary score, CE, earliest selected step, lower LR; restart fresh",
+    )
+    plan["identity_sha256"] = content_digest(plan)
     return plan
 
 
@@ -350,7 +497,7 @@ def fitting_loss(model, rows, collator, batch_size):
     return {"ce": nll / tokens, "answer_nll": nll, "answer_tokens": tokens}
 
 
-def install_factors(model, root, formulation):
+def install_factors(model, root, formulation, spec=None):
     """Load only original factor tensors and initialize fresh all-MLP gates."""
     # Reuse the established factor loader; its historical fitting policy is unused.
     directory = PROJECT / "experiments/gates/task-learning"
@@ -365,27 +512,33 @@ def install_factors(model, root, formulation):
         path: {"path": str(source.resolve()), "sha256": file_digest(source)}
         for path, source in sources
     }
+    discovered = discover_targets(model)
+    expected = [target["module_path"] for target in discovered]
+    if [path for path, _ in sources] != expected:
+        raise ValueError("Expected all ordered MLP projections")
+    if spec is not None and (discovered != spec["targets"] or refs != spec["factors"]):
+        raise ValueError("Factor model manifest identity mismatch")
     if not acceptance["accepted_roundoff"] or acceptance["factor_sources"] != refs:
         raise ValueError("Original-factor numerical acceptance identity mismatch")
-    for target in targets:
+    for target, descriptor in zip(targets, discovered, strict=True):
         if target.formulation != formulation:
             raise ValueError("Mixed formulation")
         if formulation == "independent" and target.initial_gates != 0.99:
             raise ValueError("Independent initialization must be 0.99")
-        if formulation == "cutoff" and (
-            target.temperature != 32 or target.initial_cutoff is None or target.cutoff_bound is None
+        settings = near_open_settings(descriptor["rank"], formulation)
+        if formulation == "cutoff" and any(
+            getattr(target, key) != value for key, value in settings.items()
         ):
             raise ValueError("Versioned near-open cutoff mapping required")
     handle = install_configured(model, targets, sources)
-    expected = [
-        f"model.layers.{layer}.mlp.{projection}"
-        for layer in range(28)
-        for projection in qg.PROJECTIONS
-    ]
     if handle.module_paths != expected:
-        raise ValueError("Expected all 84 ordered MLP projections")
+        raise ValueError("Expected all ordered MLP projections")
     count = sum(p.numel() for _, p in handle.gate_parameters())
-    if count != (86016 if formulation == "independent" else 84):
+    if count != (
+        sum(target["rank"] for target in discovered)
+        if formulation == "independent"
+        else len(discovered)
+    ):
         raise ValueError("Unexpected trainable gate count")
     if formulation == "cutoff" and any(
         abs(float(module.gates[-1].detach()) - 0.99) > 1e-6
@@ -549,13 +702,13 @@ def compare_recovery(output):
     }
 
 
-def assessment(model, tokenizer, manifest, pools, task, output, batch_size):
+def assessment(model, tokenizer, manifest, pools, task, output, batch_size, spec=None):
     """Score fixed reference rows, keeping TruthfulQA's secondary variants separate."""
     results = {}
     for variant in TRUTHFUL if task == "truthfulqa" else (None,):
         data = task_data(manifest, pools, task, "assessment", variant=variant)
         result = evaluate_task(model, tokenizer, data, batch_size=batch_size)
-        result["measurement_configuration"] = measurement_configuration(batch_size)
+        result["measurement_configuration"] = measurement_configuration(batch_size, spec=spec)
         path = Path(output) / f"{variant or task}.json"
         write_json(path, result)
         results[variant or task] = {
@@ -610,11 +763,9 @@ def execute(
     lora = job["formulation"] == "lora"
     if mode != "smoke" and approval != plan["identity_sha256"]:
         raise ValueError("Full fits require orchestrator approval of this exact plan digest")
-    if mode not in ("smoke", "fit", "pilot", "qualify") or (
-        mode in ("pilot", "qualify") and not lora
-    ):
+    if mode not in ("smoke", "fit", "pilot", "qualify"):
         raise ValueError("Unsupported campaign mode or intervention")
-    if lora and job.get("mode", mode) != mode:
+    if job.get("mode", mode) != mode:
         raise ValueError("Execution mode differs from the approved job")
     frozen_model_digest = frozen_digest
     if lora:
@@ -672,8 +823,12 @@ def execute(
                 selection = qualification_selection(
                     selection, groups=job["qualification_selection_groups"]
                 )
-            model, tokenizer = qg.load_pretrained()
-            model.to("cuda:0").eval().requires_grad_(False)
+            spec = plan_model_spec(plan)
+            model, tokenizer = qg.load_pretrained(**({} if spec is None else {"spec": spec}))
+            offload_originals = (
+                plan.get("execution", {}).get("originals_on_cpu", False) and not lora
+            )
+            model.to("cpu" if offload_originals else "cuda:0").eval().requires_grad_(False)
             source_digest = frozen_model_digest(model)
             if lora:
                 identity_inputs = torch.tensor(
@@ -681,8 +836,8 @@ def execute(
                 )
                 with torch.inference_mode():
                     original_logits = model(identity_inputs, use_cache=False).logits.cpu()
-                handle = install_lora(model)
-                codec = LoRACheckpoints()
+                handle = install_lora(model, **({} if spec is None else {"spec": spec}))
+                codec = LoRACheckpoints(**({} if spec is None else {"spec": spec}))
                 with torch.inference_mode():
                     initial_logits = model(identity_inputs, use_cache=False).logits.cpu()
                 report["initial_identity"] = {
@@ -701,10 +856,16 @@ def execute(
                 require_checks(report)
             else:
                 handle, report["factors"] = install_factors(
-                    model, plan["factors_root"], job["formulation"]
+                    model,
+                    plan["factors_root"],
+                    job["formulation"],
+                    **({} if spec is None else {"spec": spec}),
                 )
+                if offload_originals:
+                    model.to("cuda:0")
                 codec = ReferencedFactors(
-                    [(path, ref["path"]) for path, ref in report["factors"]["sources"].items()]
+                    [(path, ref["path"]) for path, ref in report["factors"]["sources"].items()],
+                    **({"execution_device": "cuda:0"} if offload_originals else {}),
                 )
             frozen = frozen_model_digest(model)
             torch.save(codec.snapshot(handle), output / "initial-gates.pt")
@@ -726,6 +887,8 @@ def execute(
             )
             config_identity = {
                 "plan": plan["identity_sha256"],
+                "model": plan.get("model", {"name": qg.MODEL, "revision": qg.REVISION}),
+                **({"model_spec": plan["model_spec"]} if "model_spec" in plan else {}),
                 "job": job,
                 "task_identity": task.identity,
                 "source_head": plan["source_head"],
@@ -909,6 +1072,7 @@ def execute(
                         job["task"],
                         output / "assessment/selected",
                         job["evaluation_batch"],
+                        **({} if spec is None else {"spec": spec}),
                     )
                 handle.restore()
                 handle = codec.load(
@@ -928,6 +1092,7 @@ def execute(
                         job["task"],
                         output / "assessment/initial",
                         job["evaluation_batch"],
+                        **({} if spec is None else {"spec": spec}),
                     )
                 replay = RecoveryProbe(output, boundary=max(1, resume_step), replay=True)
                 recovery = GateTrainer(
@@ -950,6 +1115,8 @@ def execute(
                 handle.restore()
                 handle = None
                 if mode == "fit":
+                    if offload_originals:
+                        model.to("cuda:0")
                     report["base_assessment"] = baseline(
                         model,
                         tokenizer,
@@ -959,6 +1126,7 @@ def execute(
                         output / "assessment/base",
                         job["evaluation_batch"],
                         Path(plan["contract"]["path"]).parent / "baseline-plan.json",
+                        **({} if spec is None else {"spec": spec}),
                     )
             if handle is not None:
                 handle.restore()
@@ -987,6 +1155,8 @@ def execute(
                 "task": job["task"],
                 "formulation": job["formulation"],
                 "plan": plan["identity_sha256"],
+                "model": plan.get("model", {"name": qg.MODEL, "revision": qg.REVISION}),
+                **({"model_spec": plan["model_spec"]} if "model_spec" in plan else {}),
                 "data": task.identity,
                 "selection": report["selection"],
                 "selected": {
@@ -1007,17 +1177,17 @@ def execute(
     return report
 
 
-def baseline(model, tokenizer, manifest, pools, task, output, batch_size, plan_path):
+def baseline(model, tokenizer, manifest, pools, task, output, batch_size, plan_path, spec=None):
     """Reuse complete identity-bound predictions; otherwise measure the whole role."""
-    plan = json.loads(Path(plan_path).read_text())
+    plan = json.loads(Path(plan_path).read_text()) if spec is None else None
     results = {}
     for variant in TRUTHFUL if task == "truthfulqa" else (task,):
         data = task_data(
             manifest, pools, task, "assessment", variant=variant if task == "truthfulqa" else None
         )
-        entry = plan["tasks"][variant]
-        reuse = entry["assessment"]
-        if reuse["status"] == "reused-complete":
+        entry = plan["tasks"][variant] if plan is not None else None
+        reuse = entry["assessment"] if entry is not None else {"status": "new-model-control"}
+        if spec is None and reuse["status"] == "reused-complete":
             if reuse["identity"] != data.identity:
                 raise ValueError("Reused baseline membership mismatch")
             with checked(entry["predictions"]).open() as stream:
@@ -1036,7 +1206,7 @@ def baseline(model, tokenizer, manifest, pools, task, output, batch_size, plan_p
             }
         else:
             result = evaluate_task(model, tokenizer, data, batch_size=batch_size)
-            result["measurement_configuration"] = measurement_configuration(batch_size)
+            result["measurement_configuration"] = measurement_configuration(batch_size, spec=spec)
         path = Path(output) / f"{variant}.json"
         write_json(path, result)
         results[variant] = {"path": str(path), "sha256": file_digest(path)}
@@ -1281,6 +1451,8 @@ def main():
     prepare.add_argument(
         "--freeze", action="store_true", help="Export committed sources and bind them to the plan"
     )
+    prepare.add_argument("--model-spec", type=Path)
+    prepare.add_argument("--execution-config", type=Path)
     run = sub.add_parser("run")
     run.add_argument("--plan", type=Path, required=True)
     run.add_argument("--job", required=True)
@@ -1310,6 +1482,12 @@ def main():
                 ["git", "rev-parse", "HEAD"], cwd=PROJECT, text=True
             ).strip(),
         )
+        if bool(args.model_spec) != bool(args.execution_config):
+            raise ValueError("Supply both --model-spec and --execution-config")
+        if args.model_spec:
+            plan = configure_model_plan(
+                plan, args.model_spec, json.loads(args.execution_config.read_text())
+            )
         if args.freeze:
             plan.pop("identity_sha256")
             plan["source_snapshot"] = snapshot_sources(

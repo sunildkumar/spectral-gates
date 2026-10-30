@@ -1,6 +1,10 @@
 # 027: Generalize the supervised runner across Qwen3 Base sizes
 
-**Status:** Planned; specification only. **Dependencies:** Reviewed implementations
+**Status:** Implementation draft; actual 0.6B old/new regression and independent
+review remain unverified. **DO NOT MERGE — required verification failed.**
+Missing actual-model regression evidence blocks readiness; synthetic checks do
+not substitute. See [the maintained API and command guide](../SCALING.md).
+**Dependencies:** Reviewed implementations
 and artifacts from 021–025; verify their current PR states and exact heads.
 
 ## Question and scope
