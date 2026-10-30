@@ -1,0 +1,129 @@
+{
+  "status": "ACCEPTED for ONE exact strict 1.7B seven-form control launch under root delegation, after live physical occupancy and lease checks",
+  "scientific_status": "DO NOT MERGE \u2014 original required CE verification remains failed",
+  "plan": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/fp64-strict-controls-review-r1/plan.json",
+    "sha256": "cf4fa77a2b44a81f2c9e6c508571669f01ac007101e3f3276cebf880deb5d78f"
+  },
+  "source_manifest": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/sources/fp64-preparation-r1/source-manifest.json",
+    "sha256": "ba172fbadc1d0abe5e1bf8681ac5e263d8221f22af07b0505850c2ad589c68e1"
+  },
+  "source_files_verified": 210,
+  "changed_files_from_r3": [
+    "prepare_scaling_models.py",
+    "tests/test_prepare_scaling_models.py"
+  ],
+  "model_manifest": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/1.7B-fp64-svd-cast-r1/model-manifest.json",
+    "sha256": "4b14ce20ec3c7afbbc4eb1dbca9bb14751c0290173095e8f2f00e2b8887c7fef"
+  },
+  "model_identity_sha256": "6ef72eeac4a9076632b5514259a5232d683325c292790950a2a4d2cee05bfd92",
+  "prior_84_factor_identity_review": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/audit/review-v11/fp64-factor-basis-review-r1.json",
+    "sha256": "3d08d80837ad63f18f93b042b937a3993cabc12de401130c832faf2db994aaed"
+  },
+  "bundle": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/1.7B-fp64-svd-cast-r1/control-fixtures-r1/fixture-bundle.json",
+    "sha256": "7b47e0663422345b0e9256824817338af26eef16e7b521e0f834b6267403d8cc"
+  },
+  "bundle_changed_fields": [
+    "model_identity_sha256",
+    "identity_sha256"
+  ],
+  "bundle_identity_sha256": "cfd939aecc3d3c37be4bed17517f8b3cfcfd9b8a3a90aa4a51cdef0dbcc00c7d",
+  "same_semantics_tokenization_and_numerical_batch_bytes": true,
+  "all_declared_input_and_evidence_hashes_verified": true,
+  "strict_mode": true,
+  "forms": [
+    "source",
+    "source_repeat",
+    "dense_svd",
+    "factorized_open",
+    "independent_near_open",
+    "cutoff_near_open",
+    "lora_zero"
+  ],
+  "task_count": 8,
+  "scored_rows_per_form": 40,
+  "script": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/fp64-strict-controls-review-r1/run-1.7B-strict.sh",
+    "sha256": "50e41ee91cdfbe408b9e0f8207631dd56d4a36abb38aecb5f4dfcf831e095bb6"
+  },
+  "command": "bash /millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/fp64-strict-controls-review-r1/run-1.7B-strict.sh",
+  "parsed_argv": [
+    "uv",
+    "run",
+    "--no-sync",
+    "--project",
+    "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/sources/fp64-preparation-r1",
+    "python",
+    "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/sources/fp64-preparation-r1/qualify_scaling_controls.py",
+    "run",
+    "--model-manifest",
+    "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/1.7B-fp64-svd-cast-r1/model-manifest.json",
+    "--model-manifest-sha256",
+    "4b14ce20ec3c7afbbc4eb1dbca9bb14751c0290173095e8f2f00e2b8887c7fef",
+    "--bundle",
+    "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/1.7B-fp64-svd-cast-r1/control-fixtures-r1/fixture-bundle.json",
+    "--bundle-sha256",
+    "7b47e0663422345b0e9256824817338af26eef16e7b521e0f834b6267403d8cc",
+    "--source-manifest",
+    "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/sources/fp64-preparation-r1/source-manifest.json",
+    "--source-manifest-sha256",
+    "ba172fbadc1d0abe5e1bf8681ac5e263d8221f22af07b0505850c2ad589c68e1",
+    "--output",
+    "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/1.7B-fp64-svd-cast-r1/prediction-controls-4090-r1-strict",
+    "--device",
+    "cuda:0",
+    "--host",
+    "bumbershoot2",
+    "--gpu-uuid",
+    "GPU-78f61f97-3526-216d-f682-95adf299afe8",
+    "--lease-root",
+    "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/device-leases"
+  ],
+  "parsed_environment": {
+    "CUDA_VISIBLE_DEVICES": "GPU-78f61f97-3526-216d-f682-95adf299afe8",
+    "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+    "UV_PROJECT_ENVIRONMENT": "/tmp/ticket024-peft-test",
+    "UV_CACHE_DIR": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/uv-cache",
+    "TMPDIR": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/tmp",
+    "MPLCONFIGDIR": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/tmp/matplotlib",
+    "HF_HUB_CACHE": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/hub",
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "8",
+    "MKL_NUM_THREADS": "8",
+    "TOKENIZERS_PARALLELISM": "false"
+  },
+  "output": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/1.7B-fp64-svd-cast-r1/prediction-controls-4090-r1-strict",
+  "console": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/1.7B-fp64-svd-cast-r1/prediction-controls-4090-r1-strict-console.log",
+  "output_fresh_at_review": true,
+  "observed_NFS_free_bytes": 88119443456,
+  "lease_observed_released": true,
+  "live_physical_occupancy_check_required_at_launch": true,
+  "restrictions": [
+    "One launch on root-allocated B2GPU1 only; root or 028 must avoid duplicate launch and recheck live physical occupancy/existing lease immediately before execution",
+    "No automatic retry, source/runtime mutation or existing output overwrite",
+    "All original CE, relative, identity, prediction, primary, finite and state criteria remain active; no collect-ce-violations flag",
+    "No fitting, 4B, model-execution precision change, scientific acceptance artifact or tolerance waiver"
+  ],
+  "accepted_roundoff": false,
+  "original_CE_failure_resolved": false,
+  "exact_expected_flag_set_verified": [
+    "--bundle",
+    "--bundle-sha256",
+    "--device",
+    "--gpu-uuid",
+    "--host",
+    "--lease-root",
+    "--model-manifest",
+    "--model-manifest-sha256",
+    "--output",
+    "--source-manifest",
+    "--source-manifest-sha256"
+  ],
+  "review_reader_correction": "Initial reader incorrectly expected twelve option/value pairs; the actual strict CLI has eleven. Exact expected flag set and each declared value now verify. This was a reader expectation issue, not a plan/source failure."
+}
