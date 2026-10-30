@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "DO NOT MERGE \u2014 full 1.7B diagnostic collection complete; dense and factorized required CE checks failed",
+  "status": "DO NOT MERGE \u2014 original required CE verification failed; new higher-accuracy basis passes CPU checks and awaits strict GPU controls",
   "models": [
     {
       "model": {
@@ -179,5 +179,11 @@
   "initial_numerical_floor_source_manifest": {
     "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/sources/qualification-source-v1/source-manifest.json",
     "sha256": "db4cea07906b7ab5f33865ecc82f2ffeb7b9e988bdcd80ffcc03f0b375306897"
+  },
+  "higher_accuracy_basis_recovery": {
+    "registry": "fp64-preparation-r1.json",
+    "status": "84 full-rank FP64-SVD/FP32-stored factors and actual CPU model-source identity passed; original factors/failures preserved",
+    "strict_GPU_controls": "Exact plan sealed; awaiting029acceptance and live device check, not launched",
+    "accepted_roundoff": false
   }
 }
