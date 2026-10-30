@@ -172,7 +172,13 @@ def test_freeze_seals_four_existing_worker_plans_and_blocks_false_acceptance(tmp
     for family in ("independent", "cutoff"):
         (tmp_path / f"{family}-targets.json").write_text("[]")
     monkeypatch.setattr(preparation, "load_contract", lambda path: (manifest, pools))
-    monkeypatch.setattr(lora_campaign, "runtime_manifest", lambda path: {"fixture": "runtime"})
+    core_paths = []
+
+    def runtime_manifest(path):
+        core_paths.append(Path(path))
+        return {"fixture": "runtime"}
+
+    monkeypatch.setattr(lora_campaign, "runtime_manifest", runtime_manifest)
     root = tmp_path / "qualification"
     settings = {
         "model_spec": preparation.reference(model_path),
@@ -217,12 +223,21 @@ def test_freeze_seals_four_existing_worker_plans_and_blocks_false_acceptance(tmp
     )
     refs = freeze(settings_path, acceptance_path)
     assert len(refs) == 4
+    from importlib.metadata import distribution
+
+    actual_core_site = Path(distribution("torch").locate_file("")).resolve()
+    assert core_paths == [actual_core_site.parents[2]]
+    assert core_paths[0] != Path(settings["runtime"])
     outputs = []
     for ref in refs:
         plan = json.loads(Path(ref["path"]).read_text())
         assert len(plan["jobs"]) == 6
         assert {j["formulation"] for j in plan["jobs"]} == {"independent", "cutoff", "lora"}
         assert plan["source_snapshot"] == settings["source_snapshot"]
+        assert plan["configuration_generator"] == preparation.reference(preparation.__file__)
+        runtime = json.loads(Path(plan["runtime_manifest"]["path"]).read_text())
+        assert runtime["execution_runtime"] == settings["runtime"]
+        assert runtime["resolved_torch_site_packages"] == str(actual_core_site)
         assert all(j["run_config"]["max_steps"] == 3 for j in plan["jobs"])
         assert all(
             j["run_config"]["microbatch_size"] * j["run_config"]["accumulation_steps"] == 128

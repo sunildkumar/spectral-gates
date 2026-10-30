@@ -10,6 +10,7 @@ and execution remain in supervised_campaign; this file launches no GPU work.
 import argparse
 import json
 import subprocess
+from importlib.metadata import distribution
 from pathlib import Path
 
 from gate_data import AnswerOnlyCollator
@@ -169,7 +170,10 @@ def freeze(settings_path, acceptance_path):
     from lora_campaign import runtime_manifest
 
     manifest, _ = load_contract(checked(settings["contract"]))
-    runtime = runtime_manifest(settings["runtime"])
+    core_site = Path(distribution("torch").locate_file("")).resolve()
+    runtime = runtime_manifest(core_site.parents[2])
+    runtime["execution_runtime"] = settings["runtime"]
+    runtime["resolved_torch_site_packages"] = str(core_site)
     plans = []
     for device in settings["devices"]:
         for micro in settings["microbatches"]:
@@ -228,6 +232,7 @@ def freeze(settings_path, acceptance_path):
             write_json(runtime_path, runtime)
             plan.update(
                 source_snapshot=settings["source_snapshot"],
+                configuration_generator=reference(__file__),
                 runtime_manifest=reference(runtime_path),
                 qualification_settings=reference(settings_path),
                 fixture_declaration=settings["fixture_declaration"],
