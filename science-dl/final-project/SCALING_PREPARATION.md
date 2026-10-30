@@ -1,10 +1,13 @@
 # Preparing scaling checkpoints
 
-**DO NOT MERGE — required verification failed.** Model-output acceptance,
-adapter training/reload/resume, all-task scoring, and 3090/4090 execution
-qualification are unverified. Preparation alone does not authorize research
-launches. The numerical CLI also requires the reviewed generalized integration
-from ticket 027; it must run from a frozen combined source snapshot.
+**DO NOT MERGE — required GPU shape qualification failed.** The fresh 1.7B
+basis has independently accepted bounded zero-update numerical controls; the
+fresh 4B basis has passed CPU source/factor identity checks only. Remaining
+model-output, training/reload/resume and hardware qualification gates are recorded
+in [the status registry](experiments/scaling/preparation/status-v1.json).
+Preparation alone does not authorize research launches. The numerical CLI also
+requires the reviewed generalized integration from ticket 027; it must run from
+a frozen combined source snapshot.
 
 `prepare_scaling_models.py` pins the two dense Base checkpoints, verifies each
 published file identity, and streams every original MLP projection through the
