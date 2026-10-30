@@ -130,10 +130,6 @@
     "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/factor-preparation-summary-v1.json",
     "sha256": "ad0bd945368b8f7afa1fe87ff853d20131686f0722e185aeaeac4c83ab32b9d1"
   },
-  "qualification_source_manifest": {
-    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/sources/qualification-source-v1/source-manifest.json",
-    "sha256": "db4cea07906b7ab5f33865ecc82f2ffeb7b9e988bdcd80ffcc03f0b375306897"
-  },
   "remaining_checks": [
     "actual model all-open/near-open outputs, losses and predictions",
     "LoRA zero-update identity and all-method finite learning/frozen state",
@@ -165,6 +161,19 @@
     "optimizer_steps": 0,
     "cpu_tests": "28 passed including preparation tests; two synthetic architectures, one actual tiny Qwen3 attention model",
     "actual_larger_model_execution": "not run; reviewed combined source/root allocation required",
-    "accepted_roundoff": false
+    "accepted_roundoff": false,
+    "sealed_input_registry": "control-inputs-r2.json",
+    "source_manifest": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/sources/phased-controls-r2/source-manifest.json",
+      "sha256": "b8a050ee341bab429e310fb648dc122b54744d3bab19d3ee897f2df720b2921e"
+    },
+    "review_plan": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/control-review-r2/plan.json",
+      "sha256": "404750937b10c9802e596731fc686d52558483c8d5a2332a12a87fc231828661"
+    }
+  },
+  "initial_numerical_floor_source_manifest": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/sources/qualification-source-v1/source-manifest.json",
+    "sha256": "db4cea07906b7ab5f33865ecc82f2ffeb7b9e988bdcd80ffcc03f0b375306897"
   }
 }
