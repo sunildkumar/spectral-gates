@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "incomplete; GPU execution and required qualification unverified",
+  "status": "CPU preparation and actual model/factor identity checks passed; GPU qualification unverified",
   "models": [
     {
       "model": {
@@ -49,7 +49,9 @@
           "device": "cpu",
           "qualification_status": "architecture/source-factor identity passed; execution unqualified"
         }
-      }
+      },
+      "max_process_peak_rss_kib": 1041220,
+      "transpose_reoriented_targets": 0
     },
     {
       "model": {
@@ -60,8 +62,8 @@
       "metadata_sha256": "c626afe72875b429406ee2b1feedd2c018a27c4a5cedf6159dd31153af0bf5b9",
       "download_sha256": "874a2a7882ed516ff072f5d91b12849bc9e7d72cb2577bedee4167968b9b8bf6",
       "expected_targets": 108,
-      "prepared_factors": 52,
-      "factor_bytes": 6544378900,
+      "prepared_factors": 108,
+      "factor_bytes": 13592171984,
       "storage_estimate": {
         "weight_download_bytes": 8044982000,
         "fp32_factor_tensor_bytes": 13590650880,
@@ -74,8 +76,33 @@
       },
       "cutoff_temperature_fraction": 0.03125,
       "qualified": false,
-      "svd_seconds": 212.4230025196448,
-      "max_weight_reconstruction_relative_error": 3.1400015814142535e-06
+      "svd_seconds": 432.9629747113213,
+      "max_weight_reconstruction_relative_error": 3.1400015814142535e-06,
+      "max_process_peak_rss_kib": 1342968,
+      "transpose_reoriented_targets": 35,
+      "manifest": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/4B/model-manifest.json",
+        "sha256": "c3f854e42e68664780b00d6bf73874187093ec1ea3d63578a47edabb97a77170",
+        "identity_sha256": "84c1b36a18ffd46b200333c78d9f396641a6647600aaf0d2bce6ecffae75b544"
+      },
+      "actual_model_cpu": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/4B/actual-model-cpu.json",
+        "sha256": "732420105c58a38dfe4b0765bce005c6aca50e57d1f09e2802ac12712e5e9cbd",
+        "values": {
+          "model_identity_sha256": "84c1b36a18ffd46b200333c78d9f396641a6647600aaf0d2bce6ecffae75b544",
+          "actual_targets_verified": 108,
+          "total_parameters": 4022468096,
+          "source_backbone_bytes_fp32": 16089872384,
+          "independent_parameters": 276480,
+          "cutoff_parameters": 108,
+          "rank_one_lora_parameters": 1327104,
+          "model_class": "Qwen3ForCausalLM",
+          "tokenizer_class": "Qwen2Tokenizer",
+          "torch_version": "2.14.1+cu126",
+          "device": "cpu",
+          "qualification_status": "architecture/source-factor identity passed; execution unqualified"
+        }
+      }
     }
   ],
   "cpu_checks": {
@@ -98,5 +125,24 @@
   "qualification_fixture_declaration": {
     "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/fixtures/task-fixture-declaration-v1.json",
     "sha256": "d9562cc2d053e40bddd72aaa26af0fbf4b1d7dfde1a106bb6b87ba58a50deaeb"
-  }
+  },
+  "factor_preparation_summary": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/factor-preparation-summary-v1.json",
+    "sha256": "ad0bd945368b8f7afa1fe87ff853d20131686f0722e185aeaeac4c83ab32b9d1"
+  },
+  "qualification_source_manifest": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/sources/qualification-source-v1/source-manifest.json",
+    "sha256": "db4cea07906b7ab5f33865ecc82f2ffeb7b9e988bdcd80ffcc03f0b375306897"
+  },
+  "remaining_checks": [
+    "actual model all-open/near-open outputs, losses and predictions",
+    "LoRA zero-update identity and all-method finite learning/frozen state",
+    "selected checkpoint reload and optimizer/exposure resume",
+    "all-eight-task adapter/scorer smokes and tokenization identity",
+    "3090 and 4090 memory/throughput qualification with effective batch 128",
+    "precision bridge if execution precision changes",
+    "independent audit acceptance"
+  ],
+  "gpu_seconds": 0,
+  "cost_limitations": "Passing SVD seconds exclude download/hashing overhead and initial failed calls; separate diagnostic timings retained."
 }
