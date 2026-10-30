@@ -247,7 +247,17 @@ def download(record, root, cache):
     write_json(root / "download.json", {"snapshot": snapshot, "files": files})
 
 
-def checkpoint_for_matrix(record, target, weight, bias, *, transpose_wide=False):
+def validate_svd_settings(svd_compute_dtype, device, transpose_wide):
+    """Keep optional FP64 factorization on CPU in the original matrix orientation."""
+    if svd_compute_dtype not in ("float32", "float64"):
+        raise ValueError("SVD compute dtype must be float32 or float64")
+    if svd_compute_dtype == "float64" and (str(device) != "cpu" or transpose_wide):
+        raise ValueError("FP64 SVD requires CPU and original orientation")
+
+
+def checkpoint_for_matrix(
+    record, target, weight, bias, *, transpose_wide=False, svd_compute_dtype="float32"
+):
     """Wrap the maintained factor implementation in its existing single-target codec."""
     import torch
     from torch import nn
@@ -255,6 +265,7 @@ def checkpoint_for_matrix(record, target, weight, bias, *, transpose_wide=False)
     import qwen_gates as qg
     from spectral_gating import SpectralLinear
 
+    validate_svd_settings(svd_compute_dtype, weight.device, transpose_wide)
     path = target["module_path"]
     layer, projection = int(path.split(".")[2]), path.split(".")[-1]
     if list(weight.shape) != target["shape"] or (bias is not None) != target["bias"]:
@@ -263,7 +274,39 @@ def checkpoint_for_matrix(record, target, weight, bias, *, transpose_wide=False)
     original.weight = nn.Parameter(weight.to(torch.float32), requires_grad=False)
     if bias is not None:
         original.bias = nn.Parameter(bias.to(torch.float32), requires_grad=False)
-    if transpose_wide and weight.shape[0] < weight.shape[1]:
+    if svd_compute_dtype == "float64":
+        if not torch.isfinite(original.weight).all():
+            raise ValueError("SVD input must be finite FP32")
+        with torch.no_grad():
+            u, s, vh = torch.linalg.svd(original.weight.double(), full_matrices=False)
+            state = {"U": u.float(), "s": s.float(), "Vh": vh.float(), "bias": original.bias}
+            relative_error = float(
+                torch.linalg.vector_norm(
+                    (state["U"] * state["s"]) @ state["Vh"] - original.weight
+                )
+                / torch.linalg.vector_norm(original.weight).clamp_min(1e-30)
+            )
+        if not math.isfinite(relative_error) or relative_error > qg.SVD_RELATIVE_ERROR_TOLERANCE:
+            raise RuntimeError(f"FP32 cast SVD reconstruction error too high: {relative_error}")
+        artifact = {
+            "state_dict": state,
+            "provenance": {
+                "driver": "default",
+                "relative_error": relative_error,
+                "dtype": "float32",
+                "svd_compute_dtype": "float64",
+                "factor_storage_dtype": "float32",
+                "input_orientation": "original",
+                "device": "cpu",
+                "torch_version": str(torch.__version__),
+                "spectrum_scale": 1.0,
+                "source_weight_sha256": qg._digest(original.weight),
+                "source_bias_sha256": qg._digest(original.bias),
+                "factor_sha256": qg._factor_digests(state),
+            },
+        }
+        qg._validate_artifact(original, artifact)
+    elif transpose_wide and weight.shape[0] < weight.shape[1]:
         # An exact SVD of W.T is an exact SVD of W after swapping U and Vh.
         # Keep the maintained implementation, full rank and original tolerance.
         left, spectrum, right, provenance = qg.decompose(original.weight.T.contiguous())
@@ -419,11 +462,15 @@ def verify_model_cpu(record, root, cache):
     print(json.dumps(result), flush=True)
 
 
-def prepare_factors(record, root, *, threads, device, limit=None, transpose_wide=False):
+def prepare_factors(
+    record, root, *, threads, device, limit=None, transpose_wide=False,
+    svd_compute_dtype="float32",
+):
     """Stream original full matrices, retaining immutable per-target cost evidence."""
     import torch
     from safetensors import safe_open
 
+    validate_svd_settings(svd_compute_dtype, device, transpose_wide)
     torch.set_num_threads(threads)
     download_record = json.loads((root / "download.json").read_text())
     snapshot = Path(download_record["snapshot"])
@@ -451,6 +498,8 @@ def prepare_factors(record, root, *, threads, device, limit=None, transpose_wide
             if (
                 evidence["sha256"] != digest_file(destination)
                 or evidence["model"] != record["model"]
+                or evidence["provenance"].get("svd_compute_dtype", "float32")
+                != svd_compute_dtype
             ):
                 raise ValueError(f"Immutable factor identity changed: {destination}")
             references[path] = {"path": str(destination.resolve()), "sha256": evidence["sha256"]}
@@ -472,6 +521,7 @@ def prepare_factors(record, root, *, threads, device, limit=None, transpose_wide
             weight.to(device=device, dtype=torch.float32),
             None if bias is None else bias.to(device=device, dtype=torch.float32),
             transpose_wide=transpose_wide,
+            svd_compute_dtype=svd_compute_dtype,
         )
         if device.startswith("cuda"):
             torch.cuda.synchronize()
@@ -575,12 +625,20 @@ def main():
     parser.add_argument("--threads", type=int, default=8)
     parser.add_argument("--device", default="cpu")
     parser.add_argument(
+        "--svd-compute-dtype", choices=("float32", "float64"), default="float32",
+        help="SVD arithmetic only; float64 requires CPU/original orientation and stores FP32 factors",
+    )
+    parser.add_argument(
         "--transpose-wide",
         action="store_true",
         help="Use maintained SVD on W.T and reorient full factors for wide matrices",
     )
     parser.add_argument("--limit", type=int, help="Prepare only a prefix for cost estimation")
     args = parser.parse_args()
+    try:
+        validate_svd_settings(args.svd_compute_dtype, args.device, args.transpose_wide)
+    except ValueError as error:
+        parser.error(str(error))
     args.root = args.root.resolve()
     if args.threads < 1 or (args.limit is not None and args.limit < 1):
         parser.error("Threads and limit must be positive")
@@ -618,6 +676,7 @@ def main():
                 device=args.device,
                 limit=args.limit,
                 transpose_wide=args.transpose_wide,
+                svd_compute_dtype=args.svd_compute_dtype,
             )
 
 

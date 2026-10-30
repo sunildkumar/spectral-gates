@@ -50,6 +50,17 @@ unchanged threshold. Per-target provenance explicitly records this choice.
 Existing published factors are retained; the option applies only to missing
 matrices. Factor generation holds a per-model lock to prevent duplicate writers.
 
+`--svd-compute-dtype float64` instead computes the full SVD on CPU in FP64,
+then casts all factors to FP32 before checking reconstruction against the original
+FP32 weight. It uses the same `1e-5` guard and checkpoint codec. The default remains
+FP32 computation. FP64 computation requires the original orientation and cannot
+combine with `--transpose-wide` or GPU preparation. Provenance distinguishes SVD
+compute precision from factor storage and model execution precision. Use a fresh
+preparation root with the existing pinned `metadata.json` and `download.json`;
+the download record points to the shared snapshot without copying weights.
+Resuming with a different compute precision is rejected. A new factor basis gets
+its own manifest identity and requires full model-output qualification before use.
+
 After every factor exists, `verify-cpu --model ... --root ... --cache ...` loads
 the actual pinned model/tokenizer on CPU. It checks resolved configuration,
 complete module types/orientations/biases and every factor's source-weight

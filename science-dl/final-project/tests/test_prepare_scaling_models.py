@@ -69,7 +69,8 @@ def test_checkpoint_codec_full_rank_orientation_and_source_identity(shape, bias,
         prep.checkpoint_for_matrix(record, target, weight.T, bias_tensor)
 
 
-def test_streamed_all_projection_preparation_and_tamper_rejection(tmp_path):
+@pytest.mark.parametrize("svd_compute_dtype", ["float32", "float64"])
+def test_streamed_all_projection_preparation_and_tamper_rejection(tmp_path, svd_compute_dtype):
     config = {
         "num_hidden_layers": 2,
         "hidden_size": 4,
@@ -97,9 +98,10 @@ def test_streamed_all_projection_preparation_and_tamper_rejection(tmp_path):
     }
     files = prep.verify_files(record, snapshot)
     prep.write_json(tmp_path / "download.json", {"snapshot": str(snapshot), "files": files})
-    prep.prepare_factors(record, tmp_path, threads=1, device="cpu", limit=1)
+    options = {"threads": 1, "device": "cpu", "svd_compute_dtype": svd_compute_dtype}
+    prep.prepare_factors(record, tmp_path, limit=1, **options)
     assert not (tmp_path / "model-manifest.json").exists()
-    prep.prepare_factors(record, tmp_path, threads=1, device="cpu")
+    prep.prepare_factors(record, tmp_path, **options)
     manifest = json.loads((tmp_path / "model-manifest.json").read_text())
     identity = manifest.pop("identity_sha256")
     assert prep.content_digest(manifest) == identity
@@ -108,17 +110,100 @@ def test_streamed_all_projection_preparation_and_tamper_rejection(tmp_path):
     for reference in manifest["factors"].values():
         checkpoint = torch.load(reference["path"], weights_only=True)
         entry = checkpoint["manifest"]["targets"][0]
+        assert entry["provenance"].get("svd_compute_dtype", "float32") == svd_compute_dtype
         original = tensors[entry["module_path"] + ".weight"]
         layer = SpectralLinear.from_checkpoint(checkpoint["targets"][entry["module_path"]])
         with layer.all_open():
             torch.testing.assert_close(layer.effective_weight(), original, rtol=1e-4, atol=1e-5)
+    # A resume cannot relabel existing FP32 factors as FP64-computed, or vice versa.
+    with pytest.raises(ValueError, match="identity changed"):
+        prep.prepare_factors(
+            record, tmp_path, threads=1, device="cpu",
+            svd_compute_dtype="float64" if svd_compute_dtype == "float32" else "float32",
+        )
     # Existing immutable evidence is checked instead of silently recomputing SVDs.
     first = tmp_path / "original-factors-v1" / (targets[0]["module_path"] + ".json")
     evidence = json.loads(first.read_text())
     evidence["sha256"] = "0" * 64
     first.write_text(json.dumps(evidence))
     with pytest.raises(ValueError, match="identity changed"):
-        prep.prepare_factors(record, tmp_path, threads=1, device="cpu")
+        prep.prepare_factors(record, tmp_path, **options)
+
+
+@pytest.mark.parametrize("shape", [(7, 4), (4, 7)])
+def test_fp64_svd_computes_double_and_preserves_fp32_codec_identity(shape, monkeypatch):
+    weight = torch.randn(*shape)
+    before = weight.clone()
+    target = {
+        "module_path": "model.layers.0.mlp.up_proj", "shape": list(shape),
+        "rank": min(shape), "bias": False,
+    }
+    record = {"model": {"name": qg.MODEL, "revision": qg.REVISION}}
+    actual_svd = torch.linalg.svd
+    calls = []
+
+    def observe_svd(value, **kwargs):
+        calls.append((value.dtype, value.device.type, kwargs))
+        return actual_svd(value, **kwargs)
+
+    monkeypatch.setattr(torch.linalg, "svd", observe_svd)
+    checkpoint = prep.checkpoint_for_matrix(
+        record, target, weight, None, svd_compute_dtype="float64"
+    )
+    assert calls == [(torch.float64, "cpu", {"full_matrices": False})]
+    assert torch.equal(weight, before)
+    envelope = checkpoint["targets"][target["module_path"]]
+    state = envelope["state_dict"]
+    assert all(value.dtype == torch.float32 for value in state.values() if value is not None)
+    assert state["s"].numel() == min(shape)
+    provenance = checkpoint["manifest"]["targets"][0]["provenance"]
+    assert provenance["svd_compute_dtype"] == "float64"
+    assert provenance["factor_storage_dtype"] == provenance["dtype"] == "float32"
+    assert provenance["spectrum_scale"] == 1
+    assert provenance["source_weight_sha256"] == qg._digest(weight)
+    assert provenance["factor_sha256"] == qg._factor_digests(state)
+    assert provenance["relative_error"] <= qg.SVD_RELATIVE_ERROR_TOLERANCE
+    original = torch.nn.Linear(shape[1], shape[0], bias=False)
+    original.weight = torch.nn.Parameter(weight, requires_grad=False)
+    qg._validate_artifact(original, {"state_dict": state, "provenance": provenance})
+    layer = SpectralLinear.from_checkpoint(envelope)
+    with layer.all_open():
+        torch.testing.assert_close(layer.effective_weight(), weight, rtol=1e-4, atol=1e-5)
+    changed_identity = json.loads(json.dumps(checkpoint["manifest"]))
+    changed_identity["targets"][0]["provenance"]["svd_compute_dtype"] = "float32"
+    assert prep.content_digest(changed_identity) != prep.content_digest(checkpoint["manifest"])
+
+
+@pytest.mark.parametrize("dtype,device,transpose", [
+    ("float16", "cpu", False), ("float64", "cuda:0", False),
+    ("float64", "cpu", True),
+])
+def test_fp64_svd_rejects_invalid_settings(dtype, device, transpose):
+    with pytest.raises(ValueError):
+        prep.validate_svd_settings(dtype, device, transpose)
+
+
+def test_fp64_svd_retains_original_reconstruction_guard(monkeypatch):
+    target = {
+        "module_path": "model.layers.0.mlp.up_proj", "shape": [3, 2],
+        "rank": 2, "bias": False,
+    }
+    record = {"model": {"name": qg.MODEL, "revision": qg.REVISION}}
+    weight = torch.ones(3, 2)
+    monkeypatch.setattr(
+        torch.linalg, "svd",
+        lambda value, **kwargs: (
+            torch.zeros(3, 2, dtype=torch.float64),
+            torch.ones(2, dtype=torch.float64),
+            torch.eye(2, dtype=torch.float64),
+        ),
+    )
+    with pytest.raises(RuntimeError, match="reconstruction error too high"):
+        prep.checkpoint_for_matrix(record, target, weight, None, svd_compute_dtype="float64")
+    with pytest.raises(ValueError, match="finite"):
+        prep.checkpoint_for_matrix(
+            record, target, weight * float("nan"), None, svd_compute_dtype="float64"
+        )
 
 
 def test_hashes_small_git_files_and_rejects_modified_bytes(tmp_path):
