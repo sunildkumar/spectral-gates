@@ -208,6 +208,7 @@ def run(args, spec):
                 "near_open": "intentional effects; unchanged finite attenuation-only state",
             },
             "accepted_roundoff": False,
+            "collect_ce_violations": args.collect_ce_violations,
         }
         try:
             run_control_forms(
@@ -219,6 +220,7 @@ def run(args, spec):
                 args.output,
                 device=args.device,
                 declaration=declaration,
+                collect_ce_violations=args.collect_ce_violations,
             )
         except BaseException as error:
             args.output.mkdir(parents=True, exist_ok=True)
@@ -251,6 +253,11 @@ def main():
     parser.add_argument("--host")
     parser.add_argument("--gpu-uuid")
     parser.add_argument("--lease-root", type=Path)
+    parser.add_argument(
+        "--collect-ce-violations",
+        action="store_true",
+        help="Diagnostic-only collection past CE-floor failures; retain failed flags and no acceptance",
+    )
     args = parser.parse_args()
     checked(args.model_manifest, args.model_manifest_sha256)
     from model_spec import load_spec

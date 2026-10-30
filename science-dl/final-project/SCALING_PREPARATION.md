@@ -169,3 +169,12 @@ are saved before the failure is raised. Full control output still records
 acceptance. The wrapper never writes `scientific-numerical-acceptance-v2.json`.
 Fitting, selected reload/resume, long-shape and throughput qualification remain
 separate work in the shared runner.
+
+After a preserved CE-floor failure, a separately reviewed diagnostic recovery
+may use `--collect-ce-violations`. It records the original false CE flags and
+completes independent controls; it does not change either threshold or candidate
+decision. Aggregate candidate checks remain false if any original criterion
+fails, and acceptance remains false. Nonfinite effects, changed state/identity/
+coverage/predictions, relative-error failures and exact source-repeat/LoRA
+failures still stop execution. Default execution retains the original stop
+behavior. Recovery requires a new seal, reviewed command and unique output.

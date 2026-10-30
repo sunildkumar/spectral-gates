@@ -284,6 +284,7 @@ def test_empty_or_prediction_changing_evidence_cannot_pass():
     with pytest.raises(ValueError, match="coverage"):
         controls.comparison_checks([], {})
     flags = {
+        "finite_loss_and_score_effects": True,
         "expected_exact_identity": False,
         "valid_output_relative_floor": True,
         "answer_CE_floor": True,
@@ -292,6 +293,70 @@ def test_empty_or_prediction_changing_evidence_cannot_pass():
         "all_task_primary_floor": True,
     }
     assert not controls.candidate_passed(flags)
+
+
+def test_diagnostic_continuation_preserves_failed_CE_and_all_hard_stops():
+    checks = {
+        "finite_loss_and_score_effects": True,
+        "expected_exact_identity": False,
+        "valid_output_relative_floor": True,
+        "answer_CE_floor": False,
+        "all_task_predictions_equal": True,
+        "all_task_CE_floor": False,
+        "all_task_primary_floor": True,
+        "exact_all_positions_outputs": True,
+        "exact_all_task_scores": False,
+    }
+    assert not controls.candidate_passed(checks)
+    assert not controls.comparison_can_continue(checks)
+    assert controls.comparison_can_continue(checks, collect_ce_violations=True)
+    for key in (
+        "finite_loss_and_score_effects",
+        "valid_output_relative_floor",
+        "all_task_predictions_equal",
+        "all_task_primary_floor",
+    ):
+        assert not controls.comparison_can_continue(
+            checks | {key: False}, collect_ce_violations=True
+        )
+    assert not controls.comparison_can_continue(
+        checks | {"expected_exact_identity": True}, collect_ce_violations=True
+    )
+    assert checks["all_task_CE_floor"] is False
+
+
+def test_collected_CE_failure_never_becomes_positive_candidate(prepared, tmp_path, monkeypatch):
+    pytest.importorskip("peft", reason="Complete controls require maintained PEFT")
+    model, tokenizer, spec, artifacts, bundle = prepared
+    original = controls.comparison_checks
+    injected = False
+
+    def record_failure(*args, **kwargs):
+        nonlocal injected
+        result = original(*args, **kwargs)
+        if not injected and not result["expected_exact_identity"]:
+            result["all_task_CE_floor"] = False
+            injected = True
+        return result
+
+    monkeypatch.setattr(controls, "comparison_checks", record_failure)
+    result = controls.run_control_forms(
+        model,
+        tokenizer,
+        spec,
+        artifacts,
+        bundle,
+        tmp_path / "diagnostic",
+        test_shapes=True,
+        collect_ce_violations=True,
+    )
+    assert result["complete_form_coverage"]
+    assert result["roundoff_candidate_checks_passed"] is False
+    assert result["accepted_roundoff"] is False
+    assert result["original_comparison_checks"]["dense_svd_vs_source"]["all_task_CE_floor"] is False
+    assert result["original_comparison_checks"]["dense_svd_vs_source"]["candidate_passed"] is False
+    assert result["forms"]["lora_zero"]["adaptation"]["all_B_exact_zero"]
+    assert result["optimizer_steps"] == 0
 
 
 def test_wrong_collator_identity_is_rejected_before_controls(prepared, monkeypatch):

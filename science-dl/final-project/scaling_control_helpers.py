@@ -545,6 +545,15 @@ def comparison_checks(numerics, tasks, *, exact=False, relative_limit=1e-4):
     if not outputs or not paired or any(not task["rows"] for task in tasks.values()):
         raise ValueError("Empty control comparison")
     return {
+        "finite_loss_and_score_effects": all(
+            math.isfinite(case["max_token_mean_CE_difference"]) for case in numerics
+        )
+        and all(
+            math.isfinite(row[key])
+            for row in paired
+            for key in ("token_mean_CE_difference", "primary_score_difference")
+        )
+        and all(math.isfinite(task["selection_ce_difference"]) for task in tasks.values()),
         "strict_all_valid_outputs": all(v["valid_tokens"]["passed"] for v in outputs),
         "strict_all_positions_outputs": all(v["all_positions"]["passed"] for v in outputs),
         "exact_all_positions_outputs": all(v["exact_all_positions"] for v in outputs),
@@ -575,7 +584,24 @@ def candidate_passed(checks):
             "all_task_primary_floor",
         )
     )
-    return all(checks[name] for name in required)
+    return checks["finite_loss_and_score_effects"] and all(checks[name] for name in required)
+
+
+def comparison_can_continue(checks, *, collect_ce_violations=False):
+    """Collect CE-floor failures only; retain false criteria and all hard stops."""
+    if candidate_passed(checks):
+        return True
+    if not collect_ce_violations or checks["expected_exact_identity"]:
+        return False
+    return all(
+        checks[name]
+        for name in (
+            "finite_loss_and_score_effects",
+            "valid_output_relative_floor",
+            "all_task_predictions_equal",
+            "all_task_primary_floor",
+        )
+    )
 
 
 def run_control_forms(
@@ -590,6 +616,7 @@ def run_control_forms(
     forms=FORMS,
     test_shapes=False,
     declaration=None,
+    collect_ce_violations=False,
 ):
     """Execute phased forms and retain zero-update evidence for independent review."""
     validate_bundle(bundle, spec)
@@ -606,7 +633,7 @@ def run_control_forms(
     paths = [target["module_path"] for target in spec["targets"]]
     model.to("cpu").eval().requires_grad_(False)
     original_backbone = la.backbone_digest(model)
-    reports, score_results, captures = {}, {}, {}
+    reports, score_results, captures, comparison_results = {}, {}, {}, {}
     for form in forms:
         destination = output / form
         destination.mkdir(exist_ok=False)
@@ -726,6 +753,7 @@ def run_control_forms(
                 exact=form in ("source_repeat", "lora_zero"),
             )
             checks["candidate_passed"] = candidate_passed(checks)
+            comparison_results[form + "_vs_source"] = checks
             write_json(
                 destination / "comparison-versus-source.json",
                 {
@@ -734,7 +762,7 @@ def run_control_forms(
                     "checks": checks,
                 },
             )
-            if not checks["candidate_passed"]:
+            if not comparison_can_continue(checks, collect_ce_violations=collect_ce_violations):
                 raise ValueError(f"Required numerical/prediction control failed: {form}")
         if form == "factorized_open":
             if "dense_svd" not in captures:
@@ -743,6 +771,7 @@ def run_control_forms(
             task_comparison = compare_scores(score_results[form], score_results["dense_svd"])
             checks = comparison_checks(numerical_comparison, task_comparison, relative_limit=1e-5)
             checks["candidate_passed"] = candidate_passed(checks)
+            comparison_results["factorized_vs_dense"] = checks
             write_json(
                 destination / "comparison-versus-dense.json",
                 {
@@ -751,7 +780,7 @@ def run_control_forms(
                     "checks": checks,
                 },
             )
-            if not checks["candidate_passed"]:
+            if not comparison_can_continue(checks, collect_ce_violations=collect_ce_violations):
                 raise ValueError("Required factorized/dense control failed")
         print(
             json.dumps({"form": form, "status": "recorded; scientific review pending"}), flush=True
@@ -775,16 +804,23 @@ def run_control_forms(
                     score_results["factorized_open"], score_results["dense_svd"]
                 ),
             }
+    unchanged_factors = artifacts_unchanged(artifacts)
     summary = {
         "model_identity_sha256": spec["identity_sha256"],
         "bundle_identity_sha256": bundle["identity_sha256"],
         "forms": reports,
         "comparisons": comparisons,
         "complete_form_coverage": list(forms) == list(FORMS),
-        "all_original_cpu_factors_unchanged": artifacts_unchanged(artifacts),
+        "all_original_cpu_factors_unchanged": unchanged_factors,
         "optimizer_steps": 0,
         "accepted_roundoff": False,
-        "roundoff_candidate_checks_passed": list(forms) == list(FORMS),
+        "collect_ce_violations": collect_ce_violations,
+        "original_comparison_checks": comparison_results,
+        "roundoff_candidate_checks_passed": (
+            list(forms) == list(FORMS)
+            and unchanged_factors
+            and all(checks["candidate_passed"] for checks in comparison_results.values())
+        ),
         "status": "control evidence only; independent/root numerical acceptance required",
     }
     write_json(output / "controls.json", summary)
