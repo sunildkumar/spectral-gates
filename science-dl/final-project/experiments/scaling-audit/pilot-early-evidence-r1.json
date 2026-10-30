@@ -1,0 +1,482 @@
+{
+  "scope": "Actual launch resolution and early scientific journals/finite training prefixes only; no completed pilot acceptance or LR choice",
+  "plan": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-r3-final-r2/plan.json",
+    "sha256": "6a3e99bf25903ea164f0d8342898dad74c882fa4deee8e736c55146c8e950dd7"
+  },
+  "canonical_identity": "4c51c9cc7f4589a7f3ea390c00eb8b1c12fb2f7389f25782b7aba7fe89dcbce3",
+  "root_launch_records": [
+    {
+      "record": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-r3-final-r2/orchestrator-b1-launch.json",
+        "sha256": "779142f8899e2a0b8f50da9114a802c0b0a1d328ea586a7af06d926fd5e2d9b7"
+      },
+      "workers": [
+        {
+          "device": {
+            "host": "bumbershoot1",
+            "physical_index": 0,
+            "uuid": "GPU-9d7d0333-b823-a27a-69fc-70ce1a017cb4",
+            "model": "RTX 3090"
+          },
+          "recorded_PID": 3199091,
+          "script": {
+            "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-r3-final-r2/commands/run-bumbershoot1-gpu0.sh",
+            "sha256": "e74d09050f2107997b9482f6786c1fc36abd570518b38be98d4a79ff9fb94046"
+          }
+        },
+        {
+          "device": {
+            "host": "bumbershoot1",
+            "physical_index": 1,
+            "uuid": "GPU-d6f4515f-7164-b3ca-620a-ac9b718e9219",
+            "model": "RTX 3090"
+          },
+          "recorded_PID": 3199094,
+          "script": {
+            "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-r3-final-r2/commands/run-bumbershoot1-gpu1.sh",
+            "sha256": "447bebae3a22ca90cee029588494157821ebe0cc381f8c93c8a821baa7ab16bd"
+          }
+        },
+        {
+          "device": {
+            "host": "bumbershoot1",
+            "physical_index": 2,
+            "uuid": "GPU-f5853a3d-11f2-4eb8-a689-e62bc471e8dc",
+            "model": "RTX 3090"
+          },
+          "recorded_PID": 3199097,
+          "script": {
+            "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-r3-final-r2/commands/run-bumbershoot1-gpu2.sh",
+            "sha256": "f61e06c53668a27f971a4b05283f625febb4fb55c763635ac3a1897d3bc6a3dc"
+          }
+        },
+        {
+          "device": {
+            "host": "bumbershoot1",
+            "physical_index": 3,
+            "uuid": "GPU-f7e4ab6a-cbae-86d5-300c-d0acd872e784",
+            "model": "RTX 3090"
+          },
+          "recorded_PID": 3199100,
+          "script": {
+            "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-r3-final-r2/commands/run-bumbershoot1-gpu3.sh",
+            "sha256": "67a7329584c2accc6160e442c3831fe7dd1c1c2b8a8c1e04743da2b1a4487854"
+          }
+        },
+        {
+          "device": {
+            "host": "bumbershoot1",
+            "physical_index": 4,
+            "uuid": "GPU-749650cd-55ef-f3a8-a825-05b9d14bc496",
+            "model": "RTX 3090"
+          },
+          "recorded_PID": 3199107,
+          "script": {
+            "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-r3-final-r2/commands/run-bumbershoot1-gpu4.sh",
+            "sha256": "c95e439b022cd5e3daa0f25a4bee479f1ca0cb91718930a8fbcfa6d66758d6df"
+          }
+        }
+      ],
+      "PID_independently_probed": false
+    },
+    {
+      "record": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-r3-final-r2/orchestrator-b2-launch.json",
+        "sha256": "bd4d757ca50fa77f0e95f995550008ae8a7d4d6ca0a113c803acbb629628643d"
+      },
+      "workers": [
+        {
+          "device": {
+            "host": "bumbershoot2",
+            "physical_index": 0,
+            "uuid": "GPU-e2e1e952-fb87-773e-ce18-ef4b1fe0acb6",
+            "model": "RTX 4090"
+          },
+          "recorded_PID": 4017575,
+          "script": {
+            "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-r3-final-r2/commands/run-bumbershoot2-gpu0.sh",
+            "sha256": "3e3b5bd3cbc365491e10e5a4521580cfc2e28c359ef5067ad0b1f09d39f76aab"
+          }
+        },
+        {
+          "device": {
+            "host": "bumbershoot2",
+            "physical_index": 1,
+            "uuid": "GPU-78f61f97-3526-216d-f682-95adf299afe8",
+            "model": "RTX 4090"
+          },
+          "recorded_PID": 4017578,
+          "script": {
+            "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-r3-final-r2/commands/run-bumbershoot2-gpu1.sh",
+            "sha256": "eec13d3024cfd8147f5722da2dd4de8b0e7fd0e71e6b19ca7c8dca77137aab4c"
+          }
+        }
+      ],
+      "PID_independently_probed": false
+    }
+  ],
+  "B2_resolution": "Root reports direct trusted owner scalar/config authorization was supplied as new evidence; automatic review then approved same unchanged action; root B2 launch record binds reviewed scripts and PIDs4017575/4017578. Historical rejection preserved, no workaround.",
+  "all7_worker_devices_launched_in_root_records": true,
+  "queue_status_counts": {
+    "running": 7,
+    "queued": 65
+  },
+  "full_selection_journal_snapshots": [
+    {
+      "job": "counterfact-cutoff-pilot-lr0.1",
+      "snapshot": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-r3-final-r2/pilot/counterfact-cutoff-pilot-lr0.1/validation.jsonl",
+        "snapshot_sha256": "ac6c1d5d883f8e4a70ac9f2205d564aa285d26eba4fa1d03c0bf53b8a671f688",
+        "snapshot_bytes": 426590,
+        "complete_lines": 1,
+        "incomplete_trailing_line_ignored": false
+      },
+      "full_selection_identity_and_order_and_metric_arithmetic_pass": true,
+      "observations": [
+        {
+          "step": 0,
+          "rows": 1575,
+          "primary_metric": "generation_accuracy",
+          "primary_score": 0.25333333333333335,
+          "selection_ce": 5.651104113965179
+        }
+      ]
+    },
+    {
+      "job": "counterfact-independent-pilot-lr0.1",
+      "snapshot": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-r3-final-r2/pilot/counterfact-independent-pilot-lr0.1/validation.jsonl",
+        "snapshot_sha256": "5bf6c0fc59df8999b28e1ff406206eef6bfb49ed5b6b9178f6318e4164698329",
+        "snapshot_bytes": 426183,
+        "complete_lines": 1,
+        "incomplete_trailing_line_ignored": false
+      },
+      "full_selection_identity_and_order_and_metric_arithmetic_pass": true,
+      "observations": [
+        {
+          "step": 0,
+          "rows": 1575,
+          "primary_metric": "generation_accuracy",
+          "primary_score": 0.2577777777777778,
+          "selection_ce": 5.656734242740661
+        }
+      ]
+    },
+    {
+      "job": "counterfact-lora-pilot-lr0.0001",
+      "snapshot": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-r3-final-r2/pilot/counterfact-lora-pilot-lr0.0001/validation.jsonl",
+        "snapshot_sha256": "054b22881228b09e0d2f7ad68dbb8e7a9a832fc3951e072e7bf3a36ee05e91a0",
+        "snapshot_bytes": 426565,
+        "complete_lines": 1,
+        "incomplete_trailing_line_ignored": false
+      },
+      "full_selection_identity_and_order_and_metric_arithmetic_pass": true,
+      "observations": [
+        {
+          "step": 0,
+          "rows": 1575,
+          "primary_metric": "generation_accuracy",
+          "primary_score": 0.25396825396825395,
+          "selection_ce": 5.6591266545643055
+        }
+      ]
+    },
+    {
+      "job": "fever-independent-pilot-lr0.1",
+      "snapshot": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-r3-final-r2/pilot/fever-independent-pilot-lr0.1/validation.jsonl",
+        "snapshot_sha256": "6c0382e1bf1da869e4b40b93e13a3332349624e74c8aedfb8065f66cd1d36aec",
+        "snapshot_bytes": 2209121,
+        "complete_lines": 3,
+        "incomplete_trailing_line_ignored": false
+      },
+      "full_selection_identity_and_order_and_metric_arithmetic_pass": true,
+      "observations": [
+        {
+          "step": 0,
+          "rows": 1962,
+          "primary_metric": "accuracy",
+          "primary_score": 0.5790010193679919,
+          "selection_ce": 1.2600015820849926
+        },
+        {
+          "step": 18,
+          "rows": 1962,
+          "primary_metric": "accuracy",
+          "primary_score": 0.7456676860346585,
+          "selection_ce": 0.4979205712252159
+        },
+        {
+          "step": 35,
+          "rows": 1962,
+          "primary_metric": "accuracy",
+          "primary_score": 0.7854230377166157,
+          "selection_ce": 0.4527681488543749
+        }
+      ]
+    },
+    {
+      "job": "hotpotqa-lora-pilot-lr0.0001",
+      "snapshot": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-r3-final-r2/pilot/hotpotqa-lora-pilot-lr0.0001/validation.jsonl",
+        "snapshot_sha256": "8f7f6556752b63fdcd11e40000e3ee1e95825762f7b24e4b3660408548eea55a",
+        "snapshot_bytes": 788554,
+        "complete_lines": 1,
+        "incomplete_trailing_line_ignored": false
+      },
+      "full_selection_identity_and_order_and_metric_arithmetic_pass": true,
+      "observations": [
+        {
+          "step": 0,
+          "rows": 2202,
+          "primary_metric": "generation_accuracy",
+          "primary_score": 0.14986376021798364,
+          "selection_ce": 2.623197357431141
+        }
+      ]
+    }
+  ],
+  "finite_training_prefixes": [
+    {
+      "job": "counterfact-cutoff-pilot-lr0.1",
+      "snapshot": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-r3-final-r2/pilot/counterfact-cutoff-pilot-lr0.1/fit/metrics.jsonl",
+        "snapshot_sha256": "42c1974f1fd9e4015927b18e457d9b3940f6b6f7823f69e7b2993b78b7d84fb8",
+        "snapshot_bytes": 250122,
+        "complete_lines": 8,
+        "incomplete_trailing_line_ignored": false
+      },
+      "fresh_updates_observed": 7,
+      "last_step": 7,
+      "observed_examples": 896,
+      "all_logged_loss_gradient_parameter_update_scalars_finite": true,
+      "learning_rate_schedule_prefix": [
+        0.1,
+        0.09978670881475173,
+        0.0991486549841951,
+        0.09809128215864096,
+        0.0966236114702178,
+        0.09475816456775313,
+        0.09251085678648072
+      ],
+      "actual_ordered_token_exposure_and_frozen_replay_review": "Pending final raw report; logged example count alone does not prove final correctness"
+    },
+    {
+      "job": "counterfact-independent-pilot-lr0.1",
+      "snapshot": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-r3-final-r2/pilot/counterfact-independent-pilot-lr0.1/fit/metrics.jsonl",
+        "snapshot_sha256": "be4f6f7075bda9b374ec8816b3c8d5df50ea63f81486ba3d4e2bbdc9e87abc8c",
+        "snapshot_bytes": 576719,
+        "complete_lines": 19,
+        "incomplete_trailing_line_ignored": false
+      },
+      "fresh_updates_observed": 18,
+      "last_step": 18,
+      "observed_examples": 2304,
+      "all_logged_loss_gradient_parameter_update_scalars_finite": true,
+      "learning_rate_schedule_prefix": [
+        0.1,
+        0.09978670881475173,
+        0.0991486549841951,
+        0.09809128215864096,
+        0.0966236114702178,
+        0.09475816456775313,
+        0.09251085678648072,
+        0.08990086136401199,
+        0.08695044586103295,
+        0.08368478218232787,
+        0.08013173181896283,
+        0.07632160814386779,
+        0.07228691778882693,
+        0.06806208330935766,
+        0.06368314950360415,
+        0.059187475890828525,
+        0.0546134179731651,
+        0.05
+      ],
+      "actual_ordered_token_exposure_and_frozen_replay_review": "Pending final raw report; logged example count alone does not prove final correctness"
+    },
+    {
+      "job": "counterfact-lora-pilot-lr0.0001",
+      "snapshot": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-r3-final-r2/pilot/counterfact-lora-pilot-lr0.0001/fit/metrics.jsonl",
+        "snapshot_sha256": "2907fa52c3639ffeb968bac7117273d89347a1e3e003262cbe949639e6aca9e1",
+        "snapshot_bytes": 813606,
+        "complete_lines": 19,
+        "incomplete_trailing_line_ignored": false
+      },
+      "fresh_updates_observed": 18,
+      "last_step": 18,
+      "observed_examples": 2304,
+      "all_logged_loss_gradient_parameter_update_scalars_finite": true,
+      "learning_rate_schedule_prefix": [
+        0.0001,
+        9.978670881475172e-05,
+        9.91486549841951e-05,
+        9.809128215864097e-05,
+        9.662361147021779e-05,
+        9.475816456775313e-05,
+        9.251085678648072e-05,
+        8.9900861364012e-05,
+        8.695044586103296e-05,
+        8.368478218232787e-05,
+        8.013173181896283e-05,
+        7.63216081438678e-05,
+        7.228691778882693e-05,
+        6.806208330935766e-05,
+        6.368314950360415e-05,
+        5.918747589082853e-05,
+        5.4613417973165106e-05,
+        5e-05
+      ],
+      "actual_ordered_token_exposure_and_frozen_replay_review": "Pending final raw report; logged example count alone does not prove final correctness",
+      "LoRA_first_A_updates_zero": true,
+      "A_matrices_with_positive_later_update": 84,
+      "B_matrices_with_positive_update": 84
+    },
+    {
+      "job": "fever-independent-pilot-lr0.1",
+      "snapshot": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-r3-final-r2/pilot/fever-independent-pilot-lr0.1/fit/metrics.jsonl",
+        "snapshot_sha256": "bb0cf82b507002ed3c25ed31b6fde44316fc2278b585eaaa7d457e007267e0ff",
+        "snapshot_bytes": 1124946,
+        "complete_lines": 38,
+        "incomplete_trailing_line_ignored": false
+      },
+      "fresh_updates_observed": 35,
+      "last_step": 35,
+      "observed_examples": 4480,
+      "all_logged_loss_gradient_parameter_update_scalars_finite": true,
+      "learning_rate_schedule_prefix": [
+        0.1,
+        0.09979871469976197,
+        0.09919647942993148,
+        0.09819814303479267,
+        0.09681174353198686,
+        0.09504844339512096,
+        0.09292243968009331,
+        0.09045084971874738,
+        0.08765357330018056,
+        0.08455313244934325,
+        0.08117449009293669,
+        0.07754484907260513,
+        0.07369343312364994,
+        0.06965125158269618,
+        0.06545084971874737,
+        0.06112604669781572,
+        0.05671166329088278,
+        0.052243241517525754,
+        0.04775675848247427,
+        0.04328833670911725,
+        0.03887395330218429,
+        0.03454915028125263,
+        0.030348748417303825,
+        0.02630656687635007,
+        0.02245515092739488,
+        0.018825509907063328,
+        0.015446867550656768,
+        0.012346426699819458,
+        0.009549150281252633,
+        0.007077560319906695,
+        0.004951556604879049,
+        0.00318825646801314,
+        0.001801856965207338,
+        0.0008035205700685166,
+        0.0002012853002380466
+      ],
+      "actual_ordered_token_exposure_and_frozen_replay_review": "Pending final raw report; logged example count alone does not prove final correctness"
+    },
+    {
+      "job": "hotpotqa-lora-pilot-lr0.0001",
+      "snapshot": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-r3-final-r2/pilot/hotpotqa-lora-pilot-lr0.0001/fit/metrics.jsonl",
+        "snapshot_sha256": "e80e9ccbaebc7729e7451d4b73c18657c83c6cb4202e686a8fb54316dc66fd45",
+        "snapshot_bytes": 224370,
+        "complete_lines": 6,
+        "incomplete_trailing_line_ignored": false
+      },
+      "fresh_updates_observed": 5,
+      "last_step": 5,
+      "observed_examples": 640,
+      "all_logged_loss_gradient_parameter_update_scalars_finite": true,
+      "learning_rate_schedule_prefix": [
+        0.0001,
+        9.98458666866564e-05,
+        9.938441702975689e-05,
+        9.861849601988383e-05,
+        9.755282581475769e-05
+      ],
+      "actual_ordered_token_exposure_and_frozen_replay_review": "Pending final raw report; logged example count alone does not prove final correctness",
+      "LoRA_first_A_updates_zero": true,
+      "A_matrices_with_positive_later_update": 84,
+      "B_matrices_with_positive_update": 84
+    }
+  ],
+  "reports_at_snapshot": [
+    {
+      "job": "counterfact-cutoff-pilot-lr0.1",
+      "status": "incomplete",
+      "steps": null,
+      "error": null,
+      "reported_checks": {
+        "initial_device_coherence": true
+      }
+    },
+    {
+      "job": "counterfact-independent-pilot-lr0.1",
+      "status": "incomplete",
+      "steps": null,
+      "error": null,
+      "reported_checks": {
+        "initial_device_coherence": true
+      }
+    },
+    {
+      "job": "counterfact-lora-pilot-lr0.0001",
+      "status": "incomplete",
+      "steps": null,
+      "error": null,
+      "reported_checks": {
+        "zero_update_identity": true,
+        "initial_device_coherence": true
+      }
+    },
+    {
+      "job": "fever-independent-pilot-lr0.1",
+      "status": "incomplete",
+      "steps": null,
+      "error": null,
+      "reported_checks": {
+        "initial_device_coherence": true
+      }
+    },
+    {
+      "job": "fever-lora-pilot-lr0.0001",
+      "status": "incomplete",
+      "steps": null,
+      "error": null,
+      "reported_checks": {
+        "zero_update_identity": true,
+        "initial_device_coherence": true
+      }
+    },
+    {
+      "job": "hotpotqa-lora-pilot-lr0.0001",
+      "status": "incomplete",
+      "steps": null,
+      "error": null,
+      "reported_checks": {
+        "zero_update_identity": true,
+        "initial_device_coherence": true
+      }
+    }
+  ],
+  "pilot_results_independently_accepted": 0,
+  "LRs_selected": 0,
+  "remaining_gates": "Final raw frozen/optimizer/ordered exposure/replay checks per candidate; all72 reviewed before root+029 LR ranking/freshfullfits; firstfullfitpermethod audit beforeexpansion/4Bcampaign.",
+  "GPU_launch_or_retry_by_auditor": false,
+  "assessment_scoring_or_tuning": false,
+  "new_agents_frameworks_or_source_runtime_changes": false
+}
