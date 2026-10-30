@@ -97,3 +97,75 @@ training. Keeping replaced reference originals on CPU can reduce training memory
 without changing precision or the method, but requires qualified installation
 order and phased numerical controls. No precision change, factor truncation,
 quantization, data shortening or reduced placement is an implicit OOM remedy.
+
+## Phased prediction and initialization controls
+
+`qualify_scaling_controls.py` completes the no-update control protocol through
+`scaling_control_helpers.py`. It reuses `qwen_gates`, the existing PEFT integration,
+`AnswerOnlyCollator`, `answer_loss`, and `supervised_tasks.evaluate_task`.
+It constructs no optimizer and does not enter the fitting runner. The reviewed
+shared integration, including actual tokenizer identity and CPU original-weight
+retention, must be present in its sealed combined source snapshot.
+
+| Ordered form | Execution weights | Expected comparison |
+| --- | --- | --- |
+| Source, source repeat | Original dense backbone | Exact outputs and scorer results |
+| Dense SVD | Full reconstructed matrices; originals on CPU | Recorded reconstruction floor |
+| Factorized all-open | Full original factors; originals on CPU | Source and dense controls |
+| Independent near-open | Same full factors, gates 0.99 | Intentional initialization effects |
+| Cutoff near-open | Same full factors, rank-scaled cutoff profile | Intentional initialization effects |
+| PEFT zero-update | Original backbone with maintained rank-1 adapters | Exact source identity, zero B |
+
+Each form is installed on CPU before the execution model moves to its allocated
+GPU. The form moves entirely back to CPU before original modules are restored;
+the preceding handle is released before constructing the next form. Original
+factor files and their CPU cache are shared and hash-checked. This avoids the
+simultaneous source/dense/factorized GPU allocation at 4B. The wrapper records
+actual reference residency, model bytes and peak allocated/reserved memory.
+Dense reconstruction uses the execution device's FP32 matrix multiplication,
+one matrix at a time, and stores the result on CPU until the full form is placed.
+
+First freeze the existing numerical fitting examples and four declared
+selection-validation groups per task. From a sealed combined source, with the
+shared cache and read-only runtime configured:
+
+```sh
+CUDA_VISIBLE_DEVICES='' uv run --no-sync --project "$SOURCE" \
+  python "$SOURCE/qualify_scaling_controls.py" freeze \
+  --model-manifest "$ROOT/1.7B/model-manifest.json" \
+  --model-manifest-sha256 "$MODEL_MANIFEST_SHA256" \
+  --fixtures "$ROOT/fixtures/numerical-fitting-v1.json" \
+  --task-fixtures "$ROOT/fixtures/task-fixture-declaration-v1.json" \
+  --output "$ROOT/1.7B/control-fixtures-v1"
+```
+
+`fixture-manifest.json` records exact bundle hashes, token counts, shapes and
+storage estimates. The frozen bundle preserves complete task protocols and
+groups; TruthfulQA uses MC2 selection and separate pointwise supervised CE.
+The token audit uses the actual pinned tokenizer, rejects truncation, and
+retains complete continuation labels. Runtime additionally rejects historical
+0.6B collator metadata for a larger model.
+
+GPU execution requires `run`, the reviewed manifest/bundle/source byte hashes,
+a unique output directory, explicit `--host`, `--gpu-uuid`, and `--lease-root`,
+plus the matching visible UUID and deterministic cuBLAS configuration. It uses
+the existing shared runner's lease and occupancy checks. CPU fixture creation
+does not grant a GPU allocation. Exact per-host commands belong in the reviewed
+artifact handoff rather than an implicit launch from this guide.
+
+Each form retains CPU numerical output tensors, exact input/mask/label batches,
+per-task scorer rows in JSONL, metric summaries, adapter counts/initialization,
+state hashes and measured cost. Comparisons use the maintained numerical helper:
+original strict valid/padded-position flags remain distinct from declared
+relative-error/CE floor checks. Prediction indices/completions and token counts
+must agree for reconstruction controls; MC2 score differences and pointwise CE
+remain visible. Source-repeat and PEFT-zero require exact identity. Near-open
+differences are recorded rather than treated as reconstruction failures.
+
+Changed frozen state, missing task/row coverage, nonfinite outputs, or failed
+declared comparisons stop the sequence and preserve evidence. Nonfinite tensors
+are saved before the failure is raised. Full control output still records
+`accepted_roundoff=false`; root and the independent auditor decide scientific
+acceptance. The wrapper never writes `scientific-numerical-acceptance-v2.json`.
+Fitting, selected reload/resume, long-shape and throughput qualification remain
+separate work in the shared runner.

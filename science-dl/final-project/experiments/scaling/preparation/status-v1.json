@@ -109,7 +109,7 @@
     "pytest": "11 passed",
     "ruff": "passed"
   },
-  "qualification_status": "unverified; no GPU launch",
+  "qualification_status": "Bounded 1.7B numerical floor passed its declared checks; full prediction/initialization and training/performance qualification unverified",
   "source_snapshot": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/sources/cpu-preparation-v3/SHA256SUMS",
   "historical_failures": [
     {
@@ -143,6 +143,28 @@
     "precision bridge if execution precision changes",
     "independent audit acceptance"
   ],
-  "gpu_seconds": 0,
-  "cost_limitations": "Passing SVD seconds exclude download/hashing overhead and initial failed calls; separate diagnostic timings retained."
+  "cost_limitations": "Passing SVD seconds exclude download/hashing overhead and initial failed calls; separate diagnostic timings retained.",
+  "preparation_gpu_seconds": 0,
+  "numerical_floor_1.7B": {
+    "review": "numerical-floor-review-v1.json",
+    "raw_sha256": "1b44094ce6715dd7738abba2fccf559976f68f2fe8a4e021a07583412ccb63c2",
+    "strict_passed": false,
+    "declared_floor_checks_passed": true,
+    "accepted_roundoff": false,
+    "launcher": "root orchestrator",
+    "visible_gpu_uuid": "GPU-78f61f97-3526-216d-f682-95adf299afe8",
+    "command_elapsed_seconds": 163.6188021041453,
+    "active_gpu_kernel_seconds": "not measured",
+    "peak_allocated_bytes": 17597700608,
+    "peak_reserved_bytes": 17955815424
+  },
+  "phased_controls": {
+    "implementation": "qualify_scaling_controls.py / scaling_control_helpers.py",
+    "forms": 7,
+    "tasks": 8,
+    "optimizer_steps": 0,
+    "cpu_tests": "28 passed including preparation tests; two synthetic architectures, one actual tiny Qwen3 attention model",
+    "actual_larger_model_execution": "not run; reviewed combined source/root allocation required",
+    "accepted_roundoff": false
+  }
 }

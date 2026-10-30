@@ -1,0 +1,66 @@
+{
+  "raw_sha256": "1b44094ce6715dd7738abba2fccf559976f68f2fe8a4e021a07583412ccb63c2",
+  "declared_gpu": "GPU-78f61f97-3526-216d-f682-95adf299afe8",
+  "cases": 4,
+  "weights": 84,
+  "strict_passed": false,
+  "floor_checks": {
+    "source_repeat_exact": true,
+    "weight_reconstruction": true,
+    "CE_effect_below_1e-4": true,
+    "source_relative_error_below_1e-4": true,
+    "factorized_dense_relative_error_below_1e-5": true,
+    "installed_frozen_state_unchanged": true,
+    "source_originals_unchanged": true
+  },
+  "max_answer_CE_error": 3.218650817871094e-05,
+  "layer_and_logit_summaries": {
+    "repeated_source_vs_source": {
+      "max_abs_diff": 0.0,
+      "max_relative_error": 0.0,
+      "strict_failures": 0
+    },
+    "dense_vs_source": {
+      "max_abs_diff": 0.1083984375,
+      "max_relative_error": 2.1891122742090374e-05,
+      "strict_failures": 144
+    },
+    "factorized_vs_source": {
+      "max_abs_diff": 0.0966796875,
+      "max_relative_error": 2.1397467207862064e-05,
+      "strict_failures": 143
+    },
+    "factorized_vs_dense": {
+      "max_abs_diff": 0.0341796875,
+      "max_relative_error": 5.517461431736592e-06,
+      "strict_failures": 38
+    }
+  },
+  "valid_logits": {
+    "repeated_source_vs_source": {
+      "max_abs_diff": 0.0,
+      "max_relative_error": 0.0,
+      "strict_failures": 0
+    },
+    "dense_vs_source": {
+      "max_abs_diff": 0.002323150634765625,
+      "max_relative_error": 1.5300276572816074e-05,
+      "strict_failures": 4
+    },
+    "factorized_vs_source": {
+      "max_abs_diff": 0.0021600723266601562,
+      "max_relative_error": 1.388584769301815e-05,
+      "strict_failures": 4
+    },
+    "factorized_vs_dense": {
+      "max_abs_diff": 0.0005350112915039062,
+      "max_relative_error": 3.34535752699594e-06,
+      "strict_failures": 4
+    }
+  },
+  "peak_allocated_bytes": 17597700608,
+  "peak_reserved_bytes": 17955815424,
+  "elapsed_seconds": 163.6188021041453,
+  "accepted_roundoff": false,
+  "pending": "All-eight task prediction and initialization controls, independent scientific acceptance and training/throughput qualification"
+}
