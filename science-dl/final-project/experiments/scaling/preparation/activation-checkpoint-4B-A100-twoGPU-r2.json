@@ -1,5 +1,5 @@
 {
-  "status": "Two-GPU r2 CPU resource binding and launcher syntax PASS; root reports runtime installed/verified; remote preflight and actual qualification pending",
+  "status": "r2independentGPU0 only remains valid; executed/reviewed plan and independent launcher preserved. Remaining cutoff/LoRA launchers superseded by r3GPU0-only worker; GPU1/2/3 forbidden.",
   "plan": {
     "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-checkpoint325-A100-twoGPU-micro1-r2/plan.json",
     "sha256": "b9d52ec376cde87b654f5191beb6f4789393552b13547273e0dcb464e856c254"
@@ -122,5 +122,14 @@
     "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-checkpoint325-A100-twoGPU-micro1-r2/resource-binding-receipt.json",
     "sha256": "595e1f92a1b1c6c60791e1302b6c3feca3812ce459fcebf39067cb648a44c7cb"
   },
-  "PR": "https://github.com/sunildkumar/nyu/pull/105"
+  "PR": "https://github.com/sunildkumar/nyu/pull/105",
+  "remaining_cases_plan": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-checkpoint325-A100-GPU0-remaining-micro1-r3/plan.json",
+    "sha256": "7c479c0fef8c991f813896cde4324c990b545710b9daffb5227e9945517a63c2"
+  },
+  "remaining_cases_identity": "556731289deb70c166bea1365d6899471ebdc426186cfab23631f4dfb44907fd",
+  "remaining_cases_revocation": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-checkpoint325-A100-twoGPU-micro1-r2/REMAINING-CASES-SUPERSEDED-r3.json",
+    "sha256": "1c07902550d3e99086777eef32df76ab20c27fe2fa8771385f140d0f6ca4ce88"
+  }
 }
