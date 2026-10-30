@@ -1,0 +1,89 @@
+{
+  "numerical_source_seal": {
+    "source_manifest_sha256": "db4cea07906b7ab5f33865ecc82f2ffeb7b9e988bdcd80ffcc03f0b375306897",
+    "verified_file_count": 204,
+    "all_source_files_match": true,
+    "wrapper_sha256": "34a932115116077987b0c77d8fe2d839f3a3bca5101344915fa596d771d80a43"
+  },
+  "fitting_fixtures": {
+    "fixture_sha256": "ec92c1d9df94a13e31075447706afc44f64c6b90cb580c98b0265a423aee5218",
+    "contract_sha256": "5dd3276c58412f72c3fa10b77996075c0ca1838d5e020e35a9df0259fb0890f5",
+    "contract_replay_verified": true,
+    "records": [
+      {
+        "example_id": "0:0",
+        "group_id": "counterfact:0",
+        "task": "counterfact",
+        "exact_fitting_row": true
+      },
+      {
+        "example_id": "0:1",
+        "group_id": "counterfact:0",
+        "task": "counterfact",
+        "exact_fitting_row": true
+      },
+      {
+        "example_id": "fever:paper_dev:2",
+        "group_id": "fever:b4340548f0dfd34cde912c9bec78cd3ea575e59cb4599b3c702b82e1ecd082bf",
+        "task": "fever",
+        "exact_fitting_row": true
+      }
+    ]
+  },
+  "retained_factors": {
+    "source_head": "b854bd52f2a86426e14eb2ed2e1c50f88b001ef4",
+    "device": "cpu",
+    "old_factors_retained_after_restore": true,
+    "retained_factor_bytes": 672,
+    "new_factor_bytes": 672,
+    "old_and_new_storage_disjoint": true,
+    "trainer_retains_inactive_handle": true,
+    "estimated_extra_4b_factor_bytes": 13590650880,
+    "actual_gpu_memory_measured": false
+  },
+  "nonfinite_aggregation": {
+    "source": "qualification-source-v1",
+    "wrapper_path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/sources/qualification-source-v1/qualify_scaling_numerics.py",
+    "probe": "later_nonfinite_batch_after_finite_batch",
+    "expected_helper_floor_passed": false,
+    "observed_helper_floor_passed": true,
+    "raw_strict_passed": false,
+    "raw_writer_rejected_before_wrapper_acceptance": true,
+    "summary": {
+      "strict_passed": false,
+      "summaries": {
+        "repeated_source_vs_source": {
+          "max_abs_diff": 0.0,
+          "max_relative_error": 0.0,
+          "strict_failures": 1
+        },
+        "dense_vs_source": {
+          "max_abs_diff": 0.0,
+          "max_relative_error": 0.0,
+          "strict_failures": 1
+        },
+        "factorized_vs_source": {
+          "max_abs_diff": 0.0,
+          "max_relative_error": 0.0,
+          "strict_failures": 1
+        },
+        "factorized_vs_dense": {
+          "max_abs_diff": 0.0,
+          "max_relative_error": 0.0,
+          "strict_failures": 1
+        }
+      },
+      "max_answer_CE_error": 0.0,
+      "checks": {
+        "source_repeat_exact": true,
+        "weight_reconstruction": true,
+        "CE_effect_below_1e-4": true,
+        "source_relative_error_below_1e-4": true,
+        "factorized_dense_relative_error_below_1e-5": true
+      },
+      "numerical_floor_checks_passed": true,
+      "accepted_roundoff": false,
+      "acceptance_status": "pending prediction controls and independent review"
+    }
+  }
+}

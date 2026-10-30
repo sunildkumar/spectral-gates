@@ -1,5 +1,9 @@
 # Early model-binding and regression-harness review
 
+Historical snapshot: the findings below were corrected and independently
+rechecked in the [bounded regression launch review](regression-launch-review.md).
+The original measurements and verdict are retained here.
+
 **DO NOT MERGE — required verification failed.** Three deliberately invalid CPU
 evidence fixtures were accepted by the in-progress implementation. These are
 measured acceptance gaps, separate from unverified future qualification/fit rows.
