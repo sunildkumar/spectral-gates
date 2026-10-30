@@ -9,6 +9,7 @@ import copy
 import json
 import shutil
 from dataclasses import asdict, replace
+from types import SimpleNamespace
 
 import pytest
 import torch
@@ -16,10 +17,11 @@ from test_gate_data import CharacterTokenizer
 from test_gate_training import Capture, config, gate_vector, make_handle
 from test_supervised_tasks import fixture_pools
 
+import summarize_supervised_campaign as summary
 import supervised_campaign as campaign
 import supervised_tasks as st
 from gate_training import GateTrainer
-from summarize_supervised_campaign import audit_selection
+from lora_adapters import LoRACheckpoints, install_lora
 from supervised_training import ExposurePolicy
 
 
@@ -40,7 +42,7 @@ def data():
     return fit, selection
 
 
-@pytest.mark.parametrize("formulation", ["independent", "cutoff"])
+@pytest.mark.parametrize("formulation", ["independent", "cutoff", "lora"])
 def test_actual_truthful_envelope_partial_windows_reload_and_resume(tmp_path, formulation):
     fit, selection = data()
     tokenizer = CharacterTokenizer()
@@ -50,12 +52,20 @@ def test_actual_truthful_envelope_partial_windows_reload_and_resume(tmp_path, fo
     policy = ExposurePolicy(patience_epochs=10)
 
     def build(path, capture=None, selection_data=selection):
-        handle = make_handle(formulation)
+        handle = make_handle() if formulation == "lora" else make_handle(formulation)
         handle.model.config.max_position_embeddings = 2048
-        source = tmp_path / "original-factor.pt"
-        if not source.exists():
-            handle.save(source)
-        codec = campaign.ReferencedFactors([(handle.module_paths[0], source)])
+        if formulation == "lora":
+            pytest.importorskip(
+                "peft", reason="Use the pinned LoRA dependency group or CPU overlay"
+            )
+            torch.manual_seed(11)
+            handle = install_lora(handle.restore(), require_pinned_shapes=False)
+            codec = LoRACheckpoints(require_pinned_shapes=False)
+        else:
+            source = tmp_path / "original-factor.pt"
+            if not source.exists():
+                handle.save(source)
+            codec = campaign.ReferencedFactors([(handle.module_paths[0], source)])
         task = campaign.build_task(
             fit, selection_data, tokenizer, path.parent / f"{path.name}.jsonl", batch_size=2
         )
@@ -90,7 +100,7 @@ def test_actual_truthful_envelope_partial_windows_reload_and_resume(tmp_path, fo
     interrupted.train()
     relocated = tmp_path / "checkpoint-only"
     shutil.copytree(tmp_path / "interrupted/checkpoint-1", relocated)
-    (tmp_path / "interrupted").rename(tmp_path / "original-logs")
+    shutil.rmtree(tmp_path / "interrupted")
     resumed, _ = build(tmp_path / "resumed")
     resumed.train(resume_from_checkpoint=str(relocated))
     torch.testing.assert_close(
@@ -101,8 +111,8 @@ def test_actual_truthful_envelope_partial_windows_reload_and_resume(tmp_path, fo
     assert resumed.selection == full.selection
     assert resumed.score_progress.state == full.score_progress.state
     assert campaign.frozen_digest(resumed.model) == frozen
-    records = list(map(json.loads, resumed.metrics_history().splitlines()))
-    assert audit_selection(
+    records = [json.loads(line) for line in resumed.metrics_history().splitlines()]
+    assert summary.audit_selection(
         records,
         {
             "policy": asdict(policy),
@@ -120,8 +130,16 @@ def test_actual_truthful_envelope_partial_windows_reload_and_resume(tmp_path, fo
         },
     )["passed"]
     checkpoint = torch.load(tmp_path / "full/best/gates.pt", weights_only=True)
-    assert checkpoint["format"] == "referenced-original-factors"
-    assert not {"U", "s", "Vh"} & next(iter(checkpoint["targets"].values()))["state_dict"].keys()
+    if formulation == "lora":
+        assert checkpoint["format"] == "qwen-mlp-peft-lora"
+        assert all(
+            name.endswith((".lora_A.weight", ".lora_B.weight")) for name in checkpoint["adapters"]
+        )
+    else:
+        assert checkpoint["format"] == "referenced-original-factors"
+        assert (
+            not {"U", "s", "Vh"} & next(iter(checkpoint["targets"].values()))["state_dict"].keys()
+        )
     rows = list(map(json.loads, (tmp_path / "full.jsonl").read_text().splitlines()))
     assert rows[0]["result"]["identity"] == selection.identity
     assert rows[0]["result"]["metrics"]["primary_metric"] == "mc2"
@@ -142,6 +160,182 @@ def test_actual_truthful_envelope_partial_windows_reload_and_resume(tmp_path, fo
     rejected, _ = build(tmp_path / "rejected", selection_data=changed)
     with pytest.raises(ValueError, match="mismatch"):
         rejected.train(resume_from_checkpoint=str(relocated))
+
+
+@pytest.mark.parametrize("failed", ["frozen_training", "selected_reload", "frozen_selected"])
+def test_failed_fit_verification_never_reaches_assessment(tmp_path, monkeypatch, failed):
+    context = cpu_executor(tmp_path, monkeypatch, failed=failed)
+    with pytest.raises(RuntimeError, match=failed):
+        campaign.execute(
+            context.plan, context.job, mode="fit", approval="fixture", wandb_mode="disabled"
+        )
+    result = json.loads((tmp_path / "fit-output/report.json").read_text())
+    assert result["checks"][failed] is False
+    assert result["status"] == "incomplete"
+    assert "selected_assessment" not in result
+    assert not (tmp_path / "fit-output/registry.json").exists()
+    assert context.finished == [1]
+
+
+def cpu_executor(tmp_path, monkeypatch, *, failed=None):
+    """Run the actual campaign executor with tiny contracts and CPU hardware seams."""
+    fit, selection = data()
+    if failed is None:
+        fit = replace(
+            fit,
+            supervised=[
+                row | {"example_id": row["example_id"] + f"-{copy}"}
+                for copy in range(4)
+                for row in fit.supervised
+            ],
+        )
+    manifest = {"identity_sha256": "fixture"}
+    source = make_handle()
+    targets = [entry.target for entry in source.resolved]
+    source_path = tmp_path / "factor.pt"
+    source.save(source_path)
+    model = source.restore()
+    model.config.max_position_embeddings = 2048
+    # Execute the real campaign/trainer path, substituting only CPU hardware and inputs.
+    monkeypatch.setattr(model, "to", lambda *args, **kwargs: model)
+    monkeypatch.setattr(campaign, "hardware", lambda device: {"device": "cpu-fixture"})
+    monkeypatch.setattr(campaign, "verify_snapshot", lambda plan: None)
+    monkeypatch.setattr(campaign, "load_contract", lambda path: (manifest, {}))
+    monkeypatch.setattr(
+        campaign,
+        "task_data",
+        lambda manifest, pools, task, role: fit if role == "fitting" else selection,
+    )
+    monkeypatch.setattr(campaign.qg, "load_pretrained", lambda: (model, CharacterTokenizer()))
+
+    def install(model, root, formulation):
+        handle = campaign.qg.apply_gates(model, targets)
+        return handle, {
+            "sources": {
+                handle.module_paths[0]: {
+                    "path": str(source_path),
+                    "sha256": campaign.file_digest(source_path),
+                }
+            }
+        }
+
+    monkeypatch.setattr(campaign, "install_factors", install)
+    monkeypatch.setenv("CUDA_VISIBLE_DEVICES", "")
+    monkeypatch.setenv("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
+    finished = []
+    monkeypatch.setattr(
+        campaign,
+        "start_tracking",
+        lambda *args, **kwargs: SimpleNamespace(
+            id="cpu-fixture",
+            url=None,
+            log=lambda row: None,
+            finish=lambda **kwargs: finished.append(kwargs["exit_code"]),
+        ),
+    )
+    trainers = []
+
+    class CPUTrainer(GateTrainer):
+        def __init__(self, **kwargs):
+            super().__init__(cpu=True, **kwargs)
+            trainers.append(self)
+
+        def train(self, **kwargs):
+            result = super().train(**kwargs)
+            if failed == "frozen_training":
+                with torch.no_grad():
+                    self.model.lm_head.weight[0, 0] += 1
+            return result
+
+    monkeypatch.setattr(campaign, "GateTrainer", CPUTrainer)
+    original_build = campaign.build_task
+
+    def build(*args, **kwargs):
+        task = original_build(*args, **kwargs)
+        validation = task.validation
+
+        def check(model, step):
+            metrics = validation(model, step)
+            if failed and trainers and not trainers[0].handle._active:
+                if failed == "selected_reload":
+                    metrics["primary_score"] += 0.25
+                elif failed == "frozen_selected":
+                    with torch.no_grad():
+                        model.lm_head.weight[0, 0] += 1
+            return metrics
+
+        return replace(task, validation=check)
+
+    monkeypatch.setattr(campaign, "build_task", build)
+
+    def forbidden(*args, **kwargs):
+        pytest.fail("Assessment ran after failed scientific verification")
+
+    monkeypatch.setattr(campaign, "assessment", forbidden)
+    monkeypatch.setattr(campaign, "baseline", forbidden)
+    contract = tmp_path / "contract.json"
+    contract.write_text("{}")
+    device = {"host": "cpu-fixture", "uuid": "fixture"}
+    plan = {
+        "identity_sha256": "fixture",
+        "source_head": "fixture",
+        "contract": {"path": str(contract), "sha256": campaign.file_digest(contract)},
+        "manifest_identity_sha256": "fixture",
+        "factors_root": str(tmp_path),
+        "factor_configuration": {},
+        "artifact_root": str(tmp_path / "artifacts"),
+    }
+    job = {
+        "id": "truthfulqa-independent",
+        "task": "truthfulqa",
+        "formulation": "independent",
+        "output": str(tmp_path / "fit-output"),
+        "device": device,
+        "evaluation_batch": 2,
+        "run_config": asdict(
+            config(
+                max_steps=3, save_steps=1, microbatch_size=2, accumulation_steps=2, optimizer="adam"
+            )
+        ),
+        "policy": asdict(ExposurePolicy(patience_epochs=10)),
+    }
+    return SimpleNamespace(plan=plan, job=job, finished=finished)
+
+
+@pytest.mark.parametrize("mode", ["qualify", "pilot"])
+def test_peft_uses_shared_executor_without_assessment(tmp_path, monkeypatch, mode):
+    import lora_adapters as la
+
+    pytest.importorskip("peft")
+    context = cpu_executor(tmp_path, monkeypatch)
+    install, checkpoints = la.install_lora, la.LoRACheckpoints
+    monkeypatch.setattr(
+        la, "install_lora", lambda model, **kwargs: install(model, require_pinned_shapes=False)
+    )
+    monkeypatch.setattr(la, "LoRACheckpoints", lambda: checkpoints(require_pinned_shapes=False))
+    monkeypatch.setattr(
+        campaign,
+        "shape_probe",
+        lambda *args: {"finite": True, "peak_allocated_bytes": 100},
+    )
+    monkeypatch.setattr(
+        torch.cuda, "get_device_properties", lambda index: SimpleNamespace(total_memory=1000)
+    )
+    context.job.update(
+        formulation="lora", mode=mode, qualification_selection_groups=1, fitting_diagnostic_limit=8
+    )
+    result = campaign.execute(
+        context.plan, context.job, mode=mode, approval="fixture", wandb_mode="disabled"
+    )
+    assert result["status"] == "completed" and all(result["checks"].values())
+    assert result["steps"] == 3
+    assert result["initial_identity"]["exact_logits"]
+    assert result["adaptation"]["identity"]["implementation"] == "huggingface-peft"
+    assert result["fitting_diagnostic_membership"]["rows"] == 8
+    assert result["recovery"]["passed"]
+    assert not any("assessment" in key and key != "assessment_used_for_selection" for key in result)
+    assert context.finished == [0]
+    assert not (tmp_path / "fit-output/registry.json").exists()
 
 
 def test_external_factor_reload_rejects_changed_file_without_mutating_model(tmp_path):

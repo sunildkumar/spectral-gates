@@ -23,8 +23,8 @@ import subprocess
 import sys
 import tarfile
 import time
-from dataclasses import asdict
-from importlib.metadata import version
+from dataclasses import asdict, replace
+from importlib.metadata import distribution, version
 from pathlib import Path
 
 import torch
@@ -201,7 +201,7 @@ def load_plan(path):
         raise ValueError("Plan identity mismatch")
     plan["identity_sha256"] = identity
     checked(plan["contract"])
-    for ref in plan["factor_configuration"].values():
+    for ref in plan.get("factor_configuration", {}).values():
         checked(ref)
     if plan["model"] != {"name": qg.MODEL, "revision": qg.REVISION}:
         raise ValueError("Pinned model mismatch")
@@ -265,6 +265,19 @@ def verify_snapshot(plan):
     for relative, digest in manifest["files"].items():
         if file_digest(PROJECT / relative) != digest:
             raise ValueError(f"Executed source changed: {relative}")
+    if "runtime_manifest" in plan:
+        runtime = json.loads(checked(plan["runtime_manifest"]).read_text())
+        if Path(sys.prefix).resolve() != Path(plan["runtime"]).resolve():
+            raise ValueError("Run the declared PEFT-enabled runtime")
+        if platform.python_version() != runtime["python"] or any(
+            version(name) != expected for name, expected in runtime["packages"].items()
+        ):
+            raise ValueError("Execution runtime package versions changed")
+        if any(
+            file_digest(distribution("peft").locate_file(name)) != digest
+            for name, digest in runtime.get("peft_sources", {}).items()
+        ):
+            raise ValueError("PEFT implementation bytes changed")
 
 
 def build_task(fitting, selection, tokenizer, journal, *, batch_size=4):
@@ -554,6 +567,34 @@ def assessment(model, tokenizer, manifest, pools, task, output, batch_size):
     return results
 
 
+def require_checks(report):
+    """Stop at a failed verification boundary before consuming later measurements."""
+    failed = [name for name, passed in report["checks"].items() if not passed]
+    if failed:
+        raise RuntimeError(
+            "DO NOT MERGE — required scientific verification failed: " + ", ".join(failed)
+        )
+
+
+def qualification_selection(selection, groups=4):
+    """Keep a declared whole-group selection fixture, with its own ordered identity."""
+    selected = list(dict.fromkeys(row["group_id"] for row in selection.evaluation))[:groups]
+    supervised = [row for row in selection.supervised if row["group_id"] in selected]
+    evaluation = [row for row in selection.evaluation if row["group_id"] in selected]
+    return replace(
+        selection,
+        supervised=supervised,
+        evaluation=evaluation,
+        identity=selection.identity
+        | {
+            "qualification_parent_identity": content_digest(selection.identity),
+            "qualification_groups": selected,
+            "supervised_ids_sha256": content_digest([r["example_id"] for r in supervised]),
+            "evaluation_ids_sha256": content_digest([r["example_id"] for r in evaluation]),
+        },
+    )
+
+
 def execute(
     plan,
     job,
@@ -566,12 +607,24 @@ def execute(
     relocated_output=None,
 ):
     """Run one bounded qualification or one reviewed, complete task fit."""
-    if mode == "fit" and approval != plan["identity_sha256"]:
+    lora = job["formulation"] == "lora"
+    if mode != "smoke" and approval != plan["identity_sha256"]:
         raise ValueError("Full fits require orchestrator approval of this exact plan digest")
+    if mode not in ("smoke", "fit", "pilot", "qualify") or (
+        mode in ("pilot", "qualify") and not lora
+    ):
+        raise ValueError("Unsupported campaign mode or intervention")
+    if lora and job.get("mode", mode) != mode:
+        raise ValueError("Execution mode differs from the approved job")
+    frozen_model_digest = frozen_digest
+    if lora:
+        from lora_adapters import LoRACheckpoints, backbone_digest, install_lora
+
+        frozen_model_digest = backbone_digest
     verify_snapshot(plan)
     output = (
         Path(job["output"])
-        if mode == "fit"
+        if mode != "smoke"
         else (Path(plan["artifact_root"]) / "smoke" / job["id"])
     )
     if relocated_output is not None:
@@ -594,7 +647,7 @@ def execute(
     config = RunConfig(**job["run_config"])
     policy = ExposurePolicy(**job["policy"])
     device = device or job["device"]
-    with lease(plan["artifact_root"], device, mode + "/" + job["id"]):
+    with lease(plan.get("lease_root", plan["artifact_root"]), device, mode + "/" + job["id"]):
         try:
             write_json(output / "run-input.json", {"plan": plan, "job": job, "mode": mode})
             report["hardware"] = hardware(device)
@@ -609,20 +662,56 @@ def execute(
                 raise ValueError("Data contract identity changed")
             fit = task_data(manifest, pools, job["task"], "fitting")
             selection = task_data(manifest, pools, job["task"], "selection_validation")
+            diagnostic_rows = fit.supervised[: job.get("fitting_diagnostic_limit")]
+            report["fitting_diagnostic_membership"] = {
+                "rows": len(diagnostic_rows),
+                "ordered_ids_sha256": content_digest([r["example_id"] for r in diagnostic_rows]),
+                "full_fitting_role": len(diagnostic_rows) == len(fit.supervised),
+            }
+            if mode == "qualify":
+                selection = qualification_selection(
+                    selection, groups=job["qualification_selection_groups"]
+                )
             model, tokenizer = qg.load_pretrained()
             model.to("cuda:0").eval().requires_grad_(False)
-            source_digest = frozen_digest(model)
-            handle, report["factors"] = install_factors(
-                model, plan["factors_root"], job["formulation"]
-            )
-            codec = ReferencedFactors(
-                [(path, ref["path"]) for path, ref in report["factors"]["sources"].items()]
-            )
-            frozen = frozen_digest(model)
+            source_digest = frozen_model_digest(model)
+            if lora:
+                identity_inputs = torch.tensor(
+                    [[1, 2, 3, 4]], device=next(model.parameters()).device
+                )
+                with torch.inference_mode():
+                    original_logits = model(identity_inputs, use_cache=False).logits.cpu()
+                handle = install_lora(model)
+                codec = LoRACheckpoints()
+                with torch.inference_mode():
+                    initial_logits = model(identity_inputs, use_cache=False).logits.cpu()
+                report["initial_identity"] = {
+                    "exact_logits": torch.equal(original_logits, initial_logits),
+                    "max_abs_error": float((original_logits - initial_logits).abs().max()),
+                    "backbone_hash": frozen_model_digest(model) == source_digest,
+                }
+                report["checks"]["zero_update_identity"] = all(
+                    report["initial_identity"][key] for key in ("exact_logits", "backbone_hash")
+                )
+                report["adaptation"] = {
+                    "identity": handle.manifest["adaptation_identity"],
+                    "module_paths": handle.module_paths,
+                    "trainable_parameters": sum(p.numel() for _, p in handle.gate_parameters()),
+                }
+                require_checks(report)
+            else:
+                handle, report["factors"] = install_factors(
+                    model, plan["factors_root"], job["formulation"]
+                )
+                codec = ReferencedFactors(
+                    [(path, ref["path"]) for path, ref in report["factors"]["sources"].items()]
+                )
+            frozen = frozen_model_digest(model)
             torch.save(codec.snapshot(handle), output / "initial-gates.pt")
             initial_vector = torch.cat(
                 [p.detach().cpu().flatten() for _, p in handle.gate_parameters()]
             )
+            report["initial_parameters_sha256"] = qg._digest(initial_vector)
             task = build_task(
                 fit,
                 selection,
@@ -633,7 +722,7 @@ def execute(
             task.identity.update(
                 campaign_plan=plan["identity_sha256"],
                 source_head=plan["source_head"],
-                factor_configuration=plan["factor_configuration"],
+                factor_configuration=plan.get("factor_configuration", {}),
             )
             config_identity = {
                 "plan": plan["identity_sha256"],
@@ -654,14 +743,16 @@ def execute(
                     model, tokenizer, handle, task, config, output, codec
                 )
                 report["checks"]["smoke"] = report["qualification"]["passed"]
-                report["checks"]["frozen"] = frozen_digest(model) == frozen
+                report["checks"]["frozen"] = frozen_model_digest(model) == frozen
             else:
                 tracking = start_tracking(
                     config_identity,
                     output,
                     project="qwen-spectral-gates",
                     name=job["id"],
-                    group="ticket023-supervised-eight-task",
+                    group="ticket024-supervised-lora"
+                    if lora
+                    else "ticket023-supervised-eight-task",
                     mode=wandb_mode,
                 )
                 report["tracking"] = {"id": tracking.id, "url": tracking.url}
@@ -684,12 +775,32 @@ def execute(
                 probe.trainer = trainer
                 report["initial_fitting"] = fitting_loss(
                     model,
-                    fit.supervised,
+                    diagnostic_rows,
                     task.collator,
                     config.microbatch_size,
                 )
                 # Each task's real adapter gets a bounded end-to-end check before fitting.
                 report["adapter_smoke"] = adapter_smoke(model, tokenizer, fit, selection)
+                if mode == "qualify":
+                    report["qualification_shape"] = shape_probe(
+                        model, handle, fit.supervised, task.collator, config.microbatch_size
+                    )
+                    total = torch.cuda.get_device_properties(0).total_memory
+                    if (
+                        config.microbatch_size * 2 <= 128
+                        and 2 * report["qualification_shape"]["peak_allocated_bytes"] < 0.8 * total
+                    ):
+                        report["larger_microbatch_shape"] = shape_probe(
+                            model,
+                            handle,
+                            fit.supervised,
+                            task.collator,
+                            config.microbatch_size * 2,
+                        )
+                    else:
+                        report["larger_microbatch_shape"] = {
+                            "skipped": "Conservative doubled peak estimate exceeds 80% of VRAM"
+                        }
                 write_json(output / "report.json", report)
                 trainer.train(resume_from_checkpoint=str(resume_from) if resume_from else None)
                 history = output / "fit/training-history.jsonl"
@@ -703,14 +814,20 @@ def execute(
                     [p.detach().cpu().flatten() for _, p in handle.gate_parameters()]
                 )
                 difference = final_vector - initial_vector
-                report["gate_logit_change"] = {
+                report["adapter_parameter_change" if lora else "gate_logit_change"] = {
                     "max_abs": float(difference.abs().max()),
                     "l2": float(difference.norm()),
                     "changed_parameters": int(difference.ne(0).sum()),
                 }
                 report["selection"] = trainer.selection
                 report["patience"] = trainer.score_progress.state.copy()
-                report["stop_reason"] = report["patience"]["stop_reason"] or "four_epoch_ceiling"
+                report["stop_reason"] = report["patience"]["stop_reason"] or (
+                    "qualification_update_ceiling"
+                    if mode == "qualify"
+                    else f"{policy.budget_epochs:g}_epoch_ceiling"
+                    if mode == "pilot"
+                    else "four_epoch_ceiling"
+                )
                 report["steps"] = trainer.state.global_step
                 expected = expected_exposure(
                     fit.supervised, task.collator, config, trainer.state.global_step
@@ -739,13 +856,14 @@ def execute(
                             id(p) for g in trainer.optimizer.param_groups for p in g["params"]
                         }
                         == {id(p) for _, p in handle.gate_parameters()},
-                        "frozen_training": frozen_digest(model) == frozen,
+                        "frozen_training": frozen_model_digest(model) == frozen,
                         "finite_gates": bool(final_vector.isfinite().all()),
                     }
                 )
+                require_checks(report)
                 report["final_fitting"] = fitting_loss(
                     model,
-                    fit.supervised,
+                    diagnostic_rows,
                     task.collator,
                     config.microbatch_size,
                 )
@@ -766,7 +884,7 @@ def execute(
                 )
                 report["selected_fitting"] = fitting_loss(
                     model,
-                    fit.supervised,
+                    diagnostic_rows,
                     task.collator,
                     config.microbatch_size,
                 )
@@ -779,17 +897,19 @@ def execute(
                     for row in map(json.loads, history.read_text().splitlines())
                     if "train/loss" in row
                 )
-                report["checks"]["frozen_selected"] = frozen_digest(model) == frozen
+                report["checks"]["frozen_selected"] = frozen_model_digest(model) == frozen
+                require_checks(report)
                 # Assessment begins only after selection and training are finished.
-                report["selected_assessment"] = assessment(
-                    model,
-                    tokenizer,
-                    manifest,
-                    pools,
-                    job["task"],
-                    output / "assessment/selected",
-                    job["evaluation_batch"],
-                )
+                if mode == "fit":
+                    report["selected_assessment"] = assessment(
+                        model,
+                        tokenizer,
+                        manifest,
+                        pools,
+                        job["task"],
+                        output / "assessment/selected",
+                        job["evaluation_batch"],
+                    )
                 handle.restore()
                 handle = codec.load(
                     model,
@@ -799,15 +919,16 @@ def execute(
                         weights_only=True,
                     ),
                 )
-                report["initial_assessment"] = assessment(
-                    model,
-                    tokenizer,
-                    manifest,
-                    pools,
-                    job["task"],
-                    output / "assessment/initial",
-                    job["evaluation_batch"],
-                )
+                if mode == "fit":
+                    report["initial_assessment"] = assessment(
+                        model,
+                        tokenizer,
+                        manifest,
+                        pools,
+                        job["task"],
+                        output / "assessment/initial",
+                        job["evaluation_batch"],
+                    )
                 replay = RecoveryProbe(output, boundary=max(1, resume_step), replay=True)
                 recovery = GateTrainer(
                     handle=handle,
@@ -823,26 +944,27 @@ def execute(
                 handle = recovery.handle
                 report["recovery"] = compare_recovery(output)
                 report["checks"]["resume"] = report["recovery"]["passed"]
-                report["checks"]["frozen_resume"] = frozen_digest(model) == frozen
+                report["checks"]["frozen_resume"] = frozen_model_digest(model) == frozen
+                require_checks(report)
                 report["update_seconds"] = probe.update_seconds
                 handle.restore()
                 handle = None
-                report["base_assessment"] = baseline(
-                    model,
-                    tokenizer,
-                    manifest,
-                    pools,
-                    job["task"],
-                    output / "assessment/base",
-                    job["evaluation_batch"],
-                    Path(plan["contract"]["path"]).parent / "baseline-plan.json",
-                )
+                if mode == "fit":
+                    report["base_assessment"] = baseline(
+                        model,
+                        tokenizer,
+                        manifest,
+                        pools,
+                        job["task"],
+                        output / "assessment/base",
+                        job["evaluation_batch"],
+                        Path(plan["contract"]["path"]).parent / "baseline-plan.json",
+                    )
             if handle is not None:
                 handle.restore()
                 handle = None
-            report["checks"]["source_restored"] = frozen_digest(model) == source_digest
-            if not all(report["checks"].values()):
-                raise RuntimeError("DO NOT MERGE — required scientific verification failed")
+            report["checks"]["source_restored"] = frozen_model_digest(model) == source_digest
+            require_checks(report)
             report["status"] = "completed"
         except BaseException as error:
             report["error"] = f"{type(error).__name__}: {error}"
@@ -875,7 +997,9 @@ def execute(
                     "path": str(output / "report.json"),
                     "sha256": file_digest(output / "report.json"),
                 },
-                "factors": report["factors"],
+                **(
+                    {"adaptation": report["adaptation"]} if lora else {"factors": report["factors"]}
+                ),
                 "reference_assessment": report["selected_assessment"],
                 "common_transfer_assessment_measured": False,
             },
@@ -1036,7 +1160,9 @@ def worker(plan_path, device_index, approval):
     root = Path(plan["artifact_root"])
     if json.loads((root / "queue.json").read_text())["plan"] != plan["identity_sha256"]:
         raise ValueError("Queue belongs to another plan")
-    with (root / f"worker-{device['host']}-{device['uuid']}.lock").open("a+") as lock:
+    lock_root = Path(plan.get("lease_root", root))
+    lock_root.mkdir(parents=True, exist_ok=True)
+    with (lock_root / f"worker-{device['host']}-{device['uuid']}.lock").open("a+") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         # One worker owns this fixed host/UUID queue; workers never steal jobs.
         for job in (j for j in plan["jobs"] if j["device"] == device):
@@ -1048,6 +1174,7 @@ def worker(plan_path, device_index, approval):
             update_queue(root, job["id"], "running")
             env = os.environ.copy()
             env.update(
+                PATH="/millcreek/home/sunil/.local/bin:" + env.get("PATH", ""),
                 CUDA_VISIBLE_DEVICES=device["uuid"],
                 CUBLAS_WORKSPACE_CONFIG=":4096:8",
                 UV_PROJECT_ENVIRONMENT=plan["runtime"],
@@ -1057,7 +1184,7 @@ def worker(plan_path, device_index, approval):
                 PYTHONDONTWRITEBYTECODE="1",
                 HF_HUB_OFFLINE="1",
                 TRANSFORMERS_OFFLINE="1",
-                HF_HOME=str(root.parent / "ticket013/inputs/huggingface"),
+                HF_HOME=plan.get("model_cache", str(root.parent / "ticket013/inputs/huggingface")),
                 MPLCONFIGDIR=str(root / "runtime-cache/matplotlib"),
             )
             console = root / "console" / f"{job['id']}.txt"
@@ -1065,12 +1192,17 @@ def worker(plan_path, device_index, approval):
             with console.open("x") as stream:
                 result = subprocess.run(
                     [
-                        shutil.which("uv"),
+                        shutil.which("uv", path=env["PATH"]),
                         "run",
                         "--no-sync",
                         "--locked",
-                        "--with",
-                        "pyarrow==19.0.1",
+                        *[
+                            part
+                            for package in plan.get(
+                                "runtime_overlay", {"packages": ["pyarrow==19.0.1"]}
+                            )["packages"]
+                            for part in ("--with", package)
+                        ],
                         "--project",
                         str(PROJECT),
                         "python",
@@ -1081,9 +1213,11 @@ def worker(plan_path, device_index, approval):
                         "--job",
                         job["id"],
                         "--mode",
-                        "fit",
+                        job.get("mode", "fit"),
                         "--approved-plan-sha256",
                         approval,
+                        "--wandb-mode",
+                        plan.get("wandb_mode", "online"),
                     ],
                     env=env,
                     stdout=stream,
@@ -1150,7 +1284,7 @@ def main():
     run = sub.add_parser("run")
     run.add_argument("--plan", type=Path, required=True)
     run.add_argument("--job", required=True)
-    run.add_argument("--mode", choices=("smoke", "fit"), required=True)
+    run.add_argument("--mode", choices=("smoke", "fit", "pilot", "qualify"), required=True)
     run.add_argument("--approved-plan-sha256")
     run.add_argument("--wandb-mode", choices=("online", "offline", "disabled"), default="online")
     run.add_argument("--smoke-device", type=int, choices=range(len(DEVICES)))

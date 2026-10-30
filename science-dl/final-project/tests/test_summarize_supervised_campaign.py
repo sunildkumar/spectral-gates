@@ -10,6 +10,199 @@ import pytest
 import summarize_supervised_campaign as report
 
 
+def lora_campaign_fixture(tmp_path):
+    """Build eight independently bound reports through the collector's real IO path."""
+
+    def write(path, value):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(value))
+        return report.reference(path)
+
+    expected = {
+        "role": "assessment",
+        "common_transfer_assessment": False,
+        "evaluation_ids_sha256": report.digest([r["example_id"] for r in rows()]),
+    }
+    measured = write(
+        tmp_path / "assessment.json",
+        {
+            "identity": expected,
+            "rows": rows(),
+            "metrics": report.metrics(rows()),
+        },
+    )
+    variants = (*report.TASKS, "truthfulqa_mc2", "truthfulqa_mc1", "truthfulqa_laser_pointwise")
+    baseline = write(
+        tmp_path / "baseline.json",
+        {
+            "tasks": {task: {"assessment": {"identity": expected}} for task in variants},
+        },
+    )
+    index = tmp_path / "index.json"
+    write(index, {"artifacts": {"baseline-plan.json": baseline}})
+    device = {"host": "fixture", "uuid": "fixture"}
+    jobs = [
+        {
+            "id": task + "-lora",
+            "task": task,
+            "formulation": "lora",
+            "device": device,
+            "run_config": {
+                "max_steps": 1,
+                "validation_steps": 1,
+                "microbatch_size": 1,
+                "accumulation_steps": 3,
+            },
+            "fitting_rows": 3,
+            "resolved": {"updates_per_epoch": 1},
+            "policy": {"grace_epochs": 0.5, "patience_epochs": 0.75, "score_min_delta": 0.001},
+        }
+        for task in report.TASKS
+    ]
+    plan = {
+        "source_head": "fixture-source",
+        "contract": write(tmp_path / "contract.json", {}),
+        "artifact_root": str(tmp_path),
+        "jobs": jobs,
+        "adapter_runtime": {"peft": "0.21.0"},
+    }
+    plan["identity_sha256"] = report.digest(plan)
+    plan_path = tmp_path / "plan.json"
+    write(plan_path, plan)
+    queue = {"plan": plan["identity_sha256"], "jobs": {}}
+    for job in jobs:
+        root = tmp_path / "runs" / job["id"]
+        queue["jobs"][job["id"]] = {"status": "completed", "output": str(root)}
+        history = root / "fit/training-history.jsonl"
+        history.parent.mkdir(parents=True)
+        history.write_text(
+            "\n".join(
+                json.dumps(value)
+                for value in (
+                    {
+                        "validation/step": 0,
+                        "validation/primary_score": 0.5,
+                        "validation/selection_ce": 1.0,
+                    },
+                    {"train/step": 1, "train/peak_allocated_bytes": 100},
+                    {
+                        "validation/step": 1,
+                        "validation/primary_score": 0.7,
+                        "validation/selection_ce": 0.6,
+                    },
+                )
+            )
+            + "\n"
+        )
+        adaptation = {
+            "trainable_parameters": 344064,
+            "module_paths": [f"mlp.{i}" for i in range(84)],
+            "identity": {"implementation": "huggingface-peft", "rank": 1, "peft_version": "0.21.0"},
+        }
+        raw = {
+            "status": "completed",
+            "mode": "fit",
+            "plan": plan["identity_sha256"],
+            "job": job,
+            "hardware": device,
+            "checks": {key: True for key in report.CHECKS | {"zero_update_identity"}},
+            "assessment_used_for_selection": False,
+            "adaptation": adaptation,
+            "training_history": report.reference(history),
+            "selection": {"step": 1, "primary_score": 0.7, "selection_ce": 0.6},
+            "patience": {
+                "anchor_score": 0.7,
+                "anchor_examples": 3,
+                "last_step": 1,
+                "stop_reason": None,
+            },
+            "steps": 1,
+            "stop_reason": "four_epoch_ceiling",
+            "exposure": {"committed_examples": 3},
+            "elapsed_seconds": 1,
+            "peak_allocated_bytes": 100,
+            "peak_reserved_bytes": 200,
+            **{
+                f"{stage}_assessment": {task: measured for task in variants}
+                for stage in ("base", "initial", "selected")
+            },
+            **{f"{stage}_fitting": {"ce": 1.0} for stage in ("initial", "final", "selected")},
+        }
+        raw_ref = write(root / "report.json", raw)
+        write(
+            root / "registry.json",
+            {
+                "plan": plan["identity_sha256"],
+                "task": job["task"],
+                "formulation": "lora",
+                "report": raw_ref,
+                "selection": raw["selection"],
+                "adaptation": adaptation,
+                "selected": write(root / "selected.json", {"fixture": "adapter checkpoint"}),
+            },
+        )
+    write(tmp_path / "queue.json", queue)
+    return plan_path, index
+
+
+def test_collect_and_publish_eight_lora_fits(tmp_path):
+    plan, index = lora_campaign_fixture(tmp_path)
+    summary = report.collect(plan, index, repetitions=10)
+    assert summary["status"] == "complete"
+    assert len(summary["completed"]) == 8 and summary["families"] == ("lora",)
+    assert summary["macro"]["lora"]["status"] == "complete"
+    assert "truthfulqa_mc1" in summary["completed"][-1]["secondary"]
+    out = tmp_path / "published"
+    report.publish(summary, out)
+    text = (out / "README.md").read_text()
+    assert "| Dataset | Base model | LoRA |" in text and "Independent gates" not in text
+
+
+def test_lora_campaign_requires_all_declared_tasks_to_finish(tmp_path):
+    plan, index = lora_campaign_fixture(tmp_path)
+    path = tmp_path / "queue.json"
+    queue = json.loads(path.read_text())
+    queue["jobs"][report.TASKS[-1] + "-lora"]["status"] = "queued"
+    path.write_text(json.dumps(queue))
+    summary = report.collect(plan, index, repetitions=10)
+    assert summary["status"] == "incomplete" and len(summary["pending"]) == 1
+    assert summary["macro"]["lora"]["status"] == "incomplete"
+    assert summary["macro"]["lora"]["score"] is None
+    value = json.loads(plan.read_text())
+    value["jobs"].pop()
+    value.pop("identity_sha256")
+    value["identity_sha256"] = report.digest(value)
+    plan.write_text(json.dumps(value))
+    with pytest.raises(ValueError, match="each primary task"):
+        report.collect(plan, index, repetitions=10)
+
+
+@pytest.mark.parametrize("defect", ("count", "zero_identity", "registry", "version", "coverage"))
+def test_collect_rejects_invalid_lora_intervention(tmp_path, defect):
+    plan, index = lora_campaign_fixture(tmp_path)
+    root = tmp_path / "runs" / (report.TASKS[0] + "-lora")
+    raw = json.loads((root / "report.json").read_text())
+    entry = json.loads((root / "registry.json").read_text())
+    if defect == "count":
+        raw["adaptation"]["trainable_parameters"] = 84
+        entry["adaptation"] = raw["adaptation"]
+    elif defect == "zero_identity":
+        raw["checks"].pop("zero_update_identity")
+    elif defect == "registry":
+        entry["adaptation"]["identity"]["rank"] = 2
+    elif defect == "version":
+        raw["adaptation"]["identity"]["peft_version"] = "another-version"
+        entry["adaptation"] = raw["adaptation"]
+    else:
+        raw["adaptation"]["module_paths"][-1] = raw["adaptation"]["module_paths"][0]
+        entry["adaptation"] = raw["adaptation"]
+    (root / "report.json").write_text(json.dumps(raw))
+    entry["report"] = report.reference(root / "report.json")
+    (root / "registry.json").write_text(json.dumps(entry))
+    with pytest.raises(ValueError, match="LoRA identity|trainable count|MLP coverage"):
+        report.collect(plan, index, repetitions=10)
+
+
 def test_wandb_summary_requires_matching_run_and_sends_only_explicit_scalars(tmp_path, monkeypatch):
     raw = tmp_path / "report.json"
     raw.write_text(json.dumps({"tracking": {"id": "run-123"}}))

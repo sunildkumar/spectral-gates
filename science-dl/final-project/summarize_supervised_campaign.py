@@ -28,6 +28,7 @@ TASKS = (
     "truthfulqa",
 )
 FAMILIES = ("independent", "cutoff")
+SUPPORTED_FAMILIES = (*FAMILIES, "lora")
 CHECKS = {
     "target_coverage",
     "input_coverage",
@@ -156,10 +157,10 @@ def bootstrap(groups, *, repetitions=2000, seed=23023):
     }
 
 
-def macro(comparisons):
+def macro(comparisons, *, families=FAMILIES):
     """Require the exact eight-task set for each family's equal-weight macro."""
     result = {}
-    for family in FAMILIES:
+    for family in families:
         rows = [r for r in comparisons if r["formulation"] == family]
         names = [r["task"] for r in rows]
         if len(names) != len(set(names)):
@@ -180,7 +181,7 @@ def macro(comparisons):
     return result
 
 
-def overview(comparisons):
+def overview(comparisons, *, families=FAMILIES):
     """Put datasets on rows and matched base/trained formulations on columns."""
     names = {
         "counterfact": "CounterFact",
@@ -192,9 +193,10 @@ def overview(comparisons):
         "wikidataqa": "WikidataQA",
         "truthfulqa": "TruthfulQA",
     }
+    labels = {"independent": "Independent gates", "cutoff": "Cutoff gates", "lora": "LoRA"}
     lines = [
-        "| Dataset | Base model | Independent gates | Cutoff gates |",
-        "| --- | ---: | ---: | ---: |",
+        "| Dataset | Base model | " + " | ".join(labels[f] for f in families) + " |",
+        "| --- | ---: | " + " | ".join("---:" for _ in families) + " |",
     ]
     for task in TASKS:
         rows = [row for row in comparisons if row["task"] == task]
@@ -208,7 +210,7 @@ def overview(comparisons):
         ):
             raise ValueError("Matched base scores disagree across formulations")
         cells = [names[task], f"{100 * base:.2f}" if base is not None else "Pending"]
-        for family in FAMILIES:
+        for family in families:
             row = by_family.get(family)
             cells.append(
                 f"{100 * row['selected']['primary_score']:.2f} "
@@ -328,6 +330,14 @@ def collect(plan_path, baseline_index, *, repetitions=2000):
     if digest(plan) != identity:
         raise ValueError("Campaign plan identity mismatch")
     plan["identity_sha256"] = identity
+    declared = {job["formulation"] for job in plan["jobs"]}
+    if not declared or not declared <= set(SUPPORTED_FAMILIES):
+        raise ValueError("Unknown or missing intervention family")
+    families = tuple(family for family in SUPPORTED_FAMILIES if family in declared)
+    expected_jobs = {(task, family) for task in TASKS for family in families}
+    actual_jobs = [(job["task"], job["formulation"]) for job in plan["jobs"]]
+    if len(actual_jobs) != len(set(actual_jobs)) or set(actual_jobs) != expected_jobs:
+        raise ValueError("Campaign must declare each primary task once per family")
     checked(plan["contract"])
     baseline_ref = read(baseline_index)["artifacts"]["baseline-plan.json"]
     baseline = read(checked(baseline_ref))
@@ -369,11 +379,22 @@ def collect(plan_path, baseline_index, *, repetitions=2000):
         ):
             raise ValueError(f"Required verification/registry mismatch: {job['id']}")
         checked(entry["selected"])
-        if report["factors"]["trainable_parameters"] != (
-            86016 if job["formulation"] == "independent" else 84
+        family = job["formulation"]
+        adaptation = report["adaptation" if family == "lora" else "factors"]
+        if family == "lora" and (
+            not report["checks"].get("zero_update_identity")
+            or entry.get("adaptation") != adaptation
+            or adaptation["identity"]["implementation"] != "huggingface-peft"
+            or adaptation["identity"]["rank"] != 1
+            or adaptation["identity"]["peft_version"] != plan["adapter_runtime"]["peft"]
+        ):
+            raise ValueError("LoRA identity/registry mismatch")
+        if (
+            adaptation["trainable_parameters"]
+            != {"independent": 86016, "cutoff": 84, "lora": 344064}[family]
         ):
             raise ValueError("Unexpected trainable count")
-        if len(report["factors"]["module_paths"]) != 84:
+        if len(set(adaptation["module_paths"])) != 84:
             raise ValueError("Incomplete all-MLP coverage")
         history = (
             checked(report["training_history"])
@@ -458,7 +479,10 @@ def collect(plan_path, baseline_index, *, repetitions=2000):
     failed_seconds = math.fsum(row.get("elapsed_seconds", 0) for row in failures)
     smoke_seconds = math.fsum(row["elapsed_seconds"] for row in qualification)
     return {
-        "status": "complete" if len(comparisons) == 16 and not failures else "incomplete",
+        "status": "complete"
+        if len(comparisons) == len(expected_jobs) and not failures
+        else "incomplete",
+        "families": families,
         "plan": reference(plan_path),
         "plan_identity_sha256": identity,
         "source_head": plan["source_head"],
@@ -466,7 +490,7 @@ def collect(plan_path, baseline_index, *, repetitions=2000):
         "completed": comparisons,
         "pending": pending,
         "failures": failures,
-        "macro": macro(comparisons),
+        "macro": macro(comparisons, families=families),
         "registry": registry,
         "paired_groups": groups,
         "cost": {
@@ -512,7 +536,7 @@ def publish(summary, output):
         "",
         "Scores are percentages; parentheses show selected-minus-base percentage points. Pending means no completed, verified result yet.",
         "",
-        *overview(summary["completed"]),
+        *overview(summary["completed"], families=summary.get("families", FAMILIES)),
         "",
     ]
     complete_macros = [
@@ -525,7 +549,7 @@ def publish(summary, output):
             [
                 "Equal-task means across all eight primary metrics (one seed per task/formulation):",
                 "",
-                "| Gates | Base | Initial | Selected | Δ base | Δ initial |",
+                "| Intervention | Base | Initial | Selected | Δ base | Δ initial |",
                 "| --- | ---: | ---: | ---: | ---: | ---: |",
                 *[
                     f"| {family} | {100 * value['base']:.2f} | {100 * value['initial']:.2f} "
@@ -540,7 +564,7 @@ def publish(summary, output):
         [
             "Scores are percentages; deltas are percentage points. Each row uses identical base/initial/selected membership.",
             "",
-            "| Task | Gates | Base | Initial | Selected | Δ base | Δ initial | Selected CE | Selected/stop/ceiling | Seen rows | Driver min |",
+            "| Task | Intervention | Base | Initial | Selected | Δ base | Δ initial | Selected CE | Selected/stop/ceiling | Seen rows | Driver min |",
             "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
         ]
     )

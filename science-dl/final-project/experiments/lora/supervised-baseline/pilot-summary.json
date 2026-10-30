@@ -1,0 +1,206 @@
+{
+  "state": "Bounded pilots verified; full fits and assessments unverified",
+  "executed_source_head": "c3b8bd35f0e6812ae38dcaaf06d804f33fca9467",
+  "pilot_plan_identity": "c111c24a3204640490d2682a010bd40bde16c3674ecd91d706106fbb4e3bc3b8",
+  "model": {
+    "name": "Qwen/Qwen3-0.6B-Base",
+    "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
+  },
+  "parameters": {
+    "lora": 344064,
+    "independent_gates": 86016,
+    "cutoffs": 84
+  },
+  "effective_batch": 128,
+  "seeds": {
+    "initialization": 11,
+    "training": 13,
+    "shuffle": 17
+  },
+  "learning_rates": [
+    0.0001,
+    0.0003,
+    0.001
+  ],
+  "max_fitting_epochs_per_candidate": 0.5,
+  "selection_rule": "selected primary score, selection CE, earliest selected step, lower LR exact tie; restart winner from the original zero-update initialization",
+  "assessment_measured": false,
+  "all_24_candidates_verified": true,
+  "same_initial_adapter_parameters": true,
+  "initial_parameters_sha256": "5e1db9fd5de403763db5adbbe13950d7a565779e4a14604fb6329bb87e647121",
+  "selection_and_patience_replayed": true,
+  "exposure_caps_verified": true,
+  "max_resume_parameter_or_optimizer_error": 0.0,
+  "totals": {
+    "optimizer_updates": 1023,
+    "committed_fitting_examples": 130944,
+    "candidate_wall_seconds_sum": 32389.597290931735,
+    "optimizer_update_seconds_sum": 3560.226967055816
+  },
+  "fitting_ce_scope": "256-row diagnostic subset per candidate; selection uses the full role",
+  "raw_evidence": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket024/execution-v1/pilots-seven-v1/pilot-selection.json",
+    "sha256": "446c50d86982c3571ddea82397ddc0f84e7858cf4d93b9ebebbd0b513cae7db8"
+  },
+  "runtime_manifest": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket024/execution-v1/pilots/runtime.json",
+    "sha256": "b936b325b77a09eb03e8fd7e0d3cc712ed92c9ba3e70a5742ac0da6c80cb609e"
+  },
+  "candidates_file": {
+    "path": "pilot-candidates.jsonl",
+    "sha256": "bf6b5b75415339e62b2d82d0b9f93f75eab9c8f44d2083f14e710bf87bd84c77"
+  },
+  "winners": [
+    {
+      "id": "counterfact-lora-r1-lr1e-03",
+      "task": "counterfact",
+      "learning_rate": 0.001,
+      "selection": {
+        "step": 34,
+        "primary_score": 0.5288888888888889,
+        "selection_ce": 2.5171448846473474
+      },
+      "report": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket024/execution-v1/pilots-seven-v1/runs/counterfact-lora-r1-lr1e-03/report.json",
+        "sha256": "4e1d7457f3e209d618b18238263411c3a2544c81abf9eaf4d876a1c5adb91ac8"
+      }
+    },
+    {
+      "id": "hotpotqa-lora-r1-lr1e-03",
+      "task": "hotpotqa",
+      "learning_rate": 0.001,
+      "selection": {
+        "step": 40,
+        "primary_score": 0.15258855585831063,
+        "selection_ce": 2.576003971319251
+      },
+      "report": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket024/execution-v1/pilots-seven-v1/runs/hotpotqa-lora-r1-lr1e-03/report.json",
+        "sha256": "1d885620f64bd9631794b6089ecb5ed4350ca3aa46ef41fd23f4cc48c8273452"
+      }
+    },
+    {
+      "id": "fever-lora-r1-lr1e-03",
+      "task": "fever",
+      "learning_rate": 0.001,
+      "selection": {
+        "step": 35,
+        "primary_score": 0.7492354740061162,
+        "selection_ce": 0.4864745083799971
+      },
+      "report": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket024/execution-v1/pilots-seven-v1/runs/fever-lora-r1-lr1e-03/report.json",
+        "sha256": "e706e1bee2635f3531b6910134c43c26457a4ab8075748a3d346f91f92e329a0"
+      }
+    },
+    {
+      "id": "bios_gender-lora-r1-lr1e-03",
+      "task": "bios_gender",
+      "learning_rate": 0.001,
+      "selection": {
+        "step": 108,
+        "primary_score": 0.9961312026913373,
+        "selection_ce": 0.012188650988064091
+      },
+      "report": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket024/execution-v1/pilots-seven-v1/runs/bios_gender-lora-r1-lr1e-03/report.json",
+        "sha256": "3487d3d90366028fab29e291f6ddd6cd00ae0cd7257732b498fa63e7beadb28c"
+      }
+    },
+    {
+      "id": "bios_profession-lora-r1-lr1e-03",
+      "task": "bios_profession",
+      "learning_rate": 0.001,
+      "selection": {
+        "step": 52,
+        "primary_score": 0.8949724517906336,
+        "selection_ce": 0.33513131397339047
+      },
+      "report": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket024/execution-v1/pilots-seven-v1/runs/bios_profession-lora-r1-lr1e-03/report.json",
+        "sha256": "fa66fc09ce0c0f712b59df6daccf5e0b9dbb80b701a171fddec30dc024c03dd5"
+      }
+    },
+    {
+      "id": "epistemic-lora-r1-lr1e-03",
+      "task": "epistemic",
+      "learning_rate": 0.001,
+      "selection": {
+        "step": 5,
+        "primary_score": 0.6166666666666667,
+        "selection_ce": 0.259323994683677
+      },
+      "report": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket024/execution-v1/pilots-seven-v1/runs/epistemic-lora-r1-lr1e-03/report.json",
+        "sha256": "e9bd2fbb79839fb55b671a635435ac16af5e10bedfdc2a48cc824973d201f526"
+      }
+    },
+    {
+      "id": "wikidataqa-lora-r1-lr1e-03",
+      "task": "wikidataqa",
+      "learning_rate": 0.001,
+      "selection": {
+        "step": 51,
+        "primary_score": 0.8117688762850053,
+        "selection_ce": 0.8427665928614614
+      },
+      "report": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket024/execution-v1/pilots-seven-v1/runs/wikidataqa-lora-r1-lr1e-03/report.json",
+        "sha256": "25539c22a93c763195770866f54a21db590e7564e5f2528c0b2c797c59ad1d29"
+      }
+    },
+    {
+      "id": "truthfulqa-lora-r1-lr1e-03",
+      "task": "truthfulqa",
+      "learning_rate": 0.001,
+      "selection": {
+        "step": 0,
+        "primary_score": 0.5325011593227241,
+        "selection_ce": 1.4802885832373338
+      },
+      "report": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket024/execution-v1/pilots-seven-v1/runs/truthfulqa-lora-r1-lr1e-03/report.json",
+        "sha256": "683e693d95eaac1fd298a916893efd8fef1331cefe799560bf4eeda0b472db74"
+      }
+    }
+  ],
+  "full_fit_proposal": {
+    "plan": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket024/execution-v1/fits-seven-v1/plan.json",
+      "sha256": "f8c91ef85c679ba38278cf4e66c9f2d1ccc97145d49d7aa8389550bdf74fea72"
+    },
+    "identity_sha256": "cb6a79c52d43cfa42175c47204f53e00deaf67da8d12085543daa0e4066049af",
+    "launched": false,
+    "review_notes": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket024/execution-v1/fits-seven-v1/review-notes.json",
+      "sha256": "d29f0475bd4efeab7b3a1005510e4787840c45f85662d7a79408d9be6dd6ea3c"
+    }
+  },
+  "bios_gender_diagnostics": [
+    {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket024/execution-v1/pilots-seven-v1/bios-gender-loss-diagnostic.json",
+      "sha256": "16dde98b4af182372f86c34556447d54ac2985692bbede2f088b3ce5797962c9"
+    },
+    {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket024/execution-v1/pilots-seven-v1/bios-gender-generalization-gap.json",
+      "sha256": "e5fd826e662bc700919307a5fa0b1925d6d250b630774bbf9c8714dbdc6ed202"
+    }
+  ],
+  "limitations": [
+    "Pilot scores use selection data, not final assessment.",
+    "Full fits restart at the selected LR with the four-epoch scheduler horizon and score patience.",
+    "A selected LR at the upper tested boundary does not establish a global LR optimum.",
+    "Runtime totals include different GPU types and should not be treated as a controlled speed comparison."
+  ],
+  "truthfulqa_null_result": {
+    "all_candidate_selected_steps": [
+      0,
+      0,
+      0
+    ],
+    "initial_primary_score_spread": 1.9244887783376186e-07,
+    "exact_ranking_lr": 0.001,
+    "lr_superiority_supported": false,
+    "interpretation": "All three TruthfulQA pilots select zero-update initialization. Exact ranking chooses 1e-3 by a roughly 2e-7 initial MC2 difference across GPU types; an initial-state difference cannot be caused by the LR. No pilot improves the initial MC2 score. Original scores and exact ranking rule are preserved."
+  }
+}
