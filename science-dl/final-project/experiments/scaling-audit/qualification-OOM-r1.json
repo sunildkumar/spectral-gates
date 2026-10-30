@@ -1,0 +1,457 @@
+{
+  "status": "DO NOT MERGE \u2014 required 2048 stress qualification failed on both GPU classes",
+  "scope": "Two first CounterFact-independent micro1 qualification jobs only; no completed optimizer updates or recovery",
+  "records": [
+    {
+      "hardware": {
+        "host": "bumbershoot1",
+        "uuid": "GPU-9d7d0333-b823-a27a-69fc-70ce1a017cb4",
+        "name": "NVIDIA GeForce RTX 3090",
+        "torch": "2.14.1+cu126",
+        "cuda_runtime": "12.6",
+        "python": "3.13.1",
+        "driver": "580.178.04"
+      },
+      "plan_identity": "c0d6fd147729a55d82fabc2c93519e9f4c0b16ca07be413965f16f99d8c2e19b",
+      "job": "counterfact-independent-qualify-lr0.3",
+      "status": "failed_supported_2048_pretraining_forward",
+      "report": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/1.7B-fp64-svd-cast-r1/rtx3090-micro1/qualify/counterfact-independent-qualify-lr0.3/report.json",
+        "sha256": "a10ccddd4aa3f44ad8b1281963fc5187f4ce712cb3f59b3c36b173317746b082"
+      },
+      "shape_results": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/1.7B-fp64-svd-cast-r1/rtx3090-micro1/qualify/counterfact-independent-qualify-lr0.3/shape-results.json",
+        "sha256": "bac382155630e2ff9eec3e191a39c8efe1490a815d21281d2d9672abfc4fad9b"
+      },
+      "console_sha256": "c4cd2f8966d628c860c758d3ffbb76b10d180d4a94ad12f41129258ddd031214",
+      "error": "OutOfMemoryError: CUDA out of memory. Tried to allocate 1.16 GiB. GPU 0 has a total capacity of 23.56 GiB of which 283.00 MiB is free. Including non-PyTorch memory, this process has 23.27 GiB memory in use. Of the allocated memory 22.51 GiB is allocated by PyTorch, and 483.13 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+      "peak_allocated_bytes": 24267068416,
+      "peak_reserved_bytes": 24767365120,
+      "elapsed_seconds": 327.4905299260281,
+      "successful_shape_measurements": {
+        "representative": {
+          "finite": true,
+          "answer_ce": 1.1437416076660156,
+          "forward_backward_seconds": 0.16149104293435812,
+          "peak_allocated_bytes": 8355981312,
+          "peak_reserved_bytes": 8558477312,
+          "microbatch": 1,
+          "longest_tokens": 10,
+          "batch_shape": [
+            1,
+            10
+          ],
+          "actual_input_tokens": 10,
+          "padded_input_tokens": 10,
+          "target_tokens": 1,
+          "padding_fraction": 0.0,
+          "examples_per_second": 6.192293899584721,
+          "target_tokens_per_second": 6.192293899584721,
+          "batch": {
+            "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/1.7B-fp64-svd-cast-r1/rtx3090-micro1/qualify/counterfact-independent-qualify-lr0.3/shape-representative.pt",
+            "sha256": "2d26f803221a9e8e41df0eba8b2de91e9ab6a2a32bd47be52932af5d64b53acd"
+          },
+          "fixture": {
+            "task": "counterfact",
+            "example_id": "0:0",
+            "row_sha256": "c40394fe79532be8771fb71264f73e1913147a642ecbc126d22a2396d3db85bc"
+          },
+          "tokenization": {
+            "model": "Qwen/Qwen3-1.7B-Base",
+            "tokenizer_revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1",
+            "max_length": 2048,
+            "pad_id": 151643,
+            "padding_side": "right",
+            "add_special_tokens": false,
+            "truncation": "reject",
+            "boundary": "shared answer_tokens"
+          }
+        },
+        "longest_observed": {
+          "finite": true,
+          "answer_ce": 1.921063780784607,
+          "forward_backward_seconds": 0.17641261592507362,
+          "peak_allocated_bytes": 10265490432,
+          "peak_reserved_bytes": 10448011264,
+          "microbatch": 1,
+          "longest_tokens": 297,
+          "batch_shape": [
+            1,
+            297
+          ],
+          "actual_input_tokens": 297,
+          "padded_input_tokens": 297,
+          "target_tokens": 1,
+          "padding_fraction": 0.0,
+          "examples_per_second": 5.668528833701567,
+          "target_tokens_per_second": 5.668528833701567,
+          "batch": {
+            "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/1.7B-fp64-svd-cast-r1/rtx3090-micro1/qualify/counterfact-independent-qualify-lr0.3/shape-longest_observed.pt",
+            "sha256": "87116706f76c0c2dd8e0aff38188114bb6da4a09821b69a2769d7d6813979801"
+          },
+          "fixture": {
+            "task": "bios_gender",
+            "example_id": "bios_gender:dev:4914",
+            "row_sha256": "a741e3ab3d341e4a7d6efb6bfba93468367b79ebe9d72c31c7aa0f725aeb5a0c",
+            "tokens": 297
+          },
+          "tokenization": {
+            "model": "Qwen/Qwen3-1.7B-Base",
+            "tokenizer_revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1",
+            "max_length": 2048,
+            "pad_id": 151643,
+            "padding_side": "right",
+            "add_special_tokens": false,
+            "truncation": "reject",
+            "boundary": "shared answer_tokens"
+          }
+        }
+      },
+      "failed_batch": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/1.7B-fp64-svd-cast-r1/rtx3090-micro1/qualify/counterfact-independent-qualify-lr0.3/shape-supported_2048.pt",
+        "sha256": "8715b11b9e747d5e5963eb2069bc6bc4156501427e5ab8496642092e3f33d707",
+        "shape": [
+          1,
+          2048
+        ],
+        "valid_tokens": 297,
+        "answer_tokens": 1,
+        "padding_tokens": 1751,
+        "original_prefix_and_masks_verified": true
+      },
+      "first_training_microbatch": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/1.7B-fp64-svd-cast-r1/rtx3090-micro1/qualify/counterfact-independent-qualify-lr0.3/first-training-microbatch.pt",
+        "sha256": "044dd85a3420c530b88b50a192ec7b4e16f7b86ac244d34031abd224d947e65b",
+        "tokenization": {
+          "model": "Qwen/Qwen3-1.7B-Base",
+          "tokenizer_revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1",
+          "max_length": 2048,
+          "pad_id": 151643,
+          "padding_side": "right",
+          "add_special_tokens": false,
+          "truncation": "reject",
+          "boundary": "shared answer_tokens"
+        }
+      },
+      "initial_fitting": {
+        "ce": 5.731431767344475,
+        "answer_nll": 183.4058165550232,
+        "answer_tokens": 32
+      },
+      "adapter_smoke": {
+        "selection_smoke": {
+          "identity": {
+            "manifest_identity_sha256": "9bf236ddf37d583cdd9cbcbe240e136e70334f8241f835e319a68b443e33999c",
+            "task": "counterfact",
+            "role": "selection_validation",
+            "evaluation_variant": "counterfact",
+            "protocol_sha256": "d9f91bb02ed6121098e73950572e2aeb9917d7416f73d7cc6a5aea3db95ab2e2",
+            "common_transfer_assessment": false,
+            "supervised_ids_sha256": "1c5ca7755f2d63672158d42bd1cac96f07092194a9e618f541bd307c28256f19",
+            "evaluation_ids_sha256": "1c5ca7755f2d63672158d42bd1cac96f07092194a9e618f541bd307c28256f19",
+            "qualification_parent_identity": "fad0e8b99c0e082342d8261806d887ba3576bb10f117718a63d5c02c1fef4940",
+            "qualification_groups": [
+              "counterfact:23",
+              "counterfact:45",
+              "counterfact:55",
+              "counterfact:56"
+            ],
+            "bounded_adapter_smoke_group": "counterfact:23"
+          },
+          "tokenization": {
+            "model": "Qwen/Qwen3-1.7B-Base",
+            "tokenizer_revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1",
+            "max_length": 2048,
+            "pad_id": 151643,
+            "padding_side": "right",
+            "add_special_tokens": false,
+            "truncation": "reject",
+            "boundary": "shared answer_tokens"
+          },
+          "rows": [
+            {
+              "example_id": "23:0",
+              "group_id": "counterfact:23",
+              "completion": " his home in New York City on April 1",
+              "correct": false,
+              "primary_score": 0.0,
+              "answer_nll": 7.665037631988525,
+              "answer_tokens": 1,
+              "boundary_encoding": "joint-prefix",
+              "generated_tokens": 10
+            },
+            {
+              "example_id": "23:1",
+              "group_id": "counterfact:23",
+              "completion": " the age of 28 on 15",
+              "correct": false,
+              "primary_score": 0.0,
+              "answer_nll": 9.261876106262207,
+              "answer_tokens": 1,
+              "boundary_encoding": "joint-prefix",
+              "generated_tokens": 10
+            },
+            {
+              "example_id": "23:2",
+              "group_id": "counterfact:23",
+              "completion": " 1892, and he was buried",
+              "correct": false,
+              "primary_score": 0.0,
+              "answer_nll": 9.108471870422363,
+              "answer_tokens": 1,
+              "boundary_encoding": "joint-prefix",
+              "generated_tokens": 10
+            }
+          ],
+          "metrics": {
+            "primary_metric": "generation_accuracy",
+            "primary_score": 0.0,
+            "answer_nll": 26.035385608673096,
+            "answer_tokens": 3,
+            "token_mean_answer_loss": 8.6784618695577,
+            "supervised_answer_nll": 26.035385608673096,
+            "supervised_answer_tokens": 3,
+            "selection_ce": 8.6784618695577
+          }
+        },
+        "longest_fitting_tokens": 171,
+        "target_count": 2,
+        "mask_passed": true
+      },
+      "initial_device_coherence": true,
+      "optimizer_updates_executed": 0,
+      "recovery_and_selected_reload": "not reached",
+      "frozen_post_training_checks": "not reached",
+      "remaining_same_plan_jobs": "five queued and unexecuted"
+    },
+    {
+      "hardware": {
+        "host": "bumbershoot2",
+        "uuid": "GPU-78f61f97-3526-216d-f682-95adf299afe8",
+        "name": "NVIDIA GeForce RTX 4090",
+        "torch": "2.14.1+cu126",
+        "cuda_runtime": "12.6",
+        "python": "3.13.1",
+        "driver": "560.35.05"
+      },
+      "plan_identity": "4add0ac1e42be18c89b301690d45602502c1c338049cbd29bb1bacdd4884c03d",
+      "job": "counterfact-independent-qualify-lr0.3",
+      "status": "failed_supported_2048_pretraining_forward",
+      "report": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/1.7B-fp64-svd-cast-r1/rtx4090-micro1/qualify/counterfact-independent-qualify-lr0.3/report.json",
+        "sha256": "a8ca70940e3ec6dc25ce6db0b61e19646e2ee3ef79996f4880fb4828e7a4fde0"
+      },
+      "shape_results": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/1.7B-fp64-svd-cast-r1/rtx4090-micro1/qualify/counterfact-independent-qualify-lr0.3/shape-results.json",
+        "sha256": "5e8d8bc12aa7040c188305c2d7b4b4829a8213af36369461ed85da4067f44263"
+      },
+      "console_sha256": "92250c53de1e03d09f21f394f2e4033ce912bdeb639755b251dcf2208f7e5610",
+      "error": "OutOfMemoryError: CUDA out of memory. Tried to allocate 1.16 GiB. GPU 0 has a total capacity of 23.55 GiB of which 121.75 MiB is free. Including non-PyTorch memory, this process has 23.42 GiB memory in use. Of the allocated memory 22.51 GiB is allocated by PyTorch, and 483.13 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+      "peak_allocated_bytes": 24267068416,
+      "peak_reserved_bytes": 24767365120,
+      "elapsed_seconds": 308.4344838531688,
+      "successful_shape_measurements": {
+        "representative": {
+          "finite": true,
+          "answer_ce": 1.1437467336654663,
+          "forward_backward_seconds": 0.14268314838409424,
+          "peak_allocated_bytes": 8355981312,
+          "peak_reserved_bytes": 8558477312,
+          "microbatch": 1,
+          "longest_tokens": 10,
+          "batch_shape": [
+            1,
+            10
+          ],
+          "actual_input_tokens": 10,
+          "padded_input_tokens": 10,
+          "target_tokens": 1,
+          "padding_fraction": 0.0,
+          "examples_per_second": 7.008536125850417,
+          "target_tokens_per_second": 7.008536125850417,
+          "batch": {
+            "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/1.7B-fp64-svd-cast-r1/rtx4090-micro1/qualify/counterfact-independent-qualify-lr0.3/shape-representative.pt",
+            "sha256": "2d26f803221a9e8e41df0eba8b2de91e9ab6a2a32bd47be52932af5d64b53acd"
+          },
+          "fixture": {
+            "task": "counterfact",
+            "example_id": "0:0",
+            "row_sha256": "c40394fe79532be8771fb71264f73e1913147a642ecbc126d22a2396d3db85bc"
+          },
+          "tokenization": {
+            "model": "Qwen/Qwen3-1.7B-Base",
+            "tokenizer_revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1",
+            "max_length": 2048,
+            "pad_id": 151643,
+            "padding_side": "right",
+            "add_special_tokens": false,
+            "truncation": "reject",
+            "boundary": "shared answer_tokens"
+          }
+        },
+        "longest_observed": {
+          "finite": true,
+          "answer_ce": 1.9210816621780396,
+          "forward_backward_seconds": 0.11761130206286907,
+          "peak_allocated_bytes": 10265490432,
+          "peak_reserved_bytes": 10448011264,
+          "microbatch": 1,
+          "longest_tokens": 297,
+          "batch_shape": [
+            1,
+            297
+          ],
+          "actual_input_tokens": 297,
+          "padded_input_tokens": 297,
+          "target_tokens": 1,
+          "padding_fraction": 0.0,
+          "examples_per_second": 8.502584211383446,
+          "target_tokens_per_second": 8.502584211383446,
+          "batch": {
+            "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/1.7B-fp64-svd-cast-r1/rtx4090-micro1/qualify/counterfact-independent-qualify-lr0.3/shape-longest_observed.pt",
+            "sha256": "87116706f76c0c2dd8e0aff38188114bb6da4a09821b69a2769d7d6813979801"
+          },
+          "fixture": {
+            "task": "bios_gender",
+            "example_id": "bios_gender:dev:4914",
+            "row_sha256": "a741e3ab3d341e4a7d6efb6bfba93468367b79ebe9d72c31c7aa0f725aeb5a0c",
+            "tokens": 297
+          },
+          "tokenization": {
+            "model": "Qwen/Qwen3-1.7B-Base",
+            "tokenizer_revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1",
+            "max_length": 2048,
+            "pad_id": 151643,
+            "padding_side": "right",
+            "add_special_tokens": false,
+            "truncation": "reject",
+            "boundary": "shared answer_tokens"
+          }
+        }
+      },
+      "failed_batch": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/1.7B-fp64-svd-cast-r1/rtx4090-micro1/qualify/counterfact-independent-qualify-lr0.3/shape-supported_2048.pt",
+        "sha256": "8715b11b9e747d5e5963eb2069bc6bc4156501427e5ab8496642092e3f33d707",
+        "shape": [
+          1,
+          2048
+        ],
+        "valid_tokens": 297,
+        "answer_tokens": 1,
+        "padding_tokens": 1751,
+        "original_prefix_and_masks_verified": true
+      },
+      "first_training_microbatch": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/1.7B-fp64-svd-cast-r1/rtx4090-micro1/qualify/counterfact-independent-qualify-lr0.3/first-training-microbatch.pt",
+        "sha256": "044dd85a3420c530b88b50a192ec7b4e16f7b86ac244d34031abd224d947e65b",
+        "tokenization": {
+          "model": "Qwen/Qwen3-1.7B-Base",
+          "tokenizer_revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1",
+          "max_length": 2048,
+          "pad_id": 151643,
+          "padding_side": "right",
+          "add_special_tokens": false,
+          "truncation": "reject",
+          "boundary": "shared answer_tokens"
+        }
+      },
+      "initial_fitting": {
+        "ce": 5.731433069333434,
+        "answer_nll": 183.4058582186699,
+        "answer_tokens": 32
+      },
+      "adapter_smoke": {
+        "selection_smoke": {
+          "identity": {
+            "manifest_identity_sha256": "9bf236ddf37d583cdd9cbcbe240e136e70334f8241f835e319a68b443e33999c",
+            "task": "counterfact",
+            "role": "selection_validation",
+            "evaluation_variant": "counterfact",
+            "protocol_sha256": "d9f91bb02ed6121098e73950572e2aeb9917d7416f73d7cc6a5aea3db95ab2e2",
+            "common_transfer_assessment": false,
+            "supervised_ids_sha256": "1c5ca7755f2d63672158d42bd1cac96f07092194a9e618f541bd307c28256f19",
+            "evaluation_ids_sha256": "1c5ca7755f2d63672158d42bd1cac96f07092194a9e618f541bd307c28256f19",
+            "qualification_parent_identity": "fad0e8b99c0e082342d8261806d887ba3576bb10f117718a63d5c02c1fef4940",
+            "qualification_groups": [
+              "counterfact:23",
+              "counterfact:45",
+              "counterfact:55",
+              "counterfact:56"
+            ],
+            "bounded_adapter_smoke_group": "counterfact:23"
+          },
+          "tokenization": {
+            "model": "Qwen/Qwen3-1.7B-Base",
+            "tokenizer_revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1",
+            "max_length": 2048,
+            "pad_id": 151643,
+            "padding_side": "right",
+            "add_special_tokens": false,
+            "truncation": "reject",
+            "boundary": "shared answer_tokens"
+          },
+          "rows": [
+            {
+              "example_id": "23:0",
+              "group_id": "counterfact:23",
+              "completion": " his home in New York City on April 1",
+              "correct": false,
+              "primary_score": 0.0,
+              "answer_nll": 7.66504430770874,
+              "answer_tokens": 1,
+              "boundary_encoding": "joint-prefix",
+              "generated_tokens": 10
+            },
+            {
+              "example_id": "23:1",
+              "group_id": "counterfact:23",
+              "completion": " the age of 28 on 15",
+              "correct": false,
+              "primary_score": 0.0,
+              "answer_nll": 9.261862754821777,
+              "answer_tokens": 1,
+              "boundary_encoding": "joint-prefix",
+              "generated_tokens": 10
+            },
+            {
+              "example_id": "23:2",
+              "group_id": "counterfact:23",
+              "completion": " 1892, and he was buried",
+              "correct": false,
+              "primary_score": 0.0,
+              "answer_nll": 9.10848617553711,
+              "answer_tokens": 1,
+              "boundary_encoding": "joint-prefix",
+              "generated_tokens": 10
+            }
+          ],
+          "metrics": {
+            "primary_metric": "generation_accuracy",
+            "primary_score": 0.0,
+            "answer_nll": 26.035393238067627,
+            "answer_tokens": 3,
+            "token_mean_answer_loss": 8.678464412689209,
+            "supervised_answer_nll": 26.035393238067627,
+            "supervised_answer_tokens": 3,
+            "selection_ce": 8.678464412689209
+          }
+        },
+        "longest_fitting_tokens": 171,
+        "target_count": 2,
+        "mask_passed": true
+      },
+      "initial_device_coherence": true,
+      "optimizer_updates_executed": 0,
+      "recovery_and_selected_reload": "not reached",
+      "frozen_post_training_checks": "not reached",
+      "remaining_same_plan_jobs": "five queued and unexecuted"
+    }
+  ],
+  "cross_hardware_shape_input_tensors_identical": true,
+  "failed_phase": "masked2048 forward LM-head projection; preceding representative10/real297 forward+backward finite",
+  "interpretation": "Does not establish actual297-token training infeasibility. Both micro2 plans and cutoff/LoRA remain unverified, not measured failures. Numerical acceptance of the immutable new basis is unchanged.",
+  "root_authorized_proposal_direction": "Bound campaign qualification to audited real fitting/selection/assessment lengths, optionally512maskedpaddingstress; retain2048 tokenizer/rejecttruncation, FP32 exactdata/effective128. No GPU retry until root exact plan review.",
+  "leases": "Failed leases retained pending explicit root disposition; auditor changed none",
+  "micro2_launched": false,
+  "pilots_or_full_fits_authorized": false
+}

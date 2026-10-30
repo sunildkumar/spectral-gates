@@ -1,0 +1,86 @@
+{
+  "status": "ACCEPTED:028 may launch ONE exact CPU4B preparation under existing conditional delegation after live resource/input checks",
+  "plan": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/fp64-4B-preparation-review-r1/plan.json",
+    "sha256": "c77968789174cb892d72af914e42f1734aa6d7c91f30fe9caac60183bcc19390"
+  },
+  "source_manifest": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/sources/fp64-preparation-r1/source-manifest.json",
+    "sha256": "ba172fbadc1d0abe5e1bf8681ac5e263d8221f22af07b0505850c2ad589c68e1"
+  },
+  "verified_source_files": 210,
+  "same_reviewed_algorithm_and_tests_no_rerun": true,
+  "prerequisite_acceptance": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/1.7B-fp64-svd-cast-r1/scientific-numerical-acceptance-v2.json",
+    "sha256": "dac56bc9477bf659d3be78439273b4cf58fb4b36763eb00aacac50d33c380f5c"
+  },
+  "original_model_manifest": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/4B/model-manifest.json",
+    "sha256": "c3f854e42e68664780b00d6bf73874187093ec1ea3d63578a47edabb97a77170"
+  },
+  "model": {
+    "name": "Qwen/Qwen3-4B-Base",
+    "revision": "906bfd4b4dc7f14ee4320094d8b41684abff8539"
+  },
+  "target_count": 108,
+  "rank_per_matrix": 2560,
+  "FP32_factor_tensor_bytes": 13590650880,
+  "minimum_tensor_5pct_storage_estimate": 14270183424,
+  "declared_conservative_serialized_factor_estimate": 14271780583,
+  "source_metadata_download_identity_verified": true,
+  "script": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/fp64-4B-preparation-review-r1/run-cpu.sh",
+    "sha256": "810eddd91c254bd2fce9ad4d64e722894bfc5a5d5912b5687425a4a9e146e514"
+  },
+  "command": "bash /millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/fp64-4B-preparation-review-r1/run-cpu.sh",
+  "parsed_argv": [
+    "uv",
+    "run",
+    "--no-sync",
+    "--project",
+    "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/sources/fp64-preparation-r1",
+    "python",
+    "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/sources/fp64-preparation-r1/prepare_scaling_models.py",
+    "factors",
+    "--model",
+    "Qwen/Qwen3-4B-Base",
+    "--root",
+    "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/4B-fp64-svd-cast-r1",
+    "--threads",
+    "8",
+    "--device",
+    "cpu",
+    "--svd-compute-dtype",
+    "float64"
+  ],
+  "parsed_environment": {
+    "CUDA_VISIBLE_DEVICES": "",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "UV_PROJECT_ENVIRONMENT": "/tmp/ticket024-peft-test",
+    "UV_CACHE_DIR": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/uv-cache",
+    "TMPDIR": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/tmp",
+    "MPLCONFIGDIR": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/tmp/matplotlib",
+    "HF_HUB_CACHE": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/hub",
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "OMP_NUM_THREADS": "8",
+    "MKL_NUM_THREADS": "8",
+    "TOKENIZERS_PARALLELISM": "false"
+  },
+  "output": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/4B-fp64-svd-cast-r1",
+  "console": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/4B-fp64-svd-cast-r1-console.log",
+  "fresh_output_verified": true,
+  "observed_NFS_free_bytes": 80788062208,
+  "required_NFS_free_bytes": 25009198823,
+  "CPU_admission_bytes": 68719476736,
+  "conditions": [
+    "Check live CPU/memory/storage and all exact input/source hashes before single launch",
+    "Preserve old4Bfactors/basis/evidence; no existing overwrite or automatic retry",
+    "Full rank/original orientation/scale1; CPUFP64 SVD then FP32storage and unchanged1e-5 reconstruction guard",
+    "Run maintained actual-model CPU source/factor identity check once after build",
+    "No4BGPU, fitting, campaign expansion or numerical acceptance artifact authorized"
+  ],
+  "accepted_roundoff": false,
+  "GPU_qualification_failures_resolved": false,
+  "reader_note": "Initial reader demanded exact equality to tensor-only5%storage estimate; plan uses a slightly larger serialized-factor estimate. Corrected check verifies the declared estimate conservatively covers the tensor estimate; no plan/source change needed."
+}

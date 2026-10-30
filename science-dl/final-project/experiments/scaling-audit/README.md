@@ -1,5 +1,12 @@
 # Independent scaling training review
 
+**DO NOT MERGE — required GPU shape qualification failed.** Both first
+microbatch-1 CounterFact-independent jobs OOM in the masked-2048 LM-head forward,
+before training. The real 297-token forward/backward passed; optimizer updates,
+recovery and other configurations remain unverified. See the
+[actual failure review](qualification-OOM-r1.md). No GPU retry is authorized
+until root reviews the revised bounded plan.
+
 The fresh 1.7B `6ef72ee…` basis has
 [accepted numerical controls](actual-strict-controls-r1.md) under unchanged
 criteria. All seven forms, eight tasks and required raw checks pass. Its
@@ -40,6 +47,9 @@ The auditor owns no training source changes or GPU allocations.
 | Strict new-basis control launch | Completed once under the exact reviewed plan | All source/input hashes verify; bundle changes only model binding and derived identity; strict criteria, seven forms and tokenization retained. | Preserve the completed run and released lease. |
 | Actual strict new-basis controls | Accepted with stated limits | All required raw checks pass; source-repeat/zero LoRA exact; maximum task-row CE effect `3.53e-5`. Raw strict-allclose flags retained; separate immutable basis-specific acceptance issued. | Lead may CPU-freeze plans; root reviews final plans/resources before GPU qualification. |
 | Fit/recovery/shape recipe | Targeted source preflight passes with limits | New-basis binding, acceptance gate, all three methods, matched microbatches, portable replay and 297/2048 shape checks reviewed. Source/input/script hashes verify. | Final plan freezing waits for legitimate numerical acceptance; exact plans and GPU allocations require separate review. |
+| Actual first GPU qualification jobs | Failed masked-2048 stress on both cards | Real 297-token forward/backward finite at 10.27 GB allocated; masked2048 OOM at LM head before training. Two measured failures; micro2/cutoff/LoRA unverified. | Preserve failures and failed leases; review bounded campaign-length audit and fresh plans before root-authorized retry. |
+| Revised bounded campaign qualification | Source, complete length audit and four fresh plans pass review | All-role max325 includes generation/scorer choices; fitting max297; 512masked stress retains original objective and tokenizer2048/reject-truncation. Eleven focused tests pass. | Root owns failed-lease disposition and launch; independently review actual updates/shapes/replay/costs. |
+| Fresh CPU4B factor preparation | Accepted for one exact CPU build | Same reviewed full-rank FP64-SVD/FP32-storage code, 108 rank2560 matrices, pinned inputs, fresh output and resource reserve verified. | 028 may launch once after live checks under root delegation; no 4B GPU or acceptance permission. |
 | Scaling launch readiness | Blocking: unverified | Both full model qualifications and frozen pilot/full-fit plans are pending. No new fits reviewed. | Submit evidence at each gate; no broad queue expansion on this review alone. |
 
 The baseline trainer computes each microbatch's summed answer-token CE divided
