@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "ExecutedONCE; strict4B requiredchecks passed all7forms; independentscientificreviewpending",
+  "status": "ExecutedONCE; strict4B requiredchecks passed and actualindependentboundednumericalacceptancereceived; no training/campaignpermission",
   "plan": {
     "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/fp64-4B-strict-controls-review-r1/plan.json",
     "sha256": "d5c7c100fed642209e7ba484f3230fa22fb3a9d7dda3c473dabc3365a04c2330"
@@ -411,7 +411,21 @@
       "processes": "endedexit0",
       "lease": "released",
       "roundoff_candidate_checks_passed": true,
-      "accepted_roundoff": false
+      "accepted_roundoff": false,
+      "independent_numerical_acceptance": {
+        "accepted_roundoff": true,
+        "scope": "Bounded4B zero-update numerical/prediction/initialization/state fixtures only",
+        "artifact": {
+          "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/4B-fp64-svd-cast-r1/scientific-numerical-acceptance-v2.json",
+          "sha256": "8da50820110d8d0a586aa51049bd3b21ac92907a403b5a5a3213411241fb27e2"
+        },
+        "actual_independent_review": {
+          "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/audit/review-v34/actual-4B-strict-controls-r1.json",
+          "sha256": "3e894ef40898d8c39fcafb4fe00c4fc94e803aa799f377a15ae7b42ba2f4761b"
+        },
+        "raw_controls_accepted_roundoff": false,
+        "training_or_campaign_permission": false
+      }
     },
     "launch_is_historical_observation": true
   }

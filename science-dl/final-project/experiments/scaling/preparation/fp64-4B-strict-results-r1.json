@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "All required strict4B zero-update checks passed; independent scientific acceptance pending",
+  "status": "All required strict4B zero-update checks passed; independently accepted bounded numerical fixtures",
   "model_manifest": {
     "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/4B-fp64-svd-cast-r1/model-manifest.json",
     "sha256": "d04528b1c10d3f6b40e2c2282129043cdfabdd99935d58f328bf256a1e63f720"
@@ -531,9 +531,23 @@
     "Factorized/dense maximumrelative9.553889867675025e-6 isnearbutbelowunchanged1e-5; no thresholdadjustment orwaiver",
     "Strictvalidallclosefailures10dense/source,11factorized/source,12factorized/dense retained asdiagnostics",
     "Nearopen effectsintentional:5independentpredictions/completionschanged,0cutoff; CE/MC2effects stillrecorded",
-    "No4Btraining/recovery/shape/longcontext/campaignqualification orscientificacceptanceartifact written",
+    "No4Btraining/recovery/shape/longcontext/campaignqualification ; thisrun/preparer wrote no acceptanceartifact, independent029artifact recorded separately",
     "Original4Bbasis/factors/failurehistory retained; noautomaticretry orruntime/sourcechange"
   ],
-  "independent_scientific_review": "PENDING; actual029evidencereviewrequired",
-  "campaign_permission": false
+  "independent_scientific_review": "Accepted by actual029rawreview; exact artifact referenced separately from rawfalse flag",
+  "campaign_permission": false,
+  "independent_numerical_acceptance": {
+    "accepted_roundoff": true,
+    "scope": "Bounded4B zero-update numerical/prediction/initialization/state fixtures only",
+    "artifact": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/4B-fp64-svd-cast-r1/scientific-numerical-acceptance-v2.json",
+      "sha256": "8da50820110d8d0a586aa51049bd3b21ac92907a403b5a5a3213411241fb27e2"
+    },
+    "actual_independent_review": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/audit/review-v34/actual-4B-strict-controls-r1.json",
+      "sha256": "3e894ef40898d8c39fcafb4fe00c4fc94e803aa799f377a15ae7b42ba2f4761b"
+    },
+    "raw_controls_accepted_roundoff": false,
+    "training_or_campaign_permission": false
+  }
 }

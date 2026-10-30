@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "DO NOT MERGE \u2014 fresh4B strictzero-update requiredchecks passed; independent4Bacceptance and remainingtraining/campaignqualificationunverified",
+  "status": "DO NOT MERGE \u2014 fresh1.7B/4B boundednumericalcontrols accepted; remainingGPUfit/training/campaignqualificationunverified",
   "models": [
     {
       "model": {
@@ -210,7 +210,7 @@
       "sha256": "d04528b1c10d3f6b40e2c2282129043cdfabdd99935d58f328bf256a1e63f720"
     },
     "model_identity_sha256": "529d3e42e24332d3f232eea50a31d1786a59b7c3991691fafb6ff1f09adadb98",
-    "accepted_roundoff": false,
+    "accepted_roundoff": true,
     "strict_control_proposal": {
       "registry": "fp64-4B-strict-proposal-r1.json",
       "plan": {
@@ -239,7 +239,44 @@
       },
       "roundoff_candidate_checks_passed": true,
       "accepted_roundoff": false,
-      "scientific_review": "Pendingactual029review",
+      "scientific_review": "Actual029independentrawreview accepted boundedfixtures; rawflags unchanged",
+      "campaign_permission": false,
+      "independent_numerical_acceptance": {
+        "accepted_roundoff": true,
+        "scope": "Bounded4B zero-update numerical/prediction/initialization/state fixtures only",
+        "artifact": {
+          "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/4B-fp64-svd-cast-r1/scientific-numerical-acceptance-v2.json",
+          "sha256": "8da50820110d8d0a586aa51049bd3b21ac92907a403b5a5a3213411241fb27e2"
+        },
+        "actual_independent_review": {
+          "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/audit/review-v34/actual-4B-strict-controls-r1.json",
+          "sha256": "3e894ef40898d8c39fcafb4fe00c4fc94e803aa799f377a15ae7b42ba2f4761b"
+        },
+        "raw_controls_accepted_roundoff": false,
+        "training_or_campaign_permission": false
+      }
+    },
+    "independent_numerical_acceptance": {
+      "accepted_roundoff": true,
+      "scope": "Bounded4B zero-update numerical/prediction/initialization/state fixtures only",
+      "artifact": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/4B-fp64-svd-cast-r1/scientific-numerical-acceptance-v2.json",
+        "sha256": "8da50820110d8d0a586aa51049bd3b21ac92907a403b5a5a3213411241fb27e2"
+      },
+      "actual_independent_review": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/audit/review-v34/actual-4B-strict-controls-r1.json",
+        "sha256": "3e894ef40898d8c39fcafb4fe00c4fc94e803aa799f377a15ae7b42ba2f4761b"
+      },
+      "raw_controls_accepted_roundoff": false,
+      "training_or_campaign_permission": false
+    },
+    "CPU_qualification_inputs": {
+      "registry": "fp64-4B-cpu-inputs-r1.json",
+      "receipt": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-cpu-inputs-r1/input-receipt.json",
+        "sha256": "8a79659219d4e0a3287dd29c55675089916d5705811358f19bc56a24c955e004"
+      },
+      "status": "Exact4Btokenizer/codeequivalence verified; completeexistingrolelengths/fixtures/exposurereused explicitly. No rescan/model/scoring/plan/GPUwork.",
       "campaign_permission": false
     }
   }
