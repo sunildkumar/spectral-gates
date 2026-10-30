@@ -1,0 +1,85 @@
+{
+  "verdict": "PASS corrected pilot r3 freeze-input cost and diagnostic-sampling scope; final placement and executable plan remain gated",
+  "freeze_input_bundle": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-bounded325-preparation-r3/freeze-input-bundle.json",
+    "sha256": "14e3547d7385ad5224b90d5c365f3792d4310911a302b7be90b4745627dff16b",
+    "identity_sha256": "94693a344acd82d1f723107508ba6becc2b5f28d9f5812c963958cca34af9e1c"
+  },
+  "protocol": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-bounded325-preparation-r3/pilot-inputs.json",
+    "sha256": "0851993a7e22fe2261f84d3685f2b9a59fe15b89c0bacbd840395502317d8ab3",
+    "identity_sha256": "c96a06eecd7994eb13785f3698a98af9bb6412c65659a086e181416a142a5094"
+  },
+  "all_four_referenced_hashes_verified": true,
+  "all8_fitting_prefix_memberships_independently_recomputed": {
+    "counterfact": {
+      "rows": 32,
+      "ordered_ids_sha256": "e92b05a59d0e50c506f5adbb271379a07735721e6a3323f685aae5271732316e",
+      "content_sha256": "df3e24113b3a41ba8f5a42be0e4e52d02427ef068f62ece4014c8113b5559ba9",
+      "full_fitting_role": false
+    },
+    "hotpotqa": {
+      "rows": 32,
+      "ordered_ids_sha256": "6f526c0964aab626eb56a97a0e7075c9c2f0267d938e8b83d9454f08bd9df2f0",
+      "content_sha256": "09871215166fa1a3a9a34ad5929470d859aaea43be2d16904829ce04201fb80e",
+      "full_fitting_role": false
+    },
+    "fever": {
+      "rows": 32,
+      "ordered_ids_sha256": "798b35be97043879d2fa036d653e2545edcc651db421e40f1ea84a42e358ba36",
+      "content_sha256": "63e90e72521b5defb04d284f432f5112c88439078d2dbb14e67b4ec497150ebb",
+      "full_fitting_role": false
+    },
+    "bios_gender": {
+      "rows": 32,
+      "ordered_ids_sha256": "46d51166cd2f5e589731b3d9bc443a09b5bbc554b62876bedf127357f98cccc6",
+      "content_sha256": "b4bd4a5f6bc5f4c9bccd79db478c6ab4eb3ebb0045018744228885cfcdfb4649",
+      "full_fitting_role": false
+    },
+    "bios_profession": {
+      "rows": 32,
+      "ordered_ids_sha256": "ae10939b307b6729f74600df4184837c645022bd07a2f366e5040d96d6953f7c",
+      "content_sha256": "e64d28c8bdb5eb0e2ad022b849a04b97193ea1f25aadc766466a3a921cadd1fc",
+      "full_fitting_role": false
+    },
+    "epistemic": {
+      "rows": 32,
+      "ordered_ids_sha256": "43eb04edabb3d06b25908663854266652a21fccaf67f79a480401313ae433ee2",
+      "content_sha256": "181c7fedea92d2e2d645ba2a267080d08c6d00d011c4c657436a8304593c30d8",
+      "full_fitting_role": false
+    },
+    "wikidataqa": {
+      "rows": 32,
+      "ordered_ids_sha256": "b333c099ec4de0d5fe710e93050bee94dde00119b315b12b60f3634a73de3ad9",
+      "content_sha256": "8afb9af50fd93bb75ae02d24ed2426d7df5f8f0f53eaa9e91e2b458a0f8d4a96",
+      "full_fitting_role": false
+    },
+    "truthfulqa": {
+      "rows": 32,
+      "ordered_ids_sha256": "dcbd0ad846e3f097e953e7f0f8d2055317fe353dcc0d31e79d827e35a3f932dc",
+      "content_sha256": "54ee0a7218743e2fd31e94102b3681a76e2e2a38cb946120e78c3772fe4f7d74",
+      "full_fitting_role": false
+    }
+  },
+  "costs": {
+    "main_fitting_optimizer_step_ceiling": 3069,
+    "portable_replay_optimizer_step_ceiling": 72,
+    "total_optimizer_operations_ceiling": 3141,
+    "default_full_fitting_CE_diagnostic_forward_example_evaluations": 2384100,
+    "proposed_bounded_CE_diagnostic_forward_example_evaluations": 6912,
+    "diagnostic_scans_per_candidate": 3,
+    "diagnostic_cost_scope": "Only initial/final/selected fitting CE scans; excludes selection/scorer passes, adapter smoke, hashing/loading and other setup/teardown. No wall-time saving is claimed."
+  },
+  "existing_worker_semantics_review": "diagnostic_rows=fit.supervised[:job.get(fitting_diagnostic_limit)] used for initial/final/selected fitting CE only; training sampler retains fitting role; task.validation retains full selection role outside qualification mode; required finite-learning check remains",
+  "diagnostics_are_full_role_estimate": false,
+  "changes_to_main_training_role_selection_or_ranking": false,
+  "portable_replay_cost_counted_separately": true,
+  "final_freeze_requirements": [
+    "All72 jobs bind fitting_diagnostic_limit32 plus reviewed memberships before canonical identity",
+    "Original rates/warmup0/cosine/seeds/effective128/halfepoch caps remain",
+    "Choose one qualified placement and microbatch, not four campaigns",
+    "Complete micro2 comparisons, exact frozen plan/root launch approval; no pilot GPU authorization from this review"
+  ],
+  "GPU_execution_authorized": false,
+  "full_fit_reporting_changed": false
+}

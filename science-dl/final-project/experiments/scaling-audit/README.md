@@ -1,11 +1,13 @@
 # Independent scaling training review
 
-**DO NOT MERGE — required GPU shape qualification failed.** Both first
+**DO NOT MERGE — revised qualification and final execution plans remain incomplete.** Both original
 microbatch-1 CounterFact-independent jobs OOM in the masked-2048 LM-head forward,
-before training. The real 297-token forward/backward passed; optimizer updates,
-recovery and other configurations remain unverified. See the
-[actual failure review](qualification-OOM-r1.md). No GPU retry is authorized
-until root reviews the revised bounded plan.
+before training. Those failures remain preserved in the
+[actual failure review](qualification-OOM-r1.md). Root subsequently authorized
+the separate bounded325/stress512 plans. All twelve micro1 cases now pass
+independent raw review, including 36 fresh and 12 replay updates; the twelve
+micro2 cases and comparative resource choice remain pending. This does not
+establish masked-2048 training feasibility.
 
 The fresh 1.7B `6ef72ee…` basis has
 [accepted numerical controls](actual-strict-controls-r1.md) under unchanged
@@ -53,7 +55,9 @@ The auditor owns no training source changes or GPU allocations.
 | CounterFact micro1, all methods | Six cases pass raw review | Independent/cutoff/LoRA on both cards;18fresh+6exactreplay updates. LoRA A/B learning verifies. Phase peaks11.703/11.702/10.478GB; final counters alone can understate memory. | FEVER and micro2 remain pending; no comparative microbatch recommendation or pilot/fullfit release. See [coverage](counterfact-micro1-summary-r1.md). |
 | FEVER-independent micro1 | Two cases pass raw review | Both cards,384examples/10622input/384answer tokens each, exact raw extended replay and512masked checks. Total reviewed qualification8/24cases; each micro1queue4/6. | FEVERcutoff/LoRA and micro2 remain pending; see [review](fever-independent-qualification-r1.md). |
 | FEVER-cutoff micro1 | Two cases pass raw review | Both cards, all84cutoffs learn finitely; exact extended replay and512masked invariance. Reviewed10/24cases, each micro1queue5/6. | FEVERLoRA and micro2 pending; no final comparative choice. See [review](fever-cutoff-qualification-r1.md). |
+| FEVER-LoRA micro1 | Two cases pass raw review; all12 micro1 cases reviewed | All84 A/B pairs learn; initial B zero and first-step A unchanged. All168 optimizer states and extended replay exact;297/512 raw invariance passes. | Micro2 comparisons pending; no pilot/full-fit release. See [review](fever-lora-qualification-r1.md). |
 | CPU pilot protocol r3 | Identity/search/warmup/parameterization consistent | Original grids and warmup0 restored; all288preview configurations independently matched. Declare3069fresh+72replay work and disclose/configure fitting diagnostics. | Finish actual qualification and review final placement/cost/plan; no pilot execution approval. See [r3 review](pilot-protocol-r3-review.md); [r1 findings](pilot-proposal-review-r1.md) preserved. |
+| Pilot freeze-input costs/scope | Corrected declarations pass | 3069 main+72 replay=3141 operations. Explicit first32 fitting diagnostics:6912 forward examples; all8 memberships independently matched. Full training and selection roles remain intact. | Bind all72 final jobs before canonical identity and review chosen placement/executable plan after micro2 evidence. See [cost review](pilot-cost-scope-review-r1.md). |
 | Fresh CPU4B factor preparation | Completed; preparation identity passes | All108rank2560 factor/source hashes/layouts verified; maintained CPU model verification and preservation evidence checked. New529d3e42basis; max residual4.01e-7. | Review separate strict GPU proposal; no4BGPU or scientific acceptance. See [basis review](fp64-4B-factor-basis-review-r1.md). |
 | 4B strict zero-update proposal | Exact CPU review passes | Nine references, 210 source files, original-equivalent fixtures and unchanged seven-form command verify. Forecast24.696GB leaves1.061GB nominal headroom; actual feasibility unmeasured. | Root conditionally allocated one run, subject to028live prechecks. No training/campaign or scientific acceptance. See [plan review](4B-strict-plan-review-r1.md). |
 | Scaling launch readiness | Blocking: unverified | Both full model qualifications and frozen pilot/full-fit plans are pending. No new fits reviewed. | Submit evidence at each gate; no broad queue expansion on this review alone. |
