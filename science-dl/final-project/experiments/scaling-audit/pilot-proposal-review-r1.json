@@ -1,0 +1,139 @@
+{
+  "verdict": "Identity/search/exposure proposal checks pass; configuration and cost discrepancies must be resolved in final pilot proposal/plan before execution approval",
+  "proposal": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-bounded325-preparation-r1/pilot-inputs.json",
+    "sha256": "6e97f2e3a39a15602abd19db0da6c455076a59d7a6ab4c53b1f8647d5fb56875"
+  },
+  "proposal_identity_sha256": "f154dcb4ef1d8eadaeee24ca9f3b8d7074a3fef1e86cdf2cd8cece3ae68c8dca",
+  "proposal_source": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-bounded325-preparation-r1/prepare-pilot-inputs.py",
+    "sha256": "a5ad80c8d339557feb5edfccee235e75efbeef6560d1e689f7e4155f5e2bbd9d"
+  },
+  "source_head": "c075ee9f2342d4e88f69a0a851ac6cca97adab6c",
+  "new_basis_binding_verified": true,
+  "full_selection_no_assessment_and_equal_three_candidate_budgets_verified": true,
+  "task_budgets": [
+    {
+      "task": "counterfact",
+      "fresh_updates_per_candidate": 34,
+      "fitting_rows": 8943,
+      "full_selection_examples": 1575
+    },
+    {
+      "task": "hotpotqa",
+      "fresh_updates_per_candidate": 40,
+      "fitting_rows": 10278,
+      "full_selection_examples": 2202
+    },
+    {
+      "task": "fever",
+      "fresh_updates_per_candidate": 35,
+      "fitting_rows": 9160,
+      "full_selection_examples": 1962
+    },
+    {
+      "task": "bios_gender",
+      "fresh_updates_per_candidate": 108,
+      "fitting_rows": 27749,
+      "full_selection_examples": 5945
+    },
+    {
+      "task": "bios_profession",
+      "fresh_updates_per_candidate": 52,
+      "fitting_rows": 13452,
+      "full_selection_examples": 2904
+    },
+    {
+      "task": "epistemic",
+      "fresh_updates_per_candidate": 5,
+      "fitting_rows": 1400,
+      "full_selection_examples": 300
+    },
+    {
+      "task": "wikidataqa",
+      "fresh_updates_per_candidate": 51,
+      "fitting_rows": 13168,
+      "full_selection_examples": 2821
+    },
+    {
+      "task": "truthfulqa",
+      "fresh_updates_per_candidate": 16,
+      "fitting_rows": 4150,
+      "full_selection_examples": 122
+    }
+  ],
+  "main_training_updates": 3069,
+  "candidate_count": 72,
+  "mutually_exclusive_placement_variants": 4,
+  "issues": [
+    {
+      "id": "warmup_binding",
+      "finding": "Proposal declares1; unchanged sealed c075 planner produces0: make_plan uses RunConfig default0 and configure_model_plan updates no warmup field. Preview preparation never asserts warmup.",
+      "declared_warmup": 1,
+      "actual_current_planner_warmup": 0,
+      "old_proposal_warmup": 0,
+      "resolution": "Explicitly choose and document the policy, then bind/check actual generated run_config in a new proposal/final plan. Do not infer a full-fit policy change."
+    },
+    {
+      "id": "update_resource_count",
+      "finding": "Existing execute performs one additional portable recovery optimizer update for every pilot after main fitting.3069 counts fresh main updates only.",
+      "main_training_updates": 3069,
+      "additional_replay_updates": 72,
+      "actual_optimizer_update_ceiling_if_worker_unchanged": 3141,
+      "resolution": "Declare3069fresh+72replay=3141total, keeping recovery as diagnostic work separate from <=half-epoch fresh training."
+    },
+    {
+      "id": "fitting_diagnostic_cost",
+      "finding": "No fitting_diagnostic_limit is set. Existing worker computes initial/final/selected fitting CE on the entire fitting role for every candidate, beyond full selection evaluations.",
+      "total_fitting_rows": 88300,
+      "extra_fitting_diagnostic_forward_examples": 2384100,
+      "resolution": "Disclose full cost or explicitly freeze the existing32-row fitting diagnostic prefix for pilots; full selection, optimization and exact data remain unchanged."
+    },
+    {
+      "id": "cutoff_parameter_units",
+      "finding": "Rationale calls cutoff rates position units; trained parameter is a unitless bounded-cutoff logit, c=C*sigmoid(q), gates=sigmoid((c-i)/T).",
+      "resolution": "Explain the actual parameterization and why distinct predeclared grids are proposed; document old-to-new rates without assessment-driven retuning."
+    }
+  ],
+  "old_to_new_rates": {
+    "independent": {
+      "old": [
+        0.1,
+        0.3,
+        1.0
+      ],
+      "new": [
+        0.03,
+        0.1,
+        0.3
+      ]
+    },
+    "cutoff": {
+      "old": [
+        0.1,
+        0.3,
+        1.0
+      ],
+      "new": [
+        0.3,
+        1.0,
+        3.0
+      ]
+    },
+    "lora": {
+      "old": [
+        0.0001,
+        0.0003,
+        0.001
+      ],
+      "new": [
+        0.0001,
+        0.0003,
+        0.001
+      ]
+    }
+  },
+  "no_model_loaded_or_tokenization_scan_or_GPU_work": true,
+  "pilot_execution_approved": false,
+  "qualification_and_resource_review_still_required": true
+}
