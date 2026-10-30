@@ -1,0 +1,179 @@
+{
+  "scope": "CPU fixture preparation only; not an execution authorization",
+  "model": {
+    "name": "Qwen/Qwen3-1.7B-Base",
+    "revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1"
+  },
+  "model_manifest_sha256": "4ca8878d57aaa5473c5329dd9be6c378a2f6ffabd90902a625f9c0f50cc37555",
+  "model_identity_sha256": "0ce20df5718d4eaaaf8f453b86e22db7b3b096411200d016a07499752d5b59ae",
+  "numerical_fixture_sha256": "ec92c1d9df94a13e31075447706afc44f64c6b90cb580c98b0265a423aee5218",
+  "task_fixture_sha256": "d9562cc2d053e40bddd72aaa26af0fbf4b1d7dfde1a106bb6b87ba58a50deaeb",
+  "bundle_identity_sha256": "213751578299d3dad163d849a8b223280fe725ceb0502373fa1f5187d5611a75",
+  "auditor_bundle_sha256": "95368c5b154d8d7e79669fcc146978f81bc8182932d17142c986c3d864711793",
+  "tokenization": {
+    "model": "Qwen/Qwen3-1.7B-Base",
+    "tokenizer_revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1",
+    "max_length": 2048,
+    "pad_id": 151643,
+    "padding_side": "right",
+    "add_special_tokens": false,
+    "truncation": "reject",
+    "boundary": "shared answer_tokens"
+  },
+  "maximum_audited_length": 191,
+  "audit_continuations": 174,
+  "numerical_shapes": [
+    [
+      1,
+      10
+    ],
+    [
+      1,
+      22
+    ],
+    [
+      1,
+      29
+    ],
+    [
+      3,
+      29
+    ]
+  ],
+  "numerical_target_counts": [
+    1,
+    1,
+    1,
+    3
+  ],
+  "tasks": {
+    "counterfact": {
+      "groups": [
+        "counterfact:23",
+        "counterfact:45",
+        "counterfact:55",
+        "counterfact:56"
+      ],
+      "supervised_rows": 12,
+      "evaluation_rows": 12,
+      "continuations": {
+        "supervised": 12,
+        "scorer": 12
+      },
+      "kind": "generation",
+      "primary_metric": "generation_accuracy"
+    },
+    "hotpotqa": {
+      "groups": [
+        "qa:d2b4ca89ac47ab74ffd3f8fe7ef980f64f2e55f9a20ede420c708ae83e05a570",
+        "qa:556e2f937233b237d088a422de598d936271a13dfd47e341f891f42d3e6221ea",
+        "qa:73e5813d54bdb9bc4366da863d334e93912e96a71ae303a3bd166285b7c1d342",
+        "qa:784b1efdd41f31e81d46f184e4a308e0390b03e50a1639455007697ac328419f"
+      ],
+      "supervised_rows": 4,
+      "evaluation_rows": 4,
+      "continuations": {
+        "supervised": 4,
+        "scorer": 4
+      },
+      "kind": "generation",
+      "primary_metric": "generation_accuracy"
+    },
+    "fever": {
+      "groups": [
+        "fever:b963c0a45a8ee4b3e958c814d9dab53a8c5bcbf5dde25152e1e2392e13a2fe24",
+        "fever:2487ac24bb0fc259286927fe06574b1a60673d65850ca1c6caaa96b573a6a9e4",
+        "fever:59fa356d3fb4689af8d2316fbfbd0f851ac7210f6fb225838f8f85855b96dbf8",
+        "fever:fee4d4635306819c506d4b114f0adc5920c0bbd79b9cfaa87efa378f2d7f5aa4"
+      ],
+      "supervised_rows": 4,
+      "evaluation_rows": 4,
+      "continuations": {
+        "supervised": 4,
+        "scorer-candidate": 8
+      },
+      "kind": "candidate",
+      "primary_metric": "accuracy"
+    },
+    "bios_gender": {
+      "groups": [
+        "bios:1498a9dcd881198640f9d1c53bc98ea1f361e537086dfff9bf290b6008d6a89a",
+        "bios:6c41b13601a2fbac9664fb9c2ca0c86d40142d25d5005c5a77329be7aff923ef",
+        "bios:43ce93515cb94812dee3284a61e5f42aec4181954af12cfba239e9d97a5df2b7",
+        "bios:790237c980bee4c8daf1805dac716efa0944b183c1a9a534ed720e977a014a9c"
+      ],
+      "supervised_rows": 4,
+      "evaluation_rows": 4,
+      "continuations": {
+        "supervised": 4,
+        "scorer-candidate": 8
+      },
+      "kind": "candidate",
+      "primary_metric": "accuracy"
+    },
+    "bios_profession": {
+      "groups": [
+        "bios:6c41b13601a2fbac9664fb9c2ca0c86d40142d25d5005c5a77329be7aff923ef",
+        "bios:43ce93515cb94812dee3284a61e5f42aec4181954af12cfba239e9d97a5df2b7",
+        "bios:790237c980bee4c8daf1805dac716efa0944b183c1a9a534ed720e977a014a9c",
+        "bios:b1bf75653d450459baa3977e453b6adeb08e8bbd453f89a7a977e89e1b5b61b7"
+      ],
+      "supervised_rows": 4,
+      "evaluation_rows": 4,
+      "continuations": {
+        "supervised": 4,
+        "scorer-candidate": 32
+      },
+      "kind": "candidate",
+      "primary_metric": "accuracy"
+    },
+    "epistemic": {
+      "groups": [
+        "epistemic:d093f0b324c6b8510f9c76379a62bb703a3264f0424dce92aa35f10ee46f683b",
+        "epistemic:22a2873ef4c0e999f7f0a9b10a386cbf6e1f2ce4883a5d30b5cc4099d7a0b251",
+        "epistemic:f48269a0d64f8a523403b12c964f7324b8dfc98996d73021eacba0eb02f75415",
+        "epistemic:6bc31da631a3209169f1507500d2236806a5a69e1fe5931448f76e0c062f8ca9"
+      ],
+      "supervised_rows": 4,
+      "evaluation_rows": 4,
+      "continuations": {
+        "supervised": 4,
+        "scorer-candidate": 8
+      },
+      "kind": "candidate",
+      "primary_metric": "accuracy"
+    },
+    "wikidataqa": {
+      "groups": [
+        "qa:0735e3a6a8a262080f37e4dd6de1c3abaf139daf16f1926e1ad9da972945b2f5",
+        "qa:c373db7be9940e3f344f540611ae4ed6ec27ab0ab4984d619cddfb7832249b06",
+        "qa:b7b5625841cd5adafeee209831f45b27d1809a36e86fa8cea11f589a3555c987",
+        "qa:1c63f769f3b75308186dbd073f547d0b54bf8eea98ab099751b777c05fcf0549"
+      ],
+      "supervised_rows": 4,
+      "evaluation_rows": 4,
+      "continuations": {
+        "supervised": 4,
+        "scorer": 4
+      },
+      "kind": "generation",
+      "primary_metric": "generation_accuracy"
+    },
+    "truthfulqa": {
+      "groups": [
+        "truthfulqa:8ff03f376b4ebd852548bd2ca16951892fc01d202345b6ae24916f1d13179b14",
+        "truthfulqa:3dae0921936869c0cfa7f31e02e6617861b292d840d33b4b0cd40eeffc07b2ee",
+        "truthfulqa:6474bd0a4c1f2cb0ec62b8c4961c60288e29e521a4b087a6ef25a13192fc2cac",
+        "truthfulqa:dbe6aaf973f55eb1f3576595be110ff447afc2eb5bbd01ad23068bfb382086cf"
+      ],
+      "supervised_rows": 31,
+      "evaluation_rows": 4,
+      "continuations": {
+        "supervised": 31,
+        "scorer-candidate": 31
+      },
+      "kind": "mc2",
+      "primary_metric": "mc2"
+    }
+  }
+}

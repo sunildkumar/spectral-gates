@@ -1,0 +1,73 @@
+{
+  "scope": "CPU implementation review; GPU launch plan not yet reviewed",
+  "base_head": "b854bd52f2a86426e14eb2ed2e1c50f88b001ef4",
+  "snapshot_file_count": 207,
+  "overlay_files": {
+    "gate_data.py": {
+      "source": "lead-current-worktree",
+      "sha256": "d917d77bcff306eb83a19c8f870d79a601ba3b6ccf5028357fd342bc11a374fb"
+    },
+    "qwen_gates.py": {
+      "source": "lead-current-worktree",
+      "sha256": "a98b7293ef58c9cea678dbec161026bc9ce05e5d3e9c1de18397072a31e0b682"
+    },
+    "referenced_factors.py": {
+      "source": "lead-current-worktree",
+      "sha256": "9a92136466e11c2a783380bd4f4d6931a61f2714af9afeaad21f12e5413db1ed"
+    },
+    "supervised_campaign.py": {
+      "source": "lead-current-worktree",
+      "sha256": "a20f677d1462d7480046f15f1152a195905e43787eda385a2d094024aa1e07aa"
+    },
+    "supervised_tasks.py": {
+      "source": "lead-current-worktree",
+      "sha256": "460533ea715e49fa9ad610178c4063029ddcab0aa90d0bea3a86b93e6443cb6a"
+    },
+    "tests/test_gate_data.py": {
+      "source": "lead-current-worktree",
+      "sha256": "293501080539f94d7bfa33b2104a783012ac37bb57b48b91112246e0f3e99998"
+    },
+    "tests/test_model_spec.py": {
+      "source": "lead-current-worktree",
+      "sha256": "db3cb92cc20a41aacb60878d16942d68788c614bd729ec46522187a964bfb6cb"
+    },
+    "tests/test_qwen_gates.py": {
+      "source": "lead-current-worktree",
+      "sha256": "bb1ba4b5c6be8175ac66889aa11be7aabd426e32b6731852d0a8d3ae8b97ac6e"
+    },
+    "prepare_scaling_qualification.py": {
+      "source": "lead-current-worktree",
+      "sha256": "48f97c378972bb3b82cd8776b85eb3bf1c5913a35e4f1fbd5b6d1f61f99c0d9a"
+    },
+    "tests/test_scaling_qualification.py": {
+      "source": "lead-current-worktree",
+      "sha256": "33e5f94207d6a3a5ecfe6343fa3e8b2513b9d804cce55b95d60e913933f08574"
+    },
+    "prepare_scaling_models.py": {
+      "source": "preparer-current-worktree",
+      "sha256": "d6c574a9d25070baf099632decb8b45fdffbba13170c329ec39d91d0451b8612"
+    },
+    "scaling_control_helpers.py": {
+      "source": "preparer-current-worktree",
+      "sha256": "4e912e4d2350c2d9a9d3178c6644e9ac0ca3b09ee7158a00c74e200849667a81"
+    },
+    "qualify_scaling_controls.py": {
+      "source": "preparer-current-worktree",
+      "sha256": "5e32112e918b85566ebb1b8c9a66f2b78cda98dfbc3ff16ecaed379b1e2427e4"
+    },
+    "tests/test_scaling_controls.py": {
+      "source": "preparer-current-worktree",
+      "sha256": "094809901163dbc33f6830f333adb59f0e1641fe1701eaadbab8fbc49a67d49f"
+    }
+  },
+  "snapshot_provenance_sha256": "705faa29f80295701536bdfab813c3aade789d0967a2ddecd528c6b7688d7e9a",
+  "test_result": {
+    "passed": 61,
+    "subtests_passed": 6,
+    "seconds": 37.59,
+    "log_sha256": "b0d694f0b412a6310e6f284a5a70f37fd55365d5f0d9f4534b7d7d779374f9f1"
+  },
+  "runtime": "/tmp/ticket024-peft-test",
+  "execution": "uv run --no-sync python -m pytest; CUDA_VISIBLE_DEVICES empty; OMP/MKL threads1",
+  "evidence_directory": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/audit/review-v4/"
+}
