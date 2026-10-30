@@ -62,7 +62,10 @@ def test_fixture_declaration_binds_groups_and_does_not_read_assessment():
 
 
 @pytest.mark.parametrize("family", ["independent", "cutoff", "lora"])
-def test_larger_identity_persists_and_recovery_matches_extended_state(tmp_path, family):
+@pytest.mark.parametrize("checkpointing", [False, True])
+def test_larger_identity_persists_and_recovery_matches_extended_state(
+    tmp_path, family, checkpointing
+):
     if family == "lora":
         pytest.importorskip("peft")
     fit, selection = data()
@@ -76,6 +79,7 @@ def test_larger_identity_persists_and_recovery_matches_extended_state(tmp_path, 
         save_steps=1,
         validation_steps=2,
         optimizer="adam",
+        gradient_checkpointing=checkpointing,
     )
 
     def build(output, probe):
@@ -129,6 +133,10 @@ def test_larger_identity_persists_and_recovery_matches_extended_state(tmp_path, 
         resumed.train(resume_from_checkpoint=str(tmp_path / "resume-input"))
     result = compare_recovery(tmp_path)
     assert result["passed"] and result["extended_state_passed"], result
+    if checkpointing:
+        assert resumed.model.is_gradient_checkpointing
+        assert not resumed.model.get_input_embeddings()(torch.tensor([[1, 2]])).requires_grad
+        (tmp_path / "cpu-checkpoint-replay.json").write_text(json.dumps(result) + "\n")
     run = json.loads((tmp_path / "recovery/run.json").read_text())
     tokenization = run["metadata"]["task_identity"]["tokenization"]
     assert tokenization["model"] == identity["name"]

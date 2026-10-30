@@ -252,12 +252,18 @@ def test_model_plan_keeps_bounded_pilots_and_exact_three_method_coverage(tmp_pat
         configure_model_plan(base, path, broken)
     for value in (False, True):
         options = copy.deepcopy(execution)
-        options["jobs"][0].update(verify_portable_replay=value, fitting_diagnostic_limit=128)
+        options["jobs"][0].update(
+            verify_portable_replay=value,
+            fitting_diagnostic_limit=128,
+            gradient_checkpointing=value,
+        )
         configured = configure_model_plan(base, path, options)
         assert configured["jobs"][0]["verify_portable_replay"] is value
         assert configured["jobs"][0]["fitting_diagnostic_limit"] == 128
+        assert configured["jobs"][0]["run_config"]["gradient_checkpointing"] is value
     for field, value, message in (
         ("verify_portable_replay", "false", "boolean"),
+        ("gradient_checkpointing", "true", "boolean"),
         ("fitting_diagnostic_limit", 0, "positive integer"),
         ("fitting_diagnostic_limit", True, "positive integer"),
     ):
