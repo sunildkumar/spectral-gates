@@ -1,0 +1,86 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.6in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs,tabularx,array}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.08}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\newcommand{\method}[2]{\shortstack{#1\\{\footnotesize #2 trainable params}}}
+\newcommand{\pending}{\textit{Pending}}
+\newcommand{\running}{\textit{Running}}
+\newcommand{\retrying}{\textit{Retrying}}
+\begin{document}
+{\large\bfseries Spectral gates and LoRA: scaling progress}\hfill 30 October 2026
+
+\vspace{3pt}
+{\small Selected-checkpoint assessment scores (\%; higher is better). Parameter counts refer to the learned intervention; the backbone is frozen.}
+
+\vspace{3pt}
+{\footnotesize\textbf{Provisional snapshot.} Experiments are ongoing. The strict shared-baseline check for 1.7B TruthfulQA MC2 is unresolved; each run retains its own paired baseline, which agrees at the displayed precision.}
+
+\vspace{9pt}
+\textbf{Qwen3-0.6B}\hfill\textit{24/24 full fits complete}
+\vspace{3pt}
+\begin{tabularx}{\linewidth}{@{}lCCCC@{}}
+\toprule
+Task & \method{Base}{0} & \method{Independent gates}{86,016} & \method{Cutoff gates}{84} & \method{Rank-1 LoRA}{344,064} \\
+\midrule
+CounterFact     & 18.24 & 53.06 & 26.42 & 56.33 \\
+FEVER           & 52.29 & 79.99 & 69.04 & 81.11 \\
+Bios Gender     & 76.26 & 99.68 & 98.57 & 99.73 \\
+Bios Profession & 79.32 & 91.28 & 82.73 & 91.70 \\
+HotpotQA        & 10.71 & 14.93 & 14.16 & 15.93 \\
+WikidataQA      & 31.70 & 82.18 & 55.61 & 86.86 \\
+Epistemic       & 52.67 & 99.33 & 60.33 & 92.00 \\
+TruthfulQA MC2  & 45.62 & 45.37 & 45.64 & 45.62 \\
+\bottomrule
+\end{tabularx}
+
+\vspace{10pt}
+\textbf{Qwen3-1.7B}\hfill\textit{15/24 full fits complete}
+\vspace{3pt}
+\begin{tabularx}{\linewidth}{@{}lCCCC@{}}
+\toprule
+Task & \method{Base}{0} & \method{Independent gates}{172,032} & \method{Cutoff gates}{84} & \method{Rank-1 LoRA}{688,128} \\
+\midrule
+CounterFact     & 23.15 & 56.21 & \running  & 61.16 \\
+FEVER           & 55.40 & 82.13 & 74.85     & 83.81 \\
+Bios Gender     & 98.44 & 99.75 & \retrying & 99.76 \\
+Bios Profession & 79.98 & 92.43 & \pending  & \retrying \\
+HotpotQA        & 16.42 & 20.05 & \pending  & \running \\
+WikidataQA      & 53.74 & 85.26 & \pending  & \retrying \\
+Epistemic       & 56.67 & 99.67 & 66.33     & 99.00 \\
+TruthfulQA MC2  & 47.64 & 47.42\textsuperscript{*} & \retrying & 47.64\textsuperscript{*} \\
+\bottomrule
+\end{tabularx}
+
+\vspace{10pt}
+\textbf{Qwen3-4B}\hfill\textit{First full fit started}
+\vspace{3pt}
+\begin{tabularx}{\linewidth}{@{}lCCCC@{}}
+\toprule
+Task & \method{Base}{0} & \method{Independent gates}{276,480} & \method{Cutoff gates}{108} & \method{Rank-1 LoRA}{1,327,104} \\
+\midrule
+CounterFact     & --- & \pending & \pending & \pending \\
+FEVER           & --- & \running & \pending & \pending \\
+Bios Gender     & --- & \pending & \pending & \pending \\
+Bios Profession & --- & \pending & \pending & \pending \\
+HotpotQA        & --- & \pending & \pending & \pending \\
+WikidataQA      & --- & \pending & \pending & \pending \\
+Epistemic       & --- & \pending & \pending & \pending \\
+TruthfulQA MC2  & --- & \pending & \pending & \pending \\
+\bottomrule
+\end{tabularx}
+
+\vspace{7pt}
+{\footnotesize\textsuperscript{*}Selected initialization: training did not improve validation. Retrying denotes an unchanged-configuration infrastructure retry; failed attempts remain preserved. No pilot or qualification score is presented as a full-fit result. Scores use separate assessment groups, with historical monitoring exposure. Single-seed results and different tuning budgets across sizes limit comparisons.}
+
+% Snapshot transcribed from the owner's progress tables, 30 October 2026.
+% 0.6B: experiments/lora/supervised-baseline/results.md (published Ticket 024).
+% 1.7B: completed reports under nyu-artifacts/science-dl/scaling/full-fits/.
+% 1.7B/4B parameter counts: sum original target ranks / target count /
+% sum(target input + output dimensions) for rank-one LoRA, respectively.
+\end{document}
