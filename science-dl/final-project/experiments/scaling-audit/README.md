@@ -1,9 +1,10 @@
 # Independent scaling training review
 
-**DO NOT MERGE — required verification failed.** Scaling completion checks are
-unverified: the actual 0.6B regression, larger-model qualification, pilots and
-48 full fits have not been submitted for independent review. This is an initial
-audit record, not campaign acceptance.
+**DO NOT MERGE — required verification failed.** The early implementation review
+found concrete manifest and regression-harness acceptance gaps; see
+[the measured findings](early-code-review.md). Separately, actual 0.6B
+regression, larger-model qualification, pilots and 48 full-fit reviews remain
+unverified. Pending experiments have not been classified as failed measurements.
 
 The [review requirements](review-requirements.md) predeclare correctness,
 selection, precision and practical efficiency gates for tickets 027–032.
@@ -15,7 +16,7 @@ The auditor owns no training source changes or GPU allocations.
 | --- | --- | --- | --- |
 | Historical shared trainer | Accepted with limitation | 87 focused CPU checks passed at `305b231`; token-normalized accumulation, frozen state, selection and relocation/resume fixtures pass. These fixtures do not qualify actual larger models. | Review 027 regression and 028 actual evidence. |
 | Cutoff coordinate convention | Accepted with limitation | `SpectralLinear` uses `sigmoid((c-i)/T)` for one-based absolute `i`; scaling `T`, initial `c` and bound `C` with rank preserves the fractional profile. Independent profile tests exercise initial and changed logits. | Check lead's production configuration and actual 0.6B regression. |
-| Proposed manifest interface | Accepted with limitation for preparation | Ordered shapes/ranks/bias, immutable model/tokenizer identities, file/factor hashes and FP32/eager execution fit the existing factor codec. Review of the in-progress 027 implementation is preliminary. | Bind hashes to the files actually loaded; exercise rejection tests before qualification. |
+| Proposed manifest interface | Accepted with limitation for preparation; implementation acceptance blocked | Ordered shapes/ranks/bias and immutable identities fit the factor codec. The early code probe accepts a manifest omitting actual tokenizer/weight coverage. | Require complete loaded-file coverage and negative fixtures before qualification. |
 | Scaling launch readiness | Blocking: unverified | Actual 0.6B regression, both model qualifications and frozen pilot/full-fit plans are pending. No new fits reviewed. | Submit evidence at each gate; no broad queue expansion on this review alone. |
 
 The baseline trainer computes each microbatch's summed answer-token CE divided
@@ -33,13 +34,10 @@ campaign. BF16 execution is not currently supported: model validation rejects it
 and backbone digest uses NumPy conversion. A future precision path must qualify
 all affected state, hashing and reload code, not only cast forward activations.
 
-The early 027 manifest review identified one provenance requirement to close:
-hash-checking arbitrary paths listed in a manifest does not itself prove those
-are the HF cached files subsequently loaded by `from_pretrained`. Require exact
-binding to resolved config/tokenizer/weight files, including all shards and index,
-and a negative fixture for a validly rehashed manifest listing unrelated files.
-This is a requirement for final implementation acceptance, not a claim that a
-finished 027 submission already failed review.
+The [early code review](early-code-review.md) records concrete CPU probes of
+the current manifest and regression comparator, plus gaps in configured-path
+coverage and interrupted-fixture construction. The reviewed files were frozen
+and hashed; these findings apply to that in-progress snapshot.
 
 ## CPU evidence
 
