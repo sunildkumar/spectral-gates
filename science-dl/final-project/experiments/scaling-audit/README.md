@@ -1,19 +1,17 @@
 # Independent scaling training review
 
-**DO NOT MERGE — required verification failed.** Actual 1.7B dense prediction
-controls stopped on one Bios profession row: CE difference `1.0728836e-4`
-exceeds the required `<1e-4`. The [failure review](dense-control-failure-r1.md)
-preserves raw arithmetic and the bounded next diagnosis. Scientific acceptance
-remains false. The subsequent [complete diagnostic review](actual-diagnostic-collection-r3.md)
-verifies all seven forms and reproduces the same failure in both dense and
-open factorized forms.
-The [higher-accuracy preparation review](fp64-preparation-launch-r1.md)
-accepts one fresh CPU FP64-SVD/FP32-storage build under unchanged guards;
-it does not resolve the measured model CE failure.
-The completed [fresh-basis review](fp64-factor-basis-review-r1.md) verifies all
-84 factors and the successful actual-model CPU identity check. The
-[strict launch review](fp64-strict-launch-r1.md) accepts one exact seven-form
-control run after live occupancy/lease checks; actual results remain pending.
+The fresh 1.7B `6ef72ee…` basis has
+[accepted numerical controls](actual-strict-controls-r1.md) under unchanged
+criteria. All seven forms, eight tasks and required raw checks pass. Its
+immutable acceptance permits CPU qualification-plan freezing; GPU fit
+qualification and broader campaign launch still require root review.
+
+The old `0ce20df…` basis remains failed and unaccepted. Its
+[original CE failure](dense-control-failure-r1.md) and
+[complete diagnostic evidence](actual-diagnostic-collection-r3.md) remain intact.
+The numerical fix computes full-rank SVD in FP64, stores/executes FP32 factors,
+and uses a separately [verified basis identity](fp64-factor-basis-review-r1.md).
+No original flag, factor or tolerance changed.
 
 The earlier [bounded diagnostics](actual-diagnostics-review.md) retain their
 gate-specific verdicts: all three 0.6B regression methods accepted, and 1.7B
@@ -35,11 +33,12 @@ The auditor owns no training source changes or GPU allocations.
 | Actual 1.7B numerical floor | Accepted with stated limitations | Finite actual outputs/losses; CE discrepancy 3.21865e-5; frozen checks pass. Strict flags remain false and scientific acceptance remains pending. | Review all-eight-task prediction/init controls, then training/reload/long-shape qualification. |
 | Prediction/fitting preflight on frozen CPU review copy | Accepted with stated limitations | 61 tests and 6 subtests pass; factor lifetime and tokenizer identity fixes are exercised; real eight-task bundle resolves to 174 continuations at the actual pinned tokenizer identity. | Preserve the reviewed source/fixture identities for actual execution. |
 | Exact 1.7B prediction-control launch | Accepted with stated limitations | All 210 sealed files and declared inputs match; bundle is auditor-identical; bounded changes and 28-test production equivalence are verified. | The actual run stopped as required on the measured CE failure below. |
-| Actual 1.7B prediction controls | Blocking | Dense/source CE differs by `1.0728836e-4` on `bios_profession:dev:46`; bound `<1e-4`. Complete collection also finds factorized/source CE difference `1.0347366e-4` on that row. | Preserve original criterion, false flags and factors; numerical diagnosis remains unresolved. |
+| Historical original-basis 1.7B prediction controls | Failed; original basis remains unaccepted | Dense/source CE differs by `1.0728836e-4` on `bios_profession:dev:46`; bound `<1e-4`. Complete collection also finds factorized/source CE difference `1.0347366e-4` on that row. | Preserve original criterion, false flags and factors; use only the separately accepted new basis for subsequent plan review. |
 | Complete r3 diagnostic collection | Integrity checks pass; scientific acceptance false | All seven forms, 40 rows per form, numerical tensors, masks/counts and frozen state reviewed. Source-repeat and zero LoRA are exact; dense/factorized predictions match source. | Collection completion cannot lift the required CE failure or permit fitting/4B qualification. |
-| Fresh higher-accuracy factor preparation | Accepted for one sealed CPU build | Eight focused CPU tests pass; full FP64 SVD then FP32 cast, source/factor hashes and unchanged guard verified. Separate output and basis manifest preserve old evidence. | Preparation may launch the reviewed command under root delegation; subsequent identity and model controls need separate review. |
-| Fresh 84-factor basis | Source/factor/architecture identity passes | Direct source and factor hashes, shapes, finiteness and provenance verified; maintained actual-model CPU identity passes all 84 targets. Maximum recorded residual `3.87e-7`. | Output qualification remains pending. |
-| Strict new-basis control launch | Accepted for one exact run | All source/input hashes verify; bundle changes only model binding and derived identity; strict criteria, seven forms and tokenization retained. | Root/preparation may launch once on allocated B2GPU1 after live occupancy/lease checks; review actual evidence before acceptance. |
+| Fresh higher-accuracy factor preparation | Completed once under the reviewed CPU plan | Eight focused CPU tests pass; full FP64 SVD then FP32 cast, source/factor hashes and unchanged guard verified. Separate output and basis manifest preserve old evidence. | Retain immutable factor artifacts and preparation provenance. |
+| Fresh 84-factor basis | Source/factor/architecture identity passes | Direct source and factor hashes, shapes, finiteness and provenance verified; maintained actual-model CPU identity passes all 84 targets. Maximum recorded residual `3.87e-7`. | Retain the exact accepted basis identity. |
+| Strict new-basis control launch | Completed once under the exact reviewed plan | All source/input hashes verify; bundle changes only model binding and derived identity; strict criteria, seven forms and tokenization retained. | Preserve the completed run and released lease. |
+| Actual strict new-basis controls | Accepted with stated limits | All required raw checks pass; source-repeat/zero LoRA exact; maximum task-row CE effect `3.53e-5`. Raw strict-allclose flags retained; separate immutable basis-specific acceptance issued. | Lead may CPU-freeze plans; root reviews final plans/resources before GPU qualification. |
 | Fit/recovery/shape recipe | Targeted source preflight passes with limits | New-basis binding, acceptance gate, all three methods, matched microbatches, portable replay and 297/2048 shape checks reviewed. Source/input/script hashes verify. | Final plan freezing waits for legitimate numerical acceptance; exact plans and GPU allocations require separate review. |
 | Scaling launch readiness | Blocking: unverified | Both full model qualifications and frozen pilot/full-fit plans are pending. No new fits reviewed. | Submit evidence at each gate; no broad queue expansion on this review alone. |
 
@@ -74,7 +73,8 @@ source/command/input/output handoff for the 1.7B control-only job.
 The [r3 recovery review](diagnostic-recovery-launch-r3.md) accepts only diagnostic
 collection after the measured CE failure, with all original criteria preserved.
 The [fit recipe preflight](fit-recipe-preflight-r1.md) reviews the existing
-worker's next qualification stage while actual strict controls remain pending.
+worker's next qualification stage; exact final plans and GPU resources remain
+separate approval gates.
 
 ## CPU evidence
 
