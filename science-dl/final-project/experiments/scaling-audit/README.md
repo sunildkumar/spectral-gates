@@ -7,6 +7,9 @@ preserves raw arithmetic and the bounded next diagnosis. Scientific acceptance
 remains false. The subsequent [complete diagnostic review](actual-diagnostic-collection-r3.md)
 verifies all seven forms and reproduces the same failure in both dense and
 open factorized forms.
+The [higher-accuracy preparation review](fp64-preparation-launch-r1.md)
+accepts one fresh CPU FP64-SVD/FP32-storage build under unchanged guards;
+it does not resolve the measured model CE failure.
 
 The earlier [bounded diagnostics](actual-diagnostics-review.md) retain their
 gate-specific verdicts: all three 0.6B regression methods accepted, and 1.7B
@@ -30,6 +33,7 @@ The auditor owns no training source changes or GPU allocations.
 | Exact 1.7B prediction-control launch | Accepted with stated limitations | All 210 sealed files and declared inputs match; bundle is auditor-identical; bounded changes and 28-test production equivalence are verified. | The actual run stopped as required on the measured CE failure below. |
 | Actual 1.7B prediction controls | Blocking | Dense/source CE differs by `1.0728836e-4` on `bios_profession:dev:46`; bound `<1e-4`. Complete collection also finds factorized/source CE difference `1.0347366e-4` on that row. | Preserve original criterion, false flags and factors; numerical diagnosis remains unresolved. |
 | Complete r3 diagnostic collection | Integrity checks pass; scientific acceptance false | All seven forms, 40 rows per form, numerical tensors, masks/counts and frozen state reviewed. Source-repeat and zero LoRA are exact; dense/factorized predictions match source. | Collection completion cannot lift the required CE failure or permit fitting/4B qualification. |
+| Fresh higher-accuracy factor preparation | Accepted for one sealed CPU build | Eight focused CPU tests pass; full FP64 SVD then FP32 cast, source/factor hashes and unchanged guard verified. Separate output and basis manifest preserve old evidence. | Preparation may launch the reviewed command under root delegation; subsequent identity and model controls need separate review. |
 | Scaling launch readiness | Blocking: unverified | Both full model qualifications and frozen pilot/full-fit plans are pending. No new fits reviewed. | Submit evidence at each gate; no broad queue expansion on this review alone. |
 
 The baseline trainer computes each microbatch's summed answer-token CE divided
