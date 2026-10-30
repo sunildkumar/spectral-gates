@@ -77,6 +77,7 @@ def test_discovered_full_targets_gradients_and_roundtrip(layers, hidden, interme
     before = base(inputs).logits.detach()
     frozen = {n: p.detach().clone() for n, p in base.named_parameters()}
     if family == "lora":
+        pytest.importorskip("peft", reason="Run with the maintained LoRA dependency group")
         handle = install_lora(base, spec=spec)
         codec = LoRACheckpoints(spec=spec)
         assert torch.equal(before, base(inputs).logits)

@@ -14,6 +14,8 @@ import qwen_gates as qg
 import supervised_campaign
 import verify_scaling_regression as regression
 
+pytest.importorskip("peft", reason="The three-method harness uses the qualified PEFT runtime")
+
 
 @pytest.mark.parametrize("family", ["independent", "cutoff", "lora"])
 def test_sampling_and_comparison_uses_portable_resume(tmp_path, monkeypatch, family):
