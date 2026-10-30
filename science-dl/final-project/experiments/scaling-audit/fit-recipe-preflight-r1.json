@@ -1,0 +1,44 @@
+{
+  "verdict": "Targeted source/recipe preflight passes with stated limits; final plan and GPU launch review pending genuine numerical acceptance",
+  "settings": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/1.7B-fp64-svd-cast-r1/settings.json",
+    "sha256": "856a1e6a139d949ef00b3ce82da76c38394aa866b29865649a10f3006827f3f4",
+    "identity_sha256": "504e8007cf6842a30874a13518f57583e1bd21b528a96856d5cc716f8e1b0a5f"
+  },
+  "recipe": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/1.7B-fp64-svd-cast-r1/commands/recipe.json",
+    "sha256": "1941b6ae65070cecf52d34780866102db53f7f4430dc7ff04e59a1da554920aa",
+    "identity_sha256": "5f24c1733f62aba1e1e487be54bf51681813f83e7d40331e60ce95bf08a0f2e5"
+  },
+  "worker_source": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/1.7B-v1/sources/58f68f09e71d5508c68787170e8dac5fa7d15995/source-manifest.json",
+    "sha256": "a4321f96bb0b9571115f4b5b5741d36580d9b993191a6f9d5f0c2f1c58b5eccb"
+  },
+  "generator_source": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/generator-sources/a0ad8db99fc7b4a1b919b41236b82f2418d7bcf4/source-manifest.json",
+    "sha256": "92ba5f0656882ff8ad8230358ad912563a332a57ce998ceb5b2637bfb3d51cc8"
+  },
+  "worker_file_count_verified": 203,
+  "generator_file_count_verified": 203,
+  "new_basis_reference_and_acceptance_path_verified": true,
+  "fixture_payload_equal_to_previously_reviewed_1_7B_recipe": true,
+  "all_three_methods_and_matched_microbatches": true,
+  "three_updates_and_one_portable_replay": true,
+  "actual_297_and_masked_2048_shape_paths_reviewed": true,
+  "frozen_optimizer_finite_learning_and_extended_recovery_hard_checks_reviewed": true,
+  "generator_runtime_core_and_overlay_binding_reviewed": true,
+  "shell_syntax_and_all_script_hashes_verified": true,
+  "final_plans_not_created": true,
+  "limits": [
+    "No fit or GPU launch approved by this source/recipe review",
+    "Final plans may freeze only with legitimate new-basis numerical acceptance and must receive separate exact-plan/resource review",
+    "Actual recovery equivalence, memory, throughput and all declared shape support remain unverified until executed",
+    "Masked 2048 stress is distinct from real maximum297; retain OOM/failures without silent data reduction"
+  ],
+  "optimizer_step_ceiling": 96,
+  "shape_forward_backward_probes": 72,
+  "generator_changed_files_from_worker_snapshot": [
+    "prepare_scaling_qualification.py",
+    "tests/test_scaling_qualification.py"
+  ]
+}

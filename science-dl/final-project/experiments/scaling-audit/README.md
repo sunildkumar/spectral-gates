@@ -40,6 +40,7 @@ The auditor owns no training source changes or GPU allocations.
 | Fresh higher-accuracy factor preparation | Accepted for one sealed CPU build | Eight focused CPU tests pass; full FP64 SVD then FP32 cast, source/factor hashes and unchanged guard verified. Separate output and basis manifest preserve old evidence. | Preparation may launch the reviewed command under root delegation; subsequent identity and model controls need separate review. |
 | Fresh 84-factor basis | Source/factor/architecture identity passes | Direct source and factor hashes, shapes, finiteness and provenance verified; maintained actual-model CPU identity passes all 84 targets. Maximum recorded residual `3.87e-7`. | Output qualification remains pending. |
 | Strict new-basis control launch | Accepted for one exact run | All source/input hashes verify; bundle changes only model binding and derived identity; strict criteria, seven forms and tokenization retained. | Root/preparation may launch once on allocated B2GPU1 after live occupancy/lease checks; review actual evidence before acceptance. |
+| Fit/recovery/shape recipe | Targeted source preflight passes with limits | New-basis binding, acceptance gate, all three methods, matched microbatches, portable replay and 297/2048 shape checks reviewed. Source/input/script hashes verify. | Final plan freezing waits for legitimate numerical acceptance; exact plans and GPU allocations require separate review. |
 | Scaling launch readiness | Blocking: unverified | Both full model qualifications and frozen pilot/full-fit plans are pending. No new fits reviewed. | Submit evidence at each gate; no broad queue expansion on this review alone. |
 
 The baseline trainer computes each microbatch's summed answer-token CE divided
@@ -72,6 +73,8 @@ The [exact r2 launch review](prediction-control-launch-r2.md) completes that
 source/command/input/output handoff for the 1.7B control-only job.
 The [r3 recovery review](diagnostic-recovery-launch-r3.md) accepts only diagnostic
 collection after the measured CE failure, with all original criteria preserved.
+The [fit recipe preflight](fit-recipe-preflight-r1.md) reviews the existing
+worker's next qualification stage while actual strict controls remain pending.
 
 ## CPU evidence
 
