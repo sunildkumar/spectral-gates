@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "DO NOT MERGE \u2014 original required CE verification failed; new higher-accuracy basis passes CPU checks and awaits strict GPU controls",
+  "status": "DO NOT MERGE \u2014 fresh 1.7B strict controls pass required checks; independent acceptance and remaining qualifications unverified",
   "models": [
     {
       "model": {
@@ -183,7 +183,9 @@
   "higher_accuracy_basis_recovery": {
     "registry": "fp64-preparation-r1.json",
     "status": "84 full-rank FP64-SVD/FP32-stored factors and actual CPU model-source identity passed; original factors/failures preserved",
-    "strict_GPU_controls": "Exact plan sealed; awaiting029acceptance and live device check, not launched",
-    "accepted_roundoff": false
+    "strict_GPU_controls": "Root-launched strict run completed all7forms; all5requiredcomparisons pass, noCEbypass, exactrepeat/LoRA, immutablefactors/frozenstate. Independent scientific acceptance pending.",
+    "accepted_roundoff": false,
+    "strict_results_registry": "fp64-strict-results-r1.json",
+    "roundoff_candidate_checks_passed": true
   }
 }
