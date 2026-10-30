@@ -1,5 +1,8 @@
 # Prediction controls and fitting qualification preflight
 
+The subsequent [exact r2 launch review](prediction-control-launch-r2.md)
+completes the source/command handoff. The original CPU preflight follows.
+
 **CPU implementation review: accepted with stated limitations. Exact GPU launch
 review: pending the authors' published source/command/input/output seal.**
 This is not a measured failure or a hold for owner permission. Root may complete

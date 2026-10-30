@@ -21,7 +21,8 @@ The auditor owns no training source changes or GPU allocations.
 | Corrected loader/harness | Accepted for bounded diagnostic use | 14 focused CPU tests passed; original invalid-evidence probes reject; source seals and launch hashes match. | Preserve exact source identities for subsequent execution fixes. |
 | Actual 0.6B regression | Accepted for sealed `b854bd5` | All three methods pass direct old/new and exact replay checks; counts reconstruct to 8 examples / 100 input / 14 target tokens each. | Review later source changes independently; this fixture is not full-training equivalence. |
 | Actual 1.7B numerical floor | Accepted with stated limitations | Finite actual outputs/losses; CE discrepancy 3.21865e-5; frozen checks pass. Strict flags remain false and scientific acceptance remains pending. | Review all-eight-task prediction/init controls, then training/reload/long-shape qualification. |
-| Prediction/fitting preflight on frozen CPU review copy | Accepted with stated limitations | 61 tests and 6 subtests pass; factor lifetime and tokenizer identity fixes are exercised; real eight-task bundle resolves to 174 continuations at the actual pinned tokenizer identity. | Authors publish the combined execution seal and exact command/input/output plan for root's launch review. |
+| Prediction/fitting preflight on frozen CPU review copy | Accepted with stated limitations | 61 tests and 6 subtests pass; factor lifetime and tokenizer identity fixes are exercised; real eight-task bundle resolves to 174 continuations at the actual pinned tokenizer identity. | Preserve the reviewed source/fixture identities for actual execution. |
+| Exact 1.7B prediction-control launch | Accepted with stated limitations | All 210 sealed files and declared inputs match; bundle is auditor-identical; bounded changes and 28-test production equivalence are verified. | Root has launched the exact zero-update r2 command; review actual controls before scientific acceptance. |
 | Scaling launch readiness | Blocking: unverified | Both full model qualifications and frozen pilot/full-fit plans are pending. No new fits reviewed. | Submit evidence at each gate; no broad queue expansion on this review alone. |
 
 The baseline trainer computes each microbatch's summed answer-token CE divided
@@ -50,6 +51,8 @@ The [prediction-control preflight](prediction-control-preflight.md) verifies tha
 fix and tokenization/recovery paths on a frozen CPU-only copy, with real fixture
 membership and encodings. Its code hashes are distinct from a future GPU launch
 seal; no completed diagnostic is rerun by this review.
+The [exact r2 launch review](prediction-control-launch-r2.md) completes that
+source/command/input/output handoff for the 1.7B control-only job.
 
 ## CPU evidence
 
