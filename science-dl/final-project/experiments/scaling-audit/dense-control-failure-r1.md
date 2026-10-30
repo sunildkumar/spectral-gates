@@ -1,5 +1,8 @@
 # 1.7B dense-control failure and bounded diagnosis review
 
+The subsequent [exact r3 review](diagnostic-recovery-launch-r3.md) accepts
+diagnostic collection only. It does not resolve the failure documented below.
+
 **DO NOT MERGE — required verification failed.** The declared per-row
 token-mean CE difference must be **less than `1e-4`**. For
 `bios_profession:dev:46`, dense SVD versus source produced

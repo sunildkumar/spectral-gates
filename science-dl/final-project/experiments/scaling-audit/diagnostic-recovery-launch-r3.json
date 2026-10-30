@@ -1,0 +1,36 @@
+{
+  "verdict": "accepted_with_stated_limitations_for_exact_diagnostic_collection_only",
+  "plan_sha256": "73ae5938233aeb5046a556d70ad1ea8b11f97adce41157842564f33d5c7d9daf",
+  "source_manifest_sha256": "c41180407dbb47eb111905d7d2eeec8dfc88293910462b2768855635cc808946",
+  "script_sha256": "4ebdc8841043e6d7a9a499c33b9dd8d2a17777818bc5c4b01a5a171a47b71411",
+  "verified_source_files": 210,
+  "changed_files": [
+    "qualify_scaling_controls.py",
+    "scaling_control_helpers.py",
+    "tests/test_scaling_controls.py"
+  ],
+  "all_changed_bytes_match_independent_three_test_review": true,
+  "all_declared_input_and_evidence_hashes_match": true,
+  "script_argv_environment_console_match": true,
+  "prior_failed_run_preserved": true,
+  "unchanged_CE_limit": 0.0001,
+  "accepted_roundoff": false,
+  "optimizer_steps": 0,
+  "device": {
+    "host": "bumbershoot2",
+    "uuid": "GPU-78f61f97-3526-216d-f682-95adf299afe8"
+  },
+  "output": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/1.7B/prediction-controls-4090-r2-diagnostic",
+  "console": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/1.7B/prediction-controls-4090-r2-diagnostic-console.log",
+  "existing_CE_failure_resolved": false,
+  "training_or_4B_authorized": false,
+  "cpu_diagnosis_review": {
+    "source_script_sha256_verified": true,
+    "source_matrix_identity_matches_original_factor_metadata": true,
+    "same_saved_factors_FP64_product_relative_residual": 2.7724381855933926e-06,
+    "FP32_product_relative_residual": 2.796806584547386e-06,
+    "FP32_product_roundoff_relative": 3.6883842423880534e-07,
+    "GPU_CE_vs_CPU_FP64_max_difference_on_saved_fitting_logits": 4.647245019917534e-07,
+    "scope_limit": "One representative matrix and saved QA/FEVER logits; not causal isolation of the failed Bios row or a waiver."
+  }
+}

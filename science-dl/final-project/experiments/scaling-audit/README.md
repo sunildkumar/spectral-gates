@@ -27,6 +27,7 @@ The auditor owns no training source changes or GPU allocations.
 | Prediction/fitting preflight on frozen CPU review copy | Accepted with stated limitations | 61 tests and 6 subtests pass; factor lifetime and tokenizer identity fixes are exercised; real eight-task bundle resolves to 174 continuations at the actual pinned tokenizer identity. | Preserve the reviewed source/fixture identities for actual execution. |
 | Exact 1.7B prediction-control launch | Accepted with stated limitations | All 210 sealed files and declared inputs match; bundle is auditor-identical; bounded changes and 28-test production equivalence are verified. | The actual run stopped as required on the measured CE failure below. |
 | Actual 1.7B prediction controls | Blocking | Dense/source CE differs by `1.0728836e-4` on `bios_profession:dev:46`; bound `<1e-4`. All 40 raw predictions match and frozen state passes. Four subsequent forms remain unverified. | Preparation owns a narrow numerical diagnosis; preserve factors/criterion/failures and review the new plan before further execution. |
+| Exact r3 diagnostic collection | Accepted with stated limitations for collection only | All 210 files and exact command/inputs match; three changed files match the independently tested collector. Original CE bounds and false flags remain intact. | Root launched the diagnostic; review complete raw evidence. Process success cannot lift the required CE failure or permit fitting. |
 | Scaling launch readiness | Blocking: unverified | Both full model qualifications and frozen pilot/full-fit plans are pending. No new fits reviewed. | Submit evidence at each gate; no broad queue expansion on this review alone. |
 
 The baseline trainer computes each microbatch's summed answer-token CE divided
@@ -57,6 +58,8 @@ membership and encodings. Its code hashes are distinct from a future GPU launch
 seal; no completed diagnostic is rerun by this review.
 The [exact r2 launch review](prediction-control-launch-r2.md) completes that
 source/command/input/output handoff for the 1.7B control-only job.
+The [r3 recovery review](diagnostic-recovery-launch-r3.md) accepts only diagnostic
+collection after the measured CE failure, with all original criteria preserved.
 
 ## CPU evidence
 
