@@ -358,7 +358,6 @@
       ],
       "exec_session_id": 44190,
       "launch_record_unix": 1793352386.797615,
-      "root_conditional_authorization_thread": "01a1660c-aec5-70f0-a0ec-43f3ebf4253d",
       "plan": {
         "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/fp64-4B-strict-controls-review-r1/plan.json",
         "sha256": "d5c7c100fed642209e7ba484f3230fa22fb3a9d7dda3c473dabc3365a04c2330"
@@ -397,7 +396,9 @@
       "optimizer_steps": 0,
       "accepted_roundoff": false,
       "automatic_retry": false,
-      "training_or_campaign_permission": false
+      "training_or_campaign_permission": false,
+      "orchestrator_thread_id": "01a1660c-aec5-70f0-a0ec-43f3ebf4253d",
+      "metadata_note": "This identifier names the root Codex conversation; it is not an authentication credential. Immutable original launch evidence is unchanged."
     },
     "frozen_proposal_metadata_preserved": true,
     "automatic_retry": false,

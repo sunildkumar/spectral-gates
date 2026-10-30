@@ -289,5 +289,12 @@
     "3090 and 4090 memory/throughput qualification with effective batch 128",
     "precision bridge if execution precision changes",
     "independent audit acceptance"
-  ]
+  ],
+  "PR_security_check": {
+    "status": "GitGuardian falsepositive on rootconversationUUID; externalincidentclassification required",
+    "incident_id": 39302852,
+    "evidence_registry": "security-false-positive-r1.json",
+    "code_metadata_key_renamed": true,
+    "no_credential_leak_identified": true
+  }
 }
