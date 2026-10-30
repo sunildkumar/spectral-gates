@@ -464,7 +464,10 @@ def collect(plan_path, baseline_index, *, repetitions=2000, additional_plans=())
             or (
                 "fitting_diagnostic_membership" in job
                 and report.get("fitting_diagnostic_membership")
-                != job["fitting_diagnostic_membership"]
+                != {
+                    key: job["fitting_diagnostic_membership"][key]
+                    for key in ("rows", "ordered_ids_sha256", "full_fitting_role")
+                }
             )
             or not required_checks(report, job)
             or report["assessment_used_for_selection"]

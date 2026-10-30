@@ -54,6 +54,13 @@ def lora_campaign_fixture(tmp_path):
                 "accumulation_steps": 3,
             },
             "fitting_rows": 3,
+            "fitting_diagnostic_membership": {
+                "rows": 3,
+                "ordered_ids_sha256": "fixture-ids",
+                "full_fitting_role": True,
+                "content_sha256": "plan-only-content",
+                "sampling": "plan-only description",
+            },
             "resolved": {"updates_per_epoch": 1},
             "policy": {"grace_epochs": 0.5, "patience_epochs": 0.75, "score_min_delta": 0.001},
         }
@@ -107,6 +114,10 @@ def lora_campaign_fixture(tmp_path):
             "hardware": device,
             "checks": {key: True for key in report.CHECKS | {"zero_update_identity"}},
             "assessment_used_for_selection": False,
+            "fitting_diagnostic_membership": {
+                key: job["fitting_diagnostic_membership"][key]
+                for key in ("rows", "ordered_ids_sha256", "full_fitting_role")
+            },
             "adaptation": adaptation,
             "training_history": report.reference(history),
             "selection": {"step": 1, "primary_score": 0.7, "selection_ce": 0.6},
