@@ -210,6 +210,17 @@
       "sha256": "d04528b1c10d3f6b40e2c2282129043cdfabdd99935d58f328bf256a1e63f720"
     },
     "model_identity_sha256": "529d3e42e24332d3f232eea50a31d1786a59b7c3991691fafb6ff1f09adadb98",
-    "accepted_roundoff": false
+    "accepted_roundoff": false,
+    "strict_control_proposal": {
+      "registry": "fp64-4B-strict-proposal-r1.json",
+      "plan": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/fp64-4B-strict-controls-review-r1/plan.json",
+        "sha256": "d5c7c100fed642209e7ba484f3230fa22fb3a9d7dda3c473dabc3365a04c2330"
+      },
+      "status": "CPUfixturesfrozen; exactstrictseven-formproposalawaitingroot/029actualreviewandSEPARATEexplicitGPUallocation",
+      "proposed_device": "B2GPU0 GPU-e2e1e952-fb87-773e-ce18-ef4b1fe0acb6 ONLY; NOTALLOCATED",
+      "maximum_forecast_device_GiB": 23.0,
+      "accepted_roundoff": false
+    }
   }
 }
