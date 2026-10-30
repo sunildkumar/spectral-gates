@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "DO NOT MERGE \u2014 fresh1.7B numericalcontrols accepted; fresh4B CPUidentitypassed, remainingGPU/trainingqualificationunverified",
+  "status": "DO NOT MERGE \u2014 fresh4B strictzero-update requiredchecks passed; independent4Bacceptance and remainingtraining/campaignqualificationunverified",
   "models": [
     {
       "model": {
@@ -217,14 +217,30 @@
         "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/fp64-4B-strict-controls-review-r1/plan.json",
         "sha256": "d5c7c100fed642209e7ba484f3230fa22fb3a9d7dda3c473dabc3365a04c2330"
       },
-      "status": "RootconditionalGPU0allocation+actual029PASS received; oneexactstrictzero-update runactive,uv3970601/python3970604; no4Btraining/campaignpermission",
-      "proposed_device": "B2GPU0 GPU-e2e1e952-fb87-773e-ce18-ef4b1fe0acb6 ONLY; NOTALLOCATED",
+      "status": "Exactrootconditionalallocation+029PASSlaunchexecutedONCE; uv3970601/python3970604 endedexit0, lease released; finalresultsrecorded separately",
+      "proposed_device": "ExactoneallocationusedB2GPU0 GPU-e2e1e952-fb87-773e-ce18-ef4b1fe0acb6; completedandreleased, nofurtherallocation",
       "maximum_forecast_device_GiB": 23.0,
       "accepted_roundoff": false,
       "launch_record": {
         "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/fp64-4B-strict-controls-review-r1/launch-r1.json",
         "sha256": "f335e66fab9defa5f20ad7475934701b5f00e693d08def3d19e7327a56fe01f5"
       }
+    },
+    "strict_control_results": {
+      "registry": "fp64-4B-strict-results-r1.json",
+      "status": "Oneexactruncompleted7forms/8scorers/280rows; all5requiredcomparisons pass; noCEbypass, postrun210source/108factorhashesverify, leasereleased",
+      "controls": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/4B-fp64-svd-cast-r1/prediction-controls-4090-r1-strict/controls.json",
+        "sha256": "dc73aaff1ac364fa9b9625ddc09ca327fcc4620a3543f6fdaab2c170eb691949"
+      },
+      "saved_evidence_review": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/4B-fp64-svd-cast-r1/strict-control-review-r1.json",
+        "sha256": "4b1e93df108d5bb3f9e982561fa3d65170b3e2faa5c923bd93254b01d39cce6d"
+      },
+      "roundoff_candidate_checks_passed": true,
+      "accepted_roundoff": false,
+      "scientific_review": "Pendingactual029review",
+      "campaign_permission": false
     }
   }
 }

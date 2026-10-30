@@ -1,0 +1,539 @@
+{
+  "schema_version": 1,
+  "status": "All required strict4B zero-update checks passed; independent scientific acceptance pending",
+  "model_manifest": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/4B-fp64-svd-cast-r1/model-manifest.json",
+    "sha256": "d04528b1c10d3f6b40e2c2282129043cdfabdd99935d58f328bf256a1e63f720"
+  },
+  "model_identity_sha256": "529d3e42e24332d3f232eea50a31d1786a59b7c3991691fafb6ff1f09adadb98",
+  "plan": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/fp64-4B-strict-controls-review-r1/plan.json",
+    "sha256": "d5c7c100fed642209e7ba484f3230fa22fb3a9d7dda3c473dabc3365a04c2330"
+  },
+  "source_manifest": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/sources/fp64-preparation-r1/source-manifest.json",
+    "sha256": "ba172fbadc1d0abe5e1bf8681ac5e263d8221f22af07b0505850c2ad589c68e1"
+  },
+  "actual_029_launch_review": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/audit/review-v28/4B-strict-plan-review-r1.json",
+    "sha256": "84e972e0181aa7401c6d87e6544f569f731ec7e198fe02a769bdb3013419ce0c"
+  },
+  "actual_launch_record": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/fp64-4B-strict-controls-review-r1/launch-r1.json",
+    "sha256": "f335e66fab9defa5f20ad7475934701b5f00e693d08def3d19e7327a56fe01f5"
+  },
+  "launch_lease_snapshot": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/fp64-4B-strict-controls-review-r1/lease-at-launch-r1.json",
+    "sha256": "2b9cfdc0a5d082533e0baeeb678174796476535cf969e794b9a905bfe03383b6"
+  },
+  "preflight": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/fp64-4B-strict-controls-review-r1/preflight-r1.json",
+    "sha256": "7bb44e8e0ae381aa6fdeae788b5d3c1bffa1c76ca055ce3ee0f4718a5debf083"
+  },
+  "controls": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/4B-fp64-svd-cast-r1/prediction-controls-4090-r1-strict/controls.json",
+    "sha256": "dc73aaff1ac364fa9b9625ddc09ca327fcc4620a3543f6fdaab2c170eb691949"
+  },
+  "saved_evidence_review": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/4B-fp64-svd-cast-r1/strict-control-review-r1.json",
+    "sha256": "4b1e93df108d5bb3f9e982561fa3d65170b3e2faa5c923bd93254b01d39cce6d"
+  },
+  "reader_source": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/diagnostics/review-saved-controls-r1.py",
+    "sha256": "b6615002eb025ab6ac01d2fce1a665957a4f1c22599a15fbde39415a9f149514"
+  },
+  "post_run_integrity": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/fp64-4B-strict-controls-review-r1/post-run-integrity-r1.json",
+    "sha256": "6374a491b709bb61496efb72a3119b36a3cf7d805d231730a47c2b7e21bf42e7"
+  },
+  "uv_pid": 3970601,
+  "python_pid": 3970604,
+  "process_status": "Bothended; reviewedcommandexit0",
+  "lease_status": "Released aftercompletion; immutable launch/postrun observations retained. Liveglobalregistryhashes inhistoricalrecords areobservations, not permanentinputs.",
+  "device": "bumbershoot2/GPU-e2e1e952-fb87-773e-ce18-ef4b1fe0acb6",
+  "complete_form_coverage": true,
+  "forms_completed": 7,
+  "scored_rows": 280,
+  "scorers": 8,
+  "numerical_cases_per_form": 4,
+  "layer_captures_per_case": 108,
+  "original_comparison_checks": {
+    "source_repeat_vs_source": {
+      "finite_loss_and_score_effects": true,
+      "strict_all_valid_outputs": true,
+      "strict_all_positions_outputs": true,
+      "exact_all_positions_outputs": true,
+      "valid_output_relative_floor": true,
+      "answer_CE_floor": true,
+      "all_task_predictions_equal": true,
+      "all_task_CE_floor": true,
+      "all_task_primary_floor": true,
+      "exact_all_task_scores": true,
+      "expected_exact_identity": true,
+      "candidate_passed": true
+    },
+    "dense_svd_vs_source": {
+      "finite_loss_and_score_effects": true,
+      "strict_all_valid_outputs": false,
+      "strict_all_positions_outputs": false,
+      "exact_all_positions_outputs": false,
+      "valid_output_relative_floor": true,
+      "answer_CE_floor": true,
+      "all_task_predictions_equal": true,
+      "all_task_CE_floor": true,
+      "all_task_primary_floor": true,
+      "exact_all_task_scores": false,
+      "expected_exact_identity": false,
+      "candidate_passed": true
+    },
+    "factorized_open_vs_source": {
+      "finite_loss_and_score_effects": true,
+      "strict_all_valid_outputs": false,
+      "strict_all_positions_outputs": false,
+      "exact_all_positions_outputs": false,
+      "valid_output_relative_floor": true,
+      "answer_CE_floor": true,
+      "all_task_predictions_equal": true,
+      "all_task_CE_floor": true,
+      "all_task_primary_floor": true,
+      "exact_all_task_scores": false,
+      "expected_exact_identity": false,
+      "candidate_passed": true
+    },
+    "factorized_vs_dense": {
+      "finite_loss_and_score_effects": true,
+      "strict_all_valid_outputs": false,
+      "strict_all_positions_outputs": false,
+      "exact_all_positions_outputs": false,
+      "valid_output_relative_floor": true,
+      "answer_CE_floor": true,
+      "all_task_predictions_equal": true,
+      "all_task_CE_floor": true,
+      "all_task_primary_floor": true,
+      "exact_all_task_scores": false,
+      "expected_exact_identity": false,
+      "candidate_passed": true
+    },
+    "lora_zero_vs_source": {
+      "finite_loss_and_score_effects": true,
+      "strict_all_valid_outputs": true,
+      "strict_all_positions_outputs": true,
+      "exact_all_positions_outputs": true,
+      "valid_output_relative_floor": true,
+      "answer_CE_floor": true,
+      "all_task_predictions_equal": true,
+      "all_task_CE_floor": true,
+      "all_task_primary_floor": true,
+      "exact_all_task_scores": true,
+      "expected_exact_identity": true,
+      "candidate_passed": true
+    }
+  },
+  "comparison_summary": {
+    "source": {
+      "max_valid_relative_error": 0.0,
+      "max_valid_logit_abs_difference": 0.0,
+      "strict_valid_failed_outputs": 0,
+      "strict_all_positions_failed_outputs": 0,
+      "max_numerical_token_mean_CE_difference": 0.0,
+      "max_task_selection_CE_difference": 0.0,
+      "max_task_primary_score_difference": 0.0
+    },
+    "source_repeat": {
+      "max_valid_relative_error": 0.0,
+      "max_valid_logit_abs_difference": 0.0,
+      "strict_valid_failed_outputs": 0,
+      "strict_all_positions_failed_outputs": 0,
+      "max_numerical_token_mean_CE_difference": 0.0,
+      "max_task_selection_CE_difference": 0.0,
+      "max_task_primary_score_difference": 0.0
+    },
+    "dense_svd": {
+      "max_valid_relative_error": 7.905519851192366e-06,
+      "max_valid_logit_abs_difference": 0.00020122528076171875,
+      "strict_valid_failed_outputs": 10,
+      "strict_all_positions_failed_outputs": 20,
+      "max_numerical_token_mean_CE_difference": 1.5854835510253906e-05,
+      "max_task_selection_CE_difference": 3.919005393981934e-06,
+      "max_task_primary_score_difference": 5.395069870295366e-07
+    },
+    "factorized_open": {
+      "max_valid_relative_error": 7.67036726756487e-06,
+      "max_valid_logit_abs_difference": 0.0003662109375,
+      "strict_valid_failed_outputs": 11,
+      "strict_all_positions_failed_outputs": 53,
+      "max_numerical_token_mean_CE_difference": 2.5987625122070312e-05,
+      "max_task_selection_CE_difference": 1.1298391554337428e-05,
+      "max_task_primary_score_difference": 3.377365223600215e-06
+    },
+    "independent_near_open": {
+      "max_valid_relative_error": 0.06373876333236694,
+      "max_valid_logit_abs_difference": 1.1813442707061768,
+      "strict_valid_failed_outputs": 436,
+      "strict_all_positions_failed_outputs": 436,
+      "max_numerical_token_mean_CE_difference": 0.10087865591049194,
+      "max_task_selection_CE_difference": 0.04922052472829819,
+      "max_task_primary_score_difference": 0.012869605370789072
+    },
+    "cutoff_near_open": {
+      "max_valid_relative_error": 0.01775418594479561,
+      "max_valid_logit_abs_difference": 0.8263778686523438,
+      "strict_valid_failed_outputs": 435,
+      "strict_all_positions_failed_outputs": 435,
+      "max_numerical_token_mean_CE_difference": 0.0035855770111083984,
+      "max_task_selection_CE_difference": 0.012890219688415527,
+      "max_task_primary_score_difference": 0.0009536470255228635
+    },
+    "lora_zero": {
+      "max_valid_relative_error": 0.0,
+      "max_valid_logit_abs_difference": 0.0,
+      "strict_valid_failed_outputs": 0,
+      "strict_all_positions_failed_outputs": 0,
+      "max_numerical_token_mean_CE_difference": 0.0,
+      "max_task_selection_CE_difference": 0.0,
+      "max_task_primary_score_difference": 0.0
+    },
+    "factorized_vs_dense": {
+      "max_valid_relative_error": 9.553889867675025e-06,
+      "max_valid_logit_abs_difference": 0.0003790855407714844,
+      "strict_valid_failed_outputs": 12,
+      "strict_all_positions_failed_outputs": 55,
+      "max_numerical_token_mean_CE_difference": 3.981590270996094e-05,
+      "max_task_selection_CE_difference": 1.4834933811158635e-05,
+      "max_task_primary_score_difference": 3.9168722106297515e-06
+    }
+  },
+  "forms": {
+    "source": {
+      "role": "exact identity",
+      "row_counts": {
+        "counterfact": 12,
+        "hotpotqa": 4,
+        "fever": 4,
+        "bios_gender": 4,
+        "bios_profession": 4,
+        "epistemic": 4,
+        "wikidataqa": 4,
+        "truthfulqa": 4
+      },
+      "changed_predictions_or_completions": 0,
+      "max_abs_task_row_CE_difference": 0.0,
+      "max_abs_task_row_primary_score_difference": 0.0,
+      "exact_source_task_rows": true,
+      "trainable_parameters": 0,
+      "expected_trainable_parameters": 0,
+      "adaptation_passed": true,
+      "state_checks": {
+        "installed_frozen_unchanged": true,
+        "adapter_state_unchanged": true,
+        "no_gradients_created": true,
+        "execution_tensors_restored_to_cpu": true,
+        "source_backbone_restored_unchanged": true
+      },
+      "residency": {
+        "unused_originals_cpu": true,
+        "cached_original_factors_cpu": true,
+        "execution_model_tensor_bytes": 16089872896,
+        "unused_original_tensor_bytes": 0
+      },
+      "optimizer_steps": 0,
+      "elapsed_seconds": 176.95269622746855,
+      "peak_allocated_bytes": 16573774336,
+      "peak_reserved_bytes": 17200840704,
+      "raw_artifact_sha256": {
+        "state-and-cost.json": "7910f8f62cbb4ea153df0940717de5bdeee76acd8ac3e5ffc9a24f045754cdbe",
+        "finite-check.json": "8d2457995af1fceba20fcc7d90b83046790833a126b8514a9d01dacb673f93f9",
+        "numerical-outputs.pt": "deb011c64bd70e0d94dc2d9c2b7da168e70c18dc2179644a1ce54c266bd818c5",
+        "task-results.json": "1c43dc76686b0f19e175d6b2aa21883be9edf8890ed1e84ba3df6d41f368504e",
+        "task-rows.jsonl": "2f573816b2e3dd3b41abfa9a5f66ebb0434acb0c481efba140ba4530c0941597"
+      }
+    },
+    "source_repeat": {
+      "role": "exact identity",
+      "row_counts": {
+        "counterfact": 12,
+        "hotpotqa": 4,
+        "fever": 4,
+        "bios_gender": 4,
+        "bios_profession": 4,
+        "epistemic": 4,
+        "wikidataqa": 4,
+        "truthfulqa": 4
+      },
+      "changed_predictions_or_completions": 0,
+      "max_abs_task_row_CE_difference": 0.0,
+      "max_abs_task_row_primary_score_difference": 0.0,
+      "exact_source_task_rows": true,
+      "trainable_parameters": 0,
+      "expected_trainable_parameters": 0,
+      "adaptation_passed": true,
+      "state_checks": {
+        "installed_frozen_unchanged": true,
+        "adapter_state_unchanged": true,
+        "no_gradients_created": true,
+        "execution_tensors_restored_to_cpu": true,
+        "source_backbone_restored_unchanged": true
+      },
+      "residency": {
+        "unused_originals_cpu": true,
+        "cached_original_factors_cpu": true,
+        "execution_model_tensor_bytes": 16089872896,
+        "unused_original_tensor_bytes": 0
+      },
+      "optimizer_steps": 0,
+      "elapsed_seconds": 172.73508373089135,
+      "peak_allocated_bytes": 16573774336,
+      "peak_reserved_bytes": 17200840704,
+      "raw_artifact_sha256": {
+        "state-and-cost.json": "8185f653912468a2902c19a47f1d733e976071e9b7872d85758c6f5cab213dd7",
+        "finite-check.json": "8d2457995af1fceba20fcc7d90b83046790833a126b8514a9d01dacb673f93f9",
+        "numerical-outputs.pt": "deb011c64bd70e0d94dc2d9c2b7da168e70c18dc2179644a1ce54c266bd818c5",
+        "task-results.json": "1c43dc76686b0f19e175d6b2aa21883be9edf8890ed1e84ba3df6d41f368504e",
+        "task-rows.jsonl": "2f573816b2e3dd3b41abfa9a5f66ebb0434acb0c481efba140ba4530c0941597"
+      }
+    },
+    "dense_svd": {
+      "role": "floating-point reconstruction",
+      "row_counts": {
+        "counterfact": 12,
+        "hotpotqa": 4,
+        "fever": 4,
+        "bios_gender": 4,
+        "bios_profession": 4,
+        "epistemic": 4,
+        "wikidataqa": 4,
+        "truthfulqa": 4
+      },
+      "changed_predictions_or_completions": 0,
+      "max_abs_task_row_CE_difference": 3.24249267578125e-05,
+      "max_abs_task_row_primary_score_difference": 1.9215880682210695e-06,
+      "exact_source_task_rows": false,
+      "trainable_parameters": 0,
+      "expected_trainable_parameters": 0,
+      "adaptation_passed": true,
+      "state_checks": {
+        "installed_frozen_unchanged": true,
+        "adapter_state_unchanged": true,
+        "no_gradients_created": true,
+        "execution_tensors_restored_to_cpu": true,
+        "source_backbone_restored_unchanged": true
+      },
+      "residency": {
+        "unused_originals_cpu": true,
+        "cached_original_factors_cpu": true,
+        "execution_model_tensor_bytes": 16089872896,
+        "unused_original_tensor_bytes": 10758389760
+      },
+      "optimizer_steps": 0,
+      "elapsed_seconds": 196.00331599637866,
+      "peak_allocated_bytes": 16573114880,
+      "peak_reserved_bytes": 17205035008,
+      "raw_artifact_sha256": {
+        "state-and-cost.json": "a7c0edc5d3512c12fb4e119f850cee40f5b10dd3bf95eb5f92e974f386494ac0",
+        "finite-check.json": "8d2457995af1fceba20fcc7d90b83046790833a126b8514a9d01dacb673f93f9",
+        "numerical-outputs.pt": "9f053cbe1af401209f57f5e30c5a7406eb0b713b9b980e88a5f2c117e8244780",
+        "task-results.json": "66750f5babb7603850dabdfd725c6c51bb76b44f84e81688af5d40ddd59a3836",
+        "task-rows.jsonl": "9ea32e0129a6e5af41645f187d8dce68423886822d712b6973bac53674cf4e7f"
+      }
+    },
+    "factorized_open": {
+      "role": "floating-point reconstruction",
+      "row_counts": {
+        "counterfact": 12,
+        "hotpotqa": 4,
+        "fever": 4,
+        "bios_gender": 4,
+        "bios_profession": 4,
+        "epistemic": 4,
+        "wikidataqa": 4,
+        "truthfulqa": 4
+      },
+      "changed_predictions_or_completions": 0,
+      "max_abs_task_row_CE_difference": 3.147125244140625e-05,
+      "max_abs_task_row_primary_score_difference": 1.5840137096656548e-05,
+      "exact_source_task_rows": false,
+      "trainable_parameters": 276480,
+      "expected_trainable_parameters": 276480,
+      "adaptation_passed": true,
+      "state_checks": {
+        "installed_frozen_unchanged": true,
+        "adapter_state_unchanged": true,
+        "no_gradients_created": true,
+        "execution_tensors_restored_to_cpu": true,
+        "source_backbone_restored_unchanged": true
+      },
+      "residency": {
+        "unused_originals_cpu": true,
+        "cached_original_factors_cpu": true,
+        "execution_model_tensor_bytes": 18923239936,
+        "unused_original_tensor_bytes": 10758389760
+      },
+      "optimizer_steps": 0,
+      "elapsed_seconds": 358.9732410851866,
+      "peak_allocated_bytes": 19520387584,
+      "peak_reserved_bytes": 20147339264,
+      "raw_artifact_sha256": {
+        "state-and-cost.json": "53b3cef14377cbae83da391f849a9c64da82153496d9cd944f7404b277de9510",
+        "finite-check.json": "8d2457995af1fceba20fcc7d90b83046790833a126b8514a9d01dacb673f93f9",
+        "numerical-outputs.pt": "e72025b25a8e12c4d580331cde5825469fa74ab06aa489811ea321cff322df58",
+        "task-results.json": "90b52fb543cba5fcce72336ba08359156acac1bfbfa4664bc9d245715ce1c638",
+        "task-rows.jsonl": "ef1e209d0712b6a2e35ad9e9504576f1721da443274e4c98a665fe623df6dbcb"
+      }
+    },
+    "independent_near_open": {
+      "role": "intentional initialization effect",
+      "row_counts": {
+        "counterfact": 12,
+        "hotpotqa": 4,
+        "fever": 4,
+        "bios_gender": 4,
+        "bios_profession": 4,
+        "epistemic": 4,
+        "wikidataqa": 4,
+        "truthfulqa": 4
+      },
+      "changed_predictions_or_completions": 5,
+      "max_abs_task_row_CE_difference": 0.2611055374145508,
+      "max_abs_task_row_primary_score_difference": 0.053588591128405194,
+      "exact_source_task_rows": false,
+      "trainable_parameters": 276480,
+      "expected_trainable_parameters": 276480,
+      "adaptation_passed": true,
+      "state_checks": {
+        "installed_frozen_unchanged": true,
+        "adapter_state_unchanged": true,
+        "no_gradients_created": true,
+        "execution_tensors_restored_to_cpu": true,
+        "source_backbone_restored_unchanged": true
+      },
+      "residency": {
+        "unused_originals_cpu": true,
+        "cached_original_factors_cpu": true,
+        "execution_model_tensor_bytes": 18923239936,
+        "unused_original_tensor_bytes": 10758389760
+      },
+      "optimizer_steps": 0,
+      "elapsed_seconds": 361.025167632848,
+      "peak_allocated_bytes": 19520387584,
+      "peak_reserved_bytes": 20147339264,
+      "raw_artifact_sha256": {
+        "state-and-cost.json": "30090f9b640a92ebe6335dc12a0ae0ed6e6a96bc594fd743587d6aad254f5dc1",
+        "finite-check.json": "8d2457995af1fceba20fcc7d90b83046790833a126b8514a9d01dacb673f93f9",
+        "numerical-outputs.pt": "001e60d11e4651ab1a390ac2e7a424260285a1abdb685e48304a25af2119ecc3",
+        "task-results.json": "d2c5bcf74bd681076b988ca8beeb30a9be3017a25d89e14a1105cc06531f5930",
+        "task-rows.jsonl": "ffd5ca8e6019b35191a155b1759b870a1929bcd21fa2bdc02936482e9c91cd93"
+      }
+    },
+    "cutoff_near_open": {
+      "role": "intentional initialization effect",
+      "row_counts": {
+        "counterfact": 12,
+        "hotpotqa": 4,
+        "fever": 4,
+        "bios_gender": 4,
+        "bios_profession": 4,
+        "epistemic": 4,
+        "wikidataqa": 4,
+        "truthfulqa": 4
+      },
+      "changed_predictions_or_completions": 0,
+      "max_abs_task_row_CE_difference": 0.023652076721191406,
+      "max_abs_task_row_primary_score_difference": 0.005235801682208385,
+      "exact_source_task_rows": false,
+      "trainable_parameters": 108,
+      "expected_trainable_parameters": 108,
+      "adaptation_passed": true,
+      "state_checks": {
+        "installed_frozen_unchanged": true,
+        "adapter_state_unchanged": true,
+        "no_gradients_created": true,
+        "execution_tensors_restored_to_cpu": true,
+        "source_backbone_restored_unchanged": true
+      },
+      "residency": {
+        "unused_originals_cpu": true,
+        "cached_original_factors_cpu": true,
+        "execution_model_tensor_bytes": 18922135312,
+        "unused_original_tensor_bytes": 10758389760
+      },
+      "optimizer_steps": 0,
+      "elapsed_seconds": 363.3218901483342,
+      "peak_allocated_bytes": 19519447552,
+      "peak_reserved_bytes": 20145242112,
+      "raw_artifact_sha256": {
+        "state-and-cost.json": "45db8c8771d9056cfcb9604235001b0848a9bd9946db6a2c5e732535022a8c27",
+        "finite-check.json": "8d2457995af1fceba20fcc7d90b83046790833a126b8514a9d01dacb673f93f9",
+        "numerical-outputs.pt": "354c1f57967036fd109a0eef798b30072c44ba250764ea676dd83abc15194e6e",
+        "task-results.json": "5959cd502783c464ccf1da368e493d0984253ba7e9dcd1bace40c0e5c2da92aa",
+        "task-rows.jsonl": "1a10d70fd3752b47d4802cbb9a8a4dd041d783120b9445cb7fc80b8089241d05"
+      }
+    },
+    "lora_zero": {
+      "role": "exact identity",
+      "row_counts": {
+        "counterfact": 12,
+        "hotpotqa": 4,
+        "fever": 4,
+        "bios_gender": 4,
+        "bios_profession": 4,
+        "epistemic": 4,
+        "wikidataqa": 4,
+        "truthfulqa": 4
+      },
+      "changed_predictions_or_completions": 0,
+      "max_abs_task_row_CE_difference": 0.0,
+      "max_abs_task_row_primary_score_difference": 0.0,
+      "exact_source_task_rows": true,
+      "trainable_parameters": 1327104,
+      "expected_trainable_parameters": 1327104,
+      "adaptation_passed": true,
+      "state_checks": {
+        "installed_frozen_unchanged": true,
+        "adapter_state_unchanged": true,
+        "no_gradients_created": true,
+        "execution_tensors_restored_to_cpu": true,
+        "source_backbone_restored_unchanged": true
+      },
+      "residency": {
+        "unused_originals_cpu": true,
+        "cached_original_factors_cpu": true,
+        "execution_model_tensor_bytes": 16095181312,
+        "unused_original_tensor_bytes": 0
+      },
+      "optimizer_steps": 0,
+      "elapsed_seconds": 217.5855800556019,
+      "peak_allocated_bytes": 16579742208,
+      "peak_reserved_bytes": 17207132160,
+      "raw_artifact_sha256": {
+        "state-and-cost.json": "362d8bde13470ecc9ec6552f5c69bcecf27c3d8050e0ba6876fa3213c176f4a8",
+        "finite-check.json": "8d2457995af1fceba20fcc7d90b83046790833a126b8514a9d01dacb673f93f9",
+        "numerical-outputs.pt": "deb011c64bd70e0d94dc2d9c2b7da168e70c18dc2179644a1ce54c266bd818c5",
+        "task-results.json": "1c43dc76686b0f19e175d6b2aa21883be9edf8890ed1e84ba3df6d41f368504e",
+        "task-rows.jsonl": "2f573816b2e3dd3b41abfa9a5f66ebb0434acb0c481efba140ba4530c0941597"
+      }
+    }
+  },
+  "roundoff_candidate_checks_passed": true,
+  "accepted_roundoff": false,
+  "optimizer_steps": 0,
+  "collect_ce_violations": false,
+  "all_original_CPU_factors_unchanged": true,
+  "post_run_source_files_hashed": 210,
+  "post_run_factor_files_hashed": 108,
+  "peak_allocated_bytes": 19520387584,
+  "peak_reserved_bytes": 20147339264,
+  "leased_control_wall_seconds": 2219.947275161743,
+  "leased_control_wall_scope": "Leaseacquisitionthroughrelease includesCPUmodel/factorvalidation, transfers, scoring, hashing andsummaries; notactiveCUDAkerneltime",
+  "sum_per_form_elapsed_seconds": 1846.5969748767093,
+  "actual_whole_device_peak_bytes": "Not measured; PyTorchallocated/reservedpeaksreported separately",
+  "limitations": [
+    "Zero-update shortfixtures only; numericalcases1x10/1x22/1x29/3x29,174auditedcontinuations,maxteacherforced191,maxgenerationcontext49",
+    "Factorized/dense maximumrelative9.553889867675025e-6 isnearbutbelowunchanged1e-5; no thresholdadjustment orwaiver",
+    "Strictvalidallclosefailures10dense/source,11factorized/source,12factorized/dense retained asdiagnostics",
+    "Nearopen effectsintentional:5independentpredictions/completionschanged,0cutoff; CE/MC2effects stillrecorded",
+    "No4Btraining/recovery/shape/longcontext/campaignqualification orscientificacceptanceartifact written",
+    "Original4Bbasis/factors/failurehistory retained; noautomaticretry orruntime/sourcechange"
+  ],
+  "independent_scientific_review": "PENDING; actual029evidencereviewrequired",
+  "campaign_permission": false
+}

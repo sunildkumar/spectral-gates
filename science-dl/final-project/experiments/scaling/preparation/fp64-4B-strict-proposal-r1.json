@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "One exactroot-conditionally-allocated strict4B zero-update control running afteractual029PASS andlivepreflight",
+  "status": "ExecutedONCE; strict4B requiredchecks passed all7forms; independentscientificreviewpending",
   "plan": {
     "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/fp64-4B-strict-controls-review-r1/plan.json",
     "sha256": "d5c7c100fed642209e7ba484f3230fa22fb3a9d7dda3c473dabc3365a04c2330"
@@ -401,6 +401,18 @@
     },
     "frozen_proposal_metadata_preserved": true,
     "automatic_retry": false,
-    "accepted_roundoff": false
+    "accepted_roundoff": false,
+    "outcome": {
+      "results_registry": "fp64-4B-strict-results-r1.json",
+      "summary": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/fp64-4B-strict-controls-review-r1/results-summary-r1.json",
+        "sha256": "429034e46065468d5abed5695a0df6674a88fed5817b452eb51b6a23348d9d48"
+      },
+      "processes": "endedexit0",
+      "lease": "released",
+      "roundoff_candidate_checks_passed": true,
+      "accepted_roundoff": false
+    },
+    "launch_is_historical_observation": true
   }
 }

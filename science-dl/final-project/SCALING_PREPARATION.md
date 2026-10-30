@@ -1,11 +1,10 @@
 # Preparing scaling checkpoints
 
-**DO NOT MERGE — required GPU shape qualification failed.** The fresh 1.7B
-basis has independently accepted bounded zero-update numerical controls; the
-fresh 4B basis has passed CPU source/factor identity checks only. Remaining
-model-output, training/reload/resume and hardware qualification gates are recorded
-in [the status registry](experiments/scaling/preparation/status-v1.json).
-Preparation alone does not authorize research launches. The numerical CLI also
+Source/factor identity, bounded zero-update numerical acceptance, and training
+or hardware qualification are separate gates. See
+[the status registry](experiments/scaling/preparation/status-v1.json) for current
+evidence and unresolved requirements. Passing CPU preparation or short control
+fixtures alone does not authorize research launches. The numerical CLI also
 requires the reviewed generalized integration from ticket 027; it must run from
 a frozen combined source snapshot.
 
