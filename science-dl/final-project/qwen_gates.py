@@ -52,12 +52,13 @@ def _pretrained_identity_options(spec, allow_download):
         raise ValueError("Expected supported checkpoint and immutable revision")
     options = {"revision": revision, "local_files_only": not allow_download}
     if spec is not None:
-        from model_spec import checked_file, validate_files
+        from model_spec import validate_files
 
         snapshot = validate_files(spec)
         options["cache_dir"] = str(snapshot.parents[2])
         for reference in spec["files"]:
-            expected = checked_file(reference)
+            # validate_files has just checked every reference's full byte hash.
+            expected = Path(reference["path"])
             actual = cached_file(name, expected.name, **options)
             if Path(actual).resolve() != expected.resolve():
                 raise ValueError("Loaded cache files differ from the prepared model manifest")

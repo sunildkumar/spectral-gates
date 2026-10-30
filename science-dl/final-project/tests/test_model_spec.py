@@ -250,6 +250,26 @@ def test_model_plan_keeps_bounded_pilots_and_exact_three_method_coverage(tmp_pat
     broken["stage"] = "fit"
     with pytest.raises(ValueError, match="one selected"):
         configure_model_plan(base, path, broken)
+    for value in (False, True):
+        options = copy.deepcopy(execution)
+        options["jobs"][0].update(verify_portable_replay=value, fitting_diagnostic_limit=128)
+        configured = configure_model_plan(base, path, options)
+        assert configured["jobs"][0]["verify_portable_replay"] is value
+        assert configured["jobs"][0]["fitting_diagnostic_limit"] == 128
+    for field, value, message in (
+        ("verify_portable_replay", "false", "boolean"),
+        ("fitting_diagnostic_limit", 0, "positive integer"),
+        ("fitting_diagnostic_limit", True, "positive integer"),
+    ):
+        broken = copy.deepcopy(execution)
+        broken["jobs"][0][field] = value
+        with pytest.raises(ValueError, match=message):
+            configure_model_plan(base, path, broken)
+    broken = copy.deepcopy(execution)
+    broken["stage"] = "qualify"
+    broken["jobs"][0]["verify_portable_replay"] = False
+    with pytest.raises(ValueError, match="enabled for qualification"):
+        configure_model_plan(base, path, broken)
 
 
 def test_loader_binds_actual_cache_files_and_resolved_architecture(tmp_path, monkeypatch):

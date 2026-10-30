@@ -111,6 +111,28 @@ review before expanding that method's queue. Exact-plan approval is required by
 the existing worker and dispatcher; these configuration builders do not replace
 the scientific launch gates.
 
+The owner revised the campaign's cost policy on October 30, 2026: finish current
+pilot children, retain their evidence and omit unstarted task-specific pilots.
+Use the complete three-rate CounterFact grid to choose one LR per method for all
+eight full fits, with the declared primary-score/CE/step/LR ordering. Other
+observed pilots are descriptive crosschecks. This is shared-reference tuning
+after unequal partial pilot exposure, not the original per-task tuning protocol
+or an equal-budget comparison with historical 0.6B results.
+
+Execution settings may declare a positive `fitting_diagnostic_limit`; the revised
+full fits use the fixed first 128 fitting rows for initial/final/selected CE,
+with membership and sampled scope recorded. Training still uses the complete
+fitting role; checkpoint selection and stopping still use full selection roles.
+`verify_portable_replay` defaults to `true` and cannot be disabled for
+qualification. A reviewed `false` setting omits forced diagnostic checkpoint
+capture and the extra replay update, recording the omission rather than a
+passing resume check. First full fits per method retain replay; later fits may
+omit it only under the reviewed campaign policy. Frozen-state, finite learning,
+coverage and selected-reload checks remain per-fit requirements. Construct a
+fresh full-fit plan; its initial executable queue contains only the three FEVER
+audit fits, with the other 21 excluded until the corresponding method passes
+independent review. Pilot approvals do not authorize those full-fit launches.
+
 `originals_on_cpu=true` installs gates before moving the integrated model to GPU.
 Unused original dense modules stay on CPU; the factor codec moves restored gated
 modules to the declared execution device on reload/resume. This is a placement

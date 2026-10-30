@@ -261,6 +261,14 @@ def configure_model_plan(base, spec_path, execution):
         micro = setting["microbatch_size"]
         if type(micro) is not int or micro < 1 or 128 % micro:
             raise ValueError("Microbatch must divide effective batch 128")
+        verify_replay = setting.get("verify_portable_replay", True)
+        if type(verify_replay) is not bool or (stage == "qualify" and not verify_replay):
+            raise ValueError("Portable replay must be boolean and enabled for qualification")
+        diagnostic_limit = setting.get("fitting_diagnostic_limit")
+        if diagnostic_limit is not None and (
+            type(diagnostic_limit) is not int or diagnostic_limit < 1
+        ):
+            raise ValueError("Fitting diagnostic limit must be a positive integer")
         rates = setting["learning_rates"]
         if (
             not 1 <= len(rates) <= 3
@@ -312,11 +320,14 @@ def configure_model_plan(base, spec_path, execution):
             job.update(
                 policy=asdict(policy),
                 resolved=resolved,
+                verify_portable_replay=verify_replay,
                 evaluation_batch=setting["evaluation_batch"],
                 id=f"{task}-{family}-{stage}-lr{rate:g}",
                 model=spec["model"],
                 resource_requirements=setting["resource_requirements"],
             )
+            if diagnostic_limit is not None:
+                job["fitting_diagnostic_limit"] = diagnostic_limit
             job["device"] = devices[setting["device_index"]]
             if stage == "qualify":
                 job["qualification_selection_groups"] = 4
@@ -657,10 +668,11 @@ class RecoveryComplete(RuntimeError):
 
 
 class RecoveryProbe(TrainerCallback):
-    """Persist one update and its predecessor for exact relocated replay."""
+    """Time updates and optionally persist a boundary for exact relocated replay."""
 
-    def __init__(self, output, boundary=1, replay=False):
+    def __init__(self, output, boundary=1, replay=False, capture_replay=True):
         self.output, self.boundary, self.replay = Path(output), boundary, replay
+        self.capture_replay = capture_replay
         self.trainer = None
         self.update_seconds = []
         self.save_overhead_seconds = []
@@ -675,6 +687,8 @@ class RecoveryProbe(TrainerCallback):
             torch.cuda.synchronize()
         self.update_seconds.append(time.perf_counter() - self.started)
         self.update_ended = time.perf_counter()
+        if not self.capture_replay:
+            return
         if state.global_step == self.boundary and not self.replay:
             control.should_save = True
         if state.global_step == self.boundary + 1:
@@ -682,6 +696,8 @@ class RecoveryProbe(TrainerCallback):
 
     def on_save(self, args, state, control, optimizer=None, **kwargs):
         self.save_overhead_seconds.append(time.perf_counter() - self.update_ended)
+        if not self.capture_replay:
+            return
         if state.global_step == self.boundary and not self.replay:
             shutil.copytree(
                 Path(args.output_dir) / f"checkpoint-{self.boundary}",
@@ -885,6 +901,9 @@ def execute(
         raise ValueError("Unsupported campaign mode or intervention")
     if job.get("mode", mode) != mode:
         raise ValueError("Execution mode differs from the approved job")
+    verify_replay = job.get("verify_portable_replay", True)
+    if type(verify_replay) is not bool or (mode == "qualify" and not verify_replay):
+        raise ValueError("Portable replay must be boolean and enabled for qualification")
     frozen_model_digest = frozen_digest
     if lora:
         from lora_adapters import LoRACheckpoints, backbone_digest, install_lora
@@ -1082,7 +1101,9 @@ def execute(
                     saved = json.loads((Path(resume_from) / "runner.json").read_text())
                     resume_step = saved["global_step"]
                     shutil.copytree(resume_from, output / "resume-input")
-                probe = RecoveryProbe(output, boundary=max(1, resume_step))
+                probe = RecoveryProbe(
+                    output, boundary=max(1, resume_step), capture_replay=verify_replay
+                )
                 trainer = GateTrainer(
                     handle=handle,
                     run_config=config,
@@ -1278,15 +1299,16 @@ def execute(
                         job["evaluation_batch"],
                         **({} if spec is None else {"spec": spec}),
                     )
-                handle.restore()
-                handle = codec.load(
-                    model,
-                    torch.load(
-                        output / "initial-gates.pt",
-                        map_location="cpu",
-                        weights_only=True,
-                    ),
-                )
+                if verify_replay or mode == "fit":
+                    handle.restore()
+                    handle = codec.load(
+                        model,
+                        torch.load(
+                            output / "initial-gates.pt",
+                            map_location="cpu",
+                            weights_only=True,
+                        ),
+                    )
                 if mode == "fit":
                     report["initial_assessment"] = assessment(
                         model,
@@ -1298,39 +1320,45 @@ def execute(
                         job["evaluation_batch"],
                         **({} if spec is None else {"spec": spec}),
                     )
-                replay = RecoveryProbe(output, boundary=max(1, resume_step), replay=True)
-                recovery = GateTrainer(
-                    handle=handle,
-                    run_config=config,
-                    output_dir=output / "recovery",
-                    **task.trainer_kwargs(),
-                    selection_policy=policy,
-                    callbacks=[replay],
-                    checkpoint_io=codec,
-                )
-                replay.trainer = recovery
-                try:
-                    recovery.train(resume_from_checkpoint=str(output / "resume-input"))
-                except RecoveryComplete:
-                    pass
-                else:
-                    raise RuntimeError("Recovery probe exceeded its declared one-update replay")
-                handle = recovery.handle
-                report["recovery"] = compare_recovery(output)
-                report["checks"]["resume"] = report["recovery"]["passed"]
-                if spec is not None:
-                    report["checks"]["resume_extended_state"] = report["recovery"][
-                        "extended_state_passed"
-                    ]
-                report["checks"]["frozen_resume"] = frozen_model_digest(model) == frozen
-                if spec is not None:
-                    report["placement"]["resumed"] = placement_report(
-                        model, handle, device="cuda:0", originals_on_cpu=offload_originals
+                if verify_replay:
+                    replay = RecoveryProbe(output, boundary=max(1, resume_step), replay=True)
+                    recovery = GateTrainer(
+                        handle=handle,
+                        run_config=config,
+                        output_dir=output / "recovery",
+                        **task.trainer_kwargs(),
+                        selection_policy=policy,
+                        callbacks=[replay],
+                        checkpoint_io=codec,
                     )
-                    report["checks"]["resumed_device_coherence"] = report["placement"]["resumed"][
-                        "coherent"
-                    ]
-                require_checks(report)
+                    replay.trainer = recovery
+                    try:
+                        recovery.train(resume_from_checkpoint=str(output / "resume-input"))
+                    except RecoveryComplete:
+                        pass
+                    else:
+                        raise RuntimeError("Recovery probe exceeded its declared one-update replay")
+                    handle = recovery.handle
+                    report["recovery"] = compare_recovery(output)
+                    report["checks"]["resume"] = report["recovery"]["passed"]
+                    if spec is not None:
+                        report["checks"]["resume_extended_state"] = report["recovery"][
+                            "extended_state_passed"
+                        ]
+                    report["checks"]["frozen_resume"] = frozen_model_digest(model) == frozen
+                    if spec is not None:
+                        report["placement"]["resumed"] = placement_report(
+                            model, handle, device="cuda:0", originals_on_cpu=offload_originals
+                        )
+                        report["checks"]["resumed_device_coherence"] = report["placement"][
+                            "resumed"
+                        ]["coherent"]
+                    require_checks(report)
+                report["portable_replay"] = {
+                    "performed": verify_replay,
+                    "optimizer_updates": int(verify_replay),
+                    "policy": "frozen job; omitted replay is not a passing resume check",
+                }
                 report["update_seconds"] = probe.update_seconds
                 if mode == "qualify":
                     report["throughput"] = {
