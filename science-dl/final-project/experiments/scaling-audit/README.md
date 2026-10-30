@@ -1,11 +1,12 @@
 # Independent scaling training review
 
-**Bounded 0.6B regression launch: accepted with stated limitations.**
-The [corrected-source review](regression-launch-review.md) closes the earlier
-manifest/harness findings and permits the exact 36-update diagnostic plan.
-Campaign and merge readiness remain unverified pending actual regression results,
-larger-model qualification, pilots and 48 full-fit reviews. Pending experiments
-have not been classified as failed measurements.
+**Actual bounded 0.6B regression: accepted. 1.7B numerical floor: accepted with
+stated limitations.** The [actual diagnostic review](actual-diagnostics-review.md)
+covers all three completed regression methods and the short-shape numerical floor.
+Scientific roundoff acceptance remains false pending prediction/init controls.
+Campaign and merge readiness remain unverified pending larger-model qualification,
+pilots and 48 full-fit reviews. Pending experiments have not been classified as
+failed measurements.
 
 The [review requirements](review-requirements.md) predeclare correctness,
 selection, precision and practical efficiency gates for tickets 027–032.
@@ -17,9 +18,10 @@ The auditor owns no training source changes or GPU allocations.
 | --- | --- | --- | --- |
 | Historical shared trainer | Accepted with limitation | 87 focused CPU checks passed at `305b231`; token-normalized accumulation, frozen state, selection and relocation/resume fixtures pass. These fixtures do not qualify actual larger models. | Review 027 regression and 028 actual evidence. |
 | Cutoff coordinate convention | Accepted with limitation | `SpectralLinear` uses `sigmoid((c-i)/T)` for one-based absolute `i`; scaling `T`, initial `c` and bound `C` with rank preserves the fractional profile. Independent profile tests exercise initial and changed logits. | Check lead's production configuration and actual 0.6B regression. |
-| Corrected loader/harness | Accepted with limitations for bounded regression launch | 14 focused CPU tests passed; all three original invalid-evidence probes now reject; both source seals and all seven launch-input hashes match. | Root may run the exact reviewed diagnostic after occupancy checks; review its actual results next. |
-| 1.7B control-only wrapper | Accepted with limitations for the proposed diagnostic | All 204 source files match their seal; the three exact fixture rows replay against frozen fitting membership. No GPU numerical result is implied. | Root allocates after prior release; inspect raw floor evidence before further qualification. |
-| Scaling launch readiness | Blocking: unverified | Actual 0.6B regression, both model qualifications and frozen pilot/full-fit plans are pending. No new fits reviewed. | Submit evidence at each gate; no broad queue expansion on this review alone. |
+| Corrected loader/harness | Accepted for bounded diagnostic use | 14 focused CPU tests passed; original invalid-evidence probes reject; source seals and launch hashes match. | Preserve exact source identities for subsequent execution fixes. |
+| Actual 0.6B regression | Accepted for sealed `b854bd5` | All three methods pass direct old/new and exact replay checks; counts reconstruct to 8 examples / 100 input / 14 target tokens each. | Review later source changes independently; this fixture is not full-training equivalence. |
+| Actual 1.7B numerical floor | Accepted with stated limitations | Finite actual outputs/losses; CE discrepancy 3.21865e-5; frozen checks pass. Strict flags remain false and scientific acceptance remains pending. | Review all-eight-task prediction/init controls, then training/reload/long-shape qualification. |
+| Scaling launch readiness | Blocking: unverified | Both full model qualifications and frozen pilot/full-fit plans are pending. No new fits reviewed. | Submit evidence at each gate; no broad queue expansion on this review alone. |
 
 The baseline trainer computes each microbatch's summed answer-token CE divided
 by the **whole optimizer window's** target count. It disables extra accumulation

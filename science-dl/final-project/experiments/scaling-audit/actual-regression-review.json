@@ -1,0 +1,393 @@
+{
+  "scope": "bounded_0.6B_diagnostic_only",
+  "families": [
+    {
+      "family": "independent",
+      "status": "accepted",
+      "declared_passed": true,
+      "comparison_sha256": "b1536a1191b30ed97c03a330e7c1120312182dd23c4cf54af44f7f59088efafe",
+      "comparison_checks": 6698,
+      "max_reported_absolute_error": 0,
+      "rows": [
+        {
+          "side": "old",
+          "sha256": "c4e861c24033d676d273e69f072de1f3365bdaaecdbc4ad7e3fb9df5e748907e",
+          "count": 86016,
+          "counts": [
+            8,
+            100,
+            14
+          ],
+          "selection": {
+            "step": 2,
+            "primary_score": 0.5,
+            "selection_ce": 0.7511348247528076
+          },
+          "patience": {
+            "anchor_score": 0.5,
+            "anchor_examples": 5,
+            "last_step": 3,
+            "stop_reason": null
+          },
+          "validation_steps": [
+            0,
+            2,
+            3
+          ],
+          "gradient_norms": [
+            0.031564682722091675,
+            0.08068418502807617,
+            0.06959138810634613
+          ],
+          "final_parameter_delta_norm": 126.49488067626953,
+          "checks": {
+            "raw_hash_matches": true,
+            "source_head_matches": true,
+            "masking": true,
+            "counts_reconstructed_from_ids": true,
+            "finite_complete_gradients": true,
+            "actual_update": true,
+            "frozen": true,
+            "selected_reload_ce": true,
+            "exact_replay": true,
+            "exact_resumed_gradient_suffix": true
+          },
+          "exact_replay_details": {
+            "final_vector": true,
+            "final": true,
+            "selection": true,
+            "patience": true,
+            "position": true,
+            "counts": true,
+            "trace": true,
+            "optimizer": true,
+            "scheduler": true,
+            "rng": true,
+            "validation_history": true
+          }
+        },
+        {
+          "side": "new",
+          "sha256": "ae56e914608482ae1e36eafb5fd58365af0da6de4f4e450f36514684032e8845",
+          "count": 86016,
+          "counts": [
+            8,
+            100,
+            14
+          ],
+          "selection": {
+            "step": 2,
+            "primary_score": 0.5,
+            "selection_ce": 0.7511348247528076
+          },
+          "patience": {
+            "anchor_score": 0.5,
+            "anchor_examples": 5,
+            "last_step": 3,
+            "stop_reason": null
+          },
+          "validation_steps": [
+            0,
+            2,
+            3
+          ],
+          "gradient_norms": [
+            0.031564682722091675,
+            0.08068418502807617,
+            0.06959138810634613
+          ],
+          "final_parameter_delta_norm": 126.49488067626953,
+          "checks": {
+            "raw_hash_matches": true,
+            "source_head_matches": true,
+            "masking": true,
+            "counts_reconstructed_from_ids": true,
+            "finite_complete_gradients": true,
+            "actual_update": true,
+            "frozen": true,
+            "selected_reload_ce": true,
+            "exact_replay": true,
+            "exact_resumed_gradient_suffix": true,
+            "independent_cross_source_batch_and_discrete_states": true,
+            "independent_cross_source_outputs": true,
+            "independent_cross_source_gradients": true,
+            "independent_cross_source_final_parameters": true,
+            "independent_cross_source_exact_optimizer_scheduler_rng": true
+          },
+          "exact_replay_details": {
+            "final_vector": true,
+            "final": true,
+            "selection": true,
+            "patience": true,
+            "position": true,
+            "counts": true,
+            "trace": true,
+            "optimizer": true,
+            "scheduler": true,
+            "rng": true,
+            "validation_history": true
+          }
+        }
+      ]
+    },
+    {
+      "family": "cutoff",
+      "status": "accepted",
+      "declared_passed": true,
+      "comparison_sha256": "6e01629afc743eaf1bf639a7a7d5d62aab0705812a8abe710e6e6cb79b172187",
+      "comparison_checks": 6698,
+      "max_reported_absolute_error": 0,
+      "rows": [
+        {
+          "side": "old",
+          "sha256": "4c4e97d162484160d25b74ef3735ba33af81211eb1577e284e8dca5e21a10f07",
+          "count": 84,
+          "counts": [
+            8,
+            100,
+            14
+          ],
+          "selection": {
+            "step": 2,
+            "primary_score": 0.5,
+            "selection_ce": 1.5779294967651367
+          },
+          "patience": {
+            "anchor_score": 0.5,
+            "anchor_examples": 5,
+            "last_step": 3,
+            "stop_reason": null
+          },
+          "validation_steps": [
+            0,
+            2,
+            3
+          ],
+          "gradient_norms": [
+            0.016817469149827957,
+            0.1256619393825531,
+            0.18246321380138397
+          ],
+          "final_parameter_delta_norm": 3.93514084815979,
+          "checks": {
+            "raw_hash_matches": true,
+            "source_head_matches": true,
+            "masking": true,
+            "counts_reconstructed_from_ids": true,
+            "finite_complete_gradients": true,
+            "actual_update": true,
+            "frozen": true,
+            "selected_reload_ce": true,
+            "exact_replay": true,
+            "exact_resumed_gradient_suffix": true
+          },
+          "exact_replay_details": {
+            "final_vector": true,
+            "final": true,
+            "selection": true,
+            "patience": true,
+            "position": true,
+            "counts": true,
+            "trace": true,
+            "optimizer": true,
+            "scheduler": true,
+            "rng": true,
+            "validation_history": true
+          }
+        },
+        {
+          "side": "new",
+          "sha256": "9af760c4b6428d07fcc2824428495f08918976bd8c3f780143f789f4ce9aab5d",
+          "count": 84,
+          "counts": [
+            8,
+            100,
+            14
+          ],
+          "selection": {
+            "step": 2,
+            "primary_score": 0.5,
+            "selection_ce": 1.5779294967651367
+          },
+          "patience": {
+            "anchor_score": 0.5,
+            "anchor_examples": 5,
+            "last_step": 3,
+            "stop_reason": null
+          },
+          "validation_steps": [
+            0,
+            2,
+            3
+          ],
+          "gradient_norms": [
+            0.016817469149827957,
+            0.1256619393825531,
+            0.18246321380138397
+          ],
+          "final_parameter_delta_norm": 3.93514084815979,
+          "checks": {
+            "raw_hash_matches": true,
+            "source_head_matches": true,
+            "masking": true,
+            "counts_reconstructed_from_ids": true,
+            "finite_complete_gradients": true,
+            "actual_update": true,
+            "frozen": true,
+            "selected_reload_ce": true,
+            "exact_replay": true,
+            "exact_resumed_gradient_suffix": true,
+            "independent_cross_source_batch_and_discrete_states": true,
+            "independent_cross_source_outputs": true,
+            "independent_cross_source_gradients": true,
+            "independent_cross_source_final_parameters": true,
+            "independent_cross_source_exact_optimizer_scheduler_rng": true
+          },
+          "exact_replay_details": {
+            "final_vector": true,
+            "final": true,
+            "selection": true,
+            "patience": true,
+            "position": true,
+            "counts": true,
+            "trace": true,
+            "optimizer": true,
+            "scheduler": true,
+            "rng": true,
+            "validation_history": true
+          }
+        }
+      ]
+    },
+    {
+      "family": "lora",
+      "status": "accepted",
+      "declared_passed": true,
+      "comparison_sha256": "49521e8d9369826816bb82d4a38a2ff60b495c79b4223afcb118a74e32a71f4e",
+      "comparison_checks": 8042,
+      "max_reported_absolute_error": 0,
+      "rows": [
+        {
+          "side": "old",
+          "sha256": "f835c2ad66c3c5c92dfa3d94137af49e1b116a01b301b1b53e6b057033b869ac",
+          "count": 344064,
+          "counts": [
+            8,
+            100,
+            14
+          ],
+          "selection": {
+            "step": 2,
+            "primary_score": 0.5,
+            "selection_ce": 1.5490185737609863
+          },
+          "patience": {
+            "anchor_score": 0.5,
+            "anchor_examples": 5,
+            "last_step": 3,
+            "stop_reason": null
+          },
+          "validation_steps": [
+            0,
+            2,
+            3
+          ],
+          "gradient_norms": [
+            1.2676324844360352,
+            4.646910190582275,
+            3.305415630340576
+          ],
+          "final_parameter_delta_norm": 0.20658990740776062,
+          "checks": {
+            "raw_hash_matches": true,
+            "source_head_matches": true,
+            "masking": true,
+            "counts_reconstructed_from_ids": true,
+            "finite_complete_gradients": true,
+            "actual_update": true,
+            "frozen": true,
+            "selected_reload_ce": true,
+            "exact_replay": true,
+            "exact_resumed_gradient_suffix": true
+          },
+          "exact_replay_details": {
+            "final_vector": true,
+            "final": true,
+            "selection": true,
+            "patience": true,
+            "position": true,
+            "counts": true,
+            "trace": true,
+            "optimizer": true,
+            "scheduler": true,
+            "rng": true,
+            "validation_history": true
+          }
+        },
+        {
+          "side": "new",
+          "sha256": "a7442374125abe3aca07f87174afe510493c2e2fd19997de94c1f20132541b53",
+          "count": 344064,
+          "counts": [
+            8,
+            100,
+            14
+          ],
+          "selection": {
+            "step": 2,
+            "primary_score": 0.5,
+            "selection_ce": 1.5490185737609863
+          },
+          "patience": {
+            "anchor_score": 0.5,
+            "anchor_examples": 5,
+            "last_step": 3,
+            "stop_reason": null
+          },
+          "validation_steps": [
+            0,
+            2,
+            3
+          ],
+          "gradient_norms": [
+            1.2676324844360352,
+            4.646910190582275,
+            3.305415630340576
+          ],
+          "final_parameter_delta_norm": 0.20658990740776062,
+          "checks": {
+            "raw_hash_matches": true,
+            "source_head_matches": true,
+            "masking": true,
+            "counts_reconstructed_from_ids": true,
+            "finite_complete_gradients": true,
+            "actual_update": true,
+            "frozen": true,
+            "selected_reload_ce": true,
+            "exact_replay": true,
+            "exact_resumed_gradient_suffix": true,
+            "independent_cross_source_batch_and_discrete_states": true,
+            "independent_cross_source_outputs": true,
+            "independent_cross_source_gradients": true,
+            "independent_cross_source_final_parameters": true,
+            "independent_cross_source_exact_optimizer_scheduler_rng": true
+          },
+          "exact_replay_details": {
+            "final_vector": true,
+            "final": true,
+            "selection": true,
+            "patience": true,
+            "position": true,
+            "counts": true,
+            "trace": true,
+            "optimizer": true,
+            "scheduler": true,
+            "rng": true,
+            "validation_history": true
+          }
+        }
+      ]
+    }
+  ],
+  "complete": true
+}
