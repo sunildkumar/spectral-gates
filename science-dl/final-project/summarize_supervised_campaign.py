@@ -94,8 +94,10 @@ def metrics(rows):
     }
 
 
-def assessment(ref, expected_identity):
+def assessment(ref, expected_identity, *, model=None):
     result = read(checked(ref))
+    if model is not None and result.get("measurement_configuration", {}).get("model") != model:
+        raise ValueError("Assessment measured a different model")
     if result["identity"] != expected_identity or expected_identity["role"] != "assessment":
         raise ValueError("Assessment membership/role mismatch")
     if expected_identity["common_transfer_assessment"]:
@@ -323,34 +325,120 @@ def execution_provenance(item, job, report, root, plan_identity):
     return provenance
 
 
-def collect(plan_path, baseline_index, *, repetitions=2000):
+def campaign_plans(paths):
+    """Combine split execution plans without changing any run's original identity."""
+    plans = []
+    for path in paths:
+        plan = read(path)
+        identity = plan.pop("identity_sha256")
+        if digest(plan) != identity:
+            raise ValueError("Campaign plan identity mismatch")
+        plan["identity_sha256"] = identity
+        checked(plan["contract"])
+        if plans and any(
+            plan.get(key) != plans[0][1].get(key)
+            for key in (
+                "contract",
+                "model",
+                "model_spec",
+                "source_head",
+                "factors_root",
+                "numerics",
+                "runtime",
+                "runtime_overlay",
+                "manifest_identity_sha256",
+            )
+        ):
+            raise ValueError("Split plans must share model, factors, source and protocol")
+        queue = read(Path(plan["artifact_root"]) / "queue.json")
+        plans.append((Path(path), plan, queue))
+    return plans
+
+
+def expected_geometry(plan):
+    """Read the small signed target manifest without loading model or factor tensors."""
+    if "model_spec" not in plan:
+        return {"independent": 86016, "cutoff": 84, "lora": 344064}, None
+    spec = read(checked(plan["model_spec"]))
+    identity = spec.pop("identity_sha256")
+    if digest(spec) != identity or spec["model"] != plan["model"]:
+        raise ValueError("Model manifest identity mismatch")
+    config = spec["config"]
+    paths = [
+        f"model.layers.{i}.mlp.{projection}"
+        for i in range(config["num_hidden_layers"])
+        for projection in ("gate_proj", "up_proj", "down_proj")
+    ]
+    if [target["module_path"] for target in spec["targets"]] != paths:
+        raise ValueError("Incomplete ordered model targets")
+    for target in spec["targets"]:
+        shape = [config["intermediate_size"], config["hidden_size"]]
+        if target["module_path"].endswith("down_proj"):
+            shape.reverse()
+        if target["shape"] != shape or target["rank"] != min(shape):
+            raise ValueError("Model target shape/rank mismatch")
+    return {
+        "independent": sum(target["rank"] for target in spec["targets"]),
+        "cutoff": len(paths),
+        "lora": sum(sum(target["shape"]) for target in spec["targets"]),
+    }, paths
+
+
+def required_checks(raw, job):
+    """Keep explicit replay omissions distinct from successful recovery checks."""
+    replay = job.get("verify_portable_replay", True)
+    if type(replay) is not bool:
+        return False
+    required = CHECKS if replay else CHECKS - {"resume", "frozen_resume"}
+    if not required <= raw["checks"].keys() or not all(raw["checks"].values()):
+        return False
+    if not replay:
+        evidence = raw.get("portable_replay", {})
+        return (
+            evidence.get("performed") is False
+            and type(evidence.get("optimizer_updates")) is int
+            and evidence["optimizer_updates"] == 0
+            and not {"resume", "frozen_resume"} & raw["checks"].keys()
+            and "recovery" not in raw
+        )
+    evidence = raw.get("portable_replay")
+    return evidence is None or (
+        evidence.get("performed") is True and evidence.get("optimizer_updates") == 1
+    )
+
+
+def collect(plan_path, baseline_index, *, repetitions=2000, additional_plans=()):
     """Audit only completed runs; retain failures and leave incomplete macros unset."""
-    plan = read(plan_path)
-    identity = plan.pop("identity_sha256")
-    if digest(plan) != identity:
-        raise ValueError("Campaign plan identity mismatch")
-    plan["identity_sha256"] = identity
-    declared = {job["formulation"] for job in plan["jobs"]}
+    plans = campaign_plans((plan_path, *additional_plans))
+    plan = plans[0][1]
+    contexts = [
+        (path, source, queue, job) for path, source, queue in plans for job in source["jobs"]
+    ]
+    declared = {job["formulation"] for _, _, _, job in contexts}
     if not declared or not declared <= set(SUPPORTED_FAMILIES):
         raise ValueError("Unknown or missing intervention family")
     families = tuple(family for family in SUPPORTED_FAMILIES if family in declared)
     expected_jobs = {(task, family) for task in TASKS for family in families}
-    actual_jobs = [(job["task"], job["formulation"]) for job in plan["jobs"]]
+    actual_jobs = [(job["task"], job["formulation"]) for _, _, _, job in contexts]
     if len(actual_jobs) != len(set(actual_jobs)) or set(actual_jobs) != expected_jobs:
         raise ValueError("Campaign must declare each primary task once per family")
-    checked(plan["contract"])
+    if any(queue["plan"] != source["identity_sha256"] for _, source, queue in plans):
+        raise ValueError("Queue does not belong to the declared plan")
+    counts, target_paths = expected_geometry(plan)
     baseline_ref = read(baseline_index)["artifacts"]["baseline-plan.json"]
     baseline = read(checked(baseline_ref))
-    queue_path = Path(plan["artifact_root"]) / "queue.json"
-    queue = read(queue_path)
-    if queue["plan"] != identity:
-        raise ValueError("Queue does not belong to the declared plan")
     comparisons, registry, pending, failures, groups = [], [], [], [], {}
-    for job in plan["jobs"]:
+    for execution_path, source_plan, queue, job in contexts:
+        identity = source_plan["identity_sha256"]
         status = queue["jobs"][job["id"]]["status"]
         root = Path(queue["jobs"][job["id"]]["output"])
         if status != "completed":
-            item = {"id": job["id"], "status": status, "output": str(root)}
+            item = {
+                "id": job["id"],
+                "status": status,
+                "output": str(root),
+                "execution_plan_identity_sha256": identity,
+            }
             if status == "failed" and (root / "report.json").exists():
                 failed_report = read(root / "report.json")
                 item.update(
@@ -373,8 +461,12 @@ def collect(plan_path, baseline_index, *, repetitions=2000):
             or entry["formulation"] != job["formulation"]
             or entry["report"] != report_ref
             or entry["selection"] != report["selection"]
-            or not CHECKS <= report["checks"].keys()
-            or not all(report["checks"].values())
+            or (
+                "fitting_diagnostic_membership" in job
+                and report.get("fitting_diagnostic_membership")
+                != job["fitting_diagnostic_membership"]
+            )
+            or not required_checks(report, job)
             or report["assessment_used_for_selection"]
         ):
             raise ValueError(f"Required verification/registry mismatch: {job['id']}")
@@ -386,15 +478,19 @@ def collect(plan_path, baseline_index, *, repetitions=2000):
             or entry.get("adaptation") != adaptation
             or adaptation["identity"]["implementation"] != "huggingface-peft"
             or adaptation["identity"]["rank"] != 1
-            or adaptation["identity"]["peft_version"] != plan["adapter_runtime"]["peft"]
+            or adaptation["identity"]["peft_version"]
+            != source_plan.get("adapter_runtime", {}).get(
+                "peft", job.get("initialization", {}).get("version")
+            )
         ):
             raise ValueError("LoRA identity/registry mismatch")
-        if (
-            adaptation["trainable_parameters"]
-            != {"independent": 86016, "cutoff": 84, "lora": 344064}[family]
-        ):
+        if adaptation["trainable_parameters"] != counts[family]:
             raise ValueError("Unexpected trainable count")
-        if len(set(adaptation["module_paths"])) != 84:
+        if (
+            adaptation["module_paths"] != target_paths
+            if target_paths is not None
+            else len(set(adaptation["module_paths"])) != 84
+        ):
             raise ValueError("Incomplete all-MLP coverage")
         history = (
             checked(report["training_history"])
@@ -408,7 +504,7 @@ def collect(plan_path, baseline_index, *, repetitions=2000):
         measured = {}
         for stage in ("base", "initial", "selected"):
             ref = report[f"{stage}_assessment"][variant]
-            measured[stage] = assessment(ref, expected)
+            measured[stage] = assessment(ref, expected, model=plan.get("model"))
         paired = paired_groups(
             *(measured[stage][0]["rows"] for stage in ("base", "initial", "selected"))
         )
@@ -417,6 +513,8 @@ def collect(plan_path, baseline_index, *, repetitions=2000):
             "id": job["id"],
             "task": job["task"],
             "formulation": job["formulation"],
+            "execution_plan": reference(execution_path),
+            "execution_plan_identity_sha256": identity,
             "report": report_ref,
             "checkpoint_registry": reference(root / "registry.json"),
             **{stage: measured[stage][1] for stage in ("base", "initial", "selected")},
@@ -436,6 +534,9 @@ def collect(plan_path, baseline_index, *, repetitions=2000):
             "fitting_ce": {
                 stage: report[f"{stage}_fitting"] for stage in ("initial", "selected", "final")
             },
+            "fitting_ce_scope": job.get("fitting_CE_scope", "complete fitting role"),
+            "fitting_diagnostic_membership": report.get("fitting_diagnostic_membership"),
+            "portable_replay": report.get("portable_replay"),
             "driver_elapsed_seconds": report["elapsed_seconds"],
             "hardware": report["hardware"],
             "operational_transfer": execution,
@@ -451,7 +552,11 @@ def collect(plan_path, baseline_index, *, repetitions=2000):
             for name in ("truthfulqa_mc1", "truthfulqa_laser_pointwise"):
                 expected_secondary = baseline["tasks"][name]["assessment"]["identity"]
                 secondary[name] = {
-                    stage: assessment(report[f"{stage}_assessment"][name], expected_secondary)[1]
+                    stage: assessment(
+                        report[f"{stage}_assessment"][name],
+                        expected_secondary,
+                        model=plan.get("model"),
+                    )[1]
                     for stage in ("base", "initial", "selected")
                 }
             comparison["secondary"] = secondary
@@ -466,7 +571,12 @@ def collect(plan_path, baseline_index, *, repetitions=2000):
         comparisons.append(comparison)
         registry.append(entry)
     qualification = []
-    for path in sorted((Path(plan["artifact_root"]) / "smoke").glob("*/report.json")):
+    smoke_paths = {
+        path
+        for _, source_plan, _ in plans
+        for path in (Path(source_plan["artifact_root"]) / "smoke").glob("*/report.json")
+    }
+    for path in sorted(smoke_paths):
         raw = read(path)
         qualification.append(
             {
@@ -484,7 +594,11 @@ def collect(plan_path, baseline_index, *, repetitions=2000):
         else "incomplete",
         "families": families,
         "plan": reference(plan_path),
-        "plan_identity_sha256": identity,
+        "plan_identity_sha256": plan["identity_sha256"],
+        "execution_plans": [
+            {"plan": reference(path), "identity_sha256": source["identity_sha256"]}
+            for path, source, _ in plans
+        ],
         "source_head": plan["source_head"],
         "baseline_plan": baseline_ref,
         "completed": comparisons,
@@ -532,7 +646,11 @@ def publish(summary, output):
         "",
         "Complete."
         if summary["status"] == "complete"
-        else "**DO NOT MERGE — required verification failed. Remaining fits are unverified.**",
+        else (
+            "**DO NOT MERGE — required verification failed. Remaining fits are unverified.**"
+            if summary["failures"]
+            else "**Incomplete — remaining fits are unverified; equal-task macros remain unset.**"
+        ),
         "",
         "Scores are percentages; parentheses show selected-minus-base percentage points. Pending means no completed, verified result yet.",
         "",
@@ -615,7 +733,8 @@ def publish_wandb_summaries(summary):
         run_id = raw["tracking"]["id"]
         run = api.run(f"sunildkumar-nyu/qwen-spectral-gates/{run_id}")
         if (
-            run.config["plan"] != summary["plan_identity_sha256"]
+            run.config["plan"]
+            != item.get("execution_plan_identity_sha256", summary["plan_identity_sha256"])
             or run.config["job"]["id"] != item["id"]
         ):
             raise ValueError("W&B run/config does not match the verified local result")
@@ -647,6 +766,7 @@ def publish_wandb_summaries(summary):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--plan", type=Path, required=True)
+    parser.add_argument("--additional-plan", type=Path, action="append", default=[])
     parser.add_argument("--task-artifact-index", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--bootstrap-repetitions", type=int, default=2000)
@@ -658,7 +778,12 @@ def main():
     args = parser.parse_args()
     if args.output.exists():
         parser.error("Choose a new output directory to preserve prior evidence")
-    summary = collect(args.plan, args.task_artifact_index, repetitions=args.bootstrap_repetitions)
+    summary = collect(
+        args.plan,
+        args.task_artifact_index,
+        repetitions=args.bootstrap_repetitions,
+        additional_plans=args.additional_plan,
+    )
     if args.publish_wandb_summaries:
         summary["wandb_updates"] = publish_wandb_summaries(summary)
     publish(summary, args.output)

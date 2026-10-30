@@ -146,6 +146,17 @@ The same worker discovers the expected target coverage and reloads the
 model-specific checkpoint. Manifest-bound own-task baseline controls are measured
 fresh; historical 0.6B predictions are never reused for a different model.
 
+For split full-fit campaigns, run `summarize_supervised_campaign.py` with
+`--plan` and repeated `--additional-plan` arguments covering all eight tasks per
+declared method. Plans must share their model, factors, protocol, source and
+runtime. The CPU collector preserves each result's actual execution-plan identity,
+reads trainable counts from the signed model manifest, and checks the model
+identity of assessment measurements. It distinguishes explicit replay omissions
+from passing recovery checks and records sampled fitting-CE membership. Partial
+exports contain only completed, verified checkpoint entries; pending fits leave
+equal-task macros unset. They do not constitute an executable transfer plan,
+which still requires all 24 selected checkpoints.
+
 ## Regression and qualification evidence
 
 CPU tests cover multiple architectures, both gate families and PEFT, full

@@ -158,6 +158,124 @@ def test_collect_and_publish_eight_lora_fits(tmp_path):
     assert "| Dataset | Base model | LoRA |" in text and "Independent gates" not in text
 
 
+def split_fixture(plan_path):
+    """Rebind two execution plans and their actual reports to separate identities."""
+    original = report.read(plan_path)
+    original_queue = report.read(plan_path.parent / "queue.json")
+    paths = []
+    for number, jobs in enumerate((original["jobs"][:2], original["jobs"][2:])):
+        plan = copy.deepcopy(original)
+        root = plan_path.parent / f"split-{number}"
+        root.mkdir()
+        plan["artifact_root"] = str(root)
+        plan["jobs"] = jobs
+        plan.pop("identity_sha256")
+        plan["identity_sha256"] = report.digest(plan)
+        path = root / "plan.json"
+        path.write_text(json.dumps(plan))
+        queue = {"plan": plan["identity_sha256"], "jobs": {}}
+        for job in jobs:
+            queued = original_queue["jobs"][job["id"]]
+            queue["jobs"][job["id"]] = queued
+            output = report.Path(queued["output"])
+            raw = report.read(output / "report.json")
+            raw["plan"] = plan["identity_sha256"]
+            (output / "report.json").write_text(json.dumps(raw))
+            entry = report.read(output / "registry.json")
+            entry["plan"] = plan["identity_sha256"]
+            entry["report"] = report.reference(output / "report.json")
+            (output / "registry.json").write_text(json.dumps(entry))
+        (root / "queue.json").write_text(json.dumps(queue))
+        paths.append(path)
+    return paths
+
+
+def test_collect_split_plans_preserves_original_execution_identities(tmp_path):
+    plan, index = lora_campaign_fixture(tmp_path)
+    first, second = split_fixture(plan)
+    summary = report.collect(first, index, repetitions=10, additional_plans=[second])
+    assert summary["status"] == "complete"
+    assert len(summary["execution_plans"]) == 2
+    identities = [report.read(path)["identity_sha256"] for path in (first, second)]
+    assert [row["execution_plan_identity_sha256"] for row in summary["completed"]] == (
+        [identities[0]] * 2 + [identities[1]] * 6
+    )
+    assert [row["plan"] for row in summary["registry"]] == (
+        [identities[0]] * 2 + [identities[1]] * 6
+    )
+    with pytest.raises(ValueError, match="each primary task"):
+        report.collect(first, index, additional_plans=[second, first])
+    changed = report.read(second)
+    changed["model"] = {"name": "different-model"}
+    changed.pop("identity_sha256")
+    changed["identity_sha256"] = report.digest(changed)
+    second.write_text(json.dumps(changed))
+    with pytest.raises(ValueError, match="Split plans must share model"):
+        report.collect(first, index, additional_plans=[second])
+
+
+def test_explicit_replay_omission_requires_all_other_checks():
+    raw = {
+        "checks": {key: True for key in report.CHECKS - {"resume", "frozen_resume"}},
+        "portable_replay": {"performed": False, "optimizer_updates": 0},
+    }
+    job = {"verify_portable_replay": False}
+    assert report.required_checks(raw, job)
+    for defect in ("resume", "selected_reload", "performed", "updates", "recovery"):
+        invalid = copy.deepcopy(raw)
+        if defect == "resume":
+            invalid["checks"]["resume"] = True
+        elif defect == "selected_reload":
+            invalid["checks"].pop("selected_reload")
+        elif defect == "performed":
+            invalid["portable_replay"]["performed"] = True
+        elif defect == "updates":
+            invalid["portable_replay"]["optimizer_updates"] = 1
+        else:
+            invalid["recovery"] = {}
+        assert not report.required_checks(invalid, job)
+    assert not report.required_checks(raw, {})
+
+
+def test_geometry_uses_signed_model_manifest_without_tensor_reads(tmp_path):
+    targets = [
+        {"module_path": f"model.layers.0.mlp.{name}", "shape": shape, "rank": 2}
+        for name, shape in (("gate_proj", [3, 2]), ("up_proj", [3, 2]), ("down_proj", [2, 3]))
+    ]
+    model = {"name": "fixture-model", "revision": "fixture"}
+    spec = {
+        "model": model,
+        "config": {"num_hidden_layers": 1, "hidden_size": 2, "intermediate_size": 3},
+        "targets": targets,
+    }
+    spec["identity_sha256"] = report.digest(spec)
+    path = tmp_path / "spec.json"
+    path.write_text(json.dumps(spec))
+    counts, paths = report.expected_geometry({"model": model, "model_spec": report.reference(path)})
+    assert counts == {"independent": 6, "cutoff": 3, "lora": 15}
+    assert paths == [target["module_path"] for target in targets]
+
+
+def test_assessment_requires_measured_model_identity(tmp_path):
+    path = tmp_path / "assessment.json"
+    identity = {
+        "role": "assessment",
+        "common_transfer_assessment": False,
+        "evaluation_ids_sha256": report.digest([r["example_id"] for r in rows()]),
+    }
+    model = {"name": "current-model", "revision": "pinned"}
+    value = {
+        "identity": identity,
+        "rows": rows(),
+        "metrics": report.metrics(rows()),
+        "measurement_configuration": {"model": model},
+    }
+    path.write_text(json.dumps(value))
+    report.assessment(report.reference(path), identity, model=model)
+    with pytest.raises(ValueError, match="different model"):
+        report.assessment(report.reference(path), identity, model={"name": "old-model"})
+
+
 def test_lora_campaign_requires_all_declared_tasks_to_finish(tmp_path):
     plan, index = lora_campaign_fixture(tmp_path)
     path = tmp_path / "queue.json"
@@ -168,6 +286,10 @@ def test_lora_campaign_requires_all_declared_tasks_to_finish(tmp_path):
     assert summary["status"] == "incomplete" and len(summary["pending"]) == 1
     assert summary["macro"]["lora"]["status"] == "incomplete"
     assert summary["macro"]["lora"]["score"] is None
+    output = tmp_path / "partial"
+    report.publish(copy.deepcopy(summary), output)
+    text = (output / "README.md").read_text()
+    assert "Incomplete" in text and "required verification failed" not in text
     value = json.loads(plan.read_text())
     value["jobs"].pop()
     value.pop("identity_sha256")
