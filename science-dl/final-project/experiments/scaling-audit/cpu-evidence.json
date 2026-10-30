@@ -1,0 +1,26 @@
+{
+  "source_head": "305b2318f8255cb8fa0126e8771cf1e151cf4029",
+  "python": "3.13.1",
+  "packages": {
+    "torch": "2.14.1+cu126",
+    "transformers": "5.20.2",
+    "peft": "0.21.0",
+    "accelerate": "1.11.0",
+    "pytest": "9.1.1"
+  },
+  "cuda_visible_devices": "",
+  "environment": "/tmp/ticket024-peft-test",
+  "baseline": {
+    "passed": 87,
+    "seconds": 156.23
+  },
+  "profile": {
+    "passed": 5,
+    "seconds": 5.09
+  },
+  "logs": {
+    "baseline-tests.log": "b8d7ccac7cddd2ee0d027184cda5aa5747bb248764784ccb9bfd5087d9afc867",
+    "profile-tests-initial.log": "d51f6931f3fc320eb88979d2c7a669c9a6e12c601dcc957e8be9f77b961e1862",
+    "profile-tests.log": "456bdc3838cd2d845219ae73ce518120998d7606daee7e130a968fb7e1b9fd0f"
+  }
+}
