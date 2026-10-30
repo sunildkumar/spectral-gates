@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "CPU preparation and actual model/factor identity checks passed; GPU qualification unverified",
+  "status": "CPU preparations passed; actual 1.7B dense-control per-row CE criterion failed; recovery review pending",
   "models": [
     {
       "model": {
@@ -159,8 +159,8 @@
     "forms": 7,
     "tasks": 8,
     "optimizer_steps": 0,
-    "cpu_tests": "28 passed including preparation tests; two synthetic architectures, one actual tiny Qwen3 attention model",
-    "actual_larger_model_execution": "not run; reviewed combined source/root allocation required",
+    "cpu_tests": "31 focused checks passed; 3 new recovery cases passed on final sealed composition",
+    "actual_larger_model_execution": "r1 completed source/source-repeat/dense; dense all_task_CE_floor failed at 0.00010728836059570312 versus 1e-4 bound. Remaining forms unverified.",
     "accepted_roundoff": false,
     "sealed_input_registry": "control-inputs-r2.json",
     "source_manifest": {
@@ -170,7 +170,8 @@
     "review_plan": {
       "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/control-review-r2/plan.json",
       "sha256": "404750937b10c9802e596731fc686d52558483c8d5a2332a12a87fc231828661"
-    }
+    },
+    "diagnostic_recovery_registry": "diagnostic-recovery-r3.json"
   },
   "initial_numerical_floor_source_manifest": {
     "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/sources/qualification-source-v1/source-manifest.json",
