@@ -1,0 +1,167 @@
+{
+  "scope": "Completed FEVER independent micro2 pair only",
+  "records": [
+    {
+      "verdict": "PASS this completed fever-independent micro2 case and scoped comparison; no global microbatch choice",
+      "hardware": "rtx3090-micro2",
+      "formulation": "independent",
+      "report": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/1.7B-bounded325-stress512-r1/rtx3090-micro2/qualify/fever-independent-qualify-lr0.3/report.json",
+        "sha256": "88c9beedef552b29fd819c2b3f761e4ef1df0db24b7bb161da20490feae6dbbb"
+      },
+      "plan_identity_sha256": "783097d866424723737943fed9864a0add93f4e869bdf0630df6a850f4da3512",
+      "all21_checks": {
+        "initial_device_coherence": true,
+        "actual_adapter_update": true,
+        "three_declared_updates": true,
+        "target_coverage": true,
+        "input_coverage": true,
+        "data_order": true,
+        "committed_exposure": true,
+        "optimizer_only_gates": true,
+        "frozen_training": true,
+        "finite_gates": true,
+        "restored_originals_on_cpu": true,
+        "selected_reload_device_coherence": true,
+        "selected_reload": true,
+        "finite_learning": true,
+        "finite_training_losses": true,
+        "frozen_selected": true,
+        "resume": true,
+        "resume_extended_state": true,
+        "frozen_resume": true,
+        "resumed_device_coherence": true,
+        "source_restored": true
+      },
+      "raw_extended_replay_every_field_exact": true,
+      "reference_sha256": "7a09c62f8f9d25a9f8943438e7a9ac29fff618acfe46bd8b7beaa41f3835b304",
+      "replay_sha256": "d4af4a5b8884df46d37a5aa76fc62c9901744c1b5dc39af9ccd994b6f42331fd",
+      "raw_gate_components_changed_finitely": 172032,
+      "raw84_optimizer_states_finite_and_exact": true,
+      "raw297_512_prefix_mask_target_invariance_verified": true,
+      "same_source_basis_fitting_order_exposure_selection_protocol_and_initial_state_as_micro1": true,
+      "effective_batch": 128,
+      "micro2_accumulation": 64,
+      "training_examples": 384,
+      "input_tokens": 10622,
+      "answer_tokens": 384,
+      "fresh_updates": 3,
+      "replay_updates": 1,
+      "comparison": {
+        "micro1_report": {
+          "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/1.7B-bounded325-stress512-r1/rtx3090-micro1/qualify/fever-independent-qualify-lr0.3/report.json",
+          "sha256": "311a22a761cce5e56f082bdae91f76236073d9a236cc7030c1644928fd8c3219"
+        },
+        "micro1_update_only_examples_per_second": 8.529333467765536,
+        "micro2_update_only_examples_per_second": 16.389410075231066,
+        "observed_update_throughput_ratio": 1.921534682302047,
+        "micro1_max_phase_allocated_bytes": 11703006720,
+        "micro2_max_phase_allocated_bytes": 15683921920,
+        "micro1_wall_seconds": 950.2792424010113,
+        "micro2_wall_seconds": 947.7290117391385,
+        "micro1_selection": {
+          "step": 3,
+          "primary_score": 1.0,
+          "selection_ce": 0.42848121374845505
+        },
+        "micro2_selection": {
+          "step": 3,
+          "primary_score": 1.0,
+          "selection_ce": 0.4284793809056282
+        },
+        "selection_CE_abs_difference": 1.8328428268432617e-06,
+        "max_final_gate_logit_abs_difference": 0.007172107696533203,
+        "limits": "Three fresh updates; differing execution times/possible host and GPU contention are not controlled repetitions. Microbatch arithmetic is not required exact across plans; within-plan replay is exact. No general hardware benchmark or all-method microbatch recommendation."
+      },
+      "pending": "Other micro2 cases and final all24 checks/resource recommendation. No pilot/fullfit release.",
+      "GPU_launched_by_auditor": false
+    },
+    {
+      "verdict": "PASS this completed fever-independent micro2 case and scoped comparison; no global microbatch choice",
+      "hardware": "rtx4090-micro2",
+      "formulation": "independent",
+      "report": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/1.7B-bounded325-stress512-r1/rtx4090-micro2/qualify/fever-independent-qualify-lr0.3/report.json",
+        "sha256": "19d36964ba5dac25a64f092c0e0f4ebe662f1fe5f404c3afb36fb436101d4beb"
+      },
+      "plan_identity_sha256": "2fbd2c8b782c11b5c827d314e29671ecb11ab105a885205e492848984f705c6e",
+      "all21_checks": {
+        "initial_device_coherence": true,
+        "actual_adapter_update": true,
+        "three_declared_updates": true,
+        "target_coverage": true,
+        "input_coverage": true,
+        "data_order": true,
+        "committed_exposure": true,
+        "optimizer_only_gates": true,
+        "frozen_training": true,
+        "finite_gates": true,
+        "restored_originals_on_cpu": true,
+        "selected_reload_device_coherence": true,
+        "selected_reload": true,
+        "finite_learning": true,
+        "finite_training_losses": true,
+        "frozen_selected": true,
+        "resume": true,
+        "resume_extended_state": true,
+        "frozen_resume": true,
+        "resumed_device_coherence": true,
+        "source_restored": true
+      },
+      "raw_extended_replay_every_field_exact": true,
+      "reference_sha256": "48b44bdfad7223abae8384286c1c7c3de7f46ce65e2d673fe4e7d3765b54a58e",
+      "replay_sha256": "54c16f010fdabccdb7b1df7caa98794ab7602863b4c1389173650dea66b0978d",
+      "raw_gate_components_changed_finitely": 172032,
+      "raw84_optimizer_states_finite_and_exact": true,
+      "raw297_512_prefix_mask_target_invariance_verified": true,
+      "same_source_basis_fitting_order_exposure_selection_protocol_and_initial_state_as_micro1": true,
+      "effective_batch": 128,
+      "micro2_accumulation": 64,
+      "training_examples": 384,
+      "input_tokens": 10622,
+      "answer_tokens": 384,
+      "fresh_updates": 3,
+      "replay_updates": 1,
+      "comparison": {
+        "micro1_report": {
+          "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/1.7B-bounded325-stress512-r1/rtx4090-micro1/qualify/fever-independent-qualify-lr0.3/report.json",
+          "sha256": "7984a543275558b9386d6c88671fb701f6d9326169f7c9830eeb0c8bb16b445a"
+        },
+        "micro1_update_only_examples_per_second": 8.746163241383682,
+        "micro2_update_only_examples_per_second": 15.636175574397395,
+        "observed_update_throughput_ratio": 1.7877754099549235,
+        "micro1_max_phase_allocated_bytes": 11703006720,
+        "micro2_max_phase_allocated_bytes": 15683921920,
+        "micro1_wall_seconds": 942.8412189902738,
+        "micro2_wall_seconds": 900.9570151688531,
+        "micro1_selection": {
+          "step": 3,
+          "primary_score": 1.0,
+          "selection_ce": 0.428487665951252
+        },
+        "micro2_selection": {
+          "step": 3,
+          "primary_score": 1.0,
+          "selection_ce": 0.42848649621009827
+        },
+        "selection_CE_abs_difference": 1.169741153717041e-06,
+        "max_final_gate_logit_abs_difference": 0.008986949920654297,
+        "limits": "Three fresh updates; differing execution times/possible host and GPU contention are not controlled repetitions. Microbatch arithmetic is not required exact across plans; within-plan replay is exact. No general hardware benchmark or all-method microbatch recommendation."
+      },
+      "pending": "Other micro2 cases and final all24 checks/resource recommendation. No pilot/fullfit release.",
+      "GPU_launched_by_auditor": false
+    }
+  ],
+  "total_cases_reviewed": 20,
+  "total_fresh_updates": 60,
+  "total_replay_updates": 20,
+  "remaining_cases": [
+    "rtx3090 FEVER cutoff micro2",
+    "rtx4090 FEVER cutoff micro2",
+    "rtx3090 FEVER LoRA micro2",
+    "rtx4090 FEVER LoRA micro2"
+  ],
+  "final_microbatch_recommendation": null,
+  "pilot_execution_released": false,
+  "root_four_B_acceptance_review": "Root reported verification and acceptance of artifact8da508 within short zero-update basis-only scope; no4B fitting or campaign approved."
+}
