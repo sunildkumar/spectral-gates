@@ -109,7 +109,7 @@
     "pytest": "11 passed",
     "ruff": "passed"
   },
-  "qualification_status": "All seven 1.7B zero-update forms collected; source-repeat/LoRA exact and state checks pass, but original task CE bound fails for dense and factorized; no scientific acceptance",
+  "qualification_status": "Fresh1.7B and4B bases have independent bounded zero-update numerical acceptance. GPU fit/training/recovery/shape and campaign readiness are separate gates; original-basis failures remain historical evidence.",
   "source_snapshot": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/sources/cpu-preparation-v3/SHA256SUMS",
   "historical_failures": [
     {
@@ -174,7 +174,8 @@
     "diagnostic_recovery_registry": "diagnostic-recovery-r3.json",
     "diagnostic_results_registry": "diagnostic-results-r3.json",
     "roundoff_candidate_checks_passed": false,
-    "recovery_cpu_probe": "Single-matrix FP64 SVD then FP32 cast improves weight reconstruction residual 7.527x; higher-accuracy full preparation proposal pending review, not launched."
+    "recovery_cpu_probe": "Single-matrix FP64 SVD then FP32 cast improves weight reconstruction residual 7.527x; higher-accuracy full preparation proposal pending review, not launched.",
+    "basis_scope": "Historical original1.7B FP32-SVD basis0ce20df; fresh accepted6ef72ee basis is indexed separately underhigher_accuracy_basis_recovery."
   },
   "initial_numerical_floor_source_manifest": {
     "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/sources/qualification-source-v1/source-manifest.json",
@@ -279,5 +280,6 @@
       "status": "Exact4Btokenizer/codeequivalence verified; completeexistingrolelengths/fixtures/exposurereused explicitly. No rescan/model/scoring/plan/GPUwork.",
       "campaign_permission": false
     }
-  }
+  },
+  "original_basis_qualification_status": "All seven 1.7B zero-update forms collected; source-repeat/LoRA exact and state checks pass, but original task CE bound fails for dense and factorized; no scientific acceptance"
 }
