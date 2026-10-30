@@ -153,7 +153,10 @@ def test_freeze_rejects_unaccepted_or_missing_numerical_artifacts(tmp_path):
         freeze(path, tmp_path / "missing-acceptance")
 
 
-def test_freeze_seals_four_existing_worker_plans_and_blocks_false_acceptance(tmp_path, monkeypatch):
+@pytest.mark.parametrize("supported_length", [2048, 297])
+def test_freeze_seals_four_existing_worker_plans_and_blocks_false_acceptance(
+    tmp_path, monkeypatch, supported_length
+):
     from test_model_spec import model, spec_file
 
     import lora_campaign
@@ -181,6 +184,7 @@ def test_freeze_seals_four_existing_worker_plans_and_blocks_false_acceptance(tmp
     monkeypatch.setattr(lora_campaign, "runtime_manifest", runtime_manifest)
     root = tmp_path / "qualification"
     settings = {
+        "max_supported_length": supported_length,
         "model_spec": preparation.reference(model_path),
         "fixture_declaration": preparation.reference(fixtures),
         "source_snapshot": preparation.reference(source),
@@ -198,16 +202,37 @@ def test_freeze_seals_four_existing_worker_plans_and_blocks_false_acceptance(tmp
         "microbatches": [1, 2],
         "update_tasks": ["counterfact", "fever"],
         "fixtures": {
+            "tokenization": {"max_length": 2048},
             "representative_shapes": {
                 t: {"task": t, "example_id": "fixed", "row_sha256": "fixed"} for t in TASKS
             },
-            "longest_shape": {"task": "fever", "example_id": "long", "row_sha256": "long"},
+            "longest_shape": {
+                "task": "fever",
+                "example_id": "long",
+                "row_sha256": "long",
+                "tokens": 297,
+            },
             "training_exposure": {
                 t: {"ids": ["fixed"], "answer_tokens": 1, "input_tokens": 2}
                 for t in ("counterfact", "fever")
             },
         },
     }
+    if supported_length < 2048:
+        audit = tmp_path / "length-audit.json"
+        audit.write_text(
+            json.dumps(
+                {
+                    "model_identity_sha256": spec["identity_sha256"],
+                    "contract": settings["contract"],
+                    "maximum": {"tokens": 297},
+                    "supervised_maximum": 297,
+                }
+            )
+        )
+        settings.update(
+            sequence_length_audit=preparation.reference(audit), padding_stress_length=512
+        )
     settings["identity_sha256"] = content_digest(settings)
     settings_path = tmp_path / "settings.json"
     settings_path.write_text(json.dumps(settings))
@@ -243,8 +268,101 @@ def test_freeze_seals_four_existing_worker_plans_and_blocks_false_acceptance(tmp
             j["run_config"]["microbatch_size"] * j["run_config"]["accumulation_steps"] == 128
             for j in plan["jobs"]
         )
+        stress = 2048 if supported_length == 2048 else 512
+        assert all(j["campaign_supported_length"] == supported_length for j in plan["jobs"])
+        assert all(
+            j["qualification_shapes"][f"supported_{stress}"]["padded_length"] == stress
+            for j in plan["jobs"]
+        )
         assert plan["factor_configuration"][
             "scientific-numerical-acceptance-v2.json"
         ] == preparation.reference(acceptance_path)
         outputs.extend(j["output"] for j in plan["jobs"])
     assert len(set(outputs)) == 24
+
+
+def test_bounded_support_requires_matching_audit_and_covers_every_role(tmp_path):
+    from test_model_spec import model, spec_file
+
+    from prepare_scaling_qualification import qualification_shape_inputs, reference
+
+    path, spec = spec_file(tmp_path, model())
+    settings = {
+        "model_spec": reference(path),
+        "contract": {"path": "frozen-contract", "sha256": "frozen"},
+        "max_supported_length": 297,
+        "padding_stress_length": 512,
+        "fixtures": {
+            "tokenization": {"max_length": 2048},
+            "longest_shape": {"tokens": 297},
+            "representative_shapes": {},
+        },
+    }
+    with pytest.raises(ValueError, match="bound sequence-length audit"):
+        qualification_shape_inputs(settings)
+    audit = {
+        "model_identity_sha256": spec["identity_sha256"],
+        "contract": settings["contract"],
+        "maximum": {"tokens": 297},
+        "supervised_maximum": 297,
+    }
+    audit_path = tmp_path / "length-audit.json"
+
+    def bind_audit():
+        audit_path.write_text(json.dumps(audit))
+        settings["sequence_length_audit"] = reference(audit_path)
+
+    bind_audit()
+    assert qualification_shape_inputs(settings)["padded"]["padded_length"] == 512
+    audit["maximum"]["tokens"] = 298  # E.g. a longer assessment candidate.
+    bind_audit()
+    with pytest.raises(ValueError, match="exceeds support"):
+        qualification_shape_inputs(settings)
+    audit["maximum"]["tokens"] = 297
+    audit["model_identity_sha256"] = "different-basis"
+    bind_audit()
+    with pytest.raises(ValueError, match="different inputs"):
+        qualification_shape_inputs(settings)
+    settings["padding_stress_length"] = 296
+    with pytest.raises(ValueError, match="cover actual rows"):
+        qualification_shape_inputs(settings)
+
+
+@pytest.mark.parametrize("length", [512, 2048])
+@pytest.mark.parametrize("corrupt", [None, "answer_ce", "actual_input_tokens", "target_tokens"])
+def test_every_padded_shape_checks_valid_tokens_and_ce(tmp_path, monkeypatch, length, corrupt):
+    import supervised_campaign as campaign
+    from gate_evaluation import content_digest
+
+    pools, historical = fixture_pools()
+    manifest = make_contract(pools, {}, historical, 22)
+    row = task_data(manifest, pools, "fever", "fitting").supervised[0]
+    reference = {
+        "task": "fever",
+        "example_id": row["example_id"],
+        "row_sha256": content_digest(row),
+    }
+
+    def probe(*args, padded_length, **kwargs):
+        result = {"answer_ce": 1.0, "actual_input_tokens": 20, "target_tokens": 1}
+        if padded_length is not None and corrupt is not None:
+            result[corrupt] += 0.01 if corrupt == "answer_ce" else 1
+        return result
+
+    monkeypatch.setattr(campaign, "shape_probe", probe)
+    job = {
+        "run_config": {"microbatch_size": 1},
+        "qualification_shapes": {
+            "longest_observed": reference,
+            f"supported_{length}": reference | {"padded_length": length},
+        },
+    }
+    if corrupt is None:
+        assert f"supported_{length}" in campaign.qualification_shapes(
+            None, None, CharacterTokenizer(), manifest, pools, job, output=tmp_path
+        )
+    else:
+        with pytest.raises(RuntimeError, match="Right-padding"):
+            campaign.qualification_shapes(
+                None, None, CharacterTokenizer(), manifest, pools, job, output=tmp_path
+            )

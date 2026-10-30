@@ -92,6 +92,20 @@ epoch; each candidate starts fresh. `fit` requires one selected LR and hashed
 four-epoch/quarter-epoch validation/half-epoch grace/three-interval patience policy.
 No assessment is read during qualification or pilots.
 
+The CPU qualification helper defaults to a 2048-token shape probe.
+An explicitly reviewed narrower campaign declaration uses `--supported-length`
+and a hashed `--sequence-length-audit`, with optional `--padding-stress-length`
+for a larger masked probe. The audit must bind the same model and task contract
+and cover all actual supervised roles, scoring candidates and generation
+allowances, including evaluation variants. Length-only assessment inspection is
+separate from scoring or checkpoint selection. The support bound must cover the
+audit and the stress length must cover the bound. These options never change
+tokenizer limits, valid tokens, truncation policy or training settings.
+Every padded probe checks valid/target counts and answer CE against the actual
+longest fitting row. A failed 2048 probe remains an unsupported result even if a
+separately reviewed narrower plan later passes; use fresh settings, source
+snapshots, outputs and exact launch approval.
+
 The campaign lead must release only the first fit per method for independent
 review before expanding that method's queue. Exact-plan approval is required by
 the existing worker and dispatcher; these configuration builders do not replace

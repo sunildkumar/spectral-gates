@@ -31,6 +31,37 @@ from supervised_tasks import TASKS, checked, load_contract, task_data
 METHODS = ("independent", "cutoff", "lora")
 
 
+def qualification_shape_inputs(settings):
+    """Separate audited campaign coverage from the padded memory probe."""
+    fixtures = settings["fixtures"]
+    limit = fixtures["tokenization"]["max_length"]
+    supported = settings["max_supported_length"]
+    padded = settings.get("padding_stress_length", supported)
+    if (
+        type(supported) is not int
+        or type(padded) is not int
+        or not fixtures["longest_shape"]["tokens"] <= supported <= padded <= limit
+    ):
+        raise ValueError("Shape lengths must cover actual rows within the tokenizer limit")
+    audit_ref = settings.get("sequence_length_audit")
+    if supported < limit and audit_ref is None:
+        raise ValueError("Reduced campaign support requires a bound sequence-length audit")
+    if audit_ref is not None:
+        audit = json.loads(checked(audit_ref).read_text())
+        spec = load_spec(checked(settings["model_spec"]))
+        if (
+            audit["model_identity_sha256"] != spec["identity_sha256"]
+            or audit["contract"] != settings["contract"]
+            or max(audit["maximum"]["tokens"], audit["supervised_maximum"]) > supported
+        ):
+            raise ValueError("Sequence-length audit exceeds support or binds different inputs")
+    return {
+        "representative": fixtures["representative_shapes"],
+        "longest_observed": fixtures["longest_shape"],
+        "padded": fixtures["longest_shape"] | {"padded_length": padded},
+    }
+
+
 def reference(path):
     return {"path": str(Path(path).resolve()), "sha256": file_digest(path)}
 
@@ -136,13 +167,18 @@ def prepare(args):
         "qualification_jobs": 24,
         "fitting_optimizer_steps": 72,
         "recovery_optimizer_steps": 24,
-        "max_supported_length": 2048,
+        "max_supported_length": args.supported_length,
         "originals_on_cpu": True,
         "required_numerical_acceptance": str(
             args.model_spec.parent.resolve() / "scientific-numerical-acceptance-v2.json"
         ),
         "fixtures": fixtures,
     }
+    if args.padding_stress_length is not None:
+        settings["padding_stress_length"] = args.padding_stress_length
+    if args.sequence_length_audit is not None:
+        settings["sequence_length_audit"] = reference(args.sequence_length_audit)
+    qualification_shape_inputs(settings)
     if len(settings["devices"]) != 2 or {d["model"] for d in settings["devices"]} != {
         "RTX 3090",
         "RTX 4090",
@@ -167,6 +203,7 @@ def freeze(settings_path, acceptance_path):
     acceptance = json.loads(Path(acceptance_path).read_text())
     if not acceptance["accepted_roundoff"] or acceptance["factor_sources"] != spec["factors"]:
         raise ValueError("Required original-factor scientific acceptance remains unresolved")
+    shapes = qualification_shape_inputs(settings)
     from lora_campaign import runtime_manifest
 
     manifest, _ = load_contract(checked(settings["contract"]))
@@ -218,15 +255,15 @@ def freeze(settings_path, acceptance_path):
             plan.pop("identity_sha256")
             plan["jobs"] = [j for j in plan["jobs"] if j["task"] in settings["update_tasks"]]
             for job in plan["jobs"]:
-                shapes = settings["fixtures"]
                 job.update(
                     fitting_diagnostic_limit=32,
-                    qualification_training=shapes["training_exposure"][job["task"]],
+                    qualification_training=settings["fixtures"]["training_exposure"][job["task"]],
                     qualification_shapes={
-                        "representative": shapes["representative_shapes"][job["task"]],
-                        "longest_observed": shapes["longest_shape"],
-                        "supported_2048": shapes["longest_shape"] | {"padded_length": 2048},
+                        "representative": shapes["representative"][job["task"]],
+                        "longest_observed": shapes["longest_observed"],
+                        f"supported_{shapes['padded']['padded_length']}": shapes["padded"],
                     },
+                    campaign_supported_length=settings["max_supported_length"],
                 )
             runtime_path = root / "runtime.json"
             write_json(runtime_path, runtime)
@@ -263,6 +300,9 @@ def main():
     prep = commands.add_parser("prepare")
     for name in ("model-spec", "fixtures", "devices", "runtime", "lease-root", "output"):
         prep.add_argument("--" + name, type=Path, required=True)
+    prep.add_argument("--supported-length", type=int, default=2048)
+    prep.add_argument("--padding-stress-length", type=int)
+    prep.add_argument("--sequence-length-audit", type=Path)
     final = commands.add_parser("freeze")
     final.add_argument("--settings", type=Path, required=True)
     final.add_argument("--acceptance", type=Path, required=True)

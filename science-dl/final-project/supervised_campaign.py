@@ -853,8 +853,10 @@ def qualification_shapes(model, handle, tokenizer, manifest, pools, job, *, outp
             raise
         if output is not None:
             write_json(Path(output) / "shape-results.json", report)
-    if "supported_2048" in report and "longest_observed" in report:
-        original, padded = report["longest_observed"], report["supported_2048"]
+    for name, reference in job["qualification_shapes"].items():
+        if "padded_length" not in reference:
+            continue
+        original, padded = report["longest_observed"], report[name]
         if (
             original["target_tokens"] != padded["target_tokens"]
             or original["actual_input_tokens"] != padded["actual_input_tokens"]
