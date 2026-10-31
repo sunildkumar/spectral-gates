@@ -13,7 +13,7 @@
 \newcommand{\running}{\textit{Running}}
 \newcommand{\retrying}{\textit{Retrying}}
 \begin{document}
-{\large\bfseries Spectral gates and LoRA: scaling progress}\hfill 31 October 2026, 09:24 AM EDT
+{\large\bfseries Spectral gates and LoRA: scaling progress}\hfill 31 October 2026, 10:00 AM EDT
 
 \vspace{3pt}
 {\small Selected-checkpoint assessment scores (\%; higher is better). Parameter counts refer to the learned intervention; the backbone is frozen.}
@@ -58,7 +58,7 @@ TruthfulQA MC2  & 47.64 & 47.42\textsuperscript{*} & 47.70\textsuperscript{*} & 
 \end{tabularx}
 
 \vspace{10pt}
-\textbf{Qwen3-4B}\hfill\textit{9/24 full fits accepted}
+\textbf{Qwen3-4B}\hfill\textit{10/24 full fits accepted}
 \vspace{3pt}
 \begin{tabularx}{\linewidth}{@{}lCCCC@{}}
 \toprule
@@ -66,8 +66,8 @@ Task & \method{Base}{0} & \method{Independent gates}{276,480} & \method{Cutoff g
 \midrule
 CounterFact     & 28.58 & 63.47 & \running & \running \\
 FEVER           & 75.71 & 84.62\textsuperscript{2} & 79.12\textsuperscript{2} & 86.05\textsuperscript{2} \\
-Bios Gender     & 99.41 & 99.76 & \running & \pending \\
-Bios Profession & --- & \running & \running & \pending \\
+Bios Gender     & 99.41 & 99.76 & \running & \running \\
+Bios Profession & 79.53 & 92.71 & \running & \pending \\
 HotpotQA        & 21.82 & 24.59 & \running & \pending \\
 WikidataQA      & --- & \running & \pending & \pending \\
 Epistemic       & 59.00 & 100.00 & 68.33 & \pending \\
@@ -102,3 +102,5 @@ TruthfulQA MC2  & 52.03 & 56.70 & \pending & \pending \\
 % 1.7B/4B parameter counts: sum original target ranks / target count /
 % sum(target input + output dimensions) for rank-one LoRA, respectively.
 \end{document}
+
+% 4B BiosProfession independent: report6b94d9c5; root/029actualverdict663b4b7cccd6cf29d08f89271e9aed3145b40776bd6d3ed1badf0fb7366b2a1c;243updates/selected162;2658/2867selected,2280/2867ownbase;all15checksTRUE;exact-state-validationreuse verified;portable replay omitted/notPASS.
