@@ -33,6 +33,7 @@ def fitted(tmp_path, request):
     handle.model.config.max_position_embeddings = 2048
     digest = campaign.frozen_digest
     if getattr(request, "param", "independent") == "lora":
+        pytest.importorskip("peft", reason="Runs in the PEFT-enabled CI phase")
         handle = install_lora(handle.restore(), require_pinned_shapes=False)
         codec = LoRACheckpoints(require_pinned_shapes=False)
         digest = backbone_digest
@@ -297,6 +298,7 @@ def test_step_zero_assessments_reuse_same_codec_state_and_match_full_scores(tmp_
 
 
 def test_zero_lora_graph_is_not_a_dense_baseline_identity(tmp_path):
+    pytest.importorskip("peft", reason="Runs in the PEFT-enabled CI phase")
     handle = make_handle()
     model = handle.restore()
     lora = install_lora(model, require_pinned_shapes=False)
