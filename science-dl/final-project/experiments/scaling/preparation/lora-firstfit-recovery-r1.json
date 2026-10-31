@@ -1,5 +1,5 @@
 {
-  "status": "CPU preparation complete; no GPU launch; root029 review required for proof and separate actual-proof-gated finalization",
+  "status": "Actual own-LoRA proof FAILED gates and optimizer historical comparisons; finalizer unbound; no retry or remaining-seven release",
   "proof": {
     "status": "Own LoRA bounded proof CODE/CPU READY; root+029 exact review required; not launched",
     "original_plan": {
@@ -178,5 +178,21 @@
     "proof_updates_by028": 0,
     "finalizer": "Remains unbound until own actual proof PASS; no watcher",
     "LoRA_remaining7": "CLOSED"
+  },
+  "preparation_status_before_execution": "CPU preparation complete; no GPU launch; root029 review required for proof and separate actual-proof-gated finalization",
+  "actual_failed_proof": {
+    "comparison": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-LoRA-controlled-proof-r1/actual-comparison/comparison.json",
+      "sha256": "b2933a88bbaa0bfc8896ff7474b6bbe59c7d7d777706f0b19dd6d82f8e396d26"
+    },
+    "CPU_evidence": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-LoRA-proof-failure-CPU-r1/CPU-evidence-and-fix-proposal.json",
+      "sha256": "13d10d5bfd96291ebe09982f453eafd4718792abbcff483fd415ae724220a027"
+    },
+    "causal_fix_established": false,
+    "new_execution_authorized": false,
+    "finalizer_bound": false,
+    "controlled_updates_consumed": 2,
+    "controlled_new_examples_consumed": 256
   }
 }
