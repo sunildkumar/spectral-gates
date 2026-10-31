@@ -489,6 +489,7 @@ def evaluate_task(model, tokenizer, data, *, batch_size=1):
         supervised_nll, supervised_tokens = math.fsum(sums), sum(counts)
     return {
         "identity": data.identity,
+        "tokenization": AnswerOnlyCollator(tokenizer).tokenization_metadata(),
         "rows": rows,
         "metrics": {
             "primary_metric": data.protocol["primary_metric"],
