@@ -1,0 +1,42 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.7in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs,tabularx}
+\pagestyle{empty}
+\emergencystretch=2em
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\begin{document}
+{\large\bfseries Scaling spectral gates: progress note}\\
+{\small 31 October 2026, 12:22 AM EDT (America/New\_York). Provisional, single-seed results.}
+
+\textbf{Question and method.}
+We compare independent spectral gates, a learned spectral cutoff, and rank-1 LoRA while freezing the Qwen3 backbone. The campaign spans eight tasks at 0.6B, 1.7B and 4B. Each size has 24 task-specific full fits (eight tasks times three methods); the two new sizes also have 192 selected-checkpoint transfer cells each. Extra GPUs parallelize this fixed scope.
+
+\textbf{Progress.}
+The historical 0.6B campaign is complete (24/24). The 1.7B campaign has 23/24 verified full fits; only WikidataQA LoRA remains in final evaluation. The first 4B fit is independently accepted (1/24), and independent-gate fits on Bios Profession, Epistemic and HotpotQA have been admitted. Overall, 48/72 full fits are complete or scientifically accepted.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Model & Independent gates & Cutoff gates & Rank-1 LoRA\\
+\midrule
+0.6B & 86,016 & 84 & 344,064\\
+1.7B & 172,032 & 84 & 688,128\\
+4B & 276,480 & 108 & 1,327,104\\
+\bottomrule
+\end{tabular}\\[4pt]
+{\footnotesize Trainable intervention parameters; backbone parameters remain frozen.}
+\end{center}
+
+\textbf{Observed assessment results.}
+At 1.7B, Bios Profession accuracy is 79.98\% for the base, 92.43\% for independent gates, 85.35\% for cutoff gates and 92.57\% for LoRA. WikidataQA cutoff reaches 64.29\% versus 53.74\% base; its independent-gate result is 85.26\%. These are completed full-fit assessment scores, not LR-pilot scores.
+
+For the first 4B FEVER fit, independent gates reach 84.62\% versus 75.71\% dense base (+8.91 percentage points). Its original run failed a Python-RNG replay check. Acceptance links the unchanged selected checkpoint to an exact controlled replay and a zero-update finalization of the missing dense-base control and restoration checks. The original failed report and flag remain preserved; the model was not retrained.
+
+\textbf{What is running next.}
+All eight authorized GPUs have campaign assignments: five RTX 3090s, two RTX 4090s and floodcity physical GPU0 (A100). Floodcity GPUs1--3 remain excluded. The cutoff method's three 4B CounterFact LR pilots have completed; validation selected a shared LR of 1.0, and its first full fit is being prepared. LoRA's remaining pilots continue. Both B2 GPUs evaluate common transfer assessment groups using one shared queue for eight selected independent checkpoints (64 primary cells), with fresh base and initialization controls. No completed selected transfer matrix is claimed yet.
+
+\textbf{Efficiency and interpretation.}
+Effective training batch size, FP32/eager numerics, data, objective, seeds, checkpoint-validation cadence and stopping remain fixed. Future fits reuse an exact duplicate evaluation only after state and provenance checks; incompatible evidence triggers full scoring. Assessment scores do not select checkpoints. Historical monitoring exposure, single seeds, historical task-specific versus new shared-LR tuning, and the unresolved strict 1.7B TruthfulQA shared-baseline check limit comparisons. The maintained task tables retain own-run baselines and failure caveats. Scientific acceptance does not imply PR merge approval.
+\end{document}
