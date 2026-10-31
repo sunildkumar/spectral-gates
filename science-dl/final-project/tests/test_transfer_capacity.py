@@ -162,8 +162,23 @@ def test_qualify_and_report_reject_wrong_device_profile_or_missing_evidence():
     capacity.require_report(m, report, plan)
     assert all(f["exact"] for f in fixtures.values())
     assert all(torch.equal(v, before[k]) for k, v in lm.state_dict().items())
-    for change in ("device", "profile", "horizon", "teacher", "nan"):
+    for change in (
+        "device",
+        "profile",
+        "horizon",
+        "teacher",
+        "nan",
+        "siblingdevice",
+        "missingmask",
+        "wrongrows",
+        "wrongwidth",
+        "allones",
+        "wrongdirection",
+        "nonbinary",
+        "floatmask",
+    ):
         bad = copy.deepcopy(report)
+        bad_plan = copy.deepcopy(plan)
         if change == "device":
             bad["device"] = {"host": "wrong", "uuid": "other"}
         elif change == "profile":
@@ -172,10 +187,29 @@ def test_qualify_and_report_reject_wrong_device_profile_or_missing_evidence():
             bad["capacity"]["horizons"]["hotpotqa"]["trace"].pop()
         elif change == "teacher":
             bad["capacity"]["teacher"]["lengths"][0] -= 1
-        else:
+        elif change == "nan":
             bad["capacity"]["teacher"]["nll"][0] = float("nan")
+        elif change == "siblingdevice":
+            bad_plan["devices"].append({"host": "observed", "uuid": "sibling"})
+        else:
+            h = bad["capacity"]["horizons"]["hotpotqa"]
+            if change == "missingmask":
+                h.pop("initial_attention_mask")
+            elif change == "wrongrows":
+                h["initial_attention_mask"].pop()
+            elif change == "wrongwidth":
+                h["initial_attention_mask"][0].pop()
+            elif change == "allones":
+                h["initial_attention_mask"] = [[1] * max(h["prompt_lengths"]) for _ in range(4)]
+            elif change == "wrongdirection":
+                for row in h["initial_attention_mask"]:
+                    row.reverse()
+            elif change == "nonbinary":
+                h["initial_attention_mask"][0][0] = 2
+            else:
+                h["initial_attention_mask"][0][0] = 1.0
         with pytest.raises(ValueError):
-            capacity.require_report(m, bad, plan)
+            capacity.require_report(m, bad, bad_plan)
 
 
 def test_capacity_binding_keeps_complete_family_gate(tmp_path):
@@ -206,7 +240,15 @@ def test_capacity_binding_keeps_complete_family_gate(tmp_path):
     config_path = tmp_path / "config.json"
     write_json(config_path, config)
     capacity.bind_plan(plan, reference(config_path))
-    for change in ("missing", "duplicate", "wrongfamily", "model", "membership", "batch"):
+    for change in (
+        "missing",
+        "duplicate",
+        "wrongfamily",
+        "model",
+        "membership",
+        "batch",
+        "siblingdevice",
+    ):
         bad = copy.deepcopy(plan)
         if change == "missing":
             bad["jobs"].pop()
@@ -218,7 +260,9 @@ def test_capacity_binding_keeps_complete_family_gate(tmp_path):
             bad["model"] = {"revision": "wrong"}
         elif change == "membership":
             bad["audit"]["columns"]["counterfact"]["identity"] = {}
-        else:
+        elif change == "batch":
             bad["batch_size"] = 1
+        else:
+            bad["devices"].append({"host": "observed", "uuid": "sibling"})
         with pytest.raises(ValueError, match="complete"):
             capacity.bind_plan(bad, reference(config_path))

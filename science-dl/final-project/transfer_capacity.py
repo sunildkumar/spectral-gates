@@ -325,7 +325,7 @@ def require_report(manifest, report, plan):
     if (
         evidence.get("manifest_identity") != manifest["identity_sha256"]
         or not evidence.get("exact")
-        or report["device"] not in plan["devices"]
+        or plan["devices"] != [plan["capacity_device"]]
         or report["device"] != plan["capacity_device"]
         or report["measurement_configuration"] != plan["capacity_measurement_configuration"]
         or set(evidence.get("horizons", {})) != set(GENERATION)
@@ -335,7 +335,18 @@ def require_report(manifest, report, plan):
     finite(evidence)
     for key, cap in GENERATION.items():
         h = evidence["horizons"][key]
-        width = max(h["prompt_lengths"])
+        lengths = manifest["fixtures"][key]["horizon_prompt_lengths"]
+        width = max(lengths)
+        mask = h.get("initial_attention_mask")
+        expected_mask = [[0] * (width - length) + [1] * length for length in lengths]
+        if (
+            not isinstance(mask, list)
+            or len(mask) != BATCH
+            or any(not isinstance(row, list) or len(row) != width for row in mask)
+            or any(type(value) is not int or value not in (0, 1) for row in mask for value in row)
+            or mask != expected_mask
+        ):
+            raise ValueError("Missing or incorrect frozen full4 left-padding mask")
         expected = [
             {
                 "batch": BATCH,
@@ -396,7 +407,7 @@ def bind_plan(plan, config_ref):
         or manifest["batch_size"] != BATCH
         or plan["model"] != config["model"]
         or plan["contract"] != config["contract"]
-        or config["capacity_device"] not in plan["devices"]
+        or plan["devices"] != [config["capacity_device"]]
         or config["capacity_measurement_configuration"]["batch_size"] != BATCH
         or {k: v["identity"] for k, v in plan["audit"]["columns"].items()}
         != {k: v["identity"] for k, v in manifest["audit"].items()}
