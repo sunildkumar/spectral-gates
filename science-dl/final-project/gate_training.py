@@ -385,6 +385,7 @@ class GateTrainer(Trainer):
         selection_policy=None,
         selection_loss_metric="token_mean_answer_loss",
         checkpoint_io=None,
+        selection_observer=None,
     ):
         if not cpu:
             require_single_device()
@@ -398,6 +399,7 @@ class GateTrainer(Trainer):
         self.selection = None
         self.selection_gates = None
         self.checkpoint_io = checkpoint_io
+        self.selection_observer = selection_observer
         self.selection_metric = selection_metric
         self.selection_loss_metric = selection_loss_metric
         if selection_policy is not None:
@@ -641,6 +643,8 @@ class GateTrainer(Trainer):
         torch.save(self.selection_gates, path / "gates.pt")
         write_json(path / "selection.json", self.selection)
         write_json(path / "run.json", self.identity())
+        if self.selection_observer is not None:
+            self.selection_observer(self, path)
 
     def gate_snapshot(self):
         """Use an optional factor-reference codec for compact immutable-basis saves."""

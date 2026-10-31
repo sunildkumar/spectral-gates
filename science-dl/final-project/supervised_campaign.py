@@ -33,6 +33,11 @@ import torch
 from transformers import TrainerCallback, set_seed
 
 import qwen_gates as qg
+from exact_evaluation_reuse import (
+    SelectedValidationEvidence,
+    evaluation_state,
+    reuse_assessment,
+)
 from experiment_tracking import start_tracking
 from gate_data import AnswerOnlyCollator, answer_loss
 from gate_evaluation import content_digest, file_digest
@@ -443,7 +448,16 @@ def verify_snapshot(plan):
             raise ValueError("PEFT implementation bytes changed")
 
 
-def build_task(fitting, selection, tokenizer, journal, *, batch_size=4, spec=None):
+def build_task(
+    fitting,
+    selection,
+    tokenizer,
+    journal,
+    *,
+    batch_size=4,
+    spec=None,
+    validation_observer=None,
+):
     """Join the 022 evaluator envelope to the 021 numeric validation interface."""
     if fitting.task != selection.task or fitting.role != "fitting":
         raise ValueError("Fitting and selection must belong to the same task")
@@ -464,6 +478,8 @@ def build_task(fitting, selection, tokenizer, journal, *, batch_size=4, spec=Non
                 "result": result,
             },
         )
+        if validation_observer is not None:
+            validation_observer.observe(model, step, result)
         return validation_metrics(result)
 
     identity = {"fitting": fitting.identity, "selection": selection.identity}
@@ -774,13 +790,76 @@ def compare_recovery(output):
     }
 
 
-def assessment(model, tokenizer, manifest, pools, task, output, batch_size, spec=None):
+def evaluation_profile(tokenizer, data, batch_size, *, plan, hardware, scope, spec=None):
+    """Bind within-fit reuse to exact data, code, runtime and measurement identities."""
+    runtime = json.loads(checked(plan["runtime_manifest"]).read_text())
+    return {
+        "within_fit": str(Path(scope).resolve()),
+        "campaign_plan": plan["identity_sha256"],
+        "model": plan.get("model"),
+        "model_spec": plan.get("model_spec"),
+        "data": data.identity,
+        "evaluation_rows": content_digest(data.evaluation),
+        "supervised_rows": content_digest(data.supervised),
+        "protocol": data.protocol,
+        "tokenization": AnswerOnlyCollator(tokenizer).tokenization_metadata(),
+        "measurement": measurement_configuration(batch_size, spec=spec),
+        "hardware": hardware,
+        "runtime_manifest": plan["runtime_manifest"],
+        "python": platform.python_version(),
+        "packages": {name: version(name) for name in runtime["packages"]},
+        "peft_sources": {
+            name: file_digest(distribution("peft").locate_file(name))
+            for name in runtime.get("peft_sources", {})
+        },
+        "tf32": [torch.backends.cuda.matmul.allow_tf32, torch.backends.cudnn.allow_tf32],
+        "deterministic": torch.are_deterministic_algorithms_enabled(),
+        "sources": {
+            name: file_digest(PROJECT / name)
+            for name in (
+                "supervised_campaign.py",
+                "supervised_tasks.py",
+                "suite_scoring.py",
+                "gate_data.py",
+                "gate_training.py",
+                "qwen_gates.py",
+                "spectral_gating.py",
+                "lora_adapters.py",
+                "referenced_factors.py",
+                "validation_monitor.py",
+                "exact_evaluation_reuse.py",
+                "reporting_rng.py",
+                "vendor/laser/src/intervention_qwen3_counterfact.py",
+            )
+        },
+    }
+
+
+def assessment(
+    model, tokenizer, manifest, pools, task, output, batch_size, spec=None, *, reuse=None
+):
     """Score fixed reference rows, keeping TruthfulQA's secondary variants separate."""
     results = {}
     for variant in TRUTHFUL if task == "truthfulqa" else (None,):
         data = task_data(manifest, pools, task, "assessment", variant=variant)
-        result = evaluate_task(model, tokenizer, data, batch_size=batch_size)
-        result["measurement_configuration"] = measurement_configuration(batch_size, spec=spec)
+        measurement = measurement_configuration(batch_size, spec=spec)
+        result = None
+        evidence = {"verification_mode": "full_score", "full_rescore_performed": False}
+        if reuse is not None:
+            previous, prior_state, current_state = reuse
+            result, evidence = reuse_assessment(
+                previous.get(variant or task, {}),
+                prior_state,
+                current_state,
+                identity=data.identity,
+                measurement=measurement,
+            )
+        if result is None:
+            result = evaluate_task(model, tokenizer, data, batch_size=batch_size)
+            result["measurement_configuration"] = measurement
+            if reuse is not None:
+                evidence.update(verification_mode="full_rescore", full_rescore_performed=True)
+        result["evaluation_verification"] = evidence
         path = Path(output) / f"{variant or task}.json"
         write_json(path, result)
         results[variant or task] = {
@@ -788,6 +867,7 @@ def assessment(model, tokenizer, manifest, pools, task, output, batch_size, spec
             "sha256": file_digest(path),
             "identity": result["identity"],
             "metrics": result["metrics"],
+            "evaluation_verification": evidence,
         }
     return results
 
@@ -1032,6 +1112,29 @@ def execute(
                 [p.detach().cpu().flatten() for _, p in handle.gate_parameters()]
             )
             report["initial_parameters_sha256"] = qg._digest(initial_vector)
+
+            def score_profile(data):
+                return evaluation_profile(
+                    tokenizer,
+                    data,
+                    job["evaluation_batch"],
+                    plan=plan,
+                    hardware=report["hardware"],
+                    scope=output,
+                    spec=spec,
+                )
+
+            validation_evidence = (
+                None
+                if mode not in ("fit", "pilot")
+                else SelectedValidationEvidence(
+                    snapshot=lambda: codec.snapshot(trainer.handle),
+                    frozen_digest=frozen_model_digest,
+                    expected_backbone=frozen,
+                    profile=lambda: score_profile(selection),
+                    metrics=validation_metrics,
+                )
+            )
             task = build_task(
                 fit,
                 selection,
@@ -1039,6 +1142,7 @@ def execute(
                 output / "validation.jsonl",
                 batch_size=job["evaluation_batch"],
                 **({} if spec is None else {"spec": spec}),
+                validation_observer=validation_evidence,
             )
             task.identity.update(
                 campaign_plan=plan["identity_sha256"],
@@ -1113,6 +1217,7 @@ def execute(
                     metric_sink=tracking.log,
                     callbacks=[probe],
                     checkpoint_io=codec,
+                    selection_observer=validation_evidence.seal if validation_evidence else None,
                 )
                 probe.trainer = trainer
                 report["initial_fitting"] = fitting_loss(
@@ -1154,6 +1259,8 @@ def execute(
                         }
                 write_json(output / "report.json", report)
                 trainer.train(resume_from_checkpoint=str(resume_from) if resume_from else None)
+                if validation_evidence is not None:
+                    validation_evidence.finish_training()
                 history = output / "fit/training-history.jsonl"
                 history.write_bytes(trainer.metrics_history())
                 report["training_history"] = {
@@ -1201,6 +1308,7 @@ def execute(
                     "ordered_ids_sha256": content_digest(consumed_ids),
                     "expected_ordered_ids_sha256": content_digest(expected["ids"]),
                 }
+                training_backbone = frozen_model_digest(model)
                 report["checks"].update(
                     {
                         "target_coverage": trainer.prior_answer_tokens + trainer.answer_tokens
@@ -1213,7 +1321,7 @@ def execute(
                             id(p) for g in trainer.optimizer.param_groups for p in g["params"]
                         }
                         == {id(p) for _, p in handle.gate_parameters()},
-                        "frozen_training": frozen_model_digest(model) == frozen,
+                        "frozen_training": training_backbone == frozen,
                         "finite_gates": bool(final_vector.isfinite().all()),
                     }
                 )
@@ -1247,7 +1355,35 @@ def execute(
                     report["checks"]["selected_reload_device_coherence"] = report["placement"][
                         "selected_reload"
                     ]["coherent"]
-                report["selected_reload"] = task.validation(model, trainer.selection["step"])
+                selected_backbone = None
+                metrics, verification = None, {}
+                if validation_evidence is not None:
+                    metrics, verification = validation_evidence.reuse(
+                        model,
+                        trainer.selection_gates,
+                        output / "fit/best/gates.pt",
+                        trainer.selection,
+                        codec.snapshot(handle),
+                        training_backbone=training_backbone,
+                        selected_backbone=lambda: frozen_model_digest(model),
+                        frozen_invariants=report["checks"],
+                    )
+                    selected_backbone = verification.get("selected_backbone_sha256")
+                    if selected_backbone is not None:
+                        report["checks"]["frozen_selected"] = selected_backbone == frozen
+                        require_checks(report)
+                    verification.update(
+                        observation_seconds=validation_evidence.observer_seconds,
+                        sealing_seconds=validation_evidence.seal_seconds,
+                        observation_backbone_scans=0,
+                    )
+                if metrics is None:
+                    metrics = task.validation(model, trainer.selection["step"])
+                    verification.update(
+                        verification_mode="full_rescore", full_rescore_performed=True
+                    )
+                report["selected_reload"] = metrics
+                report["selected_reload_verification"] = verification
                 report["checks"]["selected_reload"] = all(
                     abs(report["selected_reload"][key] - trainer.selection[key]) <= 1e-6
                     for key in ("primary_score", "selection_ce")
@@ -1285,10 +1421,36 @@ def execute(
                         for key, value in row.items()
                         if ".lora_B." in key and key.endswith("/update_norm")
                     )
-                report["checks"]["frozen_selected"] = frozen_model_digest(model) == frozen
+                if selected_backbone is None:
+                    selected_backbone = frozen_model_digest(model)
+                report["checks"]["frozen_selected"] = selected_backbone == frozen
                 require_checks(report)
                 # Assessment begins only after selection and training are finished.
+                selected_assessment_state = None
+
+                def assessment_state(verified_backbone=None):
+                    variants = TRUTHFUL if job["task"] == "truthfulqa" else (None,)
+                    return evaluation_state(
+                        model,
+                        codec.snapshot(handle),
+                        frozen_model_digest,
+                        lambda: {
+                            variant or job["task"]: score_profile(
+                                task_data(
+                                    manifest, pools, job["task"], "assessment", variant=variant
+                                )
+                            )
+                            for variant in variants
+                        },
+                        verified_backbone=verified_backbone,
+                    )
+
                 if mode == "fit":
+                    if trainer.selection["step"] == 0:
+                        try:
+                            selected_assessment_state = assessment_state(selected_backbone)
+                        except (ValueError, OSError, KeyError, TypeError):
+                            pass  # Unsupported graph/profile: retain full independent scores.
                     report["selected_assessment"] = assessment(
                         model,
                         tokenizer,
@@ -1310,6 +1472,16 @@ def execute(
                         ),
                     )
                 if mode == "fit":
+                    assessment_reuse = None
+                    if selected_assessment_state is not None:
+                        try:
+                            assessment_reuse = (
+                                report["selected_assessment"],
+                                selected_assessment_state,
+                                assessment_state(),
+                            )
+                        except (ValueError, OSError, KeyError, TypeError):
+                            pass
                     report["initial_assessment"] = assessment(
                         model,
                         tokenizer,
@@ -1319,6 +1491,7 @@ def execute(
                         output / "assessment/initial",
                         job["evaluation_batch"],
                         **({} if spec is None else {"spec": spec}),
+                        reuse=assessment_reuse,
                     )
                 if verify_replay:
                     replay = RecoveryProbe(output, boundary=max(1, resume_step), replay=True)
