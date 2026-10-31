@@ -13,13 +13,13 @@
 \newcommand{\running}{\textit{Running}}
 \newcommand{\retrying}{\textit{Retrying}}
 \begin{document}
-{\large\bfseries Spectral gates and LoRA: scaling progress}\hfill 31 October 2026, 03:31 PM EDT
+{\large\bfseries Spectral gates and LoRA: scaling progress}\hfill 31 October 2026, 04:07 PM EDT
 
 \vspace{3pt}
 {\small Selected-checkpoint assessment scores (\%; higher is better). Parameter counts refer to the learned intervention; the backbone is frozen.}
 
 \vspace{3pt}
-{\footnotesize\textbf{Provisional snapshot.} Experiments are ongoing. The strict shared-baseline check for 1.7B TruthfulQA MC2 is unresolved; each run retains its own paired baseline, which agrees at the displayed precision.}
+{\footnotesize\textbf{Provisional snapshot.} Experiments are ongoing. The strict shared-baseline checks for 1.7B and 4B TruthfulQA MC2 remain unresolved; each run retains its own paired baseline. Baselines agree at the displayed precision; strict failures are preserved.}
 
 \vspace{9pt}
 \textbf{Qwen3-0.6B}\hfill\textit{24/24 full fits complete}
@@ -58,7 +58,7 @@ TruthfulQA MC2  & 47.64 & 47.42\textsuperscript{*} & 47.70\textsuperscript{*} & 
 \end{tabularx}
 
 \vspace{10pt}
-\textbf{Qwen3-4B}\hfill\textit{16/24 full fits accepted}
+\textbf{Qwen3-4B}\hfill\textit{18/24 full fits accepted}
 \vspace{3pt}
 \begin{tabularx}{\linewidth}{@{}lCCCC@{}}
 \toprule
@@ -70,8 +70,8 @@ Bios Gender     & 99.41 & 99.76 & 99.41\textsuperscript{*} & 99.71 \\
 Bios Profession & 79.53 & 92.71 & 85.35 & \running \\
 HotpotQA        & 21.82 & 24.59 & 21.78\textsuperscript{*} & \running \\
 WikidataQA      & --- & \running & \running & \running \\
-Epistemic       & 59.00 & 100.00 & 68.33 & \running \\
-TruthfulQA MC2  & 52.03 & 56.70 & \running & \running \\
+Epistemic       & 59.00 & 100.00 & 68.33 & 100.00 \\
+TruthfulQA MC2  & 52.03 & 56.70 & 52.05\textsuperscript{*} & \running \\
 \bottomrule
 \end{tabularx}
 
@@ -110,3 +110,5 @@ TruthfulQA MC2  & 52.03 & 56.70 & \running & \running \\
 % Actual accepted15: cutoffProfession report317ab21b/02934d56698,108updates/selected27,2867rows; LoRACF reportddac70a8/02909b46bcc,108updates/selected54,2631rows. Rootallrowaccuracy/archivehashchecks+independentnativePEFT/selection/stopping/reloadauditPASS. Replay omitted/notPASS.
 
 % Accepted16 LoRAGender: report9b424422d78765506aa8aafc7e4c82632b8bd3e299f6204736cc2eb495db0eb7;029d984721a9c7f01d92c1b3bdf4659ed8ec35538bcf0d13bfc323fa9660024a324;330updates/selected165;5948assessmentrows selected99.71418964/base99.41156691;rootrow/hashchecks+nativePEFT/selection/stopping/reload auditPASS. OmittedreplaynotPASS.
+
+% Accepted18: LoRAEpistemic report5c60ecac/029f20e56dc,44updates/selected44,300rows100pct; cutoffTruthful reporteae56243/02924887c87,27updates/selected0,124groupsMC252.0521543pct/ownbase52.0264607pct. Strict4BTruthfulsharedbaseFAIL vsindependent0.5202648618268809,meanabsdiff2.547015586e-7; preserved withouttolerancewaiver. OmittedreplaynotPASS.
