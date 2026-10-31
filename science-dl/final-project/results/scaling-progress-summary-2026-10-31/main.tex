@@ -8,7 +8,7 @@
 \setlength{\parskip}{6pt}
 \begin{document}
 {\large\bfseries Scaling spectral gates: progress note}\\
-{\small 31 October 2026, 03:20 AM EDT (America/New\_York). Provisional, single-seed results.}
+{\small 31 October 2026, 03:50 AM EDT (America/New\_York). Provisional, single-seed results.}
 
 \textbf{Question and method.}
 We compare independent spectral gates, a learned spectral cutoff, and rank-1 LoRA while freezing the Qwen3 backbone. The campaign spans eight tasks at 0.6B, 1.7B and 4B. Each size has 24 task-specific full fits (eight tasks times three methods); the two new sizes also have 192 selected-checkpoint transfer cells each. Extra GPUs parallelize this fixed scope.
@@ -35,7 +35,7 @@ At 1.7B, Bios Profession accuracy is 79.98\% for the base, 92.43\% for independe
 For the first 4B FEVER fit, independent gates reach 84.62\% versus 75.71\% dense base (+8.91 percentage points). Its original run failed a Python-RNG replay check. Acceptance links the unchanged selected checkpoint to an exact controlled replay and a zero-update finalization of the missing dense-base control and restoration checks. The original failed report and flag remain preserved; the model was not retrained. A second completed 4B independent-gate fit reaches 100.00\% on 300 Epistemic assessment rows versus 59.00\% base.
 
 \textbf{What is running next.}
-Seven GPUs continue approved jobs: five RTX 3090s and two RTX 4090s. The 4B cutoff FEVER fit on floodcity GPU0 finished training (126 updates, selected step 54), but failed its replay RNG check; its score and remaining seven cutoff fits are held for evidence review. Floodcity GPUs1--3 remain excluded. LoRA's first 4B FEVER fit continues at validation-selected LR 0.001. At 1.7B, 80/192 transfer cells have finished scoring: 64 independent-gate cells are audited; the next 16 cutoff cells pass archive/check verification and await independent review. Both B2 GPUs continue the disjoint remaining queue. Reviewed reporting fixes retain each block's own controls and leave LoRA initialization unmeasured; the complete matrix remains pending.
+Five RTX 3090s and two RTX 4090s continue campaign jobs; floodcity GPU0 runs a bounded two-update recovery proof. The 4B cutoff FEVER fit on floodcity GPU0 finished training (126 updates, selected step 54), but failed its replay RNG check; its score and remaining seven cutoff fits are held for evidence review. Floodcity GPUs1--3 remain excluded. LoRA's first 4B FEVER fit continues at validation-selected LR 0.001. At 1.7B, 88/192 transfer cells have finished scoring: 80 cells are independently audited; the next eight HotpotQA cutoff cells await archive review. Both B2 GPUs continue the disjoint remaining queue. Reviewed reporting fixes retain each block's own controls and leave LoRA initialization unmeasured; the complete matrix remains pending.
 
 \textbf{Efficiency and interpretation.}
 Effective training batch size, FP32/eager numerics, data, objective, seeds, checkpoint-validation cadence and stopping remain fixed. Future fits reuse an exact duplicate evaluation only after state and provenance checks; incompatible evidence triggers full scoring. Assessment scores do not select checkpoints. Historical monitoring exposure, single seeds, historical task-specific versus new shared-LR tuning, and the unresolved strict 1.7B TruthfulQA shared-baseline check limit comparisons. The maintained task tables retain own-run baselines and failure caveats. Scientific acceptance does not imply PR merge approval.
