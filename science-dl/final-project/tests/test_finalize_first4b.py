@@ -1,6 +1,9 @@
 """Check actual dense-graph restoration and immutable finalization evidence on CPU."""
 
 import copy
+import json
+from contextlib import nullcontext
+from types import SimpleNamespace
 
 import pytest
 import torch
@@ -101,3 +104,68 @@ def test_reuse_rejects_changed_original_scorer_profile():
     initial["measurement_configuration"]["scorer"] = "changed"
     with pytest.raises(ValueError, match="profile mismatch"):
         finalizer.check_saved_assessments(selected, initial, {})
+
+
+def test_failed_admission_keeps_elapsed_cost_zero_updates_and_completed_rows(tmp_path, monkeypatch):
+    original = failure() | {
+        "job": {"id": "fever-independent-fit-lr0.3"},
+        "initial_fitting": {},
+        "selected_fitting": {},
+        "final_fitting": {},
+        "selected_assessment": {},
+        "initial_assessment": {},
+    }
+    metadata = tmp_path / "original-plan.json"
+    metadata.write_text(
+        json.dumps(
+            {
+                "source_head": "base",
+                "model_spec": {},
+                "model": {"name": "Qwen/Qwen3-4B-Base"},
+            }
+        )
+    )
+    inputs = {
+        name: {}
+        for name in (
+            "original_report",
+            "proof_verdict",
+            "model_spec",
+            "selected_checkpoint",
+            "final_checkpoint",
+            "initial_checkpoint",
+        )
+    }
+    inputs["original_plan"] = {"path": str(metadata)}
+    plan = {
+        "inputs": inputs,
+        "base_source_head": "base",
+        "optimizer_updates": 0,
+        "output": str(tmp_path / "failure"),
+        "lease_root": "unused",
+        "device": {},
+    }
+    plan["identity_sha256"] = finalizer.content_digest(plan)
+    monkeypatch.setenv("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
+    monkeypatch.setattr(finalizer.campaign, "verify_snapshot", lambda _: None)
+    monkeypatch.setattr(finalizer, "validate_evidence", lambda _: (original, {}, {}, None, {}))
+    monkeypatch.setattr(finalizer.campaign, "lease", lambda *args: nullcontext())
+    wall, elapsed = iter((100.0, 110.25)), iter((10.0, 20.25))
+    monkeypatch.setattr(
+        finalizer,
+        "time",
+        SimpleNamespace(time=lambda: next(wall), perf_counter=lambda: next(elapsed)),
+    )
+
+    def reject(_):
+        raise RuntimeError("admission rejected")
+
+    monkeypatch.setattr(finalizer.campaign, "hardware", reject)
+    with pytest.raises(RuntimeError, match="admission rejected"):
+        finalizer.execute(plan, plan["identity_sha256"])
+    result = json.loads((tmp_path / "failure/finalization.json").read_text())
+    assert result["status"] == "incomplete"
+    assert result["started_unix"] == 100.0 and result["finished_unix"] == 110.25
+    assert result["elapsed_seconds"] == 10.25
+    assert result["optimizer_updates"] == result["dense_assessment_row_count"] == 0
+    assert result["original_historical_resume_extended_state"] is False

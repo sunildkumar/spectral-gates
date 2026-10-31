@@ -10,6 +10,7 @@ Scientific acceptance remains a separate auditor decision.
 import argparse
 import json
 import os
+import time
 from pathlib import Path
 
 import torch
@@ -182,6 +183,7 @@ def restore_selected_graph(model, selected, spec):
 
 
 def execute(plan, approval):
+    started_unix, started = time.time(), time.perf_counter()
     identity = plan["identity_sha256"]
     if content_digest({k: v for k, v in plan.items() if k != "identity_sha256"}) != identity:
         raise ValueError("Finalization plan changed")
@@ -204,6 +206,8 @@ def execute(plan, approval):
         "status": "incomplete",
         "plan": identity,
         "optimizer_updates": 0,
+        "started_unix": started_unix,
+        "dense_assessment_row_count": 0,
         "original_report": plan["inputs"]["original_report"],
         "original_historical_resume_extended_state": False,
         "original_selection": original["selection"],
@@ -224,8 +228,8 @@ def execute(plan, approval):
         "campaign_release": False,
         "checks": {},
     }
-    with campaign.lease(plan["lease_root"], plan["device"], "finalize/first4B-fever-dense"):
-        try:
+    try:
+        with campaign.lease(plan["lease_root"], plan["device"], "finalize/first4B-fever-dense"):
             result["hardware"] = campaign.hardware(plan["device"])
             set_seed(original["job"]["run_config"]["initialization_seed"])
             torch.use_deterministic_algorithms(True)
@@ -257,6 +261,10 @@ def execute(plan, approval):
                     model, tokenizer, manifest, pools, "fever", base_dir, 1, spec=spec
                 )
             dense = read(result["base_assessment"]["fever"]["path"])
+            result["dense_assessment_row_count"] = len(dense["rows"])
+            result["checks"]["full_dense_assessment_row_count"] = (
+                result["dense_assessment_row_count"] == 1964
+            )
             result["checks"]["base_profile_matches_original"] = all(
                 dense[key] == selected_result[key]
                 for key in ("identity", "tokenization", "measurement_configuration")
@@ -274,11 +282,13 @@ def execute(plan, approval):
             result["checks"]["original_artifacts_unchanged"] = True
             campaign.require_checks(result)
             result["status"] = "finalization_completed_pending_independent_acceptance"
-        except BaseException as error:
-            result["error"] = f"{type(error).__name__}: {error}"
-            raise
-        finally:
-            campaign.write_json(output / "finalization.json", result)
+    except BaseException as error:
+        result["error"] = f"{type(error).__name__}: {error}"
+        raise
+    finally:
+        result["elapsed_seconds"] = time.perf_counter() - started
+        result["finished_unix"] = time.time()
+        campaign.write_json(output / "finalization.json", result)
     return result
 
 
