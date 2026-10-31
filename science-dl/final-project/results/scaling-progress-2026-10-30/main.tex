@@ -13,7 +13,7 @@
 \newcommand{\running}{\textit{Running}}
 \newcommand{\retrying}{\textit{Retrying}}
 \begin{document}
-{\large\bfseries Spectral gates and LoRA: scaling progress}\hfill 31 October 2026, 04:07 PM EDT
+{\large\bfseries Spectral gates and LoRA: scaling progress}\hfill 31 October 2026, 04:34 PM EDT
 
 \vspace{3pt}
 {\small Selected-checkpoint assessment scores (\%; higher is better). Parameter counts refer to the learned intervention; the backbone is frozen.}
@@ -58,7 +58,7 @@ TruthfulQA MC2  & 47.64 & 47.42\textsuperscript{*} & 47.70\textsuperscript{*} & 
 \end{tabularx}
 
 \vspace{10pt}
-\textbf{Qwen3-4B}\hfill\textit{18/24 full fits accepted}
+\textbf{Qwen3-4B}\hfill\textit{19/24 full fits accepted}
 \vspace{3pt}
 \begin{tabularx}{\linewidth}{@{}lCCCC@{}}
 \toprule
@@ -69,7 +69,7 @@ FEVER           & 75.71 & 84.62\textsuperscript{2} & 79.12\textsuperscript{2} & 
 Bios Gender     & 99.41 & 99.76 & 99.41\textsuperscript{*} & 99.71 \\
 Bios Profession & 79.53 & 92.71 & 85.35 & \running \\
 HotpotQA        & 21.82 & 24.59 & 21.78\textsuperscript{*} & \running \\
-WikidataQA      & --- & \running & \running & \running \\
+WikidataQA      & 52.32 & 88.31 & \running & \running \\
 Epistemic       & 59.00 & 100.00 & 68.33 & 100.00 \\
 TruthfulQA MC2  & 52.03 & 56.70 & 52.05\textsuperscript{*} & \running \\
 \bottomrule
@@ -101,6 +101,7 @@ TruthfulQA MC2  & 52.03 & 56.70 & 52.05\textsuperscript{*} & \running \\
 % 1.7B: completed reports under nyu-artifacts/science-dl/scaling/full-fits/.
 % 1.7B/4B parameter counts: sum original target ranks / target count /
 % sum(target input + output dimensions) for rank-one LoRA, respectively.
+% 4B independentWiki reportada1df8072d21cce5679804ae1b67abf31df2a64e9ffcc98218ed1e9605812cb;364updates/selected286;2823assessmentrows;selected88.31030818/base52.32022671percent;15checksTRUE;assessmentnotselection;exactreloadvalidationreuse;replayomittednotPASS.
 \end{document}
 
 % 4B BiosProfession independent: report6b94d9c5; root/029actualverdict663b4b7cccd6cf29d08f89271e9aed3145b40776bd6d3ed1badf0fb7366b2a1c;243updates/selected162;2658/2867selected,2280/2867ownbase;all15checksTRUE;exact-state-validationreuse verified;portable replay omitted/notPASS.
