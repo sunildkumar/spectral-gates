@@ -251,11 +251,15 @@ def make_plan(output, head):
     return plan
 
 
-def freeze(output, head):
+def freeze(output, head, *, capacity_config=None):
     output = Path(output).resolve()
     if output.exists():
         raise FileExistsError(output)
     plan = make_plan(output, head)
+    if capacity_config is not None:
+        from transfer_capacity import bind_plan
+
+        bind_plan(plan, reference(capacity_config))
     plan["source_snapshot"] = snapshot_sources(output / "sources" / head, head)
     plan["identity_sha256"] = content_digest(plan)
     write_json(output / "plan.json", plan)
@@ -391,8 +395,18 @@ def execute(plan, job, device, *, qualification=False):
         "checks": {},
         "repeat_fixtures": {},
     }
-    for key, dest in data.items():
-        report["repeat_fixtures"][key] = repeat_fixture(model, tokenizer, dest, plan["batch_size"])
+    if qualification and "capacity_qualification" in plan:
+        from transfer_capacity import qualify
+
+        capacity = json.loads(checked(plan["capacity_qualification"]).read_text())
+        if plan["batch_size"] != 4:
+            raise ValueError("Capacity qualification requires declared batch4")
+        report["repeat_fixtures"], report["capacity"] = qualify(model, tokenizer, data, capacity)
+    else:
+        for key, dest in data.items():
+            report["repeat_fixtures"][key] = repeat_fixture(
+                model, tokenizer, dest, plan["batch_size"]
+            )
     for key, dest in () if qualification else data.items():
         result = evaluate_task(model, tokenizer, dest, batch_size=plan["batch_size"])
         result["measurement_configuration"] = report["measurement_configuration"]
@@ -445,6 +459,12 @@ def require_qualification(plan):
             or not all(fixture["exact"] for fixture in report["repeat_fixtures"].values())
         ):
             raise ValueError("Required qualification is incomplete or incompatible")
+        if "capacity_qualification" in plan:
+            from transfer_capacity import require_report
+
+            require_report(
+                json.loads(checked(plan["capacity_qualification"]).read_text()), report, plan
+            )
 
 
 def worker(path, index, approval):
@@ -485,6 +505,7 @@ def main():
     prepare = commands.add_parser("freeze")
     prepare.add_argument("--output", required=True)
     prepare.add_argument("--source-head", required=True)
+    prepare.add_argument("--capacity-config", help="Hash-bound batch4 capacity configuration")
     run = commands.add_parser("worker")
     run.add_argument("--plan", required=True)
     run.add_argument("--device", required=True, type=int)
@@ -495,7 +516,7 @@ def main():
     qualify.add_argument("--approved-plan-sha256", required=True)
     args = parser.parse_args()
     if args.command == "freeze":
-        plan = freeze(args.output, args.source_head)
+        plan = freeze(args.output, args.source_head, capacity_config=args.capacity_config)
         print(
             json.dumps(
                 {
