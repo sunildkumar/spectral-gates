@@ -75,7 +75,8 @@ def adoption(plan):
 
 def native_binding(report, run, native_plan, task):
     identity = plan_identity(native_plan)
-    job = next(j for j in native_plan["jobs"] if j["id"] == report["job"]["id"])
+    job = next((j for j in native_plan["jobs"] if j["id"] == report["job"]["id"]), None)
+    require(job is not None, "Native job missing from actual parent plan")
     require(
         report["plan"] == identity and report["job"] == job, "Original report/native job mismatch"
     )
@@ -123,7 +124,41 @@ def ordinary(entry):
     }
 
 
-def native_file(ref, native_plan, manifest, pools):
+def native_parent(parent_ref, anchor):
+    """Resolve a real parent with the same frozen model and execution profile."""
+    parent = read(parent_ref)
+    plan_identity(parent)
+    plan_identity(anchor)
+    keys = (
+        "model",
+        "model_spec",
+        "contract",
+        "source_head",
+        "source_snapshot",
+        "factor_configuration",
+        "numerics",
+        "execution",
+        "runtime",
+        "lease_root",
+    )
+    require(
+        all(key in parent and key in anchor and parent[key] == anchor[key] for key in keys),
+        "Native parent model/source/science/execution profile mismatch",
+    )
+    require(
+        parent["reviewed_source_adoption"]["sha256"] == anchor["reviewed_source_adoption"]["sha256"]
+        and parent["runtime_manifest"]["sha256"] == anchor["runtime_manifest"]["sha256"],
+        "Native parent source adoption/runtime mismatch",
+    )
+    read(parent["runtime_manifest"])
+    read(anchor["runtime_manifest"])
+    adoption(parent)
+    return parent
+
+
+def native_file(ref, native_plan, manifest, pools, *, parent_ref=None):
+    if parent_ref is not None:
+        native_plan = native_parent(parent_ref, native_plan)
     entry = read(ref)
     source = ordinary(entry)
     require(source["report"]["status"] == "completed", "Native registry report is incomplete")
@@ -152,6 +187,8 @@ def native_file(ref, native_plan, manifest, pools):
         "registry": ref,
         "native_run": {"path": str(run_path), "sha256": file_digest(run_path)},
     }
+    if parent_ref is not None:
+        source["provenance"]["native_plan"] = parent_ref
     return source
 
 

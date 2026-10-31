@@ -185,12 +185,21 @@ def make_plan(
             entry = json.loads(line)
             if entry["formulation"] in families:
                 sources.append(ordinary(entry))
-    for ref in native_files:
+    for item in native_files:
+        if set(item) == {"path", "sha256"}:
+            ref, parent_ref = item, None
+        elif (
+            set(item) == {"kind", "registry", "plan"}
+            and item["kind"] == "native_registry_with_plan"
+        ):
+            ref, parent_ref = item["registry"], item["plan"]
+        else:
+            raise ValueError("Invalid native registry/actual-plan input")
         entry = read(ref)
         if entry["formulation"] not in families:
             raise ValueError("Native registry file outside declared family scope")
         parent = old_plan if entry["formulation"] == "lora" else gate_plan
-        sources.append(native_file(ref, parent, manifest, pools))
+        sources.append(native_file(ref, parent, manifest, pools, parent_ref=parent_ref))
     linked_index = None
     if linked_firstfit_supplements is not None:
         linked_index = reference(linked_firstfit_supplements)

@@ -92,6 +92,9 @@ def bundle(tmp_path, monkeypatch):
             "contract": contract,
             "factors_root": str(tmp_path),
             "runtime": "existing-runtime",
+            "numerics": {"dtype": "float32", "attention": "eager"},
+            "execution": {"originals_on_cpu": True},
+            "lease_root": "shared-leases",
             "model_cache": "existing-cache",
         }
     )
@@ -411,3 +414,124 @@ def test_linked_requires_exact_reviewed_source_and_runtime(bundle, case):
     seal(parent)
     with pytest.raises(ValueError, match="source|runtime"):
         linked.linked(bundle.supplement_ref, parent, {}, {})
+
+
+def reparent_input(bundle):
+    """Give one native record its own genuine, hash-bound canonical parent."""
+    registry = bundle.artifact["checkpoint_registry_files"][1]
+    entry = linked.read(registry)
+    report = linked.read(entry["report"])
+    parent = copy.deepcopy(bundle.native_plan)
+    parent["jobs"] = [report["job"]]
+    seal(parent)
+    report["plan"] = parent["identity_sha256"]
+    entry["report"] = save(Path(entry["report"]["path"]), report)
+    run_path = Path(entry["report"]["path"]).parent / "fit/run.json"
+    run = json.loads(run_path.read_text())
+    run["metadata"]["task_identity"]["campaign_plan"] = parent["identity_sha256"]
+    save(run_path, run)
+    entry["data"] = run["metadata"]["task_identity"]
+    entry["plan"] = parent["identity_sha256"]
+    typed = {
+        "kind": "native_registry_with_plan",
+        "registry": save(Path(registry["path"]), entry),
+        "plan": save(bundle.root / "actual-native-parent.json", parent),
+    }
+    bundle.artifact["checkpoint_registry_files"][1] = typed
+    return typed, parent
+
+
+def test_factory_mixed_actual_native_parents_preserves_native_identity(bundle):
+    typed, parent = reparent_input(bundle)
+    save(bundle.artifact_path, bundle.artifact)
+    plan = transfer.make_plan(
+        bundle.root / "unused-output",
+        "candidate",
+        gate_artifacts_path=bundle.artifact_path,
+        families=["independent"],
+        linked_firstfit_supplements=bundle.index_path,
+    )
+    job = next(j for j in plan["jobs"] if j["source"] == "hotpotqa")
+    assert job["source_input"]["native_plan"] == typed["plan"]
+    assert job["registry_entry"]["plan"] == parent["identity_sha256"]
+    assert job["registry_entry"]["data"]["campaign_plan"] == parent["identity_sha256"]
+    assert len(plan["jobs"]) == 10 and plan["selected_primary_cells"] == 64
+    assert not (bundle.root / "unused-output").exists()
+
+
+@pytest.mark.parametrize(
+    "case",
+    [
+        "wrong-parent",
+        "canonical",
+        "planhash",
+        "combined-plan",
+        "model",
+        "source",
+        "adoption",
+        "runtime",
+        "numerics",
+        "factor",
+        "execution",
+        "contract",
+        "role",
+        "missing-plan",
+        "unknown-kind",
+        "extra-field",
+    ],
+)
+def test_factory_rejects_wrong_actual_parent_or_profile(bundle, case):
+    typed, parent = reparent_input(bundle)
+    if case == "wrong-parent":
+        typed["plan"] = bundle.artifact["plan"]
+    elif case == "planhash":
+        typed["plan"]["sha256"] = "0" * 64
+    elif case == "missing-plan":
+        typed.pop("plan")
+    elif case == "unknown-kind":
+        typed["kind"] = "combined-plan"
+    elif case == "extra-field":
+        typed["waive_native_identity"] = True
+    elif case == "role":
+        entry = linked.read(typed["registry"])
+        run_path = Path(entry["report"]["path"]).parent / "fit/run.json"
+        run = json.loads(run_path.read_text())
+        run["metadata"]["task_identity"]["selection"] = role(entry["task"], "assessment")
+        save(run_path, run)
+        entry["data"] = run["metadata"]["task_identity"]
+        typed["registry"] = save(Path(typed["registry"]["path"]), entry)
+    else:
+        if case == "canonical":
+            parent["identity_sha256"] = "wrong"
+        elif case == "combined-plan":
+            parent["jobs"] = copy.deepcopy(bundle.native_plan["jobs"])
+        elif case == "model":
+            parent["model"] = {"name": "wrong", "revision": "wrong"}
+        elif case == "source":
+            parent["source_snapshot"] = save(bundle.root / "wrong-source.json", {"head": "wrong"})
+        elif case == "adoption":
+            parent["reviewed_source_adoption"] = save(bundle.root / "wrong-adoption.json", {})
+        elif case == "runtime":
+            parent["runtime_manifest"] = save(
+                bundle.root / "wrong-runtime.json", {"python": "wrong"}
+            )
+        elif case == "numerics":
+            parent["numerics"]["dtype"] = "float16"
+        elif case == "factor":
+            parent["factor_configuration"] = {"wrong": True}
+        elif case == "execution":
+            parent["execution"]["originals_on_cpu"] = False
+        else:
+            parent["contract"] = save(bundle.root / "wrong-contract.json", {})
+        if case != "canonical":
+            seal(parent)
+        typed["plan"] = save(Path(typed["plan"]["path"]), parent)
+    save(bundle.artifact_path, bundle.artifact)
+    with pytest.raises(ValueError):
+        transfer.make_plan(
+            bundle.root / "unused-output",
+            "candidate",
+            gate_artifacts_path=bundle.artifact_path,
+            families=["independent"],
+            linked_firstfit_supplements=bundle.index_path,
+        )
