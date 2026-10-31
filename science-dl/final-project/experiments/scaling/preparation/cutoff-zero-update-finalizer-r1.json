@@ -1,5 +1,5 @@
 {
-  "status": "CODE/CPU INPUTS READY; executable finalizer plan NOT bound until own actual proof+029verdict PASS",
+  "status": "Exact finalizer plan bound to actual own-cutoff proof and independent029 PASS; separate bound-plan approval and actual finalization acceptance required",
   "source": {
     "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-cutoff-firstfit-finalization-r1/sources/27668ff78c6134061a35b2bb7b6b7219decab5b0/source-manifest.json",
     "sha256": "e17583fecf911eb713ad1a6fffbfaf747e5594f0e5fb1b54669cfbbf4a8c325b"
@@ -155,5 +155,6 @@
     "read_only_028_verification": "All referenced SHA256 values and bash -n PASS; source unchanged; no GPU or finalizer launch by028",
     "watcher_stopped": true,
     "duplicate_binder_invocations_by028": 0
-  }
+  },
+  "preparation_status_at_freeze": "CODE/CPU INPUTS READY; executable finalizer plan NOT bound until own actual proof+029verdict PASS"
 }
