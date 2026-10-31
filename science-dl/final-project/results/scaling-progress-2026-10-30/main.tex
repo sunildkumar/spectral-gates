@@ -13,7 +13,7 @@
 \newcommand{\running}{\textit{Running}}
 \newcommand{\retrying}{\textit{Retrying}}
 \begin{document}
-{\large\bfseries Spectral gates and LoRA: scaling progress}\hfill 31 October 2026, 10:22 AM EDT
+{\large\bfseries Spectral gates and LoRA: scaling progress}\hfill 31 October 2026, 02:04 PM EDT
 
 \vspace{3pt}
 {\small Selected-checkpoint assessment scores (\%; higher is better). Parameter counts refer to the learned intervention; the backbone is frozen.}
@@ -58,18 +58,18 @@ TruthfulQA MC2  & 47.64 & 47.42\textsuperscript{*} & 47.70\textsuperscript{*} & 
 \end{tabularx}
 
 \vspace{10pt}
-\textbf{Qwen3-4B}\hfill\textit{10/24 full fits accepted}
+\textbf{Qwen3-4B}\hfill\textit{13/24 full fits accepted}
 \vspace{3pt}
 \begin{tabularx}{\linewidth}{@{}lCCCC@{}}
 \toprule
 Task & \method{Base}{0} & \method{Independent gates}{276,480} & \method{Cutoff gates}{108} & \method{Rank-1 LoRA}{1,327,104} \\
 \midrule
-CounterFact     & 28.58 & 63.47 & \running & \running \\
+CounterFact     & 28.58 & 63.47 & 41.96 & \running \\
 FEVER           & 75.71 & 84.62\textsuperscript{2} & 79.12\textsuperscript{2} & 86.05\textsuperscript{2} \\
-Bios Gender     & 99.41 & 99.76 & \running & \running \\
+Bios Gender     & 99.41 & 99.76 & 99.41\textsuperscript{*} & \running \\
 Bios Profession & 79.53 & 92.71 & \running & \running \\
-HotpotQA        & 21.82 & 24.59 & \running & \pending \\
-WikidataQA      & --- & \running & \pending & \pending \\
+HotpotQA        & 21.82 & 24.59 & 21.78\textsuperscript{*} & \running \\
+WikidataQA      & --- & \running & \running & \running \\
 Epistemic       & 59.00 & 100.00 & 68.33 & \pending \\
 TruthfulQA MC2  & 52.03 & 56.70 & \pending & \pending \\
 \bottomrule
@@ -104,3 +104,5 @@ TruthfulQA MC2  & 52.03 & 56.70 & \pending & \pending \\
 \end{document}
 
 % 4B BiosProfession independent: report6b94d9c5; root/029actualverdict663b4b7cccd6cf29d08f89271e9aed3145b40776bd6d3ed1badf0fb7366b2a1c;243updates/selected162;2658/2867selected,2280/2867ownbase;all15checksTRUE;exact-state-validationreuse verified;portable replay omitted/notPASS.
+
+% Actual cutoff completions: Hotpot report7647127c/0298141ecb1,63updates/selected0,2204rows; Gender report0f0b76b8/02921e03aad,165updates/selected0,5948rows; CF report3fdaeb79/02922bdee23,162updates/selected144,2631rows. Root score/hash checks and independent full selection/stopping/reload audits PASS. Omitted replay remains notPASS.
