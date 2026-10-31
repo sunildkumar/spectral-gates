@@ -128,5 +128,32 @@
     "bash_n": "PASS; embedded CPU preflight compiles; launcher not executed",
     "GPU_actions_by028": 0
   },
-  "execution_authority": "Root+029 exact acceptance required; preparation does not authorize launch or release of remaining seven fits."
+  "execution_authority": "Root+029 exact acceptance required; preparation does not authorize launch or release of remaining seven fits.",
+  "actual_proof_bound": {
+    "status": "Root bound after independent029 actual PASS; requires exact root+029 bound-plan review before launch",
+    "plan_identity_sha256": "26a1bb7340be448f738b93e5bc2485bd5ef18ce02088cd33821be9b56773db55",
+    "plan": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-cutoff-firstfit-finalization-r1/plan.json",
+      "sha256": "a796e9e0cba7fc5132fcba6723b2247eec43405433184d60ceb10c22c1a27486"
+    },
+    "launcher": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-cutoff-firstfit-finalization-r1/commands/run-finalizer-FC0.sh",
+      "sha256": "6ecb2af55d8fe7fc14b52081745b6a0c6de72ab421fa4313ca0862fcdf98a47e"
+    },
+    "proof_comparison": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-cutoff-controlled-proposal-r1/actual-comparison/comparison.json",
+      "sha256": "fc39cec3680e98451c6b63330733706379f34b932fe7d4f868ea6d116bedaf6f"
+    },
+    "proof_verdict": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/audit/4B-cutoff-two-branch-actual-proof-r1/verdict.json",
+      "sha256": "a9e90ae2d19b5258dd72acb0834881830d1579bf2d9feaf8c92090af55b37dca"
+    },
+    "receipt": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-cutoff-firstfit-finalization-r1/bound-finalizer-receipt.json",
+      "sha256": "986940752144ffe9de1edeab75c5df6a66d8b97518ae5842bd75cb1f1f9d32ec"
+    },
+    "read_only_028_verification": "All referenced SHA256 values and bash -n PASS; source unchanged; no GPU or finalizer launch by028",
+    "watcher_stopped": true,
+    "duplicate_binder_invocations_by028": 0
+  }
 }
