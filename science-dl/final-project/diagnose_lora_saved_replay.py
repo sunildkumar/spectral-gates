@@ -115,6 +115,12 @@ def capture_state(model, path, *, codec=None, handle=None, trainer=None):
         "buffers": {name: cpu_copy(value) for name, value in model.named_buffers()},
         "parameter_flags": {name: value.requires_grad for name, value in model.named_parameters()},
         "config": model.config.to_dict(),
+        "execution_config": {
+            "attention": model.config._attn_implementation,
+            "experts": getattr(model.config, "_experts_implementation", None),
+            "revision": getattr(model.config, "_commit_hash", None),
+            "gradient_checkpointing": bool(model.is_gradient_checkpointing),
+        },
         "generation_config": model.generation_config.to_dict(),
         "modules": [],
         "backend": {
@@ -149,6 +155,7 @@ def capture_state(model, path, *, codec=None, handle=None, trainer=None):
                 "name": name,
                 "class": f"{type(module).__module__}.{type(module).__qualname__}",
                 "training": module.training,
+                "nonpersistent_buffers": sorted(module._non_persistent_buffers_set),
                 "switches": {
                     key: cpu_copy(getattr(module, key))
                     for key in (
