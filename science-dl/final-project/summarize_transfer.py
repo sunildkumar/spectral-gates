@@ -159,6 +159,49 @@ def audit_result(result, audit, config):
         raise ValueError("Saved scorer loss arithmetic mismatch")
 
 
+def parameter_counts(plan):
+    """Count full-rank gates and rank-one MLP LoRA from the pinned target shapes."""
+    reference = plan.get("model_spec")
+    if reference is None:
+        if plan["model"]["name"] != "Qwen/Qwen3-0.6B-Base":
+            raise ValueError("Nonlegacy model parameter counts require a pinned model manifest")
+        return {"independent": 86016, "cutoff": 84, "lora": 344064}
+    spec = json.loads(checked(reference).read_text())
+    if spec["model"] != plan["model"]:
+        raise ValueError("Parameter-count model manifest mismatch")
+    targets = spec["targets"]
+    if not targets or len({t["module_path"] for t in targets}) != len(targets):
+        raise ValueError("Empty or duplicate parameter-count targets")
+    for target in targets:
+        shape = target["shape"]
+        if (
+            len(shape) != 2
+            or any(type(n) is not int or n < 1 for n in shape)
+            or target["rank"] != min(shape)
+        ):
+            raise ValueError("Invalid full-rank parameter-count geometry")
+    counts = {
+        "independent": sum(t["rank"] for t in targets),
+        "cutoff": len(targets),
+        "lora": sum(sum(t["shape"]) for t in targets),
+    }
+    expected_paths = [target["module_path"] for target in targets]
+    for job in plan.get("jobs", []):
+        if job["family"] != "lora" or job["source"] is None:
+            continue
+        adaptation = job["registry_entry"]["adaptation"]
+        identity = adaptation["identity"]
+        if (
+            identity["rank"] != 1
+            or identity["trainable_parameters"] != counts["lora"]
+            or identity["model"] != plan["model"]["name"]
+            or identity["revision"] != plan["model"]["revision"]
+            or adaptation["module_paths"] != expected_paths
+        ):
+            raise ValueError("Native LoRA parameter evidence disagrees with model manifest")
+    return counts
+
+
 def summarize(plan_path, output):
     plan = load_plan(plan_path)
     require_qualification(plan)
@@ -199,6 +242,7 @@ def summarize(plan_path, output):
             group_files[job["id"] + "/" + key] = reference(group_path)
             results[job["id"], key] = result
         reports[job["id"]] = report
+    counts = parameter_counts(plan)
     cells, macros, overview = [], [], {}
     for family in FAMILIES:
         family_cells = []
@@ -236,7 +280,7 @@ def summarize(plan_path, output):
         diagonal = [c for c in family_cells if c["source"] == c["destination"]]
         off = [c for c in family_cells if c["source"] != c["destination"]]
         overview[family] = {
-            "parameters": {"independent": 86016, "cutoff": 84, "lora": 344064}[family],
+            "parameters": counts[family],
             "diagonal": {
                 key: complete_mean(diagonal, key)
                 for key in ("score", "delta_base", "delta_initial")
@@ -295,6 +339,8 @@ def summarize(plan_path, output):
     summary = {
         "reporting_source": reference(__file__),
         "plan": reference(plan_path),
+        "parameter_counts": counts,
+        "parameter_count_source": plan.get("model_spec", {"legacy_model": "Qwen/Qwen3-0.6B-Base"}),
         "selected_cells": 192,
         "shared_controls": 3,
         "initialization_comparisons": {
