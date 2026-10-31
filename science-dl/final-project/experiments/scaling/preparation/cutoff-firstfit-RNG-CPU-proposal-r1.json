@@ -1,0 +1,227 @@
+{
+  "status": "CPU inspection complete; original FAIL retained; cutoff remaining7 CLOSED",
+  "original_report": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-cutoff-firstfit-FC0-c5-resource-alternative-r1/first1/fit/fever-cutoff-fit-lr1/report.json",
+    "sha256": "dee349ecdb532ed4785900b821452405288c2b6f5bf50755b9ec720593105568"
+  },
+  "original_plan": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-cutoff-firstfit-FC0-c5-resource-alternative-r1/first1/plan.json",
+    "sha256": "7648890f17a09da19d15f78a0364ffb894fd3c19603e2ec65055f40dfd868fb7"
+  },
+  "plan_identity_sha256": "641a3bf9fcd8ed25d62a2bf9f90f7bad5d5a8296c6036530a8667b739b476e7d",
+  "source": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/evaluation-deduplication/within-fit-r2/source/source-manifest.json",
+    "sha256": "3cf4219a1388c24f5521ec73377f9e103420780863630cde5c98ef26b6637992"
+  },
+  "source_head": "c5bdccf83c602c8dd96b605a27aee2ac21e9a6f6",
+  "runtime": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-checkpoint325-A100-twoGPU-micro1-r2/runtime-expected.json",
+    "sha256": "e1ee12be0d8218a43068ebfba80a91f355ab42efa9e848d85e828dde86696d6c"
+  },
+  "raw_evidence": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-cutoff-CPU-investigation-r1/CPU-evidence-and-proposal.json",
+    "sha256": "dd9de6af21e4df99fc16b19bfb4138c9b53d3bf46e5471970ec7ad022d13e837"
+  },
+  "payload_equality": {
+    "exposure": true,
+    "gates": true,
+    "optimizer": true,
+    "patience": true,
+    "position": true,
+    "rng_sha256": false,
+    "scheduler": true,
+    "selected_snapshot_sha256": true,
+    "selection": true,
+    "tokenization": true
+  },
+  "payload_content_digest_equality": {
+    "gates": true,
+    "optimizer": true,
+    "position": true,
+    "scheduler": true,
+    "exposure": true,
+    "selection": true,
+    "patience": true,
+    "selected_snapshot_sha256": true,
+    "tokenization": true,
+    "rng_sha256": false
+  },
+  "historical_rng": "55c8d8f6e557086ba14d87e0c74bda81de156310c8eb08c18a0b394bac2ea603",
+  "replayed_rng": "602583ca87de6c0a19ad4f8c9c1ed73f008a8fee3e8c880366f29ba85f37b87d",
+  "localization": {
+    "maximum_MT32_words_tested": 2048,
+    "matching_python_only_advances_MT32_words": [
+      2
+    ],
+    "one_isolated_random_random_aggregate": "55c8d8f6e557086ba14d87e0c74bda81de156310c8eb08c18a0b394bac2ea603",
+    "one_isolated_random_random_matches_historical": true,
+    "other_streams_held_fixed_to_actual_saved_step1": true,
+    "original_step2_rng_checkpoint_retained": false,
+    "meaning": "Exact digest reconstruction localizes a possible state difference; it does not identify which API/caller consumed RNG. No stored state/hash was changed."
+  },
+  "retained_rng": {
+    "saved_step1": {
+      "file": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-cutoff-firstfit-FC0-c5-resource-alternative-r1/first1/fit/fever-cutoff-fit-lr1/resume-input/rng_state.pth",
+        "sha256": "22b8a4b191ffa5a1ac9f69c5e2328ef310b36d6989485a482ce816e3a78fd465"
+      },
+      "aggregate_digest": "602583ca87de6c0a19ad4f8c9c1ed73f008a8fee3e8c880366f29ba85f37b87d",
+      "components": {
+        "torch": "7b2af431db904c69affa1dbcffa2c68e362611682119521d1285040d72dddc50",
+        "cuda": "cd71759cf64ed30f949c0d513a04e3c8499f2bf979365a50fcc73f5c0738c3bf",
+        "python": "f15198ed823e2bb5849c55b98bf28cbb2eb3c7376484f1db34c3f93f55420755",
+        "numpy": "b423a421328f490443a33f83405d7d48b86d355639ba9c15609726e68df6d0d2"
+      },
+      "equal_to_saved_step1": {
+        "torch": true,
+        "cuda": true,
+        "python": true,
+        "numpy": true
+      },
+      "python_words_from_saved_step1": 0
+    },
+    "replayed_step2": {
+      "file": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-cutoff-firstfit-FC0-c5-resource-alternative-r1/first1/fit/fever-cutoff-fit-lr1/recovery/checkpoint-2/rng_state.pth",
+        "sha256": "22b8a4b191ffa5a1ac9f69c5e2328ef310b36d6989485a482ce816e3a78fd465"
+      },
+      "aggregate_digest": "602583ca87de6c0a19ad4f8c9c1ed73f008a8fee3e8c880366f29ba85f37b87d",
+      "components": {
+        "torch": "7b2af431db904c69affa1dbcffa2c68e362611682119521d1285040d72dddc50",
+        "cuda": "cd71759cf64ed30f949c0d513a04e3c8499f2bf979365a50fcc73f5c0738c3bf",
+        "python": "f15198ed823e2bb5849c55b98bf28cbb2eb3c7376484f1db34c3f93f55420755",
+        "numpy": "b423a421328f490443a33f83405d7d48b86d355639ba9c15609726e68df6d0d2"
+      },
+      "equal_to_saved_step1": {
+        "torch": true,
+        "cuda": true,
+        "python": true,
+        "numpy": true
+      },
+      "python_words_from_saved_step1": 0
+    },
+    "main_step72": {
+      "file": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-cutoff-firstfit-FC0-c5-resource-alternative-r1/first1/fit/fever-cutoff-fit-lr1/fit/checkpoint-72/rng_state.pth",
+        "sha256": "5a7cd33b34cdd36909cfede216f81a4d3a047ed0f93d169f050754e345e36e4b"
+      },
+      "aggregate_digest": "7e50ce785f4254ad7ab706dc3a16313c55417791c57fc1c2be149b0f8b229a4f",
+      "components": {
+        "torch": "7b2af431db904c69affa1dbcffa2c68e362611682119521d1285040d72dddc50",
+        "cuda": "cd71759cf64ed30f949c0d513a04e3c8499f2bf979365a50fcc73f5c0738c3bf",
+        "python": "1c39e68f81d35b885959893a80c0482373c2ef28d49dd6c98098c4f0c8927de9",
+        "numpy": "b423a421328f490443a33f83405d7d48b86d355639ba9c15609726e68df6d0d2"
+      },
+      "equal_to_saved_step1": {
+        "torch": true,
+        "cuda": true,
+        "python": false,
+        "numpy": true
+      },
+      "python_words_from_saved_step1": 90
+    },
+    "main_step126": {
+      "file": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-cutoff-firstfit-FC0-c5-resource-alternative-r1/first1/fit/fever-cutoff-fit-lr1/fit/checkpoint-126/rng_state.pth",
+        "sha256": "f1f767b5732de6ef30e80d5a35439685e94acf4861ab2cde63c3fe74d98698db"
+      },
+      "aggregate_digest": "001a1bc268311a6841a70c89a794456005ad83fc60fc1545e07b495c8115fc17",
+      "components": {
+        "torch": "7b2af431db904c69affa1dbcffa2c68e362611682119521d1285040d72dddc50",
+        "cuda": "cd71759cf64ed30f949c0d513a04e3c8499f2bf979365a50fcc73f5c0738c3bf",
+        "python": "9cfce4f4d5f15b63a26e6732e9c3d50658b8b3b52b10a8586477c18792666b17",
+        "numpy": "b423a421328f490443a33f83405d7d48b86d355639ba9c15609726e68df6d0d2"
+      },
+      "equal_to_saved_step1": {
+        "torch": true,
+        "cuda": true,
+        "python": false,
+        "numpy": true
+      },
+      "python_words_from_saved_step1": 160
+    }
+  },
+  "selected_step": 54,
+  "final_step": 126,
+  "original_tree_files_preserved": 70,
+  "original_tree_unchanged": true,
+  "attribution": "Actual original consumer/API not identified. No W&B or network-cause claim. Original rawstep2 RNG checkpoint is absent; exact aggregate reconstruction is a CPU state witness, not a caller trace.",
+  "proposal": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-cutoff-CPU-investigation-r1/controlled-proof-PROPOSED-plan.json",
+    "sha256": "23b68cdf19d759777a90ea1b4a35b05c989cdee6264345b00dd0dce904df68dc"
+  },
+  "proposal_bindings": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-cutoff-CPU-investigation-r1/proposal-bindings.json",
+    "sha256": "c1a1931d6206e1bbbbbed85b4d7ae9fb45ddf2d2b655aa545fe075ad61b34103"
+  },
+  "existing_driver": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-reporting-ownership-r2/source/diagnose_saved_replay.py",
+    "sha256": "4d7a193780352c5514c6333b36b4ba75bfe692c66cf3fb92967f1873a71ffffd"
+  },
+  "driver_input_validation": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-cutoff-CPU-investigation-r1/driver-input-validation.txt",
+    "sha256": "a6802c3e7468da8b03aba3f1476ddee4309c2bfd0f07c816fdebd4a3d5a632d9"
+  },
+  "API_AST_equivalence": {
+    "gate_training.py:RunConfig": true,
+    "gate_training.py:EpochSampler": true,
+    "gate_training.py:identity": true,
+    "gate_training.py:_compatible_identity": true,
+    "supervised_campaign.py:RecoveryProbe": true,
+    "supervised_campaign.py:expected_exposure": true
+  },
+  "proposed_diagnostic_budget": "At most2controlled one-update branches from originalstep1 (2new optimizer updates/256new examples total), unchanged288horizon/LR1/micro1/acc128; no tracking SDK in controlled proof, all raw RNG streams compared, historical failure retained.",
+  "proposed_finalization_budget": "Only after own accepted cutoff proof:0optimizer updates; reuse selected54/final126/initial and their saved assessments; own source-restoration/digest; only missing full1964row denseFEVER assessment under unchanged guard.",
+  "base_candidate": {
+    "result": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-independent-firstfit-finalization-r2/actual-finalization/assessment/base/fever.json",
+      "sha256": "ec84dd2608aeb97dd4c0b94df6a07d0f238991cb8c5bfc5357a20dcaf1994d5a"
+    },
+    "finalization": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-independent-firstfit-finalization-r2/actual-finalization/finalization.json",
+      "sha256": "b14450d02a00ba75a0f9b672f71b0460c7f4e835c93844ceb334f427bdbee3b2"
+    },
+    "declared_profile_matches": {
+      "identity": true,
+      "tokenization": true,
+      "measurement_configuration": true,
+      "ordered_row_ids": true
+    },
+    "candidate_hardware": {
+      "host": "bumbershoot1",
+      "uuid": "GPU-9d7d0333-b823-a27a-69fc-70ce1a017cb4",
+      "name": "NVIDIA GeForce RTX 3090",
+      "torch": "2.14.1+cu126",
+      "cuda_runtime": "12.6",
+      "python": "3.13.1",
+      "driver": "580.178.04"
+    },
+    "cutoff_original_hardware": {
+      "host": "floodcity",
+      "uuid": "GPU-99a8056a-a202-2247-a469-58244896e077",
+      "name": "NVIDIA A100 80GB PCIe",
+      "torch": "2.14.1+cu126",
+      "cuda_runtime": "12.6",
+      "python": "3.13.1",
+      "driver": "575.57.08"
+    },
+    "limit": "Exact declared model/data/tokenization/scorer/software/numerics/row metadata match is evidence for reuse, not a cross-device bitwise equivalence test; root+029 must accept the hardware applicability and original dense-source binding."
+  },
+  "base_reuse_guard": {
+    "source": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/evaluation-deduplication/within-fit-r2/source/supervised_campaign.py",
+      "sha256": "4bfd322d60256006e48f914071154a625a426fbb2f4388f5735a74d4258b11bc"
+    },
+    "mode": "Within-fit only: binds within_fit directory, campaign plan, hardware, complete source profile and exact graph/state. No automatic cross-fit reuse from independent finalization.",
+    "default_finalization": "After accepted cutoff proof, zero optimizer updates and own source-graph/digest checks; only missing dense FEVER1964rows, with selected54/final126/initial reused. Separate cross-fit reuse acceptance would be required to omit this forward."
+  },
+  "inspection": {
+    "GPU_actions": 0,
+    "optimizer_updates": 0,
+    "global_python_rng_unchanged": true,
+    "active_source_runtime_changes": false,
+    "original_files_modified": false
+  },
+  "release": "Remaining7 CLOSED; no source/runtime/threshold/checkpoint/RNG edits or GPU launch. Root+029 exact review/freshFC0lease required.",
+  "review_handoff": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/handoffs/028-to-029-cutoff-firstfit-RNG-CPU-review-r1.json"
+}
