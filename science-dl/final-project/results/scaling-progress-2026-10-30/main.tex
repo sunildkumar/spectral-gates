@@ -13,7 +13,7 @@
 \newcommand{\running}{\textit{Running}}
 \newcommand{\retrying}{\textit{Retrying}}
 \begin{document}
-{\large\bfseries Spectral gates and LoRA: scaling progress}\hfill 31 October 2026, 07:17 PM EDT
+{\large\bfseries Spectral gates and LoRA: scaling progress}\hfill 31 October 2026, 07:59 PM EDT
 
 \vspace{3pt}
 {\small Selected-checkpoint assessment scores (\%; higher is better). Parameter counts refer to the learned intervention; the backbone is frozen.}
@@ -58,7 +58,7 @@ TruthfulQA MC2  & 47.64 & 47.42\textsuperscript{*} & 47.70\textsuperscript{*} & 
 \end{tabularx}
 
 \vspace{10pt}
-\textbf{Qwen3-4B}\hfill\textit{22/24 full fits accepted}
+\textbf{Qwen3-4B}\hfill\textit{23/24 full fits accepted}
 \vspace{3pt}
 \begin{tabularx}{\linewidth}{@{}lCCCC@{}}
 \toprule
@@ -67,7 +67,7 @@ Task & \method{Base}{0} & \method{Independent gates}{276,480} & \method{Cutoff g
 CounterFact     & 28.58 & 63.47 & 41.96 & 66.86 \\
 FEVER           & 75.71 & 84.62\textsuperscript{2} & 79.12\textsuperscript{2} & 86.05\textsuperscript{2} \\
 Bios Gender     & 99.41 & 99.76 & 99.41\textsuperscript{*} & 99.71 \\
-Bios Profession & 79.53 & 92.71 & 85.35 & \running \\
+Bios Profession & 79.53 & 92.71 & 85.35 & 93.20 \\
 HotpotQA        & 21.82 & 24.59 & 21.78\textsuperscript{*} & 25.91 \\
 WikidataQA      & 52.32 & 88.31 & 57.28 & \running \\
 Epistemic       & 59.00 & 100.00 & 68.33 & 100.00 \\
@@ -105,6 +105,7 @@ TruthfulQA MC2  & 52.03 & 56.70 & 52.05\textsuperscript{*} & 59.17 \\
 % 4B TruthfulLoRA report2421613599e62dc25503a8ac88c5c0f2701bf031a48d50654707fefb2017b3c9;108updates/selected99;124MC2assessmentgroups;selected59.16999201/ownbase52.02647763percent;all15checksTRUE;13selectionevents;assessmentnotselection;exactreloadvalidationreuse;replayomittednotPASS.
 % 4B HotpotLoRA report557836cdb18de295b7678c161d91cdd64425886c400c7d503abf4fcf174c78d7;105updates/selected63;13350committedexamples;2204assessmentrows;selected25.90744102/ownbase21.82395644percent;all15checksTRUE;6selectionevents;assessmentnotselection;exactreloadvalidationreuse;replayomittednotPASS.
 % 4B cutoffWiki reporta3880c3114190feade36c89bee019d023029fa91d67cf65217e3d26dcdcd714f;104updates/selected104;13296examples;2823assessmentrows;selected57.27948990/ownbase52.32022671percent;all15checksTRUE;5selectionevents;assessmentnotselection;exactreloadvalidationreuse;replayomittednotPASS.
+% Accepted23 BiosProfession LoRA: report122ca2b4b3f94f2a88344191c2cbbce400eb6caee2c7f52cf575d9a03f8747a5;0292e4c7af282adcdd87f34fb755b3e709f66255ce3fa3fc60dc7ff5e3105cc3e45;243updates/selected162;30872examples;2867assessmentrows;selected93.19846529/ownbase79.52563655percent;15checksTRUE;10fullselectionevents;exactreloadvalidationreuse;replayomittednotPASS.
 \end{document}
 
 % 4B BiosProfession independent: report6b94d9c5; root/029actualverdict663b4b7cccd6cf29d08f89271e9aed3145b40776bd6d3ed1badf0fb7366b2a1c;243updates/selected162;2658/2867selected,2280/2867ownbase;all15checksTRUE;exact-state-validationreuse verified;portable replay omitted/notPASS.
