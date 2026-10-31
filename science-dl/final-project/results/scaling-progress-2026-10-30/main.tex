@@ -13,7 +13,7 @@
 \newcommand{\running}{\textit{Running}}
 \newcommand{\retrying}{\textit{Retrying}}
 \begin{document}
-{\large\bfseries Spectral gates and LoRA: scaling progress}\hfill 31 October 2026, 12:22 AM EDT
+{\large\bfseries Spectral gates and LoRA: scaling progress}\hfill 31 October 2026, 12:28 AM EDT
 
 \vspace{3pt}
 {\small Selected-checkpoint assessment scores (\%; higher is better). Parameter counts refer to the learned intervention; the backbone is frozen.}
@@ -65,7 +65,7 @@ TruthfulQA MC2  & 47.64 & 47.42\textsuperscript{*} & 47.70\textsuperscript{*} & 
 Task & \method{Base}{0} & \method{Independent gates}{276,480} & \method{Cutoff gates}{108} & \method{Rank-1 LoRA}{1,327,104} \\
 \midrule
 CounterFact     & --- & \pending & \pending & \pending \\
-FEVER           & 75.71 & 84.62\textsuperscript{2} & \pending & \pending \\
+FEVER           & 75.71 & 84.62\textsuperscript{2} & \running & \pending \\
 Bios Gender     & --- & \pending & \pending & \pending \\
 Bios Profession & --- & \running & \pending & \pending \\
 HotpotQA        & --- & \running & \pending & \pending \\
