@@ -13,7 +13,7 @@
 \newcommand{\running}{\textit{Running}}
 \newcommand{\retrying}{\textit{Retrying}}
 \begin{document}
-{\large\bfseries Spectral gates and LoRA: scaling progress}\hfill 31 October 2026, 12:28 AM EDT
+{\large\bfseries Spectral gates and LoRA: scaling progress}\hfill 31 October 2026, 01:22 AM EDT
 
 \vspace{3pt}
 {\small Selected-checkpoint assessment scores (\%; higher is better). Parameter counts refer to the learned intervention; the backbone is frozen.}
@@ -40,7 +40,7 @@ TruthfulQA MC2  & 45.62 & 45.37 & 45.64 & 45.62 \\
 \end{tabularx}
 
 \vspace{10pt}
-\textbf{Qwen3-1.7B}\hfill\textit{23/24 full fits complete}
+\textbf{Qwen3-1.7B}\hfill\textit{24/24 full fits complete}
 \vspace{3pt}
 \begin{tabularx}{\linewidth}{@{}lCCCC@{}}
 \toprule
@@ -51,7 +51,7 @@ FEVER           & 55.40 & 82.13 & 74.85     & 83.81 \\
 Bios Gender     & 98.44 & 99.75 & 99.19     & 99.76 \\
 Bios Profession & 79.98 & 92.43 & 85.35     & 92.57 \\
 HotpotQA        & 16.42 & 20.05 & 17.56     & 21.73 \\
-WikidataQA      & 53.74 & 85.26 & 64.29     & \retrying \\
+WikidataQA      & 53.74 & 85.26 & 64.29     & 88.03 \\
 Epistemic       & 56.67 & 99.67 & 66.33     & 99.00 \\
 TruthfulQA MC2  & 47.64 & 47.42\textsuperscript{*} & 47.70\textsuperscript{*} & 47.64\textsuperscript{*} \\
 \bottomrule
@@ -66,7 +66,7 @@ Task & \method{Base}{0} & \method{Independent gates}{276,480} & \method{Cutoff g
 \midrule
 CounterFact     & --- & \pending & \pending & \pending \\
 FEVER           & 75.71 & 84.62\textsuperscript{2} & \running & \pending \\
-Bios Gender     & --- & \pending & \pending & \pending \\
+Bios Gender     & --- & \running & \pending & \pending \\
 Bios Profession & --- & \running & \pending & \pending \\
 HotpotQA        & --- & \running & \pending & \pending \\
 WikidataQA      & --- & \pending & \pending & \pending \\
@@ -78,6 +78,7 @@ TruthfulQA MC2  & --- & \pending & \pending & \pending \\
 \vspace{7pt}
 {\footnotesize\textsuperscript{*}Selected intervention initialization: training did not improve validation; initialized gates can differ from the frozen base. Retrying denotes an unchanged-configuration infrastructure retry; failed attempts remain preserved. \textsuperscript{2}The first 4B fit is accepted through controlled replay and zero-update finalization; its original RNG-check failure remains preserved. No pilot or qualification score is presented as a full-fit result. Scores use separate assessment groups, with historical monitoring exposure. Single-seed results and different tuning budgets across sizes limit comparisons.}
 
+% Final 1.7B WikiDataQA LoRA archive SHA256 65d14c8268074d4811c1ea019c6ad13918c133f17d1f9dd70da9da993b291d9a; report a1820d7cb878ef6fd57b61d39f3104f811c7efc1cef461f78279d30a1b62a223, completed412/selected338, 2823rows/allchecks true.
 % New 1.7B cutoff archives: Bios Profession a668950f8bc4eb0779607e55acc4b146dd0329659c95624efe306c9288065136 (108/selected27;2867rows); WikidataQA e7e2b9fdb02216246144368962b3a784890e411424727416f91a1b010e45e96e (156/selected78;2823rows); all checks true.
 % 4B FEVER linked acceptance SHA256 5857d5213e825773732d6bf16fd716201501c624818ebcbcffede43fd3a6aea9; selected e0aac88da79d5f3ca2d713c5710d1ffdf0d1e8e75393a507e9ae6f4b47a751d5; base ec84dd2608aeb97dd4c0b94df6a07d0f238991cb8c5bfc5357a20dcaf1994d5a; original failed report remains unchanged.
 % Bios Profession LoRA: selected assessment archive SHA256 ffec5ec5942b5cbea2942ab2121c2956510b838509521dd9aa7f3cfd987d5d48; report completed270/selected243, 2867 rows, all required checks true.
