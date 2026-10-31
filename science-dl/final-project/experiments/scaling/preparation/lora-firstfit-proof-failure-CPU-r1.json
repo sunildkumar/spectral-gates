@@ -1,0 +1,309 @@
+{
+  "status": "ACTUAL LoRA controlled proof FAILED; CPU investigation complete; no causal fix established; no retry or finalizer binding",
+  "original_report": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-LoRA-CF-selected-shared-LR-c5-B1gpu1-r5/first1/fit/fever-lora-fit-lr0.001/report.json",
+    "sha256": "db1dce7bf49a9d28281f15b67c8bf3f7f49bc86377a2b27ef9b0688d21b3a137"
+  },
+  "failed_proof_comparison": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-LoRA-controlled-proof-r1/actual-comparison/comparison.json",
+    "sha256": "b2933a88bbaa0bfc8896ff7474b6bbe59c7d7d777706f0b19dd6d82f8e396d26"
+  },
+  "actual_plan": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-LoRA-CPU-investigation-r1/controlled-proof-PROPOSED-plan.json",
+    "sha256": "f1ef55671d1d3eb77891b311668cb6f543204b7bbadbc1d9b27fa3d5703a78f3"
+  },
+  "executed_launcher": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-LoRA-CPU-investigation-r1/commands/run-controlled-proof-B1GPU1-r2.sh",
+    "sha256": "ab121fad81ad6221972b94b8f8eec979b4c9b12bbc943506d1d5d07be06a508d"
+  },
+  "executed_driver": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-LoRA-CPU-investigation-r1/sources/2a4d5c86a3345fe709f04a1722b0b5a2ac684fe0/diagnose_lora_saved_replay.py",
+    "sha256": "44aaba5be1783f71fabecc0906a4e5df4665fc0a9a022c3c547317a2fb5be6e3"
+  },
+  "tensor_evidence": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-LoRA-proof-failure-CPU-r1/tensor-comparison.json",
+    "sha256": "53846af6aaa07bf028278459cdb1dc370548800d01aa9a32aa4f2e47fa1a0581"
+  },
+  "observed": {
+    "original_next_vs_original_replayed": "Exact gates and optimizer; only aggregate RNG differs",
+    "proof_branch_a_vs_b": "All payload, raw RNG, runner and selected snapshot fields exact",
+    "each_proof_branch_vs_both_original_payloads": {
+      "adapter_error": {
+        "shape": [
+          1327104
+        ],
+        "dtype_a": "torch.float32",
+        "dtype_b": "torch.float32",
+        "elements": 1327104,
+        "unequal_elements": 798670,
+        "max_abs": 0.00015585962682962418,
+        "mean_abs": 4.557259125029009e-09,
+        "l2": 0.00018559966552809002,
+        "reference_l2": 6.242654509603297,
+        "relative_l2": 2.973088855751595e-05,
+        "all_finite": true
+      },
+      "optimizer_unequal_tensors": 432,
+      "optimizer_tensor_count": 648,
+      "optimizer_max_abs": 1.2665987014770508e-07,
+      "optimizer_param_groups_equal": true
+    },
+    "proof_vs_original_replayed_raw_checkpoint_rng": "All torch/cuda/python/numpy exact; aggregate RNG also exact",
+    "step2_metrics": {
+      "original_main": [
+        {
+          "train/step": 1,
+          "train/loss": 0.9739257690962404,
+          "train/learning_rate": 0.001,
+          "train/gradient_norm": 0.40829867124557495,
+          "train/examples_seen": 128
+        },
+        {
+          "train/step": 2,
+          "train/loss": 0.8767325221560895,
+          "train/learning_rate": 0.0009999702525000749,
+          "train/gradient_norm": 2.0542562007904053,
+          "train/examples_seen": 256
+        }
+      ],
+      "original_recovery": [
+        {
+          "train/step": 2,
+          "train/loss": 0.8767325221560895,
+          "train/learning_rate": 0.0009999702525000749,
+          "train/gradient_norm": 2.0542562007904053,
+          "train/examples_seen": 256
+        }
+      ],
+      "a": [
+        {
+          "train/step": 2,
+          "train/loss": 0.8767330714035779,
+          "train/learning_rate": 0.0009999702525000749,
+          "train/gradient_norm": 2.05425763130188,
+          "train/examples_seen": 256
+        }
+      ],
+      "b": [
+        {
+          "train/step": 2,
+          "train/loss": 0.8767330714035779,
+          "train/learning_rate": 0.0009999702525000749,
+          "train/gradient_norm": 2.05425763130188,
+          "train/examples_seen": 256
+        }
+      ]
+    }
+  },
+  "source_call_order": {
+    "original_run_job": {
+      "source": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/evaluation-deduplication/within-fit-r2/source/supervised_campaign.py",
+        "sha256": "4bfd322d60256006e48f914071154a625a426fbb2f4388f5735a74d4258b11bc"
+      },
+      "sites": [
+        {
+          "line": 1071,
+          "text": "original_logits = model(identity_inputs, use_cache=False).logits.cpu()"
+        },
+        {
+          "line": 1072,
+          "text": "handle = install_lora(model, **({} if spec is None else {\"spec\": spec}))"
+        },
+        {
+          "line": 1073,
+          "text": "codec = LoRACheckpoints(**({} if spec is None else {\"spec\": spec}))"
+        },
+        {
+          "line": 1182,
+          "text": "report[\"adapter_smoke\"] = adapter_smoke(model, tokenizer, fit, selection)"
+        },
+        {
+          "line": 1215,
+          "text": "trainer = GateTrainer("
+        },
+        {
+          "line": 1227,
+          "text": "report[\"initial_fitting\"] = fitting_loss("
+        },
+        {
+          "line": 1234,
+          "text": "report[\"adapter_smoke\"] = adapter_smoke(model, tokenizer, fit, selection)"
+        },
+        {
+          "line": 1265,
+          "text": "trainer.train(resume_from_checkpoint=str(resume_from) if resume_from else None)"
+        },
+        {
+          "line": 1347,
+          "text": "handle = codec.load("
+        },
+        {
+          "line": 1470,
+          "text": "handle = codec.load("
+        },
+        {
+          "line": 1489,
+          "text": "report[\"initial_assessment\"] = assessment("
+        },
+        {
+          "line": 1502,
+          "text": "recovery = GateTrainer("
+        },
+        {
+          "line": 1513,
+          "text": "recovery.train(resume_from_checkpoint=str(output / \"resume-input\"))"
+        },
+        {
+          "line": 1793,
+          "text": "trainer = GateTrainer("
+        }
+      ]
+    },
+    "diagnostic": {
+      "source": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-LoRA-CPU-investigation-r1/sources/2a4d5c86a3345fe709f04a1722b0b5a2ac684fe0/diagnose_lora_saved_replay.py",
+        "sha256": "44aaba5be1783f71fabecc0906a4e5df4665fc0a9a022c3c547317a2fb5be6e3"
+      },
+      "sites": [
+        {
+          "line": 127,
+          "text": "model.to(\"cpu\").eval().requires_grad_(False)"
+        },
+        {
+          "line": 136,
+          "text": "model.to(\"cuda:0\").eval().requires_grad_(False)"
+        },
+        {
+          "line": 137,
+          "text": "handle, codec = install_replay_adapter(model, spec)"
+        },
+        {
+          "line": 153,
+          "text": "trainer = GateTrainer("
+        },
+        {
+          "line": 164,
+          "text": "trainer.train(resume_from_checkpoint=str(relocated))"
+        },
+        {
+          "line": 186,
+          "text": "model.to(\"cpu\")"
+        }
+      ]
+    },
+    "shared_trainer": {
+      "source": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/evaluation-deduplication/within-fit-r2/source/gate_training.py",
+        "sha256": "61c988b2bf28e2475899854ae1ea7967677736fa22f3d213de8b057f61e28f1a"
+      },
+      "sites": [
+        {
+          "line": 372,
+          "text": "trainer.run_config.configure_model(trainer.model)"
+        },
+        {
+          "line": 459,
+          "text": "run_config.configure_model(handle.model)"
+        },
+        {
+          "line": 846,
+          "text": "self.handle.restore()"
+        },
+        {
+          "line": 850,
+          "text": "selected_handle = self.load_gate_snapshot(selected)"
+        },
+        {
+          "line": 852,
+          "text": "self.handle = self.load_gate_snapshot("
+        }
+      ]
+    }
+  },
+  "execution_contract_findings": {
+    "matched": [
+      "Exact c5 campaign, RunConfig, seeds11/13/17, LR0.001, micro1/acc128, horizon288 and policy",
+      "Native install_lora + LoRACheckpoints + backbone_digest; dense model moved to CUDA before injection in both",
+      "GateTrainer.__init__ configures checkpointing before Trainer init in both",
+      "Shared Trainer.train enables checkpointing, loads selected/current native snapshots, prepares optimizer/scheduler and restores RNG in both",
+      "TrainingDiagnostics.on_train_begin reconfigures non-reentrant checkpointing and removes embedding-gradient hook in both",
+      "Copied step1 checkpoints, restored selection, data/exposure/scheduler/tokenization and retained snapshot identity exact"
+    ],
+    "confirmed_lifecycle_omissions_in_diagnostic": [
+      "Original dense and zero-LoRA identity forwards",
+      "Original initial fitting measurement and adapter_smoke selection scoring before main training",
+      "Original complete198-step training and post-fit selected/initial assessment path before in-process recovery",
+      "Original SelectedValidationEvidence observer/seal lifecycle"
+    ],
+    "not_a_causal_finding": "These paths differ, but no saved pre-update graph/buffer/backend/first-window trace establishes that any omission caused the numerical delta. No warmup-forward experiment performed."
+  },
+  "numerical_environment": {
+    "evidence": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-LoRA-proof-failure-CPU-r1/numeric-environment-allowlist.json",
+      "sha256": "fd20bd76bca25d7c2394900193d969d4229dd99c72d88d7d3960f1eeb3fd2d19"
+    },
+    "explicit_launcher_allowlist_equal": true,
+    "current_tracking_env_sets_no_allowlist_variables": true,
+    "limits": [
+      "Current env-file contents are not proof of its contents at original launch; original plan did not hash the tracking env file.",
+      "Launcher/env-file absence does not establish inherited process environment; original and proof processes have ended.",
+      "Do not infer a cause or accept the failed numerical comparison from this file-only comparison."
+    ],
+    "no_nonallowlist_values_retained_or_exported": true
+  },
+  "nonpersistent_state": {
+    "evidence": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-LoRA-proof-failure-CPU-r1/rope-no-forward-inspection.json",
+      "sha256": "35045c616cd303935af01d1074a3b213ff1c5a2ee0e06ba3862cb63a98e42e3a"
+    },
+    "normalized_rope_type": "default",
+    "max_seq_len_cached": 32768,
+    "original_longest_fitting_tokens": 59,
+    "verified_gap": "backbone_digest uses state_dict; excludes inv_freq/original_inv_freq nonpersistent buffers, config and hooks. Tiny no-forward RoPE fixture demonstrates digest blind spot only.",
+    "source_condition": "Pinned dynamic_rope_update branches only for dynamic or longrope; default type skips cache growth/reset. No dynamic-RoPE cause is supported.",
+    "restore_coverage": "LoRAHandle.restore reinstalls original projection objects/gradient flags and deletes peft_config; it does not serialize/reset RoPE/config/hooks. preserve_evaluation_state restores modes+RNG, not all arbitrary module state.",
+    "actual_state_unavailable": "Neither original nor proof stored complete nonpersistent buffers/config/hooks/backend precision state at the replay entry boundary."
+  },
+  "minimal_fix_proposal": {
+    "status": "INVESTIGATION PROPOSAL ONLY; no executable correction or new run is admitted",
+    "justified_now": "Keep strict failed comparisons, original failed report, executed source and raw checkpoints intact. Do not bind finalizer or use local branch agreement as historical agreement.",
+    "before_any_new_execution": "Review an explicit replay-entry execution-state contract: all named buffers incl nonpersistent ones, module classes/modes/adapter switches/forward hooks, normalized config/checkpointing functions, backend numerical flags and strict numerical environment allowlist, plus hashes of collated next-window inputs. Record parameter/optimizer state before the first new update.",
+    "method_alignment": "Any later driver correction must follow a concrete observed state discrepancy. Do not add warmups speculatively, change tolerances/LR/batches/scheduler, introduce an SDK, or rerun the full fit.",
+    "historical_limit": "Additional instrumentation cannot recover unrecorded historical state. A proposed reconstruction/warmup comparison would need separate root029 scientific approval and an explicit new bounded budget; none is prepared or authorized here.",
+    "tolerance_waiver": false,
+    "caller_or_kernel_cause_identified": false
+  },
+  "costs_preserved": {
+    "original_full_fit_elapsed_seconds": 10571.679457700811,
+    "original_main_final_step": 198,
+    "original_selected_step": 144,
+    "original_in_process_recovery_updates": 1,
+    "controlled_proof_new_optimizer_updates": 2,
+    "controlled_proof_new_examples": 256,
+    "controlled_proof_branch_end_global_steps": [
+      2,
+      2
+    ],
+    "launch_record": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-LoRA-CPU-investigation-r1/orchestrator-launch-r2.json",
+      "sha256": "5d531c44ba3e1c6abddc946efb60f5867333de3ab26a214daf962e4d173f9e60"
+    },
+    "launch_to_comparison_file_write_seconds": 839.2389743328094,
+    "wall_interval_scope": "Recorded launch timestamp to comparison-file mtime; includes startup/CPU work and is not GPU kernel time or verified process-exit duration.",
+    "original_proof_budget_remaining": 0,
+    "new_budget_authorized": false
+  },
+  "preservation": {
+    "all_original_and_failed_proof_files_unchanged": true,
+    "no_full_model_loaded": true,
+    "only_tiny_RoPE_module_no_forward_fixture": true,
+    "new_forwards": 0,
+    "GPU_queries_or_actions": 0,
+    "optimizer_updates": 0,
+    "active_source_or_runtime_changes": false,
+    "finalizer_plan_exists": false,
+    "LoRA_remaining7": "CLOSED",
+    "B1GPU1": "Reassigned by root; no reservation or assumption of idleness"
+  }
+}
