@@ -166,6 +166,9 @@ def test_state_recording_captures_nonpersistent_buffers_and_preserves_rng_modes(
     monkeypatch.setattr(model, "forward", forbidden)
     first = diagnostic.capture_state(model, tmp_path / "first.pt")
     assert "fixture_nonpersistent" in first["buffers"]
+    assert "fixture_nonpersistent" in first["modules"][0]["nonpersistent_buffers"]
+    assert first["execution_config"]["attention"] == model.config._attn_implementation
+    assert first["execution_config"]["revision"] == model.config._commit_hash
     assert first["modules"][0]["forward_override"] is not None
     assert exact_equal(before, rng_components())
     assert modes == [module.training for module in model.modules()]
