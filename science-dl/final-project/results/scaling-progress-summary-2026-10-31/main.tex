@@ -8,13 +8,13 @@
 \setlength{\parskip}{6pt}
 \begin{document}
 {\large\bfseries Scaling spectral gates: progress note}\\
-{\small 31 October 2026, 08:27 AM EDT (America/New\_York). Provisional, single-seed results.}
+{\small 31 October 2026, 08:55 AM EDT (America/New\_York). Provisional, single-seed results.}
 
 \textbf{Question and method.}
 We compare independent spectral gates, a learned spectral cutoff, and rank-1 LoRA while freezing the Qwen3 backbone. The campaign spans eight tasks at 0.6B, 1.7B and 4B. Each size has 24 task-specific full fits (eight tasks times three methods); the two new sizes also have 192 selected-checkpoint transfer cells each. Extra GPUs parallelize this fixed scope.
 
 \textbf{Progress.}
-The historical 0.6B campaign is complete (24/24). The 1.7B campaign has all 24/24 verified full fits; WikidataQA LoRA finished at 88.03\%. Eight 4B fits are accepted (8/24); independent-gate fits on Bios Profession and WikidataQA are running. Overall, 56/72 full fits are complete or scientifically accepted.
+The historical 0.6B campaign is complete (24/24). The 1.7B campaign has all 24/24 verified full fits; WikidataQA LoRA finished at 88.03\%. Nine 4B fits are accepted (9/24); independent-gate fits on Bios Profession and WikidataQA are running. Overall, 57/72 full fits are complete or scientifically accepted.
 
 \begin{center}
 \begin{tabular}{lrrr}
@@ -32,13 +32,13 @@ Model & Independent gates & Cutoff gates & Rank-1 LoRA\\
 \textbf{Observed assessment results.}
 At 1.7B, Bios Profession accuracy is 79.98\% for the base, 92.43\% for independent gates, 85.35\% for cutoff gates and 92.57\% for LoRA. WikidataQA cutoff reaches 64.29\% versus 53.74\% base; its independent-gate result is 85.26\%. These are completed full-fit assessment scores, not LR-pilot scores.
 
-For the first 4B FEVER fit, independent gates reach 84.62\% versus 75.71\% dense base (+8.91 percentage points). Its original run failed a Python-RNG replay check. Acceptance links the unchanged selected checkpoint to an exact controlled replay and a zero-update finalization of the missing dense-base control and restoration checks. The original failed report and flag remain preserved; the model was not retrained. A second completed 4B independent-gate fit reaches 100.00\% on 300 Epistemic assessment rows versus 59.00\% base. HotpotQA independent gates reach 24.59\% versus 21.82\% base on 2,204 assessment rows. CounterFact independent gates reach 63.47\% versus 28.58\% base on 2,631 rows. Bios Gender reaches 99.76\% versus 99.41\% base; TruthfulQA MC2 reaches 56.70\% versus 52.03\% base on 124 groups. Epistemic cutoff reaches 68.33\% versus 59.00\% base. The cutoff FEVER fit is accepted at 79.12\% versus its own 75.71\% dense base after its separate replay proof and zero-update finalization; its historical failure remains preserved.
+For the first 4B FEVER fit, independent gates reach 84.62\% versus 75.71\% dense base (+8.91 percentage points). Its original run failed a Python-RNG replay check. Acceptance links the unchanged selected checkpoint to an exact controlled replay and a zero-update finalization of the missing dense-base control and restoration checks. The original failed report and flag remain preserved; the model was not retrained. A second completed 4B independent-gate fit reaches 100.00\% on 300 Epistemic assessment rows versus 59.00\% base. HotpotQA independent gates reach 24.59\% versus 21.82\% base on 2,204 assessment rows. CounterFact independent gates reach 63.47\% versus 28.58\% base on 2,631 rows. Bios Gender reaches 99.76\% versus 99.41\% base; TruthfulQA MC2 reaches 56.70\% versus 52.03\% base on 124 groups. Epistemic cutoff reaches 68.33\% versus 59.00\% base. The cutoff FEVER fit is accepted at 79.12\% versus its own 75.71\% dense base after its separate replay proof and zero-update finalization; its historical failure remains preserved. LoRA FEVER is accepted at 86.05\% versus 75.71\% base after its own strict prefix proof and zero-update finalization.
 
 \textbf{Transfer results.}
 The complete 1.7B transfer report is audited and published in unmerged PR108. On its fixed common-transfer sets, mean on-task gains versus base are +18.94, +7.20 and +20.29 percentage points for independent gates, cutoff and LoRA; off-task changes are -1.86, -3.11 and -0.10 points. These are descriptive averages across heterogeneous tasks. LoRA initialization remains unmeasured; each block retains its own measured controls.
 
 \textbf{What is running next.}
-B1 continues two independent-gate fits and cutoff HotpotQA/Bios Gender. The new bounded LoRA prefix proof passed strict historical adapter/optimizer and raw-RNG checks; the missing base assessment and zero-update finalization remain pending, so its score and remaining seven fits stay held. The original RNG failure and earlier failed proof remain preserved; the causal caller is unidentified. B2 runs one existing cutoff qualification case for 4B on a 4090, without changing batch size. Floodcity GPU0 runs cutoff CounterFact; three queued cutoff jobs await a reviewed continuation. Floodcity GPUs1--3 remain excluded.
+B1 continues two independent-gate fits and cutoff HotpotQA/Bios Gender. The LoRA first-fit gate is accepted; its remaining seven fits await reviewed resource admissions. Its original RNG failure and earlier failed proof remain preserved. B2 GPU0 passed the existing 4B cutoff hardware qualification; follow-up allocation is under review. Floodcity GPU0 runs cutoff CounterFact; three queued cutoff jobs await a reviewed continuation. Floodcity GPUs1--3 remain excluded.
 
 \textbf{Efficiency and interpretation.}
 Effective training batch size, FP32/eager numerics, data, objective, seeds, checkpoint-validation cadence and stopping remain fixed. Future fits reuse an exact duplicate evaluation only after state and provenance checks; incompatible evidence triggers full scoring. Assessment scores do not select checkpoints. Historical monitoring exposure, single seeds, historical task-specific versus new shared-LR tuning, and the unresolved strict 1.7B TruthfulQA shared-baseline check limit comparisons. The maintained task tables retain own-run baselines and failure caveats. Scientific acceptance does not imply PR merge approval.

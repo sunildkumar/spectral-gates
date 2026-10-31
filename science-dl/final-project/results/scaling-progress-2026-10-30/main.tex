@@ -13,7 +13,7 @@
 \newcommand{\running}{\textit{Running}}
 \newcommand{\retrying}{\textit{Retrying}}
 \begin{document}
-{\large\bfseries Spectral gates and LoRA: scaling progress}\hfill 31 October 2026, 08:27 AM EDT
+{\large\bfseries Spectral gates and LoRA: scaling progress}\hfill 31 October 2026, 08:55 AM EDT
 
 \vspace{3pt}
 {\small Selected-checkpoint assessment scores (\%; higher is better). Parameter counts refer to the learned intervention; the backbone is frozen.}
@@ -58,14 +58,14 @@ TruthfulQA MC2  & 47.64 & 47.42\textsuperscript{*} & 47.70\textsuperscript{*} & 
 \end{tabularx}
 
 \vspace{10pt}
-\textbf{Qwen3-4B}\hfill\textit{8/24 full fits accepted}
+\textbf{Qwen3-4B}\hfill\textit{9/24 full fits accepted}
 \vspace{3pt}
 \begin{tabularx}{\linewidth}{@{}lCCCC@{}}
 \toprule
 Task & \method{Base}{0} & \method{Independent gates}{276,480} & \method{Cutoff gates}{108} & \method{Rank-1 LoRA}{1,327,104} \\
 \midrule
 CounterFact     & 28.58 & 63.47 & \running & \pending \\
-FEVER           & 75.71 & 84.62\textsuperscript{2} & 79.12\textsuperscript{2} & \textit{Replay hold} \\
+FEVER           & 75.71 & 84.62\textsuperscript{2} & 79.12\textsuperscript{2} & 86.05\textsuperscript{2} \\
 Bios Gender     & 99.41 & 99.76 & \running & \pending \\
 Bios Profession & --- & \running & \pending & \pending \\
 HotpotQA        & 21.82 & 24.59 & \running & \pending \\
@@ -76,16 +76,17 @@ TruthfulQA MC2  & 52.03 & 56.70 & \pending & \pending \\
 \end{tabularx}
 
 \vspace{7pt}
-{\footnotesize\textsuperscript{*}Selected intervention initialization: training did not improve validation; initialized gates can differ from the frozen base. Replay hold: the original 4B LoRA fit failed its RNG check. An earlier bounded proof matched its branches but failed the historical adapter/optimizer comparison. A later prefix-reproduction proof exactly matches both historical adapter/optimizer references; missing base assessment and finalization are pending. The original LoRA score and remaining fits stay held. Failed attempts remain preserved. \textsuperscript{2}The 4B FEVER gate fits are accepted through their own controlled replay and zero-update finalization; their original RNG-check failures remain preserved. No pilot or qualification score is presented as a full-fit result. Scores use separate assessment groups, with historical monitoring exposure. Single-seed results and different tuning budgets across sizes limit comparisons.}
+{\footnotesize\textsuperscript{*}Selected intervention initialization: training did not improve validation; initialized gates can differ from the frozen base. \textsuperscript{2}The 4B FEVER fits are accepted through their own controlled replay and zero-update finalization; original RNG-check failures remain preserved. LoRA's earlier cold proof also failed; its later prefix-reproduction proof exactly matched historical adapter/optimizer references and retained raw RNG. No original fit was retrained. No pilot or qualification score is presented as a full-fit result. Scores use separate assessment groups, with historical monitoring exposure. Single-seed results and different tuning budgets across sizes limit comparisons.}
 
 % 4B BiosGender independent report20a6f859353a7cbcd94e81b0356b8308a11ebe91ed1d7aebb40116100a56d2b5;275/selected275;5948rows;allchecksTRUE; assessmentnotselection; omittedreplaynotPASS.
 % 4B TruthfulQA independent report05fc8ff4de0fc65b31cda4349f358641e94dfaf7cdfc668bd02e2db0f91ed9a6;54/selected27;MC2selected8c7b1442/basebd50b98b124groups;allchecksTRUE;assessmentnotselection.
 % 4B Epistemic cutoff report8ff016050dec50faa52fcf2a131228d0636aa39c76e8c6753bbfe98e2d6c2d7c;15/selected6;300rows;selected68.333/base59percent;allchecksTRUE;root029d36dcd4765606c70a4b977f505d5bc94b4191f0612338c41bbed33795e8a0812.
-% LoRA controlled proof comparison b2933a88bbaa0bfc8896ff7474b6bbe59c7d7d777706f0b19dd6d82f8e396d26 FAILED; original full fit and both branches preserved. No score accepted.
+% LoRA accepted9thfit: linked8fa4313d7bb64c2fb1bf398335370d42eb90cb2d189b9ee135a0cec6b01c2fe8;finalizerc292e89bb1e35607ae5e2b91289c565ef53f31bb90554cf54d98c607335d16cd;selectedoriginal8a4f282c86.0488798percent,base90356a0b75.712831percent,1964rows,0updates,all9checksTRUE;originalFAILunchanged.
+% LoRA controlled proof comparison b2933a88bbaa0bfc8896ff7474b6bbe59c7d7d777706f0b19dd6d82f8e396d26 FAILED; original full fit and both branches preserved. No score accepted from this failed proof; later prefix/finalizer linked acceptance is separate.
 % 4B CounterFact independent completed90/selected36; report35c8fd3d794f6900be918ef4a59fbab458d2156970add25e032040aed5e212fe;selected/base2631rows allchecksTRUE andhashesverified;assessmentnotselection.
 % 4B Hotpot independent completed105/selected42; report f71cd38808eb279b65e141c1a6333e3297d1625c101922d8650e38ceaf86c8a9, selected/base2204rows allchecksTRUE/hashverified.
 % Cutoff linked acceptance9f2a39de7937b8740afdfce3fd108e9179e3d8a6c0d3117c3d564188c7306860; own basea19d204488f7d4fee8cd0bba8ccd4db99b364792d030096881d1f13462f54323; originalFAILretained.
-% 4B cutoff report dee349ecdb532ed4785900b821452405288c2b6f5bf50755b9ec720593105568; original resume_extended_state false, selected54/final126. No accepted score or retraining.
+% 4B cutoff report dee349ecdb532ed4785900b821452405288c2b6f5bf50755b9ec720593105568; original resume_extended_state false, selected54/final126. Original report alone not accepted; separate linked acceptance recorded above. No retraining.
 % 4B Epistemic report d9293989cc6e8670c4b06b2db1b8188e4ccb8a79a0ee675d01160ceaa8982320; selected e6415535dd916f2a6fd483c8cd4af118182d1261869bf59c9542dd2705b51a9b; 300rows, completed39/selected39, allchecks true; base59percent rawarchive verified.
 % Final 1.7B WikiDataQA LoRA archive SHA256 65d14c8268074d4811c1ea019c6ad13918c133f17d1f9dd70da9da993b291d9a; report a1820d7cb878ef6fd57b61d39f3104f811c7efc1cef461f78279d30a1b62a223, completed412/selected338, 2823rows/allchecks true.
 % New 1.7B cutoff archives: Bios Profession a668950f8bc4eb0779607e55acc4b146dd0329659c95624efe306c9288065136 (108/selected27;2867rows); WikidataQA e7e2b9fdb02216246144368962b3a784890e411424727416f91a1b010e45e96e (156/selected78;2823rows); all checks true.
