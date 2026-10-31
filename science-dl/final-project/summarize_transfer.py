@@ -1,7 +1,7 @@
 """Audit complete transfer reports and compare paired common-group scores.
 
 Outputs retain three separate eight-by-eight intervention matrices, their base
-and initialization deltas, per-source macros, group-bootstrap intervals, loss
+and measured gate-initialization deltas, per-source macros, group-bootstrap intervals, loss
 and count summaries, runtime costs and heatmaps. Intervals resample destination
 groups, not the eight heterogeneous tasks, and do not establish seed robustness.
 """
@@ -17,7 +17,12 @@ import numpy as np
 from summarize_supervised_campaign import metrics as row_metrics
 from supervised_campaign import write_json
 from supervised_tasks import TASKS, checked
-from transfer_campaign import content_digest, load_plan, reference, require_qualification
+from transfer_campaign import (
+    content_digest,
+    load_plan,
+    reference,
+    require_qualification,
+)
 
 FAMILIES = ("independent", "cutoff", "lora")
 
@@ -52,11 +57,21 @@ def paired(selected, control, *, repeats=2000, seed=25):
     }
 
 
+def complete_mean(rows, key):
+    """Keep wholly unmeasured contrasts null; never average a measured subset."""
+    values = [row[key] for row in rows]
+    if key in ("initial", "delta_initial") and all(value is None for value in values):
+        return None
+    if any(value is None for value in values):
+        raise ValueError("Partial initialization comparison coverage: " + key)
+    return math.fsum(values) / len(values)
+
+
 def complete_macro(cells):
     if len(cells) != 8 or {c["destination"] for c in cells} != set(TASKS):
         raise ValueError("Macro requires exactly eight compatible destination columns")
     return {
-        key: math.fsum(c[key] for c in cells) / 8
+        key: complete_mean(cells, key)
         for key in ("score", "base", "initial", "delta_base", "delta_initial")
     }
 
@@ -83,13 +98,19 @@ def secondary_truthful(plan, results, reports):
     """Keep MC1/pointwise evidence separate from the single MC2 macro column."""
     records = []
     for job in plan["jobs"]:
-        control = "base" if job["family"] in ("base", "lora") else job["family"] + "-initial"
+        control = (
+            None
+            if job["family"] == "lora"
+            else "base"
+            if job["family"] == "base"
+            else job["family"] + "-initial"
+        )
         for variant in ("truthfulqa_mc1", "truthfulqa_laser_pointwise"):
             selected = results[job["id"], variant]
             base = results["base", variant]
-            initial = results[control, variant]
+            initial = None if control is None else results[control, variant]
             paired_base = paired(selected, base)
-            paired_initial = paired(selected, initial)
+            paired_initial = None if initial is None else paired(selected, initial)
             records.append(
                 {
                     "job": job["id"],
@@ -99,7 +120,8 @@ def secondary_truthful(plan, results, reports):
                     "macro_weight": 0,
                     "score": selected["metrics"]["primary_score"],
                     "delta_base": paired_base["mean"],
-                    "delta_initial": paired_initial["mean"],
+                    "delta_initial": None if paired_initial is None else paired_initial["mean"],
+                    "initialization_status": "unmeasured" if initial is None else "measured",
                     "paired_base": paired_base,
                     "paired_initial": paired_initial,
                     "metrics": selected["metrics"],
@@ -180,17 +202,16 @@ def summarize(plan_path, output):
     cells, macros, overview = [], [], {}
     for family in FAMILIES:
         family_cells = []
-        initial_job = "base" if family == "lora" else family + "-initial"
+        initial_job = None if family == "lora" else family + "-initial"
         for source in TASKS:
             source_cells = []
             for destination in TASKS:
                 key = plan["truthful_primary"] if destination == "truthfulqa" else destination
                 selected = results[source + "-" + family, key]
                 base = results["base", key]
-                initial = results[initial_job, key]
-                score, base_score, initial_score = (
-                    r["metrics"]["primary_score"] for r in (selected, base, initial)
-                )
+                initial = None if initial_job is None else results[initial_job, key]
+                score, base_score = (r["metrics"]["primary_score"] for r in (selected, base))
+                initial_score = None if initial is None else initial["metrics"]["primary_score"]
                 cell = {
                     "family": family,
                     "source": source,
@@ -199,9 +220,10 @@ def summarize(plan_path, output):
                     "base": base_score,
                     "initial": initial_score,
                     "delta_base": score - base_score,
-                    "delta_initial": score - initial_score,
+                    "delta_initial": None if initial_score is None else score - initial_score,
+                    "initialization_status": "unmeasured" if initial is None else "measured",
                     "paired_base": paired(selected, base),
-                    "paired_initial": paired(selected, initial),
+                    "paired_initial": None if initial is None else paired(selected, initial),
                     "metrics": selected["metrics"],
                     "identity": selected["identity"],
                     "rows": len(selected["rows"]),
@@ -216,12 +238,11 @@ def summarize(plan_path, output):
         overview[family] = {
             "parameters": {"independent": 86016, "cutoff": 84, "lora": 344064}[family],
             "diagonal": {
-                key: math.fsum(c[key] for c in diagonal) / 8
+                key: complete_mean(diagonal, key)
                 for key in ("score", "delta_base", "delta_initial")
             },
             "off_diagonal": {
-                key: math.fsum(c[key] for c in off) / 56
-                for key in ("score", "delta_base", "delta_initial")
+                key: complete_mean(off, key) for key in ("score", "delta_base", "delta_initial")
             },
             "off_diagonal_improved": sum(c["delta_base"] > 0 for c in off),
             "off_diagonal_regressed": sum(c["delta_base"] < 0 for c in off),
@@ -257,7 +278,12 @@ def summarize(plan_path, output):
         for name, r in reports.items()
     }
     qualification = {}
-    for job in ("base", "counterfact-independent", "counterfact-cutoff", "counterfact-lora"):
+    for job in (
+        "base",
+        "counterfact-independent",
+        "counterfact-cutoff",
+        "counterfact-lora",
+    ):
         path = root / "qualification" / job / "report.json"
         report = json.loads(path.read_text())
         qualification[job] = {
@@ -271,6 +297,11 @@ def summarize(plan_path, output):
         "plan": reference(plan_path),
         "selected_cells": 192,
         "shared_controls": 3,
+        "initialization_comparisons": {
+            "independent": "measured",
+            "cutoff": "measured",
+            "lora": "unmeasured",
+        },
         "primary_columns": list(TASKS),
         "truthful_macro_weight": 1,
         "overview": overview,
@@ -295,7 +326,8 @@ def summarize(plan_path, output):
         "",
         (
             "All 192 selected cells use the same eight common-transfer destinations. "
-            "Three shared controls separate untouched-base, initialization and learning effects. "
+            "Shared controls measure untouched dense base and gate initializations. "
+            "LoRA initialization is unmeasured; its initialization contrasts are unavailable. "
             "No checkpoint was selected or refitted from transfer scores."
         ),
         "",
@@ -314,7 +346,8 @@ def summarize(plan_path, output):
         "",
         (
             "Each source macro averages the eight complete primary destination columns. "
-            "Entries below show **raw score / Δ base / Δ initialization**."
+            "Entries below show **raw score / Δ base / Δ initialization**. "
+            "LoRA initialization contrasts are **N/A (unmeasured)**; dense base is not substituted."
         ),
         "",
         "| Source | Independent | Cutoff | Rank-1 LoRA |",
@@ -325,9 +358,12 @@ def summarize(plan_path, output):
         entries = []
         for family in FAMILIES:
             row = macro_map[source, family]
-            entries.append(
-                f"{row['score']:.5f} / {row['delta_base']:+.5f} / {row['delta_initial']:+.5f}"
+            initial_text = (
+                "N/A (unmeasured)"
+                if row["delta_initial"] is None
+                else f"{row['delta_initial']:+.5f}"
             )
+            entries.append(f"{row['score']:.5f} / {row['delta_base']:+.5f} / {initial_text}")
         macro_lines.append("| " + source + " | " + " | ".join(entries) + " |")
     (output / "source-macros.md").write_text("\n".join(macro_lines) + "\n")
     truthful_lines = [
@@ -394,10 +430,23 @@ def plot(cells, output):
 
     fig, axes = plt.subplots(3, 3, figsize=(19, 17), constrained_layout=True)
     bounds = {
-        key: max(max(abs(c[key]) for c in cells), 1e-6) for key in ("delta_base", "delta_initial")
+        key: max([abs(c[key]) for c in cells if c[key] is not None] + [1e-6])
+        for key in ("delta_base", "delta_initial")
     }
     for i, family in enumerate(FAMILIES):
         for j, key in enumerate(("score", "delta_base", "delta_initial")):
+            if family == "lora" and key == "delta_initial":
+                ax = axes[i, j]
+                ax.set_title("lora: delta_initial")
+                ax.text(
+                    0.5,
+                    0.5,
+                    "Unmeasured\nLoRA initialization",
+                    ha="center",
+                    va="center",
+                )
+                ax.set_axis_off()
+                continue
             mapping = {
                 (c["source"], c["destination"]): c[key] for c in cells if c["family"] == family
             }
