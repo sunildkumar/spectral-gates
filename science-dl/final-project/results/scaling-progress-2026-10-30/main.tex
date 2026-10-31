@@ -13,7 +13,7 @@
 \newcommand{\running}{\textit{Running}}
 \newcommand{\retrying}{\textit{Retrying}}
 \begin{document}
-{\large\bfseries Spectral gates and LoRA: scaling progress}\hfill 31 October 2026, 05:26 AM EDT
+{\large\bfseries Spectral gates and LoRA: scaling progress}\hfill 31 October 2026, 05:55 AM EDT
 
 \vspace{3pt}
 {\small Selected-checkpoint assessment scores (\%; higher is better). Parameter counts refer to the learned intervention; the backbone is frozen.}
@@ -58,18 +58,18 @@ TruthfulQA MC2  & 47.64 & 47.42\textsuperscript{*} & 47.70\textsuperscript{*} & 
 \end{tabularx}
 
 \vspace{10pt}
-\textbf{Qwen3-4B}\hfill\textit{4/24 full fits accepted}
+\textbf{Qwen3-4B}\hfill\textit{5/24 full fits accepted}
 \vspace{3pt}
 \begin{tabularx}{\linewidth}{@{}lCCCC@{}}
 \toprule
 Task & \method{Base}{0} & \method{Independent gates}{276,480} & \method{Cutoff gates}{108} & \method{Rank-1 LoRA}{1,327,104} \\
 \midrule
-CounterFact     & --- & \running & \running & \pending \\
+CounterFact     & 28.58 & 63.47 & \running & \pending \\
 FEVER           & 75.71 & 84.62\textsuperscript{2} & 79.12\textsuperscript{2} & \textit{RNG hold} \\
 Bios Gender     & --- & \running & \pending & \pending \\
 Bios Profession & --- & \running & \pending & \pending \\
 HotpotQA        & 21.82 & 24.59 & \pending & \pending \\
-WikidataQA      & --- & \pending & \pending & \pending \\
+WikidataQA      & --- & \running & \pending & \pending \\
 Epistemic       & 59.00 & 100.00 & \pending & \pending \\
 TruthfulQA MC2  & --- & \running & \pending & \pending \\
 \bottomrule
@@ -78,6 +78,7 @@ TruthfulQA MC2  & --- & \running & \pending & \pending \\
 \vspace{7pt}
 {\footnotesize\textsuperscript{*}Selected intervention initialization: training did not improve validation; initialized gates can differ from the frozen base. RNG hold: the 4B LoRA fit trained to step 198 but failed its replay RNG check; its score is withheld and remaining fits are gated. Failed attempts remain preserved. \textsuperscript{2}The 4B FEVER gate fits are accepted through their own controlled replay and zero-update finalization; their original RNG-check failures remain preserved. No pilot or qualification score is presented as a full-fit result. Scores use separate assessment groups, with historical monitoring exposure. Single-seed results and different tuning budgets across sizes limit comparisons.}
 
+% 4B CounterFact independent completed90/selected36; report35c8fd3d794f6900be918ef4a59fbab458d2156970add25e032040aed5e212fe;selected/base2631rows allchecksTRUE andhashesverified;assessmentnotselection.
 % 4B Hotpot independent completed105/selected42; report f71cd38808eb279b65e141c1a6333e3297d1625c101922d8650e38ceaf86c8a9, selected/base2204rows allchecksTRUE/hashverified.
 % Cutoff linked acceptance9f2a39de7937b8740afdfce3fd108e9179e3d8a6c0d3117c3d564188c7306860; own basea19d204488f7d4fee8cd0bba8ccd4db99b364792d030096881d1f13462f54323; originalFAILretained.
 % 4B cutoff report dee349ecdb532ed4785900b821452405288c2b6f5bf50755b9ec720593105568; original resume_extended_state false, selected54/final126. No accepted score or retraining.
