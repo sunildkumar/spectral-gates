@@ -5,6 +5,11 @@ controlled replay proof. It validates the original step-54 selection, step-126
 final checkpoint and saved assessments, restores the selected adapter through
 the maintained codec, and measures only the missing dense-base assessment.
 Scientific acceptance remains a separate auditor decision.
+
+Run from the prepared immutable source composition: the original executed c5
+snapshot (including its checkpointing overlays) plus this finalizer. The source
+manifest records both origins; a plain c5 Git checkout is not that execution
+environment.
 """
 
 import argparse
