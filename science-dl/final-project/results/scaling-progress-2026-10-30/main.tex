@@ -13,7 +13,7 @@
 \newcommand{\running}{\textit{Running}}
 \newcommand{\retrying}{\textit{Retrying}}
 \begin{document}
-{\large\bfseries Spectral gates and LoRA: scaling progress}\hfill 30 October 2026, 09:00 PM EDT
+{\large\bfseries Spectral gates and LoRA: scaling progress}\hfill 30 October 2026, 09:49 PM EDT
 
 \vspace{3pt}
 {\small Selected-checkpoint assessment scores (\%; higher is better). Parameter counts refer to the learned intervention; the backbone is frozen.}
@@ -40,7 +40,7 @@ TruthfulQA MC2  & 45.62 & 45.37 & 45.64 & 45.62 \\
 \end{tabularx}
 
 \vspace{10pt}
-\textbf{Qwen3-1.7B}\hfill\textit{19/24 full fits complete}
+\textbf{Qwen3-1.7B}\hfill\textit{20/24 full fits complete}
 \vspace{3pt}
 \begin{tabularx}{\linewidth}{@{}lCCCC@{}}
 \toprule
@@ -50,7 +50,7 @@ CounterFact     & 23.15 & 56.21 & 33.68     & 61.16 \\
 FEVER           & 55.40 & 82.13 & 74.85     & 83.81 \\
 Bios Gender     & 98.44 & 99.75 & 99.19     & 99.76 \\
 Bios Profession & 79.98 & 92.43 & \running  & \retrying \\
-HotpotQA        & 16.42 & 20.05 & \running  & 21.73 \\
+HotpotQA        & 16.42 & 20.05 & 17.56     & 21.73 \\
 WikidataQA      & 53.74 & 85.26 & \running  & \retrying \\
 Epistemic       & 56.67 & 99.67 & 66.33     & 99.00 \\
 TruthfulQA MC2  & 47.64 & 47.42\textsuperscript{*} & 47.70\textsuperscript{*} & 47.64\textsuperscript{*} \\
@@ -78,6 +78,7 @@ TruthfulQA MC2  & --- & \pending & \pending & \pending \\
 \vspace{7pt}
 {\footnotesize\textsuperscript{*}Selected intervention initialization: training did not improve validation; initialized gates can differ from the frozen base. Retrying denotes an unchanged-configuration infrastructure retry; failed attempts remain preserved. The first 4B fit failed a required RNG-state replay check and is not counted complete. No pilot or qualification score is presented as a full-fit result. Scores use separate assessment groups, with historical monitoring exposure. Single-seed results and different tuning budgets across sizes limit comparisons.}
 
+% HotpotQA cutoff: selected generation archive SHA256 9e415f7888b99001bb4eed34c548dd46042dc896d5f9e0bff43de182db71f9e2; report completed84/selected21, 2204 assessment rows, all required checks true.
 % New cutoff selected assessment archive hashes: CounterFact d9daa366fd83e6beda8815b4ea4e5a21fc68900525d3b1f9bec41f9b5de59cf3; Bios Gender 79d0bb52c407422f35a727182e7f0768d9c0163d4671b4a10030f08dd826aaec.
 % HotpotQA LoRA: selected generation archive SHA256 85eb01205a07a11e258bc97eedb8312a7cfd7200a79ee7e98576b3ccbc9ff7a9; report completed189/selected126.
 % New cutoff TruthfulQA: runtime-incident-retries/root-identical-r1/truthfulqa-cutoff/fit/truthfulqa-cutoff-fit-lr0.3/report.json; selected MC2 archive SHA256 8df04b51528b0e6f280069ab653bfed8ec95c76757740e1a8a1815a15fd32a45.
