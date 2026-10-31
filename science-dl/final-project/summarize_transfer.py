@@ -202,11 +202,44 @@ def parameter_counts(plan):
     return counts
 
 
-def summarize(plan_path, output):
-    plan = load_plan(plan_path)
+def reporting_plans(plan_path):
+    """Resolve hash-bound prior scopes once; retain their real execution identities."""
+    pending = [reference(plan_path)]
+    seen, plans = {}, []
+    while pending:
+        ref = pending.pop(0)
+        path = Path(ref["path"]).resolve()
+        if path in seen:
+            if seen[path] != ref["sha256"]:
+                raise ValueError("Conflicting execution-plan reference")
+            continue
+        checked(ref)
+        plan = load_plan(path)
+        seen[path] = ref["sha256"]
+        plans.append((path, plan))
+        pending.extend(plan.get("previous_plans", []))
+    pairs = [
+        (j["source"], j["family"]) for _, p in plans for j in p["jobs"] if j["source"] is not None
+    ]
+    expected = {(task, family) for task in TASKS for family in FAMILIES}
+    if len(pairs) != len(set(pairs)) or set(pairs) != expected:
+        raise ValueError(
+            "Exactly192 disjoint selected cells across complete source families required"
+        )
+    first = plans[0][1]
+    for _, plan in plans:
+        if any(
+            plan.get(k) != first.get(k)
+            for k in ("model", "model_spec", "contract", "batch_size", "audit", "truthful_primary")
+        ):
+            raise ValueError("Incompatible model or common assessment scope")
+    return plans
+
+
+def audit_scope(plan_path, plan, output, label):
+    """Audit original archives directly; never copy or relabel execution reports."""
     require_qualification(plan)
-    root, output = Path(plan["artifact_root"]), Path(output)
-    output.mkdir(parents=True, exist_ok=False)
+    root = Path(plan["artifact_root"])
     reports, results, group_files = {}, {}, {}
     measurement = None
     for job in plan["jobs"]:
@@ -234,7 +267,7 @@ def summarize(plan_path, output):
             result = json.loads(checked(ref).read_text())
             audit = plan["audit"]["columns"][key]
             audit_result(result, audit, config)
-            group_path = output / "groups" / job["id"] / (key + ".jsonl")
+            group_path = output / "groups" / label / job["id"] / (key + ".jsonl")
             group_path.parent.mkdir(parents=True, exist_ok=True)
             group_path.write_text(
                 "".join(json.dumps(row, allow_nan=False) + "\n" for row in group_metrics(result))
@@ -242,9 +275,85 @@ def summarize(plan_path, output):
             group_files[job["id"] + "/" + key] = reference(group_path)
             results[job["id"], key] = result
         reports[job["id"]] = report
+    return {
+        "path": plan_path,
+        "reference": reference(plan_path),
+        "plan": plan,
+        "root": root,
+        "label": label,
+        "reports": reports,
+        "report_refs": {name: reference(root / "runs" / name / "report.json") for name in reports},
+        "results": results,
+        "group_files": group_files,
+        "measurement": measurement,
+    }
+
+
+def shared_base_identity(scopes):
+    """Retain a strict cross-scope diagnostic without substituting any baseline."""
+    comparisons = []
+    for index, left in enumerate(scopes):
+        for right in scopes[index + 1 :]:
+            for key in left["plan"]["audit"]["columns"]:
+                a, b = left["results"]["base", key], right["results"]["base", key]
+                # Row identity and full ordered coverage already passed audit_scope.
+                differences = [
+                    v["primary_score"] - u["primary_score"]
+                    for u, v in zip(a["rows"], b["rows"], strict=True)
+                ]
+                passed = all(
+                    math.isclose(
+                        u["primary_score"], v["primary_score"], rel_tol=1e-12, abs_tol=1e-12
+                    )
+                    for u, v in zip(a["rows"], b["rows"], strict=True)
+                )
+                comparisons.append(
+                    {
+                        "column": key,
+                        "left": left["reports"]["base"]["columns"][key],
+                        "right": right["reports"]["base"]["columns"][key],
+                        "scalar_difference": b["metrics"]["primary_score"]
+                        - a["metrics"]["primary_score"],
+                        "maximum_absolute_row_difference": max(map(abs, differences)),
+                        "passed": passed,
+                    }
+                )
+    return {
+        "passed": all(c["passed"] for c in comparisons),
+        "relative_tolerance": 1e-12,
+        "absolute_tolerance": 1e-12,
+        "comparisons": comparisons,
+        "interpretation": "Own-scope paired contrasts only; baseline equality is not assumed or forced. A FAIL remains visible, not waived.",
+    }
+
+
+def summarize(plan_path, output):
+    inputs = reporting_plans(plan_path)
+    output = Path(output)
+    output.mkdir(parents=True, exist_ok=False)
+    scopes = [audit_scope(path, plan, output, plan["identity_sha256"]) for path, plan in inputs]
+    if any(scope["measurement"] != scopes[0]["measurement"] for scope in scopes):
+        raise ValueError(
+            "Incompatible model/scorer/runtime measurement configuration across scopes"
+        )
+    by_family = {}
+    for scope in scopes:
+        for job in scope["plan"]["jobs"]:
+            if job["source"] is not None:
+                by_family[job["family"]] = scope
+    plan = inputs[0][1]
     counts = parameter_counts(plan)
+    base_check = shared_base_identity(scopes)
+    group_files = {
+        f"{scope['label']}/{key}": value
+        for scope in scopes
+        for key, value in scope["group_files"].items()
+    }
     cells, macros, overview = [], [], {}
     for family in FAMILIES:
+        scope = by_family[family]
+        results, reports = scope["results"], scope["reports"]
+        plan = scope["plan"]
         family_cells = []
         initial_job = None if family == "lora" else family + "-initial"
         for source in TASKS:
@@ -273,6 +382,13 @@ def summarize(plan_path, output):
                     "rows": len(selected["rows"]),
                     "groups": len({r["group_id"] for r in selected["rows"]}),
                     "evidence": reports[source + "-" + family]["columns"][key],
+                    "execution_plan": scope["reference"],
+                    "report_evidence": scope["report_refs"][source + "-" + family],
+                    "base_report_evidence": scope["report_refs"]["base"],
+                    "base_evidence": reports["base"]["columns"][key],
+                    "initial_evidence": None
+                    if initial_job is None
+                    else reports[initial_job]["columns"][key],
                 }
                 family_cells.append(cell)
                 source_cells.append(cell)
@@ -304,7 +420,15 @@ def summarize(plan_path, output):
         cells.extend(family_cells)
     if len(cells) != 192 or len(macros) != 24:
         raise ValueError("All three 8x8 selected matrices required")
-    secondary = secondary_truthful(plan, results, reports)
+    secondary = []
+    for scope in scopes:
+        for row in secondary_truthful(scope["plan"], scope["results"], scope["reports"]):
+            variant = row["variant"]
+            row["execution_plan"] = scope["reference"]
+            row["report_evidence"] = scope["report_refs"][row["job"]]
+            row["base_report_evidence"] = scope["report_refs"]["base"]
+            row["base_evidence"] = scope["reports"]["base"]["columns"][variant]
+            secondary.append(row)
     for filename, records in (
         ("cells.jsonl", cells),
         ("macros.jsonl", macros),
@@ -313,36 +437,41 @@ def summarize(plan_path, output):
         (output / filename).write_text(
             "".join(json.dumps(r, allow_nan=False) + "\n" for r in records)
         )
-    costs = {
-        name: {
-            "seconds": r["seconds"],
-            "worker_running_peak_vram_bytes": r["peak_vram_bytes"],
-            "device": r["device"],
-        }
-        for name, r in reports.items()
-    }
-    qualification = {}
-    for job in (
-        "base",
-        "counterfact-independent",
-        "counterfact-cutoff",
-        "counterfact-lora",
-    ):
-        path = root / "qualification" / job / "report.json"
-        report = json.loads(path.read_text())
-        qualification[job] = {
-            "seconds": report["seconds"],
-            "peak_vram_bytes": report["peak_vram_bytes"],
-            "report": reference(path),
-            "memory_scope": "Running peak within the qualification worker process.",
-        }
+    costs, qualification, report_refs = {}, {}, {}
+    for scope in scopes:
+        for name, r in scope["reports"].items():
+            label = scope["label"] + "/" + name
+            costs[label] = {
+                "seconds": r["seconds"],
+                "worker_running_peak_vram_bytes": r["peak_vram_bytes"],
+                "device": r["device"],
+            }
+            report_refs[label] = scope["report_refs"][name]
+        families = {j["family"] for j in scope["plan"]["jobs"] if j["source"] is not None}
+        for family in ("base", *(f for f in FAMILIES if f in families)):
+            job = "base" if family == "base" else "counterfact-" + family
+            path = scope["root"] / "qualification" / job / "report.json"
+            r = json.loads(path.read_text())
+            qualification[scope["label"] + "/" + job] = {
+                "seconds": r["seconds"],
+                "peak_vram_bytes": r["peak_vram_bytes"],
+                "report": reference(path),
+                "memory_scope": "Running peak within the qualification worker process.",
+            }
     summary = {
         "reporting_source": reference(__file__),
         "plan": reference(plan_path),
         "parameter_counts": counts,
         "parameter_count_source": plan.get("model_spec", {"legacy_model": "Qwen/Qwen3-0.6B-Base"}),
         "selected_cells": 192,
-        "shared_controls": 3,
+        "execution_plans": [reference(path) for path, _ in inputs],
+        "shared_controls": sum(
+            j["source"] is None for scope in scopes for j in scope["plan"]["jobs"]
+        ),
+        "baseline_mode": "Measured own-scope controls; no cross-scope substitution or equality claim",
+        "shared_base_identity": base_check,
+        "publication_status": "scope-paired; shared-base identity "
+        + ("PASS" if base_check["passed"] else "FAILED"),
         "initialization_comparisons": {
             "independent": "measured",
             "cutoff": "measured",
@@ -363,7 +492,7 @@ def summarize(plan_path, output):
         "Intervals resample paired destination groups conditional on fixed checkpoints. "
         "Assessment has historical project access; exact overlap exclusions do not prove semantic or pretraining decontamination. "
         "Positive/negative counts include tiny numerical differences and are sign counts, not significance counts.",
-        "reports": {name: reference(root / "runs" / name / "report.json") for name in reports},
+        "reports": report_refs,
     }
     write_json(output / "summary.json", summary)
     plot(cells, output)
@@ -372,10 +501,14 @@ def summarize(plan_path, output):
         "",
         (
             "All 192 selected cells use the same eight common-transfer destinations. "
-            "Shared controls measure untouched dense base and gate initializations. "
+            "Each source uses its own execution scope's measured dense base and gate initialization. "
             "LoRA initialization is unmeasured; its initialization contrasts are unavailable. "
             "No checkpoint was selected or refitted from transfer scores."
         ),
+        "",
+        "Shared-base identity check: **"
+        + ("PASS" if base_check["passed"] else "FAILED")
+        + "** (tolerance1e-12). Own-scope paired contrasts retain their original baselines; a failure is not waived.",
         "",
         "| Family | Parameters | Diagonal Δ base | Off-diagonal Δ base | Off-diagonal improved / regressed |",
         "|---|---:|---:|---:|---:|",
@@ -420,12 +553,15 @@ def summarize(plan_path, output):
         "| Family / fitting source | MC1 score / Δ base | Pointwise score / Δ base |",
         "|---|---:|---:|",
     ]
-    secondary_map = {(row["job"], row["variant"]): row for row in secondary}
-    for job in plan["jobs"]:
-        label = job["id"]
+    secondary_map = {
+        (row["execution_plan"]["sha256"], row["job"], row["variant"]): row for row in secondary
+    }
+    scoped_jobs = [(scope, job) for scope in scopes for job in scope["plan"]["jobs"]]
+    for scope, job in scoped_jobs:
+        label = scope["label"][:12] + "/" + job["id"]
         entries = []
         for variant in ("truthfulqa_mc1", "truthfulqa_laser_pointwise"):
-            row = secondary_map[job["id"], variant]
+            row = secondary_map[scope["reference"]["sha256"], job["id"], variant]
             entries.append(f"{row['score']:.5f} / {row['delta_base']:+.5f}")
         truthful_lines.append("| " + label + " | " + " | ".join(entries) + " |")
     (output / "truthful-secondary.md").write_text("\n".join(truthful_lines) + "\n")
