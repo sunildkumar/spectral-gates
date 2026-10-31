@@ -13,7 +13,7 @@
 \newcommand{\running}{\textit{Running}}
 \newcommand{\retrying}{\textit{Retrying}}
 \begin{document}
-{\large\bfseries Spectral gates and LoRA: scaling progress}\hfill 31 October 2026, 07:36 AM EDT
+{\large\bfseries Spectral gates and LoRA: scaling progress}\hfill 31 October 2026, 08:00 AM EDT
 
 \vspace{3pt}
 {\small Selected-checkpoint assessment scores (\%; higher is better). Parameter counts refer to the learned intervention; the backbone is frozen.}
@@ -58,7 +58,7 @@ TruthfulQA MC2  & 47.64 & 47.42\textsuperscript{*} & 47.70\textsuperscript{*} & 
 \end{tabularx}
 
 \vspace{10pt}
-\textbf{Qwen3-4B}\hfill\textit{7/24 full fits accepted}
+\textbf{Qwen3-4B}\hfill\textit{8/24 full fits accepted}
 \vspace{3pt}
 \begin{tabularx}{\linewidth}{@{}lCCCC@{}}
 \toprule
@@ -70,16 +70,17 @@ Bios Gender     & 99.41 & 99.76 & \running & \pending \\
 Bios Profession & --- & \running & \pending & \pending \\
 HotpotQA        & 21.82 & 24.59 & \running & \pending \\
 WikidataQA      & --- & \running & \pending & \pending \\
-Epistemic       & 59.00 & 100.00 & \running & \pending \\
+Epistemic       & 59.00 & 100.00 & 68.33 & \pending \\
 TruthfulQA MC2  & 52.03 & 56.70 & \pending & \pending \\
 \bottomrule
 \end{tabularx}
 
 \vspace{7pt}
-{\footnotesize\textsuperscript{*}Selected intervention initialization: training did not improve validation; initialized gates can differ from the frozen base. Replay hold: the original 4B LoRA fit failed its RNG check. A separate bounded proof matches its two branches but fails the historical adapter/optimizer comparison; its score and remaining LoRA fits stay held. Failed attempts remain preserved. \textsuperscript{2}The 4B FEVER gate fits are accepted through their own controlled replay and zero-update finalization; their original RNG-check failures remain preserved. No pilot or qualification score is presented as a full-fit result. Scores use separate assessment groups, with historical monitoring exposure. Single-seed results and different tuning budgets across sizes limit comparisons.}
+{\footnotesize\textsuperscript{*}Selected intervention initialization: training did not improve validation; initialized gates can differ from the frozen base. Replay hold: the original 4B LoRA fit failed its RNG check. An earlier bounded proof matched its branches but failed the historical adapter/optimizer comparison. A prefix-reproduction test is running. The original LoRA score and remaining fits stay held. Failed attempts remain preserved. \textsuperscript{2}The 4B FEVER gate fits are accepted through their own controlled replay and zero-update finalization; their original RNG-check failures remain preserved. No pilot or qualification score is presented as a full-fit result. Scores use separate assessment groups, with historical monitoring exposure. Single-seed results and different tuning budgets across sizes limit comparisons.}
 
 % 4B BiosGender independent report20a6f859353a7cbcd94e81b0356b8308a11ebe91ed1d7aebb40116100a56d2b5;275/selected275;5948rows;allchecksTRUE; assessmentnotselection; omittedreplaynotPASS.
 % 4B TruthfulQA independent report05fc8ff4de0fc65b31cda4349f358641e94dfaf7cdfc668bd02e2db0f91ed9a6;54/selected27;MC2selected8c7b1442/basebd50b98b124groups;allchecksTRUE;assessmentnotselection.
+% 4B Epistemic cutoff report8ff016050dec50faa52fcf2a131228d0636aa39c76e8c6753bbfe98e2d6c2d7c;15/selected6;300rows;selected68.333/base59percent;allchecksTRUE;root029d36dcd4765606c70a4b977f505d5bc94b4191f0612338c41bbed33795e8a0812.
 % LoRA controlled proof comparison b2933a88bbaa0bfc8896ff7474b6bbe59c7d7d777706f0b19dd6d82f8e396d26 FAILED; original full fit and both branches preserved. No score accepted.
 % 4B CounterFact independent completed90/selected36; report35c8fd3d794f6900be918ef4a59fbab458d2156970add25e032040aed5e212fe;selected/base2631rows allchecksTRUE andhashesverified;assessmentnotselection.
 % 4B Hotpot independent completed105/selected42; report f71cd38808eb279b65e141c1a6333e3297d1625c101922d8650e38ceaf86c8a9, selected/base2204rows allchecksTRUE/hashverified.
