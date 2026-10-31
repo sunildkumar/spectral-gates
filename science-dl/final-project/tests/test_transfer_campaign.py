@@ -46,6 +46,7 @@ def independent_inputs(tmp_path, monkeypatch):
         "runtime": "fixture",
         "runtime_manifest": transfer.reference(spec_file),
         "model_cache": str(tmp_path),
+        "lease_root": str(tmp_path / "shared-leases"),
     }
     plan_path = tmp_path / "source-plan.json"
     plan_path.write_text(json.dumps(source_plan))
@@ -121,6 +122,7 @@ def scoped_plan(inputs, **kwargs):
 def test_explicit_independent_scope_binds_64_cells_without_lora_inputs(independent_inputs):
     plan = scoped_plan(independent_inputs)
     assert plan["source_families"] == ["independent"]
+    assert plan["lease_root"] == str(independent_inputs.directory / "shared-leases")
     assert plan["selected_primary_cells"] == 64
     assert len(plan["jobs"]) == 10
     assert {j["id"] for j in plan["jobs"] if j["source"] is None} == {

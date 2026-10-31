@@ -297,6 +297,7 @@ def make_plan(
         "source_head": head,
         "dependency_head": DEPENDENCY,
         "artifact_root": str(Path(output).resolve()),
+        **({"lease_root": gate_plan["lease_root"]} if "lease_root" in gate_plan else {}),
         "contract": old_plan["contract"],
         "registries": registries,
         "factors_root": gate_plan["factors_root"],
@@ -592,7 +593,7 @@ def worker(path, index, approval):
     hardware(device)
     torch.backends.cuda.matmul.allow_tf32 = False
     torch.backends.cudnn.allow_tf32 = False
-    with lease(Path(plan["artifact_root"]), device, "transfer-worker"):
+    with lease(Path(plan.get("lease_root", plan["artifact_root"])), device, "transfer-worker"):
         while True:
             job = claim(plan)
             if job is None:
@@ -664,7 +665,9 @@ def main():
         hardware(device)
         torch.backends.cuda.matmul.allow_tf32 = False
         torch.backends.cudnn.allow_tf32 = False
-        with lease(Path(plan["artifact_root"]), device, "transfer-qualification"):
+        with lease(
+            Path(plan.get("lease_root", plan["artifact_root"])), device, "transfer-qualification"
+        ):
             for family in qualification_families(plan):
                 job = next(
                     j
