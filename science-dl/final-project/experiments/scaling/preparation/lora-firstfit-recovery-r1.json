@@ -1,0 +1,131 @@
+{
+  "status": "CPU preparation complete; no GPU launch; root029 review required for proof and separate actual-proof-gated finalization",
+  "proof": {
+    "status": "Own LoRA bounded proof CODE/CPU READY; root+029 exact review required; not launched",
+    "original_plan": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-LoRA-CF-selected-shared-LR-c5-B1gpu1-r5/first1/plan.json",
+      "sha256": "d3d1d73f1e6f8f94b009fda4f50e5d3b726380ea8f7923218f7daeb9f473bf2c"
+    },
+    "original_report": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-LoRA-CF-selected-shared-LR-c5-B1gpu1-r5/first1/fit/fever-lora-fit-lr0.001/report.json",
+      "sha256": "db1dce7bf49a9d28281f15b67c8bf3f7f49bc86377a2b27ef9b0688d21b3a137"
+    },
+    "CPU_evidence": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-LoRA-CPU-investigation-r1/CPU-evidence-and-proposal.json",
+      "sha256": "25df042fda0612cf5c094ff75a5c3951f5ba04753bcd2f5897af28574e70eb2b"
+    },
+    "source": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-LoRA-CPU-investigation-r1/sources/2a4d5c86a3345fe709f04a1722b0b5a2ac684fe0/source-manifest.json",
+      "sha256": "4c65b33c7b5c9c2ce007438404b601d74da45cdf8883d9921c32f69fdfb64cfa"
+    },
+    "source_head": "2a4d5c86a3345fe709f04a1722b0b5a2ac684fe0",
+    "base_source": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/evaluation-deduplication/within-fit-r2/source/source-manifest.json",
+      "sha256": "3cf4219a1388c24f5521ec73377f9e103420780863630cde5c98ef26b6637992"
+    },
+    "base_files_unchanged": 207,
+    "new_method_glue": [
+      "diagnose_lora_saved_replay.py",
+      "finalize_lora_first4b.py",
+      "tests/test_lora_firstfit_recovery.py"
+    ],
+    "proof_plan": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-LoRA-CPU-investigation-r1/controlled-proof-PROPOSED-plan.json",
+      "sha256": "f1ef55671d1d3eb77891b311668cb6f543204b7bbadbc1d9b27fa3d5703a78f3"
+    },
+    "launcher": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-LoRA-CPU-investigation-r1/commands/run-controlled-proof-B1GPU1.sh",
+      "sha256": "68086758c376221985457eac1257bcdea31e58781ac54734ac6891193c7dbb59"
+    },
+    "driver": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-LoRA-CPU-investigation-r1/sources/2a4d5c86a3345fe709f04a1722b0b5a2ac684fe0/diagnose_lora_saved_replay.py",
+      "sha256": "44aaba5be1783f71fabecc0906a4e5df4665fc0a9a022c3c547317a2fb5be6e3"
+    },
+    "root_command_after_exact_review": "ssh bumbershoot1 bash /millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-LoRA-CPU-investigation-r1/commands/run-controlled-proof-B1GPU1.sh f1ef55671d1d3eb77891b311668cb6f543204b7bbadbc1d9b27fa3d5703a78f3",
+    "CPU_tests": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/lora-firstfit-recovery-cpu-tests-r1.xml",
+      "sha256": "9a9b2ba0289ee432855e03c7f1ce6c1867a4d6703458b5bb49aee7e26ea1fd8b"
+    },
+    "CPU_tests_passed": 7,
+    "ruff": "PASS",
+    "bash_n": "PASS; launcher not executed",
+    "input_files": 224,
+    "checkpoint_files": 9,
+    "actual_scientific_budget": {
+      "optimizer_updates": 2,
+      "new_examples": 256,
+      "per_branch_new_updates": 1,
+      "start_global_step": 1,
+      "end_global_step": 2,
+      "unchanged_scheduler_horizon": 288,
+      "microbatch": 1,
+      "accumulation": 128,
+      "learning_rate": 0.001
+    },
+    "finalizer": "Prepared native-LoRA source included; separate zero-update plan remains unbound until own actual proof+029 PASS. selected144/final198 preserved; own B1GPU1 dense FEVER1964 once; no selected rescore/cross-method cache.",
+    "remaining7": "LoRA CLOSED; cutoff own linked acceptance handled separately",
+    "GPU_launches_by028": 0,
+    "no_original_or_runtime_changes": true,
+    "input_validation_only": "PASS; all224 bound inputs and9 checkpoint files verified, no model/GPU execution",
+    "driver_validation": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-LoRA-CPU-investigation-r1/driver-input-validation.txt",
+      "sha256": "a6802c3e7468da8b03aba3f1476ddee4309c2bfd0f07c816fdebd4a3d5a632d9"
+    }
+  },
+  "finalizer_preparation": {
+    "status": "CODE/CPU INPUTS READY; executable finalizer plan NOT bound until own actual proof+029verdict PASS",
+    "source": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-LoRA-CPU-investigation-r1/sources/2a4d5c86a3345fe709f04a1722b0b5a2ac684fe0/source-manifest.json",
+      "sha256": "4c65b33c7b5c9c2ce007438404b601d74da45cdf8883d9921c32f69fdfb64cfa"
+    },
+    "source_head": "2a4d5c86a3345fe709f04a1722b0b5a2ac684fe0",
+    "base_source": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/evaluation-deduplication/within-fit-r2/source/source-manifest.json",
+      "sha256": "3cf4219a1388c24f5521ec73377f9e103420780863630cde5c98ef26b6637992"
+    },
+    "base_files_unchanged": 207,
+    "original_report": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-LoRA-CF-selected-shared-LR-c5-B1gpu1-r5/first1/fit/fever-lora-fit-lr0.001/report.json",
+      "sha256": "db1dce7bf49a9d28281f15b67c8bf3f7f49bc86377a2b27ef9b0688d21b3a137"
+    },
+    "original_files_hash_bound": 70,
+    "original_failure_preserved": true,
+    "selected_step": 144,
+    "final_step": 198,
+    "native_PEFT_adapter_tensors_checked": 216,
+    "LoRA_trainable_parameters": 1327104,
+    "initial_B_tensors_zero": true,
+    "runtime": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-checkpoint325-A100-twoGPU-micro1-r2/runtime-expected.json",
+      "sha256": "e1ee12be0d8218a43068ebfba80a91f355ab42efa9e848d85e828dde86696d6c"
+    },
+    "device": {
+      "host": "bumbershoot1",
+      "physical_index": 1,
+      "uuid": "GPU-d6f4515f-7164-b3ca-620a-ac9b718e9219",
+      "model": "RTX 3090"
+    },
+    "required_proof_plan": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-LoRA-CPU-investigation-r1/controlled-proof-PROPOSED-plan.json",
+      "sha256": "f1ef55671d1d3eb77891b311668cb6f543204b7bbadbc1d9b27fa3d5703a78f3"
+    },
+    "required_comparison_path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-LoRA-controlled-proof-r1/actual-comparison/comparison.json",
+    "proof_verdict_contract": "Independent029 actual_proof_passed true, comparison_sha256 matches exact ownLoRA comparison; checks.raw_rng_components all4 true and checks.no_reclassification_or_finalization true",
+    "forward_work": "OwnB1GPU1 full dense FEVER1964rows batch1 once; NO B1base reuse or selected/initial rescoring",
+    "optimizer_updates": 0,
+    "CPU_tests": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/lora-firstfit-recovery-cpu-tests-r1.xml",
+      "sha256": "9a9b2ba0289ee432855e03c7f1ce6c1867a4d6703458b5bb49aee7e26ea1fd8b"
+    },
+    "CPU_tests_passed": 7,
+    "freeze_command_after_actual_proof_acceptance": "CUDA_VISIBLE_DEVICES='' UV_PROJECT_ENVIRONMENT=/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/runtimes/floodcity-peft-0.21.0-r1 uv run --no-sync --locked --project /millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-LoRA-CPU-investigation-r1/sources/2a4d5c86a3345fe709f04a1722b0b5a2ac684fe0 python /millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-LoRA-firstfit-finalization-r1/prepare-finalizer.py --proof-verdict <actual029LoRAverdict.json>",
+    "GPU_launches_by028": 0,
+    "remaining7": "LoRA CLOSED pending own actual proof/finalization acceptance; cutoff separately released"
+  },
+  "finalizer_binder": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-LoRA-firstfit-finalization-r1/prepare-finalizer.py",
+    "sha256": "9f446dcea78b396de704a926700cc89834a536669e575a36af575366edb3f9ec"
+  },
+  "runtime_and_original_evidence_unchanged": true,
+  "scientific_acceptance": "Original RNG-only FAIL retained. Controlled proof and own zero-update finalization require separate actual acceptance. LoRA remaining7 CLOSED."
+}
