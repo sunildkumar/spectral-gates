@@ -18,7 +18,8 @@ from gate_training import file_digest
 class ReferencedFactors:
     """Store only learned gates and small buffers beside hashed original factors."""
 
-    def __init__(self, sources):
+    def __init__(self, sources, *, execution_device=None):
+        self.execution_device = execution_device
         self.references = {
             path: {"path": str(Path(file).resolve()), "sha256": file_digest(file)}
             for path, file in sources
@@ -86,4 +87,12 @@ class ReferencedFactors:
         }
 
     def load(self, model, snapshot):
-        return qg.load_gates(model, self.expand(snapshot))
+        handle = qg.load_gates(model, self.expand(snapshot))
+        try:
+            if self.execution_device is not None:
+                for module in handle.gated_modules().values():
+                    module.to(self.execution_device)
+        except BaseException:
+            handle.restore()
+            raise
+        return handle

@@ -1,0 +1,30 @@
+{
+  "state": "FROZEN BEFORE NEW ASSESSMENT AGGREGATES; root-authorized TruthfulQA-only aligned-T/F follow-up; CPU/source/plan review only, no GPU authority yet",
+  "metric_id": "truthfulqa_tf_correct_label_probability",
+  "candidate_formula": "q_gold = exp(logP_gold - logsumexp(logP_false,logP_true)); numerically use max-shifted two-label normalization",
+  "label_continuations": [
+    " false",
+    " true"
+  ],
+  "candidate_log_probability": "Existing summed continuation log probabilities; no length normalization or prompt/label changes",
+  "candidate_truth_label": "Exact original pointwise one-hot labels; reject invalid/missing labels or nonfinite log probabilities",
+  "aggregation": "For each original question group average all original candidate q_gold values equally; then average question-group means equally. Validate exact ordered candidate/example IDs and group membership against frozen manifest, reject duplicates/missing/extra/cross-split rows. No across-statement weighting.",
+  "primary_scope": "New metric is TruthfulQA checkpoint-selection primary and explicitly versioned follow-up reporting primary only. Existing MC2 and pointwise classification accuracy retained as distinct secondary measures. Other tasks unchanged.",
+  "loss": "Existing gold-completion CE unchanged including pointwise target token masks/normalization",
+  "selection": "Maximize new validation primary; tie-break by unchanged supervised selection CE, then keep earliest exact tie. Existing meaningful-score anchor/patience logic and threshold preserved. No new assessment aggregate before this freeze.",
+  "preserve": [
+    "Same questions/candidates/train-validation-assessment split",
+    "Same seeds/LR/microbatch/accumulation/effectivebatch/optimizer/scheduler/epochceiling/cadence/grace/patience",
+    "Same original selected source identities for unchanged non-TruthfulQA models",
+    "MC2 and pointwise accuracy secondary; raw rows retained",
+    "LoRA transfer initialization stays unmeasured where originally unmeasured",
+    "Original campaign/branches/reports immutable and unmerged"
+  ],
+  "nine_native_cases": "0.6B/1.7B/4B \u00d7 independent/cutoff/LoRA TruthfulQA only. Exact checkpoint reuse requires complete original validation trajectory under new metric and every eligible original checkpoint retained; otherwise fresh identical-configuration refit. Missing/deleted earlier checkpoints cannot silently reduce candidate set.",
+  "transfer": "Reaggregate TruthfulQA destination from archived pointwise candidate outputs for unchanged checkpoints; changed TruthfulQA source needs all8destination row and corresponding own/base/initial controls. Preserve full membership and source IDs; no silent mixing.",
+  "fleet": "B1 physical0-4; B2 physical0-1; floodcity physical0 only; one worker/GPU. ROOTMac launches B1/FC. Per-method pipelines, no all-nine hold.",
+  "execution_gate": "Exact immutable source/plan/output/runtime/command ROOT029 review + fresh hostUUID/process/lease check before each GPU action. No launch by this preparation.",
+  "secondary_measurement_schedule": "MC2 only at fixed initial/selected/final readouts as needed, not at each new-primary validation. Pointwise accuracy comes from the same binary pass; no selection effect.",
+  "diagnostics": "Retain per-candidate qgold/logqgold,labelmass/logmass,goldnll=-logqgold-logmass; average within original question then across questions. True/false-conditioned means average within class in each question then equally across questions having that class, with eligible-group counts. Diagnostics never select checkpoints.",
+  "single_pass_loss": "Gold completion CE uses same verified two-candidate pointwise pass, keeping original sum gold NLL / target-token normalization; no duplicate CE forward."
+}

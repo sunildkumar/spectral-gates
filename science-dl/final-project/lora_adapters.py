@@ -13,6 +13,7 @@ import torch
 from torch import nn
 
 import qwen_gates as qg
+from model_spec import discover_targets, model_identity
 
 PEFT_VERSION = "0.21.0"
 ADAPTER = "default"
@@ -88,32 +89,42 @@ class LoRAHandle:
         return self.model
 
 
-def install_lora(model, *, require_pinned_shapes=True):
+def install_lora(model, *, require_pinned_shapes=True, spec=None):
     """Freeze the backbone and adapt every gate/up/down MLP projection.
 
-    Production requires the pinned 28-layer, 1024/3072-dimensional architecture.
-    Tiny Qwen fixtures may explicitly waive only that shape/count check.
+    A prepared manifest validates production shapes across supported model sizes.
+    Legacy callers retain the historical 0.6B shape check; tiny fixtures can
+    explicitly waive that check. PEFT still owns all adapter mathematics.
     """
     if hasattr(model, "peft_config"):
         raise ValueError("Model already contains LoRA")
-    qg._validate_model(model, qg.REVISION)
+    identity_model = model_identity(model)
+    qg._validate_model(
+        model,
+        qg.REVISION
+        if spec is None and identity_model["name"] == qg.MODEL
+        else identity_model["revision"],
+    )
     peft = peft_library()
-    paths = [
-        f"model.layers.{layer}.mlp.{projection}"
-        for layer in range(model.config.num_hidden_layers)
-        for projection in qg.PROJECTIONS
-    ]
+    targets = discover_targets(model)
+    if spec is not None and (identity_model != spec["model"] or targets != spec["targets"]):
+        raise ValueError("LoRA model/target manifest mismatch")
+    paths = [t["module_path"] for t in targets]
     originals = {path: model.get_submodule(path) for path in paths}
     if any(not isinstance(module, nn.Linear) for module in originals.values()):
         raise ValueError("All LoRA targets must be dense linear modules")
     shapes = {path: list(module.weight.shape) for path, module in originals.items()}
     count = sum(sum(shape) for shape in shapes.values())
-    if require_pinned_shapes and (
-        len(paths) != 84
-        or count != 344064
-        or any(
-            shape != ([1024, 3072] if path.endswith("down_proj") else [3072, 1024])
-            for path, shape in shapes.items()
+    if (
+        spec is None
+        and require_pinned_shapes
+        and (
+            len(paths) != 84
+            or count != 344064
+            or any(
+                shape != ([1024, 3072] if path.endswith("down_proj") else [3072, 1024])
+                for path, shape in shapes.items()
+            )
         )
     ):
         raise ValueError("Expected all 84 pinned MLP shapes and 344064 rank-one parameters")
@@ -121,8 +132,8 @@ def install_lora(model, *, require_pinned_shapes=True):
         "family": "lora",
         "implementation": "huggingface-peft",
         "peft_version": PEFT_VERSION,
-        "model": qg.MODEL,
-        "revision": qg.REVISION,
+        "model": identity_model["name"],
+        "revision": identity_model["revision"],
         "base_sha256": backbone_digest(model),
         "rank": 1,
         "alpha": 1,
@@ -184,8 +195,9 @@ def install_lora(model, *, require_pinned_shapes=True):
 class LoRACheckpoints:
     """Load adapter-only state after verifying the exact frozen model identity."""
 
-    def __init__(self, *, require_pinned_shapes=True):
+    def __init__(self, *, require_pinned_shapes=True, spec=None):
         self.require_pinned_shapes = require_pinned_shapes
+        self.spec = spec
 
     def snapshot(self, handle):
         handle.adapter_parameters()
@@ -205,7 +217,9 @@ class LoRACheckpoints:
         # Reload must not consume the training RNG during fresh A initialization.
         devices = sorted({p.device.index for p in model.parameters() if p.is_cuda})
         with torch.random.fork_rng(devices=devices):
-            handle = install_lora(model, require_pinned_shapes=self.require_pinned_shapes)
+            handle = install_lora(
+                model, require_pinned_shapes=self.require_pinned_shapes, spec=self.spec
+            )
         try:
             if handle.manifest != snapshot["manifest"]:
                 raise ValueError("LoRA frozen model, targets or adaptation identity mismatch")

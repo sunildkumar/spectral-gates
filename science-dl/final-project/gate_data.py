@@ -290,18 +290,31 @@ class AnswerOnlyCollator:
     labels), never by token identity, because the pad token may equal EOS.
     Examples whose complete prompt-plus-answer exceeds ``max_length`` are
     rejected rather than silently truncated; an answer is never cut.
+    Identity defaults to the verified loader's tokenizer marker when present;
+    otherwise legacy 0.6B defaults apply. Other direct loaders must supply both
+    ``model_name`` and immutable ``revision`` explicitly.
 
     ``model_inputs(batch)`` returns only the tensors a causal LM forward
     accepts, so metadata (lengths, example IDs) is retained for metrics
     without being forwarded as unsupported arguments to the model.
     """
 
-    def __init__(self, tokenizer, *, max_length=2048, pad_id=None, revision=MODEL_REVISION):
+    def __init__(self, tokenizer, *, max_length=2048, pad_id=None, revision=None, model_name=None):
+        identity = getattr(tokenizer, "_nyu_model_identity", None)
+        if revision is None:
+            revision = identity["revision"] if identity else MODEL_REVISION
+        if model_name is None:
+            model_name = identity["name"] if identity else MODEL
+        if not isinstance(model_name, str) or not model_name:
+            raise ValueError("Tokenizer model name must be nonempty")
+        if identity and (revision != identity["revision"] or model_name != identity["name"]):
+            raise ValueError("Collator identity disagrees with the verified tokenizer")
         if not isinstance(max_length, int) or max_length < 2:
             raise ValueError("max_length must be an integer >= 2")
         if not re.fullmatch(r"[0-9a-f]{40}", revision):
             raise ValueError("Tokenizer revision must be an immutable commit SHA")
         self.revision = revision
+        self.model_name = model_name
         self.tokenizer = tokenizer
         self.max_length = max_length
         self.pad_id = pad_id if pad_id is not None else tokenizer.eos_token_id
@@ -312,7 +325,7 @@ class AnswerOnlyCollator:
     def tokenization_metadata(self):
         """Persist this with any downstream tokenized cache, never just token IDs."""
         return {
-            "model": MODEL,
+            "model": self.model_name,
             "tokenizer_revision": self.revision,
             "max_length": self.max_length,
             "pad_id": self.pad_id,

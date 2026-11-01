@@ -88,8 +88,11 @@ class RunConfig:
     validation_steps: int = 0
     logging_steps: int = 1
     save_total_limit: int | None = None
+    gradient_checkpointing: bool = False
 
     def __post_init__(self):
+        if type(self.gradient_checkpointing) is not bool:
+            raise ValueError("gradient_checkpointing must be boolean")
         if self.save_total_limit is not None and (
             type(self.save_total_limit) is not int or self.save_total_limit < 1
         ):
@@ -147,7 +150,12 @@ class RunConfig:
             remove_unused_columns=False,
             dataloader_num_workers=0,
             dataloader_pin_memory=False,
-            gradient_checkpointing=False,
+            gradient_checkpointing=self.gradient_checkpointing,
+            gradient_checkpointing_kwargs=(
+                {"use_reentrant": False, "preserve_rng_state": True}
+                if self.gradient_checkpointing
+                else None
+            ),
             fp16=False,
             bf16=False,
             tf32=False,
@@ -157,6 +165,22 @@ class RunConfig:
             load_best_model_at_end=False,
             accelerator_config={"use_seedable_sampler": False},
         )
+
+    def configure_model(self, model):
+        """Apply explicit checkpoint mode without requiring frozen embedding outputs' grads."""
+        if self.gradient_checkpointing:
+            # Transformers may install this hook even for non-reentrant mode.
+            # Remove a previous hook before enabling, then remove the new hook:
+            # non-reentrant autograd reaches adapters with frozen inputs.
+            model.disable_input_require_grads()
+            model.gradient_checkpointing_enable(
+                gradient_checkpointing_kwargs={"use_reentrant": False, "preserve_rng_state": True}
+            )
+            model.disable_input_require_grads()
+        elif getattr(model, "is_gradient_checkpointing", False):
+            model.gradient_checkpointing_disable()
+            model.disable_input_require_grads()
+        model.config.use_cache = False
 
 
 class AnswerCrossEntropy:
@@ -342,6 +366,10 @@ class TrainingDiagnostics(TrainerCallback):
 
     def on_train_begin(self, args, state, control, **kwargs):
         trainer = self.trainer
+        if trainer.run_config.gradient_checkpointing:
+            # Trainer enables checkpointing again immediately before this event.
+            # Keep its embedding-gradient hook out of the adapter-only graph.
+            trainer.run_config.configure_model(trainer.model)
         if trainer.score_progress is not None:
             if trainer.score_progress.state["stop_reason"]:
                 raise ValueError("Checkpoint already reached validation-score stopping criterion")
@@ -385,6 +413,7 @@ class GateTrainer(Trainer):
         selection_policy=None,
         selection_loss_metric="token_mean_answer_loss",
         checkpoint_io=None,
+        selection_observer=None,
     ):
         if not cpu:
             require_single_device()
@@ -398,6 +427,7 @@ class GateTrainer(Trainer):
         self.selection = None
         self.selection_gates = None
         self.checkpoint_io = checkpoint_io
+        self.selection_observer = selection_observer
         self.selection_metric = selection_metric
         self.selection_loss_metric = selection_loss_metric
         if selection_policy is not None:
@@ -426,9 +456,7 @@ class GateTrainer(Trainer):
             raise ValueError("Training example IDs must be unique")
         self._assert_trainability()
         # Honor the declared numerical mode even for a caller-supplied model.
-        if getattr(handle.model, "is_gradient_checkpointing", False):
-            handle.model.gradient_checkpointing_disable()
-        handle.model.config.use_cache = False
+        run_config.configure_model(handle.model)
         super().__init__(
             model=handle.model,
             args=run_config.arguments(output_dir, cpu=cpu),
@@ -478,7 +506,17 @@ class GateTrainer(Trainer):
             "numerics": {
                 "dtype": "float32",
                 "use_cache": False,
-                "gradient_checkpointing": False,
+                "gradient_checkpointing": self.run_config.gradient_checkpointing,
+                **(
+                    {
+                        "gradient_checkpointing_kwargs": {
+                            "use_reentrant": False,
+                            "preserve_rng_state": True,
+                        }
+                    }
+                    if self.run_config.gradient_checkpointing
+                    else {}
+                ),
                 "tf32": False,
                 "deterministic": True,
             },
@@ -497,9 +535,13 @@ class GateTrainer(Trainer):
         return identity
 
     def _compatible_identity(self, saved):
-        """Absent retention settings in older runners mean unlimited retention."""
+        """Older runners omitted unlimited retention and disabled checkpointing."""
         saved = dict(saved)
-        saved["config"] = {"save_total_limit": None, **saved["config"]}
+        saved["config"] = {
+            "save_total_limit": None,
+            "gradient_checkpointing": False,
+            **saved["config"],
+        }
         return saved == self.identity()
 
     def _assert_trainability(self):
@@ -641,6 +683,8 @@ class GateTrainer(Trainer):
         torch.save(self.selection_gates, path / "gates.pt")
         write_json(path / "selection.json", self.selection)
         write_json(path / "run.json", self.identity())
+        if self.selection_observer is not None:
+            self.selection_observer(self, path)
 
     def gate_snapshot(self):
         """Use an optional factor-reference codec for compact immutable-basis saves."""
