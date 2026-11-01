@@ -11,10 +11,10 @@ from types import SimpleNamespace
 
 import pytest
 import torch
-from reporting_rng import exact_equal, rng_components
 from test_gate_training import make_handle
 
 import diagnose_lora_saved_replay as diagnostic
+from reporting_rng import exact_equal, rng_components
 
 
 def native_fixture():
