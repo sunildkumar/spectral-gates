@@ -156,6 +156,17 @@ Linked FEVER LoRA counts use the hash-checked native report's adaptation identit
 and ordered module paths against the pinned model geometry. These checks do not
 change scores, paired intervals, macros or cost arithmetic.
 
+`analyze_transfer_gates.py` consumes a complete, audited three-family transfer
+report. Its input gate requires all 192 logical cells and 24 selected-model
+owners across the original plan graph. Reports and cell evidence remain bound
+to their own selected/base/initial controls and qualified measurement profiles;
+LoRA initialization remains unmeasured. Geometry follows the common pinned model
+manifest, while gate checkpoints retain their own scope and original basis.
+Fresh read-only/stat guards detect basis changes during analysis without a new
+factor-content hash pass. Profile binding uses the declared capacity profile or
+hash-bound original qualification records for older plans. Partial grids stop
+before checkpoint reads or output creation.
+
 For split full-fit campaigns, run `summarize_supervised_campaign.py` with
 `--plan` and repeated `--additional-plan` arguments covering all eight tasks per
 declared method. Plans must share their model, factors, protocol, source and
