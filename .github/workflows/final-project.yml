@@ -47,7 +47,7 @@ jobs:
           uv run --locked --no-default-groups --group cpu --group dev --group recovery-data ruff check multidataset_evaluation.py verify_multidataset_callback.py plot_multidataset_evaluation.py
           uv run --locked --no-default-groups --group cpu --group dev --group recovery-data ruff format --check multidataset_evaluation.py verify_multidataset_callback.py plot_multidataset_evaluation.py
       - name: Run project tests without models or datasets
-        run: CUDA_VISIBLE_DEVICES='' uv run --locked --no-default-groups --group cpu --group dev --group recovery-data pytest -q
+        run: CUDA_VISIBLE_DEVICES='' uv run --locked --no-default-groups --group cpu --group dev --group recovery-data --group lora pytest -q
       - name: Verify PEFT LoRA integration
         run: |
           uv run --locked --no-default-groups --group cpu --group dev --group lora ruff check lora_adapters.py lora_campaign.py verify_lora_cpu.py tests/test_lora.py tests/test_supervised_campaign.py
