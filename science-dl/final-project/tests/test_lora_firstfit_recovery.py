@@ -5,11 +5,12 @@ import json
 from contextlib import nullcontext
 from types import SimpleNamespace
 
-import diagnose_lora_saved_replay as diagnostic
-import finalize_lora_first4b as finalizer
 import pytest
 import torch
 from test_gate_training import make_handle
+
+import diagnose_lora_saved_replay as diagnostic
+import finalize_lora_first4b as finalizer
 
 
 def fixture():

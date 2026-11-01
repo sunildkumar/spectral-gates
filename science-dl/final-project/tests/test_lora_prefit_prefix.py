@@ -9,11 +9,12 @@ import copy
 import json
 from types import SimpleNamespace
 
-import diagnose_lora_saved_replay as diagnostic
 import pytest
 import torch
 from reporting_rng import exact_equal, rng_components
 from test_gate_training import make_handle
+
+import diagnose_lora_saved_replay as diagnostic
 
 
 def native_fixture():
@@ -317,10 +318,11 @@ def test_plan_rejects_missing_prefix_wrong_case_extra_budget_and_reference_swap(
 def test_observed_native_trainer_retains_identity_and_training_implementation(
     tmp_path, monkeypatch
 ):
-    from gate_data import AnswerOnlyCollator
-    from gate_training import GateTrainer, RunConfig
     from test_gate_data import CharacterTokenizer
     from test_gate_training import examples
+
+    from gate_data import AnswerOnlyCollator
+    from gate_training import GateTrainer, RunConfig
 
     model, spec, _ = native_fixture()
     handle, codec = diagnostic.install_replay_adapter(model, spec)
