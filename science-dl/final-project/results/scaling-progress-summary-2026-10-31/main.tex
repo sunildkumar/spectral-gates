@@ -8,7 +8,7 @@
 \setlength{\parskip}{6pt}
 \begin{document}
 {\large\bfseries Scaling spectral gates: progress note}\\
-{\small 01 November 2026, 04:29 AM EST (America/New\_York). Provisional, single-seed results.}
+{\small 01 November 2026, 11:48 AM EST (America/New\_York). Provisional, single-seed results.}
 
 \textbf{Question and method.}
 We compare independent spectral gates, a learned spectral cutoff, and rank-1 LoRA while freezing the Qwen3 backbone. The campaign spans eight tasks at 0.6B, 1.7B and 4B. Each size has 24 task-specific full fits (eight tasks times three methods); the two new sizes also have 192 selected-checkpoint transfer cells each. Extra GPUs parallelize this fixed scope.
@@ -32,13 +32,26 @@ Model & Independent gates & Cutoff gates & Rank-1 LoRA\\
 \textbf{Observed assessment results.}
 At 1.7B, Bios Profession accuracy is 79.98\% for the base, 92.43\% for independent gates, 85.35\% for cutoff gates and 92.57\% for LoRA. WikidataQA cutoff reaches 64.29\% versus 53.74\% base; its independent-gate result is 85.26\%. These are completed full-fit assessment scores, not LR-pilot scores.
 
-For the first 4B FEVER fit, independent gates reach 84.62\% versus 75.71\% dense base (+8.91 percentage points). Its original run failed a Python-RNG replay check. Acceptance links the unchanged selected checkpoint to an exact controlled replay and a zero-update finalization of the missing dense-base control and restoration checks. The original failed report and flag remain preserved; the model was not retrained. A second completed 4B independent-gate fit reaches 100.00\% on 300 Epistemic assessment rows versus 59.00\% base. HotpotQA independent gates reach 24.59\% and LoRA reaches 25.91\%, each versus its own 21.82\% dense base on 2,204 assessment rows. CounterFact independent gates reach 63.47\% versus 28.58\% base on 2,631 rows. Bios Gender reaches 99.76\% versus 99.41\% base; TruthfulQA MC2 reaches 56.70\% versus 52.03\% base on 124 groups. Epistemic cutoff reaches 68.33\% versus 59.00\% base. Bios Profession independent gates reach 92.71\% and LoRA reaches 93.20\%, each versus its own 79.53\% dense base on 2,867 rows. Cutoff reaches 41.96\% on CounterFact versus 28.58\% base. LoRA reaches 66.86\% on the same task versus its own 28.58\% base; Bios Profession cutoff reaches 85.35\% versus 79.53\% base. Bios Gender LoRA reaches 99.71\% versus 99.41\% base on 5,948 rows. Epistemic LoRA reaches 100.00\% versus 59.00\% base on 300 rows. TruthfulQA cutoff selects initialization at 52.05\% MC2; LoRA reaches 59.17\%. Each uses its own 52.03\% dense base on 124 groups. HotpotQA and Bios Gender cutoff select initialization at 21.78\% and 99.41\%; their dense bases score 21.82\% and 99.41\%. The cutoff FEVER fit is accepted at 79.12\% versus its own 75.71\% dense base after its separate replay proof and zero-update finalization; its historical failure remains preserved. LoRA FEVER is accepted at 86.05\% versus 75.71\% base after its own strict prefix proof and zero-update finalization.
+At 4B, CounterFact scores are 63.47\%, 41.96\% and 66.86\% for independent gates, cutoff and LoRA, versus each method's own 28.58\% dense base. FEVER reaches 84.62\%, 79.12\% and 86.05\%, versus 75.71\% base. The FEVER fits retain their original failed RNG-replay flags; method-specific controlled proofs and zero-update finalizations support scoped acceptance without retraining or overwriting failures. HotpotQA, Bios Gender and TruthfulQA cutoff select their untrained initialization. The separate three-model task tables retain all 72 selected scores and failure caveats.
 
 \textbf{Transfer results.}
-The complete 1.7B transfer report is audited and published in unmerged PR108. On its fixed common-transfer sets, mean on-task gains versus base are +18.94, +7.20 and +20.29 percentage points for independent gates, cutoff and LoRA; off-task changes are -1.86, -3.11 and -0.10 points. These are descriptive averages across heterogeneous tasks. LoRA initialization remains unmeasured; each block retains its own measured controls.
+All GPU evaluation is complete. The 1.7B report and all three 4B raw transfer families are independently audited. The combined 4B report has generated successfully; its final output audit and publication are pending. Each block retains its own measured controls; transfer LoRA initialization remains unmeasured.
 
-\textbf{What is running next.}
-Training is complete. The 4B independent and cutoff transfer blocks are complete and audited: 128/192 selected cells verified. LoRA alone continues on B1 GPU0: 16/64 selected cells scored, with final audit pending. Cutoff reused 30 identical full-column evaluations after exact state/provenance checks. Science is unchanged; historical failures remain preserved.
+Define the descriptive transfer score as the mean change from each block's own base across the 56 off-diagonal task pairs, excluding own-task performance. Values below are percentage points; positive is beneficial transfer. TruthfulQA MC2 receives one primary weight. These are post-hoc summaries with no macro confidence interval.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Method & 0.6B & 1.7B & 4B\\
+\midrule
+Independent gates & $-0.39$ & $-1.86$ & $-2.10$\\
+Cutoff gates & $+1.03$ & $-3.11$ & $-4.09$\\
+Rank-1 LoRA & $+1.44$ & $-0.10$ & $-0.64$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Independent gates interfere less than cutoff at 1.7B and 4B, while LoRA has the highest mean transfer score at all three sizes. The 0.6B gate ordering reverses, so this is not a universal scaling result. Planned cross-size figures and parameter/compute disclosures are being finalized.
 
 \textbf{Efficiency and interpretation.}
 Effective training batch size, FP32/eager numerics, data, objective, seeds, checkpoint-validation cadence and stopping remain fixed. Future fits reuse an exact duplicate evaluation only after state and provenance checks; incompatible evidence triggers full scoring. Assessment scores do not select checkpoints. Historical monitoring exposure, single seeds, historical task-specific versus new shared-LR tuning, and the unresolved strict TruthfulQA shared-baseline checks at 1.7B and 4B limit comparisons. Own-run baselines and paired deltas remain intact; shared-baseline failures are not waived. The maintained task tables retain own-run baselines and failure caveats. Scientific acceptance does not imply PR merge approval.
