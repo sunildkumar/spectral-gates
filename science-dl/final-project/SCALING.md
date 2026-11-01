@@ -146,6 +146,16 @@ The same worker discovers the expected target coverage and reloads the
 model-specific checkpoint. Manifest-bound own-task baseline controls are measured
 fresh; historical 0.6B predictions are never reused for a different model.
 
+`summarize_transfer.py` preserves native `evaluation_work` counters and control
+reference lineage in its summary. Missing counters in older reports remain
+unknown. Reused full columns record zero new full-column calls while retaining
+the selected job's measured driver seconds. Reuse requires a declared eligible
+4B cutoff step-zero job, its exact same-plan initial checkpoint, qualified
+singleton device/profile, matching observed state and fresh repeat fixtures.
+Linked FEVER LoRA counts use the hash-checked native report's adaptation identity
+and ordered module paths against the pinned model geometry. These checks do not
+change scores, paired intervals, macros or cost arithmetic.
+
 For split full-fit campaigns, run `summarize_supervised_campaign.py` with
 `--plan` and repeated `--additional-plan` arguments covering all eight tasks per
 declared method. Plans must share their model, factors, protocol, source and

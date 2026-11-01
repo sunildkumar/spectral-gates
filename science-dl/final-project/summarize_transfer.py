@@ -189,7 +189,18 @@ def parameter_counts(plan):
     for job in plan.get("jobs", []):
         if job["family"] != "lora" or job["source"] is None:
             continue
-        adaptation = job["registry_entry"]["adaptation"]
+        if ("registry_entry" in job) == ("linked_firstfit" in job):
+            raise ValueError("Expected exactly one native or linked LoRA identity")
+        if "registry_entry" in job:
+            adaptation = job["registry_entry"]["adaptation"]
+        else:
+            linked = job["linked_firstfit"]
+            if linked.get("kind") != "linked_firstfit" or job["source"] != "fever":
+                raise ValueError("Invalid linked LoRA identity")
+            native = json.loads(checked(linked["original_report"]).read_text())
+            adaptation = native["adaptation"]
+            if adaptation["identity"] != linked["native_adaptation_identity"]:
+                raise ValueError("Linked LoRA identity differs from native report")
         identity = adaptation["identity"]
         if (
             identity["rank"] != 1
@@ -236,11 +247,162 @@ def reporting_plans(plan_path):
     return plans
 
 
+def evaluation_work_evidence(plan, job, report):
+    """Retain native scoring-work counts and verify exact same-plan control reuse."""
+    work = report.get("evaluation_work")
+    if work is None:
+        return {
+            "mode": "unreported_legacy",
+            "performed_calls": None,
+            "reuse_lineage_verified": None,
+        }
+    columns = set(plan["audit"]["columns"])
+    n = len(columns)
+    if not columns or set(report["columns"]) != columns:
+        raise ValueError("Evaluation work has incomplete destination coverage")
+    if (
+        report["job"] != job
+        or report["plan"] != plan["identity_sha256"]
+        or report["qualification_only"] is not False
+    ):
+        raise ValueError("Evaluation work is not a full same-plan job report")
+    checks = report["checks"]
+    if (
+        not checks
+        or any(
+            checks.get(key) is not True
+            for key in ("all_state_unchanged", "original_restored", "complete_columns")
+        )
+        or any(value is not True for value in checks.values())
+    ):
+        raise ValueError("Evaluation work lacks full required verification")
+    for key in ("state_before_sha256", "state_after_sha256", "original_backbone_sha256"):
+        value = report[key]
+        if (
+            not isinstance(value, str)
+            or len(value) != 64
+            or any(c not in "0123456789abcdef" for c in value)
+        ):
+            raise ValueError("Evaluation work lacks a full observed state digest")
+    if report["state_before_sha256"] != report["state_after_sha256"]:
+        raise ValueError("Evaluation work changed observed intervention state")
+    expected_context = {
+        "source_snapshot": plan["source_snapshot"],
+        "runtime_manifest": plan["runtime_manifest"],
+        "contract": plan["contract"],
+        "model_spec": plan.get("model_spec"),
+        "execution": plan.get("execution", {}),
+        "audit_sha256": content_digest(plan["audit"]),
+    }
+    if (
+        report["evaluation_context"] != expected_context
+        or set(report["repeat_fixtures"]) != columns
+    ):
+        raise ValueError("Evaluation work changed plan/profile/fixture context")
+    if (
+        type(work["repeat_fixture_evaluate_calls"]) is not int
+        or work["repeat_fixture_evaluate_calls"] != 2 * n
+        or type(work["full_column_evaluate_calls"]) is not int
+    ):
+        raise ValueError("Evaluation work counter is not an exact native integer")
+    performed, reused = work["full_columns_performed"], work["full_columns_reused"]
+    for values in (performed, reused):
+        if not isinstance(values, list) or len(set(values)) != len(values):
+            raise ValueError("Evaluation work columns are not unique lists")
+    root = Path(plan["artifact_root"]) / "runs"
+    mode = work["mode"]
+    if mode == "full_columns_performed":
+        if (
+            set(performed) != columns
+            or reused
+            or work["full_column_evaluate_calls"] != n
+            or work["reused_control_report"] is not None
+            or work["reused_column_refs"]
+        ):
+            raise ValueError("Performed evaluation work contains reused or missing columns")
+        for key, ref in report["columns"].items():
+            if checked(ref).resolve() != (root / job["id"] / (key + ".json")).resolve():
+                raise ValueError("Performed result is outside its own job directory")
+        return {"mode": mode, "native": work, "reuse_lineage_verified": False}
+    if mode != "full_columns_reused":
+        raise ValueError("Unknown evaluation work mode")
+    if (
+        job["family"] != "cutoff"
+        or job["source"] is None
+        or performed
+        or set(reused) != columns
+        or work["full_column_evaluate_calls"] != 0
+    ):
+        raise ValueError("Reused evaluation work is outside selected-cutoff scope")
+    selection_step = job.get("registry_entry", {}).get("selection", {}).get("step")
+    candidate = job.get("exact_state_reuse_candidate")
+    planned_jobs = [item for item in plan["jobs"] if item["id"] == job["id"]]
+    if (
+        plan["model"]
+        != {"name": "Qwen/Qwen3-4B-Base", "revision": "906bfd4b4dc7f14ee4320094d8b41684abff8539"}
+        or job["source"] not in ("hotpotqa", "bios_gender", "truthfulqa")
+        or type(selection_step) is not int
+        or selection_step != 0
+        or not isinstance(candidate, dict)
+        or planned_jobs != [job]
+    ):
+        raise ValueError("Reuse requires an exact declared eligible cutoff step-zero job")
+    if (
+        plan.get("capacity_measurement_configuration", report["measurement_configuration"])
+        != report["measurement_configuration"]
+        or plan["devices"] != [report["device"]]
+        or plan.get("capacity_device", report["device"]) != report["device"]
+    ):
+        raise ValueError("Reuse differs from qualified singleton device/profile")
+    controls = [
+        item
+        for item in plan["jobs"]
+        if item["id"] == "cutoff-initial" and item["family"] == "cutoff" and item["source"] is None
+    ]
+    if len(controls) != 1:
+        raise ValueError("Reused evaluation work has no unique cutoff control")
+    if (
+        candidate["control_job"] != "cutoff-initial"
+        or candidate["control_checkpoint"] != controls[0]["checkpoint"]
+    ):
+        raise ValueError("Declared reuse control job/checkpoint mismatch")
+    control_ref = work["reused_control_report"]
+    if checked(control_ref).resolve() != (root / "cutoff-initial/report.json").resolve():
+        raise ValueError("Reuse source is outside the same-plan cutoff control")
+    control = json.loads(Path(control_ref["path"]).read_text())
+    if control.get("evaluation_work", {}).get("mode") != "full_columns_performed":
+        raise ValueError("Reuse source is recursively reused or unreported")
+    evaluation_work_evidence(plan, controls[0], control)
+    if (
+        control["device"] != report["device"]
+        or control["measurement_configuration"] != report["measurement_configuration"]
+        or control["evaluation_context"] != report["evaluation_context"]
+        or control["repeat_fixtures"] != report["repeat_fixtures"]
+    ):
+        raise ValueError("Reuse source profile/UUID/fresh-fixture context differs")
+    if (
+        control["state_before_sha256"] != control["state_after_sha256"]
+        or control["state_before_sha256"] != report["state_before_sha256"]
+        or control["original_backbone_sha256"] != report["original_backbone_sha256"]
+    ):
+        raise ValueError("Reuse source does not have the same full observed state")
+    if work["reused_column_refs"] != control["columns"] or report["columns"] != control["columns"]:
+        raise ValueError("Reused result reference lineage differs from its control")
+    checked(control_ref)
+    return {
+        "mode": mode,
+        "native": work,
+        "reuse_lineage_verified": True,
+        "control_report": control_ref,
+    }
+
+
 def audit_scope(plan_path, plan, output, label):
     """Audit original archives directly; never copy or relabel execution reports."""
     require_qualification(plan)
     root = Path(plan["artifact_root"])
     reports, results, group_files = {}, {}, {}
+    evaluation_work = {}
     measurement = None
     for job in plan["jobs"]:
         path = root / "runs" / job["id"] / "report.json"
@@ -274,6 +436,7 @@ def audit_scope(plan_path, plan, output, label):
             )
             group_files[job["id"] + "/" + key] = reference(group_path)
             results[job["id"], key] = result
+        evaluation_work[job["id"]] = evaluation_work_evidence(plan, job, report)
         reports[job["id"]] = report
     return {
         "path": plan_path,
@@ -286,6 +449,7 @@ def audit_scope(plan_path, plan, output, label):
         "results": results,
         "group_files": group_files,
         "measurement": measurement,
+        "evaluation_work": evaluation_work,
     }
 
 
@@ -482,6 +646,11 @@ def summarize(plan_path, output):
         "overview": overview,
         "group_evidence": group_files,
         "costs": costs,
+        "evaluation_work": {
+            scope["label"] + "/" + name: work
+            for scope in scopes
+            for name, work in scope["evaluation_work"].items()
+        },
         "qualification_costs": qualification,
         "qualification_process_seconds": math.fsum(c["seconds"] for c in qualification.values()),
         "memory_measurement": "CUDA allocated-memory counters accumulate within each persistent worker. "
