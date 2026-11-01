@@ -201,9 +201,14 @@ def test_original_coordinate_order_and_factor_identity(tmp_path):
             for i, p in enumerate(paths)
         },
     }
+    checkpoint_geometry = analysis.target_geometry(
+        {"model": {"name": "Qwen/Qwen3-0.6B-Base"}, "factor_references": factors}
+    )
     path = tmp_path / "checkpoint.pt"
     torch.save(snapshot, path)
-    output = analysis.checkpoint_outputs(analysis.reference(path), "independent", factors)
+    output = analysis.checkpoint_outputs(
+        analysis.reference(path), "independent", factors, checkpoint_geometry
+    )
     expected = 1 / (1 + np.exp(-np.arange(84) / 84))
     # Matrix order is the invariant; FP32 sigmoid kernels can differ by one
     # ulp with vector shape, so use an independent float64 formula here.
@@ -211,9 +216,13 @@ def test_original_coordinate_order_and_factor_identity(tmp_path):
     snapshot["manifest"]["module_paths"][0:2] = paths[1::-1]
     torch.save(snapshot, path)
     with pytest.raises(ValueError, match="ordered"):
-        analysis.checkpoint_outputs(analysis.reference(path), "independent", factors)
+        analysis.checkpoint_outputs(
+            analysis.reference(path), "independent", factors, checkpoint_geometry
+        )
     snapshot["manifest"]["module_paths"] = paths.copy()
     snapshot["targets"][paths[0]]["factor_reference"] = factors[paths[1]]
     torch.save(snapshot, path)
     with pytest.raises(ValueError, match="basis"):
-        analysis.checkpoint_outputs(analysis.reference(path), "independent", factors)
+        analysis.checkpoint_outputs(
+            analysis.reference(path), "independent", factors, checkpoint_geometry
+        )

@@ -418,7 +418,7 @@ def test_gate_initial_shape_must_match():
 def test_import_uses_exact_geometry_candidate():
     from pathlib import Path
 
-    assert (
-        Path(analysis.__file__).resolve()
-        == Path(__file__).with_name("analyze_transfer_gates.py").resolve()
-    )
+    expected = Path(__file__).with_name("analyze_transfer_gates.py")
+    if not expected.is_file():
+        expected = Path(__file__).resolve().parents[1] / "analyze_transfer_gates.py"
+    assert Path(analysis.__file__).resolve() == expected.resolve()

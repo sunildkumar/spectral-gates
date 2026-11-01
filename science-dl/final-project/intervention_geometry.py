@@ -27,6 +27,7 @@ from analyze_transfer_gates import (
     average_ranks,
     checkpoint_outputs,
     correlation,
+    target_geometry,
 )
 from supervised_tasks import TASKS, checked
 from transfer_campaign import content_digest, load_plan, reference
@@ -257,6 +258,7 @@ def load_inputs(plan_path):
     refs = [reference(plan_path), *plan["factor_references"].values()]
     for ref in refs:
         checked(ref)
+    checkpoint_geometry = target_geometry(plan)
     values, provenance = {}, []
     canonical = None
     for family in FAMILIES:
@@ -311,7 +313,9 @@ def load_inputs(plan_path):
             }
             if outputs and settings != provenance[-len(outputs)]["settings"]:
                 raise ValueError("Task and initialization gate settings differ")
-            outputs.append(checkpoint_outputs(ref, family, plan["factor_references"]))
+            outputs.append(
+                checkpoint_outputs(ref, family, plan["factor_references"], checkpoint_geometry)
+            )
             provenance.append(
                 {
                     "family": family,
