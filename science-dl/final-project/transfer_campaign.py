@@ -122,6 +122,35 @@ def audit_membership(manifest, pools):
     }
 
 
+def checkpoint_state_digest(snapshot):
+    """Identify the complete small checkpoint independently of pickle bytes."""
+
+    def normalize(value):
+        if torch.is_tensor(value):
+            return {
+                "tensor_sha256": qg._digest(value),
+                "dtype": str(value.dtype),
+                "shape": list(value.shape),
+            }
+        if isinstance(value, dict):
+            return {key: normalize(child) for key, child in value.items()}
+        if isinstance(value, (tuple, list)):
+            return [normalize(child) for child in value]
+        return value
+
+    return content_digest(normalize(snapshot))
+
+
+def selected_zero_cutoff(job, model):
+    return (
+        model
+        == {"name": "Qwen/Qwen3-4B-Base", "revision": "906bfd4b4dc7f14ee4320094d8b41684abff8539"}
+        and job["family"] == "cutoff"
+        and job["source"] in ("hotpotqa", "bios_gender", "truthfulqa")
+        and job.get("registry_entry", {}).get("selection", {}).get("step") == 0
+    )
+
+
 def make_plan(
     output,
     head,
@@ -293,6 +322,8 @@ def make_plan(
         + jobs
     )
     factor_references = None
+    cutoff_control_digest = None
+    cutoff_control_checkpoint = None
     for job in jobs:
         if "checkpoint" not in job:
             continue
@@ -317,6 +348,19 @@ def make_plan(
             if spec is not None and refs != spec["factors"]:
                 raise ValueError("Transfer factor/model manifest mismatch")
             factor_references = refs
+            if job["id"] == "cutoff-initial":
+                cutoff_control_digest = checkpoint_state_digest(snapshot)
+                cutoff_control_checkpoint = job["checkpoint"]
+            elif (
+                selected_zero_cutoff(job, gate_plan["model"])
+                and cutoff_control_digest is not None
+                and checkpoint_state_digest(snapshot) == cutoff_control_digest
+            ):
+                job["exact_state_reuse_candidate"] = {
+                    "control_job": "cutoff-initial",
+                    "control_checkpoint": cutoff_control_checkpoint,
+                    "small_checkpoint_state_sha256": cutoff_control_digest,
+                }
     for ref in (factor_references or {}).values():
         checked(ref)
     devices = list(DEVICES)
@@ -374,6 +418,13 @@ def make_plan(
             "Gate distances may associate with symmetric or asymmetric transfer; weak associations oppose this single-seed description.",
         ],
     }
+    if any("exact_state_reuse_candidate" in job for job in jobs):
+        plan["reuse"] = (
+            "All logical jobs retain own model loads, first-group repeats and frozen/restoration checks. "
+            "Only declared exact-state cutoff step0 jobs may reuse same-plan completed initial-control "
+            "full columns after full observed state/profile/provenance equality; otherwise full scoring. "
+            "Reports distinguish performed columns and costs from reused references."
+        )
     return plan
 
 
@@ -514,6 +565,107 @@ def repeat_fixture(model, tokenizer, data, batch_size):
     }
 
 
+def initial_control_reuse(plan, job, report, data, before):
+    """Read one completed same-plan initial control, or decline to reuse it."""
+    candidate = job.get("exact_state_reuse_candidate")
+    if candidate is None:
+        return None, None
+    try:
+
+        def require(condition, reason):
+            if not condition:
+                raise ValueError(reason)
+
+        require(selected_zero_cutoff(job, plan["model"]), "not an allowed cutoff step0 job")
+        require(
+            job == next(j for j in plan["jobs"] if j["id"] == job["id"]),
+            "reuse job is not the exact planned input",
+        )
+        require(
+            plan.get("capacity_measurement_configuration", report["measurement_configuration"])
+            == report["measurement_configuration"],
+            "current profile differs from qualified plan",
+        )
+        require(
+            plan["devices"] == [report["device"]]
+            and plan.get("capacity_device", report["device"]) == report["device"],
+            "reuse device is not the exact singleton",
+        )
+        require(candidate["control_job"] == "cutoff-initial", "wrong reuse control")
+        control_job = next(j for j in plan["jobs"] if j["id"] == "cutoff-initial")
+        require(
+            control_job["source"] is None
+            and control_job["family"] == "cutoff"
+            and control_job["checkpoint"] == candidate["control_checkpoint"],
+            "control checkpoint/job mismatch",
+        )
+        root = Path(plan["artifact_root"])
+        queue = json.loads((root / "queue.json").read_text())
+        require(queue.get("cutoff-initial", {}).get("status") == "complete", "control not complete")
+        path = root / "runs/cutoff-initial/report.json"
+        source_ref = reference(path)
+        source = json.loads(checked(source_ref).read_text())
+        require(
+            source["job"] == control_job
+            and source["plan"] == plan["identity_sha256"]
+            and source["qualification_only"] is False
+            and source["checks"]
+            and all(
+                source["checks"].get(key) is True
+                for key in ("all_state_unchanged", "original_restored", "complete_columns")
+            )
+            and all(value is True for value in source["checks"].values()),
+            "control is not a verified same-plan full worker report",
+        )
+        require(
+            source["device"] == report["device"]
+            and source["measurement_configuration"] == report["measurement_configuration"]
+            and source["evaluation_context"] == report["evaluation_context"],
+            "control profile/source/data/UUID mismatch",
+        )
+        require(
+            source["state_before_sha256"] == source["state_after_sha256"] == before
+            and source["original_backbone_sha256"] == report["original_backbone_sha256"],
+            "full observed state mismatch",
+        )
+        require(source["repeat_fixtures"] == report["repeat_fixtures"], "fresh fixture mismatch")
+        work = source["evaluation_work"]
+        require(
+            work["mode"] == "full_columns_performed"
+            and work["full_columns_performed"] == list(data)
+            and work["full_column_evaluate_calls"] == len(data)
+            and work["repeat_fixture_evaluate_calls"] == 2 * len(data)
+            and not work["full_columns_reused"]
+            and set(source["columns"]) == set(data),
+            "control incomplete or recursively reused",
+        )
+        results = {}
+        for key, dest in data.items():
+            ref = source["columns"][key]
+            require(
+                Path(ref["path"]).resolve() == (path.parent / f"{key}.json").resolve(),
+                "control result is outside same-plan full-control directory",
+            )
+            result = json.loads(checked(ref).read_text())
+            json.dumps(result, allow_nan=False)
+            require(
+                result["measurement_configuration"] == report["measurement_configuration"]
+                and result["identity"] == plan["audit"]["columns"][key]["identity"]
+                and [row["example_id"] for row in result["rows"]]
+                == [row["example_id"] for row in dest.evaluation],
+                "control result profile/identity/ordered coverage mismatch",
+            )
+            results[key] = result
+        checked(source_ref)
+        return {
+            "control_report": source_ref,
+            "columns": source["columns"],
+            "results": results,
+        }, None
+    except (OSError, ValueError, KeyError, TypeError, StopIteration) as error:
+        return None, str(error)
+
+
 def execute(plan, job, device, *, qualification=False):
     output = (
         Path(plan["artifact_root"]) / ("qualification" if qualification else "runs") / job["id"]
@@ -573,6 +725,19 @@ def execute(plan, job, device, *, qualification=False):
         "checks": {},
         "repeat_fixtures": {},
     }
+    if not qualification:
+        report.update(
+            state_before_sha256=before,
+            original_backbone_sha256=original,
+            evaluation_context={
+                "source_snapshot": plan["source_snapshot"],
+                "runtime_manifest": plan["runtime_manifest"],
+                "contract": plan["contract"],
+                "model_spec": plan.get("model_spec"),
+                "execution": plan.get("execution", {}),
+                "audit_sha256": content_digest(plan["audit"]),
+            },
+        )
     if qualification and "capacity_qualification" in plan:
         from transfer_capacity import qualify
 
@@ -585,24 +750,64 @@ def execute(plan, job, device, *, qualification=False):
             report["repeat_fixtures"][key] = repeat_fixture(
                 model, tokenizer, dest, plan["batch_size"]
             )
-    for key, dest in () if qualification else data.items():
-        result = evaluate_task(model, tokenizer, dest, batch_size=plan["batch_size"])
-        result["measurement_configuration"] = report["measurement_configuration"]
-        if result["identity"] != plan["audit"]["columns"][key]["identity"]:
-            raise ValueError("Scored identity mismatch")
-        if [r["example_id"] for r in result["rows"]] != [r["example_id"] for r in dest.evaluation]:
-            raise ValueError("Incomplete scorer coverage")
-        if not all(
-            math.isfinite(value)
-            for value in result["metrics"].values()
-            if isinstance(value, (float, int))
-        ):
-            raise ValueError("Nonfinite assessment metric")
-        path = output / f"{key}.json"
-        write_json(path, result)
-        report["columns"][key] = reference(path)
-        write_json(output / "progress.json", report)
-    report["checks"]["all_state_unchanged"] = state_digest(model) == before
+    reused, rejection = (
+        (None, None) if qualification else initial_control_reuse(plan, job, report, data, before)
+    )
+    # A failed reuse guard takes the ordinary scorer. A late source-file change
+    # can also fall back while the current job's own model is still attached.
+    for attempt in range(2):
+        for key, dest in () if qualification else data.items():
+            result = (
+                reused["results"][key]
+                if reused is not None
+                else evaluate_task(model, tokenizer, dest, batch_size=plan["batch_size"])
+            )
+            if reused is None:
+                result["measurement_configuration"] = report["measurement_configuration"]
+            if result["identity"] != plan["audit"]["columns"][key]["identity"]:
+                raise ValueError("Scored identity mismatch")
+            if [r["example_id"] for r in result["rows"]] != [
+                r["example_id"] for r in dest.evaluation
+            ]:
+                raise ValueError("Incomplete scorer coverage")
+            if not all(
+                math.isfinite(value)
+                for value in result["metrics"].values()
+                if isinstance(value, (float, int))
+            ):
+                raise ValueError("Nonfinite assessment metric")
+            if reused is None:
+                path = output / f"{key}.json"
+                write_json(path, result)
+                report["columns"][key] = reference(path)
+            else:
+                report["columns"][key] = reused["columns"][key]
+            write_json(output / "progress.json", report)
+        if reused is None:
+            break
+        refs = [reused["control_report"], *reused["columns"].values()]
+        try:
+            for ref in refs:
+                checked(ref)
+            break
+        except (OSError, ValueError) as error:
+            rejection = f"reuse source changed before seal: {error}"
+            reused = None
+            report["columns"] = {}
+    after = state_digest(model)
+    report["checks"]["all_state_unchanged"] = after == before
+    if not qualification:
+        report["state_after_sha256"] = after
+        report["reuse_rejected_reason"] = rejection
+        report["evaluation_work"] = {
+            "mode": "full_columns_reused" if reused is not None else "full_columns_performed",
+            "repeat_fixture_evaluate_calls": 2 * len(data),
+            "full_columns_performed": list(data) if reused is None else [],
+            "full_columns_reused": list(data) if reused is not None else [],
+            "full_column_evaluate_calls": len(data) if reused is None else 0,
+            "reused_control_report": reused["control_report"] if reused is not None else None,
+            "reused_column_refs": reused["columns"] if reused is not None else {},
+        }
     if handle:
         handle.restore()
     report["checks"]["original_restored"] = frozen_digest(model) == original

@@ -484,3 +484,342 @@ def test_paired_bootstrap_preserves_unequal_cluster_weights():
     # singleton or only the nine-row cluster, while mixed draws keep row weights.
     assert result["ci95"] == [0.0, 1.0]
     assert result["groups"] == 2 and result["rows"] == 10
+
+
+@pytest.fixture
+def exact_reuse_worker(tmp_path, monkeypatch):
+    """Run the real execute bookkeeping using fresh tiny CPU models/codecs."""
+    device = {"host": "observed", "uuid": "only-qualified"}
+    config = SimpleNamespace(
+        weight=1.0, buffer=2.0, fixture_offset=0.0, mutate=False, restore_bad=False
+    )
+    events = {"loads": 0, "restores": 0, "fixture": 0, "full": 0}
+    rows = [{"example_id": str(i), "group_id": str(i)} for i in range(3)]
+    data = {
+        key: st.TaskData(key, "assessment", rows, rows, {}, {"column": key})
+        for key in ("one", "two")
+    }
+    marker = tmp_path / "identity.json"
+    transfer.write_json(marker, {"pinned": True})
+    checkpoint = tmp_path / "selected.pt"
+    torch.save(
+        {
+            "targets": {
+                "proj": {
+                    "formulation": "cutoff",
+                    "factor_reference": transfer.reference(marker),
+                    "state_dict": {"raw_cutoff": torch.tensor([0.3])},
+                }
+            }
+        },
+        checkpoint,
+    )
+    control = {
+        "id": "cutoff-initial",
+        "source": None,
+        "family": "cutoff",
+        "checkpoint": transfer.reference(checkpoint),
+        "phase": "gates",
+    }
+    job = {
+        "id": "hotpotqa-cutoff",
+        "source": "hotpotqa",
+        "family": "cutoff",
+        "checkpoint": transfer.reference(checkpoint),
+        "phase": "gates",
+        "registry_entry": {"selection": {"step": 0}},
+        "exact_state_reuse_candidate": {
+            "control_job": "cutoff-initial",
+            "control_checkpoint": control["checkpoint"],
+        },
+    }
+    model_identity = {
+        "name": "Qwen/Qwen3-4B-Base",
+        "revision": "906bfd4b4dc7f14ee4320094d8b41684abff8539",
+    }
+    plan = {
+        "artifact_root": str(tmp_path),
+        "identity_sha256": "exact-plan",
+        "contract": transfer.reference(marker),
+        "source_snapshot": transfer.reference(marker),
+        "runtime_manifest": transfer.reference(marker),
+        "model": model_identity,
+        "devices": [device],
+        "capacity_device": device,
+        "batch_size": 4,
+        "jobs": [control, job],
+        "audit": {"columns": {key: {"identity": d.identity} for key, d in data.items()}},
+    }
+
+    class Model(torch.nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.weight = torch.nn.Parameter(torch.tensor([config.weight]))
+            self.register_buffer("marker", torch.tensor([config.buffer]))
+
+        def to(self, *args, **kwargs):
+            return self  # CPU-only stand-in; no CUDA query or allocation.
+
+    class Codec:
+        def __init__(self, *args, **kwargs):
+            pass
+
+        def load(self, model, snapshot):
+            model.register_parameter(
+                "raw_cutoff",
+                torch.nn.Parameter(snapshot["targets"]["proj"]["state_dict"]["raw_cutoff"].clone()),
+            )
+
+            def restore():
+                events["restores"] += 1
+                del model.raw_cutoff
+                if config.restore_bad:
+                    model.marker.add_(1)
+
+            return SimpleNamespace(module_paths=["proj"], restore=restore)
+
+    def load(**kwargs):
+        events["loads"] += 1
+        return Model(), None
+
+    def score(model, tokenizer, dest, *, batch_size):
+        assert not model.training and not any(p.requires_grad for p in model.parameters())
+        fixture = len(dest.evaluation) == 1
+        events["fixture" if fixture else "full"] += 1
+        if fixture and config.mutate:
+            model.marker.add_(1)
+        score = 1.0 + (config.fixture_offset if fixture else 0)
+        return {
+            "identity": dest.identity,
+            "rows": [
+                dict(row, primary_score=score, answer_nll=1.0, answer_tokens=1)
+                for row in dest.evaluation
+            ],
+            "metrics": {"primary_score": score, "answer_nll": float(len(dest.evaluation))},
+        }
+
+    monkeypatch.setattr(transfer.qg, "load_pretrained", load)
+    monkeypatch.setattr(transfer, "ReferencedFactors", Codec)
+    monkeypatch.setattr(transfer, "load_contract", lambda path: ({}, {}))
+    monkeypatch.setattr(transfer, "destinations", lambda m, p: data)
+    monkeypatch.setattr(transfer, "audit_membership", lambda m, p: plan["audit"])
+    monkeypatch.setattr(
+        transfer,
+        "plan_model_spec",
+        lambda p: {"model": model_identity, "targets": [{"module_path": "proj"}]},
+    )
+    monkeypatch.setattr(
+        transfer,
+        "measurement_configuration",
+        lambda batch_size, **kwargs: {
+            "model": model_identity,
+            "batch_size": batch_size,
+            "scorer": "pinned",
+        },
+    )
+    monkeypatch.setattr(transfer, "evaluate_task", score)
+    monkeypatch.setattr(transfer.torch.cuda, "max_memory_allocated", lambda: 0)
+    monkeypatch.setattr(transfer.torch.cuda, "empty_cache", lambda: None)
+    transfer.execute(plan, control, device)
+    transfer.write_json(tmp_path / "queue.json", {"cutoff-initial": {"status": "complete"}})
+    path = tmp_path / "runs/cutoff-initial/report.json"
+    source = json.loads(path.read_text())
+    source["seconds"] = 9999.0
+    transfer.write_json(path, source)
+    return SimpleNamespace(
+        plan=plan,
+        job=job,
+        device=device,
+        data=data,
+        config=config,
+        events=events,
+        source_path=path,
+        source=source,
+        root=tmp_path,
+    )
+
+
+def execute_reuse_candidate(fixture, *, qualification=False):
+    transfer.execute(fixture.plan, fixture.job, fixture.device, qualification=qualification)
+    return json.loads(
+        (
+            fixture.root
+            / ("qualification" if qualification else "runs")
+            / fixture.job["id"]
+            / "report.json"
+        ).read_text()
+    )
+
+
+def test_exact_reuse_keeps_own_model_repeats_restoration_refs_and_cost(exact_reuse_worker):
+    f = exact_reuse_worker
+    result = execute_reuse_candidate(f)
+    assert f.events == {"loads": 2, "restores": 2, "fixture": 8, "full": 2}
+    assert result["columns"] == f.source["columns"]
+    assert result["evaluation_work"]["full_columns_performed"] == []
+    assert result["evaluation_work"]["full_columns_reused"] == ["one", "two"]
+    assert result["evaluation_work"]["reused_control_report"] == transfer.reference(f.source_path)
+    assert (
+        result["state_before_sha256"]
+        == result["state_after_sha256"]
+        == f.source["state_before_sha256"]
+    )
+    assert result["seconds"] != 9999.0 and result["seconds"] >= 0
+    assert all(result["checks"].values()) and result["reuse_rejected_reason"] is None
+    assert not (f.root / "runs/hotpotqa-cutoff/one.json").exists()
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        "plan",
+        "job",
+        "qualification",
+        "failed",
+        "uuid",
+        "profile",
+        "context",
+        "state",
+        "afterstate",
+        "original",
+        "fixture",
+        "incomplete",
+        "recursive",
+        "missingcolumn",
+        "columnhash",
+        "columnidentity",
+        "rows",
+        "nonfinite",
+        "foreignpath",
+        "missingreport",
+        "queue",
+        "backbone",
+        "buffer",
+        "ownfixture",
+        "missingcheck",
+        "mode",
+        "workcount",
+        "repeatcount",
+        "qualifiedprofile",
+    ],
+)
+def test_reuse_guard_failure_falls_back_to_own_full_scoring(exact_reuse_worker, change):
+    f = exact_reuse_worker
+    source = copy.deepcopy(f.source)
+    if change == "plan":
+        source["plan"] = "another-plan"
+    elif change == "job":
+        source["job"]["id"] = "another-initial"
+    elif change == "qualification":
+        source["qualification_only"] = True
+    elif change == "failed":
+        source["checks"]["all_state_unchanged"] = False
+    elif change == "uuid":
+        source["device"]["uuid"] = "sibling"
+    elif change == "profile":
+        source["measurement_configuration"]["batch_size"] = 1
+    elif change == "context":
+        source["evaluation_context"]["source_snapshot"] = {"sha256": "changed"}
+    elif change == "state":
+        source["state_before_sha256"] = "different"
+    elif change == "afterstate":
+        source["state_after_sha256"] = "different"
+    elif change == "original":
+        source["original_backbone_sha256"] = "different"
+    elif change == "fixture":
+        source["repeat_fixtures"]["one"]["result_sha256"] = "different"
+    elif change == "incomplete":
+        source["evaluation_work"]["full_columns_performed"] = ["one"]
+    elif change == "recursive":
+        source["evaluation_work"]["full_columns_reused"] = ["one"]
+    elif change == "missingcolumn":
+        source["columns"].pop("one")
+    elif change == "columnhash":
+        source["columns"]["one"]["sha256"] = "0" * 64
+    elif change == "missingcheck":
+        source["checks"].pop("original_restored")
+    elif change == "mode":
+        source["evaluation_work"]["mode"] = "other"
+    elif change == "workcount":
+        source["evaluation_work"]["full_column_evaluate_calls"] = 0
+    elif change == "repeatcount":
+        source["evaluation_work"]["repeat_fixture_evaluate_calls"] = 0
+    elif change == "qualifiedprofile":
+        f.plan["capacity_measurement_configuration"] = {"not": "current-profile"}
+    elif change == "queue":
+        transfer.write_json(f.root / "queue.json", {"cutoff-initial": {"status": "active"}})
+    elif change == "backbone":
+        f.config.weight = 7.0
+    elif change == "buffer":
+        f.config.buffer = 7.0
+    elif change == "ownfixture":
+        f.config.fixture_offset = 1.0
+    elif change not in ("missingreport",):
+        path = Path(source["columns"]["one"]["path"])
+        value = json.loads(path.read_text())
+        if change == "columnidentity":
+            value["identity"] = {"column": "wrong"}
+        elif change == "rows":
+            value["rows"].reverse()
+        elif change == "nonfinite":
+            value["rows"][0]["answer_nll"] = float("nan")
+        else:
+            path = f.root / "qualification/foreign-column.json"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(value))
+        source["columns"]["one"] = transfer.reference(path)
+    if change == "missingreport":
+        f.source_path.unlink()
+    else:
+        transfer.write_json(f.source_path, source)
+    result = execute_reuse_candidate(f)
+    assert result["evaluation_work"]["full_columns_performed"] == ["one", "two"]
+    assert result["evaluation_work"]["full_columns_reused"] == []
+    assert result["reuse_rejected_reason"]
+    assert f.events == {"loads": 2, "restores": 2, "fixture": 8, "full": 4}
+    assert all(result["checks"].values())
+
+
+def test_late_reuse_source_change_falls_back_before_restore(exact_reuse_worker, monkeypatch):
+    f = exact_reuse_worker
+    write = transfer.write_json
+    mutated = []
+
+    def progress(path, value):
+        write(path, value)
+        if Path(path) == f.root / "runs/hotpotqa-cutoff/progress.json" and not mutated:
+            column = Path(f.source["columns"]["one"]["path"])
+            column.write_bytes(column.read_bytes() + b" ")
+            mutated.append(True)
+
+    monkeypatch.setattr(transfer, "write_json", progress)
+    result = execute_reuse_candidate(f)
+    assert f.events["full"] == 4 and f.events["restores"] == 2
+    assert result["evaluation_work"]["full_columns_reused"] == []
+    assert "before seal" in result["reuse_rejected_reason"]
+
+
+@pytest.mark.parametrize("change", ["state", "restore"])
+def test_reuse_never_waives_fresh_state_or_restoration_failure(exact_reuse_worker, change):
+    f = exact_reuse_worker
+    if change == "state":
+        f.config.mutate = True
+    else:
+        f.config.restore_bad = True
+    with pytest.raises(ValueError, match="frozen evaluation"):
+        execute_reuse_candidate(f)
+    result = json.loads((f.root / "runs/hotpotqa-cutoff/report.json").read_text())
+    assert not all(result["checks"].values()) and f.events["restores"] == 2
+
+
+def test_qualification_does_not_attempt_reuse_or_change_cadence(exact_reuse_worker, monkeypatch):
+    f = exact_reuse_worker
+
+    def forbidden(*args):
+        raise AssertionError("qualification attempted reuse")
+
+    monkeypatch.setattr(transfer, "initial_control_reuse", forbidden)
+    result = execute_reuse_candidate(f, qualification=True)
+    assert result["qualification_only"] is True
+    assert "evaluation_work" not in result and "state_before_sha256" not in result
+    assert f.events == {"loads": 2, "restores": 2, "fixture": 8, "full": 2}

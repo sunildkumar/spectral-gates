@@ -535,3 +535,50 @@ def test_factory_rejects_wrong_actual_parent_or_profile(bundle, case):
             families=["independent"],
             linked_firstfit_supplements=bundle.index_path,
         )
+
+
+@pytest.mark.parametrize("changed_selected", [False, True])
+def test_make_plan_declares_only_exact_cutoff_step0_candidates(bundle, changed_selected):
+    entries = []
+    for task, registry in bundle.entries.items():
+        entry = linked.read(registry)
+        entry["formulation"] = "cutoff"
+        entry["selection"]["step"] = 0 if task in ("hotpotqa", "bios_gender", "truthfulqa") else 54
+        initial = {
+            "format": "referenced-original-factors",
+            "manifest": {"model": linked.MODEL},
+            "targets": {
+                p["module_path"]: {
+                    "formulation": "cutoff",
+                    "factor_reference": next(iter(bundle.spec["factors"].values())),
+                    "state_dict": {"raw_cutoff": torch.tensor([0.3])},
+                }
+                for p in bundle.spec["targets"]
+            },
+        }
+        initial_path = Path(entry["report"]["path"]).parent / "initial-gates.pt"
+        torch.save(initial, initial_path)
+        selected = copy.deepcopy(initial)
+        if changed_selected and task == "hotpotqa":
+            next(iter(selected["targets"].values()))["state_dict"]["raw_cutoff"].add_(1)
+        selected_path = Path(entry["selected"]["path"])
+        torch.save(selected, selected_path)
+        entry["selected"] = ref(selected_path)
+        entries.append(entry)
+    path = bundle.root / "cutoff-registry.jsonl"
+    path.write_text("".join(json.dumps(e) + "\n" for e in entries))
+    save(bundle.artifact_path, {"plan": bundle.artifact["plan"], "checkpoint_registry": ref(path)})
+    plan = transfer.make_plan(
+        bundle.root / "unused-output",
+        "candidate",
+        gate_artifacts_path=bundle.artifact_path,
+        families=["cutoff"],
+    )
+    expected = {"bios_gender", "truthfulqa"} | (set() if changed_selected else {"hotpotqa"})
+    assert {j["source"] for j in plan["jobs"] if "exact_state_reuse_candidate" in j} == expected
+    assert len(plan["jobs"]) == 10 and plan["selected_primary_cells"] == 64
+    assert all(
+        j["exact_state_reuse_candidate"]["control_job"] == "cutoff-initial"
+        for j in plan["jobs"]
+        if "exact_state_reuse_candidate" in j
+    )
