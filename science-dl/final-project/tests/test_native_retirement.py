@@ -6,9 +6,10 @@ import os
 from pathlib import Path
 
 import pytest
-import summarize_supervised_campaign as r
 from test_campaign_contexts import sign, write
 from test_replacement_admission import replacement_fixture
+
+import summarize_supervised_campaign as r
 
 
 def fixture(tmp_path, monkeypatch, *, aggregate=False, nested=False, alias="plan_sha256"):

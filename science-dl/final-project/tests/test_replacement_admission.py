@@ -4,8 +4,9 @@ import copy
 from pathlib import Path
 
 import pytest
-import summarize_supervised_campaign as r
 from test_campaign_contexts import bind_admission_fixture, map_fixture, sign, write
+
+import summarize_supervised_campaign as r
 
 
 def replacement_fixture(tmp):

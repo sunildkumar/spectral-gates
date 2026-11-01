@@ -5,9 +5,10 @@ import json
 from pathlib import Path
 
 import pytest
-import summarize_supervised_campaign as r
 from test_campaign_contexts import sign, write
 from test_summarize_supervised_campaign import lora_campaign_fixture
+
+import summarize_supervised_campaign as r
 
 
 def own_fixture(

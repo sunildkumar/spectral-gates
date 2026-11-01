@@ -4,9 +4,10 @@ import copy
 import json
 
 import pytest
-import summarize_supervised_campaign as r
 from test_campaign_contexts import write
 from test_summarize_supervised_campaign import lora_campaign_fixture, retry_fixture
+
+import summarize_supervised_campaign as r
 
 
 @pytest.mark.parametrize("local_smoke", [False, True])

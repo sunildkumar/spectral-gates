@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 import pytest
+
 import summarize_supervised_campaign as reporter
 
 

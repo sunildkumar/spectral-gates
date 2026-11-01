@@ -4,9 +4,10 @@ import copy
 from pathlib import Path
 
 import pytest
-import summarize_supervised_campaign as r
 import torch
 from test_campaign_contexts import map_fixture, sign, write
+
+import summarize_supervised_campaign as r
 
 
 def spec_fixture(tmp):

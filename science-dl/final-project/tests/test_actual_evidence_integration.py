@@ -10,8 +10,9 @@ import os
 from pathlib import Path
 
 import pytest
-import summarize_supervised_campaign as r
 from test_campaign_contexts import write
+
+import summarize_supervised_campaign as r
 
 
 @pytest.fixture(scope="module")
