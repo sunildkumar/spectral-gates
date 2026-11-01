@@ -275,3 +275,12 @@ The verified tokenizer name/revision propagate through shared collators,
 evaluation records and manifest-bound task/checkpoint metadata. Explicit
 conflicting collator identity is rejected; legacy unbound 0.6B callers keep
 their historical metadata.
+
+## Cross-scale behavioral reports
+
+[4B common-assessment transfer](experiments/scaling/4b-transfer/README.md) preserves
+all 192 selected cells, own-scope controls, strict shared-base failure and
+unmeasured LoRA initialization. [Ticket032 descriptive comparisons](experiments/scaling/cross-scale/README.md)
+combine the three sizes' accepted behavioral archives with exact parameter,
+exposure and bounded cost disclosures. Independent synthesis/publication review
+remains pending. Geometry/observability stays paused.

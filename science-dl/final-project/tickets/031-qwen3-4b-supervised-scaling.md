@@ -1,8 +1,20 @@
 # 031: Run the Qwen3-4B Base adaptation and transfer campaign
 
-**Status:** Planned; specification only. **Dependencies:** Reviewed 027 and 4B
-028 qualification; 029 audit gates; 030 end-to-end procedure and initial full-fit
-audit passed. Final 1.7B reporting need not prevent qualified independent work.
+**DO NOT MERGE — required verification failed.** Strict shared-baseline identity
+remains failed; own-run and own-scope acceptance do not waive it.
+
+**Status:** All 24 native fits and three complete 64-cell transfer families are
+independently accepted. The once-executed 192-cell own-scope consumer output is
+accepted; its [behavioral report](../experiments/scaling/4b-transfer/README.md)
+contains 29 original model reports, six qualifications, 24 complete macros and
+58 secondary records. [Artifact identities and output audit](../experiments/scaling/4b-transfer/artifacts.json)
+retain the exact source/input/execution evidence and raw failed flags. Three
+FEVER fits use scoped linked acceptance; their original failed resume checks
+remain false, and omitted replay is not a resume PASS. Private publication and
+owner merge review remain separate. Geometry/observability stays paused.
+**Dependencies:** Reviewed 027/028 numerical and execution qualification, 029
+family/input/output audits and 030's maintained campaign procedure.
+
 
 ## Question and inherited protocol
 

@@ -1,0 +1,157 @@
+{
+  "source": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/reporting-preparation/032-known-pilot-qualification-cost-ledger-PROPOSED-r1/known-pilot-qualification-costs.json",
+    "sha256": "47e8accc4e4d99d752c38e42a9918e7159306bc655bd27c329b2e147821a997e"
+  },
+  "summary": [
+    {
+      "size": "1.7B",
+      "stage": "pilot",
+      "recorded_reports": 24,
+      "completed_reports": 24,
+      "failed_or_incomplete_reports": 0,
+      "completed_driver_seconds": 76245.70658935094,
+      "failed_or_incomplete_driver_seconds": 0.0,
+      "known_driver_seconds": 76245.70658935094,
+      "reports_without_driver_seconds": 0,
+      "by_method": {
+        "independent": {
+          "recorded_reports": 6,
+          "completed_reports": 6,
+          "failed_or_incomplete_reports": 0,
+          "known_driver_seconds": 15658.114974610973,
+          "reports_without_driver_seconds": 0
+        },
+        "cutoff": {
+          "recorded_reports": 7,
+          "completed_reports": 7,
+          "failed_or_incomplete_reports": 0,
+          "known_driver_seconds": 28951.853201931808,
+          "reports_without_driver_seconds": 0
+        },
+        "lora": {
+          "recorded_reports": 11,
+          "completed_reports": 11,
+          "failed_or_incomplete_reports": 0,
+          "known_driver_seconds": 31635.73841280816,
+          "reports_without_driver_seconds": 0
+        }
+      },
+      "is_complete_campaign_cost": false
+    },
+    {
+      "size": "1.7B",
+      "stage": "fit_qualification",
+      "recorded_reports": 26,
+      "completed_reports": 24,
+      "failed_or_incomplete_reports": 2,
+      "completed_driver_seconds": 18410.378161543515,
+      "failed_or_incomplete_driver_seconds": 635.9250137791969,
+      "known_driver_seconds": 19046.30317532271,
+      "reports_without_driver_seconds": 0,
+      "by_method": {
+        "independent": {
+          "recorded_reports": 10,
+          "completed_reports": 8,
+          "failed_or_incomplete_reports": 2,
+          "known_driver_seconds": 8225.40522433957,
+          "reports_without_driver_seconds": 0
+        },
+        "cutoff": {
+          "recorded_reports": 8,
+          "completed_reports": 8,
+          "failed_or_incomplete_reports": 0,
+          "known_driver_seconds": 7648.85129982559,
+          "reports_without_driver_seconds": 0
+        },
+        "lora": {
+          "recorded_reports": 8,
+          "completed_reports": 8,
+          "failed_or_incomplete_reports": 0,
+          "known_driver_seconds": 3172.0466511575505,
+          "reports_without_driver_seconds": 0
+        }
+      },
+      "is_complete_campaign_cost": false
+    },
+    {
+      "size": "4B",
+      "stage": "pilot",
+      "recorded_reports": 9,
+      "completed_reports": 9,
+      "failed_or_incomplete_reports": 0,
+      "completed_driver_seconds": 47541.62788208434,
+      "failed_or_incomplete_driver_seconds": 0.0,
+      "known_driver_seconds": 47541.62788208434,
+      "reports_without_driver_seconds": 0,
+      "by_method": {
+        "independent": {
+          "recorded_reports": 3,
+          "completed_reports": 3,
+          "failed_or_incomplete_reports": 0,
+          "known_driver_seconds": 16616.948108632118,
+          "reports_without_driver_seconds": 0
+        },
+        "cutoff": {
+          "recorded_reports": 3,
+          "completed_reports": 3,
+          "failed_or_incomplete_reports": 0,
+          "known_driver_seconds": 18770.082086652517,
+          "reports_without_driver_seconds": 0
+        },
+        "lora": {
+          "recorded_reports": 3,
+          "completed_reports": 3,
+          "failed_or_incomplete_reports": 0,
+          "known_driver_seconds": 12154.597686799709,
+          "reports_without_driver_seconds": 0
+        }
+      },
+      "is_complete_campaign_cost": false
+    },
+    {
+      "size": "4B",
+      "stage": "fit_qualification",
+      "recorded_reports": 8,
+      "completed_reports": 8,
+      "failed_or_incomplete_reports": 0,
+      "completed_driver_seconds": 13751.639237814117,
+      "failed_or_incomplete_driver_seconds": 0.0,
+      "known_driver_seconds": 13751.639237814117,
+      "reports_without_driver_seconds": 0,
+      "by_method": {
+        "independent": {
+          "recorded_reports": 2,
+          "completed_reports": 2,
+          "failed_or_incomplete_reports": 0,
+          "known_driver_seconds": 4717.566875971854,
+          "reports_without_driver_seconds": 0
+        },
+        "cutoff": {
+          "recorded_reports": 3,
+          "completed_reports": 3,
+          "failed_or_incomplete_reports": 0,
+          "known_driver_seconds": 6989.389520870056,
+          "reports_without_driver_seconds": 0
+        },
+        "lora": {
+          "recorded_reports": 3,
+          "completed_reports": 3,
+          "failed_or_incomplete_reports": 0,
+          "known_driver_seconds": 2044.6828409722075,
+          "reports_without_driver_seconds": 0
+        }
+      },
+      "is_complete_campaign_cost": false
+    }
+  ],
+  "coverage": "Known plan-declared pilot and fitting-qualification reports under listed roots only. Includes old/failed bases, shape failures, method/resource alternatives and native incomplete attempts with recorded elapsed. Excludes prelaunch/import/no-report failures, unknown durations, unstarted declarations, preparation, bridge/recovery proof intervals, transfer qualification and fullfits. It is a measured partial sum, not complete allocated-device/kernel/campaign time.",
+  "deduplication": "Count each exact resolved native report path once across cohort/method/resource declarations; distinct failed/resource-replacement reports count separately; overlapping optimizer-window time is never added to driver elapsed. No pilot/qualification is mixed with fullfit or transfer summaries.",
+  "unknown_costs": {
+    "no_report_attempt_driver_seconds": null,
+    "unreported_native_driver_seconds": null,
+    "complete_campaign_GPU_kernel_seconds": null,
+    "allocated_GPU_hours": null
+  },
+  "unstarted_1_7B_candidates_omitted": 48
+}
