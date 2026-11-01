@@ -7,11 +7,11 @@ from types import SimpleNamespace
 
 import pytest
 import torch
-from model_spec import discover_targets, near_open_settings
 from test_gate_training import make_handle
 
 import finalize_cutoff_first4b as finalizer
 import qwen_gates as qg
+from model_spec import discover_targets, near_open_settings
 from qwen_recovery import frozen_digest
 from referenced_factors import ReferencedFactors
 
