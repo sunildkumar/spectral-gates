@@ -233,6 +233,11 @@ CUDA_VISIBLE_DEVICES='' uv run --no-sync python -m pytest -q \
   tests/test_logical_ancestor_exclusion.py tests/test_actual_evidence_integration.py
 ```
 
+The audited [4B own-run report](experiments/scaling/4b-own-run/README.md) records
+24 accepted native fits, their own controls and paired intervals. It retains the
+strict shared-baseline FAIL and historical failures; it does not establish
+common-assessment transfer completion or global publication authorization.
+
 ## Regression and qualification evidence
 
 CPU tests cover multiple architectures, both gate families and PEFT, full

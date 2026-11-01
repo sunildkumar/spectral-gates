@@ -1,0 +1,56 @@
+{
+  "independent": {
+    "status": "complete",
+    "tasks": [
+      "counterfact",
+      "hotpotqa",
+      "fever",
+      "bios_gender",
+      "bios_profession",
+      "epistemic",
+      "wikidataqa",
+      "truthfulqa"
+    ],
+    "base": 0.585503739828055,
+    "initial": 0.5874259346852803,
+    "selected": 0.7627157708933887,
+    "selected_minus_base": 0.17721203106533367,
+    "selected_minus_initial": 0.17528983620810845
+  },
+  "cutoff": {
+    "status": "complete",
+    "tasks": [
+      "counterfact",
+      "hotpotqa",
+      "fever",
+      "bios_gender",
+      "bios_profession",
+      "epistemic",
+      "wikidataqa",
+      "truthfulqa"
+    ],
+    "base": 0.5855037079903602,
+    "initial": 0.5854769814097576,
+    "selected": 0.631613921508614,
+    "selected_minus_base": 0.04611021351825367,
+    "selected_minus_initial": 0.04613694009885634
+  },
+  "lora": {
+    "status": "complete",
+    "tasks": [
+      "counterfact",
+      "hotpotqa",
+      "fever",
+      "bios_gender",
+      "bios_profession",
+      "epistemic",
+      "wikidataqa",
+      "truthfulqa"
+    ],
+    "base": 0.5855037291323943,
+    "initial": 0.5855037291323943,
+    "selected": 0.7763099956300156,
+    "selected_minus_base": 0.19080626649762117,
+    "selected_minus_initial": 0.19080626649762117
+  }
+}
