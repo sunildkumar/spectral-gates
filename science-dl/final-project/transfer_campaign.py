@@ -528,8 +528,10 @@ def load_plan(path):
         raise ValueError("Transfer plan identity mismatch")
     plan["identity_sha256"] = identity
     metric = plan.get("truthfulqa_primary_metric")
-    if metric not in (None, METRIC) or (
-        metric and plan.get("truthful_primary") != "truthfulqa_laser_pointwise"
+    if (
+        metric not in (None, METRIC)
+        or (metric and plan.get("truthful_primary") != "truthfulqa_laser_pointwise")
+        or (plan.get("truthful_primary") == "truthfulqa_laser_pointwise" and metric != METRIC)
     ):
         raise ValueError("Inconsistent TruthfulQA transfer primary metric")
     spec = plan_model_spec(plan)

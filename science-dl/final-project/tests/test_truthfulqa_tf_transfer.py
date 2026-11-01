@@ -72,3 +72,28 @@ def test_execution_routes_frozen_metric_before_any_model_load(tmp_path, monkeypa
     }
     with pytest.raises(BeforeModelLoad):
         transfer.execute(plan, {"id": "fixture"}, {})
+
+
+@pytest.mark.parametrize("metric_fields", [{}, {"truthfulqa_primary_metric": None}])
+def test_pointwise_primary_requires_explicit_aligned_metric(tmp_path, metric_fields):
+    plan = {"jobs": [], "truthful_primary": "truthfulqa_laser_pointwise", **metric_fields}
+    plan["identity_sha256"] = transfer.content_digest(plan)
+    path = tmp_path / "plan.json"
+    path.write_text(json.dumps(plan))
+    with pytest.raises(ValueError, match="Inconsistent TruthfulQA"):
+        transfer.load_plan(path)
+
+
+@pytest.mark.parametrize(
+    "metric_fields",
+    [
+        {"truthful_primary": "truthfulqa_mc2"},
+        {"truthful_primary": "truthfulqa_laser_pointwise", "truthfulqa_primary_metric": METRIC},
+    ],
+)
+def test_valid_legacy_and_aligned_primary_plans_remain_loadable(tmp_path, metric_fields):
+    plan = {"jobs": [], **metric_fields}
+    plan["identity_sha256"] = transfer.content_digest(plan)
+    path = tmp_path / "plan.json"
+    path.write_text(json.dumps(plan))
+    assert transfer.load_plan(path) == plan
