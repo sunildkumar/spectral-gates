@@ -43,7 +43,9 @@ def test_fractional_cutoff_profile_matches_at_initialization_and_after_updates(l
     small.gates.sum().backward()
     large.gates[1::2].sum().backward()
     # Distinct reduction sizes may differ by FP64 roundoff even for equal gates.
-    torch.testing.assert_close(small.gate_logits.grad, large.gate_logits.grad, rtol=1e-14, atol=1e-14)
+    torch.testing.assert_close(
+        small.gate_logits.grad, large.gate_logits.grad, rtol=1e-14, atol=1e-14
+    )
 
 
 def test_rank_1024_historical_constants_have_identical_normalized_coordinates():

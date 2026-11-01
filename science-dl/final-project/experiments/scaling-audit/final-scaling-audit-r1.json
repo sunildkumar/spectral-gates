@@ -1,0 +1,180 @@
+{
+  "scope": "Independent completion and reporting audit of48nativefits and the4B192-cell common-transfer consumer output; no geometry/shared-direction exploration or merge acceptance",
+  "status": "Scoped evidence accepted; strict shared-baseline identity remains failed",
+  "native_fit_counts": {
+    "Qwen3-1.7B-Base": 24,
+    "Qwen3-4B-Base": 24
+  },
+  "acceptance_receipts": {
+    "native_1_7B_all24": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/audit/1.7B-all24-convergence-efficiency-r1/verdict.json",
+      "sha256": "3d91466931dd27e42284dc7a23d01f011f43f4257ba37291e0ada7988d6df7a0"
+    },
+    "native_4B_all24": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/audit/4B-full24-qualified-ownrun-actual-output-r110-input-command-review-r1/verdict.json",
+      "sha256": "af66cc7c9b48e1a3f902e36717e9bd5befb588612b3dacce0b890709aa0fc492"
+    },
+    "transfer_independent64": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/audit/4B-independent64-e195-actual-complete-family-review-r1/verdict.json",
+      "sha256": "2ce95b4d7c6861d2ae15683c05a8d7703a6273fa48679d89ebc5fd2739c882d4"
+    },
+    "transfer_cutoff64": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/audit/4B-cutoff64-be0-actual-complete-family-review-r1/verdict.json",
+      "sha256": "017a77fd1e9da44f0c1e1e8935496ff7be5f9c0d4cd027db5389bb90d9b39c42"
+    },
+    "transfer_LoRA64": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/audit/4B-LoRA64-1cb-actual-complete-family-review-r1/verdict.json",
+      "sha256": "abf9e461f026cafcf0b94986da88be40c4040c6f6962e3aa2021ec80b0e73eeb"
+    },
+    "transfer192_inputs": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/audit/4B-transfer192-actual-input-bindings-review-r1/verdict.json",
+      "sha256": "5b09a3b6592a2631d2944c50232c5fc7b3cc6b835d2eab25344234a3cb84e5ae"
+    },
+    "transfer192_output": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/audit/4B-transfer192-actual-consumer-output-review-r1/verdict.json",
+      "sha256": "9a496872232da944e857a087f35ebde71fb6dd58b0395b71c6a6906387788ba5"
+    }
+  },
+  "native_summary_refs": {
+    "1.7B": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/reporting/1.7B-all24-three-resources-r19/summary.json",
+      "sha256": "e460f2888e29e826709324c1a4466fdb0be5175f8569c5b0c747fbcd38a18482"
+    },
+    "4B": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/reporting/4B-own-run-24accepted-PROPOSED-r6/summary.json",
+      "sha256": "33a7f3cbe29637c25b60bbd22e2b698f332da4fa6a665759fb46e8e43ef9d98f"
+    }
+  },
+  "transfer192_summary": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/reporting/4B-transfer192-own-scopes-PROPOSED-r3/summary.json",
+    "sha256": "8102537dae924ab460f312c6eedb92ffaf7e4112b81fb6ce10c217eb46ef073e"
+  },
+  "transfer192_output_manifest": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/reporting-preparation/4B-actual192-consumer-once-execution-r1/actual-output-file-hashes.json",
+    "sha256": "9a66805a53f9403cef07347ffb64fc1668bb61d1f3e79d267e358b9453ea5a66"
+  },
+  "actual_consumer_execution": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/reporting-preparation/4B-actual192-consumer-once-execution-r1/actual-execution.json",
+    "sha256": "498cad8fe29f778622bc5313b67e75e73192a152357cc0b8c806822b27f8cc1b"
+  },
+  "launcher_boundary_receipt": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/reporting-preparation/4B-future-transfer192-report-analysis-PROPOSED-r3/actual-consumer-execution-ONLY-AFTER-AUTHORIZATION.json",
+    "sha256": "23603404adabf98661d5a505e2705efdb90e8e32e5d994dd2efd2c0bb8acc026"
+  },
+  "counts": {
+    "native_transfer_reports": 29,
+    "qualifications": 6,
+    "selected_primary_cells": 192,
+    "source_macros": 24,
+    "secondary_records": 58,
+    "logical_columns": 290,
+    "unique_raw_archives": 260,
+    "generated_group_files": 290,
+    "output_files": 299,
+    "paired_bootstrap_records_checked": 420,
+    "raw_to_group_archives_spotchecked": 18
+  },
+  "paired_bootstrap": {
+    "repeats": 2000,
+    "seed": 25,
+    "max_absolute_independent_mean_or_bound_roundoff": 1.3877787807814457e-16,
+    "scope": "Paired whole destination groups, row weighted; conditional on fixed checkpoints; no heterogeneous-task macro CI"
+  },
+  "transfer_overview": {
+    "independent": {
+      "diagonal": {
+        "score": 0.7625435012259925,
+        "delta_base": 0.17726658381636873,
+        "delta_initial": 0.17534480926854945
+      },
+      "off_diagonal": {
+        "score": 0.5642918463542991,
+        "delta_base": -0.020985071055324617,
+        "delta_initial": -0.022906845603143895
+      },
+      "off_diagonal_improved": 21,
+      "off_diagonal_regressed": 34
+    },
+    "cutoff": {
+      "diagonal": {
+        "score": 0.6315397189812051,
+        "delta_base": 0.04626280157158136,
+        "delta_initial": 0.04629005875432808
+      },
+      "off_diagonal": {
+        "score": 0.5443607696242533,
+        "delta_base": -0.040916147785370435,
+        "delta_initial": -0.04088889060262372
+      },
+      "off_diagonal_improved": 8,
+      "off_diagonal_regressed": 43
+    },
+    "lora": {
+      "diagonal": {
+        "score": 0.776154704489267,
+        "delta_base": 0.19087781886335597,
+        "delta_initial": null
+      },
+      "off_diagonal": {
+        "score": 0.5788460563403939,
+        "delta_base": -0.006430829285517166,
+        "delta_initial": null
+      },
+      "off_diagonal_improved": 26,
+      "off_diagonal_regressed": 28
+    }
+  },
+  "transfer_cost": {
+    "native_29_model_driver_seconds": 90453.30717396736,
+    "six_qualification_driver_seconds_separate": 2942.7221307754517,
+    "whole_campaign_or_allocated_GPU_hours": null,
+    "cutoff_evaluate_calls": 270,
+    "LoRA_evaluate_calls": 270,
+    "independent_evaluate_calls": null,
+    "overall_evaluate_calls": null,
+    "cutoff_actual_reuse_jobs": [
+      "hotpotqa-cutoff",
+      "bios_gender-cutoff",
+      "truthfulqa-cutoff"
+    ],
+    "cutoff_reused_control_cost_recharged": false,
+    "running_process_peak_not_independent_case_peak": true
+  },
+  "LoRA_initialization": null,
+  "LoRA_initialization_measured": false,
+  "retained_failures_and_limits": [
+    "Strict shared-base identity FAIL; use original own-scope controls only, no pooled-baseline equivalence claim",
+    "Original linked FEVER reports remain incomplete with resume_extended_state false; accepted supplements do not rewrite the raw checks",
+    "LoRA selected144 retains the failed cold proof, accepted prefix proof and zero-update finalizer identity",
+    "An omitted replay is not a replay PASS; selectedstep0 is untrained, not fitted recovery",
+    "Independent legacy scoring-work counters remain unknown/null; no retroactive instrumentation",
+    "Common-transfer assessment differs from native own-fit reference assessment and qualification fixtures",
+    "One selected seed per source/family; sign counts include tiny differences and are not significance counts",
+    "Conditional score intervals do not establish seed robustness or decontamination"
+  ],
+  "source_and_boundary": {
+    "consumer_sha256": "f2994e7411b58c066dcc9075840b05d4c3604b7ca84b39251ca33792122815f5",
+    "analyzer_sha256": "4abb02d1ddb9f206be66a7f716ac703d3a6daa41c651c79a3510196ff0ccc858",
+    "launcher_sha256": "5615a6534e8c9b7c9dc205d563c876d3acb3e54c70d39efba7c516e108436903",
+    "source_manifest_sha256": "887d00284e223bca7979f1923c2462dc8350a496181005038d7a0bc2d68634a0",
+    "pinned_source_files": 112,
+    "fresh_small_file_hashes": 7,
+    "large_prior_identity_stat_guards": 111,
+    "large_guard_is_new_content_hash_proof": false
+  },
+  "new_shared_direction_consistency_exploration": "Deferred by owner; not executed",
+  "geometry_output_acceptance": "Paused and out of scope; excluded from main acceptance",
+  "scientific_source_modified_by_this_refresh": false,
+  "merge_authorized": false,
+  "repository_validation": {
+    "format_only_test_AST_equal": true,
+    "unchanged_gradient_rtol": 1e-14,
+    "unchanged_gradient_atol": 1e-14,
+    "focused_test_file": "tests/test_scaling_audit.py",
+    "focused_tests_passed": 5,
+    "focused_test_seconds": 5.67,
+    "ruff_check": "PASS",
+    "ruff_format_check": "PASS",
+    "scientific_tests_rerun": false
+  }
+}

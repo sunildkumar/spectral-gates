@@ -1,5 +1,11 @@
 # Independent scaling training review
 
+**DO NOT MERGE — required verification failed.** Strict shared-base identity remains failed. The [completed scaling fit and transfer audit](final-scaling-audit-r1.md) records accepted native evidence for all 48 fits and the actual 4B 192-cell scoped transfer output. Strict shared-base identity remains **FAILED**; own-scope pairing does not waive that failure or authorize a merge. The machine-readable [final audit index](final-scaling-audit-r1.json) pins the actual evidence.
+
+## Historical audit snapshots
+
+The records below preserve the sequence and acceptance limits as they stood at each review. Pending pilot/full-fit counts and execution gates below are historical snapshots, not the current campaign state; consult the completed audit above for current results. Original failed flags and measurements remain unchanged.
+
 **DO NOT MERGE — pilot results and downstream LR/full-fit review remain pending.** Both original
 microbatch-1 CounterFact-independent jobs OOM in the masked-2048 LM-head forward,
 before training. Those failures remain preserved in the
