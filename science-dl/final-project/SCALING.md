@@ -173,6 +173,66 @@ original device pool; scientific settings and runtime versions/source hashes mus
 match. The original entry remains recorded as queued, separately from failed
 attempts and their costs.
 
+### Per-job contexts and qualified own-run comparisons
+
+A mixed campaign can bind each of the 24 declared task/method cases to its real
+execution plan with `--context-map` and `--context-map-sha256`. This mode cannot
+be combined with whole-plan additions or replacement receipts. The map retains
+original identities and native histories; it does not manufacture a combined
+execution plan. Every changed execution path needs its exact reviewed admission
+and queued-job retirement evidence. Outside-pool devices require their own
+method/model/runtime qualification. Unknown bindings reject before collection.
+
+Accepted first-fit supplements can link an unchanged historical failed report to
+its own controlled proof and zero-update finalization. They preserve the original
+failed flags, selected checkpoint, and corrective costs; they do not create an
+ordinary completed registry entry. A separately sealed reporting-only authority
+can exclude the exact reviewed unexecuted ancestor representations while keeping
+their native status `queued`. The collector emits these logical exclusions
+separately from applied retirements and rejects missing authority, changed
+science, an ancestor PID, or an existing ancestor output.
+
+The default `strict-shared-baseline` policy retains the shared-base guard. An
+explicit, hash-bound policy selects qualified own-run comparisons:
+
+```sh
+uv run --no-sync python summarize_supervised_campaign.py \
+  --plan path/to/first-declared-plan.json \
+  --context-map path/to/context-map.json \
+  --context-map-sha256 EXACT_MAP_SHA256 \
+  --task-artifact-index path/to/preparation.json \
+  --baseline-policy qualified-own-run-baselines \
+  --reviewed-baseline-policy path/to/policy-and-review.json \
+  --reviewed-baseline-policy-sha256 EXACT_POLICY_SHA256 \
+  --output path/to/new-report-directory
+```
+
+Each comparison uses its own archived dense, initialized and selected assessment
+states with identical membership and pinned model, tokenizer, scorer, runtime
+and numerical profile. Paired group-bootstrap intervals retain their sampling
+scope. TruthfulQA MC2 contributes once to primary macros; MC1 and pointwise
+scorer CE remain distinct evidence. Selected step zero and omitted replay remain
+explicit. Incomplete task coverage leaves the corresponding macros unset.
+
+Native-fit coverage, own-run verification, the unchanged strict shared-baseline
+diagnostic, and publication authorization are separate fields. A shared-baseline
+`FAIL` remains visible; own-run verification cannot relabel it. Local output
+preserves the bounded measured-attempt cost scope and unknown external costs.
+Own-run W&B publication is blocked pending a separately reviewed schema.
+
+The reporting tests use synthetic fixtures by default. Actual small-evidence
+integration checks opt in through `NYU_4B_EVIDENCE_ROOT`; unrequested checks are
+explicit skips and a supplied missing root fails. No model forward is required:
+
+```sh
+CUDA_VISIBLE_DEVICES='' uv run --no-sync python -m pytest -q \
+  tests/test_summarize_supervised_campaign.py tests/test_campaign_contexts.py \
+  tests/test_cost_coverage.py tests/test_linked_lora_and_hardware.py \
+  tests/test_own_run_policy.py tests/test_replacement_admission.py \
+  tests/test_truthful_hardware.py tests/test_native_retirement.py \
+  tests/test_logical_ancestor_exclusion.py tests/test_actual_evidence_integration.py
+```
+
 ## Regression and qualification evidence
 
 CPU tests cover multiple architectures, both gate families and PEFT, full
