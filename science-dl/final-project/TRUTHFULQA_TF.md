@@ -43,6 +43,15 @@ archived pointwise candidate outputs after protocol review. A changed TruthfulQA
 source requires its full eight-destination row with proper own/base/initial
 controls. Unmeasured LoRA transfer initialization stays unmeasured.
 
+Transfer preparation also accepts `--truthfulqa-primary-metric` with this metric
+identifier. Its pointwise column binds the aligned protocol and becomes the
+TruthfulQA primary; MC2 and MC1 retain their original protocols and membership.
+Execution replays the same opt-in membership audit. New TruthfulQA transfer
+intervals use 2,000 paired question bootstrap draws (seed 25), after computing
+candidate means within each question; historical row-weighted or MC2 intervals
+are not reused. Native intervals separately use seed 23023. This routing support
+does not itself launch transfer work or compute intervals.
+
 Frozen protocol, source/plan hashes, native-job references, commands and review
 receipts live under the shared `scaling/truthfulqa-tf-followup-2026-11-01/`
 artifact directory. Plans and GPU work require separate exact review and fresh

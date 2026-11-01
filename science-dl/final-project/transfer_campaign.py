@@ -37,6 +37,7 @@ from supervised_campaign import (
     write_json,
 )
 from supervised_tasks import TASKS, TRUTHFUL, checked, evaluate_task, load_contract, task_data
+from truthfulqa_tf import METRIC
 
 PROJECT = Path(__file__).resolve().parent
 DEPENDENCY = "db5719d45d410e3ba0a13ca403ac3f50ba377933"
@@ -74,19 +75,28 @@ def reference(path):
     return {"path": str(path), "sha256": file_digest(path)}
 
 
-def destinations(manifest, pools):
+def destinations(manifest, pools, *, truthfulqa_primary_metric=None):
+    """Opt in to aligned pointwise scores while retaining the secondary variants."""
+    if truthfulqa_primary_metric not in (None, METRIC):
+        raise ValueError("Unknown TruthfulQA transfer primary metric")
     return {
         variant or task: task_data(
-            manifest, pools, task, "assessment", variant=variant, common_assessment=True
+            manifest,
+            pools,
+            task,
+            "assessment",
+            variant=variant,
+            common_assessment=True,
+            truthfulqa_primary_metric=truthfulqa_primary_metric if task == "truthfulqa" else None,
         )
         for task in TASKS
         for variant in (TRUTHFUL if task == "truthfulqa" else (None,))
     }
 
 
-def audit_membership(manifest, pools):
+def audit_membership(manifest, pools, *, truthfulqa_primary_metric=None):
     """Replay identities and explicitly verify shared Bios and Truthful groups."""
-    data = destinations(manifest, pools)
+    data = destinations(manifest, pools, truthfulqa_primary_metric=truthfulqa_primary_metric)
     audit = {}
     for key, dest in data.items():
         groups = {r["group_id"] for r in dest.evaluation}
@@ -160,8 +170,11 @@ def make_plan(
     families=None,
     previous_plans=(),
     linked_firstfit_supplements=None,
+    truthfulqa_primary_metric=None,
 ):
     """Bind published checkpoint registries and all destination identities."""
+    if truthfulqa_primary_metric not in (None, METRIC):
+        raise ValueError("Unknown TruthfulQA transfer primary metric")
     gate_artifacts = json.loads(
         Path(
             gate_artifacts_path or PROJECT / "experiments/gates/supervised-campaign/artifacts.json"
@@ -396,7 +409,9 @@ def make_plan(
         "model": gate_plan["model"],
         **({"model_spec": gate_plan["model_spec"]} if spec is not None else {}),
         **({"execution": gate_plan["execution"]} if "execution" in gate_plan else {}),
-        "audit": audit_membership(manifest, pools),
+        "audit": audit_membership(
+            manifest, pools, truthfulqa_primary_metric=truthfulqa_primary_metric
+        ),
         "factor_references": factor_references,
         "shared_initial_parameter_hashes": initial_hashes,
         "initial_checkpoint_audit": initial_checkpoints,
@@ -409,7 +424,9 @@ def make_plan(
         "reuse": f"No historical scores reused; {len(jobs)} scoped models each scored once on common membership. "
         "Shared base and initial controls reused across all source rows; LoRA zero-update is base.",
         "macro_tasks": list(TASKS),
-        "truthful_primary": "truthfulqa_mc2",
+        "truthful_primary": "truthfulqa_laser_pointwise"
+        if truthfulqa_primary_metric
+        else "truthfulqa_mc2",
         "repeat_fixture": "First whole group for every model/destination, twice; exact repeated scores required.",
         "exploratory_hypotheses": [
             "Bios interventions may be more similar than unrelated task pairs; a larger distance refutes this descriptive ordering.",
@@ -418,6 +435,15 @@ def make_plan(
             "Gate distances may associate with symmetric or asymmetric transfer; weak associations oppose this single-seed description.",
         ],
     }
+    if truthfulqa_primary_metric:
+        plan["truthfulqa_primary_metric"] = truthfulqa_primary_metric
+        plan["paired_uncertainty"]["truthfulqa"] = {
+            "metric": truthfulqa_primary_metric,
+            "method": "paired question bootstrap of within-question candidate means",
+            "repeats": 2000,
+            "seed": 25,
+            "historical_intervals_reused": False,
+        }
     if any("exact_state_reuse_candidate" in job for job in jobs):
         plan["reuse"] = (
             "All logical jobs retain own model loads, first-group repeats and frozen/restoration checks. "
@@ -439,6 +465,7 @@ def freeze(
     device_indices=None,
     capacity_config=None,
     linked_firstfit_supplements=None,
+    truthfulqa_primary_metric=None,
 ):
     output = Path(output).resolve()
     if output.exists():
@@ -451,6 +478,7 @@ def freeze(
         families=families,
         previous_plans=previous_plans,
         linked_firstfit_supplements=linked_firstfit_supplements,
+        truthfulqa_primary_metric=truthfulqa_primary_metric,
     )
     if device_indices is not None:
         if (
@@ -499,6 +527,11 @@ def load_plan(path):
     if content_digest(plan) != identity:
         raise ValueError("Transfer plan identity mismatch")
     plan["identity_sha256"] = identity
+    metric = plan.get("truthfulqa_primary_metric")
+    if metric not in (None, METRIC) or (
+        metric and plan.get("truthful_primary") != "truthfulqa_laser_pointwise"
+    ):
+        raise ValueError("Inconsistent TruthfulQA transfer primary metric")
     spec = plan_model_spec(plan)
     if ("model" in plan or spec is not None) and plan["model"] != (
         spec["model"] if spec is not None else {"name": qg.MODEL, "revision": qg.REVISION}
@@ -673,8 +706,12 @@ def execute(plan, job, device, *, qualification=False):
     output.mkdir(parents=True, exist_ok=False)
     started = time.time()
     manifest, pools = load_contract(checked(plan["contract"]))
-    data = destinations(manifest, pools)
-    if audit_membership(manifest, pools) != plan["audit"]:
+    truthfulqa_primary_metric = plan.get("truthfulqa_primary_metric")
+    data = destinations(manifest, pools, truthfulqa_primary_metric=truthfulqa_primary_metric)
+    if (
+        audit_membership(manifest, pools, truthfulqa_primary_metric=truthfulqa_primary_metric)
+        != plan["audit"]
+    ):
         raise ValueError("Common membership changed")
     spec = plan_model_spec(plan)
     model, tokenizer = qg.load_pretrained(**({} if spec is None else {"spec": spec}))
@@ -893,6 +930,7 @@ def main():
     prepare.add_argument("--gate-artifacts", type=Path)
     prepare.add_argument("--lora-artifacts", type=Path)
     prepare.add_argument("--family", choices=FAMILIES, action="append")
+    prepare.add_argument("--truthfulqa-primary-metric", choices=(METRIC,))
     prepare.add_argument("--previous-plan", type=Path, action="append", default=[])
     prepare.add_argument("--device-index", type=int, action="append")
     run = commands.add_parser("worker")
@@ -915,6 +953,7 @@ def main():
             device_indices=args.device_index,
             capacity_config=args.capacity_config,
             linked_firstfit_supplements=args.linked_firstfit_supplements,
+            truthfulqa_primary_metric=args.truthfulqa_primary_metric,
         )
         print(
             json.dumps(
