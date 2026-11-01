@@ -10,6 +10,12 @@ completion, global publication, and merge decisions remain separate.
 The equal-task means below use eight tasks per method. Scores are percentages;
 changes are percentage points. Full-precision values are in [macros.json](macros.json).
 
+Within each 1.7B and 4B campaign, CounterFact validation selected one shared
+learning rate per method for all eight tasks. The historical 0.6B runs used
+task-specific learning rates. Cross-size comparisons therefore do not isolate model size under a
+controlled size-only protocol. The equal-task macros average heterogeneous task
+metrics and serve as descriptive summaries, with no macro confidence interval.
+
 | Method | Own dense | Own initial | Selected | Change from own dense |
 | --- | ---: | ---: | ---: | ---: |
 | independent | 58.55 | 58.74 | 76.27 | +17.72 |

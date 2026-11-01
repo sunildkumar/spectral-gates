@@ -400,5 +400,16 @@
   },
   "raw_archive_policy": "Raw per-example/group records, prompts/completions, native checkpoints and model/factor tensors remain in the external immutable archive. Comparison records retain aggregate metrics, interval endpoints, hash-bound membership descriptors and original native provenance.",
   "actual_transfer_completion_claimed": false,
-  "merge_approved": false
+  "merge_approved": false,
+  "report_guide": {
+    "path": "README.md",
+    "sha256": "818ea3ea93118518af9ab89659b44c579ba0223d0e6b1235e47b3196570d77a0"
+  },
+  "cross_size_comparison_scope": {
+    "1.7B_and_4B_learning_rate": "Within each size, one shared learning rate per method selected on CounterFact validation for all eight tasks",
+    "historical_0.6B_learning_rate": "Task-specific learning rates",
+    "macro_interpretation": "Descriptive equal-task mean of heterogeneous task metrics",
+    "macro_confidence_interval": "not reported",
+    "controlled_size_only_comparison": false
+  }
 }
