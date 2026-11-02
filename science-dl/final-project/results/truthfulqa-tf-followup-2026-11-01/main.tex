@@ -13,7 +13,7 @@
 {\Large\bfseries TruthfulQA: aligned T/F follow-up}
 
 \vspace{5pt}
-{\small Snapshot: 01 November 2026, 7:14 PM EST (America/New\_York).}
+{\small Snapshot: 01 November 2026, 7:44 PM EST (America/New\_York).}
 
 \vspace{8pt}
 \textbf{Primary score.} For each question--statement pair with gold label $y\in\{T,F\}$,
@@ -23,42 +23,42 @@ q_y=\frac{P(y\mid\text{question, statement})}{P(T\mid\text{question, statement})
 Probabilities use the exact original label continuations and their summed token log probabilities. Average over statements within each question, then equally over questions. Scores below are $100\times\operatorname{mean}(q_y)$; they are \textbf{probability scores, not classification accuracy or MC2}.
 
 \vspace{8pt}
-\textbf{Qwen3-0.6B}\hfill\textit{2/3 reports completed; audit pending}
+\textbf{Qwen3-0.6B}\hfill\textit{2/3 reports completed; independently audited}
 \begin{tabularx}{\linewidth}{@{}lCCCC@{}}
 \toprule
 Assessment & \method{Base}{0} & \method{Independent}{86,016} & \method{Cutoff}{84} & \method{Rank-1 LoRA}{344,064} \\
 \midrule
-T/F score (\%) & 46.31 & 74.83\textsuperscript{a} & 50.68\textsuperscript{a} & Queued \\
+T/F score (\%) & 46.31 & 74.83 & 50.68 & Running \\
 Selected update & --- & 117 & 18 & Pending \\
-Fit status & Frozen & Complete & Complete & Queued \\
+Fit status & Frozen & Complete & Complete & Running \\
 \bottomrule
 \end{tabularx}
 
 \vspace{14pt}
-\textbf{Qwen3-1.7B}\hfill\textit{0/3 reports completed}
+\textbf{Qwen3-1.7B}\hfill\textit{3/3 reports completed; audit pending}
 \begin{tabularx}{\linewidth}{@{}lCCCC@{}}
 \toprule
 Assessment & \method{Base}{0} & \method{Independent}{172,032} & \method{Cutoff}{84} & \method{Rank-1 LoRA}{688,128} \\
 \midrule
-T/F score (\%) & Pending & Pending & Pending & Pending \\
-Fit status & Frozen & Running & Running & Running \\
+T/F score (\%) & 50.62 & 79.87\textsuperscript{a} & 50.61\textsuperscript{a,*} & 79.38\textsuperscript{a} \\
+Selected update & --- & 81 & 0 & 126 \\
+Fit status & Frozen & Complete & Complete & Complete \\
 \bottomrule
 \end{tabularx}
 
 \vspace{14pt}
-\textbf{Qwen3-4B}\hfill\textit{0/3 reports completed}
+\textbf{Qwen3-4B}\hfill\textit{1/3 reports completed; audit pending}
 \begin{tabularx}{\linewidth}{@{}lCCCC@{}}
 \toprule
 Assessment & \method{Base}{0} & \method{Independent}{276,480} & \method{Cutoff}{108} & \method{Rank-1 LoRA}{1,327,104} \\
 \midrule
-T/F score (\%) & Pending & Pending & Pending & Pending \\
-Fit status & Frozen & Running & Running & Running \\
+T/F score (\%) & 55.48 & Pending & 55.49\textsuperscript{a,*} & Pending \\
+Fit status & Frozen & Running & Complete & Running \\
 \bottomrule
 \end{tabularx}
 
 \vspace{12pt}
-{\small\textbf{Evidence and scope.} \textsuperscript{a}Completed reports pass all reported scientific checks; root verified assessment hashes and membership. Independent audit is pending. Each native assessment uses 124 questions / 855 statements. The displayed 0.6B base agrees for both methods; exact own-run baselines remain in the source evidence. No confidence intervals are claimed yet. Six fits remain active and one is queued; transfer evaluation of the newly selected interventions is pending.
-
+{\small\textbf{Evidence and scope.} The two 0.6B results are independently audited. \textsuperscript{a}Four newer completed reports pass root checks and await independent audit. \textsuperscript{*}Validation selected intervention initialization (update 0). Each native assessment uses 124 questions / 855 statements. Base values use completed own-run controls at the displayed precision; exact numerical differences remain in the evidence. No confidence intervals are claimed yet. Three fits remain active; transfer evaluation of the newly selected interventions is pending.
 \vspace{6pt}
 Nine TruthfulQA fits are rerun with this metric controlling validation selection and stopping. The original answer-only cross-entropy training loss, batches, learning rates, seeds, validation cadence and stopping policy are preserved. Other 63 native fits are unchanged. MC2 remains a distinct secondary measure. This is a post-hoc protocol revision with historical assessment monitoring, single-seed results and different historical tuning budgets; it is not a new untouched confirmatory test. The original MC2 tables are preserved separately. Eight failed infrastructure starts and their costs are retained; their outputs are not fit results.}
 
@@ -70,4 +70,8 @@ Nine TruthfulQA fits are rerun with this metric controlling validation selection
 % 0.6B cutoff report SHA256: faddd737e5e7c59e1d316ac75aedb5b56c092a1edebedbef166dfc8d7f6f2e01.
 % Selected pointwise assessment SHA256: fc1345fbc8dbcfb22fa762d1dab333abffb643b778f1b43b5fb1a246d321dcd2.
 % Cutoff own base 0.46307935113183374; own initial 0.4629736124751237; selected 0.5067666721864065;45updates,selected18.
+% 1.7B independent reportc611393433b98d736d9cab0cd67bbb65745268a1fa6e820ecc0fb48829ad0267;108updates/selected81;score0.7986520648162817,ownbase0.5061667018442326.
+% 1.7B cutoff reportc16e00cc727dbfb4aad90c26d039aa1e1eaeb7334cbd4e1817179178ee003324;27updates/selected0;score0.5061214309872433,ownbase0.5061667018442326.
+% 1.7B LoRA report8972a4c1b82b741d730be5c6f39519a1be9b7374d7eb2eaf858e15e68d5731f2;132updates/selected126;score0.7938381728366891,ownbase0.5061668060134831.
+% 4B cutoff reportf439e4c475fd8584dfa98f02ef080c6b7601abfb3bad1f9b2442f18c752b4f50;27updates/selected0;score0.5548587773256497,ownbase0.5548354248463149.
 \end{document}
