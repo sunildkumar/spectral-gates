@@ -52,11 +52,20 @@ def family_scope(families=None):
     return tuple(family for family in FAMILIES if family in values)
 
 
+def task_scope(tasks=None):
+    """Omission preserves all eight source tasks; explicit subsets stay strict."""
+    values = tuple(TASKS if tasks is None else tasks)
+    if not values or len(set(values)) != len(values) or not set(values) <= set(TASKS):
+        raise ValueError("Unknown, empty or duplicate transfer source task scope")
+    return tuple(task for task in TASKS if task in values)
+
+
 def qualification_families(plan):
     families = family_scope(plan.get("source_families"))
-    if "source_families" in plan:
+    tasks = task_scope(plan.get("source_tasks"))
+    if "source_families" in plan or "source_tasks" in plan:
         selected = [(j["source"], j["family"]) for j in plan["jobs"] if j["source"] is not None]
-        expected = {(task, family) for task in TASKS for family in families}
+        expected = {(task, family) for task in tasks for family in families}
         controls = [j["id"] for j in plan["jobs"] if j["source"] is None]
         expected_controls = {"base"} | {f"{f}-initial" for f in families if f != "lora"}
         if (
@@ -67,6 +76,21 @@ def qualification_families(plan):
             or plan.get("selected_primary_cells") != len(expected) * len(TASKS)
         ):
             raise ValueError("Transfer jobs/controls disagree with the declared family scope")
+    if "source_tasks" in plan:
+        if plan.get("lora_initial_control", "missing") is not None:
+            raise ValueError("Scoped LoRA transfer initial must be unmeasured/null")
+        for family in families:
+            if family == "lora":
+                continue
+            control = next(j for j in plan["jobs"] if j["id"] == family + "-initial")
+            candidates = [j for j in plan["jobs"] if j["source"] in tasks and j["family"] == family]
+            if not any(
+                control["checkpoint"] == j.get("initial_checkpoint")
+                and control.get("initial_state_sha256") == j.get("initial_state_sha256")
+                and control.get("initial_state_sha256") is not None
+                for j in candidates
+            ):
+                raise ValueError("Scoped initial control is not bound to its native source")
     return ("base", *families)
 
 
@@ -168,6 +192,7 @@ def make_plan(
     gate_artifacts_path=None,
     lora_artifacts_path=None,
     families=None,
+    source_tasks=None,
     previous_plans=(),
     linked_firstfit_supplements=None,
     truthfulqa_primary_metric=None,
@@ -181,6 +206,11 @@ def make_plan(
         ).read_text()
     )
     families = family_scope(families)
+    tasks = task_scope(source_tasks)
+    if source_tasks is not None and linked_firstfit_supplements is not None:
+        raise ValueError(
+            "Scoped sources require explicit native registries, not linked supplements"
+        )
     lora_artifacts = (
         json.loads(
             Path(
@@ -209,7 +239,7 @@ def make_plan(
     jobs = []
     initial_hashes = {}
     initial_checkpoints = []
-    from transfer_linked_inputs import linked, native_file, ordinary, read
+    from transfer_linked_inputs import linked, native_file, ordinary, read, scoped_native_file
 
     registries = (
         [gate_artifacts["checkpoint_registry"]]
@@ -221,6 +251,8 @@ def make_plan(
         if set(families) & {"independent", "cutoff"}
         else []
     ) + (lora_artifacts.get("registry_files", []) if lora_artifacts else [])
+    if source_tasks is not None and registries:
+        raise ValueError("Scoped sources require individual registries and actual native plans")
     sources = []
     for registry in registries:
         for line in checked(registry).read_text().splitlines():
@@ -228,6 +260,27 @@ def make_plan(
             if entry["formulation"] in families:
                 sources.append(ordinary(entry))
     for item in native_files:
+        if source_tasks is not None:
+            if (
+                set(item) != {"kind", "registry", "plan"}
+                or item["kind"] != "scoped_native_registry"
+            ):
+                raise ValueError("Scoped source requires an explicit registry/actual-plan binding")
+            entry = read(item["registry"])
+            if entry["formulation"] not in families or entry["task"] not in tasks:
+                raise ValueError("Native registry file outside declared source scope")
+            parent = old_plan if entry["formulation"] == "lora" else gate_plan
+            sources.append(
+                scoped_native_file(
+                    item["registry"],
+                    item["plan"],
+                    parent,
+                    manifest,
+                    pools,
+                    metric=truthfulqa_primary_metric,
+                )
+            )
+            continue
         if set(item) == {"path", "sha256"}:
             ref, parent_ref = item, None
         elif (
@@ -296,6 +349,9 @@ def make_plan(
             "checkpoint": source["selected"],
             "phase": "lora" if family == "lora" else "gates",
         }
+        if source_tasks is not None and family != "lora":
+            job["initial_checkpoint"] = initial_ref
+            job["initial_state_sha256"] = digest
         if "registry_entry" in source:
             job["registry_entry"] = source["registry_entry"]
             if "provenance" in source:
@@ -303,7 +359,7 @@ def make_plan(
         else:
             job["linked_firstfit"] = source["provenance"]
         jobs.append(job)
-    expected = {(task, family) for task in TASKS for family in families}
+    expected = {(task, family) for task in tasks for family in families}
     if len(jobs) != len(expected) or {(j["source"], j["family"]) for j in jobs} != expected:
         raise ValueError(f"Expected exactly {len(expected)} selected task models")
     prior_refs = [reference(path) for path in previous_plans]
@@ -326,7 +382,7 @@ def make_plan(
                 "checkpoint": next(
                     e["checkpoint"]
                     for e in initial_checkpoints
-                    if e["source"] == "counterfact" and e["family"] == family
+                    if e["source"] == tasks[0] and e["family"] == family
                 ),
             }
             for family in ("independent", "cutoff")
@@ -334,6 +390,10 @@ def make_plan(
         ]
         + jobs
     )
+    if source_tasks is not None:
+        for job in jobs:
+            if job["source"] is None and job["family"] in initial_hashes:
+                job["initial_state_sha256"] = initial_hashes[job["family"]]
     factor_references = None
     cutoff_control_digest = None
     cutoff_control_checkpoint = None
@@ -435,6 +495,13 @@ def make_plan(
             "Gate distances may associate with symmetric or asymmetric transfer; weak associations oppose this single-seed description.",
         ],
     }
+    if source_tasks is not None:
+        plan["source_tasks"] = list(tasks)
+        plan["lora_initial_control"] = None
+        plan["reuse"] = (
+            "Each declared source uses its own selected native checkpoint. Gate initial controls use the same native source's initial checkpoint; LoRA transfer initial remains unmeasured. All eight destinations are evaluated."
+        )
+    qualification_families(plan)
     if truthfulqa_primary_metric:
         plan["truthfulqa_primary_metric"] = truthfulqa_primary_metric
         plan["paired_uncertainty"]["truthfulqa"] = {
@@ -461,11 +528,13 @@ def freeze(
     gate_artifacts_path=None,
     lora_artifacts_path=None,
     families=None,
+    source_tasks=None,
     previous_plans=(),
     device_indices=None,
     capacity_config=None,
     linked_firstfit_supplements=None,
     truthfulqa_primary_metric=None,
+    qualification_adoption=None,
 ):
     output = Path(output).resolve()
     if output.exists():
@@ -476,6 +545,7 @@ def freeze(
         gate_artifacts_path=gate_artifacts_path,
         lora_artifacts_path=lora_artifacts_path,
         families=families,
+        source_tasks=source_tasks,
         previous_plans=previous_plans,
         linked_firstfit_supplements=linked_firstfit_supplements,
         truthfulqa_primary_metric=truthfulqa_primary_metric,
@@ -488,6 +558,19 @@ def freeze(
         ):
             raise ValueError("Invalid transfer device selection")
         plan["devices"] = [plan["devices"][i] for i in device_indices]
+    if source_tasks is not None:
+        if qualification_adoption is None or capacity_config is not None:
+            raise ValueError(
+                "Scoped transfer requires accepted existing qualification and capacity evidence"
+            )
+        from transfer_qualification_adoption import read, require_adoption
+
+        plan["accepted_qualification_adoption"] = reference(qualification_adoption)
+        record = read(plan["accepted_qualification_adoption"])
+        profile = read(record["evidence"][0]["qualification_report"])["measurement_configuration"]
+        require_adoption(plan, plan["devices"][0], profile, qualification_families(plan))
+    elif qualification_adoption is not None:
+        raise ValueError("Qualification adoption requires an explicit source task scope")
     if capacity_config is not None:
         from transfer_capacity import bind_plan
 
@@ -539,8 +622,10 @@ def load_plan(path):
         spec["model"] if spec is not None else {"name": qg.MODEL, "revision": qg.REVISION}
     ):
         raise ValueError("Transfer model identity mismatch")
-    if "source_families" in plan:
+    if "source_families" in plan or "source_tasks" in plan:
         qualification_families(plan)
+    if "source_tasks" in plan and "accepted_qualification_adoption" not in plan:
+        raise ValueError("Scoped transfer requires accepted existing qualification")
     return plan
 
 
@@ -861,8 +946,22 @@ def execute(plan, job, device, *, qualification=False):
     torch.cuda.empty_cache()
 
 
-def require_qualification(plan):
+def require_qualification(plan, device=None):
     """Full scoring requires exact whole-group fixtures for every declared family."""
+    if "accepted_qualification_adoption" in plan:
+        if device is None:
+            raise ValueError("Qualification adoption requires the actual worker device")
+        from transfer_qualification_adoption import require_adoption
+
+        require_adoption(
+            plan,
+            device,
+            measurement_configuration(plan["batch_size"], spec=plan_model_spec(plan)),
+            qualification_families(plan),
+        )
+        return
+    if "source_tasks" in plan:
+        raise ValueError("Scoped transfer cannot fall back to a new qualification run")
     for family in qualification_families(plan):
         job = next(
             j
@@ -894,11 +993,11 @@ def worker(path, index, approval):
     if plan["identity_sha256"] != approval:
         raise ValueError("Reviewed plan identity required")
     verify_snapshot(plan)
-    require_qualification(plan)
     device = plan["devices"][index]
     hardware(device)
     torch.backends.cuda.matmul.allow_tf32 = False
     torch.backends.cudnn.allow_tf32 = False
+    require_qualification(plan, device)
     with lease(Path(plan.get("lease_root", plan["artifact_root"])), device, "transfer-worker"):
         while True:
             job = claim(plan)
@@ -932,6 +1031,8 @@ def main():
     prepare.add_argument("--gate-artifacts", type=Path)
     prepare.add_argument("--lora-artifacts", type=Path)
     prepare.add_argument("--family", choices=FAMILIES, action="append")
+    prepare.add_argument("--source-task", choices=TASKS, action="append")
+    prepare.add_argument("--qualification-adoption", type=Path)
     prepare.add_argument("--truthfulqa-primary-metric", choices=(METRIC,))
     prepare.add_argument("--previous-plan", type=Path, action="append", default=[])
     prepare.add_argument("--device-index", type=int, action="append")
@@ -951,6 +1052,8 @@ def main():
             gate_artifacts_path=args.gate_artifacts,
             lora_artifacts_path=args.lora_artifacts,
             families=args.family,
+            source_tasks=args.source_task,
+            qualification_adoption=args.qualification_adoption,
             previous_plans=args.previous_plan,
             device_indices=args.device_index,
             capacity_config=args.capacity_config,
@@ -972,6 +1075,10 @@ def main():
         plan = load_plan(args.plan)
         if plan["identity_sha256"] != args.approved_plan_sha256:
             raise ValueError("Reviewed plan identity required")
+        if "source_tasks" in plan:
+            raise ValueError(
+                "Scoped transfers adopt existing qualification; new GPU qualification is forbidden"
+            )
         verify_snapshot(plan)
         device = plan["devices"][args.device]
         hardware(device)

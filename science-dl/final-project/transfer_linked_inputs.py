@@ -10,9 +10,11 @@ from __future__ import annotations
 
 import json
 import math
+from dataclasses import asdict
 from pathlib import Path
 
 from gate_evaluation import content_digest
+from gate_training import RunConfig
 from supervised_tasks import checked, task_data
 
 ACCEPTED = {
@@ -349,4 +351,117 @@ def linked(ref, native_plan, manifest, pools):
             "Linked native PEFT/zero-update identity mismatch",
         )
         source["provenance"]["native_adaptation_identity"] = adaptation
+    return source
+
+
+def scoped_native_file(ref, parent_ref, anchor, manifest, pools, *, metric=None):
+    """Bind a completed native source and its own initial state, including legacy0.6B."""
+    parent = read(parent_ref)
+    plan_identity(parent)
+    plan_identity(anchor)
+    require(
+        all(
+            parent.get(k) == anchor.get(k)
+            for k in (
+                "model",
+                "model_spec",
+                "contract",
+                "runtime",
+                "runtime_manifest",
+                "source_head",
+                "source_snapshot",
+                "factor_configuration",
+                "numerics",
+                "execution",
+                "lease_root",
+            )
+        ),
+        "Scoped native parent model/data/runtime/source mismatch",
+    )
+    entry = read(ref)
+    source = ordinary(entry)
+    report = source["report"]
+    require(
+        report.get("status") == "completed"
+        and bool(report.get("checks"))
+        and all(value is True for value in report["checks"].values()),
+        "Scoped native report incomplete or checks failed",
+    )
+    job = next((j for j in parent["jobs"] if j["id"] == report["job"]["id"]), None)
+    require(
+        job == report["job"] and report["plan"] == entry["plan"] == parent["identity_sha256"],
+        "Scoped native report/plan/job mismatch",
+    )
+    require(
+        job["task"] == entry["task"]
+        and job["formulation"] == entry["formulation"]
+        and entry["model"] == parent["model"]
+        and entry.get("model_spec") == parent.get("model_spec"),
+        "Scoped native model/task/family mismatch",
+    )
+    require(
+        report["assessment_used_for_selection"] is False
+        and entry.get("common_transfer_assessment_measured") is False,
+        "Scoped native assessment provenance mismatch",
+    )
+    if entry["task"] == "truthfulqa":
+        require(
+            job.get("truthfulqa_primary_metric") == metric,
+            "Scoped native primary selection mismatch",
+        )
+    expected_fit = task_data(manifest, pools, entry["task"], "fitting").identity
+    expected_selection = task_data(
+        manifest,
+        pools,
+        entry["task"],
+        "selection_validation",
+        truthfulqa_primary_metric=metric if entry["task"] == "truthfulqa" else None,
+    ).identity
+    require(
+        entry["data"]["fitting"] == expected_fit
+        and entry["data"]["selection"] == expected_selection
+        and entry["selection"] == report["selection"],
+        "Scoped native role/selection mismatch",
+    )
+    directory = Path(entry["report"]["path"]).parent
+    require(
+        Path(entry["selected"]["path"]).resolve() == (directory / "fit/best/gates.pt").resolve()
+        and directory.resolve() == Path(job["output"]).resolve(),
+        "Scoped native selected/output path mismatch",
+    )
+    run_path = directory / "fit/run.json"
+    run = json.loads(run_path.read_text())
+    require(
+        run["config"] == asdict(RunConfig(**job["run_config"]))
+        and run["metadata"]["task"] == entry["task"]
+        and run["metadata"]["task_identity"] == entry["data"],
+        "Scoped native run config/role mismatch",
+    )
+    role = entry["data"]
+    require(
+        role["campaign_plan"] == parent["identity_sha256"]
+        and role["source_head"] == parent["source_head"]
+        and role.get("factor_configuration") == parent.get("factor_configuration"),
+        "Scoped native role source mismatch",
+    )
+    if parent.get("model_spec") is not None:
+        spec = read(parent["model_spec"])
+        require(
+            role["model_manifest"] == spec["identity_sha256"]
+            and role["tokenization"]["model"] == spec["model"]["name"]
+            and role["tokenization"]["tokenizer_revision"] == spec["model"]["revision"],
+            "Scoped native tokenizer/model identity mismatch",
+        )
+    from gate_evaluation import file_digest
+
+    source["provenance"] = {
+        "kind": "scoped_completed_native",
+        "registry": ref,
+        "native_plan": parent_ref,
+        "report": entry["report"],
+        "run_metadata": {"path": str(run_path), "sha256": file_digest(run_path)},
+    }
+    if entry["formulation"] != "lora":
+        initial = directory / "initial-gates.pt"
+        source["initial_checkpoint"] = {"path": str(initial), "sha256": file_digest(initial)}
     return source
