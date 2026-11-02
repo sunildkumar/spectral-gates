@@ -62,6 +62,31 @@ def runtime(reference):
     return {key: data[key] for key in ("python", "packages", "peft_sources")}
 
 
+def require_fixture_binding(qualification, support, capacity=None):
+    """Bind the historical first-group or declared multi-group capacity fixture."""
+    qualified = qualification["repeat_fixtures"]
+    completed = support["repeat_fixtures"]
+    if capacity is None:
+        require(
+            all(
+                (v["group_id"], v["rows"]) == (completed[key]["group_id"], completed[key]["rows"])
+                for key, v in qualified.items()
+            ),
+            "fixture group binding mismatch",
+        )
+        return
+    fixtures = capacity["fixtures"]
+    require(set(qualified) == set(completed) == set(fixtures), "capacity fixture coverage mismatch")
+    for key, declared in fixtures.items():
+        require(
+            qualified[key].get("groups") == declared["groups"]
+            and qualified[key]["rows"] == len(declared["evaluation_ids"])
+            and completed[key]["group_id"] in declared["groups"]
+            and 0 < completed[key]["rows"] <= qualified[key]["rows"],
+            "capacity fixture group/row binding mismatch",
+        )
+
+
 def require_adoption(plan, device, measurement, families):
     record = read(plan["accepted_qualification_adoption"])
     require(
@@ -137,27 +162,18 @@ def require_adoption(plan, device, measurement, families):
             and (family == "base" or support["job"]["family"] == family),
             "device row family mismatch",
         )
-        require(
-            all(
-                (v["group_id"], v["rows"])
-                == (
-                    support["repeat_fixtures"][key]["group_id"],
-                    support["repeat_fixtures"][key]["rows"],
-                )
-                for key, v in qualification["repeat_fixtures"].items()
-            ),
-            "fixture group binding mismatch",
-        )
+        capacity = old.get("capacity_qualification")
+        require(entry.get("capacity_qualification") == capacity, "capacity binding mismatch")
+        capacity_manifest = read(capacity) if capacity is not None else None
+        require_fixture_binding(qualification, support, capacity_manifest)
         if family not in ("base", "lora"):
             require(
                 old["factor_references"] == plan["factor_references"], "factor references changed"
             )
-        capacity = old.get("capacity_qualification")
-        require(entry.get("capacity_qualification") == capacity, "capacity binding mismatch")
         if capacity is not None:
             from transfer_capacity import require_report
 
             require(device == old["capacity_device"], "capacity device mismatch")
-            require_report(read(capacity), qualification, old)
+            require_report(capacity_manifest, qualification, old)
         elif "capacity_qualification" in plan:
             require(False, "new unbound capacity declaration")

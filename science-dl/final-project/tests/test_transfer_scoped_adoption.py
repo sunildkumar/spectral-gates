@@ -304,3 +304,28 @@ def test_scoped_native_registry_binds_selection_parent_and_own_initial(tmp_path)
     entry_ref = saved(tmp_path, "registry-altered.json", entry)
     with pytest.raises(ValueError, match="role/selection"):
         scoped_native_file(entry_ref, parent_ref, parent, manifest, pools, metric=METRIC)
+
+
+def test_capacity_fixture_binds_declared_groups_and_completed_first_group():
+    capacity = {
+        "fixtures": {"column": {"groups": ["longest", "first"], "evaluation_ids": ["a", "b", "c"]}}
+    }
+    qualification = {
+        "repeat_fixtures": {"column": {"groups": ["longest", "first"], "rows": 3, "exact": True}}
+    }
+    support = {"repeat_fixtures": {"column": {"group_id": "first", "rows": 1, "exact": True}}}
+    adoption.require_fixture_binding(qualification, support, capacity)
+    for kind in ("groups", "qualified_rows", "completed_group", "completed_rows", "coverage"):
+        q, s = copy.deepcopy((qualification, support))
+        if kind == "groups":
+            q["repeat_fixtures"]["column"]["groups"] = ["first"]
+        elif kind == "qualified_rows":
+            q["repeat_fixtures"]["column"]["rows"] = 1
+        elif kind == "completed_group":
+            s["repeat_fixtures"]["column"]["group_id"] = "unrelated"
+        elif kind == "completed_rows":
+            s["repeat_fixtures"]["column"]["rows"] = 4
+        else:
+            s["repeat_fixtures"]["extra"] = s["repeat_fixtures"]["column"]
+        with pytest.raises(ValueError, match="capacity fixture"):
+            adoption.require_fixture_binding(q, s, capacity)
