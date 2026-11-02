@@ -441,7 +441,7 @@ def scoped_native_file(ref, parent_ref, anchor, manifest, pools, *, metric=None)
     require(
         role["campaign_plan"] == parent["identity_sha256"]
         and role["source_head"] == parent["source_head"]
-        and role.get("factor_configuration") == parent.get("factor_configuration"),
+        and role["factor_configuration"] == parent.get("factor_configuration", {}),
         "Scoped native role source mismatch",
     )
     if parent.get("model_spec") is not None:

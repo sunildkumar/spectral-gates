@@ -224,7 +224,8 @@ def test_scoped_transfer_cannot_fall_back_to_new_qualification():
         transfer.require_qualification(scoped())
 
 
-def test_scoped_native_registry_binds_selection_parent_and_own_initial(tmp_path):
+@pytest.mark.parametrize("family", ["independent", "lora"])
+def test_scoped_native_registry_binds_selection_parent_and_own_initial(tmp_path, family):
     from dataclasses import asdict
 
     from gate_training import RunConfig
@@ -236,9 +237,9 @@ def test_scoped_native_registry_binds_selection_parent_and_own_initial(tmp_path)
     job_config = dict(config)
     job_config.pop("gradient_checkpointing")  # Persisted default is False.
     job = {
-        "id": "truthfulqa-independent",
+        "id": "truthfulqa-" + family,
         "task": "truthfulqa",
-        "formulation": "independent",
+        "formulation": family,
         "truthfulqa_primary_metric": METRIC,
         "run_config": job_config,
         "output": str(tmp_path),
@@ -257,6 +258,7 @@ def test_scoped_native_registry_binds_selection_parent_and_own_initial(tmp_path)
     role = {
         "campaign_plan": parent["identity_sha256"],
         "source_head": parent["source_head"],
+        "factor_configuration": {},
         "fitting": task_data(manifest, pools, "truthfulqa", "fitting").identity,
         "selection": task_data(
             manifest, pools, "truthfulqa", "selection_validation", truthfulqa_primary_metric=METRIC
@@ -283,7 +285,7 @@ def test_scoped_native_registry_binds_selection_parent_and_own_initial(tmp_path)
     report_ref = saved(tmp_path, "report.json", report)
     entry = {
         "task": "truthfulqa",
-        "formulation": "independent",
+        "formulation": family,
         "plan": parent["identity_sha256"],
         "model": parent["model"],
         "data": role,
@@ -294,9 +296,28 @@ def test_scoped_native_registry_binds_selection_parent_and_own_initial(tmp_path)
     }
     entry_ref = saved(tmp_path, "registry.json", entry)
     source = scoped_native_file(entry_ref, parent_ref, parent, manifest, pools, metric=METRIC)
-    assert source["initial_checkpoint"] == transfer.reference(initial)
+    if family == "independent":
+        assert source["initial_checkpoint"] == transfer.reference(initial)
+    else:
+        assert "initial_checkpoint" not in source
     assert source["provenance"]["native_plan"] == parent_ref
     assert source["provenance"]["report"] == report_ref
+    # A missing parent field means the native worker persists {}, not arbitrary factors.
+    entry["data"]["factor_configuration"] = {"unexpected": "factor"}
+    saved(
+        tmp_path,
+        "fit/run.json",
+        {"config": config, "metadata": {"task": "truthfulqa", "task_identity": entry["data"]}},
+    )
+    bad_ref = saved(tmp_path, "registry-wrong-factors.json", entry)
+    with pytest.raises(ValueError, match="role source"):
+        scoped_native_file(bad_ref, parent_ref, parent, manifest, pools, metric=METRIC)
+    entry["data"]["factor_configuration"] = {}
+    saved(
+        tmp_path,
+        "fit/run.json",
+        {"config": config, "metadata": {"task": "truthfulqa", "task_identity": entry["data"]}},
+    )
     # Rehashing a role-incompatible registry cannot import the wrong selection.
     entry["data"]["selection"] = task_data(
         manifest, pools, "truthfulqa", "selection_validation"
