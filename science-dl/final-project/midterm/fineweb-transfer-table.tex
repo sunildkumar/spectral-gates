@@ -2,24 +2,29 @@
 \usepackage[margin=0.8in]{geometry}
 \usepackage{booktabs}
 \usepackage{caption}
+\usepackage{xcolor}
+\definecolor{improved}{HTML}{176B3A}
+\definecolor{regressed}{HTML}{B22222}
+\newcommand{\improve}[1]{\textcolor{improved}{#1}}
+\newcommand{\regress}[1]{\textcolor{regressed}{#1}}
 \pagestyle{empty}
 
 \begin{document}
 \begin{table}[h]
 \centering
-\caption{Task scores at LM-selected FineWeb checkpoints (0--100 scale).}
+\caption{FineWeb task scores (0--100; green improves on base, red regresses).}
 \begin{tabular}{@{}lrrr@{}}
 \toprule
 Task & Base & Independent (step 956) & Cutoff (step 200) \\
 \midrule
-CounterFact & 18.24 & 17.75 & 18.13 \\
-HotpotQA & 11.00 & 12.30 & 11.10 \\
-FEVER & 54.30 & 55.20 & 54.60 \\
-Bios Gender & 76.70 & 76.10 & 76.50 \\
-Bios Profession & 79.22 & 78.92 & 78.82 \\
-Epistemic Reasoning & 58.30 & 62.50 & 59.70 \\
-WikidataQA & 32.00 & 34.70 & 33.00 \\
-TruthfulQA MC2 mass & 45.90 & 44.51 & 45.74 \\
+CounterFact & 18.24 & \regress{17.75} & \regress{18.13} \\
+HotpotQA & 11.00 & \improve{12.30} & \improve{11.10} \\
+FEVER & 54.30 & \improve{55.20} & \improve{54.60} \\
+Bios Gender & 76.70 & \regress{76.10} & \regress{76.50} \\
+Bios Profession & 79.22 & \regress{78.92} & \regress{78.82} \\
+Epistemic Reasoning & 58.30 & \improve{62.50} & \improve{59.70} \\
+WikidataQA & 32.00 & \improve{34.70} & \improve{33.00} \\
+TruthfulQA MC2 mass & 45.90 & \regress{44.51} & \regress{45.74} \\
 \bottomrule
 \end{tabular}
 \end{table}
