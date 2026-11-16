@@ -1,0 +1,21 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{booktabs}
+\usepackage{caption}
+\pagestyle{empty}
+
+\begin{document}
+\begin{table}[h]
+\centering
+\caption{Equal-weight mean of eight task scores (0--100 scale).}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Qwen3 size & Base & Independent gates & Smooth cutoffs & Rank-1 LoRA \\
+\midrule
+0.6B & 45.94 & 74.41 & 57.19 & 74.47 \\
+1.7B & 54.30 & 76.92 & 61.48 & 78.18 \\
+4B & 58.98 & 79.99 & 63.59 & 81.34 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\end{document}
