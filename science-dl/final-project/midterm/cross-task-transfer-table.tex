@@ -1,0 +1,23 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{booktabs}
+\usepackage{caption}
+\pagestyle{empty}
+
+\begin{document}
+\begin{table}[h]
+\centering
+\caption{Average transfer to other tasks (score points relative to the base model).}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Method & Qwen3-0.6B & Qwen3-1.7B & Qwen3-4B \\
+\midrule
+Independent gates & $-0.39$ & $-1.86$ & $-2.10$ \\
+Smooth cutoffs & $+1.03$ & $-3.11$ & $-4.09$ \\
+Rank-1 LoRA & $+1.44$ & $-0.10$ & $-0.64$ \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+{\small Positive means improved performance on the other task; negative means worse performance.}
+\end{table}
+\end{document}
