@@ -7,14 +7,14 @@
 \begin{document}
 \begin{table}[h]
 \centering
-\caption{Equal-weight mean of eight task scores (0--100 scale).}
-\begin{tabular}{@{}lrrrr@{}}
+\caption{Average gain over the base model across eight tasks (score points).}
+\begin{tabular}{@{}lrrr@{}}
 \toprule
-Qwen3 size & Base & Independent gates & Smooth cutoffs & Rank-1 LoRA \\
+Qwen3 size & Independent gates & Smooth cutoffs & Rank-1 LoRA \\
 \midrule
-0.6B & 45.94 & 74.41 & 57.19 & 74.47 \\
-1.7B & 54.30 & 76.92 & 61.48 & 78.18 \\
-4B & 58.98 & 79.99 & 63.59 & 81.34 \\
+0.6B & +28.47 & +11.25 & +28.53 \\
+1.7B & +22.62 & +7.18 & +23.88 \\
+4B & +21.01 & +4.61 & +22.36 \\
 \bottomrule
 \end{tabular}
 \end{table}
