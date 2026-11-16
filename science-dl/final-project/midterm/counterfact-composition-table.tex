@@ -1,0 +1,20 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{booktabs}
+\usepackage{caption}
+\pagestyle{empty}
+
+\begin{document}
+\begin{table}[h]
+\centering
+\caption{CounterFact validation accuracy (\%; base model: 18.24).}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Intervention & Layer 26 only & Layer 27 only & Both layers \\
+\midrule
+Independent gates & 25.88 & 27.71 & \textbf{31.13} \\
+Smooth cutoffs & 19.04 & 19.88 & 21.02 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\end{document}
