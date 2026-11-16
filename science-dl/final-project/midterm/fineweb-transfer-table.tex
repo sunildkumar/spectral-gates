@@ -1,0 +1,26 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{booktabs}
+\usepackage{caption}
+\pagestyle{empty}
+
+\begin{document}
+\begin{table}[h]
+\centering
+\caption{Task scores after one pass of FineWeb training (0--100 scale).}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Task & Base model & Independent gates \\
+\midrule
+CounterFact & 18.24 & 17.75 \\
+HotpotQA & 11.00 & 12.30 \\
+FEVER & 54.30 & 55.20 \\
+Bios Gender & 76.70 & 76.10 \\
+Bios Profession & 79.22 & 78.92 \\
+Epistemic Reasoning & 58.30 & 62.50 \\
+WikidataQA & 32.00 & 34.70 \\
+TruthfulQA MC2 mass & 45.90 & 44.51 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\end{document}
