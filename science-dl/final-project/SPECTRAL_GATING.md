@@ -82,6 +82,23 @@ values, without an additional decomposition or expensive orthogonality check.
 The cutoff fixture instead uses a known interior cutoff; it does not use a
 constant-0.5 target.
 
+## Projected per-component gates
+
+Ticket [035](tickets/035-counterfact-wider-spectral-gates.md) uses the same
+effective-value parameterization for all pilot arms. Construct a
+`SpectralLinear` with `formulation="projected"`, `initial_gates` set to
+the shared effective initialization, and `gate_bounds` set to `(0, 1)`,
+`(0, 2)`, or `(-1, 1)`. Each gate directly multiplies its component's
+singular value. The interval determines whether amplification or sign reversal
+is available.
+
+In a training loop, call `layer.project_gates_()` immediately after each
+optimizer step and before any forward pass or checkpoint. Projection keeps
+nonfinite values visible to the caller's integrity checks. Standalone
+checkpoints store the effective values and bounds together. This formulation
+is available at the layer level. The Qwen campaign runner still uses the
+existing sigmoid and cutoff formulations.
+
 ## Standalone checkpoints
 
 ```python
@@ -92,9 +109,11 @@ restored = SpectralLinear.from_checkpoint(
 torch.testing.assert_close(restored(x), cutoff(x))
 ```
 
-The small version-1 envelope holds `formulation` and a copied `state_dict`.
+The envelope holds `formulation` and a copied `state_dict`. Version 1 stores
+legacy sigmoid or cutoff parameters, version 2 records an explicit cutoff
+bound, and version 3 stores projected gate values and their bounds.
 Tensor shapes encode dimensions and bias presence. The state includes frozen
-factors, bias, learned logits, and cutoff temperature. Tensor dtype is preserved;
+factors, any bias, and the gate parameters. Tensor dtype is preserved;
 `map_location` controls the restoration device. Restoration needs neither the
 original layer nor an SVD. A checkpoint is an independent snapshot, so subsequent
 optimizer steps do not alter it. Optimizer state and training/evaluation mode
