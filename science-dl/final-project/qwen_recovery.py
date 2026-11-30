@@ -123,7 +123,7 @@ def frozen_digest(model):
 
     result = hashlib.sha256()
     for name, tensor in model.state_dict().items():
-        if name.endswith("gate_logits"):
+        if name.endswith(("gate_logits", "gate_values")):
             continue
         result.update(f"{name}:{tensor.dtype}:{list(tensor.shape)}".encode())
         flat = tensor.detach().reshape(-1)

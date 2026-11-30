@@ -265,6 +265,11 @@ class TrainingDiagnostics(TrainerCallback):
             sum(p.grad.detach().square().sum() for _, p in parameters).sqrt()
         )
 
+    def on_optimizer_step(self, args, state, control, **kwargs):
+        project = getattr(self.trainer.handle, "project_gates_", None)
+        if project is not None:
+            project()
+
     def on_step_end(self, args, state, control, **kwargs):
         trainer = self.trainer
         trainer.committed_examples += len(trainer.pending_ids)
@@ -288,18 +293,26 @@ class TrainingDiagnostics(TrainerCallback):
             )
         for path, module in diagnostic_modules.items():
             gates = module.gates.detach()
+            name, parameter = module.named_gate_parameter()
+            key = f"{path}.{name}"
             record.update(
                 {
                     f"{path}/gate_mean": float(gates.mean()),
                     f"{path}/gate_min": float(gates.min()),
                     f"{path}/gate_max": float(gates.max()),
                     f"{path}/gate_mass": float(gates.sum()),
-                    f"{path}/gradient_norm": self.target_gradient_norms[f"{path}.gate_logits"],
-                    f"{path}/update_norm": float(
-                        (module.gate_logits.detach() - self.before[f"{path}.gate_logits"]).norm()
-                    ),
+                    f"{path}/gradient_norm": self.target_gradient_norms[key],
+                    f"{path}/update_norm": float((parameter.detach() - self.before[key]).norm()),
                 }
             )
+            if module.formulation == "projected":
+                lower, upper = module.gate_bounds.unbind()
+                record[f"{path}/gate_fraction_at_lower_bound"] = float(
+                    (gates == lower).float().mean()
+                )
+                record[f"{path}/gate_fraction_at_upper_bound"] = float(
+                    (gates == upper).float().mean()
+                )
             if module.formulation == "cutoff":
                 record[f"{path}/cutoff"] = float(module.cutoff.detach())
         if any(

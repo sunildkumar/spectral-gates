@@ -111,6 +111,7 @@ def test_resolution_replacement_manifest_and_restoration(selection):
         expected = dict(target.__dict__)
         if expected["cutoff_bound"] is None:
             expected.pop("cutoff_bound")
+        expected.pop("gate_bounds")  # Legacy manifests have no projected bounds field.
         assert entry["target"] == expected
         assert entry["module_path"] in paths
         assert entry["shape"] == list(before["modules"][entry["module_path"]].weight.shape)

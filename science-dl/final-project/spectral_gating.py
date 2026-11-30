@@ -191,6 +191,12 @@ class SpectralLinear(nn.Module):
         """Use supplied reduced SVD factors, including controlled scaled spectra."""
         return cls(U, s, Vh, bias, **kwargs)
 
+    def named_gate_parameter(self) -> tuple[str, nn.Parameter]:
+        """Return the local name and tensor optimized by this formulation."""
+        if self.formulation == "projected":
+            return "gate_values", self.gate_values
+        return "gate_logits", self.gate_logits
+
     @property
     def cutoff(self) -> Tensor:
         """Return the differentiable cutoff; raise ValueError for independent gates."""
@@ -274,11 +280,11 @@ class SpectralLinear(nn.Module):
         components = F.linear(inputs, self.Vh)
         return F.linear(components * (self.s * self.gates), self.U, self.bias)
 
-    def checkpoint(self) -> dict:
+    def checkpoint(self, *, include_factors: bool = True) -> dict:
         """Return a standalone snapshot suitable for torch.save/weights_only load.
 
         Dimensions, bias presence, dtype and device are encoded by the tensors.
-        The envelope supplies formulation/version; state_dict supplies all values.
+        Omit factors only when an external codec binds and restores them.
         """
         version = 2 if hasattr(self, "cutoff_bound") else 1
         if self.formulation == "projected":
@@ -290,7 +296,11 @@ class SpectralLinear(nn.Module):
         return {
             "version": version,
             "formulation": self.formulation,
-            "state_dict": {key: value.detach().clone() for key, value in self.state_dict().items()},
+            "state_dict": {
+                key: value.detach().clone()
+                for key, value in self.state_dict().items()
+                if include_factors or key not in ("U", "s", "Vh", "bias")
+            },
         }
 
     @classmethod

@@ -27,23 +27,19 @@ class ReferencedFactors:
     def snapshot(self, handle):
         if set(handle.module_paths) != set(self.references):
             raise ValueError("Factor reference targets disagree")
+        targets = {}
+        for path, module in handle.gated_modules().items():
+            envelope = module.checkpoint(include_factors=False)
+            envelope["factor_reference"] = self.references[path]
+            envelope["state_dict"] = {
+                name: tensor.cpu() for name, tensor in envelope["state_dict"].items()
+            }
+            targets[path] = envelope
         return {
             "version": 1,
             "format": "referenced-original-factors",
             "manifest": deepcopy(handle.manifest),
-            "targets": {
-                path: {
-                    "version": 2 if hasattr(module, "cutoff_bound") else 1,
-                    "formulation": module.formulation,
-                    "factor_reference": self.references[path],
-                    "state_dict": {
-                        name: value.detach().cpu().clone()
-                        for name, value in module.state_dict().items()
-                        if name not in ("U", "s", "Vh", "bias")
-                    },
-                }
-                for path, module in handle.gated_modules().items()
-            },
+            "targets": targets,
         }
 
     def expand(self, snapshot):
