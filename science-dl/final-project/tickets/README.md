@@ -39,6 +39,7 @@ Keep the initial scope small; add later experiments after reviewing the first re
 | [032: Cross-scale comparison](032-cross-scale-adaptation-comparison.md) | Planned | Compare own-task gains, interference, regressions and costs across three sizes. |
 | [033: Shared spectral components](033-shared-spectral-components.md) | Planned; on hold | Measure coordinate-level agreement from saved 0.6B independent-gate checkpoints. |
 | [034: Held-out shared spectral transfer](034-held-out-shared-spectral-transfer.md) | Planned; on hold, after 033 | Test donor consensus on each held-out task against matched random placement. |
+| [035: CounterFact wider spectral gates](035-counterfact-wider-spectral-gates.md) | Planned; on hold | Isolate amplification and sign reversal against a matched attenuation control at 0.6B. |
 
 ## Model scaling: 0.6B → 1.7B → 4B
 
