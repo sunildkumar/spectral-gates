@@ -119,7 +119,9 @@ original layer nor an SVD. A checkpoint is an independent snapshot, so subsequen
 optimizer steps do not alter it. Optimizer state and training/evaluation mode
 are outside this convention (the module's behavior has no train/eval difference).
 Ordinary `state_dict` loading also works into a module constructed with the
-matching formulation and dimensions; use the envelope for standalone restoration.
+matching formulation and dimensions. Projected layers also require matching
+bounds and finite saved values inside those bounds. Use the envelope for
+standalone restoration.
 
 ## Validation and CI
 

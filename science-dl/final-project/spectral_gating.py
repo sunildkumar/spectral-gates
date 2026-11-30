@@ -228,6 +228,27 @@ class SpectralLinear(nn.Module):
             )
         )
 
+    def _load_from_state_dict(
+        self, state_dict, prefix, local_metadata, strict, missing_keys, unexpected_keys, error_msgs
+    ):
+        """Keep a configured projected interval fixed when restoring a layer or parent."""
+        if self.formulation == "projected":
+            bounds = state_dict.get(prefix + "gate_bounds", self.gate_bounds)
+            if not isinstance(bounds, Tensor) or not torch.equal(
+                bounds.to(device=self.gate_bounds.device), self.gate_bounds
+            ):
+                error_msgs.append(f"{prefix}Projected gate bounds do not match the layer")
+                return
+            values = state_dict.get(prefix + "gate_values")
+            if isinstance(values, Tensor):
+                lower, upper = bounds.to(device=values.device).unbind()
+                if not (values.isfinite() & (values >= lower) & (values <= upper)).all():
+                    error_msgs.append(f"{prefix}Projected gate values must be finite and in bounds")
+                    return
+        super()._load_from_state_dict(
+            state_dict, prefix, local_metadata, strict, missing_keys, unexpected_keys, error_msgs
+        )
+
     @contextmanager
     def all_open(self):
         """Temporarily set every gate to one to check reconstruction of the source layer.
@@ -288,6 +309,8 @@ class SpectralLinear(nn.Module):
         if formulation == "projected":
             if state["gate_values"].shape != state["s"].shape:
                 raise ValueError("Projected checkpoint gate_values must match the spectrum shape")
+            if state["gate_bounds"].shape != (2,):
+                raise ValueError("Projected checkpoint gate_bounds must contain two values")
             module = cls.from_factors(
                 state["U"],
                 state["s"],

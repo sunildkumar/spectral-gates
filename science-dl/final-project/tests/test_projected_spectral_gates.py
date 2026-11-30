@@ -2,6 +2,7 @@
 
 import pytest
 import torch
+from torch import nn
 
 from spectral_gating import SpectralLinear
 
@@ -76,6 +77,31 @@ def test_projection_does_not_hide_nonfinite_update():
     assert layer.gate_values.isinf().all()
     with pytest.raises(ValueError, match="nonfinite"):
         layer.checkpoint()
+
+
+def test_nested_state_dict_cannot_change_the_pilot_arm():
+    control = nn.Sequential(diagonal_layer((0, 1)))
+    reversal = nn.Sequential(diagonal_layer((-1, 1)))
+    with torch.no_grad():
+        reversal[0].gate_values.fill_(-0.5)
+    saved = reversal.state_dict()
+    with pytest.raises(RuntimeError, match="0.Projected gate bounds do not match"):
+        control.load_state_dict(saved)
+    torch.testing.assert_close(control[0].gate_bounds, control[0].s.new_tensor([0, 1]))
+    torch.testing.assert_close(control[0].gate_values, control[0].s.new_full((2,), 0.75))
+    resumed = nn.Sequential(diagonal_layer((-1, 1)))
+    resumed.load_state_dict(saved)
+    torch.testing.assert_close(resumed[0].gate_values, reversal[0].gate_values)
+
+
+@pytest.mark.parametrize("value", [-0.5, float("nan"), float("inf")])
+def test_state_dict_rejects_invalid_projected_gates(value):
+    layer = diagonal_layer((0, 1))
+    state = layer.checkpoint()["state_dict"]
+    state["gate_values"].fill_(value)
+    with pytest.raises(RuntimeError, match="finite and in bounds"):
+        layer.load_state_dict(state)
+    torch.testing.assert_close(layer.gate_values, layer.s.new_full((2,), 0.75))
 
 
 @pytest.mark.parametrize("bounds", [(0.1, 1), (-1, 0.5), (-1, float("inf"))])
