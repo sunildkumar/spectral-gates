@@ -37,6 +37,7 @@ Keep the initial scope small; add later experiments after reviewing the first re
 | [030: Qwen3-1.7B scaling campaign](030-qwen3-1.7b-supervised-scaling.md) | Planned | Run 24 task-specific fits and all three 8×8 transfer matrices with matched controls. |
 | [031: Qwen3-4B scaling campaign](031-qwen3-4b-supervised-scaling.md) | Planned | Instantiate the same reviewed protocol at 4B with size-specific qualification and bounded LR pilots. |
 | [032: Cross-scale comparison](032-cross-scale-adaptation-comparison.md) | Planned | Compare own-task gains, interference, regressions and costs across three sizes. |
+| [035: CounterFact wider spectral gates](035-counterfact-wider-spectral-gates.md) | Planned; on hold | Isolate amplification and sign reversal against a matched attenuation control at 0.6B. |
 
 ## Model scaling: 0.6B → 1.7B → 4B
 
