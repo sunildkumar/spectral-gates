@@ -27,7 +27,15 @@ from torch.utils.data import DataLoader, Sampler
 from transformers import Trainer, TrainerCallback, TrainingArguments, set_seed
 
 from gate_data import AnswerOnlyCollator, answer_loss, load_manifest, load_partition
-from qwen_gates import MODEL, REVISION, apply_gates, load_config, load_gates, load_pretrained
+from qwen_gates import (
+    MODEL,
+    REVISION,
+    apply_gates,
+    load_config,
+    load_gates,
+    load_pretrained,
+    verify_projected_manifest,
+)
 from validation_monitor import preserve_evaluation_state
 
 
@@ -788,6 +796,9 @@ class GateTrainer(Trainer):
             if not (path / "selected_gates.pt").is_file():
                 raise ValueError("Incomplete training checkpoint; selected gates are missing")
             selected = torch.load(path / "selected_gates.pt", weights_only=True, map_location="cpu")
+            verify_projected_manifest(self.handle.manifest, selected)
+        current = torch.load(path / "gates.pt", weights_only=True, map_location="cpu")
+        verify_projected_manifest(self.handle.manifest, current)
         if (
             saved["global_step"]
             != json.loads((path / "trainer_state.json").read_text())["global_step"]
@@ -818,9 +829,7 @@ class GateTrainer(Trainer):
             # contract as the current model, without recomputing an SVD.
             selected_handle = self.load_gate_snapshot(selected)
             selected_handle.restore()
-        self.handle = self.load_gate_snapshot(
-            torch.load(path / "gates.pt", weights_only=True, map_location="cpu")
-        )
+        self.handle = self.load_gate_snapshot(current)
         self.selection = saved["selection"]
         self.selection_gates = selected
         if self.selection is not None:

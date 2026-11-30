@@ -18,11 +18,12 @@ from gate_training import file_digest
 class ReferencedFactors:
     """Store only learned gates and small buffers beside hashed original factors."""
 
-    def __init__(self, sources):
+    def __init__(self, sources, *, expected_manifest=None):
         self.references = {
             path: {"path": str(Path(file).resolve()), "sha256": file_digest(file)}
             for path, file in sources
         }
+        self.expected_manifest = deepcopy(expected_manifest)
 
     def snapshot(self, handle):
         if set(handle.module_paths) != set(self.references):
@@ -82,4 +83,6 @@ class ReferencedFactors:
         }
 
     def load(self, model, snapshot):
+        if self.expected_manifest is not None:
+            qg.verify_projected_manifest(self.expected_manifest, snapshot)
         return qg.load_gates(model, self.expand(snapshot))

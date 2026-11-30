@@ -15,6 +15,7 @@ import pytest
 import torch
 from test_gate_data import CharacterTokenizer
 from test_gate_training import Capture, config, gate_vector, make_handle
+from test_gate_training import trainer as gate_trainer
 from test_supervised_tasks import fixture_pools
 
 import summarize_supervised_campaign as summary
@@ -454,6 +455,35 @@ def test_projected_plan_declares_only_matched_counterfact_arms(tmp_path):
     path = tmp_path / "plan.json"
     campaign.write_json(path, plan)
     assert campaign.load_plan(path) == plan
+
+
+@pytest.mark.parametrize(
+    "formulation,snapshot_name",
+    [("projected", "gates.pt"), ("projected", "selected_gates.pt"), ("independent", "gates.pt")],
+)
+def test_projected_resume_rejects_cross_arm_snapshot(tmp_path, formulation, snapshot_name):
+    handle = make_handle(formulation)
+    run = gate_trainer(
+        tmp_path / "original",
+        handle=handle,
+        cfg=config(save_steps=1),
+        capture=Capture(stop=1),
+    )
+    run.train()
+    checkpoint = tmp_path / "original/checkpoint-1" / snapshot_name
+    saved = make_handle("projected").checkpoint()
+    # Replace the embedded arm with a coherent, independently valid wider
+    # interval while preserving the run identity, step and optimizer state.
+    saved["manifest"]["targets"][0]["target"]["gate_bounds"] = [-1, 2]
+    target = next(iter(saved["targets"].values()))
+    target["state_dict"]["gate_bounds"][1] = 2
+    torch.save(saved, checkpoint)
+    resumed = gate_trainer(
+        tmp_path / "resume", handle=make_handle(formulation), cfg=config(save_steps=1)
+    )
+    with pytest.raises(ValueError, match="configured arm"):
+        resumed.train(resume_from_checkpoint=str(checkpoint.parent))
+    assert next(iter(resumed.handle.gated_modules().values())).formulation == formulation
 
 
 def test_projected_optimizer_step_and_ablation(tmp_path):

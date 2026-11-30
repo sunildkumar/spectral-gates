@@ -111,6 +111,10 @@ The fit report records bound occupancy in the training history and the
 effect of clipping the selected gates back to `[0,1]`. It scores that
 ablation on the existing CounterFact assessment groups only when clipping
 changes a gate. The saved selected checkpoint retains its original values.
+Run `summarize_supervised_campaign.py` with the frozen plan and task artifact
+index to report paired assessment deltas against the attenuation control and
+against each arm's own clipped checkpoint. Resume and assessment reloads
+require the saved gates to match the configured arm.
 
 ## Standalone checkpoints
 

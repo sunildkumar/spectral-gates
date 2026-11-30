@@ -541,6 +541,17 @@ def apply_gates(
     return _install(model, resolved, replacements, manifest)
 
 
+def verify_projected_manifest(expected: dict, checkpoint: dict) -> None:
+    """Bind saved projected gates to the configured arm before restoring them."""
+    saved = checkpoint.get("manifest") or {}
+    if saved != expected and any(
+        entry.get("formulation") == "projected"
+        for manifest in (expected, saved)
+        for entry in manifest.get("targets", [])
+    ):
+        raise ValueError("Checkpoint projected gate manifest differs from the configured arm")
+
+
 def load_gates(
     model: nn.Module, checkpoint: dict, *, expected_revision: str = REVISION
 ) -> GatedModelHandle:

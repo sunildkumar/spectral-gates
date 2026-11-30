@@ -37,6 +37,7 @@ from gate_evaluation import content_digest, file_digest
 from gate_training import EpochSampler, GateTrainer, RunConfig, require_single_device
 from qwen_recovery import frozen_digest
 from referenced_factors import ReferencedFactors
+from summarize_supervised_campaign import PROJECTED_ARMS
 from supervised_tasks import TASKS, TRUTHFUL, checked, evaluate_task, load_contract, task_data
 from supervised_training import (
     ExposurePolicy,
@@ -47,11 +48,6 @@ from supervised_training import (
 from validation_monitor import preserve_evaluation_state
 
 PROJECT = Path(__file__).resolve().parent
-PROJECTED_ARMS = {
-    "attenuation": (0, 1),
-    "amplification": (0, 2),
-    "reversal": (-1, 1),
-}
 DEPENDENCIES = {
     "021": "953cf916107f450eb01e42513e3b70b2311e3d64",
     "022": "edf90b6d30431af743d7ad49baa5bacf80ef2c8b",
@@ -779,7 +775,8 @@ def execute(
                     **({"gate_bounds": projected_bounds} if projected else {}),
                 )
                 codec = ReferencedFactors(
-                    [(path, ref["path"]) for path, ref in report["factors"]["sources"].items()]
+                    [(path, ref["path"]) for path, ref in report["factors"]["sources"].items()],
+                    expected_manifest=handle.manifest,
                 )
             frozen = frozen_model_digest(model)
             torch.save(codec.snapshot(handle), output / "initial-gates.pt")
