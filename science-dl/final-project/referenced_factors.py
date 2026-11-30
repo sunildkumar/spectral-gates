@@ -18,32 +18,29 @@ from gate_training import file_digest
 class ReferencedFactors:
     """Store only learned gates and small buffers beside hashed original factors."""
 
-    def __init__(self, sources):
+    def __init__(self, sources, *, expected_manifest=None):
         self.references = {
             path: {"path": str(Path(file).resolve()), "sha256": file_digest(file)}
             for path, file in sources
         }
+        self.expected_manifest = deepcopy(expected_manifest)
 
     def snapshot(self, handle):
         if set(handle.module_paths) != set(self.references):
             raise ValueError("Factor reference targets disagree")
+        targets = {}
+        for path, module in handle.gated_modules().items():
+            envelope = module.checkpoint(include_factors=False)
+            envelope["factor_reference"] = self.references[path]
+            envelope["state_dict"] = {
+                name: tensor.cpu() for name, tensor in envelope["state_dict"].items()
+            }
+            targets[path] = envelope
         return {
             "version": 1,
             "format": "referenced-original-factors",
             "manifest": deepcopy(handle.manifest),
-            "targets": {
-                path: {
-                    "version": 2 if hasattr(module, "cutoff_bound") else 1,
-                    "formulation": module.formulation,
-                    "factor_reference": self.references[path],
-                    "state_dict": {
-                        name: value.detach().cpu().clone()
-                        for name, value in module.state_dict().items()
-                        if name not in ("U", "s", "Vh", "bias")
-                    },
-                }
-                for path, module in handle.gated_modules().items()
-            },
+            "targets": targets,
         }
 
     def expand(self, snapshot):
@@ -86,4 +83,6 @@ class ReferencedFactors:
         }
 
     def load(self, model, snapshot):
+        if self.expected_manifest is not None:
+            qg.verify_projected_manifest(self.expected_manifest, snapshot)
         return qg.load_gates(model, self.expand(snapshot))

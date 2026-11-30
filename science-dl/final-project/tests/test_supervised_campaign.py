@@ -15,13 +15,14 @@ import pytest
 import torch
 from test_gate_data import CharacterTokenizer
 from test_gate_training import Capture, config, gate_vector, make_handle
+from test_gate_training import trainer as gate_trainer
 from test_supervised_tasks import fixture_pools
 
 import summarize_supervised_campaign as summary
 import supervised_campaign as campaign
 import supervised_tasks as st
 from gate_training import GateTrainer
-from lora_adapters import LoRACheckpoints, install_lora
+from lora_adapters import LoRACheckpoints, backbone_digest, install_lora
 from supervised_training import ExposurePolicy
 
 
@@ -42,7 +43,7 @@ def data():
     return fit, selection
 
 
-@pytest.mark.parametrize("formulation", ["independent", "cutoff", "lora"])
+@pytest.mark.parametrize("formulation", ["independent", "cutoff", "projected", "lora"])
 def test_actual_truthful_envelope_partial_windows_reload_and_resume(tmp_path, formulation):
     fit, selection = data()
     tokenizer = CharacterTokenizer()
@@ -82,6 +83,8 @@ def test_actual_truthful_envelope_partial_windows_reload_and_resume(tmp_path, fo
         return trainer, task
 
     full, task = build(tmp_path / "full")
+    digest = backbone_digest if formulation == "lora" else campaign.frozen_digest
+    frozen_before = digest(full.model)
     initial = full.validate()
     assert initial["supervised_answer_tokens"] != initial["answer_tokens"]
     assert initial["selection_ce"] == pytest.approx(
@@ -94,7 +97,8 @@ def test_actual_truthful_envelope_partial_windows_reload_and_resume(tmp_path, fo
     assert full.committed_examples == len(expected["ids"]) == 10
     assert full.answer_tokens == expected["answer_tokens"]
     assert full.input_tokens == expected["input_tokens"]
-    frozen = campaign.frozen_digest(full.model)
+    frozen = digest(full.model)
+    assert frozen == frozen_before
 
     interrupted, _ = build(tmp_path / "interrupted", Capture(stop=1))
     interrupted.train()
@@ -110,7 +114,7 @@ def test_actual_truthful_envelope_partial_windows_reload_and_resume(tmp_path, fo
     assert resumed.data_position() == full.data_position()
     assert resumed.selection == full.selection
     assert resumed.score_progress.state == full.score_progress.state
-    assert campaign.frozen_digest(resumed.model) == frozen
+    assert digest(resumed.model) == frozen
     records = [json.loads(line) for line in resumed.metrics_history().splitlines()]
     assert summary.audit_selection(
         records,
@@ -139,6 +143,19 @@ def test_actual_truthful_envelope_partial_windows_reload_and_resume(tmp_path, fo
         assert checkpoint["format"] == "referenced-original-factors"
         assert (
             not {"U", "s", "Vh"} & next(iter(checkpoint["targets"].values()))["state_dict"].keys()
+        )
+    if formulation == "projected":
+        envelope = next(iter(checkpoint["targets"].values()))
+        assert envelope["version"] == 3
+        assert set(envelope["state_dict"]) == {"gate_values", "gate_bounds"}
+        assert all(
+            (module.gates >= -1).all() and (module.gates <= 1).all()
+            for module in resumed.handle.gated_modules().values()
+        )
+        assert any(
+            "0.mlp.gate_proj/gate_fraction_at_upper_bound" in key
+            for record in records
+            for key in record
         )
     rows = list(map(json.loads, (tmp_path / "full.jsonl").read_text().splitlines()))
     assert rows[0]["result"]["identity"] == selection.identity
@@ -407,6 +424,108 @@ def test_plan_declares_sixteen_single_device_jobs_and_fixed_exposure(tmp_path):
         campaign.load_plan(path)
     with pytest.raises(ValueError, match="approval"):
         campaign.execute(plan, plan["jobs"][0], mode="fit")
+
+
+def test_projected_plan_declares_only_matched_counterfact_arms(tmp_path):
+    contract = tmp_path / "contract.json"
+    contract.write_text("{}")
+    for name in ("independent-targets.json", "scientific-numerical-acceptance-v2.json"):
+        (tmp_path / name).write_text("{}")
+    plan = campaign.make_plan(
+        {
+            "identity_sha256": "fixture",
+            "tasks": {"counterfact": {"roles": {"fitting": {"supervised": {"rows": 1024}}}}},
+        },
+        contract=contract,
+        factors=tmp_path,
+        artifact_root=tmp_path / "artifacts",
+        source_head="fixture",
+        runtime=tmp_path / "runtime",
+        projected_counterfact=True,
+    )
+    jobs = plan["jobs"]
+    assert {job["id"] for job in jobs} == {
+        "counterfact-projected-attenuation",
+        "counterfact-projected-amplification",
+        "counterfact-projected-reversal",
+    }
+    assert {tuple(job["gate_bounds"]) for job in jobs} == {(0, 1), (0, 2), (-1, 1)}
+    for key in ("task", "formulation", "run_config", "policy", "initialization"):
+        assert all(job[key] == jobs[0][key] for job in jobs)
+    path = tmp_path / "plan.json"
+    campaign.write_json(path, plan)
+    assert campaign.load_plan(path) == plan
+
+
+@pytest.mark.parametrize(
+    "formulation,snapshot_name",
+    [("projected", "gates.pt"), ("projected", "selected_gates.pt"), ("independent", "gates.pt")],
+)
+def test_projected_resume_rejects_cross_arm_snapshot(tmp_path, formulation, snapshot_name):
+    handle = make_handle(formulation)
+    run = gate_trainer(
+        tmp_path / "original",
+        handle=handle,
+        cfg=config(save_steps=1),
+        capture=Capture(stop=1),
+    )
+    run.train()
+    checkpoint = tmp_path / "original/checkpoint-1" / snapshot_name
+    saved = make_handle("projected").checkpoint()
+    # Replace the embedded arm with a coherent, independently valid wider
+    # interval while preserving the run identity, step and optimizer state.
+    saved["manifest"]["targets"][0]["target"]["gate_bounds"] = [-1, 2]
+    target = next(iter(saved["targets"].values()))
+    target["state_dict"]["gate_bounds"][1] = 2
+    torch.save(saved, checkpoint)
+    resumed = gate_trainer(
+        tmp_path / "resume", handle=make_handle(formulation), cfg=config(save_steps=1)
+    )
+    with pytest.raises(ValueError, match="configured arm"):
+        resumed.train(resume_from_checkpoint=str(checkpoint.parent))
+    assert next(iter(resumed.handle.gated_modules().values())).formulation == formulation
+
+
+def test_projected_optimizer_step_and_ablation(tmp_path):
+    fit, selection = data()
+    handle = make_handle("projected")
+    handle.model.config.max_position_embeddings = 2048
+    module = next(iter(handle.gated_modules().values()))
+
+    class OutOfBoundsUpdate(Capture):
+        def on_optimizer_step(self, args, state, control, **kwargs):
+            with torch.no_grad():
+                module.gate_values[0] = -2.0
+                module.gate_values[1] = 2.0
+
+        def on_step_end(self, args, state, control, **kwargs):
+            torch.testing.assert_close(module.gates[:2], module.s.new_tensor([-1, 1]))
+
+    task = campaign.build_task(fit, selection, CharacterTokenizer(), tmp_path / "val.jsonl")
+    trainer = GateTrainer(
+        handle=handle,
+        run_config=config(max_steps=1, save_steps=1),
+        output_dir=tmp_path / "fit",
+        cpu=True,
+        callbacks=[OutOfBoundsUpdate()],
+        **task.trainer_kwargs(),
+    )
+    trainer.train()
+    saved = module.gates.detach().clone()
+    with (
+        pytest.raises(RuntimeError, match="fixture abort"),
+        campaign.remove_out_of_range_gates(handle) as ablation,
+    ):
+        assert ablation["changed_gates"] == 1
+        assert ablation["spectral_perturbation_l2"] == pytest.approx(float(module.s[0]))
+        torch.testing.assert_close(module.gates[:2], module.s.new_tensor([0, 1]))
+        raise RuntimeError("fixture abort")
+    torch.testing.assert_close(module.gates, saved)
+    checkpoint = handle.checkpoint()
+    model = handle.restore()
+    checkpoint["manifest"]["targets"][0]["target"]["gate_bounds"] = [-1, 2]
+    with pytest.raises(ValueError, match="bounds disagree"):
+        campaign.qg.load_gates(model, checkpoint)
 
 
 def test_shared_lease_rejects_double_claim_and_preserves_failure(tmp_path):

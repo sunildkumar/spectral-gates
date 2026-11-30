@@ -1,7 +1,7 @@
 """Prepare and execute comparable task-specific spectral-gate experiments.
 
 One task-configured driver joins frozen supervised data contracts to GateTrainer.
-Plans declare all sixteen fits before execution; source snapshots, device leases,
+Plans declare the selected fits before execution; source snapshots, device leases,
 evaluation journals and checkpoint registries keep independent jobs auditable.
 Selection uses only selection-validation rows. Reference assessment and untouched
 base/near-open controls run after fitting and never influence stopping.
@@ -37,6 +37,7 @@ from gate_evaluation import content_digest, file_digest
 from gate_training import EpochSampler, GateTrainer, RunConfig, require_single_device
 from qwen_recovery import frozen_digest
 from referenced_factors import ReferencedFactors
+from summarize_supervised_campaign import PROJECTED_ARMS
 from supervised_tasks import TASKS, TRUTHFUL, checked, evaluate_task, load_contract, task_data
 from supervised_training import (
     ExposurePolicy,
@@ -109,11 +110,20 @@ def measurement_configuration(batch_size):
     }
 
 
-def make_plan(manifest, *, contract, factors, artifact_root, source_head, runtime):
+def make_plan(
+    manifest,
+    *,
+    contract,
+    factors,
+    artifact_root,
+    source_head,
+    runtime,
+    projected_counterfact=False,
+):
     """Declare one seed/config per task and formulation, with no assessment input."""
     policy = ExposurePolicy()
     jobs = []
-    for task in TASKS:
+    for task in ("counterfact",) if projected_counterfact else TASKS:
         # Conservative pending the bounded longest-sequence 3090 qualification.
         micro = 4 if task.startswith("bios_") else 8
         size = manifest["tasks"][task]["roles"]["fitting"]["supervised"]["rows"]
@@ -131,10 +141,26 @@ def make_plan(manifest, *, contract, factors, artifact_root, source_head, runtim
             validation_steps=resolved["validation_steps"],
             save_total_limit=2,
         )
-        for formulation in ("independent", "cutoff"):
+        arms = (
+            (("projected", arm, bounds) for arm, bounds in PROJECTED_ARMS.items())
+            if projected_counterfact
+            else ((name, name, None) for name in ("independent", "cutoff"))
+        )
+        for formulation, arm, bounds in arms:
+            job_id = f"{task}-projected-{arm}" if bounds is not None else f"{task}-{arm}"
+            if bounds is not None:
+                initialization = {"projected_gates": 0.99}
+            elif formulation == "independent":
+                initialization = {"independent_gates": 0.99}
+            else:
+                initialization = {
+                    "mapping": "last-gate-0.99-v1",
+                    "temperature": 32,
+                    "last_gate": 0.99,
+                }
             jobs.append(
                 {
-                    "id": f"{task}-{formulation}",
+                    "id": job_id,
                     "task": task,
                     "formulation": formulation,
                     "run_config": asdict(config),
@@ -142,14 +168,11 @@ def make_plan(manifest, *, contract, factors, artifact_root, source_head, runtim
                     "resolved": resolved,
                     "effective_batch": 128,
                     "evaluation_batch": 4,
-                    "initialization": (
-                        {"independent_gates": 0.99}
-                        if formulation == "independent"
-                        else {"mapping": "last-gate-0.99-v1", "temperature": 32, "last_gate": 0.99}
-                    ),
+                    "initialization": initialization,
+                    **({"gate_bounds": list(bounds)} if bounds is not None else {}),
                     "fitting_rows": size,
                     "device": DEVICES[len(jobs) % len(DEVICES)],
-                    "output": str(Path(artifact_root) / "runs" / f"{task}-{formulation}"),
+                    "output": str(Path(artifact_root) / "runs" / job_id),
                 }
             )
     plan = {
@@ -171,8 +194,8 @@ def make_plan(manifest, *, contract, factors, artifact_root, source_head, runtim
             }
             for name in (
                 "independent-targets.json",
-                "cutoff-targets.json",
                 "scientific-numerical-acceptance-v2.json",
+                *(() if projected_counterfact else ("cutoff-targets.json",)),
             )
         },
         "runtime": str(Path(runtime).resolve()),
@@ -350,14 +373,15 @@ def fitting_loss(model, rows, collator, batch_size):
     return {"ce": nll / tokens, "answer_nll": nll, "answer_tokens": tokens}
 
 
-def install_factors(model, root, formulation):
+def install_factors(model, root, formulation, *, gate_bounds=None):
     """Load only original factor tensors and initialize fresh all-MLP gates."""
     # Reuse the established factor loader; its historical fitting policy is unused.
     directory = PROJECT / "experiments/gates/task-learning"
     sys.path.insert(0, str(directory))
     from full_fitting import install_configured, target_configuration
 
-    args = argparse.Namespace(targets=Path(root) / f"{formulation}-targets.json")
+    source_formulation = "independent" if formulation == "projected" else formulation
+    args = argparse.Namespace(targets=Path(root) / f"{source_formulation}-targets.json")
     targets, sources = target_configuration(args)
     acceptance_path = Path(root) / "scientific-numerical-acceptance-v2.json"
     acceptance = json.loads(acceptance_path.read_text())
@@ -368,14 +392,25 @@ def install_factors(model, root, formulation):
     if not acceptance["accepted_roundoff"] or acceptance["factor_sources"] != refs:
         raise ValueError("Original-factor numerical acceptance identity mismatch")
     for target in targets:
-        if target.formulation != formulation:
+        if target.formulation != source_formulation:
             raise ValueError("Mixed formulation")
-        if formulation == "independent" and target.initial_gates != 0.99:
+        if source_formulation == "independent" and target.initial_gates != 0.99:
             raise ValueError("Independent initialization must be 0.99")
         if formulation == "cutoff" and (
             target.temperature != 32 or target.initial_cutoff is None or target.cutoff_bound is None
         ):
             raise ValueError("Versioned near-open cutoff mapping required")
+    if formulation == "projected":
+        if gate_bounds not in PROJECTED_ARMS.values():
+            raise ValueError("Projected CounterFact arm must use a declared interval")
+        # Reproduce the historical FP32 effective initialization, not its logits.
+        initial_gate = float(torch.logit(torch.tensor(0.99, dtype=torch.float32)).sigmoid())
+        targets = [
+            replace(
+                target, formulation="projected", initial_gates=initial_gate, gate_bounds=gate_bounds
+            )
+            for target in targets
+        ]
     handle = install_configured(model, targets, sources)
     expected = [
         f"model.layers.{layer}.mlp.{projection}"
@@ -385,7 +420,7 @@ def install_factors(model, root, formulation):
     if handle.module_paths != expected:
         raise ValueError("Expected all 84 ordered MLP projections")
     count = sum(p.numel() for _, p in handle.gate_parameters())
-    if count != (86016 if formulation == "independent" else 84):
+    if count != (86016 if source_formulation == "independent" else 84):
         raise ValueError("Unexpected trainable gate count")
     if formulation == "cutoff" and any(
         abs(float(module.gates[-1].detach()) - 0.99) > 1e-6
@@ -567,6 +602,29 @@ def assessment(model, tokenizer, manifest, pools, task, output, batch_size):
     return results
 
 
+@contextlib.contextmanager
+def remove_out_of_range_gates(handle):
+    """Temporarily remove amplification and sign reversal from the selected gates."""
+    originals = []
+    count = 0
+    squared_norm = 0.0
+    try:
+        with torch.no_grad():
+            for module in handle.gated_modules().values():
+                _, parameter = module.named_gate_parameter()
+                original = parameter.detach().clone()
+                attenuation = original.clamp(0, 1)
+                originals.append((parameter, original))
+                count += int(original.ne(attenuation).sum())
+                squared_norm += float(((original - attenuation) * module.s).double().square().sum())
+                parameter.copy_(attenuation)
+        yield {"changed_gates": count, "spectral_perturbation_l2": math.sqrt(squared_norm)}
+    finally:
+        with torch.no_grad():
+            for parameter, original in originals:
+                parameter.copy_(original)
+
+
 def require_checks(report):
     """Stop at a failed verification boundary before consuming later measurements."""
     failed = [name for name, passed in report["checks"].items() if not passed]
@@ -608,6 +666,16 @@ def execute(
 ):
     """Run one bounded qualification or one reviewed, complete task fit."""
     lora = job["formulation"] == "lora"
+    projected = job["formulation"] == "projected"
+    projected_bounds = tuple(job.get("gate_bounds", ()))
+    if projected and (
+        job["task"] != "counterfact"
+        or projected_bounds not in PROJECTED_ARMS.values()
+        or job.get("initialization") != {"projected_gates": 0.99}
+    ):
+        raise ValueError("Expected the declared projected CounterFact pilot settings")
+    if not projected and "gate_bounds" in job:
+        raise ValueError("Only projected jobs can declare gate bounds")
     if mode != "smoke" and approval != plan["identity_sha256"]:
         raise ValueError("Full fits require orchestrator approval of this exact plan digest")
     if mode not in ("smoke", "fit", "pilot", "qualify") or (
@@ -701,10 +769,14 @@ def execute(
                 require_checks(report)
             else:
                 handle, report["factors"] = install_factors(
-                    model, plan["factors_root"], job["formulation"]
+                    model,
+                    plan["factors_root"],
+                    job["formulation"],
+                    **({"gate_bounds": projected_bounds} if projected else {}),
                 )
                 codec = ReferencedFactors(
-                    [(path, ref["path"]) for path, ref in report["factors"]["sources"].items()]
+                    [(path, ref["path"]) for path, ref in report["factors"]["sources"].items()],
+                    expected_manifest=handle.manifest,
                 )
             frozen = frozen_model_digest(model)
             torch.save(codec.snapshot(handle), output / "initial-gates.pt")
@@ -750,9 +822,13 @@ def execute(
                     output,
                     project="qwen-spectral-gates",
                     name=job["id"],
-                    group="ticket024-supervised-lora"
-                    if lora
-                    else "ticket023-supervised-eight-task",
+                    group=(
+                        "ticket035-projected-counterfact"
+                        if projected
+                        else "ticket024-supervised-lora"
+                        if lora
+                        else "ticket023-supervised-eight-task"
+                    ),
                     mode=wandb_mode,
                 )
                 report["tracking"] = {"id": tracking.id, "url": tracking.url}
@@ -814,7 +890,14 @@ def execute(
                     [p.detach().cpu().flatten() for _, p in handle.gate_parameters()]
                 )
                 difference = final_vector - initial_vector
-                report["adapter_parameter_change" if lora else "gate_logit_change"] = {
+                change_key = (
+                    "projected_gate_change"
+                    if projected
+                    else "adapter_parameter_change"
+                    if lora
+                    else "gate_logit_change"
+                )
+                report[change_key] = {
                     "max_abs": float(difference.abs().max()),
                     "l2": float(difference.norm()),
                     "changed_parameters": int(difference.ne(0).sum()),
@@ -910,6 +993,21 @@ def execute(
                         output / "assessment/selected",
                         job["evaluation_batch"],
                     )
+                    if projected:
+                        with remove_out_of_range_gates(handle) as ablation:
+                            if ablation["changed_gates"]:
+                                ablation["assessment"] = assessment(
+                                    model,
+                                    tokenizer,
+                                    manifest,
+                                    pools,
+                                    job["task"],
+                                    output / "assessment/selected-within-unit-interval",
+                                    job["evaluation_batch"],
+                                )
+                            else:
+                                ablation["assessment_reused"] = "selected_assessment"
+                        report["selected_gate_ablation"] = ablation
                 handle.restore()
                 handle = codec.load(
                     model,
@@ -1281,6 +1379,11 @@ def main():
     prepare.add_argument(
         "--freeze", action="store_true", help="Export committed sources and bind them to the plan"
     )
+    prepare.add_argument(
+        "--projected-counterfact",
+        action="store_true",
+        help="Plan only the three matched Ticket 035 CounterFact arms",
+    )
     run = sub.add_parser("run")
     run.add_argument("--plan", type=Path, required=True)
     run.add_argument("--job", required=True)
@@ -1306,6 +1409,7 @@ def main():
             factors=args.factors,
             artifact_root=args.artifact_root,
             runtime=args.runtime,
+            projected_counterfact=args.projected_counterfact,
             source_head=subprocess.check_output(
                 ["git", "rev-parse", "HEAD"], cwd=PROJECT, text=True
             ).strip(),

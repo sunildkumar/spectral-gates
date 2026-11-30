@@ -29,6 +29,11 @@ TASKS = (
 )
 FAMILIES = ("independent", "cutoff")
 SUPPORTED_FAMILIES = (*FAMILIES, "lora")
+PROJECTED_ARMS = {
+    "attenuation": (0, 1),
+    "amplification": (0, 2),
+    "reversal": (-1, 1),
+}
 CHECKS = {
     "target_coverage",
     "input_coverage",
@@ -323,6 +328,16 @@ def execution_provenance(item, job, report, root, plan_identity):
     return provenance
 
 
+def projected_assessment_delta(reference_rows, selected_rows, *, repetitions):
+    """Compare two fixed interventions on paired CounterFact groups."""
+    groups = paired_groups(reference_rows, reference_rows, selected_rows)
+    return {
+        "score_delta": metrics(selected_rows)["primary_score"]
+        - metrics(reference_rows)["primary_score"],
+        "paired_uncertainty": bootstrap(groups, repetitions=repetitions),
+    }, groups
+
+
 def collect(plan_path, baseline_index, *, repetitions=2000):
     """Audit only completed runs; retain failures and leave incomplete macros unset."""
     plan = read(plan_path)
@@ -331,13 +346,40 @@ def collect(plan_path, baseline_index, *, repetitions=2000):
         raise ValueError("Campaign plan identity mismatch")
     plan["identity_sha256"] = identity
     declared = {job["formulation"] for job in plan["jobs"]}
-    if not declared or not declared <= set(SUPPORTED_FAMILIES):
-        raise ValueError("Unknown or missing intervention family")
-    families = tuple(family for family in SUPPORTED_FAMILIES if family in declared)
-    expected_jobs = {(task, family) for task in TASKS for family in families}
-    actual_jobs = [(job["task"], job["formulation"]) for job in plan["jobs"]]
-    if len(actual_jobs) != len(set(actual_jobs)) or set(actual_jobs) != expected_jobs:
-        raise ValueError("Campaign must declare each primary task once per family")
+    projected = declared == {"projected"}
+    if projected:
+        expected_arms = {
+            f"counterfact-projected-{arm}": list(bounds) for arm, bounds in PROJECTED_ARMS.items()
+        }
+        if (
+            len(plan["jobs"]) != len(expected_arms)
+            or {job["id"]: job["gate_bounds"] for job in plan["jobs"]} != expected_arms
+            or any(job["task"] != "counterfact" for job in plan["jobs"])
+        ):
+            raise ValueError("Expected the three declared projected CounterFact arms")
+        control_job = next(job for job in plan["jobs"] if job["gate_bounds"] == [0, 1])
+        matched_fields = (
+            "run_config",
+            "policy",
+            "initialization",
+            "resolved",
+            "fitting_rows",
+            "effective_batch",
+            "evaluation_batch",
+        )
+        if any(
+            job.get(key) != control_job.get(key) for job in plan["jobs"] for key in matched_fields
+        ):
+            raise ValueError("Projected CounterFact arms must have matched settings")
+        families = ("projected",)
+    else:
+        if not declared or not declared <= set(SUPPORTED_FAMILIES):
+            raise ValueError("Unknown or missing intervention family")
+        families = tuple(family for family in SUPPORTED_FAMILIES if family in declared)
+        expected_jobs = {(task, family) for task in TASKS for family in families}
+        actual_jobs = [(job["task"], job["formulation"]) for job in plan["jobs"]]
+        if len(actual_jobs) != len(set(actual_jobs)) or set(actual_jobs) != expected_jobs:
+            raise ValueError("Campaign must declare each primary task once per family")
     checked(plan["contract"])
     baseline_ref = read(baseline_index)["artifacts"]["baseline-plan.json"]
     baseline = read(checked(baseline_ref))
@@ -346,6 +388,7 @@ def collect(plan_path, baseline_index, *, repetitions=2000):
     if queue["plan"] != identity:
         raise ValueError("Queue does not belong to the declared plan")
     comparisons, registry, pending, failures, groups = [], [], [], [], {}
+    projected_rows = {}
     for job in plan["jobs"]:
         status = queue["jobs"][job["id"]]["status"]
         root = Path(queue["jobs"][job["id"]]["output"])
@@ -391,7 +434,7 @@ def collect(plan_path, baseline_index, *, repetitions=2000):
             raise ValueError("LoRA identity/registry mismatch")
         if (
             adaptation["trainable_parameters"]
-            != {"independent": 86016, "cutoff": 84, "lora": 344064}[family]
+            != {"independent": 86016, "cutoff": 84, "lora": 344064, "projected": 86016}[family]
         ):
             raise ValueError("Unexpected trainable count")
         if len(set(adaptation["module_paths"])) != 84:
@@ -463,8 +506,58 @@ def collect(plan_path, baseline_index, *, repetitions=2000):
             comparison["supervised_assessment_ce"] = {
                 stage: measured[stage][1]["scorer_ce"] for stage in ("base", "initial", "selected")
             }
+        if projected:
+            ablation = report["selected_gate_ablation"]
+            count = ablation["changed_gates"]
+            norm = ablation["spectral_perturbation_l2"]
+            if (
+                type(count) is not int
+                or not 0 <= count <= adaptation["trainable_parameters"]
+                or not math.isfinite(norm)
+                or norm < 0
+                or (count == 0 and norm != 0)
+                or (job["gate_bounds"] == [0, 1] and count != 0)
+            ):
+                raise ValueError("Invalid selected gate ablation diagnostics")
+            selected_rows = measured["selected"][0]["rows"]
+            projected_rows[job["id"]] = selected_rows
+            if count:
+                ablated, ablated_metrics = assessment(ablation["assessment"][variant], expected)
+                ablated_rows = ablated["rows"]
+            else:
+                if (
+                    ablation.get("assessment_reused") != "selected_assessment"
+                    or "assessment" in ablation
+                ):
+                    raise ValueError("Identical ablation must refer to the selected assessment")
+                ablated_rows, ablated_metrics = selected_rows, measured["selected"][1]
+            delta, ablation_groups = projected_assessment_delta(
+                ablated_rows, selected_rows, repetitions=repetitions
+            )
+            groups[f"{job['id']}-ablation"] = ablation_groups
+            comparison.update(
+                gate_bounds=job["gate_bounds"],
+                ablation={
+                    "changed_gates": count,
+                    "spectral_perturbation_l2": norm,
+                    "within_unit_interval": ablated_metrics,
+                    "selected_minus_ablated": delta,
+                },
+            )
         comparisons.append(comparison)
         registry.append(entry)
+    if (
+        projected
+        and (control := projected_rows.get("counterfact-projected-attenuation")) is not None
+    ):
+        for row in comparisons:
+            if row["id"] == "counterfact-projected-attenuation":
+                continue
+            delta, paired = projected_assessment_delta(
+                control, projected_rows[row["id"]], repetitions=repetitions
+            )
+            groups[f"{row['id']}-vs-attenuation"] = paired
+            row["selected_minus_attenuation"] = delta
     qualification = []
     for path in sorted((Path(plan["artifact_root"]) / "smoke").glob("*/report.json")):
         raw = read(path)
@@ -480,7 +573,7 @@ def collect(plan_path, baseline_index, *, repetitions=2000):
     smoke_seconds = math.fsum(row["elapsed_seconds"] for row in qualification)
     return {
         "status": "complete"
-        if len(comparisons) == len(expected_jobs) and not failures
+        if len(comparisons) == len(plan["jobs"]) and not failures
         else "incomplete",
         "families": families,
         "plan": reference(plan_path),
@@ -490,7 +583,7 @@ def collect(plan_path, baseline_index, *, repetitions=2000):
         "completed": comparisons,
         "pending": pending,
         "failures": failures,
-        "macro": macro(comparisons, families=families),
+        "macro": {} if projected else macro(comparisons, families=families),
         "registry": registry,
         "paired_groups": groups,
         "cost": {
@@ -527,6 +620,7 @@ def publish(summary, output):
         "".join(json.dumps(row, separators=(",", ":")) + "\n" for row in summary["completed"])
     )
     (output / "summary.json").write_text(json.dumps(summary, indent=2, allow_nan=False) + "\n")
+    projected = tuple(summary.get("families", ())) == ("projected",)
     lines = [
         "# Matched reference-assessment comparisons",
         "",
@@ -536,7 +630,11 @@ def publish(summary, output):
         "",
         "Scores are percentages; parentheses show selected-minus-base percentage points. Pending means no completed, verified result yet.",
         "",
-        *overview(summary["completed"], families=summary.get("families", FAMILIES)),
+        *(
+            []
+            if projected
+            else overview(summary["completed"], families=summary.get("families", FAMILIES))
+        ),
         "",
     ]
     complete_macros = [
@@ -569,18 +667,41 @@ def publish(summary, output):
         ]
     )
     for row in summary["completed"]:
+        label = str(row["gate_bounds"]) if projected else row["formulation"]
         lines.append(
-            f"| {row['task']} | {row['formulation']} | {100 * row['base']['primary_score']:.2f} "
+            f"| {row['task']} | {label} | {100 * row['base']['primary_score']:.2f} "
             f"| {100 * row['initial']['primary_score']:.2f} | {100 * row['selected']['primary_score']:.2f} "
             f"| {100 * row['selected_minus_base']:+.2f} | {100 * row['selected_minus_initial']:+.2f} "
             f"| {row['supervised_assessment_ce']['selected']:.4f} "
             f"| {row['selection']['step']}/{row['steps']}/{row['ceiling']} | {row['exposure']['committed_examples']} "
             f"| {row['driver_elapsed_seconds'] / 60:.1f} |"
         )
+    if projected:
+        lines.extend(
+            [
+                "",
+                "| Gate bounds | Selected minus attenuation | Selected minus clipped | Gates clipped |",
+                "| --- | ---: | ---: | ---: |",
+            ]
+        )
+        for row in summary["completed"]:
+            control = row.get("selected_minus_attenuation")
+            control_delta = f"{100 * control['score_delta']:+.2f}" if control else "—"
+            ablation = row["ablation"]
+            lines.append(
+                f"| {row['gate_bounds']} | {control_delta} | "
+                f"{100 * ablation['selected_minus_ablated']['score_delta']:+.2f} | {ablation['changed_gates']} |"
+            )
     lines.extend(
         [
             "",
-            "TruthfulQA contributes MC2 once to the macro; its CE is pointwise true/false CE.",
+            *(
+                []
+                if projected
+                else [
+                    "TruthfulQA contributes MC2 once to the macro; its CE is pointwise true/false CE."
+                ]
+            ),
             "Paired group intervals describe adaptation-disjoint assessment sampling, not seed/pretraining uncertainty.",
             "CounterFact and TruthfulQA assessment groups were historically monitored. One seed per task/formulation.",
             "Driver time includes setup, diagnostics, controls, assessment and recovery; it excludes process import/launch.",

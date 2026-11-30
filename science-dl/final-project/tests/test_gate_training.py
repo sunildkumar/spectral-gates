@@ -52,6 +52,8 @@ def make_handle(formulation="independent", dropout=0, joint=False):
     target = (
         qg.GateTarget(0, "gate_proj", formulation, initial_gates=0.8)
         if formulation == "independent"
+        else qg.GateTarget(0, "gate_proj", "projected", initial_gates=0.8, gate_bounds=(-1, 1))
+        if formulation == "projected"
         else qg.GateTarget(0, "gate_proj", formulation, initial_cutoff=5.4, temperature=2)
     )
     if joint:

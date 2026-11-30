@@ -10,7 +10,7 @@ import pytest
 import summarize_supervised_campaign as report
 
 
-def lora_campaign_fixture(tmp_path):
+def campaign_fixture(tmp_path, *, projected=False):
     """Build eight independently bound reports through the collector's real IO path."""
 
     def write(path, value):
@@ -59,6 +59,16 @@ def lora_campaign_fixture(tmp_path):
         }
         for task in report.TASKS
     ]
+    if projected:
+        jobs = [
+            jobs[0]
+            | {
+                "id": f"counterfact-projected-{name}",
+                "formulation": "projected",
+                "gate_bounds": list(bounds),
+            }
+            for name, bounds in report.PROJECTED_ARMS.items()
+        ]
     plan = {
         "source_head": "fixture-source",
         "contract": write(tmp_path / "contract.json", {}),
@@ -128,16 +138,45 @@ def lora_campaign_fixture(tmp_path):
             },
             **{f"{stage}_fitting": {"ce": 1.0} for stage in ("initial", "final", "selected")},
         }
+        family_metadata = "adaptation"
+        if projected:
+            family_metadata = "factors"
+            raw.pop("adaptation")
+            adaptation = adaptation | {"trainable_parameters": 86016}
+            raw["factors"] = adaptation
+            ablation = {
+                "changed_gates": 0,
+                "spectral_perturbation_l2": 0.0,
+                "assessment_reused": "selected_assessment",
+            }
+            if job["gate_bounds"] == [0, 2]:
+                improved = [row | {"primary_score": 1.0} for row in rows()]
+                raw["selected_assessment"] = {
+                    "counterfact": write(
+                        root / "selected-assessment.json",
+                        {
+                            "identity": expected,
+                            "rows": improved,
+                            "metrics": report.metrics(improved),
+                        },
+                    )
+                }
+                ablation = {
+                    "changed_gates": 1,
+                    "spectral_perturbation_l2": 0.25,
+                    "assessment": {"counterfact": measured},
+                }
+            raw["selected_gate_ablation"] = ablation
         raw_ref = write(root / "report.json", raw)
         write(
             root / "registry.json",
             {
                 "plan": plan["identity_sha256"],
                 "task": job["task"],
-                "formulation": "lora",
+                "formulation": job["formulation"],
                 "report": raw_ref,
                 "selection": raw["selection"],
-                "adaptation": adaptation,
+                family_metadata: adaptation,
                 "selected": write(root / "selected.json", {"fixture": "adapter checkpoint"}),
             },
         )
@@ -145,8 +184,25 @@ def lora_campaign_fixture(tmp_path):
     return plan_path, index
 
 
+def test_projected_collection_pairs_control_and_ablation(tmp_path):
+    plan, index = campaign_fixture(tmp_path, projected=True)
+    summary = report.collect(plan, index, repetitions=10)
+    assert summary["status"] == "complete"
+    assert summary["macro"] == {}
+    assert len(summary["completed"]) == 3
+    arms = {r["id"]: r for r in summary["completed"]}
+    amp = arms["counterfact-projected-amplification"]
+    assert amp["selected_minus_attenuation"]["score_delta"] == 0.5
+    assert amp["ablation"]["selected_minus_ablated"]["score_delta"] == 0.5
+    assert amp["ablation"]["changed_gates"] == 1
+    reversal = arms["counterfact-projected-reversal"]
+    assert reversal["ablation"]["selected_minus_ablated"]["score_delta"] == 0
+    report.publish(summary, tmp_path / "published")
+    assert "[0, 2] | +50.00 | +50.00 | 1" in (tmp_path / "published/README.md").read_text()
+
+
 def test_collect_and_publish_eight_lora_fits(tmp_path):
-    plan, index = lora_campaign_fixture(tmp_path)
+    plan, index = campaign_fixture(tmp_path)
     summary = report.collect(plan, index, repetitions=10)
     assert summary["status"] == "complete"
     assert len(summary["completed"]) == 8 and summary["families"] == ("lora",)
@@ -159,7 +215,7 @@ def test_collect_and_publish_eight_lora_fits(tmp_path):
 
 
 def test_lora_campaign_requires_all_declared_tasks_to_finish(tmp_path):
-    plan, index = lora_campaign_fixture(tmp_path)
+    plan, index = campaign_fixture(tmp_path)
     path = tmp_path / "queue.json"
     queue = json.loads(path.read_text())
     queue["jobs"][report.TASKS[-1] + "-lora"]["status"] = "queued"
@@ -179,7 +235,7 @@ def test_lora_campaign_requires_all_declared_tasks_to_finish(tmp_path):
 
 @pytest.mark.parametrize("defect", ("count", "zero_identity", "registry", "version", "coverage"))
 def test_collect_rejects_invalid_lora_intervention(tmp_path, defect):
-    plan, index = lora_campaign_fixture(tmp_path)
+    plan, index = campaign_fixture(tmp_path)
     root = tmp_path / "runs" / (report.TASKS[0] + "-lora")
     raw = json.loads((root / "report.json").read_text())
     entry = json.loads((root / "registry.json").read_text())

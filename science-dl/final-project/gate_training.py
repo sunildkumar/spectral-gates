@@ -27,7 +27,15 @@ from torch.utils.data import DataLoader, Sampler
 from transformers import Trainer, TrainerCallback, TrainingArguments, set_seed
 
 from gate_data import AnswerOnlyCollator, answer_loss, load_manifest, load_partition
-from qwen_gates import MODEL, REVISION, apply_gates, load_config, load_gates, load_pretrained
+from qwen_gates import (
+    MODEL,
+    REVISION,
+    apply_gates,
+    load_config,
+    load_gates,
+    load_pretrained,
+    verify_projected_manifest,
+)
 from validation_monitor import preserve_evaluation_state
 
 
@@ -265,6 +273,11 @@ class TrainingDiagnostics(TrainerCallback):
             sum(p.grad.detach().square().sum() for _, p in parameters).sqrt()
         )
 
+    def on_optimizer_step(self, args, state, control, **kwargs):
+        project = getattr(self.trainer.handle, "project_gates_", None)
+        if project is not None:
+            project()
+
     def on_step_end(self, args, state, control, **kwargs):
         trainer = self.trainer
         trainer.committed_examples += len(trainer.pending_ids)
@@ -288,18 +301,26 @@ class TrainingDiagnostics(TrainerCallback):
             )
         for path, module in diagnostic_modules.items():
             gates = module.gates.detach()
+            name, parameter = module.named_gate_parameter()
+            key = f"{path}.{name}"
             record.update(
                 {
                     f"{path}/gate_mean": float(gates.mean()),
                     f"{path}/gate_min": float(gates.min()),
                     f"{path}/gate_max": float(gates.max()),
                     f"{path}/gate_mass": float(gates.sum()),
-                    f"{path}/gradient_norm": self.target_gradient_norms[f"{path}.gate_logits"],
-                    f"{path}/update_norm": float(
-                        (module.gate_logits.detach() - self.before[f"{path}.gate_logits"]).norm()
-                    ),
+                    f"{path}/gradient_norm": self.target_gradient_norms[key],
+                    f"{path}/update_norm": float((parameter.detach() - self.before[key]).norm()),
                 }
             )
+            if module.formulation == "projected":
+                lower, upper = module.gate_bounds.unbind()
+                record[f"{path}/gate_fraction_at_lower_bound"] = float(
+                    (gates == lower).float().mean()
+                )
+                record[f"{path}/gate_fraction_at_upper_bound"] = float(
+                    (gates == upper).float().mean()
+                )
             if module.formulation == "cutoff":
                 record[f"{path}/cutoff"] = float(module.cutoff.detach())
         if any(
@@ -775,6 +796,9 @@ class GateTrainer(Trainer):
             if not (path / "selected_gates.pt").is_file():
                 raise ValueError("Incomplete training checkpoint; selected gates are missing")
             selected = torch.load(path / "selected_gates.pt", weights_only=True, map_location="cpu")
+            verify_projected_manifest(self.handle.manifest, selected)
+        current = torch.load(path / "gates.pt", weights_only=True, map_location="cpu")
+        verify_projected_manifest(self.handle.manifest, current)
         if (
             saved["global_step"]
             != json.loads((path / "trainer_state.json").read_text())["global_step"]
@@ -805,9 +829,7 @@ class GateTrainer(Trainer):
             # contract as the current model, without recomputing an SVD.
             selected_handle = self.load_gate_snapshot(selected)
             selected_handle.restore()
-        self.handle = self.load_gate_snapshot(
-            torch.load(path / "gates.pt", weights_only=True, map_location="cpu")
-        )
+        self.handle = self.load_gate_snapshot(current)
         self.selection = saved["selection"]
         self.selection_gates = selected
         if self.selection is not None:

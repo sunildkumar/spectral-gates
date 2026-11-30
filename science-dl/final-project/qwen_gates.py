@@ -30,7 +30,7 @@ from pathlib import Path
 import torch
 from torch import Tensor, nn
 
-from spectral_gating import Formulation, SpectralLinear
+from spectral_gating import LayerFormulation, SpectralLinear
 
 MODEL = "Qwen/Qwen3-0.6B-Base"
 REVISION = "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
@@ -75,16 +75,18 @@ class GateTarget:
     ``layer`` is a zero-based transformer layer index. ``projection`` is
     gate_proj, up_proj, or down_proj. Independent gates require initial_gates
     in (0, 1); cutoff gates require an interior initial_cutoff measured in
-    singular-component positions and a positive temperature.
+    singular-component positions and a positive temperature. Projected gates
+    use explicit bounds and an initial effective gate value.
     """
 
     layer: int
     projection: str
-    formulation: Formulation
+    formulation: LayerFormulation
     initial_gates: float | None = None
     initial_cutoff: float | None = None
     temperature: float | None = None
     cutoff_bound: float | None = None
+    gate_bounds: tuple[float, float] | None = None
 
 
 @dataclass(frozen=True)
@@ -147,6 +149,25 @@ def _finite_number(value, name: str) -> float:
 
 
 def _gate_kwargs(target: GateTarget, rank: int) -> dict:
+    if target.formulation != "projected" and target.gate_bounds is not None:
+        raise ValueError("gate_bounds requires projected gates")
+    if target.formulation == "projected":
+        if any(
+            v is not None for v in (target.initial_cutoff, target.temperature, target.cutoff_bound)
+        ):
+            raise ValueError("Projected targets cannot include cutoff settings")
+        bounds = target.gate_bounds
+        if not isinstance(bounds, (list, tuple)) or len(bounds) != 2:
+            raise ValueError("Projected targets require two gate bounds")
+        bounds = tuple(_finite_number(v, "gate bound") for v in bounds)
+        value = _finite_number(target.initial_gates, "initial_gates")
+        lo, hi = torch.tensor(bounds, dtype=torch.float32)
+        initial = torch.tensor(value, dtype=torch.float32)
+        if not (torch.isfinite(lo) and torch.isfinite(hi) and lo <= 0 and hi >= 1):
+            raise ValueError("Gate bounds must contain [0, 1] and be finite in FP32")
+        if not (torch.isfinite(initial) and lo <= initial <= hi):
+            raise ValueError("Projected initial_gates must be finite and inside gate_bounds")
+        return {"formulation": "projected", "initial_gates": value, "gate_bounds": bounds}
     if target.formulation == "independent":
         if (
             target.initial_cutoff is not None
@@ -360,11 +381,18 @@ class GatedModelHandle:
         return dict(self._replacements)
 
     def gate_parameters(self) -> list[tuple[str, nn.Parameter]]:
-        """Return ordered (full name, parameter) pairs for the selected gate logits."""
-        return [
-            (f"{path}.gate_logits", module.gate_logits)
-            for path, module in self.gated_modules().items()
-        ]
+        """Return ordered (full name, parameter) pairs for the selected gates."""
+        parameters = []
+        for path, module in self.gated_modules().items():
+            name, parameter = module.named_gate_parameter()
+            parameters.append((f"{path}.{name}", parameter))
+        return parameters
+
+    def project_gates_(self) -> None:
+        """Project effective-value gates immediately after an optimizer update."""
+        for module in self.gated_modules().values():
+            if module.formulation == "projected":
+                module.project_gates_()
 
     def restore(self) -> nn.Module:
         """Restore original linear modules and requires_grad flags, and return the model.
@@ -430,7 +458,7 @@ def _install(model, resolved, replacements, manifest) -> GatedModelHandle:
             _replace_module(model, path, module)
             swapped.append(path)
         for module in replacements.values():
-            module.gate_logits.requires_grad_(True)
+            module.named_gate_parameter()[1].requires_grad_(True)
     except Exception:
         for path in swapped:
             _replace_module(model, path, originals[path])
@@ -444,12 +472,16 @@ def _manifest_entry(entry, original, module, provenance):
     target = asdict(entry.target)
     if target["cutoff_bound"] is None:
         target.pop("cutoff_bound")  # Keep legacy manifests byte-for-value compatible.
+    if target["gate_bounds"] is None:
+        target.pop("gate_bounds")
+    else:
+        target["gate_bounds"] = list(target["gate_bounds"])
     return {
         "module_path": entry.module_path,
         "shape": list(original.weight.shape),
         "target": target,
         "formulation": module.formulation,
-        "trainable_gate_parameters": module.gate_logits.numel(),
+        "trainable_gate_parameters": module.named_gate_parameter()[1].numel(),
         "provenance": deepcopy(provenance),
     }
 
@@ -509,6 +541,17 @@ def apply_gates(
     return _install(model, resolved, replacements, manifest)
 
 
+def verify_projected_manifest(expected: dict, checkpoint: dict) -> None:
+    """Bind saved projected gates to the configured arm before restoring them."""
+    saved = checkpoint.get("manifest") or {}
+    if saved != expected and any(
+        entry.get("formulation") == "projected"
+        for manifest in (expected, saved)
+        for entry in manifest.get("targets", [])
+    ):
+        raise ValueError("Checkpoint projected gate manifest differs from the configured arm")
+
+
 def load_gates(
     model: nn.Module, checkpoint: dict, *, expected_revision: str = REVISION
 ) -> GatedModelHandle:
@@ -554,8 +597,12 @@ def load_gates(
         if envelope["formulation"] != entry.target.formulation:
             raise ValueError("Checkpoint formulation disagrees with the target manifest")
         module = SpectralLinear.from_checkpoint(envelope).to(original.weight.device)
-        if not torch.isfinite(module.gate_logits).all():
-            raise ValueError("Checkpoint gate logits must be finite")
+        if not torch.isfinite(module.named_gate_parameter()[1]).all():
+            raise ValueError("Checkpoint gate parameters must be finite")
+        if module.formulation == "projected" and not torch.equal(
+            module.gate_bounds, module.s.new_tensor(entry.target.gate_bounds)
+        ):
+            raise ValueError("Checkpoint gate bounds disagree with the target manifest")
         if (
             module.formulation == "cutoff"
             and module.temperature.item()
