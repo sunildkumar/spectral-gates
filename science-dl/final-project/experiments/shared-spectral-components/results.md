@@ -41,6 +41,18 @@ does not establish stability across seeds, transfer across model sizes, or
 benefit on a held-out task. Those performance comparisons belong to
 [Ticket 034](../../tickets/034-held-out-shared-spectral-transfer.md).
 
+## Distribution of final gate weights
+
+![Final gate-weight histograms for all eight tasks and the pooled distribution](gate-weight-distributions.png)
+
+Each task contributes all 86,016 selected gate weights. The pooled panel has
+688,128 values. Every panel uses identical bins of width 0.02 and a logarithmic
+vertical axis so the low-weight tail remains visible. The dashed line marks
+the shared 0.99 initialization. In the pooled distribution, the median is
+0.996, 81.8% of values are at least 0.95, and 0.8% are at most 0.05.
+[Plot script](plot_gate_distributions.py) reads the verified coordinate
+archive below.
+
 ## Reproduction and evidence
 
 [Analysis code](../../shared_spectral_components.py) was frozen at
