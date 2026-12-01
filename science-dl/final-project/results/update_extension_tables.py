@@ -266,18 +266,19 @@ def transfer_tex(snapshot):
         "Does shared attenuation transfer?",
         f"Seven-donor median tested on one held-out task per fold. {saved}/{total} scores verified.",
     )
+    text += r"\setlength{\tabcolsep}{4pt}" + "\n"
     text += r"\textbf{Held-out assessment scores (\%) and median differences (pp)}" + "\n\n"
     text += (
         table(
             [
                 "Held-out task",
-                "Base",
-                "Open",
-                "Median",
-                "Shuffle",
-                r"$\Delta$ base",
-                r"$\Delta$ shuffle",
-                "Saved",
+                r"\shortstack[r]{Dense\\base}",
+                r"\shortstack[r]{All gates\\set to 1}",
+                r"\shortstack[r]{Median\\gate}",
+                r"\shortstack[r]{Shuffled\\gate mean}",
+                r"\shortstack[r]{Median minus\\base (pp)}",
+                r"\shortstack[r]{Median minus\\shuffle\\mean (pp)}",
+                r"\shortstack[r]{Scores\\verified}",
             ],
             rows,
             "Xrrrrrrr",
@@ -291,20 +292,22 @@ def transfer_tex(snapshot):
         text += table(
             [
                 "Held-out task",
-                "Shuffles",
-                "Shuffle range",
-                "Donors",
-                "Donor range",
-                "Bios sensitivity",
+                r"\shortstack[r]{Shuffled gates\\scored}",
+                r"\shortstack[r]{Shuffled gate\\score range}",
+                r"\shortstack[r]{Single donors\\scored}",
+                r"\shortstack[r]{Single-donor\\score range}",
+                r"\shortstack[r]{Median score without\\other Bios donor}",
             ],
             donors,
             "Xrrrrr",
         )
     text += r"""
 
-\small Open is the all-one factorized control. Shuffle is the mean of all four
-rank-matched random controls. The median uses only the seven other tasks.
-Bios sensitivity omits the other Bios donor. For TruthfulQA T/F the score is
+\small Dense base uses the original weights. The all-one control uses the factorized
+weights with every gate set to one. The median combines gates from the seven
+other tasks. The shuffle mean uses all four rank-matched random controls.
+Differences are in percentage points (pp).
+For TruthfulQA T/F the score is
 mean correct-label probability across questions. Other tasks use their frozen
 common-transfer score. Missing values are shown as dashes. Assessment membership
 has prior monitoring exposure. All interventions act on 86,016 spectral components.
@@ -354,7 +357,14 @@ def pilot_tex(snapshot):
     text += r"\textbf{CounterFact assessment accuracy (\%)}" + "\n\n"
     text += (
         table(
-            ["Arm and range", "Status", "Base", "Initial", "Selected", r"$\Delta$ control (pp)"],
+            [
+                "Gate arm and range",
+                "Fit status",
+                r"\shortstack[r]{Dense\\base}",
+                r"\shortstack[r]{Gates before\\training}",
+                r"\shortstack[r]{Selected\\checkpoint}",
+                r"\shortstack[r]{Selected minus\\attenuation (pp)}",
+            ],
             rows,
             "Xlrrrr",
         )
@@ -362,7 +372,17 @@ def pilot_tex(snapshot):
     )
     text += r"\textbf{Checkpoint selection on validation data}" + "\n\n"
     text += (
-        table(["Arm", "Best step", r"Accuracy (\%)", "Answer CE", "Final step"], selection, "Xrrrr")
+        table(
+            [
+                "Gate arm",
+                r"\shortstack[r]{Best validation\\step}",
+                r"\shortstack[r]{Best validation\\accuracy (\%)}",
+                r"\shortstack[r]{Answer cross-entropy\\at best step}",
+                r"\shortstack[r]{Total training\\updates}",
+            ],
+            selection,
+            "Xrrrr",
+        )
         + "\n\n"
     )
     clipped = [
@@ -380,7 +400,13 @@ def pilot_tex(snapshot):
         text += r"\textbf{Selected checkpoint and its clipped ablation}" + "\n\n"
         text += (
             table(
-                ["Arm", "Gates clipped", "Selected", "Clipped", r"$\Delta$ clipped (pp)"],
+                [
+                    "Gate arm",
+                    r"\shortstack[r]{Number of\\gates clipped}",
+                    r"\shortstack[r]{Before clipping\\accuracy (\%)}",
+                    r"\shortstack[r]{After clipping\\accuracy (\%)}",
+                    r"\shortstack[r]{Before minus\\after (pp)}",
+                ],
                 clipped,
                 "Xrrrr",
             )
@@ -391,7 +417,7 @@ Selection uses validation accuracy, then lower answer cross-entropy, then
 earliest step. A running arm's best validation value is provisional.
 Assessment scores are shown for completed fits only. Clipping sets negative
 gates to zero and above-one gates to one. When zero gates change, the
-assessment is identical. This pilot uses one seed."""
+assessment is identical. Differences are in percentage points (pp). This pilot uses one seed."""
     return text
 
 

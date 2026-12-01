@@ -16,7 +16,7 @@ CounterFact pilot. 1/3 fits verified. All three GPU smoke tests passed.\par
 
 \begin{tabularx}{\linewidth}{@{}Xlrrrr@{}}
 \toprule
-Arm and range & Status & Base & Initial & Selected & $\Delta$ control (pp) \\
+Gate arm and range & Fit status & \shortstack[r]{Dense\\base} & \shortstack[r]{Gates before\\training} & \shortstack[r]{Selected\\checkpoint} & \shortstack[r]{Selected minus\\attenuation (pp)} \\
 \midrule
 Attenuation $[0, 1]$ & Completed & 18.24 & 18.24 & 38.50 & +0.00 \\
 Amplification $[0, 2]$ & Running & -- & -- & -- & -- \\
@@ -28,7 +28,7 @@ Reversal $[-1, 1]$ & Queued & -- & -- & -- & -- \\
 
 \begin{tabularx}{\linewidth}{@{}Xrrrr@{}}
 \toprule
-Arm & Best step & Accuracy (\%) & Answer CE & Final step \\
+Gate arm & \shortstack[r]{Best validation\\step} & \shortstack[r]{Best validation\\accuracy (\%)} & \shortstack[r]{Answer cross-entropy\\at best step} & \shortstack[r]{Total training\\updates} \\
 \midrule
 Attenuation & 54 & 40.76 & 3.149 & 108 \\
 Amplification & 126 & 26.48 & 3.907 & -- \\
@@ -40,7 +40,7 @@ Reversal & -- & -- & -- & -- \\
 
 \begin{tabularx}{\linewidth}{@{}Xrrrr@{}}
 \toprule
-Arm & Gates clipped & Selected & Clipped & $\Delta$ clipped (pp) \\
+Gate arm & \shortstack[r]{Number of\\gates clipped} & \shortstack[r]{Before clipping\\accuracy (\%)} & \shortstack[r]{After clipping\\accuracy (\%)} & \shortstack[r]{Before minus\\after (pp)} \\
 \midrule
 Attenuation & 0 & 38.50 & 38.50 & +0.00 \\
 \bottomrule
@@ -51,8 +51,8 @@ Selection uses validation accuracy, then lower answer cross-entropy, then
 earliest step. A running arm's best validation value is provisional.
 Assessment scores are shown for completed fits only. Clipping sets negative
 gates to zero and above-one gates to one. When zero gates change, the
-assessment is identical. This pilot uses one seed.
+assessment is identical. Differences are in percentage points (pp). This pilot uses one seed.
 % Snapshot metadata
-\par\vfill{\footnotesize Snapshot: 2026-12-01 05:50 PM EST (America/New\_York).}
+\par\vfill{\footnotesize Snapshot: 2026-12-01 05:53 PM EST (America/New\_York).}
 % Frozen plan: c5fe0271ec7368bf6af2e1c3256fff2160ba5772aa803426e2c8784c4f01ab74
 \end{document}
