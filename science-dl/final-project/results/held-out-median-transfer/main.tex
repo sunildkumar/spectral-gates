@@ -1,0 +1,52 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.82in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs,tabularx,xcolor}
+\definecolor{accent}{HTML}{1D5063}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\renewcommand{\arraystretch}{1.25}
+\pagestyle{empty}
+\begin{document}
+{\color{accent}\small\bfseries TICKET 034 \quad QWEN3-0.6B BASE}\par
+{\LARGE\bfseries Does shared attenuation transfer?}\par
+Seven-donor median tested on one held-out task per fold. 21/114 scores verified.\par
+\smallskip\hrule\smallskip
+\textbf{Held-out assessment scores (\%) and median differences (pp)}
+
+\begin{tabularx}{\linewidth}{@{}Xrrrrrrr@{}}
+\toprule
+Held-out task & Base & Open & Median & Shuffle & $\Delta$ base & $\Delta$ shuffle & Saved \\
+\midrule
+CounterFact & 18.12 & 18.12 & 21.09 & 17.22 & +2.97 & +3.87 & 14/14 \\
+HotpotQA & 10.71 & -- & -- & -- & -- & -- & 1/14 \\
+FEVER & 52.29 & -- & -- & -- & -- & -- & 1/14 \\
+Bios Gender & 76.26 & -- & -- & -- & -- & -- & 1/15 \\
+Bios Profession & 79.32 & -- & -- & -- & -- & -- & 1/15 \\
+Epistemic & 52.67 & -- & -- & -- & -- & -- & 1/14 \\
+WikidataQA & 31.70 & -- & -- & -- & -- & -- & 1/14 \\
+TruthfulQA T/F & 46.31 & -- & -- & -- & -- & -- & 1/14 \\
+\bottomrule
+\end{tabularx}
+
+\textbf{Control ranges among scores available so far (\%)}
+
+\begin{tabularx}{\linewidth}{@{}Xrrrrr@{}}
+\toprule
+Held-out task & Shuffles & Shuffle range & Donors & Donor range & Bios sensitivity \\
+\midrule
+CounterFact & 4/4 & 15.98--17.89 & 7/7 & 14.72--37.72 & -- \\
+\bottomrule
+\end{tabularx}
+
+\small Open is the all-one factorized control. Shuffle is the mean of all four
+rank-matched random controls. The median uses only the seven other tasks.
+Bios sensitivity omits the other Bios donor. For TruthfulQA T/F the score is
+mean correct-label probability across questions. Other tasks use their frozen
+common-transfer score. Missing values are shown as dashes. Assessment membership
+has prior monitoring exposure. All interventions act on 86,016 spectral components.
+
+% Snapshot metadata
+\par\vfill{\footnotesize Snapshot: 2026-12-01 05:50 PM EST (America/New\_York).}
+% Frozen plan: 344a62143cde5a1b202660fc489d11e570f2f9685beca4ee3b1a4678ecfe3164
+\end{document}
