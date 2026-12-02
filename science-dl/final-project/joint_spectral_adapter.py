@@ -43,16 +43,10 @@ def joint_trainer_kwargs(manifest, pools, tokenizer, config, journal, *, evaluat
     collator = PreparedAnswerCollator(AnswerOnlyCollator(tokenizer), rows)
 
     def validate(model, step):
-        results = {}
-        for task, data in selection.items():
-            result = evaluate_task(model, tokenizer, data, batch_size=evaluation_batch)
-            if result["identity"] != data.identity:
-                raise ValueError(f"Validation identity changed for {task}")
-            if task == "truthfulqa":
-                aligned = aggregate_pointwise(result["rows"], data.evaluation)
-                aligned["metrics"] = result["metrics"] | aligned["metrics"]
-                result.update(aligned)
-            results[task] = result
+        results = {
+            task: score_task(model, tokenizer, data, evaluation_batch)
+            for task, data in selection.items()
+        }
         macro = macro_selection([result["metrics"] for result in results.values()])
         append_json(journal, {"step": step, "macro": macro, "tasks": results})
         return macro
@@ -78,3 +72,16 @@ def joint_trainer_kwargs(manifest, pools, tokenizer, config, journal, *, evaluat
             },
         },
     }
+
+
+def score_task(model, tokenizer, data, batch):
+    result = evaluate_task(model, tokenizer, data, batch_size=batch)
+    if result["identity"] != data.identity or [r["example_id"] for r in result["rows"]] != [
+        r["example_id"] for r in data.evaluation
+    ]:
+        raise ValueError(f"Evaluation identity or ordered membership changed for {data.task}")
+    if data.task == "truthfulqa":
+        aligned = aggregate_pointwise(result["rows"], data.evaluation)
+        aligned["metrics"] = result["metrics"] | aligned["metrics"]
+        result.update(aligned)
+    return result
