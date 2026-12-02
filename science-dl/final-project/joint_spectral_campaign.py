@@ -161,10 +161,7 @@ def train(plan, model, tokenizer, handle, factors, manifest, pools, output, mode
     full_config = RunConfig(**plan["run_config"])
     policy = ExposurePolicy(**plan["policy"])
     frozen = frozen_digest(model)
-    codec = ReferencedFactors(
-        [(path, ref["path"]) for path, ref in factors["sources"].items()],
-        expected_manifest=handle.manifest,
-    )
+    codec = factor_codec(handle, factors)
     initial = gate_parameters(handle)
     torch.save(codec.snapshot(handle), output / "initial-gates.pt")
     settings = joint_trainer_kwargs(
@@ -239,24 +236,47 @@ def train(plan, model, tokenizer, handle, factors, manifest, pools, output, mode
     if mode == "qualify":
         if steps != 8:
             raise ValueError("Qualification did not complete one balanced block")
-        return handle, result
-    if steps < plan["coverage_step"] or result["unique_examples_by_task"] != plan["fitting_sizes"]:
-        raise ValueError("Joint fit did not visit every eligible fitting example")
-    if trainer.selection is None or trainer.selection_gates is None:
-        raise ValueError("Missing validation-selected checkpoint")
-    selected_file = output / "fit/best/gates.pt"
-    snapshot = torch.load(selected_file, map_location="cpu", weights_only=True)
-    if tensor_digest(snapshot) != tensor_digest(trainer.selection_gates):
-        raise ValueError("Saved selected checkpoint differs from in-memory selection")
+        checkpoint = output / "qualification-gates.pt"
+        expected = codec.snapshot(handle)
+        torch.save(expected, checkpoint)
+    else:
+        if (
+            steps < plan["coverage_step"]
+            or result["unique_examples_by_task"] != plan["fitting_sizes"]
+        ):
+            raise ValueError("Joint fit did not visit every eligible fitting example")
+        if trainer.selection is None or trainer.selection_gates is None:
+            raise ValueError("Missing validation-selected checkpoint")
+        checkpoint = output / "fit/best/gates.pt"
+        expected = trainer.selection_gates
+    snapshot = torch.load(checkpoint, map_location="cpu", weights_only=True)
+    if (
+        tensor_digest(snapshot) != tensor_digest(expected)
+        or snapshot["manifest"] != handle.manifest
+    ):
+        raise ValueError("Saved checkpoint differs from in-memory gates or accepted manifest")
     handle.restore()
     handle = codec.load(model, snapshot)
     if frozen_digest(model) != frozen or tensor_digest(codec.snapshot(handle)) != tensor_digest(
         snapshot
     ):
-        raise ValueError("Selected checkpoint reload changed exact state")
-    result["selected_sha256"] = file_digest(selected_file)
-    result["selected_reload_verified"] = True
+        raise ValueError("Checkpoint reload changed exact state")
+    if mode == "qualify":
+        result["qualification_reload_verified"] = True
+    else:
+        result["selected_sha256"] = file_digest(checkpoint)
+        result["selected_reload_verified"] = True
     return handle, result
+
+
+def factor_codec(handle, factors):
+    sources = [(path, ref["path"]) for path, ref in factors["sources"].items()]
+    parameters = inspect.signature(ReferencedFactors).parameters
+    if "expected_manifest" in parameters:
+        return ReferencedFactors(sources, expected_manifest=handle.manifest)
+    if "execution_device" in parameters:
+        return ReferencedFactors(sources, execution_device=next(handle.model.parameters()).device)
+    raise ValueError("Unsupported factor checkpoint codec interface")
 
 
 def run(root, approval, mode):
@@ -264,7 +284,11 @@ def run(root, approval, mode):
     verify(plan, approval)
     if mode == "fit":
         qualification = read(root / "qualify/report.json")
-        if qualification["plan"] != approval or qualification["status"] != "completed":
+        if (
+            qualification["plan"] != approval
+            or qualification["status"] != "completed"
+            or not qualification.get("qualification_reload_verified")
+        ):
             raise ValueError("Verified qualification for this exact plan is required")
     output = root / mode
     device = plan["device"]
