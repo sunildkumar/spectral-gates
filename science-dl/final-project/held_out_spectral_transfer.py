@@ -49,6 +49,7 @@ def cached_provenance():
             for p in (
                 Path(__file__),
                 Path(__file__).with_name("truthfulqa_tf.py"),
+                Path(__file__).with_name("sparse_spectral_transfer.py"),
                 Path(__file__).with_name("suite_scoring.py"),
                 Path(__file__).with_name("supervised_tasks.py"),
                 Path(__file__).with_name("qwen_gates.py"),
@@ -192,7 +193,7 @@ def score(model, tokenizer, dest, batch):
     return result
 
 
-def run(output, approval):
+def run(output, approval, *, job="ticket034-median-folds"):
     plan = read(output / "plan.json")
     identity = plan.pop("identity")
     if approval != identity or content_digest(plan) != identity:
@@ -213,7 +214,7 @@ def run(output, approval):
         info = hardware(DEVICE)
         work = output / "scores"
         work.mkdir(exist_ok=False)
-        with lease(leases, DEVICE, "ticket034-median-folds"):
+        with lease(leases, DEVICE, job):
             torch.use_deterministic_algorithms(True)
             torch.backends.cuda.matmul.allow_tf32 = False
             torch.backends.cudnn.allow_tf32 = False
