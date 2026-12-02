@@ -36,3 +36,21 @@ the run on CPU from the project directory with
 Intervals use 2,000 paired destination-group bootstrap draws with seed 34025.
 TruthfulQA groups receive equal weight. The other tasks retain their original
 score weighting. The equal-task average is descriptive.
+
+## Completed transfer results
+
+All 114 scores passed identity, membership, and arithmetic checks. The worker
+restored the dense model. The [paired summary](paired-summary.json) contains
+the task scores, bootstrap intervals, and measured perturbation norms.
+
+The median improved over the dense base on four of eight tasks. The
+equal-task mean was +1.99 percentage points versus base and +1.43 versus the
+mean shuffled control. The paired 95% bootstrap intervals for all four
+improvements excluded zero. FEVER and TruthfulQA also had intervals entirely
+below zero versus base. Bios Profession and Epistemic had intervals spanning
+zero versus base. Per-task intervals describe assessment-group variability
+for these fixed checkpoints. The folds share donors and the reported
+intervals do not adjust for multiple comparisons.
+
+All four shuffles in each fold were within the plan's 5% relative tolerance
+for singular-value-weighted perturbation norm.
