@@ -10,7 +10,7 @@
 \begin{document}
 {\color{accent}\small\bfseries TICKET 034 \quad QWEN3-0.6B BASE}\par
 {\LARGE\bfseries Does shared attenuation transfer?}\par
-Seven-donor median tested on one held-out task per fold. 91/114 scores verified.\par
+Seven-donor median tested on one held-out task per fold. 97/114 scores verified.\par
 \smallskip\hrule\smallskip
 \setlength{\tabcolsep}{4pt}
 \textbf{Held-out assessment scores (\%) and median differences (pp)}
@@ -25,7 +25,7 @@ FEVER & 52.29 & 52.29 & 49.64 & 53.44 & -2.65 & -3.79 & 14/14 \\
 Bios Gender & 76.26 & 76.26 & 87.68 & 80.48 & +11.42 & +7.20 & 15/15 \\
 Bios Profession & 79.32 & 79.32 & 78.93 & 78.38 & -0.38 & +0.55 & 15/15 \\
 Epistemic & 52.67 & 52.67 & 47.67 & 55.33 & -5.00 & -7.67 & 14/14 \\
-WikidataQA & 31.70 & 31.70 & 39.89 & -- & +8.19 & -- & 4/14 \\
+WikidataQA & 31.70 & 31.70 & 39.89 & 30.43 & +8.19 & +9.46 & 10/14 \\
 TruthfulQA T/F & 46.31 & -- & -- & -- & -- & -- & 1/14 \\
 \bottomrule
 \end{tabularx}
@@ -42,7 +42,7 @@ FEVER & 4/4 & 51.17--56.92 & 7/7 & 48.27--58.04 & -- \\
 Bios Gender & 4/4 & 76.43--83.02 & 7/7 & 50.84--97.93 & 89.37 \\
 Bios Profession & 4/4 & 77.89--78.65 & 7/7 & 12.77--79.42 & 79.63 \\
 Epistemic & 4/4 & 53.00--56.67 & 7/7 & 41.00--59.00 & -- \\
-WikidataQA & 1/4 & 28.62--28.62 & 0/7 & -- & -- \\
+WikidataQA & 4/4 & 28.62--32.48 & 3/7 & 38.65--58.19 & -- \\
 \bottomrule
 \end{tabularx}
 
@@ -56,6 +56,6 @@ common-transfer score. Missing values are shown as dashes. Assessment membership
 has prior monitoring exposure. All interventions act on 86,016 spectral components.
 
 % Snapshot metadata
-\par\vfill{\footnotesize Snapshot: 2026-12-01 09:43 PM EST (America/New\_York).}
+\par\vfill{\footnotesize Snapshot: 2026-12-01 10:13 PM EST (America/New\_York).}
 % Frozen plan: 344a62143cde5a1b202660fc489d11e570f2f9685beca4ee3b1a4678ecfe3164
 \end{document}
