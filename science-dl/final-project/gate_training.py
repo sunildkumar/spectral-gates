@@ -406,6 +406,7 @@ class GateTrainer(Trainer):
         selection_policy=None,
         selection_loss_metric="token_mean_answer_loss",
         checkpoint_io=None,
+        order_sampler=None,
     ):
         if not cpu:
             require_single_device()
@@ -440,7 +441,11 @@ class GateTrainer(Trainer):
         metrics_path = Path(output_dir) / "metrics.jsonl"
         self.metrics_offset = metrics_path.stat().st_size if metrics_path.exists() else 0
         self.started = time.perf_counter()
-        self.order_sampler = EpochSampler(len(train_dataset), run_config.shuffle_seed)
+        self.order_sampler = (
+            EpochSampler(len(train_dataset), run_config.shuffle_seed)
+            if order_sampler is None
+            else order_sampler
+        )
         self.example_ids = [row["example_id"] for row in train_dataset]
         self.data_digest = content_digest(list(train_dataset))
         if len(set(self.example_ids)) != len(self.example_ids):
