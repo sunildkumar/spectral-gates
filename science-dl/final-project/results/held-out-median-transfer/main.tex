@@ -10,7 +10,7 @@
 \begin{document}
 {\color{accent}\small\bfseries TICKET 034 \quad QWEN3-0.6B BASE}\par
 {\LARGE\bfseries Does shared attenuation transfer?}\par
-Seven-donor median tested on one held-out task per fold. 31/114 scores verified.\par
+Seven-donor median tested on one held-out task per fold. 47/114 scores verified.\par
 \smallskip\hrule\smallskip
 \setlength{\tabcolsep}{4pt}
 \textbf{Held-out assessment scores (\%) and median differences (pp)}
@@ -20,8 +20,8 @@ Seven-donor median tested on one held-out task per fold. 31/114 scores verified.
 Held-out task & \shortstack[r]{Dense\\base} & \shortstack[r]{All gates\\set to 1} & \shortstack[r]{Median\\gate} & \shortstack[r]{Shuffled\\gate mean} & \shortstack[r]{Median minus\\base (pp)} & \shortstack[r]{Median minus\\shuffle\\mean (pp)} & \shortstack[r]{Scores\\verified} \\
 \midrule
 CounterFact & 18.12 & 18.12 & 21.09 & 17.22 & +2.97 & +3.87 & 14/14 \\
-HotpotQA & 10.71 & 10.71 & 13.29 & 10.41 & +2.59 & +2.88 & 11/14 \\
-FEVER & 52.29 & -- & -- & -- & -- & -- & 1/14 \\
+HotpotQA & 10.71 & 10.71 & 13.29 & 10.41 & +2.59 & +2.88 & 14/14 \\
+FEVER & 52.29 & 52.29 & 49.64 & 53.44 & -2.65 & -3.79 & 14/14 \\
 Bios Gender & 76.26 & -- & -- & -- & -- & -- & 1/15 \\
 Bios Profession & 79.32 & -- & -- & -- & -- & -- & 1/15 \\
 Epistemic & 52.67 & -- & -- & -- & -- & -- & 1/14 \\
@@ -37,7 +37,8 @@ TruthfulQA T/F & 46.31 & -- & -- & -- & -- & -- & 1/14 \\
 Held-out task & \shortstack[r]{Shuffled gates\\scored} & \shortstack[r]{Shuffled gate\\score range} & \shortstack[r]{Single donors\\scored} & \shortstack[r]{Single-donor\\score range} & \shortstack[r]{Median score without\\other Bios donor} \\
 \midrule
 CounterFact & 4/4 & 15.98--17.89 & 7/7 & 14.72--37.72 & -- \\
-HotpotQA & 4/4 & 10.34--10.57 & 4/7 & 6.13--10.39 & -- \\
+HotpotQA & 4/4 & 10.34--10.57 & 7/7 & 6.13--12.75 & -- \\
+FEVER & 4/4 & 51.17--56.92 & 7/7 & 48.27--58.04 & -- \\
 \bottomrule
 \end{tabularx}
 
@@ -51,6 +52,6 @@ common-transfer score. Missing values are shown as dashes. Assessment membership
 has prior monitoring exposure. All interventions act on 86,016 spectral components.
 
 % Snapshot metadata
-\par\vfill{\footnotesize Snapshot: 2026-12-01 06:42 PM EST (America/New\_York).}
+\par\vfill{\footnotesize Snapshot: 2026-12-01 07:12 PM EST (America/New\_York).}
 % Frozen plan: 344a62143cde5a1b202660fc489d11e570f2f9685beca4ee3b1a4678ecfe3164
 \end{document}

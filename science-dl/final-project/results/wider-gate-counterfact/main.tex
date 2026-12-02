@@ -10,7 +10,7 @@
 \begin{document}
 {\color{accent}\small\bfseries TICKET 035 \quad QWEN3-0.6B BASE}\par
 {\LARGE\bfseries What do wider gate ranges buy?}\par
-CounterFact pilot. 2/3 fits verified. All three GPU smoke tests passed.\par
+CounterFact pilot. 3/3 fits verified. All three GPU smoke tests passed.\par
 \smallskip\hrule\smallskip
 \textbf{CounterFact assessment accuracy (\%)}
 
@@ -20,7 +20,7 @@ Gate arm and range & Fit status & \shortstack[r]{Dense\\base} & \shortstack[r]{G
 \midrule
 Attenuation $[0, 1]$ & Completed & 18.24 & 18.24 & 38.50 & +0.00 \\
 Amplification $[0, 2]$ & Completed & 18.24 & 18.24 & 29.65 & -8.86 \\
-Reversal $[-1, 1]$ & Running & -- & -- & -- & -- \\
+Reversal $[-1, 1]$ & Completed & 18.24 & 18.24 & 31.20 & -7.30 \\
 \bottomrule
 \end{tabularx}
 
@@ -32,7 +32,7 @@ Gate arm & \shortstack[r]{Best validation\\step} & \shortstack[r]{Best validatio
 \midrule
 Attenuation & 54 & 40.76 & 3.149 & 108 \\
 Amplification & 216 & 29.27 & 3.774 & 270 \\
-Reversal & 54 & 32.95 & 3.722 & -- \\
+Reversal & 72 & 32.95 & 3.604 & 108 \\
 \bottomrule
 \end{tabularx}
 
@@ -44,6 +44,7 @@ Gate arm & \shortstack[r]{Number of\\gates clipped} & \shortstack[r]{Before clip
 \midrule
 Attenuation & 0 & 38.50 & 38.50 & +0.00 \\
 Amplification & 42563 & 29.65 & 3.50 & +26.15 \\
+Reversal & 30637 & 31.20 & 19.12 & +12.09 \\
 \bottomrule
 \end{tabularx}
 
@@ -54,6 +55,6 @@ Assessment scores are shown for completed fits only. Clipping sets negative
 gates to zero and above-one gates to one. When zero gates change, the
 assessment is identical. Differences are in percentage points (pp). This pilot uses one seed.
 % Snapshot metadata
-\par\vfill{\footnotesize Snapshot: 2026-12-01 06:42 PM EST (America/New\_York).}
+\par\vfill{\footnotesize Snapshot: 2026-12-01 07:12 PM EST (America/New\_York).}
 % Frozen plan: c5fe0271ec7368bf6af2e1c3256fff2160ba5772aa803426e2c8784c4f01ab74
 \end{document}
