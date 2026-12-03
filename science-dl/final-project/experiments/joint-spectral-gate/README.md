@@ -35,4 +35,43 @@ new hardware-matched training run. Assessments have prior monitoring exposure.
 
 ## Qwen3-1.7B Base
 
-Full fit in progress.
+The joint fit trained 172,032 gate values and stopped at update 2,464 under
+the frozen selection policy. Each task received 39,424 example presentations,
+covering every frozen fitting example. Validation selected update 2,464.
+The selected gate reloaded exactly, and the dense source was restored after
+all eight assessments.
+
+| Common assessment | Dense base (%) | Initial gate (%) | Joint gate (%) | Same-task gate (%) |
+|---|---:|---:|---:|---:|
+| CounterFact | 23.04 | 23.23 | 56.48 | 56.06 |
+| HotpotQA | 16.42 | 16.65 | 16.11 | 20.05 |
+| FEVER | 55.40 | 55.60 | 81.67 | 82.13 |
+| Bios Gender | 98.44 | 98.66 | 99.76 | 99.75 |
+| Bios Profession | 79.98 | 80.01 | 90.37 | 92.43 |
+| Epistemic | 56.67 | 56.33 | 99.67 | 99.67 |
+| WikidataQA | 53.69 | 54.86 | 81.52 | 85.25 |
+| TruthfulQA T/F | 50.62 | 50.29 | 79.07 | 79.87 |
+| Equal-task mean | 54.28 | 54.45 | 75.58 | 76.90 |
+
+The joint gate gained 21.30 percentage points over the dense base and finished
+1.32 points below the specialist mean. On HotpotQA it scored 16.11%, versus
+16.42% for the dense base and 20.05% for the specialist. On Bios Profession
+and WikidataQA, the paired intervals for the joint gate versus the specialist
+were also entirely below zero. The [1.7B paired summary](1.7b-paired-summary.json)
+keeps the exact comparisons and assessment evidence. The 1.7B TruthfulQA
+specialist archive uses the native assessment role, whose ordered example and
+group IDs match this common assessment. The normalized T/F metric and its
+underlying scoring protocol match.
+
+## Cross-size comparison
+
+| Model | Dense base (%) | Joint gate (%) | Same-task gates (%) | Joint minus base (pp) | Joint minus same-task (pp) |
+|---|---:|---:|---:|---:|---:|
+| 0.6B | 45.92 | 73.51 | 74.39 | +27.59 | -0.88 |
+| 1.7B | 54.28 | 75.58 | 76.90 | +21.30 | -1.32 |
+
+One joint gate approached the mean of the eight task-specific gates at both
+sizes. The 1.7B joint score was 2.07 percentage points higher, alongside a
+larger dense-base score and a smaller gain over that base. These are descriptive
+comparisons across two single-seed fits with different training exposure.
+Ticket 034 supplies a 0.6B held-out median comparator.
