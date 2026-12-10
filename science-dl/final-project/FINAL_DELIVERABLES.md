@@ -87,6 +87,35 @@ grader access before submission.
 Draft the joint-versus-specialist figure and caption first, then use them
 to anchor the talk and the post.
 
+## Blog post template
+
+ICLR provides a Markdown starter and a rendered sample. The starter uses
+the Distill layout and YAML front matter for the title, a short abstract,
+authors, linked contents, and a BibTeX bibliography. The rendered sample
+shows how to lay out equations, static figures, captions, citations,
+and tables. For the course, start with the plain Markdown outline below.
+If the class calls for the rendered Distill layout, use the official starter
+and keep the contents entries synchronized with the headings. Treat the
+conference's publication workflow separately from the course instructions.
+
+[Official 2026 Markdown starter](https://github.com/iclr-blogposts/2026/blob/main/_posts/2026-04-27-distill-example.md) ·
+[Rendered sample](https://iclr-blogposts.github.io/2026/blog/2026/distill-example/) ·
+[Formatting guide](https://iclr-blogposts.github.io/2026/submitting/)
+
+```markdown
+# Can One Spectral Gate Replace Eight Task-Specific Gates?
+
+[Two or three sentences on the question, the result, and its scope.]
+
+## Why share a spectral gate?
+## How spectral gating works
+## One joint gate comes close to eight specialists
+## What transfers without target-task training?
+## Do wider gate ranges help?
+## What the experiments establish
+## Code and reproducibility
+```
+
 ## 2025 ICLR blog archive analysis
 
 Fetched all **47 individual articles** linked in the index's main post list.
