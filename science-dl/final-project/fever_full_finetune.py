@@ -96,11 +96,19 @@ class FullDiagnostics(TrainingDiagnostics):
             raise RuntimeError("Nonfinite full-model gradient")
 
 
+class FullCheckpointIO:
+    """Supply a model-wide state dict to validation's checkpoint write."""
+
+    def snapshot(self, handle):
+        # No mutation occurs while validate() synchronously writes this state.
+        return handle.model.state_dict()
+
+
 class FullTrainer(CountedTrainer):
     """Use the shared training objective and save the selected full model atomically."""
 
     def __init__(self, **kwargs):
-        super().__init__(**kwargs)
+        super().__init__(checkpoint_io=FullCheckpointIO(), **kwargs)
         self.remove_callback(TrainingDiagnostics)
         self.add_callback(FullDiagnostics(self))
         self.args.save_strategy = IntervalStrategy.NO
@@ -114,10 +122,6 @@ class FullTrainer(CountedTrainer):
     def create_scheduler(self, num_training_steps, optimizer=None):
         # The pilot steps use the prefix of the production schedule.
         return super().create_scheduler(FIT_STEPS, optimizer=optimizer)
-
-    def gate_snapshot(self):
-        # No mutation occurs while validate() synchronously writes this state.
-        return self.model.state_dict()
 
     def _save_selection(self):
         path = Path(self.args.output_dir) / "best"
