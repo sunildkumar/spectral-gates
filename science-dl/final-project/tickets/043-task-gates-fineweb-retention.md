@@ -24,3 +24,6 @@ task-specific independent checkpoints. This is evaluation only.
   Run on released BS1/BS2 devices after qualification and preserve output
   provenance. No optimizer steps, checkpoint reselection, retuning, or
   additional benchmarks. Deliver a reproducible report and unmerged draft PR.
+
+Execution is complete. See [FineWeb retention results](../experiments/fineweb-retention/results.md)
+for all eight paired task comparisons, scope, costs, and artifact checks.
