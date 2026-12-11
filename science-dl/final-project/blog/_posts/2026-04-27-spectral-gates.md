@@ -97,20 +97,22 @@ LoRA had the highest mean transfer score at each size. Independent gates hurt le
 
 ### Does a specialist still predict ordinary text?
 
-Task scores tell only part of the story. We installed each of the eight 0.6B independent gates and measured how well the model predicted the next token on the same 2,048 held-out FineWeb documents. The gates had been selected on their own tasks. The web text supplied neither fitting data nor selection scores for this check.
+A task edit can improve its own score and still make the model worse at predicting ordinary text. To measure that tradeoff, we took the selected Qwen3-0.6B independent gate and rank-1 LoRA checkpoint for each task and scored the same 2,048 held-out FineWeb documents. Both methods adapted the same 84 MLP projections, with 86,016 trainable parameters for the gates and 344,064 for LoRA. Each checkpoint was chosen on its own task before we measured FineWeb loss.
 
-| Task used to fit the gate | Change in FineWeb loss (nats/token) |
-| --- | ---: |
-| CounterFact | +2.148 |
-| WikidataQA | +0.719 |
-| Bios Profession | +0.710 |
-| Bios Gender | +0.475 |
-| TruthfulQA T/F | +0.250 |
-| FEVER | +0.235 |
-| HotpotQA | +0.140 |
-| Epistemic Reasoning | +0.069 |
+| Task used to fit the edit | Independent gates | Rank-1 LoRA |
+| --- | ---: | ---: |
+| CounterFact | +2.148 | +1.425 |
+| WikidataQA | +0.719 | +0.364 |
+| Bios Profession | +0.710 | +0.074 |
+| Bios Gender | +0.475 | +0.022 |
+| TruthfulQA T/F | +0.250 | +0.007 |
+| FEVER | +0.235 | +0.015 |
+| HotpotQA | +0.140 | +0.029 |
+| Epistemic Reasoning | +0.069 | +0.003 |
 
-Higher loss means the model assigned less probability to the actual next tokens. All eight gates raised loss above the matched dense score of **3.061 nats/token**, and every 95% paired document interval was above zero. The CounterFact gate produced the largest change, reaching **5.209 nats/token**. These are costs of using the task edit on this text distribution. Removing the gate restores the original weights exactly. [FineWeb results and paired intervals](https://github.com/sunildkumar/nyu/pull/146)
+*Change in next-token loss from the dense base (3.061 nats/token). A positive value means worse web-text prediction.*
+
+Both methods raised FineWeb loss for all eight tasks, and the gates raised it more every time. The 95% paired document intervals were above zero for both methods’ increases and for the difference between them. CounterFact had the largest gap. The gate added **2.148 nats/token**, and LoRA added **1.425**. Both edits leave the pretrained weights intact, so removing the edit restores the dense model. [FineWeb results and paired intervals](https://github.com/sunildkumar/nyu/pull/146)
 
 So a task-specific win gives us little guidance about whether to reuse that edit unchanged on another task. We tested two alternatives with different amounts of information.
 
