@@ -125,14 +125,14 @@ def inputs(size):
             {
                 job["source"]: job["registry_entry"]
                 for job in transfer["jobs"]
-                if job["phase"] == "gates" and job["family"] == "independent"
+                if job["phase"] == "gates" and job["source"] in SPECIALISTS
             }
         )
         registry = (
             ROOT
             / "scaling/truthfulqa-tf-followup-2026-11-01/native-COREWEAVE-r1/1.7B-independent-B1gpu0-r1/fit/truthfulqa-tf-independent-fit-lr0.3/registry.json"
         )
-        truth = read(registry)
+        truth = read(registry, "36a30746377cc2d24d456cfbce9616a16b8ea8603b4a7b0a09691fc2e117fad2")
         if (
             truth["selected"]["sha256"]
             != "f2d285cdc256be7b2101c3eabb7ad031ac85b2b42489e51db282b337aecc269f"
