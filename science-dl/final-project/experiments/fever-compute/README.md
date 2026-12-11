@@ -76,6 +76,45 @@ so scaling and multiplying the factors used
 `3,072 × 10 + 2 × 3,072 × 1,024 × 10 = 62,945,280` FLOPs. Both independent
 calculations match `full-v1/laser-compose/search/00/candidate-0.json`.
 
+## Verified learned fits and early shared budgets
+
+All three learned fits completed 200 optimizer updates. Each consumed 25,458
+example presentations and 708,343 unpadded input tokens in the same order.
+The selected checkpoints passed frozen-state, reload, and held-out scoring
+checks. The dense baseline scored 52.16% on the shared validation set and
+52.29% on the historical assessment.
+
+| Method | Selected step | Validation accuracy | Assessment accuracy | Mean TFLOPs per update | Total fitting PFLOPs |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Independent gates | 200 | 79.21% | 80.24% | 12.161 | 2.432 |
+| LoRA rank 1 | 175 | 80.05% | 81.16% | 10.570 | 2.114 |
+| LoRA rank 8 | 60 | 80.86% | 79.94% | 10.634 | 2.127 |
+
+At checkpoints observed by each budget, the best validation accuracies were:
+
+| Fitting or search PFLOPs | Independent gates | LoRA rank 1 | LoRA rank 8 | Composed LASER prefix |
+| ---: | ---: | ---: | ---: | ---: |
+| 0.5 | 77.11% | 77.15% | 79.44% | 57.36% |
+| 1.0 | 78.94% | 80.02% | 80.86% | 57.36% |
+| 2.0 | 79.06% | 80.05% | 80.86% | 58.62% |
+
+Rank-8 first exceeded 80% validation accuracy at 0.537 PFLOPs, followed by
+rank-1 at 0.739 PFLOPs. Gates did not reach 80% at the observed checkpoints.
+The rank-1 selection had the highest observed assessment accuracy among the
+three learned fits. These are individual fitted seeds and the assessment
+has been used historically. No significance claim is made. The LASER column
+uses its emitted, ordered prefix only. The full search and final LASER
+assessment are still running.
+
+The raw summaries are `full-v1/<method>/result.json` under the shared artifact
+root. Their SHA-256 digests are:
+
+| Method | Result SHA-256 |
+| --- | --- |
+| Independent gates | `e4e72a16ce99255512dc8068b1cff23993ff566109c98322ae880039bd6d0969` |
+| LoRA rank 1 | `be6b570f9f6cca2d92910d8d9de7b4cb2ea16d5f862d49b82bac8fd45b36ceb5` |
+| LoRA rank 8 | `0f33e2aecc042d409fef9f348c14fbbc05622615abd547e7c6786e22b708b041` |
+
 ## Reproduction
 
 Run from an immutable checkout with the project environment on the selected
