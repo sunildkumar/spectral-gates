@@ -305,6 +305,9 @@ def run(plan_path, laser_archive, output):
     ):
         raise ValueError("Unexpected original Qwen3 transfer evidence")
     jobs = {(job["source"], job["family"]): job for job in plan["jobs"]}
+    jobs["initial", "independent"] = next(
+        job for job in plan["jobs"] if job["id"] == "independent-initial"
+    )
     choices, baseline, winner, laser_refs = laser_choices(laser_archive)
     base_path = (
         Path(plan["model_cache"])
