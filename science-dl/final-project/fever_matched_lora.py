@@ -185,6 +185,100 @@ def summarize(args):
     )
 
 
+def summarize_early_stop(args):
+    """Validate the five compared fits and pair each placement with both references."""
+    from dataclasses import asdict
+
+    from fever_compute import LEARNING_RATES, MODEL_PATHS
+    from supervised_training import ExposurePolicy
+
+    names = (*METHODS, *(f"placement-{seed}" for seed in SEEDS))
+    policy = ExposurePolicy()
+    reports, assessments = {}, {}
+    shared_identity = None
+    for name in names:
+        folder = args.fits / name
+        path = folder / "result.json"
+        outcome = read(path)
+        trainer = read(folder / "fit" / "run.json")
+        config = outcome["config"]
+        draw = None if name in METHODS else placement(int(name.rsplit("-", 1)[1]))
+        method = name if draw is None else "lora-r1"
+        parameters = 344064 if name == "lora-r1" else 86016
+        resolved = policy.resolve(
+            len(trainer["example_ids"]), config["microbatch_size"], config["accumulation_steps"]
+        )
+        targets = {target["module_path"] for target in trainer["targets"]}
+        if (
+            outcome["method"] != method
+            or outcome["placement"] != draw
+            or outcome["trainable_parameters"] != parameters
+            or targets != set(MODEL_PATHS if draw is None else draw["paths"])
+            or outcome["split_sha256"] != FULL_FEVER_SPLIT_SHA256
+            or outcome["exposure_policy"] != asdict(policy)
+            or outcome["resolved_policy"] != resolved
+            or trainer["supervised_selection"]["policy"] != asdict(policy)
+            or config != trainer["config"]
+            or config["learning_rate"] != LEARNING_RATES[method]
+            or config["validation_steps"] != resolved["validation_steps"]
+            or config["max_steps"] != resolved["max_steps"]
+            or not outcome["checks"]
+            or not all(outcome["checks"].values())
+            or outcome["selection"] != read(folder / "fit" / "best" / "selection.json")
+        ):
+            raise ValueError(f"{name} failed the frozen protocol or execution checks")
+        identity = {
+            key: trainer[key]
+            for key in ("data_content_sha256", "metadata", "objective", "numerics", "software")
+        } | {"config": {key: value for key, value in config.items() if key != "learning_rate"}}
+        if shared_identity is None:
+            shared_identity = identity
+        elif identity != shared_identity:
+            raise ValueError(f"{name} differs in shared fit identity")
+        assessment = outcome["assessment"]
+        if (
+            file_digest(assessment["path"]) != assessment["sha256"]
+            or file_digest(folder / "fit" / "best" / "gates.pt")
+            != outcome["selected_checkpoint_sha256"]
+        ):
+            raise ValueError(f"{name} assessment or selected checkpoint hash changed")
+        assessments[name] = read(assessment["path"])
+        if assessments[name]["metrics"] != outcome["test"]:
+            raise ValueError(f"{name} assessment disagrees with fit report")
+        reports[name] = {
+            "run": {"path": str(path.resolve()), "sha256": file_digest(path)},
+            "placement": draw,
+            "parameters": parameters,
+            "steps": outcome["curve"][-1]["step"],
+            "stop_reason": outcome["stop_reason"],
+            "selected_step": outcome["selection_step"],
+            "validation_accuracy": outcome["selection"]["primary_score"],
+            "assessment_accuracy": outcome["test"]["primary_score"],
+            "examples_seen": outcome["examples_seen"],
+            "input_tokens": outcome["ordered_input_tokens"],
+            "training_flops": outcome["training_flops"],
+            "seconds": outcome["seconds"],
+        }
+    placement_names = tuple(name for name in names if name.startswith("placement-"))
+    for name in placement_names:
+        reports[name]["paired"] = {
+            method: paired_difference(assessments[name], assessments[method]) for method in METHODS
+        }
+    accuracies = [reports[name]["assessment_accuracy"] for name in placement_names]
+    publish(
+        args.output,
+        {
+            "split_sha256": FULL_FEVER_SPLIT_SHA256,
+            "exposure_policy": asdict(policy),
+            "shared_fit_identity": shared_identity,
+            "runs": reports,
+            "placement_accuracy_mean": math.fsum(accuracies) / len(accuracies),
+            "placement_accuracy_range": [min(accuracies), max(accuracies)],
+            "paired_interval_scope": "FEVER assessment groups conditional on each fixed fit",
+        },
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_subparsers(dest="mode", required=True)
@@ -198,6 +292,10 @@ def main():
     for name in ("fits", "references", "output"):
         summary.add_argument(f"--{name}", type=Path, required=True)
     summary.set_defaults(action=summarize)
+    early_stop = modes.add_parser("summarize-early-stop")
+    for name in ("fits", "output"):
+        early_stop.add_argument(f"--{name}", type=Path, required=True)
+    early_stop.set_defaults(action=summarize_early_stop)
     args = parser.parse_args()
     args.action(args)
 
