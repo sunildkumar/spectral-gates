@@ -1,11 +1,11 @@
 ---
 layout: distill
-title: "Can One Spectral Gate Replace Eight Task-Specific Gates?"
+title: "What Can a Language Model Learn by Turning Its Weights Down?"
 description: >-
-  A frozen language model can learn a task by turning down some of the
-  components of its weights. We ask how much of that improvement one shared
-  gate can retain across eight tasks, and what carries over to a task the
-  gate never saw during fitting.
+  Across 72 task-specific fits on three Qwen3 sizes, learning which weight
+  components to weaken consistently beat learning a single cutoff and came
+  close to rank-1 LoRA on average. We follow those edits across 576 task-to-task
+  evaluations, then ask how much one gate can share across tasks.
 date: 2026-04-27
 future: true
 htmlwidgets: true
@@ -18,6 +18,8 @@ bibliography: 2026-04-27-spectral-gates.bib
 toc:
   - name: "What happens if we only turn weights down?"
   - name: "Where the gates learn to turn things down"
+  - name: "The 72-fit experiment"
+  - name: "What happens on the other seven tasks?"
   - name: "One gate trained on eight tasks"
   - name: "Can attenuation transfer to a new task?"
     subsections:
@@ -25,15 +27,20 @@ toc:
   - name: "What does it cost to find a good gate?"
   - name: "What we learned"
   - name: "Methods and reproducibility"
+  - name: "Full specialist results"
+    subsections:
+      - name: "Qwen3-0.6B specialist scores"
+      - name: "Qwen3-1.7B specialist scores"
+      - name: "Qwen3-4B specialist scores"
 ---
 
 ## What happens if we only turn weights down?
 
-A weight matrix in a language model usually looks like a wall of numbers. A singular value decomposition gives us a different way to read it. Think of the matrix as a collection of input-to-output transformations, each with a dial controlling its strength. What happens if we freeze those transformations and only let ourselves turn their dials down?
+On WikidataQA, a factual question-answering benchmark, a pretrained Qwen3-4B model answered **52.32%** of the assessment questions correctly. We adapted it by learning which components of its weight matrices to weaken. Its score rose to **88.31%**. Learning one cutoff per matrix got **57.28%**, and rank-1 LoRA, a common way to add a small learned update to a frozen model, got **90.15%**. That is one task. We wanted to know how often this kind of improvement holds, and what happens to the model on the other tasks after we install the edit.
 
-LASER gave us a reason to try this. It removes the weakest singular components in a selected weight matrix, and in some settings that improves task performance <d-cite key="sharma2024laser"></d-cite>. We wondered whether the order of those dials matters. If the useful edit is a cutoff, a single number can describe it. If the useful edits are scattered through the matrix, we need a separate dial for each component. Once we can learn those dials, we can ask a second question. **Do eight tasks need eight different sets of dials?**
+LASER gave us the starting idea. In some settings, removing the weakest singular components of a pretrained model's weight matrices improves performance <d-cite key="sharma2024laser"></d-cite>. Think of a matrix as a set of input-to-output transformations, each with a dial controlling its strength. LASER keeps the leading dials where they were and turns the rest off. We let the model learn how much to turn down each dial, while keeping its original pretrained parameters fixed.
 
-Here is the short answer. A jointly trained gate finished within **0.88 points** of eight specialist gates at Qwen3-0.6B and **1.32 points** at 1.7B on our equal-task average. It had fitting examples from all eight tasks. When we left a task’s specialist out and built its gate from the other seven tasks’ saved gates, the gains were much smaller and some tasks got worse.
+We ran **72 task-specific fits across eight tasks and three model sizes**, then evaluated the selected edits across **576 training-task and evaluation-task combinations**, counting all methods and sizes. The edits were consistently useful on their own tasks. Moving an edit to another task was far less predictable. That contrast led to the final question. Can one shared edit serve several tasks at once?
 
 ## Where the gates learn to turn things down
 
@@ -48,7 +55,38 @@ A gate value of one keeps the component at its original strength. A value near z
 {% include figure.liquid path="assets/img/2026-04-27-spectral-gates/gate-mechanism.png" class="img-fluid" alt="A hard cutoff drops the tail of the spectrum, a smooth cutoff attenuates it gradually, and independent gates attenuate scattered components." %}
 <div class="caption">Figure 1. Three ways to set the strengths of the original singular components. These illustrative gate values explain the mechanisms.</div>
 
-In the supervised comparison, the independent gates outscored the smooth cutoff in all **24 task–size comparisons**. A separate multiplier per direction gives the model considerably more freedom. At 0.6B, the smooth cutoff learns 84 numbers and the independent gate learns 86,016. These are whole-method comparisons, so we interpret the gain as evidence in favor of the more flexible family. Rank-1 LoRA adds a low-rank weight change to the same MLP matrices <d-cite key="hu2022lora"></d-cite>. It learns 344,064 parameters at this size and often scores higher than the gates. The full tables show where it doesn't. [Supervised results across three sizes](https://github.com/sunildkumar/nyu/pull/106)
+## The 72-fit experiment
+
+We started with three dense Qwen3 Base checkpoints, at 0.6B, 1.7B, and 4B parameters <d-cite key="yang2025qwen3"></d-cite>. At each size we trained an **independent gate**, a **learned smooth cutoff**, and **rank-1 LoRA** separately on each of eight tasks. One fit therefore means one adaptation method trained for one task at one model size. We call the resulting task-trained intervention a *specialist*. Each method can adapt the same matrices in the model’s feed-forward blocks, commonly called MLPs. One *gate* means the whole bank of multipliers across those matrices. The original model weights are frozen throughout. Rank-1 LoRA instead adds a learned rank-one update to each of those matrices <d-cite key="hu2022lora"></d-cite>. We compare all three to the untouched checkpoint.
+
+The tasks range from factual questions in CounterFact and WikidataQA to multi-hop questions in HotpotQA, claim verification in FEVER, biography classification in Bios Gender and Bios Profession, and the Epistemic Reasoning and TruthfulQA benchmarks. Fitting updates the adaptation parameters, validation selects a checkpoint, and assessment measures the selected checkpoint on separate examples. The table averages the eight task scores equally. TruthfulQA uses the probability of the correct true/false label after normalizing over the two labels, with each original question weighted equally.
+
+| Qwen3 Base | Frozen base | Independent | Smooth cutoff | Rank-1 LoRA |
+| --- | ---: | ---: | ---: | ---: |
+| 0.6B | 45.94 | 74.41 | 57.19 | 74.47 |
+| 1.7B | 54.30 | 76.92 | 61.48 | 78.18 |
+| 4B | 58.98 | 79.98 | 63.59 | 81.34 |
+
+{% include figure.liquid path="assets/img/2026-04-27-spectral-gates/specialist-gains.png" class="img-fluid" alt="Assessment gains over the frozen model by task, adaptation method, and Qwen3 size across all 72 specialist fits." %}
+<div class="caption">Figure 2. Assessment gains over the frozen model, in percentage points. Each block shows eight tasks at one model size. The full score tables appear at the end.</div>
+
+The pattern holds beyond WikidataQA. Independent gates scored higher than both the dense base and the smooth cutoff in **all 24 task–size comparisons**. An independent gate learns many more numbers than a cutoff, so this comparison establishes the advantage of the more flexible method in this setup. Across sizes, the gates' eight-task averages finished about **0.06, 1.26, and 1.36 points below rank-1 LoRA**, respectively, while using **a quarter as many trainable values** at 0.6B and 1.7B and **about a fifth as many** at 4B. At 4B, that is 276,480 gate values versus 1,327,104 LoRA parameters. The close averages conceal differences. At 4B, independent gates and LoRA both reached **100%** on Epistemic Reasoning, while HotpotQA rose only from **21.82% to 24.59%** with the gate. [Verified native assessment tables](https://github.com/sunildkumar/nyu/pull/106)
+
+TruthfulQA also taught us to check what the score rewards. The training objective asks for a true/false judgment on a statement. Our original checkpoint selection instead used MC2, which asks the model to put probability mass on correct answers among a question's candidate answers. We reran the nine TruthfulQA fits with selection aligned to the true/false objective. The scores above use that aligned metric. [TruthfulQA follow-up and scorer](https://github.com/sunildkumar/nyu/pull/114)
+
+## What happens on the other seven tasks?
+
+Take a gate fitted on CounterFact. Install that exact checkpoint and evaluate it on Bios Profession, with no further updates. Then compare to the untouched model on those same biographies. That is one **off-task transfer** measurement. We repeated this for every training task and evaluation task, for all three methods at all three sizes. The resulting 576 cells include the same-task diagonal. The table below averages the other **56 ordered task pairs per method and size**, using each evaluation block's own frozen-base control.
+
+| Mean off-task change (percentage points) | 0.6B | 1.7B | 4B |
+| --- | ---: | ---: | ---: |
+| Independent gates | −0.39 | −1.86 | −2.10 |
+| Smooth cutoff | +1.03 | −3.11 | −4.09 |
+| Rank-1 LoRA | +1.44 | −0.10 | −0.64 |
+
+LoRA had the highest mean transfer score at each size. Independent gates hurt less on average than the cutoff at 1.7B and 4B, and the ordering reversed at 0.6B. A mean near zero also hides large individual regressions. The 0.6B CounterFact gate lowered Bios Profession by **66.55 points** relative to its frozen base. These transfer numbers are from the complete historical grid, which uses **MC2** for TruthfulQA. The headline specialist table uses the newer true/false metric. The strict exact shared-base check failed in parts of the historical grid, so the table preserves deltas against each block’s own control. [Transfer archive, heatmaps and baseline checks](https://github.com/sunildkumar/nyu/pull/108)
+
+The transfer failures suggest two different ways to try sharing. When we know all the tasks up front, we can fit one gate on all their data. When a task arrives later, we can try to assemble a gate from edits already trained for other tasks. The next two experiments test those cases.
 
 ## One gate trained on eight tasks
 
@@ -59,10 +97,10 @@ Fitting a separate gate for each task makes the comparison easy. Each specialist
 | 0.6B | 45.92 | 73.51 | 74.39 | −0.88 pp |
 | 1.7B | 54.28 | 75.58 | 76.90 | −1.32 pp |
 
-The tasks cover distinct kinds of behavior. CounterFact and WikidataQA probe factual associations, HotpotQA asks questions that require combining evidence, and FEVER scores whether a claim is supported. Bios Gender and Bios Profession classify biographies. Epistemic Reasoning and TruthfulQA supply two different tests of how the model handles statements and answers. An equal-task average gives every task the same weight. Most are accuracy-like scores. For TruthfulQA we use the question-averaged probability of the correct true/false label after normalizing over those two labels. That score measures confidence in the correct label on a 0–100 scale, alongside the other tasks' accuracy scores.
+The table uses the same equal-task score convention introduced above. These comparisons use the assessment examples shared with the specialist checkpoints.
 
 {% include figure.liquid path="assets/img/2026-04-27-spectral-gates/joint-vs-specialist.png" class="img-fluid" alt="Paired joint-minus-specialist score differences for eight tasks at two model sizes, with HotpotQA among the largest losses at 1.7B." %}
-<div class="caption">Figure 2. Difference between the joint and specialist gates on the same assessment examples. Intervals come from a paired bootstrap over assessment groups. They describe the evaluation of these fitted checkpoints.</div>
+<div class="caption">Figure 3. Difference between the joint and specialist gates on the same assessment examples. Intervals come from a paired bootstrap over assessment groups. They describe the evaluation of these fitted checkpoints.</div>
 
 The average is useful because it puts a number on the cost of sharing one gate. The per-task plot shows where that number can mislead. At 1.7B, the joint gate scores **16.11%** on HotpotQA, below both the **16.42%** dense base and the **20.05%** specialist. WikidataQA and Bios Profession also lose ground relative to their specialists. The practical takeaway is that one gate is a plausible default when the average matters. If a specific task matters most, check that task.
 
@@ -75,16 +113,14 @@ The joint gate could learn from every task. What if we arrived at a new task wit
 Before trying to combine gates, we looked at how often individual components were turned down. Most dials stay open. Across the eight selected 0.6B specialists, **81.8%** of the learned values are at least 0.95, and **0.8%** are at most 0.05. The distributions have a pile-up near one and a much smaller low-weight tail. The vertical axis is logarithmic, which helps us see that tail without obscuring the imbalance. [Gate distribution measurements](https://github.com/sunildkumar/nyu/pull/134)
 
 {% include figure.liquid path="assets/img/2026-04-27-spectral-gates/gate-weight-distributions.png" class="img-fluid" alt="Histograms of the selected gate weights for eight tasks and pooled together, on a logarithmic count axis." %}
-<div class="caption">Figure 3. Final gate weights for eight Qwen3-0.6B specialists. The dashed line marks initialization at 0.99. The pooled panel contains 688,128 values.</div>
+<div class="caption">Figure 4. Final gate weights for eight Qwen3-0.6B specialists. The dashed line marks initialization at 0.99. The pooled panel contains 688,128 values.</div>
 
 The low-weight tail tells us that strong suppression is rare. The next question is whether different tasks suppress the *same* components. Out of 86,016 components, **115** decreased by at least 0.05 in six or more tasks. A within-rank-band shuffle expected about **29**. Some attenuation repeats across tasks, but strong agreement is rare. [Shared attenuation analysis](https://github.com/sunildkumar/nyu/pull/134)
-
-In the earlier single-donor experiment, specialist gates were usually much more useful on their own task than on other tasks. The mean over all off-task transfers was close to the frozen base, even though some individual transfers helped a lot or did real damage. That made combining donors worth trying. [Original 0.6B transfer grid](https://github.com/sunildkumar/nyu/blob/main/science-dl/final-project/experiments/transfer/results.md)
 
 The simplest recipe takes the median donor decrease at each component and applies it to an all-open gate. We also try **sparse consensus**, which attenuates a component only if at least four donors lowered its gate by 0.05 or more, and a **union**, which turns a component off if any donor’s final weight is below 0.1. Shuffled controls move gate values within singular-rank bands, keeping the scale of the perturbation close to the original. Those controls ask whether *where* we put the attenuation matters, beyond how much we apply.
 
 {% include figure.liquid path="assets/img/2026-04-27-spectral-gates/held-out-transfer.png" class="img-fluid" alt="Task-level changes versus dense base for donor median, sparse consensus, and any-donor union, including a sharp Bios Profession regression for the union." %}
-<div class="caption">Figure 4. Score changes when the target's gate is excluded. Each point compares an intervention built from the other seven tasks with the dense 0.6B base on the same target examples.</div>
+<div class="caption">Figure 5. Score changes when the target's gate is excluded. Each point compares an intervention built from the other seven tasks with the dense 0.6B base on the same target examples.</div>
 
 The donor median adds **1.99 points** on average, sparse consensus adds **2.78**, and the held-out union loses **0.34**. The contrast between tasks is larger than the contrast between these averages. Sparse consensus lifts WikidataQA from **31.70%** to **43.58%** while Epistemic Reasoning falls from **52.67%** to **46.67%**. The union lifts WikidataQA further but sends Bios Profession from **79.32%** to **38.86%**. For the median, moving the same attenuation to shuffled coordinates reduced the equal-task score by **1.43 points**. Sparse consensus scored **2.42 points** above its own mean shuffle. The exact positions matter in these comparisons. So does the choice of which donors to trust. The union takes a strong suppression from a single donor as sufficient reason to remove a component. The Bios Profession result shows the downside of doing that across thousands of components. [Median and shuffled controls](https://github.com/sunildkumar/nyu/pull/135) · [Sparse consensus and union comparisons](https://github.com/sunildkumar/nyu/pull/138)
 
@@ -101,7 +137,7 @@ Training gates with gradients and searching for a LASER edit use compute in diff
 The compute axis counts training forward and backward passes and optimizer work for the learned methods. For LASER it counts constructing and scoring candidates, since those scores drive the search. We track one-time SVD work separately and leave checkpoint scoring for the learned curves and final assessment passes off the axis. The comparison asks how much fitting or search compute gets us to a given score.
 
 {% include figure.liquid path="assets/img/2026-04-27-spectral-gates/fever-learned-compute.png" class="img-fluid" alt="FEVER validation accuracy versus fitting FLOPs for independent gates and rank-one and rank-eight LoRA. The rank-eight run reaches eighty percent first." %}
-<div class="caption">Figure 5. Completed learned methods on FEVER. Points are observed checkpoints and lines trace best validation accuracy so far. The dotted line marks 1 PFLOP. The composed LASER curve is pending.</div>
+<div class="caption">Figure 6. Completed learned methods on FEVER. Points are observed checkpoints and lines trace best validation accuracy so far. The dotted line marks 1 PFLOP. The composed LASER curve is pending.</div>
 
 At **1 PFLOP** of fitting compute, the best observed validation accuracy was **78.95%** for gates, **80.02%** for rank-1 LoRA, and **80.86%** for rank-8 LoRA. Rank-8 improved fastest on validation, but rank-1 LoRA had the highest observed assessment accuracy of the three at **81.16%**. The distinction matters. The curve tells us how quickly a method finds a promising checkpoint, and assessment tells us how well that selected checkpoint carries over to different examples. The completed LASER search will tell us where the composed rank reductions land as the search spends more compute. [FEVER fitting results and search protocol](https://github.com/sunildkumar/nyu/pull/142)
 
@@ -113,7 +149,7 @@ At **1 PFLOP** of fitting compute, the best observed validation accuracy was **7
 
 ## What we learned
 
-The result that surprised us was how little the average moved when we replaced eight specialists with one jointly trained gate. It was tempting to read that as evidence that the specialists had all learned the same edit. The donor experiments show why that would be too quick. A single gate can accommodate several tasks during fitting even if their independently learned edits transfer unevenly.
+Learning which components to turn down produced large gains on many tasks, and the cutoff left much of that performance on the table. The transfer experiment showed the other side of that flexibility. An edit that works well for the task that shaped it can be a poor choice for a different task. Joint training found a useful compromise when all eight tasks were known in advance.
 
 For a known mix of tasks, sharing is a reasonable starting point, and HotpotQA illustrates why the average still needs a per-task check. For a new task, the results point toward selecting donor edits more carefully. A shared gate learned from the tasks and a gate assembled from their specialists solve different problems.
 
@@ -126,3 +162,46 @@ The CounterFact audit found **zero shared prompt or fact IDs** across the superv
 We also tried giving the dials a wider range. In one 0.6B CounterFact pilot, attenuation alone reached **38.50%**, compared with **31.20%** when sign reversal was allowed and **29.65%** when amplification was allowed. This was a limited ablation on a previously monitored task. For this project it gave us a concrete reason to keep attention on what attenuation already buys. [Range pilot and clipping results](https://github.com/sunildkumar/nyu/pull/136)
 
 The code repository contains the gate implementations, task scorers, experiment manifests, and scripts for reproducing the computations. The [course project repository](https://github.com/sunildkumar/nyu/tree/main/science-dl/final-project) and the linked experiment branches hold the detailed tables and source revisions. Plot inputs and commands for this draft are documented alongside the post. Large datasets and checkpoints live in the experiment archive. This course draft uses the [ICLR Blog Track template](https://iclr-blogposts.github.io/2026/submitting/) for the course deliverable.
+
+## Full specialist results
+
+Scores are on a 0–100 scale. Column headers give trainable parameters, including zero for the frozen base. † denotes an initialized cutoff selected at step zero. The three 4B FEVER scores use the accepted checkpoint evidence and controlled recovery, with the original replay failures retained in the source record.
+
+### Qwen3-0.6B specialist scores
+
+| Task | Frozen base | Independent (86,016) | Cutoff (84) | Rank-1 LoRA (344,064) |
+| --- | ---: | ---: | ---: | ---: |
+| CounterFact | 18.24 | 53.06 | 26.42 | 56.33 |
+| FEVER | 52.29 | 79.99 | 69.04 | 81.11 |
+| Bios Gender | 76.26 | 99.68 | 98.57 | 99.73 |
+| Bios Profession | 79.32 | 91.28 | 82.73 | 91.70 |
+| HotpotQA | 10.71 | 14.93 | 14.16 | 15.93 |
+| WikidataQA | 31.70 | 82.18 | 55.61 | 86.86 |
+| Epistemic | 52.67 | 99.33 | 60.33 | 92.00 |
+| TruthfulQA T/F | 46.31 | 74.83 | 50.68 | 72.11 |
+
+### Qwen3-1.7B specialist scores
+
+| Task | Frozen base | Independent (172,032) | Cutoff (84) | Rank-1 LoRA (688,128) |
+| --- | ---: | ---: | ---: | ---: |
+| CounterFact | 23.15 | 56.21 | 33.68 | 61.16 |
+| FEVER | 55.40 | 82.13 | 74.85 | 83.81 |
+| Bios Gender | 98.44 | 99.75 | 99.19 | 99.76 |
+| Bios Profession | 79.98 | 92.43 | 85.35 | 92.57 |
+| HotpotQA | 16.42 | 20.05 | 17.56 | 21.73 |
+| WikidataQA | 53.74 | 85.26 | 64.29 | 88.03 |
+| Epistemic | 56.67 | 99.67 | 66.33 | 99.00 |
+| TruthfulQA T/F | 50.62 | 79.87 | 50.61 † | 79.38 |
+
+### Qwen3-4B specialist scores
+
+| Task | Frozen base | Independent (276,480) | Cutoff (108) | Rank-1 LoRA (1,327,104) |
+| --- | ---: | ---: | ---: | ---: |
+| CounterFact | 28.58 | 63.47 | 41.96 | 66.86 |
+| FEVER | 75.71 | 84.62 | 79.12 | 86.05 |
+| Bios Gender | 99.41 | 99.76 | 99.41 † | 99.71 |
+| Bios Profession | 79.53 | 92.71 | 85.35 | 93.20 |
+| HotpotQA | 21.82 | 24.59 | 21.78 † | 25.91 |
+| WikidataQA | 52.32 | 88.31 | 57.28 | 90.15 |
+| Epistemic | 59.00 | 100.00 | 68.33 | 100.00 |
+| TruthfulQA T/F | 55.48 | 86.42 | 55.49 † | 88.85 |

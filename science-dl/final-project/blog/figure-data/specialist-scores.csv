@@ -1,0 +1,25 @@
+size,task,dense,independent,cutoff,lora,cutoff_selected_initialization
+0.6B,CounterFact,18.24,53.06,26.42,56.33,False
+0.6B,FEVER,52.29,79.99,69.04,81.11,False
+0.6B,Bios Gender,76.26,99.68,98.57,99.73,False
+0.6B,Bios Profession,79.32,91.28,82.73,91.70,False
+0.6B,HotpotQA,10.71,14.93,14.16,15.93,False
+0.6B,WikidataQA,31.70,82.18,55.61,86.86,False
+0.6B,Epistemic,52.67,99.33,60.33,92.00,False
+0.6B,TruthfulQA T/F,46.31,74.83,50.68,72.11,False
+1.7B,CounterFact,23.15,56.21,33.68,61.16,False
+1.7B,FEVER,55.40,82.13,74.85,83.81,False
+1.7B,Bios Gender,98.44,99.75,99.19,99.76,False
+1.7B,Bios Profession,79.98,92.43,85.35,92.57,False
+1.7B,HotpotQA,16.42,20.05,17.56,21.73,False
+1.7B,WikidataQA,53.74,85.26,64.29,88.03,False
+1.7B,Epistemic,56.67,99.67,66.33,99.00,False
+1.7B,TruthfulQA T/F,50.62,79.87,50.61,79.38,True
+4B,CounterFact,28.58,63.47,41.96,66.86,False
+4B,FEVER,75.71,84.62,79.12,86.05,False
+4B,Bios Gender,99.41,99.76,99.41,99.71,True
+4B,Bios Profession,79.53,92.71,85.35,93.20,False
+4B,HotpotQA,21.82,24.59,21.78,25.91,True
+4B,WikidataQA,52.32,88.31,57.28,90.15,False
+4B,Epistemic,59.00,100.00,68.33,100.00,False
+4B,TruthfulQA T/F,55.48,86.42,55.49,88.85,True

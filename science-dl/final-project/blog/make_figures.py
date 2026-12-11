@@ -9,6 +9,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.colors import LinearSegmentedColormap, TwoSlopeNorm
 from matplotlib.ticker import MultipleLocator
 
 ROOT = Path(__file__).resolve().parent
@@ -125,8 +126,50 @@ def fever_compute():
     save(fig, "fever-learned-compute.png")
 
 
+def specialist_gains():
+    """Show every task-specific assessment gain using the published native scores."""
+    rows = read("specialist-scores.csv")
+    fields = ("independent", "cutoff", "lora")
+    labels = ("Independent", "Cutoff", "Rank-1 LoRA")
+    fig, axes = plt.subplots(1, 3, figsize=(11.2, 5.4), sharey=True, layout="constrained")
+    colors = LinearSegmentedColormap.from_list("gains", ("#bf603a", "#f3f6f7", "#006778"))
+    scale = TwoSlopeNorm(vmin=-5, vcenter=0, vmax=56)
+    for ax, size in zip(axes, ("0.6B", "1.7B", "4B"), strict=True):
+        matching = {row["task"]: row for row in rows if row["size"] == size}
+        task_order = [name for name in TASKS.values() if name != "Epistemic Reasoning"]
+        task_order.insert(6, "Epistemic")
+        assert set(matching) == set(task_order)
+        values = [
+            [float(matching[task][field]) - float(matching[task]["dense"]) for field in fields]
+            for task in task_order
+        ]
+        ax.imshow(values, cmap=colors, norm=scale, aspect="auto")
+        for iy, line in enumerate(values):
+            for ix, gain in enumerate(line):
+                label = f"{gain:+.1f}" if abs(gain) >= 0.05 else "0.0"
+                ax.text(
+                    ix,
+                    iy,
+                    label,
+                    ha="center",
+                    va="center",
+                    color="white" if gain > 33 else "#162b34",
+                    fontsize=10,
+                )
+        ax.set(
+            title=f"Qwen3-{size}",
+            xticks=range(3),
+            xticklabels=labels,
+            yticks=range(8),
+            yticklabels=TASKS.values(),
+        )
+        ax.tick_params(length=0, pad=7)
+    save(fig, "specialist-gains.png")
+
+
 def main():
     mechanism()
+    specialist_gains()
     fever_compute()
     joint = read("joint.csv")
     for row in joint:
