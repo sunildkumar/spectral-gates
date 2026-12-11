@@ -341,7 +341,7 @@ def run(plan_path, output, *, qualify, expected_hostname, expected_uuid):
     base = state_digest(model)
     if base != plan["base_state"]:
         raise ValueError("Loaded frozen state differs from the published dense model")
-    codec = ReferencedFactors({k: v["path"] for k, v in plan["factors"].items()})
+    codec = ReferencedFactors((name, ref["path"]) for name, ref in plan["factors"].items())
     if codec.references != plan["factors"]:
         raise ValueError("Original factor digest changed")
     output.mkdir(parents=True, exist_ok=False)
