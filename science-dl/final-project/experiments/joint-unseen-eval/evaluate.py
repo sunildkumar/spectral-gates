@@ -65,10 +65,16 @@ SPECIALISTS = (
     "truthfulqa",
 )
 WORKERS = (
-    ("0.6B", ("dense", "joint", *SPECIALISTS[:3]), "GPU-9d7d0333-b823-a27a-69fc-70ce1a017cb4"),
-    ("0.6B", SPECIALISTS[3:], "GPU-d6f4515f-7164-b3ca-620a-ac9b718e9219"),
-    ("1.7B", ("dense", "joint", *SPECIALISTS[:3]), "GPU-f5853a3d-11f2-4eb8-a689-e62bc471e8dc"),
-    ("1.7B", SPECIALISTS[3:], "GPU-f7e4ab6a-cbae-86d5-300c-d0acd872e784"),
+    ("0.6B", ("dense", "joint", *SPECIALISTS[:3])),
+    ("0.6B", SPECIALISTS[3:]),
+    ("1.7B", ("dense", "joint", *SPECIALISTS[:3])),
+    ("1.7B", SPECIALISTS[3:]),
+)
+DEVICE_UUIDS = (
+    "GPU-9d7d0333-b823-a27a-69fc-70ce1a017cb4",
+    "GPU-d6f4515f-7164-b3ca-620a-ac9b718e9219",
+    "GPU-f5853a3d-11f2-4eb8-a689-e62bc471e8dc",
+    "GPU-f7e4ab6a-cbae-86d5-300c-d0acd872e784",
 )
 
 
@@ -249,7 +255,7 @@ def score(model, tokenizer, tasks, output):
     started = time.perf_counter()
     model.eval()
     result = evaluator.simple_evaluate(
-        HFLM(pretrained=model, tokenizer=tokenizer, batch_size=8, max_length=2048),
+        HFLM(pretrained=model, tokenizer=tokenizer, batch_size=8),
         tasks=tasks,
         num_fewshot=0,
         bootstrap_iters=0,
@@ -272,7 +278,7 @@ def score(model, tokenizer, tasks, output):
     return {"accuracy": counts, "seconds": time.perf_counter() - started}
 
 
-def worker(index, output):
+def worker(index, device, output):
     import torch
 
     import qwen_gates as qg
@@ -280,7 +286,8 @@ def worker(index, output):
     from referenced_factors import ReferencedFactors
     from supervised_campaign import lease
 
-    size, arms, uuid = WORKERS[index]
+    size, arms = WORKERS[index]
+    uuid = DEVICE_UUIDS[device]
     host = "bumbershoot1"
     leases = ROOT / "scaling/device-leases"
     if socket.gethostname().split(".")[0] != host or os.environ.get("CUDA_VISIBLE_DEVICES") != uuid:
@@ -289,7 +296,7 @@ def worker(index, output):
     if previous["status"] != "released" or Path(f"/proc/{previous['pid']}").exists():
         raise ValueError("Expected a released lease and exited previous worker")
     actual = subprocess.check_output(
-        ["nvidia-smi", "-i", str(index), "--query-gpu=uuid", "--format=csv,noheader"], text=True
+        ["nvidia-smi", "-i", str(device), "--query-gpu=uuid", "--format=csv,noheader"], text=True
     ).strip()
     busy = subprocess.check_output(
         ["nvidia-smi", "-i", uuid, "--query-compute-apps=pid", "--format=csv,noheader,nounits"],
@@ -365,6 +372,7 @@ def worker(index, output):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--worker", type=int, choices=range(4))
+    parser.add_argument("--device", type=int, choices=range(4))
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     if args.worker is None:
@@ -376,7 +384,9 @@ def main():
         for task in benchmark_tasks():
             print(task.config.task, len(task.eval_docs))
     else:
-        worker(args.worker, args.output)
+        if args.device is None or args.output is None:
+            parser.error("--worker requires --device and --output")
+        worker(args.worker, args.device, args.output)
 
 
 if __name__ == "__main__":
