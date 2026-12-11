@@ -1,0 +1,73 @@
+# FEVER fitting and search compute
+
+[Ticket 039](../../tickets/039-fever-fitting-search-compute.md) compares
+independent spectral gates, two LoRA ranks, and greedy LASER composition on
+Qwen3-0.6B Base. The dense model and each method use the same FEVER scorer.
+
+## Inputs and method
+
+The split keeps the 1,964 previously assessed FEVER examples as a separately
+held-out assessment role for this run. Of 13,086 processed examples, 2,617
+form validation and 8,505 form fitting. Assignment is by group, with both
+labels represented in every role. Validation is the nearest whole-group 20%
+and uses the Ticket 022 seed and hash rule. The ordered membership and input
+digests are recorded in `fever-split-v1.json`.
+
+Each trained method uses Adam, a cosine schedule, 200 optimizer steps,
+microbatch 8, and accumulation 16. The learning rates are 0.3 for gates and
+0.001 for both LoRA ranks. The first two settings come from the existing
+FEVER runs. Rank-8 reuses rank-1's setting with `alpha = rank` and scaling 1.
+No learning-rate search is performed here. There are 86,016 independent gate
+parameters, 344,064 rank-1 adapter parameters, and 2,752,512 rank-8 adapter
+parameters. The shared model weights stay frozen.
+
+LASER visits blocks 27 through 0 and `gate_proj`, `up_proj`, `down_proj`
+within each block. Its seven increasing retained-rank fractions are scored
+against the same incumbent within each matrix. It accepts a strictly better
+validation result, resolving candidate ties by the declared rank order. The
+accepted reductions carry into the next matrix. The stored candidate order is
+the logical order, independent of the parallel workers' completion order.
+
+## Compute accounting
+
+The estimator reads executed linear, factorized-gate, and eager-attention
+product shapes, including padding. It counts a multiply and an addition
+separately. For a matrix product that autograd differentiates, each required
+input or weight gradient adds an analogous product, so the frozen prefix
+before the first trainable operation adds only forward FLOPs. Adam arithmetic
+uses an estimate of 16 operations per trainable parameter and update.
+Normalization, activation, softmax, and loss operations are omitted from the
+analytical estimate. Test fixtures compare a small linear layer's hook counts
+against a hand calculation.
+
+LASER counts each trial's truncated matrix construction and common-scoring
+forward passes. The estimate uses the reused, immutable SVD factors from
+Ticket 016. Factor loading time is recorded separately, as is wall time.
+Verification, diagnostics, worker synchronization, and distributed
+re-materialization of accepted edits are outside the logical cost of the
+search. Checkpoint evaluations and final testing are excluded from the
+fitting/search axis for learned methods. The historical SVD and prior
+learning-rate tuning are not billed to this ticket.
+
+## Reproduction
+
+Run from an immutable checkout with the project environment on the selected
+GPU host. The shared artifacts are under
+`/millcreek/home/sunil/nyu-artifacts/science-dl/ticket039`.
+The FEVER driver accepts the original Ticket 022 contract via `--source`
+and regenerates and checks the Ticket 039 split for every run. Use
+`--method prepare` to publish a split, or the stage launcher for one
+qualified GPU. The launcher sets the verified Ticket 013 cache with the
+pinned weights, the PEFT runtime, the PyArrow 19.0.1 overlay, the host/UUID
+coordination lock, and the common batch and scoring settings.
+
+Use the compact result and failure records to verify the required jobs.
+The CPU-only plotting command reads the four accepted method results and
+the dense score from the run directory. It also writes a common-budget
+table and selects only the overlap covered by all methods.
+
+```bash
+cd science-dl/final-project
+uv run --locked --no-default-groups --group cpu python plot_fever_compute.py \
+  /path/to/ticket039/full-v1 /path/to/fever-compute-output
+```
