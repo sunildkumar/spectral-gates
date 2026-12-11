@@ -19,12 +19,18 @@ uv run --isolated --with pyyaml==6.0.3 python science-dl/final-project/blog/prev
 ## Figure evidence
 
 - Figure 1 uses illustrative values for the three gate families.
-- Figure 2 is the archived [gate distribution figure](https://github.com/sunildkumar/nyu/blob/461a9e0ef867604aff728b9273859b2a11b7d2d4/science-dl/final-project/experiments/shared-spectral-components/gate-weight-distributions.png).
+- Figure 3 is the archived [gate distribution figure](https://github.com/sunildkumar/nyu/blob/461a9e0ef867604aff728b9273859b2a11b7d2d4/science-dl/final-project/experiments/shared-spectral-components/gate-weight-distributions.png).
 - `figure-data/joint.csv` contains `paired_joint_minus.specialist` from the two
   [joint paired summaries](https://github.com/sunildkumar/nyu/tree/1bda9b147e4a0a1c4bc26281d90402e473b9de45/science-dl/final-project/experiments/joint-spectral-gate).
 - `figure-data/transfer.csv` contains `median_vs_base` from the
   [held-out median summary](https://github.com/sunildkumar/nyu/blob/7c479f750cdac51a4dc9bb1b379d649366c906c4/science-dl/final-project/experiments/held-out-spectral-transfer/paired-summary.json)
   and `minus_base` for `sparse-held-out` and `union-held-out` from the
   [sparse transfer summary](https://github.com/sunildkumar/nyu/blob/01a68208f049a0d780b866849613b75dd7d59704/science-dl/final-project/experiments/sparse-spectral-transfer/paired-summary.json).
-  Figures 3 and 4 multiply those stored score differences and interval limits
+  Figures 2 and 4 multiply those stored score differences and interval limits
   by 100 to display percentage points.
+- `figure-data/fever-learned.csv` contains the verified initialization and 14
+  checkpoint observations per learned method from the shared Ticket 039
+  `full-v1/<method>/result.json` exports. The hashes are in the
+  [completed learned-arm report](https://github.com/sunildkumar/nyu/pull/142).
+  Figure 5 shows the raw checkpoint scores and their running maxima. The
+  dotted line marks the 1-PFLOP comparison in the text.
