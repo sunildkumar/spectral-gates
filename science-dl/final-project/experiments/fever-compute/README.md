@@ -69,6 +69,13 @@ The corresponding records are under
 `full-v1/<method>/step-costs/001.json`. These costs describe a fixed first
 batch and are not averages across the run.
 
+For the first LASER candidate, replaying the two candidate answers for each
+of the 2,617 validation examples gave exactly 174,610,841,665,536 scoring
+FLOPs. The rank approximation kept 10 components of a 3,072 by 1,024 matrix,
+so scaling and multiplying the factors used
+`3,072 × 10 + 2 × 3,072 × 1,024 × 10 = 62,945,280` FLOPs. Both independent
+calculations match `full-v1/laser-compose/search/00/candidate-0.json`.
+
 ## Reproduction
 
 Run from an immutable checkout with the project environment on the selected
