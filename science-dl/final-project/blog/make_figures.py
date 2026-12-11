@@ -167,9 +167,59 @@ def specialist_gains():
     save(fig, "specialist-gains.png")
 
 
+def transfer_matrix():
+    """Show what one source-to-destination cell means in the original grid."""
+    rows = read("transfer-specialists-0.6b.csv")
+    pairs = {(row["source"], row["destination"]): float(row["delta_base"]) for row in rows}
+    assert len(rows) == len(pairs) == len(TASKS) ** 2
+    values = [[100 * pairs[source, target] for target in TASKS] for source in TASKS]
+    fig, ax = plt.subplots(figsize=(8.5, 6.6), layout="constrained")
+    colors = LinearSegmentedColormap.from_list(
+        "transfer", ("#a33920", "#f6f8f9", "#00576e")
+    )
+    image = ax.imshow(values, cmap=colors, vmin=-67, vmax=67)
+    for iy, row in enumerate(values):
+        for ix, delta in enumerate(row):
+            ax.text(
+                ix,
+                iy,
+                f"{delta:+.1f}" if abs(delta) >= 0.05 else "0.0",
+                ha="center",
+                va="center",
+                fontsize=9,
+                color="white" if abs(delta) > 43 else "#183140",
+            )
+        ax.add_patch(
+            plt.Rectangle((iy - 0.5, iy - 0.5), 1, 1, fill=False, linewidth=1, edgecolor="#254654")
+        )
+    labels = (
+        "CounterFact",
+        "FEVER",
+        "Bios Gender",
+        "Bios Prof.",
+        "HotpotQA",
+        "WikidataQA",
+        "Epistemic",
+        "TruthfulQA",
+    )
+    ax.set(
+        xticks=range(8),
+        xticklabels=labels,
+        yticks=range(8),
+        yticklabels=labels,
+        xlabel="Task used for evaluation",
+        ylabel="Task the gate was fitted on",
+    )
+    ax.tick_params(axis="both", length=0, pad=6)
+    ax.tick_params(axis="x", labelrotation=34)
+    fig.colorbar(image, ax=ax, shrink=0.75, label="Change versus frozen base (percentage points)")
+    save(fig, "specialist-transfer-matrix.png")
+
+
 def main():
     mechanism()
     specialist_gains()
+    transfer_matrix()
     fever_compute()
     joint = read("joint.csv")
     for row in joint:
