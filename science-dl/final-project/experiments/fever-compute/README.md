@@ -154,3 +154,40 @@ uv run --no-project python experiments/fever-compute/verify_complete.py \
 uv run --locked --no-default-groups --group cpu python plot_fever_compute.py \
   /path/to/ticket039/full-v1 /path/to/fever-compute-output
 ```
+
+## Full fine-tuning follow-up
+
+The full fine-tuning baseline uses the same FP32 eager Qwen startup and
+FEVER roles, answer-token objective, batch, example order, seeds, and
+validation observations as the original learned methods. It optimizes all
+596,049,920 unique model parameters with Adam. The tied input embedding and
+LM head count as one parameter tensor. It keeps the verified validation
+winner's complete weights and checks each reloaded tensor before scoring
+assessment.
+
+The validation-only LR search compares `3e-6`, `1e-5`, and `3e-5` on the
+first 20 updates of the 200-step cosine schedule. It selects by best
+observed validation accuracy, then validation answer cross-entropy, then
+the lower LR. The one full fit restarts from the original weights at the
+selected LR. All three pilot fitting costs are reported separately from
+the full-run curve. Comparisons use the same previously monitored FEVER
+assessment role.
+
+The fitting FLOP estimate adds a backward product for each trainable
+linear weight and each differentiated input. It includes both eager
+attention gradients and the existing estimate of 16 Adam operations per
+parameter per update. Embedding-gradient accumulation, normalization,
+softmax, activations, and other non-matrix operations are outside the
+product estimate. No activation recomputation is enabled.
+
+The [follow-up runner](../../fever_full_finetune.py) consumes the same
+`--source` and `--manifest` as the original runner, plus the original
+`full-v1` path as `--reference`. Use `--pilot-index 0`, `1`, and `2` in
+separate `pilot-0`, `pilot-1`, and `pilot-2` output directories under
+`--pilot-root`. For the fresh fit, omit the pilot index and use a new
+`full-finetune` output directory. Launch through a verified device lease
+and the same environment and cache as the original arm. The
+[verification script](verify_full_finetune.py) accepts the original run
+and follow-up roots, then independently recovers the dense product counts
+from the rank-dependent differences between the two historical LoRA
+traces.
