@@ -20,6 +20,7 @@ METHODS = {
     "lora-r1": ("LoRA rank 1", "#bc4a2b"),
     "lora-r8": ("LoRA rank 8", "#7251ae"),
     "laser-compose": ("Composed LASER", "#435365"),
+    "full-finetune": ("Full fine-tuning", "#427744"),
 }
 
 
@@ -28,7 +29,10 @@ def read(path):
 
 
 def load_curves(root):
-    methods = {method: read(root / method / "result.json") for method in METHODS}
+    names = [method for method in METHODS if method != "full-finetune"]
+    if (root / "full-finetune").is_dir():
+        names.append("full-finetune")
+    methods = {method: read(root / method / "result.json") for method in names}
     exposure = {
         row["ordered_ids_sha256"] for method, row in methods.items() if method != "laser-compose"
     }
