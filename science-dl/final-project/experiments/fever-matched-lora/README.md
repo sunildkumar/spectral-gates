@@ -60,3 +60,23 @@ uv run --no-sync --locked --with pyarrow==19.0.1 python fever_matched_lora.py su
   --references <artifact-root>/references-v1 \
   --output <artifact-root>/results-v1.json
 ```
+
+## Exposure-based early stopping
+
+The `early-stop-v1` runs compare the same three frozen target draws against
+independent gates and rank-one LoRA across all 84 projections. These runs use
+the same data, seeds, batch sizes, optimizer, and learning rates as the
+200-update comparison. The cosine schedule is set to the newly resolved
+four-epoch budget. The [main supervised policy](../../SUPERVISED_TRAINING.md)
+measures validation at initialization, every quarter epoch, and at the terminal
+update. After a half-epoch grace period, a gap of 0.75 fitting epochs without an
+accuracy improvement strictly greater than 0.001 over the patience anchor
+stops training. Validation accuracy selects a checkpoint, with CE and earliest
+step breaking ties. Assessment is performed after reloading that checkpoint.
+
+On a released BS2 device, run
+`experiments/fever-matched-lora/launch.sh <index> early-stop-v1 <arm>`
+from the immutable checkout. Arms are `independent`, `lora-r1`,
+`4101`, `4102`, and `4103`. Each arm writes to its own path under
+`ticket041/early-stop-v1`. The historical fixed-budget runs remain in
+`ticket041/full-v1`.

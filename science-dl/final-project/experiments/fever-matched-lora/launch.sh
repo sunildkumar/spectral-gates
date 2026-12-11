@@ -19,7 +19,11 @@ case "$index" in
 esac
 test "$(hostname -s)" = "$host"
 test "$(nvidia-smi -i "$index" --query-gpu=uuid --format=csv,noheader)" = "$uuid"
-test "$stage" = references-v1 || [[ "$seed" =~ ^410[123]$ ]]
+case "$stage" in
+    early-stop-v1) [[ "$seed" =~ ^(410[123]|independent|lora-r1)$ ]] ;;
+    references-v1) ;;
+    *) [[ "$seed" =~ ^410[123]$ ]] ;;
+esac
 
 exec 9>>"$leases/worker-$host-$uuid.lock"
 flock -xn 9
@@ -34,6 +38,9 @@ if kill -0 "$pid" 2>/dev/null; then
 fi
 case "$job" in
     "039/full-v1/$predecessor/0") test -s "$root/ticket039/full-v1/$predecessor/result.json" ;;
+    "039/full-finetune/full-finetune"|"039/full-finetune/pilot-1")
+        test -s "$root/ticket039/full-finetune-v3/${job##*/}/result.json"
+        ;;
     041/*) ;;
     *) echo "Unexpected released lease: $job" >&2; exit 1 ;;
 esac
@@ -62,6 +69,15 @@ case "$stage" in
             and .test == null and .curve[-1].step == 2 and all(.checks[]; . == true)
         ' "$campaign/smoke-v1/placement-$seed/result.json" >/dev/null
         extra=(--steps 200)
+        ;;
+    early-stop-v1)
+        case "$seed" in
+            independent|lora-r1) method=$seed; name=$seed; placement=() ;;
+            *) method=lora-r1; name=placement-$seed; placement=(--placement-seed "$seed") ;;
+        esac
+        test ! -e "$campaign/$stage/$name"
+        exec "${runtime[@]}" fever_compute.py "${common[@]}" --method "$method" \
+            --output "$campaign/$stage/$name" --early-stop "${placement[@]}"
         ;;
     references-v1)
         test ! -e "$campaign/$stage"
