@@ -135,7 +135,6 @@ def plot(root, output):
     draw_curve(output / "fever-shared-compute-budget.png", reports, curves, base, limit=shared_max)
     summary = {
         "baseline": {"validation": base, "test": base_test},
-        "common_budgets": budget_summary(curves),
         "shared_budget_limit_flops": shared_max,
         "methods": {
             method: {
@@ -149,7 +148,13 @@ def plot(root, output):
             for method, row in reports.items()
         },
     }
-    (output / "summary.json").write_text(json.dumps(summary, indent=2, allow_nan=False) + "\n")
+    header = json.dumps(summary, indent=2, allow_nan=False).removesuffix("\n}")
+    budgets = ",\n".join(
+        "    " + json.dumps(row, allow_nan=False) for row in budget_summary(curves)
+    )
+    (output / "summary.json").write_text(
+        header + ',\n  "common_budgets": [\n' + budgets + "\n  ]\n}\n"
+    )
 
 
 if __name__ == "__main__":
