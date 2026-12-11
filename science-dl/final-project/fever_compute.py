@@ -10,6 +10,7 @@ import contextlib
 import json
 import math
 import os
+import random
 import time
 from collections import Counter
 from pathlib import Path
@@ -34,6 +35,20 @@ MODEL_PATHS = tuple(
     f"model.layers.{layer}.mlp.{name}" for layer in reversed(range(28)) for name in qg.PROJECTIONS
 )
 LEARNING_RATES = {"independent": 0.3, "lora-r1": 0.001, "lora-r8": 0.001}
+PLACEMENT_FILE = Path(__file__).parent / "experiments/fever-matched-lora/placements.json"
+PLACEMENT_SHA256 = "976bc9ff420a937974a959791956a7232b9f123ce7a929663e62459b8026c478"
+FULL_FEVER_SPLIT_SHA256 = "b180948b8595c3296330b75e80f928ecb850b44c015c035bcfe4fdeb3f9f3bde"
+
+
+def placement(seed):
+    """Read a frozen random placement and verify its ordered draw on the 039 universe."""
+    if file_digest(PLACEMENT_FILE) != PLACEMENT_SHA256:
+        raise ValueError("Frozen FEVER placement file changed")
+    draws = read(PLACEMENT_FILE)
+    paths = draws["draws"][str(seed)]
+    if paths != random.Random(seed).sample(sorted(MODEL_PATHS), 21):
+        raise ValueError("FEVER placement does not replay on the canonical universe")
+    return {"seed": seed, "sha256": PLACEMENT_SHA256, "paths": paths}
 
 
 def publish(path, value):
@@ -256,7 +271,17 @@ def score(model, tokenizer, data, batch):
     return evaluate_task(model, tokenizer, data, batch_size=batch)["metrics"]
 
 
-def learn(method, model, tokenizer, fit, validation, test, args, output):
+def paired_assessment(model, tokenizer, data, batch):
+    """Keep only the assessment identities and per-example scores used for pairing."""
+    result = evaluate_task(model, tokenizer, data, batch_size=batch)
+    result["rows"] = [
+        {key: row[key] for key in ("example_id", "group_id", "primary_score")}
+        for row in result["rows"]
+    ]
+    return result
+
+
+def learn(method, model, tokenizer, fit, validation, test, args, output, draw=None):
     if method == "independent":
         handle, factors = install_factors(model, args.factors, method)
         codec = ReferencedFactors(
@@ -266,15 +291,22 @@ def learn(method, model, tokenizer, fit, validation, test, args, output):
         digest = frozen_digest
     else:
         rank = int(method.rsplit("r", 1)[1])
-        handle = install_lora(model, rank=rank)
-        codec = LoRACheckpoints(rank=rank)
+        targets = None if draw is None else draw["paths"]
+        handle = install_lora(model, rank=rank, target_paths=targets)
+        codec = LoRACheckpoints(rank=rank, target_paths=targets)
         from lora_adapters import backbone_digest
 
         digest = backbone_digest
     before_training = digest(model)
     count = sum(value.numel() for _, value in handle.gate_parameters())
-    if count != {"independent": 86016, "lora-r1": 344064, "lora-r8": 2752512}[method]:
+    expected_count = (
+        {"independent": 86016, "lora-r1": 344064, "lora-r8": 2752512}[method]
+        if draw is None
+        else 86016
+    )
+    if count != expected_count:
         raise RuntimeError("Trainable parameter count differs from the protocol")
+    initial_adapters = codec.snapshot(handle)["adapters"] if draw is not None else None
     task = build_task(
         fit, validation, tokenizer, output / "validation.jsonl", batch_size=args.batch
     )
@@ -313,6 +345,24 @@ def learn(method, model, tokenizer, fit, validation, test, args, output):
         raise RuntimeError("Fitting failed the budget or frozen-state verification")
     if [0, *(row["step"] for row in measurements.observed)] != validation_steps(args.steps):
         raise RuntimeError("Observed validation schedule differs from the frozen cadence")
+    verification = None
+    if draw is not None:
+        installed = dict(handle.adapter_parameters())
+        optimized = {id(p) for group in trainer.optimizer.param_groups for p in group["params"]}
+        final_adapters = codec.snapshot(handle)["adapters"]
+        verification = {
+            "exact_target_paths": list(handle.module_paths) == draw["paths"],
+            "adapter_only_optimizer": optimized == {id(p) for p in installed.values()},
+            "finite_adapters": all(
+                bool(value.isfinite().all()) for value in final_adapters.values()
+            ),
+            "at_least_one_adapter_changed": any(
+                not torch.equal(value, initial_adapters[name])
+                for name, value in final_adapters.items()
+            ),
+        }
+        if not all(verification.values()):
+            raise RuntimeError(f"Matched-LoRA verification failed: {verification}")
     replay = expected_exposure(task.fitting, task.collator, config, args.steps)
     if replay["ids"] != trainer.data_trace or replay["input_tokens"] != trainer.input_tokens:
         raise RuntimeError("Committed train order or input token coverage differs from replay")
@@ -324,7 +374,27 @@ def learn(method, model, tokenizer, fit, validation, test, args, output):
     for key in ("primary_score", "selection_ce"):
         if not math.isclose(metrics[key], trainer.selection[key], rel_tol=1e-6, abs_tol=1e-6):
             raise RuntimeError("Reload changed the selected validation result")
-    test_metrics = score(model, tokenizer, test, args.batch) if test else None
+    assessment_ref = None
+    if draw is not None:
+        reloaded_tensors = codec.snapshot(reloaded)["adapters"]
+        selected_tensors = trainer.selection_gates["adapters"]
+        verification["exact_selected_reload"] = (
+            reloaded_tensors.keys() == selected_tensors.keys()
+            and all(
+                torch.equal(value, selected_tensors[name])
+                for name, value in reloaded_tensors.items()
+            )
+        )
+        if not verification["exact_selected_reload"]:
+            raise RuntimeError("Matched-LoRA selected adapter tensors did not reload exactly")
+        if test is not None:
+            assessment = paired_assessment(model, tokenizer, test, args.batch)
+            path = output / "assessment.json"
+            publish(path, assessment)
+            assessment_ref = {"path": str(path.resolve()), "sha256": file_digest(path)}
+        test_metrics = None if test is None else assessment["metrics"]
+    else:
+        test_metrics = score(model, tokenizer, test, args.batch) if test else None
     reloaded.restore()
     publish(
         output / "result.json",
@@ -342,7 +412,19 @@ def learn(method, model, tokenizer, fit, validation, test, args, output):
             "ordered_ids_sha256": content_digest(trainer.data_trace),
             "ordered_input_tokens": trainer.input_tokens,
             "seconds": time.perf_counter() - start,
-        },
+        }
+        | (
+            {}
+            if draw is None
+            else {
+                "placement": draw,
+                "checks": verification,
+                "assessment": assessment_ref,
+                "split_sha256": FULL_FEVER_SPLIT_SHA256,
+                "selection_step": trainer.selection["step"],
+                "selected_checkpoint_sha256": file_digest(output / "fit/best/gates.pt"),
+            }
+        ),
     )
 
 
@@ -510,7 +592,13 @@ def main():
     parser.add_argument("--workers", type=positive, default=1)
     parser.add_argument("--worker", type=int, default=0)
     parser.add_argument("--smoke", action="store_true")
+    parser.add_argument("--placement-seed", type=int, choices=(4101, 4102, 4103))
     args = parser.parse_args()
+    draw = None
+    if args.placement_seed is not None:
+        if args.method != "lora-r1" or file_digest(args.manifest) != FULL_FEVER_SPLIT_SHA256:
+            parser.error("random placements require rank-1 LoRA and the byte-exact 039 FEVER split")
+        draw = placement(args.placement_seed)
     manifest, pool, rows = split_manifest(args.source)
     if args.method == "prepare":
         publish(args.manifest, manifest)
@@ -529,7 +617,12 @@ def main():
     output = args.output
     output.mkdir(parents=True, exist_ok=True)
     device = {"host": args.host, "uuid": args.uuid}
-    with lease(args.lease_root, device, f"039/{output.parent.name}/{args.method}/{args.worker}"):
+    job = (
+        f"039/{output.parent.name}/{args.method}/{args.worker}"
+        if draw is None
+        else f"041/{output.parent.name}/placement-{args.placement_seed}"
+    )
+    with lease(args.lease_root, device, job):
         try:
             details = hardware(device)
             publish(output / f"hardware-{args.worker}.json", details)
@@ -544,7 +637,7 @@ def main():
                 laser(model, tokenizer, validation, test, args, output)
             else:
                 fit = data_for(manifest, pool, rows, "fitting", smoke=args.smoke)
-                learn(args.method, model, tokenizer, fit, validation, test, args, output)
+                learn(args.method, model, tokenizer, fit, validation, test, args, output, draw)
         except BaseException as error:
             publish(
                 output / f"failure-{args.worker}.json",

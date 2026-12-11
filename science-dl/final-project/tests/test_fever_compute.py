@@ -49,3 +49,16 @@ def test_counted_forward_and_backward_products(input_grad, weight_grad):
         "forward": forward,
         "backward": forward * (int(input_grad) + int(weight_grad)),
     }
+
+
+def test_parameter_matched_placements_replay():
+    from fever_compute import MODEL_PATHS, placement
+
+    samples = []
+    for seed in (4101, 4102, 4103):
+        paths = placement(seed)["paths"]
+        assert len(paths) == len(set(paths)) == 21
+        assert set(paths) <= set(MODEL_PATHS)
+        assert len(paths) * (1024 + 3072) == 86016
+        samples.append(frozenset(paths))
+    assert len(set(samples)) == 3
