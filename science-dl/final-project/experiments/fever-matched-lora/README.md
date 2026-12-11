@@ -4,7 +4,8 @@
 independent gates with rank-one LoRA using the same 86,016 trainable
 parameters. Each LoRA run adapts 21 uniformly chosen matrices from the
 full list of 84 Qwen3-0.6B Base MLP projections. The three placement draws
-vary while the training settings and random seed remain fixed.
+vary while the training settings and random seed remain fixed. See the
+[results and paired comparisons](results.md).
 
 ## Protocol
 
@@ -49,7 +50,7 @@ experiments/fever-matched-lora/launch.sh 0 full-v1 4101
 The other placement seeds use the same command with their verified device
 index. The launcher uses the shared artifacts at
 `/millcreek/home/sunil/nyu-artifacts/science-dl/ticket041`. Once the selected
-039 outputs are pinned and the production fits are complete, run
+039 outputs are pinned and an assigned device has been released, run
 `experiments/fever-matched-lora/launch.sh <released-index> references-v1`
 to reproduce the reference scores. Then summarize the saved outputs:
 

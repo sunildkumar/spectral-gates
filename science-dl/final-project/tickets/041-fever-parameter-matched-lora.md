@@ -34,3 +34,5 @@ the same trainable parameter count? Use FEVER and Qwen3-0.6B Base only.
   Prepare and verify on CPU while 039 runs. Launch only on a released,
   verified BS1/BS2 device. Keep 039 running and preserve artifacts and
   failures. Publish code, checks, and results through a draft feature PR.
+
+[Completed results and evidence](../experiments/fever-matched-lora/results.md)
