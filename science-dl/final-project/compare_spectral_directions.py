@@ -13,13 +13,13 @@ from pathlib import Path
 
 import numpy as np
 import torch
+from safetensors import safe_open
+
 from analyze_transfer_gates import PROJECTIONS, average_ranks, correlation, normalized_gates
 from intervention_geometry import MODEL_REVISION, TICKET025_IDENTITY
-from safetensors import safe_open
+from qwen_gates import MODEL, _digest, _factor_digests
 from supervised_tasks import TASKS, checked, write_json
 from transfer_campaign import load_plan, reference
-
-from qwen_gates import MODEL, _digest, _factor_digests
 
 PATHS = tuple(f"model.layers.{layer}.mlp.{name}" for layer in range(28) for name in PROJECTIONS)
 LASER_FRACTIONS = frozenset([0.01, 0.05, 0.1, 0.2, 0.6, 0.8, 0.9])
@@ -32,10 +32,13 @@ def signed_lora_diagonal(u, vh, a, b, scaling):
     diagonal = scaling * left * right
     total = float(scaling**2 * np.dot(a, a) * np.dot(b, b))
     captured = float(np.dot(diagonal, diagonal))
-    if captured > total * (1 + 2e-5):
-        raise ValueError("Paired-direction energy exceeds full update energy")
-    # Saved FP32 factors have finite orthogonality error.
-    return diagonal, total, max(0.0, total - captured)
+    reduced = float(scaling**2 * np.dot(left, left) * np.dot(right, right))
+    if captured > reduced * (1 + 2e-5) or reduced > total * (1 + 2e-5):
+        raise ValueError("Projected energy exceeds the enclosing update energy")
+    # Enforce the nested energy partition up to saved FP32 orthogonality error.
+    reduced = min(total, reduced)
+    captured = min(reduced, captured)
+    return diagonal, total, reduced - captured, total - reduced
 
 
 def cosine(left, right):
@@ -217,7 +220,8 @@ def adapter_vectors(snapshot, path, factor):
     return a.flatten().double().numpy(), b.flatten().double().numpy()
 
 
-def matrix_record(task, path, s, gate, initial, diagonal, total, residual):
+def matrix_record(task, path, s, gate, initial, diagonal, total, mixed, complement):
+    residual = mixed + complement
     attenuation = 1 - gate
     change = -attenuation * s
     learned = (gate - initial) * s
@@ -226,6 +230,8 @@ def matrix_record(task, path, s, gate, initial, diagonal, total, residual):
         "matrix": path,
         "lora_update_squared_frobenius": total,
         "lora_residual_squared_frobenius": residual,
+        "lora_mixed_in_reduced_basis_energy": mixed,
+        "lora_outside_reduced_basis_energy": complement,
         "lora_outside_paired_energy_share": residual / total if total else None,
         "lora_outside_paired_norm_fraction": math.sqrt(residual / total) if total else None,
         "gate_learned_noop": bool(np.array_equal(initial, gate)),
@@ -262,6 +268,16 @@ def summarize(records, lasers):
             "lora_zero_updates": sum(r["lora_update_squared_frobenius"] == 0 for r in group),
             "gate_learned_noops": sum(r["gate_learned_noop"] for r in group),
             "lora_pooled_outside_paired_energy_share": residual / total if total else None,
+            "lora_pooled_mixed_in_reduced_basis_energy_share": (
+                sum(r["lora_mixed_in_reduced_basis_energy"] for r in group) / total
+                if total
+                else None
+            ),
+            "lora_pooled_outside_reduced_basis_energy_share": (
+                sum(r["lora_outside_reduced_basis_energy"] for r in group) / total
+                if total
+                else None
+            ),
             "mean_gate_attenuation_by_rank_quartile": np.mean(
                 [r["gate_mean_attenuation_by_rank_quartile"] for r in group], axis=0
             ).tolist(),
@@ -352,11 +368,13 @@ def run(plan_path, laser_archive, output):
                 adapter = snapshots[task, "lora"]
                 a, b = adapter_vectors(adapter, path, factor)
                 scaling = adapter["manifest"]["adaptation_identity"]["scaling"]
-                diagonal, total, residual = signed_lora_diagonal(u, vh, a, b, scaling)
+                diagonal, total, mixed, complement = signed_lora_diagonal(u, vh, a, b, scaling)
                 changes[i, j] = (gate - 1) * s
                 learned[i, j] = (gate - start) * s
                 diagonals[i, j] = diagonal
-                records.append(matrix_record(task, path, s, gate, start, diagonal, total, residual))
+                records.append(
+                    matrix_record(task, path, s, gate, start, diagonal, total, mixed, complement)
+                )
                 if task == "counterfact":
                     choice = choices[path]
                     lasers.append(

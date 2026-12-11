@@ -2,6 +2,7 @@
 
 import numpy as np
 import pytest
+
 from compare_spectral_directions import cosine, laser_overlap, signed_lora_diagonal
 
 
@@ -14,26 +15,28 @@ def test_rank_one_matches_dense_projection(shape):
     scaling = 1.25
     dense = scaling * np.outer(b, a)
     expected = np.diag(u.T @ dense @ vh.T)
-    diagonal, squared_norm, residual = signed_lora_diagonal(u, vh, a, b, scaling)
+    diagonal, squared_norm, mixed, complement = signed_lora_diagonal(u, vh, a, b, scaling)
     np.testing.assert_allclose(diagonal, expected)
     np.testing.assert_allclose(squared_norm, np.square(dense).sum())
-    np.testing.assert_allclose(residual, np.square(dense - (u * expected) @ vh).sum())
+    reduced = u.T @ dense @ vh.T
+    np.testing.assert_allclose(mixed, np.square(reduced - np.diag(expected)).sum())
+    np.testing.assert_allclose(complement, np.square(dense - u @ reduced @ vh).sum(), atol=1e-14)
 
 
 def test_matched_component_and_rectangular_complement():
     u = np.eye(4)[:, :3]
     vh = np.eye(3)
     a = vh[1]
-    diagonal, total, residual = signed_lora_diagonal(u, vh, a, -u[:, 1], 1)
+    diagonal, total, mixed, complement = signed_lora_diagonal(u, vh, a, -u[:, 1], 1)
     np.testing.assert_array_equal(diagonal, [0, -1, 0])
-    assert total == 1 and residual == 0
+    assert total == 1 and mixed == complement == 0
 
-    diagonal, total, residual = signed_lora_diagonal(u, vh, a, np.eye(4)[:, 3], 1)
+    diagonal, total, mixed, complement = signed_lora_diagonal(u, vh, a, np.eye(4)[:, 3], 1)
     np.testing.assert_array_equal(diagonal, [0, 0, 0])
-    assert total == 1 and residual == 1
+    assert total == complement == 1 and mixed == 0
 
-    diagonal, total, residual = signed_lora_diagonal(u, vh, a, np.zeros(4), 1)
-    assert total == residual == 0
+    diagonal, total, mixed, complement = signed_lora_diagonal(u, vh, a, np.zeros(4), 1)
+    assert total == mixed == complement == 0
     assert cosine(diagonal, np.ones(3)) is None
 
 

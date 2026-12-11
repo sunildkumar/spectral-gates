@@ -33,7 +33,9 @@ removed by LASER?
   the paired directions. The paired directions are the orthonormal outer
   products `u_i v_i^T` of the saved reduced SVD. Subtract their projected
   energy from the full update energy so the residual includes changes
-  outside the reduced subspaces. Undefined zero-update ratios stay null.
+  outside the reduced subspaces. Report both the off-diagonal share inside
+  the reduced bases and the share outside them. Undefined zero-update ratios
+  stay null.
 - Use the archived retained rank as the LASER prefix cutoff. Compare the
   tail with the same number of most attenuated gate components, using stable
   original rank to break ties. Report matched count, recall, expected recall
