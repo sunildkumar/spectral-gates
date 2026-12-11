@@ -103,3 +103,9 @@ inference studies, or broad tuning.
 
 All three learned fits and the full 588-candidate composed LASER run are
 verified. See the [results, shared-budget figures, and reproduction audit](../experiments/fever-compute/README.md).
+
+A follow-up on the same FEVER split completed one 200-update full fine-tuning
+fit after three validation-only LR pilots. It reached 79.48% validation and
+80.40% historical assessment at 3.194 fitting PFLOPs, with 0.966 PFLOPs of
+separate tuning. See the [updated comparison](../experiments/fever-compute/README.md)
+and [follow-up audit](../experiments/fever-compute/full-finetune-verification.json).

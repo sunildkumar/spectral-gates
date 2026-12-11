@@ -90,7 +90,10 @@ def draw_curve(path, reports, curves, base, *, limit=None):
     for method, curve in curves.items():
         name, color = METHODS[method]
         count = reports[method]["trainable_parameters"]
-        label = f"{name} ({count:,} trainable)" if count else name
+        label = name
+        if count:
+            amount = f"{count / 1e6:.3g}M" if count >= 1e6 else f"{count / 1e3:.0f}K"
+            label = f"{name} ({amount} trainable)"
         points = [
             (cost / 1e15, 100 * observed, 100 * best)
             for cost, observed, best in zip(
@@ -113,7 +116,7 @@ def draw_curve(path, reports, curves, base, *, limit=None):
         ax.set_title(
             "FEVER accuracy across all fitting and search budgets", loc="left", weight="bold"
         )
-        ax.set_xlabel("Cumulative fitting or search FLOPs (PFLOPs, log beyond 0.05)")
+        ax.set_xlabel("Cumulative fitting or search FLOPs (PFLOPs)")
     else:
         ax.set_xlim(0, limit / 1e15)
         ax.legend(loc="center right", frameon=False)
@@ -122,9 +125,10 @@ def draw_curve(path, reports, curves, base, *, limit=None):
     ax.set_ylabel("Validation accuracy (%)")
     ax.spines[["top", "right"]].set_visible(False)
     ax.grid(axis="y", color="0.9")
-    fig.supxlabel(
-        "Dots are measured scores. Steps show the best score observed by each budget.", fontsize=9
-    )
+    if limit is not None:
+        fig.supxlabel(
+            "Dots are measured scores. Steps show the best score observed by each budget.", fontsize=9
+        )
     fig.savefig(path, dpi=180)
     plt.close(fig)
 
