@@ -49,6 +49,26 @@ search. Checkpoint evaluations and final testing are excluded from the
 fitting/search axis for learned methods. The historical SVD and prior
 learning-rate tuning are not billed to this ticket.
 
+## Representative FLOP audit
+
+The first full fitting update used the same 128 FEVER examples and microbatch
+padding in all three learned methods. Replaying those batches with the
+deterministic sampler, then counting Qwen's attention, MLP and vocabulary-head
+products independently of the hooks, reproduced the logged forward and
+backward arithmetic exactly. The backward calculation omits the frozen
+prefix before the first trainable operation and only charges an input or a
+weight gradient if that operand requires a gradient.
+
+| Method | Forward FLOPs | Backward FLOPs | Estimated Adam FLOPs |
+| --- | ---: | ---: | ---: |
+| Independent gates | 6,387,932,463,104 | 6,347,082,432,512 | 1,376,256 |
+| LoRA rank 1 | 5,573,340,299,264 | 5,496,341,921,792 | 5,505,024 |
+| LoRA rank 8 | 5,595,690,696,704 | 5,540,909,678,592 | 44,040,192 |
+
+The corresponding records are under
+`full-v1/<method>/step-costs/001.json`. These costs describe a fixed first
+batch and are not averages across the run.
+
 ## Reproduction
 
 Run from an immutable checkout with the project environment on the selected
