@@ -76,44 +76,57 @@ so scaling and multiplying the factors used
 `3,072 × 10 + 2 × 3,072 × 1,024 × 10 = 62,945,280` FLOPs. Both independent
 calculations match `full-v1/laser-compose/search/00/candidate-0.json`.
 
-## Verified learned fits and early shared budgets
+## Results
 
-All three learned fits completed 200 optimizer updates. Each consumed 25,458
-example presentations and 708,343 unpadded input tokens in the same order.
-The selected checkpoints passed frozen-state, reload, and held-out scoring
-checks. The dense baseline scored 52.16% on the shared validation set and
-52.29% on the historical assessment.
+All three learned fits completed 200 optimizer updates with exactly matched
+exposure. Each consumed 25,458 example presentations and 708,343 unpadded
+input tokens in the same order. LASER evaluated all 588 candidates across
+84 matrices and accepted 17 reductions. All four selected interventions
+passed the runner's reload or exact recomposition check before test scoring.
+The dense baseline scored 52.16% on validation and 52.29% on the historical
+assessment.
 
-| Method | Selected step | Validation accuracy | Assessment accuracy | Mean TFLOPs per update | Total fitting PFLOPs |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Independent gates | 200 | 79.21% | 80.24% | 12.161 | 2.432 |
-| LoRA rank 1 | 175 | 80.05% | 81.16% | 10.570 | 2.114 |
-| LoRA rank 8 | 60 | 80.86% | 79.94% | 10.634 | 2.127 |
+| Method | Validation accuracy | Assessment accuracy | Mean TFLOPs per update or candidate | Total fitting or search PFLOPs |
+| --- | ---: | ---: | ---: | ---: |
+| Independent gates | 79.21% | 80.24% | 12.161 | 2.432 |
+| LoRA rank 1 | 80.05% | 81.16% | 10.570 | 2.114 |
+| LoRA rank 8 | 80.86% | 79.94% | 10.634 | 2.127 |
+| Composed LASER | 68.78% | 69.81% | 174.613 | 102.673 |
 
-At checkpoints observed by each budget, the best validation accuracies were:
+The selected steps were 200 for gates, 175 for rank-1 LoRA, and 60 for rank-8
+LoRA. Rank-8 first crossed 80% validation accuracy at 0.537 PFLOPs and rank-1
+did so at 0.739 PFLOPs. The observed gate and LASER checkpoints never reached
+80%. LASER first observed its final incumbent score at candidate 581, after
+101.450 PFLOPs. Its 588 trials took 16.68 worker-hours in aggregate and the
+coordinator logged 7.32 hours from factor setup through the verified result.
 
-| Fitting or search PFLOPs | Independent gates | LoRA rank 1 | LoRA rank 8 | Composed LASER prefix |
+![FEVER validation accuracy across the full fitting and search budgets](fever-compute.png)
+
+At checkpoints observed by each common budget, the best validation
+accuracies were:
+
+| Fitting or search PFLOPs | Independent gates | LoRA rank 1 | LoRA rank 8 | Composed LASER |
 | ---: | ---: | ---: | ---: | ---: |
 | 0.5 | 77.11% | 77.15% | 79.44% | 57.36% |
 | 1.0 | 78.95% | 80.02% | 80.86% | 57.36% |
 | 2.0 | 79.06% | 80.05% | 80.86% | 58.62% |
 
-Rank-8 first exceeded 80% validation accuracy at 0.537 PFLOPs, followed by
-rank-1 at 0.739 PFLOPs. Gates did not reach 80% at the observed checkpoints.
-The rank-1 selection had the highest observed assessment accuracy among the
-three learned fits. These are individual fitted seeds and the assessment
-has been used historically. No significance claim is made. The LASER column
-uses its emitted, ordered prefix only. The full search and final LASER
-assessment are still running.
+![FEVER validation accuracy within the shared fitting and search compute budget](fever-shared-compute-budget.png)
 
-The raw summaries are `full-v1/<method>/result.json` under the shared artifact
-root. Their SHA-256 digests are:
+On this common FEVER split, both LoRA variants reached higher validation
+accuracy than the independent gates at a 1 PFLOP budget, and all three
+learned methods reached higher validation accuracy under 2.5 PFLOPs than
+LASER did at the end of its search. The rank-1 selection had the highest
+assessment accuracy among the four fits. These comparisons are descriptive
+for this frozen model, one fitted seed per learned method, and one LASER
+matrix traversal. The test data were previously monitored.
 
-| Method | Result SHA-256 |
-| --- | --- |
-| Independent gates | `e4e72a16ce99255512dc8068b1cff23993ff566109c98322ae880039bd6d0969` |
-| LoRA rank 1 | `be6b570f9f6cca2d92910d8d9de7b4cb2ea16d5f862d49b82bac8fd45b36ceb5` |
-| LoRA rank 8 | `0f33e2aecc042d409fef9f348c14fbbc05622615abd547e7c6786e22b708b041` |
+The [machine-readable summary](summary.json) contains scores and the
+available common budgets. The [verification record](verification.json)
+binds each summary to the exact raw SHA-256 and records the trace replay.
+The independent audit verified all 600 optimizer steps, 588 candidates, 84
+matrix decisions, matched fitting exposure, selected scores, and the
+candidate and optimizer FLOP totals.
 
 ## Reproduction
 
@@ -123,7 +136,9 @@ GPU host. The shared artifacts are under
 The FEVER driver accepts the original Ticket 022 contract via `--source`
 and regenerates and checks the Ticket 039 split for every run. Use
 `--method prepare` to publish a split, or the stage launcher for one
-qualified GPU. The launcher sets the verified Ticket 013 cache with the
+qualified GPU. The full run used source commit `8a0d4f8` and the archived
+`launch-v4.sh` launcher. Its input and device pins are recorded in
+`full-v1-launch-v1.json`. The launcher uses the verified Ticket 013 cache with the
 pinned weights, the PEFT runtime, the PyArrow 19.0.1 overlay, the host/UUID
 coordination lock, and the common batch and scoring settings.
 
@@ -134,6 +149,8 @@ table and selects only the overlap covered by all methods.
 
 ```bash
 cd science-dl/final-project
+uv run --no-project python experiments/fever-compute/verify_complete.py \
+  /path/to/ticket039/full-v1
 uv run --locked --no-default-groups --group cpu python plot_fever_compute.py \
   /path/to/ticket039/full-v1 /path/to/fever-compute-output
 ```

@@ -81,34 +81,62 @@ def budget_summary(curves):
     ]
 
 
-def plot(root, output):
-    reports, curves = load_curves(root)
-    base = read(root / "laser-compose" / "baseline.json")["primary_score"]
-    base_test = read(root / "laser-compose" / "base-test.json")["primary_score"]
-    output.mkdir(parents=True, exist_ok=False)
+def draw_curve(path, reports, curves, base, *, limit=None):
     fig, ax = plt.subplots(figsize=(10, 5.5), layout="constrained")
-    ax.axhline(100 * base, color="0.55", linestyle="--", label="Dense baseline")
     for method, curve in curves.items():
         name, color = METHODS[method]
         count = reports[method]["trainable_parameters"]
         label = f"{name} ({count:,} trainable)" if count else name
-        x = [cost / 1e15 for cost in curve["costs"]]
-        ax.step(x, [100 * value for value in curve["best"]], where="post", label=label, color=color)
-        ax.scatter(
-            x, [100 * value for value in curve["observations"]], color=color, s=12, alpha=0.4
+        points = [
+            (cost / 1e15, 100 * observed, 100 * best)
+            for cost, observed, best in zip(
+                curve["costs"], curve["observations"], curve["best"], strict=True
+            )
+            if limit is None or cost <= limit
+        ]
+        x, observed, best = zip(*points, strict=True)
+        step_x, step_y = x, best
+        if limit is not None and x[-1] < limit / 1e15:
+            step_x, step_y = (*x, limit / 1e15), (*best, best[-1])
+        ax.step(step_x, step_y, where="post", label=label, color=color, linewidth=2)
+        ax.scatter(x, observed, color=color, s=12, alpha=0.4)
+    ax.axhline(100 * base, color="0.55", linestyle="--", label="Dense baseline")
+    if limit is None:
+        ax.set_xscale("symlog", linthresh=0.05)
+        ax.set_xlim(0, max(curve["costs"][-1] for curve in curves.values()) * 1.07 / 1e15)
+        ax.set_xticks([0, 0.1, 1, 10, 100], ["0", "0.1", "1", "10", "100"])
+        ax.legend(loc="center left", bbox_to_anchor=(1.01, 0.5), frameon=False)
+        ax.set_title(
+            "FEVER accuracy across all fitting and search budgets", loc="left", weight="bold"
         )
-    ax.set_xscale("symlog", linthresh=0.05)
-    ax.set_title("FEVER accuracy versus fitting or search compute", loc="left", weight="bold")
-    ax.set_xlabel("Cumulative fitting or search FLOPs (PFLOPs, log beyond 0.05)")
+        ax.set_xlabel("Cumulative fitting or search FLOPs (PFLOPs, log beyond 0.05)")
+    else:
+        ax.set_xlim(0, limit / 1e15)
+        ax.legend(loc="center right", frameon=False)
+        ax.set_title("FEVER accuracy at shared compute budgets", loc="left", weight="bold")
+        ax.set_xlabel("Cumulative fitting or search FLOPs (PFLOPs)")
     ax.set_ylabel("Validation accuracy (%)")
     ax.spines[["top", "right"]].set_visible(False)
     ax.grid(axis="y", color="0.9")
-    ax.legend(frameon=False)
-    fig.savefig(output / "fever-compute.png", dpi=180)
+    fig.supxlabel(
+        "Dots are measured scores. Steps show the best score observed by each budget.", fontsize=9
+    )
+    fig.savefig(path, dpi=180)
     plt.close(fig)
+
+
+def plot(root, output):
+    reports, curves = load_curves(root)
+    base = read(root / "laser-compose" / "baseline.json")["primary_score"]
+    base_test = read(root / "laser-compose" / "base-test.json")["primary_score"]
+    shared_max = min(curve["costs"][-1] for curve in curves.values())
+    output.mkdir(parents=True, exist_ok=False)
+    draw_curve(output / "fever-compute.png", reports, curves, base)
+    draw_curve(output / "fever-shared-compute-budget.png", reports, curves, base, limit=shared_max)
     summary = {
         "baseline": {"validation": base, "test": base_test},
         "common_budgets": budget_summary(curves),
+        "shared_budget_limit_flops": shared_max,
         "methods": {
             method: {
                 "trainable_parameters": row["trainable_parameters"],

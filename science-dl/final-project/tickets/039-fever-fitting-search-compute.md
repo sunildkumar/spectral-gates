@@ -98,3 +98,8 @@ inference studies, or broad tuning.
 - [LASER paper, composition and Appendix E](https://proceedings.iclr.cc/paper_files/paper/2024/file/4c2092ec0b1370cce3fb5965ab255fae-Paper-Conference.pdf)
 - [Upstream composition script](https://github.com/pratyushasharma/laser/blob/main/scripts/laser_compose.py)
 - [Existing supervised gates](023-supervised-eight-task-gates.md) and [rank-1 LoRA](024-supervised-lora-baseline.md)
+
+## Completion
+
+All three learned fits and the full 588-candidate composed LASER run are
+verified. See the [results, shared-budget figures, and reproduction audit](../experiments/fever-compute/README.md).
