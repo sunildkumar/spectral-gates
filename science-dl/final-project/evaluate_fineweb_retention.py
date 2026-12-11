@@ -329,7 +329,8 @@ def run(plan_path, output, *, qualify, expected_hostname, expected_uuid):
         socket.gethostname().split(".")[0] != expected_hostname
         or not torch.cuda.is_available()
         or torch.cuda.device_count() != 1
-        or str(torch.cuda.get_device_properties(0).uuid) != expected_uuid
+        or str(torch.cuda.get_device_properties(0).uuid).removeprefix("GPU-")
+        != expected_uuid.removeprefix("GPU-")
     ):
         raise ValueError("Expected the one explicitly assigned, visible GPU")
     prepared = Path(plan["sources"]["fineweb_prepared"]["path"]).parent
