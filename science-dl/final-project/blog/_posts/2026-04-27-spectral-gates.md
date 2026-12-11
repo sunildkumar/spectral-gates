@@ -20,11 +20,15 @@ toc:
   - name: "Where the gates learn to turn things down"
   - name: "The 72-fit experiment"
   - name: "What happens on the other seven tasks?"
+    subsections:
+      - name: "Does a specialist still predict ordinary text?"
   - name: "One gate trained on eight tasks"
   - name: "Can attenuation transfer to a new task?"
     subsections:
       - name: "Do the methods change the same directions?"
   - name: "What does it cost to find a good gate?"
+    subsections:
+      - name: "What if we match the parameter budget?"
   - name: "What we learned"
   - name: "Methods and reproducibility"
   - name: "Full specialist results"
@@ -91,6 +95,23 @@ Take a gate fitted on CounterFact. Install that exact checkpoint and evaluate it
 
 LoRA had the highest mean transfer score at each size. Independent gates hurt less on average than the cutoff at 1.7B and 4B, and the ordering reversed at 0.6B. A mean near zero can hide large individual regressions. Among the 0.6B independent gates’ 56 off-task pairs, 30 declined and six lost more than 10 points. The sharpest example is the upper part of Figure 3. The CounterFact gate took Bios Profession accuracy from **79.32% to 12.77%**, a **66.55-point drop**. In the very same row, WikidataQA gains **26.5 points**. One edit can help a second task and hurt a third. These transfer numbers are from the complete historical grid, which uses **MC2** for TruthfulQA. The headline specialist table uses the newer true/false metric. The strict exact shared-base check failed in parts of the historical grid, so the table preserves deltas against each block’s own control. [Transfer archive, heatmaps and baseline checks](https://github.com/sunildkumar/nyu/pull/108)
 
+### Does a specialist still predict ordinary text?
+
+Task scores tell only part of the story. We installed each of the eight 0.6B independent gates and measured how well the model predicted the next token on the same 2,048 held-out FineWeb documents. The gates had been selected on their own tasks. The web text supplied neither fitting data nor selection scores for this check.
+
+| Task used to fit the gate | Change in FineWeb loss (nats/token) |
+| --- | ---: |
+| CounterFact | +2.148 |
+| WikidataQA | +0.719 |
+| Bios Profession | +0.710 |
+| Bios Gender | +0.475 |
+| TruthfulQA T/F | +0.250 |
+| FEVER | +0.235 |
+| HotpotQA | +0.140 |
+| Epistemic Reasoning | +0.069 |
+
+Higher loss means the model assigned less probability to the actual next tokens. All eight gates raised loss above the matched dense score of **3.061 nats/token**, and every 95% paired document interval was above zero. The CounterFact gate produced the largest change, reaching **5.209 nats/token**. These are costs of using the task edit on this text distribution. Removing the gate restores the original weights exactly. [FineWeb results and paired intervals](https://github.com/sunildkumar/nyu/pull/146)
+
 So a task-specific win gives us little guidance about whether to reuse that edit unchanged on another task. We tested two alternatives with different amounts of information.
 
 | If we have… | What we try |
@@ -151,11 +172,19 @@ The compute axis counts training forward and backward passes and optimizer work 
 
 At **1 PFLOP** of fitting compute, the best observed validation accuracy was **78.95%** for gates, **80.02%** for rank-1 LoRA, and **80.86%** for rank-8 LoRA. Rank-8 improved fastest on validation, but rank-1 LoRA had the highest observed assessment accuracy of the three at **81.16%**. The distinction matters. The curve tells us how quickly a method finds a promising checkpoint, and assessment tells us how well that selected checkpoint carries over to different examples. The completed LASER search will tell us where the composed rank reductions land as the search spends more compute. [FEVER fitting results and search protocol](https://github.com/sunildkumar/nyu/pull/142)
 
-| Draft insert | Evidence to add before finalizing |
-| --- | --- |
-| **Composed LASER curve** | Add the completed search alongside the three learned curves, then report its final validation and assessment scores. |
-| **Equal parameter budget** | Add the three FEVER runs that put rank-1 LoRA on 21 randomly selected matrices and match the all-MLP gate's 86,016 trainable parameters. Report the individual scores and mean. [Parameter-matched LoRA](https://github.com/sunildkumar/nyu/pull/147) |
-| **General text after adaptation** | Add the matched FineWeb next-token loss deltas for frozen base and the already-trained task-specific gates. A rise in loss would show a cost on that text distribution. [FineWeb follow-up](https://github.com/sunildkumar/nyu/pull/146) |
+**Pending result.** The composed LASER search is still running. The complete search curve and the selected composition’s assessment score will go here.
+
+### What if we match the parameter budget?
+
+The rank-1 LoRA fit above learns four times as many parameters as the gate. To match the gate’s **86,016** parameters, we fitted rank-1 LoRA on **21 of the 84** matrices. We drew three subsets uniformly at random before fitting. All three used the same FEVER examples, training order, and checkpoint selection as the full-coverage comparisons.
+
+| FEVER method | Matrices adapted | Assessment accuracy |
+| --- | ---: | ---: |
+| Rank-1 LoRA, three random placements | 21 each | 78.82%, 78.87%, 79.38% |
+| Independent gate | 84 | 80.24% |
+| Full-coverage rank-1 LoRA | 84 | 81.16% |
+
+The matched LoRA placements averaged **79.02%**, about **1.22 points** below the independent gate. All three paired intervals against the gate included zero. This comparison shows what these two ways of spending the same parameter budget achieved on FEVER. It leaves open how a different placement strategy or task would change the result. [Parameter-matched results and paired intervals](https://github.com/sunildkumar/nyu/pull/147)
 
 ## What we learned
 
