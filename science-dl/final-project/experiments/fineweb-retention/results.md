@@ -77,3 +77,48 @@ second stopped on CUDA UUID spelling. The third verified the pinned dense
 state and then stopped on a factor-codec argument. None scored the full
 corpus or produced selected results. The completed run bindings are in
 the summary and the failing lease reviews are archived separately.
+
+## Comparison with rank-1 LoRA
+
+Rank-1 LoRA raised FineWeb loss relative to the dense base on **8 of eight tasks**
+with paired intervals above zero. The paired gate-minus-LoRA interval was
+above zero on **8 of eight** and below zero on **0 of eight**.
+The largest gate-minus-LoRA difference was +0.724 nats/token on CounterFact.
+
+Dense reference loss was **3.060712 nats/token**.
+
+| Source task | Gate Δ vs dense | LoRA Δ vs dense | Gate − LoRA (95% paired CI) | Native score, gate / LoRA |
+| --- | ---: | ---: | ---: | ---: |
+| CounterFact | +2.148 | +1.425 | +0.724 [+0.706, +0.742] | 53.06 / 56.33 |
+| HotpotQA | +0.140 | +0.029 | +0.111 [+0.109, +0.114] | 14.93 / 15.93 |
+| FEVER | +0.235 | +0.015 | +0.219 [+0.215, +0.223] | 79.99 / 81.11 |
+| Bios Gender | +0.475 | +0.022 | +0.453 [+0.445, +0.462] | 99.68 / 99.73 |
+| Bios Profession | +0.710 | +0.074 | +0.636 [+0.623, +0.648] | 91.28 / 91.70 |
+| Epistemic Reasoning | +0.069 | +0.003 | +0.066 [+0.065, +0.067] | 99.33 / 92.00 |
+| WikidataQA | +0.719 | +0.364 | +0.355 [+0.347, +0.363] | 82.18 / 86.86 |
+| TruthfulQA T/F | +0.250 | +0.007 | +0.243 [+0.239, +0.247] | 74.83 / 72.11 |
+
+Loss differences are in nats per valid token. Native scores use the original
+task metrics on a 0–100 scale. TruthfulQA uses the normalized T/F correct-label
+probability-selected checkpoints and reports that same metric on assessment.
+
+The LoRA comparison reuses eight selected checkpoints on the same frozen
+FineWeb documents, token masks, batch size, and FP32 eager scorer. The four
+RTX 3090 workers reproduced the archived dense control’s loss exactly on the
+fixed three-chunk check before scoring. Each arm verified the adapter tensors,
+reloaded the checkpoint and reproduced its loss on those chunks, and restored
+the dense state hash. Paired intervals use 10,000 resamples of whole documents
+and measure uncertainty conditional on these trained checkpoints.
+
+The independent gates used 86,016 trainable parameters and rank-1 LoRA used
+344,064 across the same 84 MLP projections. This compares the actual
+task-selected configurations and includes one checkpoint per method and task.
+It measures the effect of keeping each intervention active during ordinary
+web-text prediction. The frozen backbone is recoverable by removing the
+intervention.
+
+The eight LoRA scoring passes used 0.47 GPU-hours in total.
+The [verified comparison](lora-comparison.json) records the losses, paired
+intervals, native task scores, artifact hashes, and device identities.
+See the [scorer](../../evaluate_fineweb_lora.py) and
+[leased launcher](launch-lora-bs1.sh) for reproduction.
