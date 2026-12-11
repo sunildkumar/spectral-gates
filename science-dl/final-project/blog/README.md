@@ -37,9 +37,7 @@ uv run --isolated --with pyyaml==6.0.3 python science-dl/final-project/blog/prev
   [sparse transfer summary](https://github.com/sunildkumar/nyu/blob/01a68208f049a0d780b866849613b75dd7d59704/science-dl/final-project/experiments/sparse-spectral-transfer/paired-summary.json).
   Figures 4 and 6 multiply those stored score differences and interval limits
   by 100 to display percentage points.
-- `figure-data/fever-learned.csv` contains the verified initialization and 14
-  checkpoint observations per learned method from the shared Ticket 039
-  `full-v1/<method>/result.json` exports. The hashes are in the
-  [completed learned-arm report](https://github.com/sunildkumar/nyu/pull/142).
-  Figure 7 shows the raw checkpoint scores and their running maxima. The
-  dotted line marks the 1-PFLOP comparison in the text.
+- Figures 7 and 8 are the final full-range and common-budget exports from
+  [Ticket 039](https://github.com/sunildkumar/nyu/tree/0058fddd2b93f5b307904e17161193ac8195f42b/science-dl/final-project/experiments/fever-compute).
+  The pinned report includes the reproduction command, result hashes, and
+  an independent replay of the 600 learned updates and 588 LASER candidates.

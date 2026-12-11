@@ -167,12 +167,22 @@ Training gates with gradients and searching for a LASER edit use compute in diff
 
 The compute axis counts training forward and backward passes and optimizer work for the learned methods. For LASER it counts constructing and scoring candidates, since those scores drive the search. We track one-time SVD work separately and leave checkpoint scoring for the learned curves and final assessment passes off the axis. The comparison asks how much fitting or search compute gets us to a given score.
 
-{% include figure.liquid path="assets/img/2026-04-27-spectral-gates/fever-learned-compute.png" class="img-fluid" alt="FEVER validation accuracy versus fitting FLOPs for independent gates and rank-one and rank-eight LoRA. The rank-eight run reaches eighty percent first." %}
-<div class="caption">Figure 7. Completed learned methods on FEVER. Points are observed checkpoints and lines trace best validation accuracy so far. The dotted line marks 1 PFLOP. The composed LASER curve is pending.</div>
+| FEVER method | Best validation accuracy | Assessment accuracy | Total fitting or search compute (PFLOPs) |
+| --- | ---: | ---: | ---: |
+| Independent gates | 79.21% | 80.24% | 2.432 |
+| Rank-1 LoRA | 80.05% | 81.16% | 2.114 |
+| Rank-8 LoRA | 80.86% | 79.94% | 2.127 |
+| Composed LASER | 68.78% | 69.81% | 102.673 |
 
-At **1 PFLOP** of fitting compute, the best observed validation accuracy was **78.95%** for gates, **80.02%** for rank-1 LoRA, and **80.86%** for rank-8 LoRA. Rank-8 improved fastest on validation, but rank-1 LoRA had the highest observed assessment accuracy of the three at **81.16%**. The distinction matters. The curve tells us how quickly a method finds a promising checkpoint, and assessment tells us how well that selected checkpoint carries over to different examples. The completed LASER search will tell us where the composed rank reductions land as the search spends more compute. [FEVER fitting results and search protocol](https://github.com/sunildkumar/nyu/pull/142)
+{% include figure.liquid path="assets/img/2026-04-27-spectral-gates/fever-compute.png" class="img-fluid" alt="The full FEVER comparison on a log-like compute axis. The three learned methods run to just over two PFLOPs. Composed LASER runs to about 103 PFLOPs and finishes at 68.78 percent validation accuracy." %}
+<div class="caption">Figure 7. Full fitting and search budgets. Points show observed validation scores and lines trace the best score seen so far. Beyond 0.05 PFLOPs the horizontal axis is logarithmic.</div>
 
-**Pending result.** The composed LASER search is still running. The complete search curve and the selected composition’s assessment score will go here.
+LASER kept **17 reductions** after scoring **588 candidates**. It reached **68.78%** validation accuracy after a search costing **102.67 PFLOPs**. All three learned methods surpassed that validation score within **2.5 PFLOPs**. This compares one full greedy LASER traversal with one run of each learned method on this FEVER split.
+
+{% include figure.liquid path="assets/img/2026-04-27-spectral-gates/fever-shared-compute-budget.png" class="img-fluid" alt="FEVER validation accuracy within a shared compute budget for gates, rank-one and rank-eight LoRA, and composed LASER." %}
+<div class="caption">Figure 8. A closer look at the compute range covered by all four runs. At 1 PFLOP, both LoRA ranks are ahead of the independent gate, and the LASER search has yet to reach its final incumbent.</div>
+
+At **1 PFLOP**, the best validation accuracies so far were **78.95%** for gates, **80.02%** for rank-1 LoRA, **80.86%** for rank-8 LoRA, and **57.36%** for LASER. Rank-8 LoRA crossed 80% validation accuracy first, at **0.537 PFLOPs**. Rank-1 LoRA had the highest assessment accuracy, **81.16%**, on the previously monitored assessment split. The mean training costs were **12.16 TFLOPs per update** for gates and **10.57** and **10.63** for the two LoRA ranks. On this experiment, gradient fitting beat the composed search in both compute and accuracy, and the gates did not have a compute advantage over the LoRA baselines. [Final FEVER report, compute accounting, and verification](https://github.com/sunildkumar/nyu/blob/0058fddd2b93f5b307904e17161193ac8195f42b/science-dl/final-project/experiments/fever-compute/README.md)
 
 ### What if we match the parameter budget?
 

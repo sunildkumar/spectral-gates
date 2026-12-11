@@ -1,7 +1,6 @@
 """Render the post's mechanism schematic and the measured comparison figures."""
 
 from csv import DictReader
-from itertools import accumulate
 from math import exp
 from pathlib import Path
 
@@ -99,33 +98,6 @@ def contrast_plot(name, table, arms, colors, offset, xlabel, spacing, limits=Non
     save(fig, name)
 
 
-def fever_compute():
-    """Plot the three finished learned trajectories while LASER is still running."""
-    rows = read("fever-learned.csv")
-    fig, ax = plt.subplots(figsize=(8.6, 4.1), layout="constrained")
-    for name, color in zip(
-        ("Independent gates", "Rank-1 LoRA", "Rank-8 LoRA"),
-        (BLUE, ORANGE, PURPLE),
-        strict=True,
-    ):
-        curve = [row for row in rows if row["method"] == name]
-        cost = [float(row["cumulative_flops"]) / 1e15 for row in curve]
-        score = [100 * float(row["validation_accuracy"]) for row in curve]
-        ax.step(
-            cost, list(accumulate(score, max)), where="post", color=color, linewidth=1.8, label=name
-        )
-        ax.scatter(cost, score, color=color, alpha=0.45, s=16)
-    ax.axvline(1, color="#68808c", linestyle=":", linewidth=1)
-    ax.set(
-        xlabel="Cumulative fitting compute (PFLOPs)",
-        ylabel="FEVER validation accuracy (%)",
-        ylim=(50, 83),
-    )
-    ax.grid(axis="y", color="#e1e9ee", linewidth=0.65)
-    ax.legend(loc="lower right", frameon=False)
-    save(fig, "fever-learned-compute.png")
-
-
 def specialist_gains():
     """Show every task-specific assessment gain using the published native scores."""
     rows = read("specialist-scores.csv")
@@ -220,7 +192,6 @@ def main():
     mechanism()
     specialist_gains()
     transfer_matrix()
-    fever_compute()
     joint = read("joint.csv")
     for row in joint:
         row["size"] = row["size"].upper()
