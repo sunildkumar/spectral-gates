@@ -3,12 +3,17 @@
 How competitive is independent attenuation against randomly placed LoRA with
 the same trainable parameter count? Use FEVER and Qwen3-0.6B Base only.
 
-- Reuse [Ticket 039](039-fever-fitting-search-compute.md)'s executed FEVER
+- Reuse [Ticket 039](https://github.com/sunildkumar/nyu/pull/142)'s executed FEVER
   split, scorer, base revision, initialization controls, fitting schedule,
   precision, evaluation cadence, and held-out assessment. The 039 split
   file SHA-256 is `b180948b8595c3296330b75e80f928ecb850b44c015c035bcfe4fdeb3f9f3bde`.
   Pin the finalized 039 independent-gate and full-coverage rank-1 LoRA
-  runs before reporting comparisons. Use their verified existing artifacts.
+  runs before reporting comparisons. The verified trainer manifests are
+  `ticket039/full-v1/independent/fit/run.json` (SHA-256
+  `3db775ea6cde0fc3c4e8df1a6a042fc8f418d9f24412e17a71e1eecd8c05b8c0`) and
+  `ticket039/full-v1/lora-r1/fit/run.json` (SHA-256
+  `7c6c7ea6533c9ad3e327c2ad13a2dcc9160ab320d6e2c5f79ea93972e6ab4627`).
+  Bind the selected outputs once available.
 - Draw three subsets of 21 distinct matrices uniformly at random from the
   same 84 MLP matrices. Canonically sort full module paths, then draw without
   replacement within each subset using separate placement seeds 4101, 4102
