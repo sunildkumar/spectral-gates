@@ -95,7 +95,7 @@ At checkpoints observed by each budget, the best validation accuracies were:
 | Fitting or search PFLOPs | Independent gates | LoRA rank 1 | LoRA rank 8 | Composed LASER prefix |
 | ---: | ---: | ---: | ---: | ---: |
 | 0.5 | 77.11% | 77.15% | 79.44% | 57.36% |
-| 1.0 | 78.94% | 80.02% | 80.86% | 57.36% |
+| 1.0 | 78.95% | 80.02% | 80.86% | 57.36% |
 | 2.0 | 79.06% | 80.05% | 80.86% | 58.62% |
 
 Rank-8 first exceeded 80% validation accuracy at 0.537 PFLOPs, followed by
