@@ -58,3 +58,7 @@ removed by LASER?
 [Prior gate geometry](026-layerwise-intervention-geometry.md) ·
 [Rank-one LoRA baseline](024-supervised-lora-baseline.md) ·
 [Archived LASER calibration](../experiments/laser/runs/2026-10-24-qwen3-0.6b-counterfact/README.md)
+
+Execution is complete. See [the verified CPU results](../experiments/spectral-directions/results.md)
+for the matched gate–LoRA analysis, archived CounterFact overlap, and
+reproduction commands.
