@@ -2,15 +2,15 @@
 # Score the frozen corpus under the specific BS1 GPU1 handoff from Ticket 039.
 set -euo pipefail
 
-if [[ "$#" != 3 ]]; then
-  echo "Usage: launch-bs1.sh SOURCE_ROOT NEW_OUTPUT_DIR FROZEN_PLAN" >&2
+if [[ "$#" != 3 && "$#" != 4 ]]; then
+  echo "Usage: launch-bs1.sh SOURCE_ROOT NEW_OUTPUT_DIR FROZEN_PLAN [REVIEWED_RELEASE]" >&2
   exit 2
 fi
 src=$(realpath "$1")
 output=$2
 root=/millcreek/home/sunil/nyu-artifacts/science-dl
 plan=$(realpath "$3")
-recovery="$root/ticket043/uuid-check-failure-release.json"
+recovery=${4:-"$root/ticket043/uuid-check-failure-release.json"}
 lease_root="$root/scaling/device-leases"
 host=bumbershoot1
 uuid=GPU-d6f4515f-7164-b3ca-620a-ac9b718e9219
