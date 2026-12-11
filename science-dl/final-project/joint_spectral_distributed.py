@@ -11,6 +11,7 @@ import os
 import time
 from collections import Counter
 from dataclasses import asdict
+from datetime import timedelta
 from pathlib import Path
 
 import torch
@@ -86,9 +87,10 @@ def prepare(previous, output):
     write_json(output / "plan.json", plan)
 
 
-def gather(value):
-    values = [None] * dist.get_world_size()
-    dist.all_gather_object(values, value)
+def gather(value, group):
+    """Exchange small objects without the training NCCL watchdog."""
+    values = [None] * dist.get_world_size(group)
+    dist.all_gather_object(values, value, group=group)
     return values
 
 
@@ -182,7 +184,7 @@ def gradient_reference(
     return evidence
 
 
-def evaluate(model, tokenizer, manifest, pools, output, batch, role, rank):
+def evaluate(model, tokenizer, manifest, pools, output, batch, role, rank, control_group):
     model.eval()
     started = time.monotonic()
     local = {}
@@ -198,14 +200,18 @@ def evaluate(model, tokenizer, manifest, pools, output, batch, role, rank):
         outcome = score_task(model, tokenizer, rows, batch)
         write_json(output / f"{task}.json", outcome)
         local[task] = outcome["metrics"]
-    all_metrics = {task: value for shard in gather(local) for task, value in shard.items()}
+    all_metrics = {
+        task: value for shard in gather(local, control_group) for task, value in shard.items()
+    }
     if set(all_metrics) != set(TASKS):
         raise ValueError("Incomplete distributed evaluation")
     return macro_selection([all_metrics[task] for task in TASKS]), time.monotonic() - started
 
 
-def ensure_replicas(handle):
-    digests = gather(tensor_digest({name: p for name, p in handle.gate_parameters()}))
+def ensure_replicas(handle, control_group):
+    digests = gather(
+        tensor_digest({name: p for name, p in handle.gate_parameters()}), control_group
+    )
     if len(set(digests)) != 1:
         raise ValueError("Replicated gate state differs across ranks")
     return digests[0]
@@ -224,6 +230,9 @@ def run(plan_path, output):
     torch.cuda.set_device(rank)
     device = torch.device("cuda", rank)
     dist.init_process_group("nccl", device_id=device)
+    # Entire task evaluators can finish many minutes apart. Keep their waits
+    # separate from the quicker NCCL optimizer collectives.
+    control_group = dist.new_group(backend="gloo", timeout=timedelta(hours=1))
     torch.use_deterministic_algorithms(True)
     torch.backends.cuda.matmul.allow_tf32 = False
     torch.backends.cudnn.allow_tf32 = False
@@ -235,11 +244,11 @@ def run(plan_path, output):
     model, tokenizer = qg.load_pretrained(spec=spec)
     model.to(device).eval().requires_grad_(False)
     original = frozen_digest(model)
-    if len(set(gather(original))) != 1:
+    if len(set(gather(original, control_group))) != 1:
         raise ValueError("Rank source models differ")
     handle, factors = install_factors(model, plan["factors_root"], "independent", spec=spec)
     frozen = frozen_digest(model)
-    if len(set(gather(frozen))) != 1:
+    if len(set(gather(frozen, control_group))) != 1:
         raise ValueError("Rank frozen tensors differ")
     parameters = [p for _, p in handle.gate_parameters()]
     if (
@@ -251,7 +260,7 @@ def run(plan_path, output):
     codec = ReferencedFactors(
         [(path, ref["path"]) for path, ref in factors["sources"].items()], execution_device=device
     )
-    initial = ensure_replicas(handle)
+    initial = ensure_replicas(handle, control_group)
     config.configure_model(model)
     settings = joint_trainer_kwargs(
         manifest,
@@ -294,9 +303,17 @@ def run(plan_path, output):
         directory = output / name
         if rank == 0:
             directory.mkdir()
-        dist.barrier()
+        dist.barrier(group=control_group)
         return evaluate(
-            model, tokenizer, manifest, pools, directory, plan["evaluation_batch"], role, rank
+            model,
+            tokenizer,
+            manifest,
+            pools,
+            directory,
+            plan["evaluation_batch"],
+            role,
+            rank,
+            control_group,
         )
 
     def observe(step):
@@ -352,7 +369,10 @@ def run(plan_path, output):
             raise ValueError("Global loss or answer-token accounting failed")
         reduced = sync_gradients(parameters)
         if step == 1:
-            if tuple(index for shard in gather(indexes) for index in shard) != window:
+            if (
+                tuple(index for shard in gather(indexes, control_group) for index in shard)
+                != window
+            ):
                 raise ValueError("Rank sharding changed the original update order")
             if rank == 0:
                 reference_evidence = gradient_reference(
@@ -367,7 +387,7 @@ def run(plan_path, output):
                     device,
                 )
                 write_json(output / "first-update-verification.json", reference_evidence)
-            reference_evidence = gather(reference_evidence)[0]
+            reference_evidence = gather(reference_evidence, control_group)[0]
             if not reference_evidence["passed"]:
                 raise ValueError("Serial and distributed first update failed numerical parity")
         optimizer.step()
@@ -394,13 +414,13 @@ def run(plan_path, output):
                 },
             )
         if step == 8:
-            ensure_replicas(handle)
+            ensure_replicas(handle, control_group)
         if step % config.validation_steps == 0 or step == config.max_steps:
-            ensure_replicas(handle)
+            ensure_replicas(handle, control_group)
             if observe(step):
                 break
 
-    final_gate = ensure_replicas(handle)
+    final_gate = ensure_replicas(handle, control_group)
     if (
         not step % 8 == 0
         or step < plan["coverage_step"]
@@ -414,7 +434,7 @@ def run(plan_path, output):
         raise ValueError("Exposure, optimizer or frozen-state verification failed")
     if rank == 0:
         torch.save(codec.snapshot(handle), output / "final-gates.pt")
-    dist.barrier()
+    dist.barrier(group=control_group)
     checkpoint = output / "best-gates.pt"
     selected = torch.load(checkpoint, weights_only=True, map_location="cpu")
     handle.restore()
@@ -422,21 +442,21 @@ def run(plan_path, output):
         raise ValueError("Restoration changed the dense backbone")
     dense, dense_seconds = assess_here("dense-assessment", "assessment")
     handle, _ = install_factors(model, plan["factors_root"], "independent", spec=spec)
-    if ensure_replicas(handle) != initial:
+    if ensure_replicas(handle, control_group) != initial:
         raise ValueError("Near-open initialization did not replay")
     near_open, initial_seconds = assess_here("initial-assessment", "assessment")
     handle.restore()
     handle = codec.load(model, selected)
     if tensor_digest(codec.snapshot(handle)) != tensor_digest(selected):
         raise ValueError("Selected gate did not reload exactly")
-    selected_gate = ensure_replicas(handle)
+    selected_gate = ensure_replicas(handle, control_group)
     assessed, assessment_seconds = assess_here("selected-assessment", "assessment")
-    if ensure_replicas(handle) != selected_gate or frozen_digest(model) != frozen:
+    if ensure_replicas(handle, control_group) != selected_gate or frozen_digest(model) != frozen:
         raise ValueError("Assessment changed the selected state")
     handle.restore()
     if frozen_digest(model) != original:
         raise ValueError("Final restoration changed the dense backbone")
-    memory = gather(torch.cuda.max_memory_allocated(device))
+    memory = gather(torch.cuda.max_memory_allocated(device), control_group)
     if rank == 0:
         write_json(
             output / "report.json",
@@ -474,6 +494,7 @@ def run(plan_path, output):
                 "config": asdict(config),
             },
         )
+    dist.destroy_process_group(control_group)
     dist.destroy_process_group()
 
 

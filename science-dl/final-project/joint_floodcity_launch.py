@@ -3,6 +3,7 @@
 import argparse
 import contextlib
 import fcntl
+import hashlib
 import json
 import os
 import socket
@@ -47,8 +48,41 @@ def record(path, data):
     temporary.replace(path)
 
 
+def review_retry(previous, plan):
+    """Require untouched failed evidence and an identical scientific plan."""
+    failure_path = previous / "fit/launch-failure.json"
+    console = previous / "console.log"
+    history = previous / "fit/progress.jsonl"
+    old_plan = json.loads((previous / "plan.json").read_text())
+    new_plan = json.loads(plan.read_text())
+    for payload in (old_plan, new_plan):
+        payload.pop("overlay")
+    plan_identity = old_plan.pop("identity")
+    new_plan.pop("identity")
+    failure = json.loads(failure_path.read_text())
+    trace = console.read_text()
+    if (
+        old_plan != new_plan
+        or (history.exists() and history.stat().st_size)
+        or (previous / "fit/best-gates.pt").exists()
+        or (previous / "fit/report.json").exists()
+        or "OpType=ALLGATHER" not in trace
+        or "Timeout(ms)=600000" not in trace
+        or Path(f"/proc/{failure['pid']}").exists()
+    ):
+        raise ValueError("Retry requires the reviewed pre-update validation timeout")
+    return {
+        "previous": str(previous.resolve()),
+        "prior_lease_owner": failure["pid"],
+        "previous_plan": plan_identity,
+        "console_sha256": hashlib.sha256(console.read_bytes()).hexdigest(),
+        "failure_sha256": hashlib.sha256(failure_path.read_bytes()).hexdigest(),
+        "optimizer_updates": 0,
+    }
+
+
 @contextlib.contextmanager
-def leases(root, receipt):
+def leases(root, receipt, reviewed_retry):
     """Hold all worker locks and atomically acquire/release the shared ledger keys."""
     with contextlib.ExitStack() as stack:
         for uuid in DEVICES:
@@ -66,11 +100,28 @@ def leases(root, receipt):
                     verify_empty()
                     previous = {key: data.get(key) for key in keys}
                     for key, entry in previous.items():
-                        if entry is not None and (
-                            entry["status"] != "released" or Path(f"/proc/{entry['pid']}").exists()
+                        if (
+                            entry is None
+                            or (
+                                entry["status"] == "released"
+                                and not Path(f"/proc/{entry['pid']}").exists()
+                            )
+                        ) and reviewed_retry is None:
+                            continue
+                        if (
+                            reviewed_retry is not None
+                            and entry is not None
+                            and (
+                                entry["status"] == "failed_requires_review"
+                                and entry["job"] == JOB
+                                and entry["pid"] == reviewed_retry["prior_lease_owner"]
+                            )
                         ):
-                            raise RuntimeError(f"Prior lease needs release and process exit: {key}")
+                            continue
+                        raise RuntimeError(f"Prior lease needs verified release or recovery: {key}")
                     record(receipt / "lease-acquisition.json", previous)
+                    if reviewed_retry is not None:
+                        record(receipt / "retry-review.json", reviewed_retry)
                 elif any(
                     data[key]["job"] != JOB or data[key]["pid"] != os.getpid() for key in keys
                 ):
@@ -106,6 +157,7 @@ def main():
     parser.add_argument("base", type=Path)
     parser.add_argument("lease_root", type=Path)
     parser.add_argument("campaign", type=Path)
+    parser.add_argument("--retry-from", type=Path)
     args = parser.parse_args()
     root = args.campaign.resolve(strict=True)
     output = root / "fit"
@@ -123,7 +175,8 @@ def main():
         "TOKENIZERS_PARALLELISM": "false",
         "PYTHONPATH": str(args.base.resolve(strict=True)),
     }
-    with leases(args.lease_root, output):
+    retry = review_retry(args.retry_from, root / "plan.json") if args.retry_from else None
+    with leases(args.lease_root, output, retry):
         subprocess.run(
             [
                 sys.executable,
