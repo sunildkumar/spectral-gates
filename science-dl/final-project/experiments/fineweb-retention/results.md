@@ -122,3 +122,34 @@ The [verified comparison](lora-comparison.json) records the losses, paired
 intervals, native task scores, artifact hashes, and device identities.
 See the [scorer](../../evaluate_fineweb_lora.py) and
 [leased launcher](launch-lora-bs1.sh) for reproduction.
+
+## Matching the parameter budget on FEVER
+
+The three rank-1 LoRA placements and their independent-gate reference
+from the [parameter-matched FEVER experiment](https://github.com/sunildkumar/nyu/pull/147)
+each used 86,016 trainable parameters. The gates covered all 84 MLP
+matrices. LoRA adapted 21 randomly drawn matrices per placement.
+
+| FEVER checkpoint | Selected step | FEVER accuracy | FineWeb CE | Δ vs dense, nats/token (95% paired CI) | Gate − LoRA (95% paired CI) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Independent gates | 200 | 80.24% | 3.2536 | +0.1929 [+0.1896, +0.1963] | — |
+| Rank-1 LoRA, placement 4101 | 175 | 78.82% | 3.0653 | +0.0046 [+0.0043, +0.0049] | +0.1883 [+0.1849, +0.1917] |
+| Rank-1 LoRA, placement 4102 | 175 | 78.87% | 3.0650 | +0.0043 [+0.0041, +0.0046] | +0.1885 [+0.1852, +0.1920] |
+| Rank-1 LoRA, placement 4103 | 200 | 79.38% | 3.0719 | +0.0112 [+0.0108, +0.0116] | +0.1817 [+0.1784, +0.1850] |
+
+LoRA’s loss increase averaged +0.0067 nats/token
+across the three placements. The gate raised loss more than every placement,
+with all three 95% paired gate-minus-LoRA intervals above zero.
+The archived FEVER accuracy intervals for each placement versus the gates
+included zero. All runs used the same training seed. FineWeb intervals
+describe uncertainty over documents conditional on the selected checkpoints.
+
+The FineWeb dense control was 3.060712 nats/token. The workers
+used the same scorer, corpus, original token masks and batch size as the
+eight-task comparison. They reproduced the archived dense loss on the fixed
+three-chunk check before scoring. The four checkpoints were reloaded and
+checked for exact state or loss fidelity and restoration of the dense weights.
+
+See the [verified measurements](matched-fever-comparison.json),
+[scorer](../../evaluate_fineweb_matched.py), and
+[device-checked launcher](launch-matched-bs1.sh).
