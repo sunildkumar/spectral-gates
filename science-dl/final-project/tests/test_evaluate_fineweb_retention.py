@@ -36,5 +36,7 @@ def test_paired_bootstrap_weights_tokens_and_matches_docs():
     result = paired_interval(base, shifted, draws=100)
     assert result["delta_ce"] == 0.25
     assert result["ci95"] == [0.25, 0.25]
+    unequal = [{**row, "nll_sum": row["nll_sum"] + delta} for row, delta in zip(base, [10, 30])]
+    assert paired_interval(base, unequal, draws=100)["delta_ce"] == pytest.approx(40 / 150)
     with pytest.raises(ValueError, match="Paired document identities"):
         paired_interval(base, shifted[::-1], draws=100)
