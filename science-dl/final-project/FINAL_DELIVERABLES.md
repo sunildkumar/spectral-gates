@@ -24,6 +24,15 @@ editorial cues for the course submission.
 [2026 call](https://iclr-blogposts.github.io/2026/call/) ·
 [2026 formatting and submission guide](https://iclr-blogposts.github.io/2026/submitting/)
 
+## Midterm feedback and final-report implications
+
+[Original TA feedback, November 17, 2026](feedback/Midterm_Feedback_06_Sunil_Kumar.docx)
+
+- **Position the contribution.** Cite Transformer²'s singular value fine-tuning (SVF) as the closest related method. Keep attenuation within [0, 1] and the test of LASER-style cutoffs central. Present wider gate ranges as a follow-up ablation. Explain the interleaved-gate result and label any unmeasured alignment with singular-value rank or LASER drop choices as open.
+- **Explain the CounterFact split.** The TA flagged potential leakage from splitting paraphrases by prompt. The code groups prompt variants by fact ID, keeps the assessment fixed, and excludes incomplete calibration facts at the assessment boundary. Describe those safeguards and distinguish fact-ID grouping from subject-level disjointness, which still needs a separate check. [Historical split builder](gate_data.py) · [Supervised calibration](supervised_tasks.py)
+- **Scope the comparisons.** State the single-seed limitation and distinguish paired assessment uncertainty from variability across training seeds. Give the trainable parameter counts for gates and rank-1 LoRA. The TA suggested a parameter-matched LoRA control, two or three seeds on a subset, and FineWeb loss on task-gated models to test whether negative transfer reflects general forgetting. Keep those suggestions separate from completed evidence.
+- **Make the methods and tables easy to verify.** Report the sigmoid temperature, L1 penalty weight, and gate initialization for the configurations discussed. Give every table a unique number and verify the cross-references.
+
 ## Story to tell
 
 **Working title:** Can One Spectral Gate Replace Eight Task-Specific Gates?
