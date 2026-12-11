@@ -198,6 +198,8 @@ The rank-1 LoRA fit above learns four times as many parameters as the gate. To m
 
 The matched LoRA placements averaged **79.02%**, about **1.22 points** below the independent gate. All three paired intervals against the gate included zero. This comparison shows what these two ways of spending the same parameter budget achieved on FEVER. It leaves open how a different placement strategy or task would change the result. [Parameter-matched results and paired intervals](https://github.com/sunildkumar/nyu/pull/147)
 
+We also scored these four equal-budget FEVER checkpoints on the same held-out FineWeb documents. The independent gate raised next-token loss by **0.193 nats/token** relative to the dense base. The three LoRA placements raised it by **0.004 to 0.011 nats/token**. Every paired FineWeb interval for the gate-minus-LoRA difference was above zero. The gate had the higher FEVER point estimate in this comparison, with a larger cost on ordinary text. [Matched FineWeb results and paired intervals](https://github.com/sunildkumar/nyu/blob/1646195/science-dl/final-project/experiments/fineweb-retention/results.md#matching-the-parameter-budget-on-fever)
+
 ## What we learned
 
 Learning which components to turn down produced large gains on many tasks, and the cutoff left much of that performance on the table. The transfer experiment showed the other side of that flexibility. An edit that works well for the task that shaped it can be a poor choice for a different task. Joint training found a useful compromise when all eight tasks were known in advance.
