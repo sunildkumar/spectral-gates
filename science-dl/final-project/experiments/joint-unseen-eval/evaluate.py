@@ -175,7 +175,7 @@ def benchmark_tasks():
     import datasets
     import lm_eval
     from lm_eval.api.task import ConfigurableTask
-    from lm_eval.utils import load_yaml_config
+    from lm_eval.tasks._yaml_loader import load_yaml
 
     class FrozenZeroShotTask(ConfigurableTask):
         def download(self, dataset_kwargs=None, **kwargs):
@@ -192,7 +192,7 @@ def benchmark_tasks():
     root = Path(lm_eval.__file__).parent / "tasks"
     prepared = []
     for name, (yaml, split, _, count, _) in BENCHMARKS.items():
-        config = load_yaml_config(str(root / yaml))
+        config = load_yaml(root / yaml)
         if (
             config["task"] != name
             or (config.get("test_split") or config.get("validation_split")) != split
