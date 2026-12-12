@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "status": "CPU-only4B length/fixture/exposure inputs ready for lead/future031 review; no execution plans or allocation",
+  "receipt_reference": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-cpu-inputs-r1/input-receipt.json",
+    "sha256": "8a79659219d4e0a3287dd29c55675089916d5705811358f19bc56a24c955e004"
+  },
+  "receipt": {
+    "schema_version": 1,
+    "status": "CPU-only reusable 4B input artifacts; no execution plans",
+    "model_spec": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/4B-fp64-svd-cast-r1/model-manifest.json",
+      "sha256": "d04528b1c10d3f6b40e2c2282129043cdfabdd99935d58f328bf256a1e63f720"
+    },
+    "model_identity_sha256": "529d3e42e24332d3f232eea50a31d1786a59b7c3991691fafb6ff1f09adadb98",
+    "numerical_acceptance": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/4B-fp64-svd-cast-r1/scientific-numerical-acceptance-v2.json",
+      "sha256": "8da50820110d8d0a586aa51049bd3b21ac92907a403b5a5a3213411241fb27e2"
+    },
+    "contract": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket022/campaign-v3/manifest.json",
+      "sha256": "5dd3276c58412f72c3fa10b77996075c0ca1838d5e020e35a9df0259fb0890f5",
+      "identity_sha256": "9bf236ddf37d583cdd9cbcbe240e136e70334f8241f835e319a68b443e33999c"
+    },
+    "fixture_declaration": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/fixtures/task-fixture-declaration-v1.json",
+      "sha256": "d9562cc2d053e40bddd72aaa26af0fbf4b1d7dfde1a106bb6b87ba58a50deaeb"
+    },
+    "consumer_API": "prepare_scaling_qualification.fixture_inputs return schema",
+    "consumer_source_snapshot": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/1.7B-bounded325-stress512-r1/sources/c075ee9f2342d4e88f69a0a851ac6cca97adab6c/source-manifest.json",
+      "sha256": "d8ed3edddd178533b50463927438f2f18b3ac7debb8c4a40e7f1fbf93cd3239a"
+    },
+    "fixtures": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-cpu-inputs-r1/fixtures.json",
+      "sha256": "743a145e0a66755c36c103ac1504f8bf76275312c68860067a66c19e3099f5af"
+    },
+    "sequence_length_audit": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-cpu-inputs-r1/length-audit.json",
+      "sha256": "2bd210627dae6ed541a5ccec8b9ffcfc3eb4abd778aba111fc47d45bf1845382"
+    },
+    "equivalence_proof": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-cpu-inputs-r1/tokenizer-equivalence.json",
+      "sha256": "e4996e2da2d9230a9023c4805b1b807f8d2761b0c0cca3510da2c7178d11d454"
+    },
+    "builder": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-cpu-inputs-r1/reuse-inputs.py",
+      "sha256": "35eb07e90da7e090c0f2db4c8f3b3bb4d2f6bdd346fc4636638a96c2cb1dbcd9"
+    },
+    "full_fitting_rows": 88300,
+    "longest_fitting": {
+      "task": "bios_gender",
+      "example_id": "bios_gender:dev:4914",
+      "row_sha256": "a741e3ab3d341e4a7d6efb6bfba93468367b79ebe9d72c31c7aa0f725aeb5a0c",
+      "tokens": 297
+    },
+    "full_role_maximum": {
+      "tokens": 325,
+      "example_id": "bios_gender:dev:22458",
+      "candidate_index": 0,
+      "row_sha256": "fbada1a2596c93347cc4620ebf34d0c3124b8e3809503d44a42e831a735f2dc7",
+      "prompt_tokens": 324,
+      "target_tokens": 1,
+      "generation_allowance_tokens": 0,
+      "task": "bios_gender",
+      "role": "assessment",
+      "variant": "bios_gender"
+    },
+    "full_supervised_maximum": 325,
+    "actual_4B_tokenization": {
+      "model": "Qwen/Qwen3-4B-Base",
+      "tokenizer_revision": "906bfd4b4dc7f14ee4320094d8b41684abff8539",
+      "max_length": 2048,
+      "pad_id": 151643,
+      "padding_side": "right",
+      "add_special_tokens": false,
+      "truncation": "reject",
+      "boundary": "shared answer_tokens"
+    },
+    "steps_covered_by_existing_exposure_inputs": 3,
+    "exposure_input_tasks": [
+      "counterfact",
+      "fever"
+    ],
+    "fresh_model_instances": 0,
+    "GPU_work": false,
+    "new_tokenization_scan": false,
+    "assessment_content_newly_read": false,
+    "assessment_scoring": false,
+    "settings_plans_queues_or_optimizer_updates_created": false,
+    "support_stress_lengths_rates_devices_or_launch_policy_selected": false,
+    "campaign_permission": false,
+    "limits": "Future031/lead must bind final source/runtime/support/stress/rates/device policy and obtain exact review/allocation. First1.7Bfullfitaudit remains4Bcampaign gate."
+  },
+  "tokenizer_equivalence_proof": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-cpu-inputs-r1/tokenizer-equivalence.json",
+    "sha256": "e4996e2da2d9230a9023c4805b1b807f8d2761b0c0cca3510da2c7178d11d454"
+  },
+  "independent_numerical_acceptance": {
+    "accepted_roundoff": true,
+    "scope": "Bounded4B zero-update numerical/prediction/initialization/state fixtures only",
+    "artifact": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/4B-fp64-svd-cast-r1/scientific-numerical-acceptance-v2.json",
+      "sha256": "8da50820110d8d0a586aa51049bd3b21ac92907a403b5a5a3213411241fb27e2"
+    },
+    "actual_independent_review": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/audit/review-v34/actual-4B-strict-controls-r1.json",
+      "sha256": "3e894ef40898d8c39fcafb4fe00c4fc94e803aa799f377a15ae7b42ba2f4761b"
+    },
+    "raw_controls_accepted_roundoff": false,
+    "training_or_campaign_permission": false
+  },
+  "API_coordination_request": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/handoffs/028-to-027-4B-qualification-inputs-api-r1.json",
+    "sha256": "6d1d17a48968598ff1f3e82b32c749a747520e2301c7c27472f2af8abb6ca6f6"
+  },
+  "field_mapping": {
+    "settings.fixtures": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-cpu-inputs-r1/fixtures.json",
+      "sha256": "743a145e0a66755c36c103ac1504f8bf76275312c68860067a66c19e3099f5af"
+    },
+    "settings.sequence_length_audit": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-cpu-inputs-r1/length-audit.json",
+      "sha256": "2bd210627dae6ed541a5ccec8b9ffcfc3eb4abd778aba111fc47d45bf1845382"
+    },
+    "settings.model_spec": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/4B-fp64-svd-cast-r1/model-manifest.json",
+      "sha256": "d04528b1c10d3f6b40e2c2282129043cdfabdd99935d58f328bf256a1e63f720"
+    },
+    "required_numerical_acceptance": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/4B-fp64-svd-cast-r1/scientific-numerical-acceptance-v2.json",
+      "sha256": "8da50820110d8d0a586aa51049bd3b21ac92907a403b5a5a3213411241fb27e2"
+    }
+  },
+  "not_selected": [
+    "finalsource/runtimebinding",
+    "supported_length/padding_stress_length",
+    "rates/pilot/workerpolicy",
+    "deviceplacement/allocation",
+    "finalsettings/plans/queue"
+  ],
+  "gates": "No4BGPUfitqualification/trainingallocation;1.7Bfirstfullfitaudit remains4Bcampaigngate"
+}

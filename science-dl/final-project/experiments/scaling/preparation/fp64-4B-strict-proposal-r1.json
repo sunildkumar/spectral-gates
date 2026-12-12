@@ -1,0 +1,433 @@
+{
+  "schema_version": 1,
+  "status": "ExecutedONCE; strict4B requiredchecks passed and actualindependentboundednumericalacceptancereceived; no training/campaignpermission",
+  "plan": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/fp64-4B-strict-controls-review-r1/plan.json",
+    "sha256": "d5c7c100fed642209e7ba484f3230fa22fb3a9d7dda3c473dabc3365a04c2330"
+  },
+  "proposal": {
+    "schema_version": 1,
+    "status": "PROPOSAL ONLY \u2014 NOT ALLOCATED, NOT LAUNCHED; root/029 actualreview and explicitrootallocation required",
+    "mode": "STRICT seven-form zero-update controls; NO --collect-ce-violations",
+    "model_manifest": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/4B-fp64-svd-cast-r1/model-manifest.json",
+      "sha256": "d04528b1c10d3f6b40e2c2282129043cdfabdd99935d58f328bf256a1e63f720"
+    },
+    "model_identity_sha256": "529d3e42e24332d3f232eea50a31d1786a59b7c3991691fafb6ff1f09adadb98",
+    "actual_model_cpu": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/4B-fp64-svd-cast-r1/actual-model-cpu.json",
+      "sha256": "1fefe33c947b84e6fb3f289996c8f78c16f70c2a82a2fb728f3fb1b8bc373b39"
+    },
+    "CPU_preparation_completion": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/fp64-4B-preparation-review-r1/completion.json",
+      "sha256": "70c453311df584bacf8cff5718f3904ff8c5fb40ceab11325263709db061e08e"
+    },
+    "bundle": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/4B-fp64-svd-cast-r1/control-fixtures-r1/fixture-bundle.json",
+      "sha256": "c2e5c37db07bf998849dc03e698ab20cae0087c98c367f44ae3a2a82b269419f"
+    },
+    "fixture_manifest": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/4B-fp64-svd-cast-r1/control-fixtures-r1/fixture-manifest.json",
+      "sha256": "7ba25e7a8e16a81b57760b164698b360b2a0a91a469ecfb7ed872b430b9d2fb6"
+    },
+    "fixture_identity": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/fp64-4B-strict-controls-review-r1/fixture-identity.json",
+      "sha256": "311ab237424eae40d01bdeb99a784465d6ac943e7287c5fd12e30fc10e3a8ee4"
+    },
+    "source_manifest": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/sources/fp64-preparation-r1/source-manifest.json",
+      "sha256": "ba172fbadc1d0abe5e1bf8681ac5e263d8221f22af07b0505850c2ad589c68e1"
+    },
+    "source_code_head": "dc54013a56ed9a838d8b3f6e9c9ae7a7acbe9d71",
+    "source_policy": "Same210read-onlyfiles as accepted1.7Bstrictcontrols and4Bpreparation; CPUoriginals/phasedhelper unchanged. No newcode/runtime/tests/probe/modelpass.",
+    "forms": [
+      "source",
+      "source_repeat",
+      "dense_svd",
+      "factorized_open",
+      "independent_near_open",
+      "cutoff_near_open",
+      "lora_zero"
+    ],
+    "task_evaluation_rows": {
+      "counterfact": 12,
+      "hotpotqa": 4,
+      "fever": 4,
+      "bios_gender": 4,
+      "bios_profession": 4,
+      "epistemic": 4,
+      "wikidataqa": 4,
+      "truthfulqa": 4
+    },
+    "information_access": "declared fitting rows and selection-validation groups only",
+    "script": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/fp64-4B-strict-controls-review-r1/run-4B-strict.sh",
+      "sha256": "f4325b305875b42e92e94c6242f300bdafd3d0218bc56a0f80a33a44f67e97ef"
+    },
+    "command": "bash /millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/fp64-4B-strict-controls-review-r1/run-4B-strict.sh",
+    "output": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/4B-fp64-svd-cast-r1/prediction-controls-4090-r1-strict",
+    "console": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/4B-fp64-svd-cast-r1/prediction-controls-4090-r1-strict-console.log",
+    "proposed_device": {
+      "host": "bumbershoot2",
+      "physical_index": 0,
+      "UUID": "GPU-e2e1e952-fb87-773e-ce18-ef4b1fe0acb6",
+      "name": "NVIDIA GeForce RTX4090",
+      "observed_total_memory_MiB": 24564,
+      "observed_total_memory_bytes": 25757220864,
+      "allocated": false
+    },
+    "memory_forecast": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/fp64-4B-strict-controls-review-r1/memory-forecast.json",
+      "sha256": "f82bcdfc2cf82d59c2daeb074c4355cb4c672a2b9359f07d7771833bb79db810"
+    },
+    "execution": {
+      "backbone_and_factors": "float32",
+      "attention": "eager",
+      "TF32": false,
+      "runtime": "/tmp/ticket024-peft-test (read-only uv--no-sync)",
+      "threads": 8,
+      "optimizer_steps": 0,
+      "initialization_seed": 11,
+      "task_scorer_batch_size": 1
+    },
+    "criteria": {
+      "source_repeat_and_zero_LoRA": "Exact outputs/allpositions and taskrows/scores",
+      "dense_factorized_vs_source_valid_relative": 0.0001,
+      "factorized_vs_dense_valid_relative": 1e-05,
+      "numerical_per_example_and_task_row_and_selection_CE": 0.0001,
+      "per_row_primary_score_difference": 0.0001,
+      "reconstruction_predictions_counts_masks_groups_tokenization": "Exact",
+      "finiteness_frozen_adapter_state_source_restoration": "Hardstops",
+      "near_open": "Intentional attenuation/profile effects retained separately",
+      "strict_allclose": "Originaldiagnostics retained separately; no threshold changes",
+      "accepted_roundoff": false
+    },
+    "launch_preconditions": [
+      "Actualroot/029review of allnewfactor/source/model/bundle/memory/commandidentities",
+      "SEPARATE EXPLICIT ROOT ALLOCATION ofproposedB2GPU0; thisproposal grantsnone",
+      "Immediatelybeforelaunch: physicalprocess/driveroccupancy and sharedleasecheck; rootdisposition ofanyfailedlease; enoughdevicefreeforforecast",
+      "Recheck allsource/inputhashes; output/logmustnotexist; CPUmemory>=64GiB; NFSfree>=8GiBoutput+10GiBreserve",
+      "Existing maintainedsharedlease/hardwareguard must beused; nootherGPUexposed"
+    ],
+    "NFS_free_bytes_at_proposal": 60981772288,
+    "independent_review": "PENDING",
+    "allocation_status": "NOT ALLOCATED",
+    "launch_status": "NOT LAUNCHED",
+    "restrictions": [
+      "No automaticretry orprecision/rank/sequence/masking/scorerchange",
+      "No training/4Bcampaignlaunch orscientificacceptanceartifact",
+      "1.7B fitqualification and firstfullfitaudit remain4Bcampaign gates",
+      "Original4Bbasis/factors/failed evidence remainimmutable"
+    ]
+  },
+  "fixture_identity": {
+    "old_bundle": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/4B/control-fixtures-r1/fixture-bundle.json",
+      "sha256": "6bc4d28ef1d65b07f459fa69fd185ada31994d45b9dc47072acba84ec154b736"
+    },
+    "new_bundle": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/4B-fp64-svd-cast-r1/control-fixtures-r1/fixture-bundle.json",
+      "sha256": "c2e5c37db07bf998849dc03e698ab20cae0087c98c367f44ae3a2a82b269419f"
+    },
+    "bundle_changed_keys": [
+      "model_identity_sha256",
+      "identity_sha256"
+    ],
+    "semantic_examples_tasks_roles_protocols_candidates_scorers_identical": true,
+    "token_audit": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/4B-fp64-svd-cast-r1/control-fixtures-r1/token-audit.jsonl",
+      "sha256": "e46390a9cf3cfb574e97a7e3673f697bae7cf793e93c9c4f2dd5b0c3d012e775"
+    },
+    "numerical_batches": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/4B-fp64-svd-cast-r1/control-fixtures-r1/numerical-batches.pt",
+      "sha256": "e2de1443b1ba8ac0088c6c2bd92df0d9fc215a16c89ff973e51f13441ccdeda9"
+    },
+    "token_audit_byte_identical_to_original": true,
+    "numerical_batches_byte_identical_to_original": true,
+    "audit_continuations": 174,
+    "maximum_audited_teacher_forced_tokens": 191,
+    "numerical_shapes": [
+      [
+        1,
+        10
+      ],
+      [
+        1,
+        22
+      ],
+      [
+        1,
+        29
+      ],
+      [
+        3,
+        29
+      ]
+    ],
+    "numerical_target_counts": [
+      1,
+      1,
+      1,
+      3
+    ],
+    "collator_reported_metadata": {
+      "model": "Qwen/Qwen3-4B-Base",
+      "tokenizer_revision": "906bfd4b4dc7f14ee4320094d8b41684abff8539",
+      "max_length": 2048,
+      "pad_id": 151643,
+      "padding_side": "right",
+      "add_special_tokens": false,
+      "truncation": "reject",
+      "boundary": "shared answer_tokens"
+    },
+    "maximum_generation_context_bound": {
+      "task": "hotpotqa",
+      "example_id": "hotpotqa:train:2:5a8d7341554299441c6b9fe5",
+      "context_token_bound": 49
+    }
+  },
+  "memory_forecast": {
+    "status": "Conservative planning forecast only; no4BGPUmeasurement or allocation",
+    "source_FP32_backbone_parameter_bytes": 16089872384,
+    "original_MLP_weight_bytes": 10758389760,
+    "cached_full_factor_tensor_bytes_CPU_only": 13590650880,
+    "forms": {
+      "source": {
+        "registered_tensor_estimate_including_1MiB_buffer_allowance_bytes": 16090920960,
+        "temporary_activation_logits_GEMM_KV_allowance_bytes": 3221225472,
+        "peak_allocated_forecast_bytes": 19327352832,
+        "peak_reserved_forecast_bytes": 20937965568,
+        "non_PyTorch_context_allowance_bytes": 536870912,
+        "device_footprint_forecast_bytes": 21474836480
+      },
+      "source_repeat": {
+        "registered_tensor_estimate_including_1MiB_buffer_allowance_bytes": 16090920960,
+        "temporary_activation_logits_GEMM_KV_allowance_bytes": 3221225472,
+        "peak_allocated_forecast_bytes": 19327352832,
+        "peak_reserved_forecast_bytes": 20937965568,
+        "non_PyTorch_context_allowance_bytes": 536870912,
+        "device_footprint_forecast_bytes": 21474836480
+      },
+      "dense_svd": {
+        "registered_tensor_estimate_including_1MiB_buffer_allowance_bytes": 16090920960,
+        "temporary_activation_logits_GEMM_KV_allowance_bytes": 3221225472,
+        "peak_allocated_forecast_bytes": 19327352832,
+        "peak_reserved_forecast_bytes": 20937965568,
+        "non_PyTorch_context_allowance_bytes": 536870912,
+        "device_footprint_forecast_bytes": 21474836480
+      },
+      "factorized_open": {
+        "registered_tensor_estimate_including_1MiB_buffer_allowance_bytes": 18924288000,
+        "temporary_activation_logits_GEMM_KV_allowance_bytes": 3221225472,
+        "peak_allocated_forecast_bytes": 22548578304,
+        "peak_reserved_forecast_bytes": 24159191040,
+        "non_PyTorch_context_allowance_bytes": 536870912,
+        "device_footprint_forecast_bytes": 24696061952
+      },
+      "independent_near_open": {
+        "registered_tensor_estimate_including_1MiB_buffer_allowance_bytes": 18924288000,
+        "temporary_activation_logits_GEMM_KV_allowance_bytes": 3221225472,
+        "peak_allocated_forecast_bytes": 22548578304,
+        "peak_reserved_forecast_bytes": 24159191040,
+        "non_PyTorch_context_allowance_bytes": 536870912,
+        "device_footprint_forecast_bytes": 24696061952
+      },
+      "cutoff_near_open": {
+        "registered_tensor_estimate_including_1MiB_buffer_allowance_bytes": 18923183376,
+        "temporary_activation_logits_GEMM_KV_allowance_bytes": 3221225472,
+        "peak_allocated_forecast_bytes": 22548578304,
+        "peak_reserved_forecast_bytes": 24159191040,
+        "non_PyTorch_context_allowance_bytes": 536870912,
+        "device_footprint_forecast_bytes": 24696061952
+      },
+      "lora_zero": {
+        "registered_tensor_estimate_including_1MiB_buffer_allowance_bytes": 16096229376,
+        "temporary_activation_logits_GEMM_KV_allowance_bytes": 3221225472,
+        "peak_allocated_forecast_bytes": 19327352832,
+        "peak_reserved_forecast_bytes": 20937965568,
+        "non_PyTorch_context_allowance_bytes": 536870912,
+        "device_footprint_forecast_bytes": 21474836480
+      }
+    },
+    "proposed_device": {
+      "host": "bumbershoot2",
+      "physical_index": 0,
+      "UUID": "GPU-e2e1e952-fb87-773e-ce18-ef4b1fe0acb6",
+      "name": "NVIDIA GeForce RTX4090",
+      "observed_total_memory_MiB": 24564,
+      "observed_total_memory_bytes": 25757220864,
+      "allocated": false
+    },
+    "maximum_forecast_device_bytes": 24696061952,
+    "headroom_below_observed_capacity_bytes": 1061158912,
+    "derivation": "Static tensors from verified model/target counts plus1MiB buffer allowance; add3GiB for transient logits/attention/MLP/GEMM/KV, roundallocateduptowholeGiB; add1.5GiB allocator slack and0.5GiB nonPyTorch context",
+    "prior_measured_short_control_memory_1_7B": {
+      "source": {
+        "registered_bytes": 6882300416,
+        "peak_allocated_bytes": 7110183424,
+        "peak_reserved_bytes": 7790919680
+      },
+      "source_repeat": {
+        "registered_bytes": 6882300416,
+        "peak_allocated_bytes": 7110183424,
+        "peak_reserved_bytes": 7790919680
+      },
+      "dense_svd": {
+        "registered_bytes": 6882300416,
+        "peak_allocated_bytes": 7110183424,
+        "peak_reserved_bytes": 7786725376
+      },
+      "factorized_open": {
+        "registered_bytes": 8292962816,
+        "peak_allocated_bytes": 8520845824,
+        "peak_reserved_bytes": 9200205824
+      },
+      "independent_near_open": {
+        "registered_bytes": 8292962816,
+        "peak_allocated_bytes": 8520845824,
+        "peak_reserved_bytes": 9200205824
+      },
+      "cutoff_near_open": {
+        "registered_bytes": 8292275696,
+        "peak_allocated_bytes": 8520286720,
+        "peak_reserved_bytes": 9200205824
+      },
+      "lora_zero": {
+        "registered_bytes": 6885052928,
+        "peak_allocated_bytes": 7112935936,
+        "peak_reserved_bytes": 7795113984
+      }
+    },
+    "prior_evidence": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/1.7B-fp64-svd-cast-r1/prediction-controls-4090-r1-strict/controls.json",
+      "sha256": "5772b0b9cf2bc9cd6f4ceea7c21264b208b75ae723e68f76aebd87edacb41d18"
+    },
+    "limits": {
+      "largest_teacher_forced_audit_tokens": 191,
+      "largest_generation_context_bound": 49,
+      "numerical_shapes": [
+        [
+          1,
+          10
+        ],
+        [
+          1,
+          22
+        ],
+        [
+          1,
+          29
+        ],
+        [
+          3,
+          29
+        ]
+      ],
+      "task_and_candidate_batch_size": 1,
+      "autograd": "Numerical captures no_grad; maintained scorers inference_mode; no optimizer/backward",
+      "dense_reconstruction": "One matrix onGPU before movinginstalled dense model; factors/scratch do not coexist with a secondGPUmodel"
+    },
+    "residency_rules": [
+      "One installed form onGPU at a time",
+      "Unused original MLP modules remainCPU; cachedimmutable factor artifacts remainCPU",
+      "Dense source originals stayCPU and dense reconstruction uses one-matrixGPU scratch",
+      "Entire executionmodel returnsCPU before restoration; inactive replacement references are released; CUDAcache cleared betweenforms"
+    ],
+    "CPU_admission_bytes": 68719476736,
+    "output_admission_bytes": 8589934592,
+    "NFS_reserve_bytes": 10737418240,
+    "raw_capture_tensor_bytes_all_forms": 3914057728,
+    "no_feasibility_claim": "Allocator/kernel/context behavior requires actualmeasurement afterreviewandallocation; ifOOMorrequiredcriterionfailure, preserveevidence andstop withoutretry or changingprecision/rank/sequence/masks"
+  },
+  "validation": "All210sealedsourcehashesverified, frozenbundle/semantic/tokenbytescompared, memoryarithmeticchecked and bash-npassed; no newtests/modelreload/runtimechanges",
+  "accepted_roundoff": false,
+  "execution": {
+    "actual_029_review": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/audit/review-v28/4B-strict-plan-review-r1.json",
+      "sha256": "84e972e0181aa7401c6d87e6544f569f731ec7e198fe02a769bdb3013419ce0c"
+    },
+    "live_preflight": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/fp64-4B-strict-controls-review-r1/preflight-r1.json",
+      "sha256": "7bb44e8e0ae381aa6fdeae788b5d3c1bffa1c76ca055ce3ee0f4718a5debf083"
+    },
+    "launch": {
+      "status": "RUNNING \u2014 one exact strictzero-update4B control launched",
+      "uv_pid": 3970601,
+      "python_children": [
+        "3970604 3970601 /tmp/ticket024-peft-test/bin/python3 /millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/sources/fp64-preparation-r1/qualify_scaling_controls.py run --model-manifest /millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/4B-fp64-svd-cast-r1/model-manifest.json --model-manifest-sha256 d04528b1c10d3f6b40e2c2282129043cdfabdd99935d58f328bf256a1e63f720 --bundle /millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/4B-fp64-svd-cast-r1/control-fixtures-r1/fixture-bundle.json --bundle-sha256 c2e5c37db07bf998849dc03e698ab20cae0087c98c367f44ae3a2a82b269419f --source-manifest /millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/sources/fp64-preparation-r1/source-manifest.json --source-manifest-sha256 ba172fbadc1d0abe5e1bf8681ac5e263d8221f22af07b0505850c2ad589c68e1 --output /millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/4B-fp64-svd-cast-r1/prediction-controls-4090-r1-strict --device cuda:0 --host bumbershoot2 --gpu-uuid GPU-e2e1e952-fb87-773e-ce18-ef4b1fe0acb6 --lease-root /millcreek/home/sunil/nyu-artifacts/science-dl/scaling/device-leases"
+      ],
+      "exec_session_id": 44190,
+      "launch_record_unix": 1793352386.797615,
+      "plan": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/fp64-4B-strict-controls-review-r1/plan.json",
+        "sha256": "d5c7c100fed642209e7ba484f3230fa22fb3a9d7dda3c473dabc3365a04c2330"
+      },
+      "script": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/fp64-4B-strict-controls-review-r1/run-4B-strict.sh",
+        "sha256": "f4325b305875b42e92e94c6242f300bdafd3d0218bc56a0f80a33a44f67e97ef"
+      },
+      "source_manifest": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/sources/fp64-preparation-r1/source-manifest.json",
+        "sha256": "ba172fbadc1d0abe5e1bf8681ac5e263d8221f22af07b0505850c2ad589c68e1"
+      },
+      "actual_029_PASS": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/audit/review-v28/4B-strict-plan-review-r1.json",
+        "sha256": "84e972e0181aa7401c6d87e6544f569f731ec7e198fe02a769bdb3013419ce0c"
+      },
+      "preflight": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/fp64-4B-strict-controls-review-r1/preflight-r1.json",
+        "sha256": "7bb44e8e0ae381aa6fdeae788b5d3c1bffa1c76ca055ce3ee0f4718a5debf083"
+      },
+      "output": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/4B-fp64-svd-cast-r1/prediction-controls-4090-r1-strict",
+      "console": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/4B-fp64-svd-cast-r1/prediction-controls-4090-r1-strict-console.log",
+      "allocated_device": "bumbershoot2/GPU-e2e1e952-fb87-773e-ce18-ef4b1fe0acb6",
+      "lease_observed": {
+        "job": "prediction-controls-4090-r1-strict",
+        "pid": 3970604,
+        "status": "active",
+        "updated_unix": 1793352377.8810942
+      },
+      "lease_reference": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/device-leases/leases.json",
+        "sha256": "a75d9fdb295e85a2da4b70fc03d52b50877ebc2b73c19b5deb5cff2857e7190c"
+      },
+      "strict_criteria_unchanged": true,
+      "collect_ce_violations": false,
+      "optimizer_steps": 0,
+      "accepted_roundoff": false,
+      "automatic_retry": false,
+      "training_or_campaign_permission": false,
+      "orchestrator_thread_id": "01a1660c-aec5-70f0-a0ec-43f3ebf4253d",
+      "metadata_note": "This identifier names the root Codex conversation; it is not an authentication credential. Immutable original launch evidence is unchanged."
+    },
+    "frozen_proposal_metadata_preserved": true,
+    "automatic_retry": false,
+    "accepted_roundoff": false,
+    "outcome": {
+      "results_registry": "fp64-4B-strict-results-r1.json",
+      "summary": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/fp64-4B-strict-controls-review-r1/results-summary-r1.json",
+        "sha256": "429034e46065468d5abed5695a0df6674a88fed5817b452eb51b6a23348d9d48"
+      },
+      "processes": "endedexit0",
+      "lease": "released",
+      "roundoff_candidate_checks_passed": true,
+      "accepted_roundoff": false,
+      "independent_numerical_acceptance": {
+        "accepted_roundoff": true,
+        "scope": "Bounded4B zero-update numerical/prediction/initialization/state fixtures only",
+        "artifact": {
+          "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/4B-fp64-svd-cast-r1/scientific-numerical-acceptance-v2.json",
+          "sha256": "8da50820110d8d0a586aa51049bd3b21ac92907a403b5a5a3213411241fb27e2"
+        },
+        "actual_independent_review": {
+          "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/audit/review-v34/actual-4B-strict-controls-r1.json",
+          "sha256": "3e894ef40898d8c39fcafb4fe00c4fc94e803aa799f377a15ae7b42ba2f4761b"
+        },
+        "raw_controls_accepted_roundoff": false,
+        "training_or_campaign_permission": false
+      }
+    },
+    "launch_is_historical_observation": true
+  }
+}

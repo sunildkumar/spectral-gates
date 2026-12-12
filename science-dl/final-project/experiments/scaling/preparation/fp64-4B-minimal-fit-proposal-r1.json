@@ -1,0 +1,390 @@
+{
+  "schema_version": 1,
+  "status": "CPU-only proposal; no executable plan, queue, lease or GPU launch",
+  "shared_worker": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/owner-fastpath/sources/b96828a5f3da52188f5848d7489511c4e542f0a8/source-manifest.json",
+    "sha256": "cced3ba64645213e07ba778d506305a7397b7872123cfa1b68884df84f0c8d89"
+  },
+  "source_head": "b96828a5f3da52188f5848d7489511c4e542f0a8",
+  "inspected_code": {
+    "prepare_scaling_qualification.py": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/owner-fastpath/sources/b96828a5f3da52188f5848d7489511c4e542f0a8/prepare_scaling_qualification.py",
+      "sha256": "50f40f845ba62269fa33f167cd172a2b16f4f6c1cac6c73c54699e5d7be7cdb7"
+    },
+    "supervised_campaign.py": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/owner-fastpath/sources/b96828a5f3da52188f5848d7489511c4e542f0a8/supervised_campaign.py",
+      "sha256": "39f49165d66a41efd3e1c54e448b2333e1192be4eb0ab0515b80c8cce7c3b728"
+    },
+    "gate_training.py": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/owner-fastpath/sources/b96828a5f3da52188f5848d7489511c4e542f0a8/gate_training.py",
+      "sha256": "4a289b592b65665f7d02502ef1a48716ea9c9242447772e82fe379dfd7f30df7"
+    },
+    "qwen_gates.py": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/owner-fastpath/sources/b96828a5f3da52188f5848d7489511c4e542f0a8/qwen_gates.py",
+      "sha256": "79806323d566028bbf05628736e642b361ebbbe4a14a9110c1d625f8bc3cb9d4"
+    },
+    "spectral_gating.py": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/owner-fastpath/sources/b96828a5f3da52188f5848d7489511c4e542f0a8/spectral_gating.py",
+      "sha256": "8c6a9803155c6d886fec8462b125d3d239125af5afece5a4e0799599f14a523f"
+    },
+    "lora_adapters.py": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/owner-fastpath/sources/b96828a5f3da52188f5848d7489511c4e542f0a8/lora_adapters.py",
+      "sha256": "80664c11d47131cbbb100cdda2736686c21f4b9983115c22231e8e48d210dcac"
+    },
+    "gate_data.py": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/owner-fastpath/sources/b96828a5f3da52188f5848d7489511c4e542f0a8/gate_data.py",
+      "sha256": "d917d77bcff306eb83a19c8f870d79a601ba3b6ccf5028357fd342bc11a374fb"
+    },
+    "supervised_tasks.py": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/owner-fastpath/sources/b96828a5f3da52188f5848d7489511c4e542f0a8/supervised_tasks.py",
+      "sha256": "460533ea715e49fa9ad610178c4063029ddcab0aa90d0bea3a86b93e6443cb6a"
+    }
+  },
+  "existing_CPU_inputs": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-cpu-inputs-r1/input-receipt.json",
+    "sha256": "8a79659219d4e0a3287dd29c55675089916d5705811358f19bc56a24c955e004"
+  },
+  "model_spec": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/4B-fp64-svd-cast-r1/model-manifest.json",
+    "sha256": "d04528b1c10d3f6b40e2c2282129043cdfabdd99935d58f328bf256a1e63f720"
+  },
+  "model_identity_sha256": "529d3e42e24332d3f232eea50a31d1786a59b7c3991691fafb6ff1f09adadb98",
+  "numerical_acceptance": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/4B-fp64-svd-cast-r1/scientific-numerical-acceptance-v2.json",
+    "sha256": "8da50820110d8d0a586aa51049bd3b21ac92907a403b5a5a3213411241fb27e2"
+  },
+  "contract": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket022/campaign-v3/manifest.json",
+    "sha256": "5dd3276c58412f72c3fa10b77996075c0ca1838d5e020e35a9df0259fb0890f5",
+    "identity_sha256": "9bf236ddf37d583cdd9cbcbe240e136e70334f8241f835e319a68b443e33999c"
+  },
+  "fixture_declaration": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/fixtures/task-fixture-declaration-v1.json",
+    "sha256": "d9562cc2d053e40bddd72aaa26af0fbf4b1d7dfde1a106bb6b87ba58a50deaeb"
+  },
+  "fixtures": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-cpu-inputs-r1/fixtures.json",
+    "sha256": "743a145e0a66755c36c103ac1504f8bf76275312c68860067a66c19e3099f5af"
+  },
+  "sequence_length_audit": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-cpu-inputs-r1/length-audit.json",
+    "sha256": "2bd210627dae6ed541a5ccec8b9ffcfc3eb4abd778aba111fc47d45bf1845382"
+  },
+  "existing_input_API_AST_equivalence_c075_to_b968": {
+    "prepare_scaling_qualification.py:qualification_shape_inputs": true,
+    "prepare_scaling_qualification.py:fixture_inputs": true,
+    "supervised_campaign.py:qualification_shapes": true,
+    "supervised_campaign.py:expected_exposure": true,
+    "gate_training.py:RunConfig": true,
+    "gate_training.py:AnswerCrossEntropy": true
+  },
+  "proposed_device_NOT_allocated": {
+    "host": "bumbershoot2",
+    "physical_index": 1,
+    "uuid": "GPU-78f61f97-3526-216d-f682-95adf299afe8",
+    "model": "RTX 4090",
+    "observed_prior_capacity_MiB": 24564,
+    "current_availability_checked": false,
+    "execution": "Three methods serially, one fresh process/model and unique output per method."
+  },
+  "runtime": {
+    "environment": "/tmp/ticket024-peft-test",
+    "prior_manifest": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/1.7B-bounded325-stress512-r1/rtx4090-micro1/runtime.json",
+      "sha256": "a814035682ca31f3e41d014675cadc99523d17a51452e974db3bc4a6d21f58d1"
+    },
+    "command_policy": "uv run --no-sync --locked; no environment changes; exact runtime rebind before launch",
+    "source_and_runtime_during_existing_jobs": "Immutable; proposed changes must use a separate new sealed source."
+  },
+  "numerics": {
+    "dtype": "float32",
+    "attention": "eager",
+    "TF32": false,
+    "use_cache": false,
+    "quantization": false,
+    "truncation": "reject",
+    "originals_on_cpu": true,
+    "cached_factor_files_on_CPU": true,
+    "one_registered_execution_form_on_GPU": true,
+    "activation_checkpointing": "Proposed explicit opt-in; unavailable in unchanged b968"
+  },
+  "jobs_proposed": [
+    {
+      "formulation": "independent",
+      "learning_rate": 0.3,
+      "trainable_parameters": 276480
+    },
+    {
+      "formulation": "cutoff",
+      "learning_rate": 0.3,
+      "trainable_parameters": 108
+    },
+    {
+      "formulation": "lora",
+      "learning_rate": 0.0003,
+      "trainable_parameters": 1327104
+    }
+  ],
+  "cost": {
+    "tasks_with_optimizer_updates": [
+      "counterfact"
+    ],
+    "methods": 3,
+    "main_updates": 9,
+    "exact_replay_updates": 3,
+    "total_optimizer_operations": 12,
+    "main_fitting_examples_per_method": 384,
+    "main_fitting_examples_total": 1152,
+    "replay_examples_per_method": 128,
+    "replay_examples_total": 384,
+    "shape_forward_backward_probes": 9,
+    "shape_optimizer_updates": 0,
+    "larger_microbatch_jobs": 0,
+    "additional_task_fit_jobs": 0,
+    "assessment_scoring": false,
+    "LR_grid": false
+  },
+  "shape_scope": {
+    "actual_fitting_maximum": 297,
+    "audited_all_role_bound": 325,
+    "tokenizer_rejection_limit_unchanged": 2048,
+    "physical_padded_probe_length": 325,
+    "no_unused_2048_or_512_stress": true,
+    "assessment_boundary": "Do not load assessment row. Pad the real 297-token fitting row to325 using input pad ID, attention0, labels-100; preserve actual297 inputs/targets and compare CE <=1e-4.",
+    "limit": "325 coverage is an audited bound plus padded fitting-backward probe, not an actual assessment result or exhaustive task/backward equivalence proof."
+  },
+  "memory": {
+    "unit": "GiB = 2**30 bytes",
+    "measured_4B_backward_peak": null,
+    "static": {
+      "1.7B": {
+        "source_backbone_bytes": 6882299904,
+        "dense_MLP_bytes": 4227858432,
+        "U_s_Vh_bytes": 5637832704,
+        "spectral_static_bytes_excluding_small_auxiliary_buffers": 8292274176,
+        "spectral_static_GiB": 7.722782135009766,
+        "lora_static_GiB": 6.412204742431641,
+        "evidence": {
+          "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/1.7B-fp64-svd-cast-r1/actual-model-cpu.json",
+          "sha256": "1d63ec23ee14de672c81f039193e2aa8cda8f2429804e335fefa895d23eb920d"
+        }
+      },
+      "4B": {
+        "source_backbone_bytes": 16089872384,
+        "dense_MLP_bytes": 10758389760,
+        "U_s_Vh_bytes": 13590650880,
+        "spectral_static_bytes_excluding_small_auxiliary_buffers": 18922133504,
+        "spectral_static_GiB": 17.622610092163086,
+        "lora_static_GiB": 14.989805221557617,
+        "evidence": {
+          "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/4B-fp64-svd-cast-r1/actual-model-cpu.json",
+          "sha256": "1fefe33c947b84e6fb3f289996c8f78c16f70c2a82a2fb728f3fb1b8bc373b39"
+        }
+      }
+    },
+    "prior_measured_1p7B_shapes": {
+      "independent": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/1.7B-bounded325-stress512-r1/rtx4090-micro1/qualify/counterfact-independent-qualify-lr0.3/report.json",
+        "sha256": "5bafc7f0b78dd22841f2f428143845a5c1366a5e5588e7e3c519a8d2e2dc0b19",
+        "representative_tokens": 10,
+        "representative_peak_allocated_bytes": 8355981312,
+        "297_peak_allocated_bytes": 10265490432,
+        "512_peak_allocated_bytes": 11703006720
+      },
+      "cutoff": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/1.7B-bounded325-stress512-r1/rtx4090-micro1/qualify/counterfact-cutoff-qualify-lr0.3/report.json",
+        "sha256": "5b7b5f0e08df11ae7d1246e1d6e035a4da767911d0f88f80f50f8208aebbc7a6",
+        "representative_tokens": 10,
+        "representative_peak_allocated_bytes": 8355465216,
+        "297_peak_allocated_bytes": 10266317824,
+        "512_peak_allocated_bytes": 11702490624
+      },
+      "lora": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/1.7B-bounded325-stress512-r1/rtx4090-micro1/qualify/counterfact-lora-qualify-lr0.0003/report.json",
+        "sha256": "c7818db145fdd782b6c1ddd4b159e898399b34bee37939629277aa1c5b61f1ba",
+        "representative_tokens": 10,
+        "representative_peak_allocated_bytes": 7010031104,
+        "297_peak_allocated_bytes": 8992132096,
+        "512_peak_allocated_bytes": 10478196736
+      }
+    },
+    "forecast_method": "Subtract actual1.7 static from measured10-token peak; add measured10-to297 activation increment linearly extrapolated to325; scale residual by depth*MLP width ratio2.035714 through depth*query-head ratio2.571429; add exact4B static. This is a calibration envelope, not a guaranteed upper bound.",
+    "forecast_limits": "Eager attention scales quadratically; linear325 extrapolation may underpredict. CUDA workspaces, factor validation/reload, transient references and allocator fragmentation can peak separately. Device capacity is23.98828125GiB, not24GiB free. Adapter moments/gradients are extra. Whole-device peaks require measurement.",
+    "forecasts": {
+      "independent": {
+        "unchanged_b968_allocated_325_GiB_range": [
+          21.716839179760072,
+          22.79426788702244
+        ],
+        "allocator_reserve_allowance_GiB": 1.0,
+        "CUDA_context_external_allowance_GiB": 0.5,
+        "whole_device_325_GiB_range": [
+          23.216839179760072,
+          24.29426788702244
+        ],
+        "adapter_gradient_plus_two_Adam_moments_GiB": 0.00308990478515625,
+        "note": "Adapter states are small but additional; not full-backbone gradients/Adam.",
+        "proposed_checkpoint_allocated_GiB_range": [
+          19.0,
+          21.0
+        ],
+        "proposed_checkpoint_whole_device_GiB_range": [
+          20.5,
+          22.5
+        ]
+      },
+      "cutoff": {
+        "unchanged_b968_allocated_325_GiB_range": [
+          21.71865633805039,
+          22.79656324486284
+        ],
+        "allocator_reserve_allowance_GiB": 1.0,
+        "CUDA_context_external_allowance_GiB": 0.5,
+        "whole_device_325_GiB_range": [
+          23.21865633805039,
+          24.29656324486284
+        ],
+        "adapter_gradient_plus_two_Adam_moments_GiB": 1.2069940567016602e-06,
+        "note": "Adapter states are small but additional; not full-backbone gradients/Adam.",
+        "proposed_checkpoint_allocated_GiB_range": [
+          19.0,
+          21.0
+        ],
+        "proposed_checkpoint_whole_device_GiB_range": [
+          20.5,
+          22.5
+        ]
+      },
+      "lora": {
+        "unchanged_b968_allocated_325_GiB_range": [
+          19.351253932361402,
+          20.499003593099243
+        ],
+        "allocator_reserve_allowance_GiB": 1.0,
+        "CUDA_context_external_allowance_GiB": 0.5,
+        "whole_device_325_GiB_range": [
+          20.851253932361402,
+          21.999003593099243
+        ],
+        "adapter_gradient_plus_two_Adam_moments_GiB": 0.01483154296875,
+        "note": "Adapter states are small but additional; not full-backbone gradients/Adam.",
+        "proposed_checkpoint_allocated_GiB_range": [
+          16.5,
+          18.5
+        ],
+        "proposed_checkpoint_whole_device_GiB_range": [
+          18.0,
+          20.0
+        ]
+      }
+    },
+    "unchanged_path_recommendation": "Do not advertise unchanged b968 spectral training as safely fitting24GB: spectral forecast plus1GiB reserve/.5GiB context reaches about24.3GiB; uncertain margin motivates reviewed checkpoint opt-in before the single proposed qualification.",
+    "checkpoint_forecast_basis": "Engineering estimate, not a measured saving: block-boundary hidden states36*325*2560*4 ~=0.112GiB, one recomputed decoder block plus full151936-vocabulary logits/CE and workspace above17.623GiB spectral or14.990GiB LoRA static. Keep19-21GiB spectral/16.5-18.5GiB LoRA allocated envelope; reserve/context additional.",
+    "required_measurement": "Collect allocated AND reserved peaks separately for all3 shapes, training, selected reload and exact replay, plus sampled whole-device high-water observation. Existing report tail resets can omit earlier shape peaks; use max across saved phase/shape evidence and label sampling limitations."
+  },
+  "minimal_checkpoint_opt_in_proposal": {
+    "implementation_performed_here": false,
+    "base": "shared b968 worker; preserve existing fitting, scoring, state, codecs and replay",
+    "changes": [
+      "Add boolean RunConfig.gradient_checkpointing=False. Thread it into TrainingArguments and numerics identity; reject nonboolean. False preserves existing behavior and old replay/checkpoint compatibility. Normalize legacy missing field toFalse when comparing old checkpoint identities.",
+      "For true, explicitly enable maintained Qwen gradient checkpointing with gradient_checkpointing_kwargs={'use_reentrant':False}, preserving RNG state; avoid forced input/embedding gradients. Keep use_cache=False, FP32/eager and all frozen flags.",
+      "Reconcile GateTrainer.__init__ unconditional checkpoint disable and TrainingArguments hardcodedFalse. Ensure checkpointing is active before shape probes, not only when Trainer.train later enables it.",
+      "In shape_probe preserve module train/eval modes, run the forward/backward in training mode for enabled checkpointing, assert active decoder checkpointing and finite adapter gradients, then restore modes in finally. Current eval-mode probe otherwise bypasses maintained Qwen checkpoint execution.",
+      "Checkpoint/replay identity records actual mode. Re-enable consistently on selected reload/recovery where needed; a replay within the chosen mode remains exact under unchanged required state checks. Never treat cross-mode numerical closeness as exact replay."
+    ],
+    "focused_CPU_objective_check_before_freeze": {
+      "model": "Existing actual tiny-Qwen/PEFT tests, parameterized only independent/cutoff/LoRA; no new framework",
+      "paired_setup": "Identical frozen weights/factors/adapter state, seeds, two unequal answer lengths, train mode, dropout0, use_cacheFalse; checkpoint off/on non-reentrant.",
+      "assertions": [
+        "Same valid masks/counts/order and exact answer-window denominator; compare logits, summed answer NLL, normalized objective and every adapter gradient with rtol1e-5/atol1e-7 in FP32 CPU.",
+        "Compare one Adam update and resulting adapter state under identical optimizer/rate. Backbone/factor hashes identical; optimizer parameter set equals adapter set.",
+        "No missing/nonfinite gradients; zero-initial LoRA A gradient may be zero on first update. Actual three-update GPU qualification still requires both A and B learning as existing worker does.",
+        "Default-off path unchanged; true mode recorded in run/reload identity and mismatched-mode resume rejected; force exception through shape probe to verify mode restoration."
+      ],
+      "pass_claimed": false
+    },
+    "official_checkpoint_reference": "https://docs.pytorch.org/docs/stable/checkpoint",
+    "why_non_reentrant": "Works without requiring frozen decoder inputs to require gradients; supported maintained autograd path. Inspect actual installed implementation and validate, do not infer qualification from current online docs alone."
+  },
+  "retained_actual_acceptance_checks": [
+    "Model/source/factor identity and all108 ordered MLP targets; trainables276480/108/1327104 for independent/cutoff/LoRA.",
+    "Micro1 x accumulation128, exactly3 updates with declared384-row order/input6545/answer390 exposure per method; no data or objective truncation.",
+    "Finite losses/adapter gradients, nonzero adapter update, exact optimizer adapter membership, frozen backbone/factors throughout; LoRA zero-update exact and A/B learning checks retained.",
+    "Representative10, actual fitting297 and padded325 backward probes per method; preserve valid mask/count/CE bound1e-4.",
+    "Bounded4-group CounterFact selection, selected snapshot reload score/CE agreement1e-6, declared fitting diagnostic membership and state/device coherence.",
+    "One exact replay per method: gates/adapter+Adam+schedule+position plus exposure/selection/patience/RNG/selected snapshot/tokenization state; existing strict checks unchanged.",
+    "Source restoration, originalsCPU/executionGPU, no inactive factor handle onGPU; aggregate peak evidence across all phases, not report-tail training peak alone."
+  ],
+  "next_step": "Lead/root review this proposal; implement only explicit maintained opt-in with focused objective check if accepted, seal new source/runtime and freeze exactly3 existing-worker jobs. Root allocation+exactreview required before GPU. First actual1.7B full-fit PASS still gates4B campaign; proposal review can proceed in parallel.",
+  "GPU_launches_here": 0,
+  "model_instances_here": 0,
+  "optimizer_updates_here": 0,
+  "new_assessment_reads_or_scoring_here": false,
+  "campaign_permission": false,
+  "common_job_fields": {
+    "task": "counterfact",
+    "mode": "qualify",
+    "proposed_additional_RunConfig_field": {
+      "gradient_checkpointing": true
+    },
+    "effective_batch": 128,
+    "evaluation_batch": 1,
+    "fitting_diagnostic_limit": 32,
+    "qualification_selection_groups": 4,
+    "verify_portable_replay": true,
+    "qualification_training": {
+      "source": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-cpu-inputs-r1/fixtures.json",
+        "sha256": "743a145e0a66755c36c103ac1504f8bf76275312c68860067a66c19e3099f5af"
+      },
+      "JSON_pointer": "/training_exposure/counterfact",
+      "committed_fitting_examples": 384,
+      "input_tokens": 6545,
+      "answer_tokens": 390,
+      "ordered_ids_sha256": "5e34b7a23053740f12c8858b93807c4627e561fdcc6f2300ef2dda3ca6886933"
+    },
+    "qualification_shapes": {
+      "representative": {
+        "task": "counterfact",
+        "example_id": "0:0",
+        "row_sha256": "c40394fe79532be8771fb71264f73e1913147a642ecbc126d22a2396d3db85bc"
+      },
+      "longest_observed": {
+        "task": "bios_gender",
+        "example_id": "bios_gender:dev:4914",
+        "row_sha256": "a741e3ab3d341e4a7d6efb6bfba93468367b79ebe9d72c31c7aa0f725aeb5a0c",
+        "tokens": 297
+      },
+      "supported_325": {
+        "task": "bios_gender",
+        "example_id": "bios_gender:dev:4914",
+        "row_sha256": "a741e3ab3d341e4a7d6efb6bfba93468367b79ebe9d72c31c7aa0f725aeb5a0c",
+        "tokens": 297,
+        "padded_length": 325
+      }
+    },
+    "campaign_supported_length": 325,
+    "main_optimizer_updates": 3,
+    "exact_replay_optimizer_updates": 1,
+    "rates_scope": "Fixed qualification probes, not a 4B LR sweep or selected campaign LR.",
+    "run_config_b968_fields": {
+      "initialization_seed": 11,
+      "training_seed": 13,
+      "shuffle_seed": 17,
+      "scheduler": "cosine",
+      "microbatch_size": 1,
+      "accumulation_steps": 128,
+      "max_steps": 3,
+      "optimizer": "adam",
+      "warmup_steps": 0,
+      "max_grad_norm": 0.0,
+      "adam_beta1": 0.9,
+      "adam_beta2": 0.999,
+      "adam_epsilon": 1e-08,
+      "save_steps": 1,
+      "validation_steps": 1,
+      "logging_steps": 1,
+      "save_total_limit": 2
+    }
+  }
+}

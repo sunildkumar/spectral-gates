@@ -1,6 +1,11 @@
 # 028: Prepare and qualify Qwen3-1.7B and Qwen3-4B Base
 
-**Status:** Planned; specification only. **Dependencies:** 027's agreed artifact
+**Status:** In progress; both CPU model/factor preparations and actual source
+identity checks passed. GPU numerical, training, task and performance qualification
+remain unverified; no campaign launch or merge is authorized. See the
+[preparation guide](../SCALING_PREPARATION.md) and
+[CPU evidence](../experiments/scaling/preparation/status-v1.json).
+**Dependencies:** 027's agreed artifact
 contract; final qualification uses its reviewed implementation. Independent audit: 029.
 
 ## Preparation
