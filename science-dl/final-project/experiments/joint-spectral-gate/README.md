@@ -63,15 +63,60 @@ specialist archive uses the native assessment role, whose ordered example and
 group IDs match this common assessment. The normalized T/F metric and its
 underlying scoring protocol match.
 
+## Qwen3-4B Base
+
+The joint fit trained 276,480 gate values across 108 MLP
+projections. The validation score plateau stopped training at update
+2,288, which also supplied the selected checkpoint. All eight tasks
+received 36,608 example presentations each and
+every frozen fitting example was visited. The selected gate reloaded exactly,
+and all four ranks verified restoration of the original dense backbone.
+
+| Common assessment | Dense base (%) | Initial gate (%) | Joint gate (%) | Same-task gate (%) |
+|---|---:|---:|---:|---:|
+| CounterFact | 28.45 | 28.22 | 58.35 | 63.35 |
+| HotpotQA | 21.82 | 21.78 | 18.51 | 24.59 |
+| FEVER | 75.71 | 76.02 | 82.89 | 84.62 |
+| Bios Gender | 99.41 | 99.41 | 99.65 | 99.76 |
+| Bios Profession | 79.53 | 80.01 | 91.91 | 92.71 |
+| Epistemic | 59.00 | 60.00 | 99.33 | 100.00 |
+| WikidataQA | 52.27 | 52.62 | 84.26 | 88.30 |
+| TruthfulQA T/F | 55.48 | 55.41 | 85.28 | 86.42 |
+| Equal-task mean | 58.96 | 59.18 | 77.52 | 79.97 |
+
+The joint gate gained 18.56 percentage points over the dense
+base and finished 2.45 points below the specialist
+mean. HotpotQA was the only task where the joint gate scored below the dense
+base. The largest gaps to the same-task gates were on HotpotQA, CounterFact,
+and WikidataQA. The [4B paired summary](4b-paired-summary.json) records evidence
+hashes and paired assessment-group bootstrap intervals. The specialists are
+historical fits with identical ordered assessment membership. TruthfulQA uses
+question-macro normalized true/false probability.
+
+Four A100 80 GB replicas trained one shared gate using the original global
+batch of 128. The successful attempt took 15.03 hours wall time and 60.12
+allocated GPU-hours. This includes 5.75 wall hours on optimizer updates,
+7.49 on validation, and 1.60 on final assessments. The earlier attempt used
+1.64 additional GPU-hours and stopped at a collective timeout during initial
+validation before any optimizer update. Both attempts and the recovery are
+preserved in the execution record. The four leases were released after final
+assessment. Execution artifacts honor the shared storage prefix
+`/millcreek/home/sunil/nyu-artifacts/science-dl/ticket036` under
+`4.0b-four-a100-r1` and `4.0b-four-a100-r2`. The accepted run binds source
+`14cdc076a28cd7e16a9f58a243ad7796f93e4638` and plan identity
+`f4046477fca7eb7125a5d643ea12f846552ddca39e015fe68fd81a013dbe468c`.
+
 ## Cross-size comparison
 
 | Model | Dense base (%) | Joint gate (%) | Same-task gates (%) | Joint minus base (pp) | Joint minus same-task (pp) |
 |---|---:|---:|---:|---:|---:|
 | 0.6B | 45.92 | 73.51 | 74.39 | +27.59 | -0.88 |
 | 1.7B | 54.28 | 75.58 | 76.90 | +21.30 | -1.32 |
+| 4B | 58.96 | 77.52 | 79.97 | +18.56 | -2.45 |
 
-One joint gate approached the mean of the eight task-specific gates at both
-sizes. The 1.7B joint score was 2.07 percentage points higher, alongside a
-larger dense-base score and a smaller gain over that base. These are descriptive
-comparisons across two single-seed fits with different training exposure.
-Ticket 034 supplies a 0.6B held-out median comparator.
+One joint gate approached the mean of the eight task-specific gates across
+all three sizes. The joint score rose from 73.51% at 0.6B to 77.52% at 4B
+as the dense-base score also rose. The gain over the dense base narrowed,
+and the gap to same-task gates increased with size in these runs. These
+are descriptive comparisons across single-seed fits with different training
+exposure. Ticket 034 supplies a 0.6B held-out median comparator.
