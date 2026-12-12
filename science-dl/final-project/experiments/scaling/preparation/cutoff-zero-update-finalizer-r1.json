@@ -1,0 +1,160 @@
+{
+  "status": "Exact finalizer plan bound to actual own-cutoff proof and independent029 PASS; separate bound-plan approval and actual finalization acceptance required",
+  "source": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-cutoff-firstfit-finalization-r1/sources/27668ff78c6134061a35b2bb7b6b7219decab5b0/source-manifest.json",
+    "sha256": "e17583fecf911eb713ad1a6fffbfaf747e5594f0e5fb1b54669cfbbf4a8c325b"
+  },
+  "source_head": "27668ff78c6134061a35b2bb7b6b7219decab5b0",
+  "base_source": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/evaluation-deduplication/within-fit-r2/source/source-manifest.json",
+    "sha256": "3cf4219a1388c24f5521ec73377f9e103420780863630cde5c98ef26b6637992"
+  },
+  "base_files_unchanged": 207,
+  "original_report": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-cutoff-firstfit-FC0-c5-resource-alternative-r1/first1/fit/fever-cutoff-fit-lr1/report.json",
+    "sha256": "dee349ecdb532ed4785900b821452405288c2b6f5bf50755b9ec720593105568"
+  },
+  "original_files_hash_bound": 70,
+  "original_failure_preserved": true,
+  "selected_step": 54,
+  "final_step": 126,
+  "scalar_cutoff_states_checked": 108,
+  "cutoff_temperature_bound_buffers_match_initial": true,
+  "runtime": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-checkpoint325-A100-twoGPU-micro1-r2/runtime-expected.json",
+    "sha256": "e1ee12be0d8218a43068ebfba80a91f355ab42efa9e848d85e828dde86696d6c"
+  },
+  "device": {
+    "host": "floodcity",
+    "physical_index": 0,
+    "uuid": "GPU-99a8056a-a202-2247-a469-58244896e077",
+    "model": "A100 80GB"
+  },
+  "required_proof_plan": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-cutoff-CPU-investigation-r1/controlled-proof-PROPOSED-plan.json",
+    "sha256": "23b68cdf19d759777a90ea1b4a35b05c989cdee6264345b00dd0dce904df68dc"
+  },
+  "required_comparison_path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-cutoff-controlled-proposal-r1/actual-comparison/comparison.json",
+  "proof_verdict_contract": "Independent029 actual_proof_passed true, comparison_sha256 matches exact owncutoff comparison; checks.raw_rng_components all4 true and checks.no_reclassification_or_finalization true",
+  "forward_work": "OwnFC0 full dense FEVER1964rows batch1 once; NO B1base reuse or selected/initial rescoring",
+  "optimizer_updates": 0,
+  "CPU_tests": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/cutoff-finalizer-cpu-tests-r1.xml",
+    "sha256": "0a23e542096962e5741ab1f32d269260f60fcf7800bdb339d0d864205e995ad8"
+  },
+  "cost_lineage_regression": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/cutoff-finalizer-cost-lineage-tests-r1.xml",
+    "sha256": "1dc1271e7f81ef005b706873e2d8375465c56d2e87ce957cc2d5cc9f76b5db93"
+  },
+  "freeze_command_after_actual_proof_acceptance": "CUDA_VISIBLE_DEVICES='' UV_PROJECT_ENVIRONMENT=/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/runtimes/floodcity-peft-0.21.0-r1 uv run --no-sync --locked --project /millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-cutoff-firstfit-finalization-r1/sources/27668ff78c6134061a35b2bb7b6b7219decab5b0 python /millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-cutoff-firstfit-finalization-r1/prepare-finalizer.py --proof-verdict <actual029cutoffverdict.json>",
+  "GPU_launches_by028": 0,
+  "remaining7": "CLOSED pending own actual proof/finalization acceptance",
+  "preparation_script": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-cutoff-firstfit-finalization-r1/prepare-finalizer.py",
+    "sha256": "fd758d693b871ca8e1384e5da291bfdd19dac34a012391af26a8ff7d30823375"
+  },
+  "controlled_proof_launcher": {
+    "status": "Exact executable proof launcher prepared; root accepts design only; execution remains root+029 review/freshFC0lease gated",
+    "plan": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-cutoff-CPU-investigation-r1/controlled-proof-PROPOSED-plan.json",
+      "sha256": "23b68cdf19d759777a90ea1b4a35b05c989cdee6264345b00dd0dce904df68dc"
+    },
+    "launcher": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-cutoff-CPU-investigation-r1/commands/run-controlled-proof-FC0.sh",
+      "sha256": "68c8ecf947d9196b4cb154793f2b7f2e3fa36322f834d7e370b755173f498949"
+    },
+    "driver": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-reporting-ownership-r2/source/diagnose_saved_replay.py",
+      "sha256": "4d7a193780352c5514c6333b36b4ba75bfe692c66cf3fb92967f1873a71ffffd"
+    },
+    "source": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/evaluation-deduplication/within-fit-r2/source/source-manifest.json",
+      "sha256": "3cf4219a1388c24f5521ec73377f9e103420780863630cde5c98ef26b6637992"
+    },
+    "runtime": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-checkpoint325-A100-twoGPU-micro1-r2/runtime-expected.json",
+      "sha256": "e1ee12be0d8218a43068ebfba80a91f355ab42efa9e848d85e828dde86696d6c"
+    },
+    "runtime_path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/runtimes/floodcity-peft-0.21.0-r1",
+    "certificate_bundle": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/runtimes/floodcity-peft-0.21.0-r1/lib/python3.13/site-packages/certifi/cacert.pem",
+      "sha256": "2ef52ad56b4803e264045c915e55c236cbfa045b84b81efefc218a19eb44bd2b"
+    },
+    "device": {
+      "host": "floodcity",
+      "physical_index": 0,
+      "uuid": "GPU-99a8056a-a202-2247-a469-58244896e077",
+      "model": "A100 80GB"
+    },
+    "checkpoint": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-cutoff-firstfit-FC0-c5-resource-alternative-r1/first1/fit/fever-cutoff-fit-lr1/resume-input",
+    "checkpoint_files": 9,
+    "input_refs": 221,
+    "original_configuration": {
+      "initialization_seed": 11,
+      "training_seed": 13,
+      "shuffle_seed": 17,
+      "learning_rate": 1.0,
+      "scheduler": "cosine",
+      "microbatch_size": 1,
+      "accumulation_steps": 128,
+      "max_steps": 288,
+      "optimizer": "adam",
+      "warmup_steps": 0,
+      "max_grad_norm": 0.0,
+      "adam_beta1": 0.9,
+      "adam_beta2": 0.999,
+      "adam_epsilon": 1e-08,
+      "save_steps": 72,
+      "validation_steps": 18,
+      "logging_steps": 1,
+      "save_total_limit": 2,
+      "gradient_checkpointing": true
+    },
+    "outputs": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-cutoff-controlled-proposal-r1/actual-comparison",
+    "budget": {
+      "optimizer_updates": 2,
+      "new_examples": 256,
+      "per_branch_new_updates": 1,
+      "start_global_step": 1,
+      "end_global_step": 2,
+      "unchanged_scheduler_horizon": 288,
+      "microbatch": 1,
+      "accumulation": 128,
+      "learning_rate": 1.0
+    },
+    "root_command_after_review": "ssh floodcity-p bash /millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-cutoff-CPU-investigation-r1/commands/run-controlled-proof-FC0.sh 23b68cdf19d759777a90ea1b4a35b05c989cdee6264345b00dd0dce904df68dc",
+    "guards": "Hostfloodcity, physical0UUID99a, exact plan/driver/source/runtime/input hashes, no existing outputs, fresh released lease; no lease reset or active environment change. NoSDK branches, no retries/fullretrain.",
+    "c5_compatibility": "RunConfig/EpochSampler/identity/_compatible_identity/RecoveryProbe/expected_exposure AST-equal to prior accepted driver base; selection_observer optional and absent from identity; comparator helper byte-identical",
+    "bash_n": "PASS; embedded CPU preflight compiles; launcher not executed",
+    "GPU_actions_by028": 0
+  },
+  "execution_authority": "Root+029 exact acceptance required; preparation does not authorize launch or release of remaining seven fits.",
+  "actual_proof_bound": {
+    "status": "Root bound after independent029 actual PASS; requires exact root+029 bound-plan review before launch",
+    "plan_identity_sha256": "26a1bb7340be448f738b93e5bc2485bd5ef18ce02088cd33821be9b56773db55",
+    "plan": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-cutoff-firstfit-finalization-r1/plan.json",
+      "sha256": "a796e9e0cba7fc5132fcba6723b2247eec43405433184d60ceb10c22c1a27486"
+    },
+    "launcher": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-cutoff-firstfit-finalization-r1/commands/run-finalizer-FC0.sh",
+      "sha256": "6ecb2af55d8fe7fc14b52081745b6a0c6de72ab421fa4313ca0862fcdf98a47e"
+    },
+    "proof_comparison": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-cutoff-controlled-proposal-r1/actual-comparison/comparison.json",
+      "sha256": "fc39cec3680e98451c6b63330733706379f34b932fe7d4f868ea6d116bedaf6f"
+    },
+    "proof_verdict": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/audit/4B-cutoff-two-branch-actual-proof-r1/verdict.json",
+      "sha256": "a9e90ae2d19b5258dd72acb0834881830d1579bf2d9feaf8c92090af55b37dca"
+    },
+    "receipt": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-cutoff-firstfit-finalization-r1/bound-finalizer-receipt.json",
+      "sha256": "986940752144ffe9de1edeab75c5df6a66d8b97518ae5842bd75cb1f1f9d32ec"
+    },
+    "read_only_028_verification": "All referenced SHA256 values and bash -n PASS; source unchanged; no GPU or finalizer launch by028",
+    "watcher_stopped": true,
+    "duplicate_binder_invocations_by028": 0
+  },
+  "preparation_status_at_freeze": "CODE/CPU INPUTS READY; executable finalizer plan NOT bound until own actual proof+029verdict PASS"
+}
