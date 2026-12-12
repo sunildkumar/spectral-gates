@@ -1,5 +1,8 @@
 # Science of Deep Learning final project
 
+[Final deliverables plan and ICLR blog archive analysis](FINAL_DELIVERABLES.md)
+cover the presentation, written report, and code submission.
+
 [Spectral-gating module interface, checkpoints, tests, and CI](SPECTRAL_GATING.md)
 document the implementation of ticket 002 and the ticket-003 independent
 numerical audit of the spectral-gating module.
