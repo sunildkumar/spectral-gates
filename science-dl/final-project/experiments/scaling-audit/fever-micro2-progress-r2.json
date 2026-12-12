@@ -1,0 +1,234 @@
+{
+  "scope": "Both FEVER cutoff micro2 cases plus completed RTX4090 FEVER LoRA micro2 only",
+  "cutoff_records": [
+    {
+      "verdict": "PASS this completed fever-cutoff micro2 case and scoped comparison; no global microbatch choice",
+      "hardware": "rtx3090-micro2",
+      "formulation": "cutoff",
+      "report": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/1.7B-bounded325-stress512-r1/rtx3090-micro2/qualify/fever-cutoff-qualify-lr0.3/report.json",
+        "sha256": "d339110c50ab08faafd83a563b4f48afb7ae6fea14dadafef64860371e0d3641"
+      },
+      "plan_identity_sha256": "783097d866424723737943fed9864a0add93f4e869bdf0630df6a850f4da3512",
+      "all21_checks": {
+        "initial_device_coherence": true,
+        "actual_adapter_update": true,
+        "three_declared_updates": true,
+        "target_coverage": true,
+        "input_coverage": true,
+        "data_order": true,
+        "committed_exposure": true,
+        "optimizer_only_gates": true,
+        "frozen_training": true,
+        "finite_gates": true,
+        "restored_originals_on_cpu": true,
+        "selected_reload_device_coherence": true,
+        "selected_reload": true,
+        "finite_learning": true,
+        "finite_training_losses": true,
+        "frozen_selected": true,
+        "resume": true,
+        "resume_extended_state": true,
+        "frozen_resume": true,
+        "resumed_device_coherence": true,
+        "source_restored": true
+      },
+      "raw_extended_replay_every_field_exact": true,
+      "reference_sha256": "73a1776291faf8b959b1a2d0eff2fee6879c14a965c4199672c9b9db38452c77",
+      "replay_sha256": "a53ff7739e11521cb2dac4bfe378dc43dedca642ce5fbf95341f769c3b6542f8",
+      "raw_gate_components_changed_finitely": 84,
+      "raw84_optimizer_states_finite_and_exact": true,
+      "raw297_512_prefix_mask_target_invariance_verified": true,
+      "same_source_basis_fitting_order_exposure_selection_protocol_and_initial_state_as_micro1": true,
+      "effective_batch": 128,
+      "micro2_accumulation": 64,
+      "training_examples": 384,
+      "input_tokens": 10622,
+      "answer_tokens": 384,
+      "fresh_updates": 3,
+      "replay_updates": 1,
+      "comparison": {
+        "micro1_report": {
+          "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/1.7B-bounded325-stress512-r1/rtx3090-micro1/qualify/fever-cutoff-qualify-lr0.3/report.json",
+          "sha256": "6c5676be9b48dad827ed6fb074adee9dd5e9a7018b67133375e65cc184d172ab"
+        },
+        "micro1_update_only_examples_per_second": 7.776199761184528,
+        "micro2_update_only_examples_per_second": 13.965801479067208,
+        "observed_update_throughput_ratio": 1.7959674272745065,
+        "micro1_max_phase_allocated_bytes": 11702490624,
+        "micro2_max_phase_allocated_bytes": 15683405824,
+        "micro1_wall_seconds": 952.0886449422687,
+        "micro2_wall_seconds": 934.4520854540169,
+        "micro1_selection": {
+          "step": 3,
+          "primary_score": 0.75,
+          "selection_ce": 0.702109582722187
+        },
+        "micro2_selection": {
+          "step": 3,
+          "primary_score": 0.75,
+          "selection_ce": 0.7021081671118736
+        },
+        "selection_CE_abs_difference": 1.4156103134155273e-06,
+        "max_final_gate_logit_abs_difference": 7.62939453125e-06,
+        "limits": "Three fresh updates; differing execution times/possible host and GPU contention are not controlled repetitions. Microbatch arithmetic is not required exact across plans; within-plan replay is exact. No general hardware benchmark or all-method microbatch recommendation."
+      },
+      "pending": "Other micro2 cases and final all24 checks/resource recommendation. No pilot/fullfit release.",
+      "GPU_launched_by_auditor": false
+    },
+    {
+      "verdict": "PASS this completed fever-cutoff micro2 case and scoped comparison; no global microbatch choice",
+      "hardware": "rtx4090-micro2",
+      "formulation": "cutoff",
+      "report": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/1.7B-bounded325-stress512-r1/rtx4090-micro2/qualify/fever-cutoff-qualify-lr0.3/report.json",
+        "sha256": "7f492bc0e59e4dadf6df348eb6fc1d5f405a73a98296382ead6c61bba9758769"
+      },
+      "plan_identity_sha256": "2fbd2c8b782c11b5c827d314e29671ecb11ab105a885205e492848984f705c6e",
+      "all21_checks": {
+        "initial_device_coherence": true,
+        "actual_adapter_update": true,
+        "three_declared_updates": true,
+        "target_coverage": true,
+        "input_coverage": true,
+        "data_order": true,
+        "committed_exposure": true,
+        "optimizer_only_gates": true,
+        "frozen_training": true,
+        "finite_gates": true,
+        "restored_originals_on_cpu": true,
+        "selected_reload_device_coherence": true,
+        "selected_reload": true,
+        "finite_learning": true,
+        "finite_training_losses": true,
+        "frozen_selected": true,
+        "resume": true,
+        "resume_extended_state": true,
+        "frozen_resume": true,
+        "resumed_device_coherence": true,
+        "source_restored": true
+      },
+      "raw_extended_replay_every_field_exact": true,
+      "reference_sha256": "22ac583a9d23429489360bc4e0c2786973829a590959a23c4a876dd6024ca06b",
+      "replay_sha256": "24ab2bdda8e4167e0c5f82b2e123c48b22c347c3470e71403003b3f1cf771fb3",
+      "raw_gate_components_changed_finitely": 84,
+      "raw84_optimizer_states_finite_and_exact": true,
+      "raw297_512_prefix_mask_target_invariance_verified": true,
+      "same_source_basis_fitting_order_exposure_selection_protocol_and_initial_state_as_micro1": true,
+      "effective_batch": 128,
+      "micro2_accumulation": 64,
+      "training_examples": 384,
+      "input_tokens": 10622,
+      "answer_tokens": 384,
+      "fresh_updates": 3,
+      "replay_updates": 1,
+      "comparison": {
+        "micro1_report": {
+          "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/1.7B-bounded325-stress512-r1/rtx4090-micro1/qualify/fever-cutoff-qualify-lr0.3/report.json",
+          "sha256": "cbf2a70ee773859fd7405dc5c0f513049ed61cf81ede66644f2d22b299804e5c"
+        },
+        "micro1_update_only_examples_per_second": 8.47377739073767,
+        "micro2_update_only_examples_per_second": 16.4820954522395,
+        "observed_update_throughput_ratio": 1.945070621073358,
+        "micro1_max_phase_allocated_bytes": 11702490624,
+        "micro2_max_phase_allocated_bytes": 15683405824,
+        "micro1_wall_seconds": 929.6860500974581,
+        "micro2_wall_seconds": 882.3194369347766,
+        "micro1_selection": {
+          "step": 3,
+          "primary_score": 0.75,
+          "selection_ce": 0.7021179683506489
+        },
+        "micro2_selection": {
+          "step": 3,
+          "primary_score": 0.75,
+          "selection_ce": 0.7021148391067982
+        },
+        "selection_CE_abs_difference": 3.129243850708008e-06,
+        "max_final_gate_logit_abs_difference": 1.3113021850585938e-05,
+        "limits": "Three fresh updates; differing execution times/possible host and GPU contention are not controlled repetitions. Microbatch arithmetic is not required exact across plans; within-plan replay is exact. No general hardware benchmark or all-method microbatch recommendation."
+      },
+      "pending": "Other micro2 cases and final all24 checks/resource recommendation. No pilot/fullfit release.",
+      "GPU_launched_by_auditor": false
+    }
+  ],
+  "lora_record": {
+    "comparison": {
+      "micro1_report": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/1.7B-bounded325-stress512-r1/rtx4090-micro1/qualify/fever-lora-qualify-lr0.0003/report.json",
+        "sha256": "d6d24f6228b835ba2e4862ee2c16d73497624f9a71565bdf94aac2a5375d04cc"
+      },
+      "micro1_examples_per_update_second": 8.02240490861465,
+      "micro2_examples_per_update_second": 16.479892825344074,
+      "observed_update_throughput_ratio": 2.054233488968822,
+      "micro1_max_phase_allocated_bytes": 10478196736,
+      "micro2_max_phase_allocated_bytes": 14576724480,
+      "micro1_selection": {
+        "step": 3,
+        "primary_score": 0.75,
+        "selection_ce": 0.6873557604849339
+      },
+      "micro2_selection": {
+        "step": 3,
+        "primary_score": 0.75,
+        "selection_ce": 0.6873540505766869
+      },
+      "selection_CE_abs_difference": 1.7099082469940186e-06,
+      "max_final_adapter_abs_difference": 1.5958183212205768e-05,
+      "same_initial_state_config_exposure_fitting_order_selection_protocol": true,
+      "limits": "Three-step observations under potentially different contention; within-plan replay exact, cross-microbatch arithmetic not required exact. No blanket resource choice."
+    },
+    "hardware": "rtx4090-micro2",
+    "report": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/1.7B-bounded325-stress512-r1/rtx4090-micro2/qualify/fever-lora-qualify-lr0.0003/report.json",
+      "sha256": "2c6c14e2af52f5660eb126d0ade2e18a87277cf4a0d40afec74313225ea89af4"
+    },
+    "plan_identity_sha256": "2fbd2c8b782c11b5c827d314e29671ecb11ab105a885205e492848984f705c6e",
+    "all23_checks": {
+      "zero_update_identity": true,
+      "initial_device_coherence": true,
+      "actual_adapter_update": true,
+      "three_declared_updates": true,
+      "target_coverage": true,
+      "input_coverage": true,
+      "data_order": true,
+      "committed_exposure": true,
+      "optimizer_only_gates": true,
+      "frozen_training": true,
+      "finite_gates": true,
+      "selected_reload_device_coherence": true,
+      "selected_reload": true,
+      "finite_learning": true,
+      "finite_training_losses": true,
+      "lora_A_learning": true,
+      "lora_B_learning": true,
+      "frozen_selected": true,
+      "resume": true,
+      "resume_extended_state": true,
+      "frozen_resume": true,
+      "resumed_device_coherence": true,
+      "source_restored": true
+    },
+    "raw_replay_every_field_exact": true,
+    "reference_sha256": "186906da0ad3f8751f14143fb2b559117835232048ad60a4e8dc4b25afd6fabc",
+    "replay_sha256": "11ab728319f50e5d9473a2424efd116f38578844e15b9bafe38092884385dac1",
+    "raw_initial_final_adapters_and_all84_A_B_learning_verified": true,
+    "optimizer_states": 168,
+    "trainable_parameters": 688128,
+    "training_examples": 384,
+    "input_tokens": 10622,
+    "answer_tokens": 384,
+    "raw_shape_prefix_masks_counts_invariance_verified": true,
+    "update_only_examples_per_second": 16.479892825344074,
+    "training_update_seconds": 23.301122408360243,
+    "wall_seconds": 355.8908296804875,
+    "maximum_phase_peak_allocated_bytes": 14576724480,
+    "final_report_peak_allocated_bytes": 7481992704
+  },
+  "total_independently_reviewed": 23,
+  "total_fresh_updates": 69,
+  "total_replay_updates": 23,
+  "remaining": "RTX3090 FEVER LoRA micro2",
+  "final_recommendation": null,
+  "GPU_execution_approved": false
+}

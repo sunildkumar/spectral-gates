@@ -1,0 +1,405 @@
+{
+  "scope": "Incremental audit of three newly completed pilots; prior five immutable verdicts retained without rerunning",
+  "plan": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-r3-final-r2/plan.json",
+    "sha256": "6a3e99bf25903ea164f0d8342898dad74c882fa4deee8e736c55146c8e950dd7"
+  },
+  "canonical_identity": "4c51c9cc7f4589a7f3ea390c00eb8b1c12fb2f7389f25782b7aba7fe89dcbce3",
+  "prior_accepted_verdict": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/audit/review-v42/pilot-incremental-batch-r2.json",
+    "sha256": "156175c7fea9d64b7f850f86b3c523308c636ae5de4ec421a915e542dd14bf33"
+  },
+  "prior_completed_accepted": 5,
+  "new_completed_reviewed": 3,
+  "completed_pilots_independently_accepted": 8,
+  "total_planned": 72,
+  "new_fresh_updates": 104,
+  "new_replay_updates": 3,
+  "cumulative_fresh_updates": 282,
+  "cumulative_replay_updates": 8,
+  "records": [
+    {
+      "verdict": "PASS this single completed bounded pilot; no LR choice or fullfit release",
+      "job": "counterfact-independent-pilot-lr0.1",
+      "task": "counterfact",
+      "method": "independent",
+      "rate": 0.1,
+      "plan_identity": "4c51c9cc7f4589a7f3ea390c00eb8b1c12fb2f7389f25782b7aba7fe89dcbce3",
+      "report": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-r3-final-r2/pilot/counterfact-independent-pilot-lr0.1/report.json",
+        "sha256": "698c66342ea259bf061d8fa59e5d4ae3a04c8cba8110a06638d16db01a9922cf"
+      },
+      "all_required_report_checks": {
+        "initial_device_coherence": true,
+        "target_coverage": true,
+        "input_coverage": true,
+        "data_order": true,
+        "committed_exposure": true,
+        "optimizer_only_gates": true,
+        "frozen_training": true,
+        "finite_gates": true,
+        "restored_originals_on_cpu": true,
+        "selected_reload_device_coherence": true,
+        "selected_reload": true,
+        "finite_learning": true,
+        "finite_training_losses": true,
+        "frozen_selected": true,
+        "resume": true,
+        "resume_extended_state": true,
+        "frozen_resume": true,
+        "resumed_device_coherence": true,
+        "source_restored": true
+      },
+      "fresh_updates": 34,
+      "replay_updates": 1,
+      "actual_training_examples": 4352,
+      "input_tokens": 73104,
+      "answer_tokens": 4426,
+      "ordered_exposure_ids_sha256": "2dd81486b29c09f0bdea759775f8cfce5bac0360cf14c750dc3fcfb0bb0a2f87",
+      "pinned_tokenizer_files_rehashed_and_prefix_independently_reencoded": true,
+      "no_model_forward_or_optimizer_executed_by_auditor": true,
+      "raw_initial_final_selected_adapter_checks": {
+        "changed_components": 172031,
+        "changed_projection_states": 84
+      },
+      "raw_optimizer_and_every_extended_replay_field_exact": true,
+      "reference": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-r3-final-r2/pilot/counterfact-independent-pilot-lr0.1/next.pt",
+        "sha256": "cb84d19b1aee322231da690872bf1db215c694006fccc6c795d3e9549ed4da9b"
+      },
+      "replay": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-r3-final-r2/pilot/counterfact-independent-pilot-lr0.1/replayed.pt",
+        "sha256": "49bcd9761d5be3e39bc1b10f05a1e521f3247e470f49e54a35729fddec9fb8fe"
+      },
+      "full_selection_journal": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-r3-final-r2/pilot/counterfact-independent-pilot-lr0.1/validation.jsonl",
+        "sha256": "24a66f574a7f1d10f12cf21bbd00119b31ec0e68e18ddf63a439e91069ff8233"
+      },
+      "all_full_selection_membership_and_scorer_arithmetic_checks_pass": true,
+      "full_selection_main_cadence_verified": [
+        0,
+        18,
+        34
+      ],
+      "selection_observations": [
+        {
+          "step": 0,
+          "primary_score": 0.2577777777777778,
+          "selection_ce": 5.656734242740661
+        },
+        {
+          "step": 18,
+          "primary_score": 0.4203174603174603,
+          "selection_ce": 3.6922374358161
+        },
+        {
+          "step": 34,
+          "primary_score": 0.4552380952380952,
+          "selection_ce": 3.311409487800026
+        },
+        {
+          "step": 34,
+          "primary_score": 0.4552380952380952,
+          "selection_ce": 3.311409487800026
+        }
+      ],
+      "selected": {
+        "step": 34,
+        "primary_score": 0.4552380952380952,
+        "selection_ce": 3.311409487800026
+      },
+      "fitting_diagnostics": {
+        "scope": "initial/final/selected first32 only",
+        "actual_prefix_membership_recomputed": true,
+        "prefix_answer_tokens_independently_reencoded": 32,
+        "reconstructed_label_mask_pass": true,
+        "reconstructed_label_batch_shape": [
+          32,
+          32
+        ],
+        "reconstructed_labels_sha256": "ae31afad71aed147a368095def8d41a73ab855c4ec3e135bc123a7282522011a"
+      },
+      "useful_training_examples_per_second": 16.56762653801862,
+      "training_update_seconds": 262.6809573485516,
+      "wall_seconds": 3537.981785870157,
+      "final_counter_allocated_bytes": 8789736960,
+      "memory_limit": "Final CUDA counter follows recovery reset; not a complete training peak.",
+      "next_gate": "All72completed raw reviews, root+029 within-task/method LR ranking, then separately approved freshfullfit; firstfullfitpermethod audits before expansion/4Bcampaign.",
+      "actual_hardware_matches_frozen_HOST_UUID": {
+        "host": "bumbershoot1",
+        "uuid": "GPU-f7e4ab6a-cbae-86d5-300c-d0acd872e784",
+        "name": "NVIDIA GeForce RTX 3090",
+        "torch": "2.14.1+cu126",
+        "cuda_runtime": "12.6",
+        "python": "3.13.1",
+        "driver": "580.178.04"
+      },
+      "sealed_source_203_files_rehashed_after_completion": true,
+      "raw_initial_final_selected_adapter_precision": "float32",
+      "all_selection_journal_tokenizer_metadata_verified": true
+    },
+    {
+      "verdict": "PASS this single completed bounded pilot; no LR choice or fullfit release",
+      "job": "counterfact-cutoff-pilot-lr0.1",
+      "task": "counterfact",
+      "method": "cutoff",
+      "rate": 0.1,
+      "plan_identity": "4c51c9cc7f4589a7f3ea390c00eb8b1c12fb2f7389f25782b7aba7fe89dcbce3",
+      "report": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-r3-final-r2/pilot/counterfact-cutoff-pilot-lr0.1/report.json",
+        "sha256": "98ad4da18de5635ed557e7078c589ed7b69e6a1ca022d12501298b5fabc490a5"
+      },
+      "all_required_report_checks": {
+        "initial_device_coherence": true,
+        "target_coverage": true,
+        "input_coverage": true,
+        "data_order": true,
+        "committed_exposure": true,
+        "optimizer_only_gates": true,
+        "frozen_training": true,
+        "finite_gates": true,
+        "restored_originals_on_cpu": true,
+        "selected_reload_device_coherence": true,
+        "selected_reload": true,
+        "finite_learning": true,
+        "finite_training_losses": true,
+        "frozen_selected": true,
+        "resume": true,
+        "resume_extended_state": true,
+        "frozen_resume": true,
+        "resumed_device_coherence": true,
+        "source_restored": true
+      },
+      "fresh_updates": 34,
+      "replay_updates": 1,
+      "actual_training_examples": 4352,
+      "input_tokens": 73104,
+      "answer_tokens": 4426,
+      "ordered_exposure_ids_sha256": "2dd81486b29c09f0bdea759775f8cfce5bac0360cf14c750dc3fcfb0bb0a2f87",
+      "pinned_tokenizer_files_rehashed_and_prefix_independently_reencoded": true,
+      "no_model_forward_or_optimizer_executed_by_auditor": true,
+      "raw_initial_final_selected_adapter_checks": {
+        "changed_components": 84,
+        "changed_projection_states": 84
+      },
+      "raw_optimizer_and_every_extended_replay_field_exact": true,
+      "reference": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-r3-final-r2/pilot/counterfact-cutoff-pilot-lr0.1/next.pt",
+        "sha256": "72a8ab771e628a7919c5840fbbd9b6d535d71c26205577ceca0a14ec2c499de3"
+      },
+      "replay": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-r3-final-r2/pilot/counterfact-cutoff-pilot-lr0.1/replayed.pt",
+        "sha256": "a2180afb43a7e06df1c12ca6585fe5ba1d4c5deb33a7ad28284bb1274fe33fe3"
+      },
+      "full_selection_journal": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-r3-final-r2/pilot/counterfact-cutoff-pilot-lr0.1/validation.jsonl",
+        "sha256": "ba1583a2d199326335380a9502e386fa21113879758c8d075ba634d4c3e60135"
+      },
+      "all_full_selection_membership_and_scorer_arithmetic_checks_pass": true,
+      "full_selection_main_cadence_verified": [
+        0,
+        18,
+        34
+      ],
+      "selection_observations": [
+        {
+          "step": 0,
+          "primary_score": 0.25333333333333335,
+          "selection_ce": 5.651104113965179
+        },
+        {
+          "step": 18,
+          "primary_score": 0.33650793650793653,
+          "selection_ce": 4.800262712508122
+        },
+        {
+          "step": 34,
+          "primary_score": 0.3415873015873016,
+          "selection_ce": 4.745477357153165
+        },
+        {
+          "step": 34,
+          "primary_score": 0.3415873015873016,
+          "selection_ce": 4.745477357153165
+        }
+      ],
+      "selected": {
+        "step": 34,
+        "primary_score": 0.3415873015873016,
+        "selection_ce": 4.745477357153165
+      },
+      "fitting_diagnostics": {
+        "scope": "initial/final/selected first32 only",
+        "actual_prefix_membership_recomputed": true,
+        "prefix_answer_tokens_independently_reencoded": 32,
+        "reconstructed_label_mask_pass": true,
+        "reconstructed_label_batch_shape": [
+          32,
+          32
+        ],
+        "reconstructed_labels_sha256": "ae31afad71aed147a368095def8d41a73ab855c4ec3e135bc123a7282522011a"
+      },
+      "useful_training_examples_per_second": 16.07977294396566,
+      "training_update_seconds": 270.6505878637545,
+      "wall_seconds": 3871.2302576461807,
+      "final_counter_allocated_bytes": 8784705024,
+      "memory_limit": "Final CUDA counter follows recovery reset; not a complete training peak.",
+      "next_gate": "All72completed raw reviews, root+029 within-task/method LR ranking, then separately approved freshfullfit; firstfullfitpermethod audits before expansion/4Bcampaign.",
+      "actual_hardware_matches_frozen_HOST_UUID": {
+        "host": "bumbershoot1",
+        "uuid": "GPU-749650cd-55ef-f3a8-a825-05b9d14bc496",
+        "name": "NVIDIA GeForce RTX 3090",
+        "torch": "2.14.1+cu126",
+        "cuda_runtime": "12.6",
+        "python": "3.13.1",
+        "driver": "580.178.04"
+      },
+      "sealed_source_203_files_rehashed_after_completion": true,
+      "raw_initial_final_selected_adapter_precision": "float32",
+      "all_selection_journal_tokenizer_metadata_verified": true,
+      "all84_initial_cutoff_last_gates_match_0_99": true
+    },
+    {
+      "verdict": "PASS this single completed bounded pilot; no LR choice or fullfit release",
+      "job": "hotpotqa-lora-pilot-lr0.0001",
+      "task": "hotpotqa",
+      "method": "lora",
+      "rate": 0.0001,
+      "plan_identity": "4c51c9cc7f4589a7f3ea390c00eb8b1c12fb2f7389f25782b7aba7fe89dcbce3",
+      "report": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-r3-final-r2/pilot/hotpotqa-lora-pilot-lr0.0001/report.json",
+        "sha256": "bdbffc2b9072569505afafaf7f7eefc20b729b18d874b233cf5a5e3fe6c8881a"
+      },
+      "all_required_report_checks": {
+        "zero_update_identity": true,
+        "initial_device_coherence": true,
+        "target_coverage": true,
+        "input_coverage": true,
+        "data_order": true,
+        "committed_exposure": true,
+        "optimizer_only_gates": true,
+        "frozen_training": true,
+        "finite_gates": true,
+        "selected_reload_device_coherence": true,
+        "selected_reload": true,
+        "finite_learning": true,
+        "finite_training_losses": true,
+        "frozen_selected": true,
+        "resume": true,
+        "resume_extended_state": true,
+        "frozen_resume": true,
+        "resumed_device_coherence": true,
+        "source_restored": true
+      },
+      "fresh_updates": 40,
+      "replay_updates": 1,
+      "actual_training_examples": 5120,
+      "input_tokens": 150387,
+      "answer_tokens": 19553,
+      "ordered_exposure_ids_sha256": "eba6f0998dc399d55557c334b6159b22a698be4f63b051663d36196ff91a64bd",
+      "pinned_tokenizer_files_rehashed_and_prefix_independently_reencoded": true,
+      "no_model_forward_or_optimizer_executed_by_auditor": true,
+      "raw_initial_final_selected_adapter_checks": {
+        "A_matrices_with_positive_later_logged_update": 84,
+        "B_matrices_with_positive_logged_update": 84,
+        "changed_A_matrices": 84,
+        "changed_B_matrices": 84,
+        "all_initial_B_zero": true,
+        "all_first_A_updates_zero": true
+      },
+      "raw_optimizer_and_every_extended_replay_field_exact": true,
+      "reference": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-r3-final-r2/pilot/hotpotqa-lora-pilot-lr0.0001/next.pt",
+        "sha256": "6c80a97dd0d09423aadac500ef25720dfc859a404b26154a85d5c6f0b9101862"
+      },
+      "replay": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-r3-final-r2/pilot/hotpotqa-lora-pilot-lr0.0001/replayed.pt",
+        "sha256": "f9444ac0a3804af263491f54e3edc4370eb4cedeb618de6ff152525d1566b018"
+      },
+      "full_selection_journal": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-r3-final-r2/pilot/hotpotqa-lora-pilot-lr0.0001/validation.jsonl",
+        "sha256": "1eda20c9c9131621b524ccc20f5089048f7965298f1191775d76022647bfc415"
+      },
+      "all_full_selection_membership_and_scorer_arithmetic_checks_pass": true,
+      "full_selection_main_cadence_verified": [
+        0,
+        21,
+        40
+      ],
+      "selection_observations": [
+        {
+          "step": 0,
+          "primary_score": 0.14986376021798364,
+          "selection_ce": 2.623197357431141
+        },
+        {
+          "step": 21,
+          "primary_score": 0.1603088101725704,
+          "selection_ce": 2.425702876637975
+        },
+        {
+          "step": 40,
+          "primary_score": 0.1603088101725704,
+          "selection_ce": 2.4016736251715143
+        },
+        {
+          "step": 40,
+          "primary_score": 0.1603088101725704,
+          "selection_ce": 2.4016736251715143
+        }
+      ],
+      "selected": {
+        "step": 40,
+        "primary_score": 0.1603088101725704,
+        "selection_ce": 2.4016736251715143
+      },
+      "fitting_diagnostics": {
+        "scope": "initial/final/selected first32 only",
+        "actual_prefix_membership_recomputed": true,
+        "prefix_answer_tokens_independently_reencoded": 99,
+        "reconstructed_label_mask_pass": true,
+        "reconstructed_label_batch_shape": [
+          32,
+          65
+        ],
+        "reconstructed_labels_sha256": "be0745a6299235037c9e46940013b0da354d4ee7cf723ad19b717701894fdc0f"
+      },
+      "useful_training_examples_per_second": 16.087879098721213,
+      "training_update_seconds": 318.25201871432364,
+      "wall_seconds": 4371.9294030317105,
+      "final_counter_allocated_bytes": 7934909440,
+      "memory_limit": "Final CUDA counter follows recovery reset; not a complete training peak.",
+      "next_gate": "All72completed raw reviews, root+029 within-task/method LR ranking, then separately approved freshfullfit; firstfullfitpermethod audits before expansion/4Bcampaign.",
+      "actual_hardware_matches_frozen_HOST_UUID": {
+        "host": "bumbershoot1",
+        "uuid": "GPU-9d7d0333-b823-a27a-69fc-70ce1a017cb4",
+        "name": "NVIDIA GeForce RTX 3090",
+        "torch": "2.14.1+cu126",
+        "cuda_runtime": "12.6",
+        "python": "3.13.1",
+        "driver": "580.178.04"
+      },
+      "sealed_source_203_files_rehashed_after_completion": true,
+      "raw_initial_final_selected_adapter_precision": "float32",
+      "all_selection_journal_tokenizer_metadata_verified": true,
+      "LoRA_identity_matches_completed_qualified_base": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/1.7B-bounded325-stress512-r1/rtx3090-micro2/qualify/fever-lora-qualify-lr0.0003/report.json",
+        "sha256": "652a924ccccb58f2a0c00fd131778d0ee8d9b24faabf8ce34af57f4d1aefc716"
+      },
+      "raw_zero_update_identity_report": {
+        "exact_logits": true,
+        "max_abs_error": 0.0,
+        "backbone_hash": true
+      }
+    }
+  ],
+  "source_snapshot": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/1.7B-bounded325-stress512-r1/sources/c075ee9f2342d4e88f69a0a851ac6cca97adab6c/source-manifest.json",
+    "sha256": "d8ed3edddd178533b50463927438f2f18b3ac7debb8c4a40e7f1fbf93cd3239a"
+  },
+  "source_files_rehashed": 203,
+  "LR_winners_selected": 0,
+  "assessment_read_scored_or_tuned": false,
+  "GPU_actions_source_runtime_changes_new_agents_or_frameworks": false,
+  "next_gate": "Review all72 actual candidates; root+029 within-task/method LR ranking before separately approved freshfullfits. Firstfullfitpermethod audits gate expansion and4Bcampaign."
+}

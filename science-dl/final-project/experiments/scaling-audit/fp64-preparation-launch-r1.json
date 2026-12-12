@@ -1,0 +1,83 @@
+{
+  "status": "ACCEPTED for ONE exact CPU factor preparation build under root delegation",
+  "scientific_status": "DO NOT MERGE \u2014 original required CE verification remains failed",
+  "reviewer": "029 independent training auditor",
+  "preparation_head": "dc54013a56ed9a838d8b3f6e9c9ae7a7acbe9d71",
+  "plan": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/fp64-preparation-review-r1/plan.json",
+    "sha256": "16e0f0986c83482009188294f52923388b3a4e233336b36cef4488ef2e558316"
+  },
+  "source_manifest": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/sources/fp64-preparation-r1/source-manifest.json",
+    "sha256": "ba172fbadc1d0abe5e1bf8681ac5e263d8221f22af07b0505850c2ad589c68e1"
+  },
+  "verified_source_file_count": 210,
+  "changed_files": [
+    "prepare_scaling_models.py",
+    "tests/test_prepare_scaling_models.py"
+  ],
+  "tested_overlay_sha256": {
+    "prepare_scaling_models.py": "15830c7cc3dfa66f0ac3ef0445a4ff9be81b39e185e74a893390b123b8f5ab19",
+    "tests/test_prepare_scaling_models.py": "1af03a82ae6fda65e4dcc27bee4abcdaba8c490366607303e06dbda6d463b4f9"
+  },
+  "script": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/fp64-preparation-review-r1/run-cpu.sh",
+    "sha256": "a7758b369899552d91d2756800a412a3fceaf46df7485163db618407457a336b"
+  },
+  "command": "bash /millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/fp64-preparation-review-r1/run-cpu.sh",
+  "output": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/1.7B-fp64-svd-cast-r1",
+  "console": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/1.7B-fp64-svd-cast-r1-console.log",
+  "inputs": {
+    "metadata.json": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/1.7B-fp64-svd-cast-r1/metadata.json",
+      "sha256": "5eee9b84d836d2a9c1b46572c966474b808b298b2a398710d34c8bb36893a9fc",
+      "identical_original": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/1.7B/metadata.json"
+    },
+    "download.json": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/1.7B-fp64-svd-cast-r1/download.json",
+      "sha256": "a1350406ece43839d60754156779013b5a9291ab6126a8a72fe94a0807ebfb71",
+      "identical_original": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/1.7B/download.json"
+    }
+  },
+  "checks": {
+    "committed_source_matches_independent_tested_bytes": true,
+    "all_sealed_source_hashes_verified_and_read_only": true,
+    "original_weight_snapshot_and_metadata_reused_unchanged": true,
+    "full_rank_original_orientation_FP64_SVD": true,
+    "all_factors_cast_FP32_before_unchanged_guard": true,
+    "original_source_and_factor_hashes_in_provenance": true,
+    "spectrum_scale_one_no_truncation": true,
+    "new_manifest_binds_new_factor_checkpoint_hashes": true,
+    "readonly_uv_runtime_no_sync_and_CUDA_hidden": true,
+    "fresh_output_no_clobber_and_no_retry": true
+  },
+  "focused_CPU_tests": {
+    "result": "8 passed, 10 deselected in 6.44s",
+    "log_sha256": "b390b2bb07f1d8a5c96960aa4b2fac474ce988b3633f658d94d02c0a97be6d4a",
+    "warning": "pytest cache could not be written in read-only source copy; all tests passed"
+  },
+  "sealed_tests": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/fp64-preparation-review-r1/sealed-tests.log",
+    "sha256": "e46f7aebc8972c5a084c78c2c2330ac2dc59571b6d6409f9623cb4f3316f65dc",
+    "result": "........                                                                 [100%]\n8 passed, 10 deselected in 11.19s"
+  },
+  "resources": {
+    "device": "cpu",
+    "CUDA_VISIBLE_DEVICES": "",
+    "threads": 8,
+    "cpu_bytes": 68719476736,
+    "factor_estimate_bytes": 5638841944,
+    "nfs_reserve_bytes": 10737418240,
+    "require_free_bytes_before_launch": 16376260184,
+    "observed_nfs_free_bytes_at_seal": 94458609664,
+    "observed_NFS_free_bytes_at_review": 94458609664
+  },
+  "limits": [
+    "028 may launch this ONE exact CPU build now, checking resource availability immediately before launch; no additional root heartbeat needed",
+    "No automatic retry, existing factor overwrite or modification of prior evidence",
+    "No GPU control, fitting, 4B/new-model work, precision change in model execution or tolerance waiver",
+    "Original CE failures remain active; new factors require separate source-to-factor and model-output qualification"
+  ],
+  "accepted_roundoff": false,
+  "original_CE_failure_resolved": false
+}

@@ -1,0 +1,24 @@
+{
+  "reviewed_source_sha256": {
+    "model_spec.py": "ec40b967c6192199ea994a3f0f76bfe4de347ea9d4c67b4898323a8cbc0c8d22",
+    "qwen_gates.py": "4347448cd46b40334c0efe08c62fdc5c19fa7d6699f32850d9a2c72274ae6436",
+    "verify_scaling_regression.py": "fba604790b221089facf81ebfb3cbd03445e204f24438443f0b7419fd52d41cc"
+  },
+  "probes": [
+    {
+      "name": "manifest_missing_weight_and_tokenizer_file_coverage",
+      "expected_accepted": false,
+      "observed_accepted": true
+    },
+    {
+      "name": "selected_reload_ce999_vs_selected_ce2",
+      "expected_accepted": false,
+      "observed_accepted": true
+    },
+    {
+      "name": "missing_all_gradient_observations",
+      "expected_accepted": false,
+      "observed_accepted": true
+    }
+  ]
+}

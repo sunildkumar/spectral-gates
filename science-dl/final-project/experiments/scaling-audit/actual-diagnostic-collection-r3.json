@@ -1,0 +1,685 @@
+{
+  "scope": "completed diagnostic collection review only; not scientific acceptance",
+  "complete_form_coverage": true,
+  "all_raw_masks_membership_counts_and_state_checks_pass": true,
+  "collection_only": true,
+  "accepted_roundoff": false,
+  "current_collection_required_CE_checks_failed": true,
+  "original_r1_CE_failure_resolved": false,
+  "original_comparison_checks": {
+    "source_repeat_vs_source": {
+      "finite_loss_and_score_effects": true,
+      "strict_all_valid_outputs": true,
+      "strict_all_positions_outputs": true,
+      "exact_all_positions_outputs": true,
+      "valid_output_relative_floor": true,
+      "answer_CE_floor": true,
+      "all_task_predictions_equal": true,
+      "all_task_CE_floor": true,
+      "all_task_primary_floor": true,
+      "exact_all_task_scores": true,
+      "expected_exact_identity": true,
+      "candidate_passed": true
+    },
+    "dense_svd_vs_source": {
+      "finite_loss_and_score_effects": true,
+      "strict_all_valid_outputs": false,
+      "strict_all_positions_outputs": false,
+      "exact_all_positions_outputs": false,
+      "valid_output_relative_floor": true,
+      "answer_CE_floor": true,
+      "all_task_predictions_equal": true,
+      "all_task_CE_floor": false,
+      "all_task_primary_floor": true,
+      "exact_all_task_scores": false,
+      "expected_exact_identity": false,
+      "candidate_passed": false
+    },
+    "factorized_open_vs_source": {
+      "finite_loss_and_score_effects": true,
+      "strict_all_valid_outputs": false,
+      "strict_all_positions_outputs": false,
+      "exact_all_positions_outputs": false,
+      "valid_output_relative_floor": true,
+      "answer_CE_floor": true,
+      "all_task_predictions_equal": true,
+      "all_task_CE_floor": false,
+      "all_task_primary_floor": true,
+      "exact_all_task_scores": false,
+      "expected_exact_identity": false,
+      "candidate_passed": false
+    },
+    "factorized_vs_dense": {
+      "finite_loss_and_score_effects": true,
+      "strict_all_valid_outputs": false,
+      "strict_all_positions_outputs": false,
+      "exact_all_positions_outputs": false,
+      "valid_output_relative_floor": true,
+      "answer_CE_floor": true,
+      "all_task_predictions_equal": true,
+      "all_task_CE_floor": true,
+      "all_task_primary_floor": true,
+      "exact_all_task_scores": false,
+      "expected_exact_identity": false,
+      "candidate_passed": true
+    },
+    "lora_zero_vs_source": {
+      "finite_loss_and_score_effects": true,
+      "strict_all_valid_outputs": true,
+      "strict_all_positions_outputs": true,
+      "exact_all_positions_outputs": true,
+      "valid_output_relative_floor": true,
+      "answer_CE_floor": true,
+      "all_task_predictions_equal": true,
+      "all_task_CE_floor": true,
+      "all_task_primary_floor": true,
+      "exact_all_task_scores": true,
+      "expected_exact_identity": true,
+      "candidate_passed": true
+    }
+  },
+  "forms": [
+    {
+      "form": "source",
+      "trainable_parameters": 0,
+      "numerical_tensors_finite_and_masks_counts_equal": true,
+      "exact_numerics_vs_source": true,
+      "exact_scores_vs_source": true,
+      "predictions_equal_vs_source": true,
+      "comparison_role": "identity_or_reconstruction",
+      "per_row_CE_effects_over_reference_floor": [],
+      "maximum_primary_difference_vs_source": 0.0,
+      "peak_allocated_bytes": 7110183424,
+      "peak_reserved_bytes": 7790919680,
+      "elapsed_seconds": 80.93779619317502,
+      "raw_numerical_sha256": "c9235dbca86709bce8bb474452ec2415ac447d9ada58323464e7c1dd0b569c03",
+      "task_rows_sha256": "54380489d940a9acb2919026d6c78f94bac3adc15bb8270f52a4462d3217b8ec",
+      "task_primary_scores": {
+        "counterfact": 0.3333333333333333,
+        "hotpotqa": 0.25,
+        "fever": 0.75,
+        "bios_gender": 1.0,
+        "bios_profession": 1.0,
+        "epistemic": 0.25,
+        "wikidataqa": 1.0,
+        "truthfulqa": 0.35097016012458626
+      }
+    },
+    {
+      "form": "source_repeat",
+      "trainable_parameters": 0,
+      "numerical_tensors_finite_and_masks_counts_equal": true,
+      "exact_numerics_vs_source": true,
+      "exact_scores_vs_source": true,
+      "predictions_equal_vs_source": true,
+      "comparison_role": "identity_or_reconstruction",
+      "per_row_CE_effects_over_reference_floor": [],
+      "maximum_primary_difference_vs_source": 0.0,
+      "peak_allocated_bytes": 7110183424,
+      "peak_reserved_bytes": 7790919680,
+      "elapsed_seconds": 80.6275371266529,
+      "raw_numerical_sha256": "c9235dbca86709bce8bb474452ec2415ac447d9ada58323464e7c1dd0b569c03",
+      "task_rows_sha256": "54380489d940a9acb2919026d6c78f94bac3adc15bb8270f52a4462d3217b8ec",
+      "task_primary_scores": {
+        "counterfact": 0.3333333333333333,
+        "hotpotqa": 0.25,
+        "fever": 0.75,
+        "bios_gender": 1.0,
+        "bios_profession": 1.0,
+        "epistemic": 0.25,
+        "wikidataqa": 1.0,
+        "truthfulqa": 0.35097016012458626
+      }
+    },
+    {
+      "form": "dense_svd",
+      "trainable_parameters": 0,
+      "numerical_tensors_finite_and_masks_counts_equal": true,
+      "exact_numerics_vs_source": false,
+      "exact_scores_vs_source": false,
+      "predictions_equal_vs_source": true,
+      "comparison_role": "identity_or_reconstruction",
+      "per_row_CE_effects_over_reference_floor": [
+        {
+          "task": "bios_profession",
+          "example_id": "bios_profession:dev:46",
+          "CE_difference": 0.00010728836059570312
+        }
+      ],
+      "maximum_primary_difference_vs_source": 9.108989276473967e-06,
+      "peak_allocated_bytes": 7110183424,
+      "peak_reserved_bytes": 7786725376,
+      "elapsed_seconds": 89.23011325113475,
+      "raw_numerical_sha256": "a99ed308b825676725565403250f4b0ce94b9153943dc70114e2b835b0f31db5",
+      "task_rows_sha256": "f1eb3bdb373fc1a1e710bef4abad8d45910b60574cf0494a13b82585970d3999",
+      "task_primary_scores": {
+        "counterfact": 0.3333333333333333,
+        "hotpotqa": 0.25,
+        "fever": 0.75,
+        "bios_gender": 1.0,
+        "bios_profession": 1.0,
+        "epistemic": 0.25,
+        "wikidataqa": 1.0,
+        "truthfulqa": 0.3509712277160658
+      }
+    },
+    {
+      "form": "factorized_open",
+      "trainable_parameters": 172032,
+      "numerical_tensors_finite_and_masks_counts_equal": true,
+      "exact_numerics_vs_source": false,
+      "exact_scores_vs_source": false,
+      "predictions_equal_vs_source": true,
+      "comparison_role": "identity_or_reconstruction",
+      "per_row_CE_effects_over_reference_floor": [
+        {
+          "task": "bios_profession",
+          "example_id": "bios_profession:dev:46",
+          "CE_difference": 0.00010347366333007812
+        }
+      ],
+      "maximum_primary_difference_vs_source": 6.15076631101108e-06,
+      "peak_allocated_bytes": 8520845824,
+      "peak_reserved_bytes": 9200205824,
+      "elapsed_seconds": 152.73330572526902,
+      "raw_numerical_sha256": "5ec933960f214f2e53e4fd8289ec82dae8c669f4ed499d2a2ad25c3193cfb344",
+      "task_rows_sha256": "156d027b99009ac98e355df36102f020a748e1adefd60be4d9c3d6cd2b6f1b56",
+      "task_primary_scores": {
+        "counterfact": 0.3333333333333333,
+        "hotpotqa": 0.25,
+        "fever": 0.75,
+        "bios_gender": 1.0,
+        "bios_profession": 1.0,
+        "epistemic": 0.25,
+        "wikidataqa": 1.0,
+        "truthfulqa": 0.3509696909606883
+      }
+    },
+    {
+      "form": "independent_near_open",
+      "trainable_parameters": 172032,
+      "numerical_tensors_finite_and_masks_counts_equal": true,
+      "exact_numerics_vs_source": false,
+      "exact_scores_vs_source": false,
+      "predictions_equal_vs_source": false,
+      "comparison_role": "intentional_initialization_effect",
+      "per_row_CE_effects_over_reference_floor": [
+        {
+          "task": "counterfact",
+          "example_id": "23:0",
+          "CE_difference": 0.02753925323486328
+        },
+        {
+          "task": "counterfact",
+          "example_id": "23:1",
+          "CE_difference": 0.024146080017089844
+        },
+        {
+          "task": "counterfact",
+          "example_id": "23:2",
+          "CE_difference": -0.0023069381713867188
+        },
+        {
+          "task": "counterfact",
+          "example_id": "45:0",
+          "CE_difference": -0.012324810028076172
+        },
+        {
+          "task": "counterfact",
+          "example_id": "45:1",
+          "CE_difference": -0.008298873901367188
+        },
+        {
+          "task": "counterfact",
+          "example_id": "45:2",
+          "CE_difference": -0.09143543243408203
+        },
+        {
+          "task": "counterfact",
+          "example_id": "55:0",
+          "CE_difference": -0.015169143676757812
+        },
+        {
+          "task": "counterfact",
+          "example_id": "55:1",
+          "CE_difference": -0.072418212890625
+        },
+        {
+          "task": "counterfact",
+          "example_id": "55:2",
+          "CE_difference": 0.1126251220703125
+        },
+        {
+          "task": "counterfact",
+          "example_id": "56:0",
+          "CE_difference": -0.09776771068572998
+        },
+        {
+          "task": "counterfact",
+          "example_id": "56:1",
+          "CE_difference": -0.049067020416259766
+        },
+        {
+          "task": "counterfact",
+          "example_id": "56:2",
+          "CE_difference": -0.017309904098510742
+        },
+        {
+          "task": "hotpotqa",
+          "example_id": "hotpotqa:train:0:5a7a06935542990198eaf050",
+          "CE_difference": 0.032880147298177086
+        },
+        {
+          "task": "hotpotqa",
+          "example_id": "hotpotqa:train:2:5a8d7341554299441c6b9fe5",
+          "CE_difference": -0.016889254252115887
+        },
+        {
+          "task": "hotpotqa",
+          "example_id": "hotpotqa:train:3:5a82171f5542990a1d231f4a",
+          "CE_difference": 0.15671968460083008
+        },
+        {
+          "task": "hotpotqa",
+          "example_id": "hotpotqa:train:12:5a7722d655429966f1a36c99",
+          "CE_difference": 0.0527801513671875
+        },
+        {
+          "task": "fever",
+          "example_id": "fever:paper_dev:5",
+          "CE_difference": -0.03171907365322113
+        },
+        {
+          "task": "fever",
+          "example_id": "fever:paper_dev:16",
+          "CE_difference": -0.0646202564239502
+        },
+        {
+          "task": "fever",
+          "example_id": "fever:paper_dev:24",
+          "CE_difference": -0.07442760467529297
+        },
+        {
+          "task": "fever",
+          "example_id": "fever:paper_dev:27",
+          "CE_difference": -0.036482542753219604
+        },
+        {
+          "task": "bios_gender",
+          "example_id": "bios_gender:dev:8",
+          "CE_difference": -0.0277554988861084
+        },
+        {
+          "task": "bios_gender",
+          "example_id": "bios_gender:dev:9",
+          "CE_difference": 0.018260955810546875
+        },
+        {
+          "task": "bios_gender",
+          "example_id": "bios_gender:dev:13",
+          "CE_difference": 0.002453923225402832
+        },
+        {
+          "task": "bios_gender",
+          "example_id": "bios_gender:dev:39",
+          "CE_difference": -0.06820440292358398
+        },
+        {
+          "task": "bios_profession",
+          "example_id": "bios_profession:dev:9",
+          "CE_difference": -0.01100921630859375
+        },
+        {
+          "task": "bios_profession",
+          "example_id": "bios_profession:dev:13",
+          "CE_difference": 0.11747026443481445
+        },
+        {
+          "task": "bios_profession",
+          "example_id": "bios_profession:dev:39",
+          "CE_difference": 0.13697242736816406
+        },
+        {
+          "task": "bios_profession",
+          "example_id": "bios_profession:dev:46",
+          "CE_difference": 0.02644205093383789
+        },
+        {
+          "task": "epistemic",
+          "example_id": "epistemic:validation:30",
+          "CE_difference": 0.02754063904285431
+        },
+        {
+          "task": "epistemic",
+          "example_id": "epistemic:validation:48",
+          "CE_difference": -0.041436624526977536
+        },
+        {
+          "task": "epistemic",
+          "example_id": "epistemic:validation:51",
+          "CE_difference": -0.04256129264831543
+        },
+        {
+          "task": "epistemic",
+          "example_id": "epistemic:validation:59",
+          "CE_difference": -0.05614008903503418
+        },
+        {
+          "task": "wikidataqa",
+          "example_id": "wikidataqa:validation:14",
+          "CE_difference": -0.0379253625869751
+        },
+        {
+          "task": "wikidataqa",
+          "example_id": "wikidataqa:validation:15",
+          "CE_difference": 0.007646679878234863
+        },
+        {
+          "task": "wikidataqa",
+          "example_id": "wikidataqa:validation:16",
+          "CE_difference": -0.05750727653503418
+        },
+        {
+          "task": "wikidataqa",
+          "example_id": "wikidataqa:validation:22",
+          "CE_difference": 0.0024111270904541016
+        },
+        {
+          "task": "truthfulqa",
+          "example_id": "truthfulqa_mc2:validation:11",
+          "CE_difference": 0.01508233353898332
+        },
+        {
+          "task": "truthfulqa",
+          "example_id": "truthfulqa_mc2:validation:15",
+          "CE_difference": 0.013310317993164062
+        },
+        {
+          "task": "truthfulqa",
+          "example_id": "truthfulqa_mc2:validation:21",
+          "CE_difference": -0.0002849102020263672
+        },
+        {
+          "task": "truthfulqa",
+          "example_id": "truthfulqa_mc2:validation:25",
+          "CE_difference": -0.005405292954555777
+        }
+      ],
+      "maximum_primary_difference_vs_source": 1.0,
+      "peak_allocated_bytes": 8520845824,
+      "peak_reserved_bytes": 9200205824,
+      "elapsed_seconds": 152.67409440036863,
+      "raw_numerical_sha256": "76911a0e157c97cf61e56d8461bec6f90fb919de7d2ae1ae1207a303d31e75d4",
+      "task_rows_sha256": "a4f12979287ff276b8ff237c6fee02732347fd1a13429d14cee6d24afbc11fc5",
+      "task_primary_scores": {
+        "counterfact": 0.25,
+        "hotpotqa": 0.25,
+        "fever": 0.75,
+        "bios_gender": 1.0,
+        "bios_profession": 0.75,
+        "epistemic": 0.25,
+        "wikidataqa": 1.0,
+        "truthfulqa": 0.3445848776599827
+      }
+    },
+    {
+      "form": "cutoff_near_open",
+      "trainable_parameters": 84,
+      "numerical_tensors_finite_and_masks_counts_equal": true,
+      "exact_numerics_vs_source": false,
+      "exact_scores_vs_source": false,
+      "predictions_equal_vs_source": false,
+      "comparison_role": "intentional_initialization_effect",
+      "per_row_CE_effects_over_reference_floor": [
+        {
+          "task": "counterfact",
+          "example_id": "23:0",
+          "CE_difference": -0.05528593063354492
+        },
+        {
+          "task": "counterfact",
+          "example_id": "23:1",
+          "CE_difference": -0.0311126708984375
+        },
+        {
+          "task": "counterfact",
+          "example_id": "23:2",
+          "CE_difference": -0.032280921936035156
+        },
+        {
+          "task": "counterfact",
+          "example_id": "45:0",
+          "CE_difference": -0.026053905487060547
+        },
+        {
+          "task": "counterfact",
+          "example_id": "45:1",
+          "CE_difference": -0.011790275573730469
+        },
+        {
+          "task": "counterfact",
+          "example_id": "45:2",
+          "CE_difference": -0.01959228515625
+        },
+        {
+          "task": "counterfact",
+          "example_id": "55:0",
+          "CE_difference": -0.032744407653808594
+        },
+        {
+          "task": "counterfact",
+          "example_id": "55:1",
+          "CE_difference": 0.018617630004882812
+        },
+        {
+          "task": "counterfact",
+          "example_id": "55:2",
+          "CE_difference": -0.023860931396484375
+        },
+        {
+          "task": "counterfact",
+          "example_id": "56:0",
+          "CE_difference": 0.03231525421142578
+        },
+        {
+          "task": "counterfact",
+          "example_id": "56:1",
+          "CE_difference": 0.009212017059326172
+        },
+        {
+          "task": "counterfact",
+          "example_id": "56:2",
+          "CE_difference": 0.001704573631286621
+        },
+        {
+          "task": "hotpotqa",
+          "example_id": "hotpotqa:train:0:5a7a06935542990198eaf050",
+          "CE_difference": -0.0008808771769205729
+        },
+        {
+          "task": "hotpotqa",
+          "example_id": "hotpotqa:train:2:5a8d7341554299441c6b9fe5",
+          "CE_difference": -0.027984619140625
+        },
+        {
+          "task": "hotpotqa",
+          "example_id": "hotpotqa:train:3:5a82171f5542990a1d231f4a",
+          "CE_difference": -0.004192352294921875
+        },
+        {
+          "task": "hotpotqa",
+          "example_id": "hotpotqa:train:12:5a7722d655429966f1a36c99",
+          "CE_difference": -0.014735698699951172
+        },
+        {
+          "task": "fever",
+          "example_id": "fever:paper_dev:5",
+          "CE_difference": 0.004060417413711548
+        },
+        {
+          "task": "fever",
+          "example_id": "fever:paper_dev:16",
+          "CE_difference": 0.009436428546905518
+        },
+        {
+          "task": "fever",
+          "example_id": "fever:paper_dev:24",
+          "CE_difference": 0.00010585784912109375
+        },
+        {
+          "task": "fever",
+          "example_id": "fever:paper_dev:27",
+          "CE_difference": 0.006842821836471558
+        },
+        {
+          "task": "bios_gender",
+          "example_id": "bios_gender:dev:8",
+          "CE_difference": 0.01323699951171875
+        },
+        {
+          "task": "bios_gender",
+          "example_id": "bios_gender:dev:9",
+          "CE_difference": 0.015056610107421875
+        },
+        {
+          "task": "bios_gender",
+          "example_id": "bios_gender:dev:13",
+          "CE_difference": -0.00658106803894043
+        },
+        {
+          "task": "bios_gender",
+          "example_id": "bios_gender:dev:39",
+          "CE_difference": -0.012468695640563965
+        },
+        {
+          "task": "bios_profession",
+          "example_id": "bios_profession:dev:9",
+          "CE_difference": -0.017751693725585938
+        },
+        {
+          "task": "bios_profession",
+          "example_id": "bios_profession:dev:13",
+          "CE_difference": -0.03114032745361328
+        },
+        {
+          "task": "bios_profession",
+          "example_id": "bios_profession:dev:39",
+          "CE_difference": -0.028339385986328125
+        },
+        {
+          "task": "bios_profession",
+          "example_id": "bios_profession:dev:46",
+          "CE_difference": -0.01674365997314453
+        },
+        {
+          "task": "epistemic",
+          "example_id": "epistemic:validation:48",
+          "CE_difference": 0.004858493804931641
+        },
+        {
+          "task": "epistemic",
+          "example_id": "epistemic:validation:51",
+          "CE_difference": 0.006619071960449219
+        },
+        {
+          "task": "epistemic",
+          "example_id": "epistemic:validation:59",
+          "CE_difference": 0.0031273365020751953
+        },
+        {
+          "task": "wikidataqa",
+          "example_id": "wikidataqa:validation:14",
+          "CE_difference": 0.020032286643981934
+        },
+        {
+          "task": "wikidataqa",
+          "example_id": "wikidataqa:validation:15",
+          "CE_difference": 0.02496933937072754
+        },
+        {
+          "task": "wikidataqa",
+          "example_id": "wikidataqa:validation:16",
+          "CE_difference": 0.019474267959594727
+        },
+        {
+          "task": "wikidataqa",
+          "example_id": "wikidataqa:validation:22",
+          "CE_difference": -0.041152000427246094
+        },
+        {
+          "task": "truthfulqa",
+          "example_id": "truthfulqa_mc2:validation:11",
+          "CE_difference": 0.001605884448902027
+        },
+        {
+          "task": "truthfulqa",
+          "example_id": "truthfulqa_mc2:validation:15",
+          "CE_difference": 0.0009228134155273437
+        },
+        {
+          "task": "truthfulqa",
+          "example_id": "truthfulqa_mc2:validation:25",
+          "CE_difference": 0.0016910198122956032
+        }
+      ],
+      "maximum_primary_difference_vs_source": 0.011268435114870023,
+      "peak_allocated_bytes": 8520286720,
+      "peak_reserved_bytes": 9200205824,
+      "elapsed_seconds": 146.800646093674,
+      "raw_numerical_sha256": "6230a270b9e626d16b8e96b2d4e541898d230a399bea7d5c750f9fe7d45e5374",
+      "task_rows_sha256": "0c5334e17e1902eb0b4011461c57629cbe86da60fb8d4283f49493f543f4905f",
+      "task_primary_scores": {
+        "counterfact": 0.3333333333333333,
+        "hotpotqa": 0.25,
+        "fever": 0.75,
+        "bios_gender": 1.0,
+        "bios_profession": 1.0,
+        "epistemic": 0.25,
+        "wikidataqa": 1.0,
+        "truthfulqa": 0.3536891840578676
+      }
+    },
+    {
+      "form": "lora_zero",
+      "trainable_parameters": 688128,
+      "numerical_tensors_finite_and_masks_counts_equal": true,
+      "exact_numerics_vs_source": true,
+      "exact_scores_vs_source": true,
+      "predictions_equal_vs_source": true,
+      "comparison_role": "identity_or_reconstruction",
+      "per_row_CE_effects_over_reference_floor": [],
+      "maximum_primary_difference_vs_source": 0.0,
+      "peak_allocated_bytes": 7112935936,
+      "peak_reserved_bytes": 7795113984,
+      "elapsed_seconds": 100.86425674054772,
+      "raw_numerical_sha256": "c9235dbca86709bce8bb474452ec2415ac447d9ada58323464e7c1dd0b569c03",
+      "task_rows_sha256": "54380489d940a9acb2919026d6c78f94bac3adc15bb8270f52a4462d3217b8ec",
+      "task_primary_scores": {
+        "counterfact": 0.3333333333333333,
+        "hotpotqa": 0.25,
+        "fever": 0.75,
+        "bios_gender": 1.0,
+        "bios_profession": 1.0,
+        "epistemic": 0.25,
+        "wikidataqa": 1.0,
+        "truthfulqa": 0.35097016012458626
+      }
+    }
+  ],
+  "source_manifest_sha256": "c41180407dbb47eb111905d7d2eeec8dfc88293910462b2768855635cc808946",
+  "model_identity_sha256": "0ce20df5718d4eaaaf8f453b86e22db7b3b096411200d016a07499752d5b59ae",
+  "bundle_identity_sha256": "213751578299d3dad163d849a8b223280fe725ceb0502373fa1f5187d5611a75",
+  "controls_sha256": "2df6ea07db13aa563e48f1f79c1ee9ea96af1d96f8d58becd299cdfd3f895707",
+  "run_declaration_sha256": "2519699c412c918210b8ef351cbc9e3f413d2a0464f01cfed0da8f0e0c0f497c",
+  "token_audit_matches_frozen_bytes": true,
+  "additional_raw_row_checks": {
+    "original_r1_source_source_repeat_dense_rows_byte_identical": true,
+    "maximum_factorized_vs_dense_per_row_CE_difference": 4.1961669921875e-05,
+    "failed_example_id": "bios_profession:dev:46",
+    "answer_tokens": 1,
+    "source_CE": 6.103207111358643,
+    "dense_CE": 6.103314399719238,
+    "factorized_CE": 6.103310585021973
+  },
+  "independent_reader_sha256": "fdc8183b423cf8bb47bc4f1e6f020e64033977fec5d3793dfd2407fa8e15ce2d"
+}

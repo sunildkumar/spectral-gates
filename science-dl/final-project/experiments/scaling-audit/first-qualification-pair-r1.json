@@ -1,0 +1,217 @@
+{
+  "scope": "Independent completed first CounterFact-independent micro1 qualification pair only",
+  "completed_jobs_reviewed": 2,
+  "actual_optimizer_updates_including_replay": 8,
+  "records": [
+    {
+      "hardware": "rtx3090-micro1",
+      "job": "counterfact-independent-qualify-lr0.3",
+      "plan_identity_sha256": "edc25527657d195076878ea090ef8fe54088547ef59e148618edad37812e85a4",
+      "verdict": "pass for this single bounded qualification job",
+      "report": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/1.7B-bounded325-stress512-r1/rtx3090-micro1/qualify/counterfact-independent-qualify-lr0.3/report.json",
+        "sha256": "8456f5deefe9b3dc385cb07d08c8ce12a5ccc72cdc767103cef884184cd05dbb"
+      },
+      "all_report_required_checks": {
+        "initial_device_coherence": true,
+        "actual_adapter_update": true,
+        "three_declared_updates": true,
+        "target_coverage": true,
+        "input_coverage": true,
+        "data_order": true,
+        "committed_exposure": true,
+        "optimizer_only_gates": true,
+        "frozen_training": true,
+        "finite_gates": true,
+        "restored_originals_on_cpu": true,
+        "selected_reload_device_coherence": true,
+        "selected_reload": true,
+        "finite_learning": true,
+        "finite_training_losses": true,
+        "frozen_selected": true,
+        "resume": true,
+        "resume_extended_state": true,
+        "frozen_resume": true,
+        "resumed_device_coherence": true,
+        "source_restored": true
+      },
+      "raw_gate_optimizer_scheduler_position_and_extended_replay_exact": true,
+      "raw_replay_sha256": "1ca1cbc972797b46eaeb912fc0494cb30f34efc6363e658f1ac9788f7fcdb8c8",
+      "raw_reference_sha256": "6741561c36d5d98f3998ac723595f416e64efb15f96fb14c6ba53683d5829273",
+      "actual_examples": 384,
+      "actual_input_tokens": 6545,
+      "actual_answer_tokens": 390,
+      "actual_gate_components_changed": 172032,
+      "maximum_gate_logit_change": 0.6005499362945557,
+      "selection": {
+        "step": 3,
+        "primary_score": 0.3333333333333333,
+        "selection_ce": 7.075185154875119
+      },
+      "masked_512_valid_prefix_counts_and_CE_verified": true,
+      "shape_costs": {
+        "representative": {
+          "batch_shape": [
+            1,
+            10
+          ],
+          "actual_input_tokens": 10,
+          "target_tokens": 1,
+          "answer_ce": 1.1437416076660156,
+          "peak_allocated_bytes": 8355981312,
+          "peak_reserved_bytes": 8558477312,
+          "forward_backward_seconds": 0.12726146820932627
+        },
+        "longest_observed": {
+          "batch_shape": [
+            1,
+            297
+          ],
+          "actual_input_tokens": 297,
+          "target_tokens": 1,
+          "answer_ce": 1.921063780784607,
+          "peak_allocated_bytes": 10265490432,
+          "peak_reserved_bytes": 10448011264,
+          "forward_backward_seconds": 0.18909113015979528
+        },
+        "supported_512": {
+          "batch_shape": [
+            1,
+            512
+          ],
+          "actual_input_tokens": 297,
+          "target_tokens": 1,
+          "answer_ce": 1.921040654182434,
+          "peak_allocated_bytes": 11703006720,
+          "peak_reserved_bytes": 11974737920,
+          "forward_backward_seconds": 0.2769086682237685
+        }
+      },
+      "peak_allocated_bytes": 8531087872,
+      "peak_reserved_bytes": 8812232704,
+      "total_job_seconds": 970.0287590920925,
+      "training_update_seconds": 44.803364489693195,
+      "recovery_update_seconds": 15.24669515574351,
+      "reported_validation_checkpoint_seconds": 15.27256640419364,
+      "unattributed_remaining_seconds": 894.7061330424622,
+      "training_examples_per_update_second": 8.570784903627883,
+      "training_target_tokens_per_update_second": 8.70470341774707,
+      "total_wall_training_examples_per_second": 0.3958645518504095,
+      "full_fitting_or_convergence_accepted": false
+    },
+    {
+      "hardware": "rtx4090-micro1",
+      "job": "counterfact-independent-qualify-lr0.3",
+      "plan_identity_sha256": "16c087453f393e601b57b324af1ef5854a671b7a6cbb51e1c7e33d40771de0bb",
+      "verdict": "pass for this single bounded qualification job",
+      "report": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/1.7B-bounded325-stress512-r1/rtx4090-micro1/qualify/counterfact-independent-qualify-lr0.3/report.json",
+        "sha256": "5bafc7f0b78dd22841f2f428143845a5c1366a5e5588e7e3c519a8d2e2dc0b19"
+      },
+      "all_report_required_checks": {
+        "initial_device_coherence": true,
+        "actual_adapter_update": true,
+        "three_declared_updates": true,
+        "target_coverage": true,
+        "input_coverage": true,
+        "data_order": true,
+        "committed_exposure": true,
+        "optimizer_only_gates": true,
+        "frozen_training": true,
+        "finite_gates": true,
+        "restored_originals_on_cpu": true,
+        "selected_reload_device_coherence": true,
+        "selected_reload": true,
+        "finite_learning": true,
+        "finite_training_losses": true,
+        "frozen_selected": true,
+        "resume": true,
+        "resume_extended_state": true,
+        "frozen_resume": true,
+        "resumed_device_coherence": true,
+        "source_restored": true
+      },
+      "raw_gate_optimizer_scheduler_position_and_extended_replay_exact": true,
+      "raw_replay_sha256": "acf8cf47dc1f2ea6af820cdc1746cb6581952ff42b7fcd8daf922abdf28a556f",
+      "raw_reference_sha256": "f078d418ff840584518d3e18111556bf563343650299600ecccd16a4a07730d8",
+      "actual_examples": 384,
+      "actual_input_tokens": 6545,
+      "actual_answer_tokens": 390,
+      "actual_gate_components_changed": 172032,
+      "maximum_gate_logit_change": 0.6005499362945557,
+      "selection": {
+        "step": 3,
+        "primary_score": 0.3333333333333333,
+        "selection_ce": 7.0751828253269196
+      },
+      "masked_512_valid_prefix_counts_and_CE_verified": true,
+      "shape_costs": {
+        "representative": {
+          "batch_shape": [
+            1,
+            10
+          ],
+          "actual_input_tokens": 10,
+          "target_tokens": 1,
+          "answer_ce": 1.1437467336654663,
+          "peak_allocated_bytes": 8355981312,
+          "peak_reserved_bytes": 8558477312,
+          "forward_backward_seconds": 0.14958087541162968
+        },
+        "longest_observed": {
+          "batch_shape": [
+            1,
+            297
+          ],
+          "actual_input_tokens": 297,
+          "target_tokens": 1,
+          "answer_ce": 1.9210816621780396,
+          "peak_allocated_bytes": 10265490432,
+          "peak_reserved_bytes": 10448011264,
+          "forward_backward_seconds": 0.1450482364743948
+        },
+        "supported_512": {
+          "batch_shape": [
+            1,
+            512
+          ],
+          "actual_input_tokens": 297,
+          "target_tokens": 1,
+          "answer_ce": 1.9210456609725952,
+          "peak_allocated_bytes": 11703006720,
+          "peak_reserved_bytes": 11974737920,
+          "forward_backward_seconds": 0.14152812957763672
+        }
+      },
+      "peak_allocated_bytes": 8531087872,
+      "peak_reserved_bytes": 8812232704,
+      "total_job_seconds": 1004.2504755211994,
+      "training_update_seconds": 50.01921515259892,
+      "recovery_update_seconds": 14.972875265404582,
+      "reported_validation_checkpoint_seconds": 18.607972783967853,
+      "unattributed_remaining_seconds": 920.650412319228,
+      "training_examples_per_update_second": 7.677049686375336,
+      "training_target_tokens_per_update_second": 7.7970035877249515,
+      "total_wall_training_examples_per_second": 0.3823747255889588,
+      "full_fitting_or_convergence_accepted": false
+    }
+  ],
+  "efficiency_interpretation": "Both jobs progress and complete. Update-only throughput is separate from total wall time. Repeated full84-matrix CPU factor reconstruction on reload is a source-based overhead candidate; no stack profile or pure phase timing attribution was made. The one-thread reload path performs about4.329e12 dense reconstruction FLOPs per pass plus factor-file hashes/loading. Do not bypass provenance or modify live queues.",
+  "remaining_qualification": "Cutoff,LoRA,FEVER and micro2 remain pending independent actual review; no family/queue-wide acceptance inferred.",
+  "no_pilots_or_fullfits_authorized": true,
+  "additional_source_efficiency_review": {
+    "startup_weight_file_hash_passes_per_child": 4,
+    "weight_hash_call_paths": [
+      "child main.load_plan -> plan_model_spec -> load_spec -> validate_files",
+      "execute -> plan_model_spec -> load_spec -> validate_files",
+      "qwen_gates.load_pretrained -> _pretrained_identity_options -> validate_files",
+      "_pretrained_identity_options second loop -> checked_file for every already-validated model file"
+    ],
+    "parent_worker_plan_validation": "One additional load_spec weight/factor scan per worker invocation, before serial queue processing",
+    "initial_factor_reconstruction_passes": 2,
+    "initial_factor_call_path": "full_fitting.install_configured first calls load_gates on each of84single-target checkpoints, extracts artifacts and restores; then apply_gates revalidates the same84artifacts before combined installation",
+    "reload_factor_work": "ReferencedFactors construction hashes all84files; each expand hashes and reloads files; load_gates repeats source/factor-tensor digests and fullCPUreconstruction for selected reload, initial reload and checkpoint resume",
+    "measurement_limit": "These are static call paths, not profiling counts or attributed timings. Fixed validation/recovery overhead is deliberately exercised in qualification and can amortize over longer fits. This does not block healthy queues or CPU pilot preparation.",
+    "recommendation": "No live source/runtime changes or interruptions. Consider consolidating only demonstrably redundant validation in a separate reviewed change after current correctness evidence; preserve tamper/provenance and portable reload guarantees."
+  }
+}

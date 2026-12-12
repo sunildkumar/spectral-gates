@@ -1,0 +1,74 @@
+{
+  "verdict": "PASS this completed CounterFact-independent micro2 case and scoped comparison; no global microbatch choice",
+  "hardware": "rtx4090-micro2",
+  "report": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/1.7B-bounded325-stress512-r1/rtx4090-micro2/qualify/counterfact-independent-qualify-lr0.3/report.json",
+    "sha256": "8bd4fbaa6f473dbce6cf1260fff85de683dda9b9b131271c55cefc023bf92a1f"
+  },
+  "plan_identity_sha256": "2fbd2c8b782c11b5c827d314e29671ecb11ab105a885205e492848984f705c6e",
+  "all21_checks": {
+    "initial_device_coherence": true,
+    "actual_adapter_update": true,
+    "three_declared_updates": true,
+    "target_coverage": true,
+    "input_coverage": true,
+    "data_order": true,
+    "committed_exposure": true,
+    "optimizer_only_gates": true,
+    "frozen_training": true,
+    "finite_gates": true,
+    "restored_originals_on_cpu": true,
+    "selected_reload_device_coherence": true,
+    "selected_reload": true,
+    "finite_learning": true,
+    "finite_training_losses": true,
+    "frozen_selected": true,
+    "resume": true,
+    "resume_extended_state": true,
+    "frozen_resume": true,
+    "resumed_device_coherence": true,
+    "source_restored": true
+  },
+  "raw_extended_replay_every_field_exact": true,
+  "reference_sha256": "59882b1451837ad2557c9d9ecdd2f52555b053a44c58126397df87fbd6537b78",
+  "replay_sha256": "d2f5ccdab1652ebb7042e38b7247dff141fc41c8dc866df3b0884a103029c3d5",
+  "raw172032_gate_components_changed_finitely": true,
+  "raw84_optimizer_states_finite_and_exact": true,
+  "raw297_512_prefix_mask_target_invariance_verified": true,
+  "same_source_basis_fitting_order_exposure_selection_protocol_and_initial_state_as_micro1": true,
+  "effective_batch": 128,
+  "micro2_accumulation": 64,
+  "training_examples": 384,
+  "input_tokens": 6545,
+  "answer_tokens": 390,
+  "fresh_updates": 3,
+  "replay_updates": 1,
+  "comparison": {
+    "micro1_report": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/1.7B-bounded325-stress512-r1/rtx4090-micro1/qualify/counterfact-independent-qualify-lr0.3/report.json",
+      "sha256": "5bafc7f0b78dd22841f2f428143845a5c1366a5e5588e7e3c519a8d2e2dc0b19"
+    },
+    "micro1_update_only_examples_per_second": 7.677049686375336,
+    "micro2_update_only_examples_per_second": 18.365651050639247,
+    "observed_update_throughput_ratio": 2.3922798211444762,
+    "micro1_max_phase_allocated_bytes": 11703006720,
+    "micro2_max_phase_allocated_bytes": 15683921920,
+    "micro1_wall_seconds": 1004.2504755211994,
+    "micro2_wall_seconds": 926.4362140148878,
+    "micro1_selection": {
+      "step": 3,
+      "primary_score": 0.3333333333333333,
+      "selection_ce": 7.0751828253269196
+    },
+    "micro2_selection": {
+      "step": 3,
+      "primary_score": 0.3333333333333333,
+      "selection_ce": 7.075179616610209
+    },
+    "selection_CE_abs_difference": 3.208716710112469e-06,
+    "max_final_gate_logit_abs_difference": 0.012927055358886719,
+    "limits": "Three fresh updates; differing execution times/possible host and GPU contention are not controlled repetitions. Microbatch arithmetic is not required exact across plans; within-plan replay is exact. No general hardware benchmark or all-method microbatch recommendation."
+  },
+  "pending": "Other micro2 cases and final all24 checks/resource recommendation. No pilot/fullfit release.",
+  "GPU_launched_by_auditor": false
+}

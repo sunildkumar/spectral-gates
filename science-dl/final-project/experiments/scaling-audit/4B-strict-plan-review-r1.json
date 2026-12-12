@@ -1,0 +1,75 @@
+{
+  "verdict": "PASS exact CPU review for one root-conditionally-authorized strict zero-update execution; live preparation prechecks remain mandatory",
+  "plan": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/fp64-4B-strict-controls-review-r1/plan.json",
+    "sha256": "d5c7c100fed642209e7ba484f3230fa22fb3a9d7dda3c473dabc3365a04c2330"
+  },
+  "verified_references": {
+    "model_manifest": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/4B-fp64-svd-cast-r1/model-manifest.json",
+      "sha256": "d04528b1c10d3f6b40e2c2282129043cdfabdd99935d58f328bf256a1e63f720"
+    },
+    "actual_model_cpu": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/4B-fp64-svd-cast-r1/actual-model-cpu.json",
+      "sha256": "1fefe33c947b84e6fb3f289996c8f78c16f70c2a82a2fb728f3fb1b8bc373b39"
+    },
+    "CPU_preparation_completion": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/fp64-4B-preparation-review-r1/completion.json",
+      "sha256": "70c453311df584bacf8cff5718f3904ff8c5fb40ceab11325263709db061e08e"
+    },
+    "bundle": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/4B-fp64-svd-cast-r1/control-fixtures-r1/fixture-bundle.json",
+      "sha256": "c2e5c37db07bf998849dc03e698ab20cae0087c98c367f44ae3a2a82b269419f"
+    },
+    "fixture_manifest": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/4B-fp64-svd-cast-r1/control-fixtures-r1/fixture-manifest.json",
+      "sha256": "7ba25e7a8e16a81b57760b164698b360b2a0a91a469ecfb7ed872b430b9d2fb6"
+    },
+    "fixture_identity": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/fp64-4B-strict-controls-review-r1/fixture-identity.json",
+      "sha256": "311ab237424eae40d01bdeb99a784465d6ac943e7287c5fd12e30fc10e3a8ee4"
+    },
+    "source_manifest": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/sources/fp64-preparation-r1/source-manifest.json",
+      "sha256": "ba172fbadc1d0abe5e1bf8681ac5e263d8221f22af07b0505850c2ad589c68e1"
+    },
+    "script": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/fp64-4B-strict-controls-review-r1/run-4B-strict.sh",
+      "sha256": "f4325b305875b42e92e94c6242f300bdafd3d0218bc56a0f80a33a44f67e97ef"
+    },
+    "memory_forecast": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/fp64-4B-strict-controls-review-r1/memory-forecast.json",
+      "sha256": "f82bcdfc2cf82d59c2daeb074c4355cb4c672a2b9359f07d7771833bb79db810"
+    }
+  },
+  "source_files_rehashed": 210,
+  "fixture_changed_keys": [
+    "identity_sha256",
+    "model_identity_sha256"
+  ],
+  "audit_continuations": 174,
+  "max_teacher_forced_tokens": 191,
+  "fixture_bytes_identical_to_original": true,
+  "factor_basis_identity": "529d3e42e24332d3f232eea50a31d1786a59b7c3991691fafb6ff1f09adadb98",
+  "factor_basis_review": "audit/review-v25/fp64-4B-factor-basis-review-r1.json",
+  "factor_basis_reloaded": false,
+  "seven_forms": [
+    "source",
+    "source_repeat",
+    "dense_svd",
+    "factorized_open",
+    "independent_near_open",
+    "cutoff_near_open",
+    "lora_zero"
+  ],
+  "execution_source_review": "CPU originals/cached factors; one installed GPU form; one-matrix dense scratch; no_grad numerical captures and maintained inference scorers; restores CPU and releases replacement references between forms; lease and hardware guards; unchanged strict criteria with no collector flag",
+  "maximum_forecast_device_bytes": 24696061952,
+  "nominal_headroom_bytes": 1061158912,
+  "forecast_is_measurement": false,
+  "forecast_limit": "3GiB transient allowance and allocator/context allowances are planning assumptions; live occupancy and actual peak behavior still control feasibility. Preserve evidence and stop on OOM or required failure; no automatic retry.",
+  "optimizer_steps": 0,
+  "accepted_roundoff": false,
+  "GPU_launched_by_auditor": false,
+  "campaign_permission": false,
+  "allocation": "Root conditional allocation reported separately; immutable plan remains proposal metadata. 028 must verify current root allocation, device lease/physical occupancy, CPU admission, free device/NFS space and exact hashes immediately before one launch."
+}

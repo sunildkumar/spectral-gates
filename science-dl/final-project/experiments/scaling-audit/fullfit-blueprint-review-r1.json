@@ -1,0 +1,318 @@
+{
+  "verdict": "PASS unbound CPU blueprint protocol/cost consistency only; no LR selection, executable plan or execution release",
+  "blueprint": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/1.7B-preparation-r1/unbound-full-fit-audit-blueprint.json",
+    "sha256": "2c4598da7406bb83e4282bb74251a8b8c16c76180a08677c411f054d20017d3b"
+  },
+  "blueprint_identity": "d1c998a7394e42b9c93bd9f262c0fe915f68b1625262e7c071cd1bf6c33d9a15",
+  "24_unbound_jobs_independently_checked": [
+    {
+      "task": "counterfact",
+      "method": "independent",
+      "fitting_rows": 8943,
+      "main_update_ceiling": 280,
+      "full_examples_at_ceiling": 35772,
+      "last_window_examples_per_epoch": 111,
+      "full_diagnostic_forward_examples": 26829,
+      "LR_bound": false,
+      "device_or_output_bound": false
+    },
+    {
+      "task": "counterfact",
+      "method": "cutoff",
+      "fitting_rows": 8943,
+      "main_update_ceiling": 280,
+      "full_examples_at_ceiling": 35772,
+      "last_window_examples_per_epoch": 111,
+      "full_diagnostic_forward_examples": 26829,
+      "LR_bound": false,
+      "device_or_output_bound": false
+    },
+    {
+      "task": "counterfact",
+      "method": "lora",
+      "fitting_rows": 8943,
+      "main_update_ceiling": 280,
+      "full_examples_at_ceiling": 35772,
+      "last_window_examples_per_epoch": 111,
+      "full_diagnostic_forward_examples": 26829,
+      "LR_bound": false,
+      "device_or_output_bound": false
+    },
+    {
+      "task": "hotpotqa",
+      "method": "independent",
+      "fitting_rows": 10278,
+      "main_update_ceiling": 324,
+      "full_examples_at_ceiling": 41112,
+      "last_window_examples_per_epoch": 38,
+      "full_diagnostic_forward_examples": 30834,
+      "LR_bound": false,
+      "device_or_output_bound": false
+    },
+    {
+      "task": "hotpotqa",
+      "method": "cutoff",
+      "fitting_rows": 10278,
+      "main_update_ceiling": 324,
+      "full_examples_at_ceiling": 41112,
+      "last_window_examples_per_epoch": 38,
+      "full_diagnostic_forward_examples": 30834,
+      "LR_bound": false,
+      "device_or_output_bound": false
+    },
+    {
+      "task": "hotpotqa",
+      "method": "lora",
+      "fitting_rows": 10278,
+      "main_update_ceiling": 324,
+      "full_examples_at_ceiling": 41112,
+      "last_window_examples_per_epoch": 38,
+      "full_diagnostic_forward_examples": 30834,
+      "LR_bound": false,
+      "device_or_output_bound": false
+    },
+    {
+      "task": "fever",
+      "method": "independent",
+      "fitting_rows": 9160,
+      "main_update_ceiling": 288,
+      "full_examples_at_ceiling": 36640,
+      "last_window_examples_per_epoch": 72,
+      "full_diagnostic_forward_examples": 27480,
+      "LR_bound": false,
+      "device_or_output_bound": false
+    },
+    {
+      "task": "fever",
+      "method": "cutoff",
+      "fitting_rows": 9160,
+      "main_update_ceiling": 288,
+      "full_examples_at_ceiling": 36640,
+      "last_window_examples_per_epoch": 72,
+      "full_diagnostic_forward_examples": 27480,
+      "LR_bound": false,
+      "device_or_output_bound": false
+    },
+    {
+      "task": "fever",
+      "method": "lora",
+      "fitting_rows": 9160,
+      "main_update_ceiling": 288,
+      "full_examples_at_ceiling": 36640,
+      "last_window_examples_per_epoch": 72,
+      "full_diagnostic_forward_examples": 27480,
+      "LR_bound": false,
+      "device_or_output_bound": false
+    },
+    {
+      "task": "bios_gender",
+      "method": "independent",
+      "fitting_rows": 27749,
+      "main_update_ceiling": 868,
+      "full_examples_at_ceiling": 110996,
+      "last_window_examples_per_epoch": 101,
+      "full_diagnostic_forward_examples": 83247,
+      "LR_bound": false,
+      "device_or_output_bound": false
+    },
+    {
+      "task": "bios_gender",
+      "method": "cutoff",
+      "fitting_rows": 27749,
+      "main_update_ceiling": 868,
+      "full_examples_at_ceiling": 110996,
+      "last_window_examples_per_epoch": 101,
+      "full_diagnostic_forward_examples": 83247,
+      "LR_bound": false,
+      "device_or_output_bound": false
+    },
+    {
+      "task": "bios_gender",
+      "method": "lora",
+      "fitting_rows": 27749,
+      "main_update_ceiling": 868,
+      "full_examples_at_ceiling": 110996,
+      "last_window_examples_per_epoch": 101,
+      "full_diagnostic_forward_examples": 83247,
+      "LR_bound": false,
+      "device_or_output_bound": false
+    },
+    {
+      "task": "bios_profession",
+      "method": "independent",
+      "fitting_rows": 13452,
+      "main_update_ceiling": 424,
+      "full_examples_at_ceiling": 53808,
+      "last_window_examples_per_epoch": 12,
+      "full_diagnostic_forward_examples": 40356,
+      "LR_bound": false,
+      "device_or_output_bound": false
+    },
+    {
+      "task": "bios_profession",
+      "method": "cutoff",
+      "fitting_rows": 13452,
+      "main_update_ceiling": 424,
+      "full_examples_at_ceiling": 53808,
+      "last_window_examples_per_epoch": 12,
+      "full_diagnostic_forward_examples": 40356,
+      "LR_bound": false,
+      "device_or_output_bound": false
+    },
+    {
+      "task": "bios_profession",
+      "method": "lora",
+      "fitting_rows": 13452,
+      "main_update_ceiling": 424,
+      "full_examples_at_ceiling": 53808,
+      "last_window_examples_per_epoch": 12,
+      "full_diagnostic_forward_examples": 40356,
+      "LR_bound": false,
+      "device_or_output_bound": false
+    },
+    {
+      "task": "epistemic",
+      "method": "independent",
+      "fitting_rows": 1400,
+      "main_update_ceiling": 44,
+      "full_examples_at_ceiling": 5600,
+      "last_window_examples_per_epoch": 120,
+      "full_diagnostic_forward_examples": 4200,
+      "LR_bound": false,
+      "device_or_output_bound": false
+    },
+    {
+      "task": "epistemic",
+      "method": "cutoff",
+      "fitting_rows": 1400,
+      "main_update_ceiling": 44,
+      "full_examples_at_ceiling": 5600,
+      "last_window_examples_per_epoch": 120,
+      "full_diagnostic_forward_examples": 4200,
+      "LR_bound": false,
+      "device_or_output_bound": false
+    },
+    {
+      "task": "epistemic",
+      "method": "lora",
+      "fitting_rows": 1400,
+      "main_update_ceiling": 44,
+      "full_examples_at_ceiling": 5600,
+      "last_window_examples_per_epoch": 120,
+      "full_diagnostic_forward_examples": 4200,
+      "LR_bound": false,
+      "device_or_output_bound": false
+    },
+    {
+      "task": "wikidataqa",
+      "method": "independent",
+      "fitting_rows": 13168,
+      "main_update_ceiling": 412,
+      "full_examples_at_ceiling": 52672,
+      "last_window_examples_per_epoch": 112,
+      "full_diagnostic_forward_examples": 39504,
+      "LR_bound": false,
+      "device_or_output_bound": false
+    },
+    {
+      "task": "wikidataqa",
+      "method": "cutoff",
+      "fitting_rows": 13168,
+      "main_update_ceiling": 412,
+      "full_examples_at_ceiling": 52672,
+      "last_window_examples_per_epoch": 112,
+      "full_diagnostic_forward_examples": 39504,
+      "LR_bound": false,
+      "device_or_output_bound": false
+    },
+    {
+      "task": "wikidataqa",
+      "method": "lora",
+      "fitting_rows": 13168,
+      "main_update_ceiling": 412,
+      "full_examples_at_ceiling": 52672,
+      "last_window_examples_per_epoch": 112,
+      "full_diagnostic_forward_examples": 39504,
+      "LR_bound": false,
+      "device_or_output_bound": false
+    },
+    {
+      "task": "truthfulqa",
+      "method": "independent",
+      "fitting_rows": 4150,
+      "main_update_ceiling": 132,
+      "full_examples_at_ceiling": 16600,
+      "last_window_examples_per_epoch": 54,
+      "full_diagnostic_forward_examples": 12450,
+      "LR_bound": false,
+      "device_or_output_bound": false
+    },
+    {
+      "task": "truthfulqa",
+      "method": "cutoff",
+      "fitting_rows": 4150,
+      "main_update_ceiling": 132,
+      "full_examples_at_ceiling": 16600,
+      "last_window_examples_per_epoch": 54,
+      "full_diagnostic_forward_examples": 12450,
+      "LR_bound": false,
+      "device_or_output_bound": false
+    },
+    {
+      "task": "truthfulqa",
+      "method": "lora",
+      "fitting_rows": 4150,
+      "main_update_ceiling": 132,
+      "full_examples_at_ceiling": 16600,
+      "last_window_examples_per_epoch": 54,
+      "full_diagnostic_forward_examples": 12450,
+      "LR_bound": false,
+      "device_or_output_bound": false
+    }
+  ],
+  "full24_cost_ceiling_verified": {
+    "jobs": 24,
+    "main_optimizer_updates": 8316,
+    "portable_replay_optimizer_updates": 24,
+    "total_optimizer_operations": 8340,
+    "committed_examples_at_four_epoch_ceiling": 1059600,
+    "full_fitting_CE_diagnostic_forward_examples": 794700,
+    "diagnostic_passes_per_fit": 3,
+    "diagnostic_limit_override": null,
+    "selection_and_assessment_costs": "separate full-role scoring costs, not included in CE diagnostic forward-example count; early stopping can reduce main trajectory"
+  },
+  "first3_cost_ceiling_verified": {
+    "main_optimizer_updates": 864,
+    "portable_replay_updates": 3,
+    "total_optimizer_operations": 867
+  },
+  "predeclared_first_task": "FEVER for all3methods; generator uses protocol/spec metadata, not candidate score files",
+  "first3_full_exposure_ceiling_per_method": 36640,
+  "FEVER_short_epoch_final_window": 72,
+  "cost_scope": "Optimizer ceilings include one portable replay per fit. Full-fitting CE scans restored; selection and post-training assessment costs are separate. Early stopping can reduce main trajectory.",
+  "mandatory_final_binding_invariants": [
+    "LR_binding_gate booleans are prerequisites, not proof that all72 pilots have completed. Verify actual72 reports/raw verdicts and frozen deterministic ranking refs at final bind.",
+    "Use a fresh make_plan() base, or explicitly remove inherited fitting_diagnostic_limit32 and pilot_diagnostic_membership before hashing. configure_model_plan deep-copies templates; a pilot-derived base can carry these fields. Fullfit diagnostic role must contain allN rows.",
+    "First executable plan and queue must contain ONLY three FEVER jobs; do not merely mark21jobs deferred because the existing worker drains every assigned declared job.",
+    "All24 LRs remain unset; afterall72 ranking, bind one original-grid LR and hashed pilot/qualification review per task/method, fresh initialization and source/runtime/model/protocol provenance. No pilot checkpoint warm start.",
+    "Four-epoch exposure is4N with short final windows, not max_steps*128. A fullfit auditor must permit valid score-patience stopping and verify exact epoch/cursor/token exposure.",
+    "Root must review exact first3 canonical plan and grant fresh leases/launch permission. Actual firstfitPASS per method gates that methodother7tasks;4Bcampaign gate remains."
+  ],
+  "blueprint_generator_reference": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/1.7B-preparation-r1/commands/prepare-full-fit-audit-blueprint-r1.py",
+    "sha256": "f1a38471122d3524a8ae0b4611488171c7c05e79475f410975f7f4ac5260695a"
+  },
+  "patience_policy_source_reference": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/1.7B-bounded325-stress512-r1/sources/c075ee9f2342d4e88f69a0a851ac6cca97adab6c/supervised_training.py",
+    "sha256": "5241dcc37a67b6f603ed3f17de14068c40a269a57af9665e65b40c88d10c6d2c"
+  },
+  "source_worker_reference": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/1.7B-bounded325-stress512-r1/sources/c075ee9f2342d4e88f69a0a851ac6cca97adab6c/supervised_campaign.py",
+    "sha256": "8952f78e57afa76414fa189bbe05589859c48869ef9efcc799e929e9c7f96987"
+  },
+  "assessment_policy": "Only existing post-training modefit selected/initial/base assessment; never used for LR selection or patience. No assessment data accessed by this blueprint review.",
+  "GPU_execution_authorized": false,
+  "source_runtime_changes": false,
+  "LR_winners_selected": 0
+}

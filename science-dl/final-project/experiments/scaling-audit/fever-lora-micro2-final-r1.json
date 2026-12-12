@@ -1,0 +1,82 @@
+{
+  "scope": "Completed FEVER-LoRA micro2 cases listed here only; aggregate qualification and resource recommendation are separate.",
+  "completed_cases_reviewed": 1,
+  "fresh_updates": 3,
+  "replay_updates": 1,
+  "records": [
+    {
+      "comparison": {
+        "micro1_report": {
+          "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/1.7B-bounded325-stress512-r1/rtx3090-micro1/qualify/fever-lora-qualify-lr0.0003/report.json",
+          "sha256": "7966adc12b4dbf8bcfd17d1d2a6b4481f0cc8af9c706a0a78dba69cbfafdfcf8"
+        },
+        "micro1_examples_per_update_second": 6.948631457830035,
+        "micro2_examples_per_update_second": 13.804290873145021,
+        "observed_update_throughput_ratio": 1.9866200930241762,
+        "micro1_max_phase_allocated_bytes": 10478196736,
+        "micro2_max_phase_allocated_bytes": 14576724480,
+        "micro1_selection": {
+          "step": 3,
+          "primary_score": 0.75,
+          "selection_ce": 0.6873683407902718
+        },
+        "micro2_selection": {
+          "step": 3,
+          "primary_score": 0.75,
+          "selection_ce": 0.6873668730258942
+        },
+        "selection_CE_abs_difference": 1.4677643775939941e-06,
+        "max_final_adapter_abs_difference": 1.8250750144943595e-05,
+        "same_initial_state_config_exposure_fitting_order_selection_protocol": true,
+        "limits": "Three-step observations under potentially different contention; within-plan replay exact, cross-microbatch arithmetic not required exact. No blanket resource choice."
+      },
+      "hardware": "rtx3090-micro2",
+      "report": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/1.7B-bounded325-stress512-r1/rtx3090-micro2/qualify/fever-lora-qualify-lr0.0003/report.json",
+        "sha256": "652a924ccccb58f2a0c00fd131778d0ee8d9b24faabf8ce34af57f4d1aefc716"
+      },
+      "plan_identity_sha256": "783097d866424723737943fed9864a0add93f4e869bdf0630df6a850f4da3512",
+      "all23_checks": {
+        "zero_update_identity": true,
+        "initial_device_coherence": true,
+        "actual_adapter_update": true,
+        "three_declared_updates": true,
+        "target_coverage": true,
+        "input_coverage": true,
+        "data_order": true,
+        "committed_exposure": true,
+        "optimizer_only_gates": true,
+        "frozen_training": true,
+        "finite_gates": true,
+        "selected_reload_device_coherence": true,
+        "selected_reload": true,
+        "finite_learning": true,
+        "finite_training_losses": true,
+        "lora_A_learning": true,
+        "lora_B_learning": true,
+        "frozen_selected": true,
+        "resume": true,
+        "resume_extended_state": true,
+        "frozen_resume": true,
+        "resumed_device_coherence": true,
+        "source_restored": true
+      },
+      "raw_replay_every_field_exact": true,
+      "reference_sha256": "c213eda9634f4473011c58d3100bb16e82a97f14e37f86f452a24b4fb4903905",
+      "replay_sha256": "08c61214b2e7c661e479a8b6ac02b733ce4309a0f761fdf10ae82a54de80dacd",
+      "raw_initial_final_adapters_and_all84_A_B_learning_verified": true,
+      "optimizer_states": 168,
+      "trainable_parameters": 688128,
+      "training_examples": 384,
+      "input_tokens": 10622,
+      "answer_tokens": 384,
+      "raw_shape_prefix_masks_counts_invariance_verified": true,
+      "update_only_examples_per_second": 13.804290873145021,
+      "training_update_seconds": 27.817437601741403,
+      "wall_seconds": 372.8319902638905,
+      "maximum_phase_peak_allocated_bytes": 14576724480,
+      "final_report_peak_allocated_bytes": 7481992704
+    }
+  ],
+  "GPU_work_by_auditor": false
+}

@@ -1,0 +1,37 @@
+{
+  "source_manifest_sha256": "b8a050ee341bab429e310fb648dc122b54744d3bab19d3ee897f2df720b2921e",
+  "plan_sha256": "404750937b10c9802e596731fc686d52558483c8d5a2332a12a87fc231828661",
+  "verified_source_files": 210,
+  "changed_production_python": [
+    "qualify_scaling_controls.py",
+    "qualify_scaling_numerics.py",
+    "scaling_control_helpers.py",
+    "supervised_campaign.py"
+  ],
+  "input_hashes_match": true,
+  "auditor_fixture_bytes_match": true,
+  "shared_worker_ast_unchanged": true,
+  "verdict": "accepted_with_stated_limitations_for_exact_1.7B_zero_update_control_launch",
+  "attested_28_test_production_equivalence_verified": true,
+  "attested_log_sha256": "7f19482251f9a723bc89db4de0740752c8a9875d3ba26d76b60f6b917189a7a3",
+  "script_argv_environment_redirect_match_plan": true,
+  "model_manifest_sha256": "4ca8878d57aaa5473c5329dd9be6c378a2f6ffabd90902a625f9c0f50cc37555",
+  "fixture_bundle_sha256": "95368c5b154d8d7e79669fcc146978f81bc8182932d17142c986c3d864711793",
+  "script_sha256": "6e3f1742c116adc25fcfcd92a957500d84a8e925c3adb35cf596cf91187eab0d",
+  "device": {
+    "host": "bumbershoot2",
+    "uuid": "GPU-78f61f97-3526-216d-f682-95adf299afe8"
+  },
+  "output": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/1.7B/prediction-controls-4090-r1",
+  "console": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/1.7B/prediction-controls-4090-r1-console.log",
+  "runtime_markers_unchanged": true,
+  "accepted_roundoff": false,
+  "optimizer_steps": 0,
+  "other_allocations_approved": false,
+  "changed_code_review": {
+    "qualify_scaling_controls.py": "Uses reviewed bound tokenizer loader for freeze; declares dense execution-device arithmetic.",
+    "scaling_control_helpers.py": "Stages dense SVD products one matrix at a time on execution device, moves weights to CPU before full-form placement; peak reset includes materialization.",
+    "supervised_campaign.py": "AST identical to accepted CPU copy.",
+    "qualify_scaling_numerics.py": "Additional sealed standalone-floor script; not invoked or imported by this control command."
+  }
+}

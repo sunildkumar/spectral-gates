@@ -1,0 +1,62 @@
+{
+  "scope": "1.7B_control_only_numerical_floor",
+  "verdict": "accepted_with_limitations_floor_only",
+  "raw_sha256": "1b44094ce6715dd7738abba2fccf559976f68f2fe8a4e021a07583412ccb63c2",
+  "summary_sha256": "278b7f09b662a40b5d9566994062324ce1ec636c89c669ade517af6dcf6bc7d1",
+  "declaration_sha256": "775435fe1fb0f9c34e1ae3d1273b608be53897f0d5b0688ae8dbc251a688d576",
+  "host": "bumbershoot2",
+  "uuid": "GPU-78f61f97-3526-216d-f682-95adf299afe8",
+  "precision": {
+    "factor_storage": "float32",
+    "factor_compute": "float32",
+    "backbone_execution": "float32",
+    "attention": "eager",
+    "tf32": false
+  },
+  "model_identity_sha256": "0ce20df5718d4eaaaf8f453b86e22db7b3b096411200d016a07499752d5b59ae",
+  "cases": 4,
+  "target_count": 84,
+  "finite_valid_statistics_and_losses": true,
+  "comparisons": {
+    "repeated_source_vs_source": {
+      "logits_max_absolute": 0.0,
+      "logits_max_relative": 0.0,
+      "layers_max_absolute": 0.0,
+      "layers_max_relative": 0.0,
+      "strict_valid_failures": 0
+    },
+    "dense_vs_source": {
+      "logits_max_absolute": 0.002323150634765625,
+      "logits_max_relative": 1.5300276572816074e-05,
+      "layers_max_absolute": 0.1083984375,
+      "layers_max_relative": 2.1891122742090374e-05,
+      "strict_valid_failures": 144
+    },
+    "factorized_vs_source": {
+      "logits_max_absolute": 0.0021600723266601562,
+      "logits_max_relative": 1.388584769301815e-05,
+      "layers_max_absolute": 0.0966796875,
+      "layers_max_relative": 2.1397467207862064e-05,
+      "strict_valid_failures": 143
+    },
+    "factorized_vs_dense": {
+      "logits_max_absolute": 0.0005350112915039062,
+      "logits_max_relative": 3.34535752699594e-06,
+      "layers_max_absolute": 0.0341796875,
+      "layers_max_relative": 5.517461431736592e-06,
+      "strict_valid_failures": 38
+    }
+  },
+  "max_weight_relative": 2.929061793111032e-06,
+  "max_answer_CE_difference": 3.218650817871094e-05,
+  "frozen_checks": {
+    "installed_frozen_state_unchanged": true,
+    "source_originals_unchanged": true
+  },
+  "strict_passed": false,
+  "accepted_roundoff": false,
+  "peak_allocated_bytes": 17597700608,
+  "peak_reserved_bytes": 17955815424,
+  "elapsed_seconds": 163.6188021041453,
+  "pending": "all-eight-task prediction/init controls and training/reload/resume/long-shape qualification"
+}

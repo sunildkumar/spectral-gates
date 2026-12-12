@@ -1,0 +1,102 @@
+{
+  "status": "Source/audit and four fresh bounded325/stress512 qualification plans pass independent review; GPU retry requires explicit root review/allocation and failed-lease disposition",
+  "settings": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/1.7B-bounded325-stress512-r1/settings.json",
+    "sha256": "684010d951ab17ab9e29aa59d056b118e2dcf697730703ce159917fddd7ece83"
+  },
+  "recipe": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/1.7B-bounded325-stress512-r1/commands/recipe.json",
+    "sha256": "fadce4e87302f7bea01e7d35acb8cfb4611017f72ec85c74f8a592d9419d3af4",
+    "identity_sha256": "cc019cc0305c805228c25db7c6b9a63579a8145ae39e85fbd4d910e76fd805b3"
+  },
+  "source": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/1.7B-bounded325-stress512-r1/sources/c075ee9f2342d4e88f69a0a851ac6cca97adab6c/source-manifest.json",
+    "sha256": "d8ed3edddd178533b50463927438f2f18b3ac7debb8c4a40e7f1fbf93cd3239a"
+  },
+  "source_head": "c075ee9f2342d4e88f69a0a851ac6cca97adab6c",
+  "source_files_verified": 203,
+  "source_bytes_equal_independently_tested_copy": true,
+  "focused_tests": "11 passed,5 deselected in14.87s",
+  "length_audit": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/1.7B-campaign-length-audit-r1/length-audit.json",
+    "sha256": "e1ba5212af70cc5025ec95073ae075e23eead43850d16bfdc6977c15aaf1eeb7"
+  },
+  "independent_length_reader": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/audit/review-v18/review-campaign-length-audit.py",
+    "sha256": "c83905c87d8d9a78faba732ecf775b814db9c6721b7d7007647ad43974ab725c"
+  },
+  "length_reader_result": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/audit/review-v18/length-and-draft-source-review.json",
+    "sha256": "818bb2b02d25ce338a0836b7bdfe6b9fa6dd5d16c0631fc2bb8d42a37c6e6aa7"
+  },
+  "maximum_actual_context_including_all_roles_candidates_and_generation_allowances": 325,
+  "longest_fitting_tokens": 297,
+  "masked_stress_tokens": 512,
+  "tokenizer_reject_truncation_limit_unchanged": 2048,
+  "all_data_objective_precision_optimizer_effective128_and_recovery_checks_unchanged": true,
+  "original_2048_failures_retained": true,
+  "all_plan_script_hashes_and_syntax_verified": true,
+  "plans": [
+    {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/1.7B-bounded325-stress512-r1/rtx3090-micro1/plan.json",
+      "sha256": "ef3168b7e7429e313b232adc5cb5cc0bcf35908e0c87c60284067413cd9d62de",
+      "identity_sha256": "edc25527657d195076878ea090ef8fe54088547ef59e148618edad37812e85a4",
+      "jobs": 6,
+      "microbatch": 1,
+      "hardware": {
+        "host": "bumbershoot1",
+        "physical_index": 0,
+        "uuid": "GPU-9d7d0333-b823-a27a-69fc-70ce1a017cb4",
+        "model": "RTX 3090"
+      }
+    },
+    {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/1.7B-bounded325-stress512-r1/rtx3090-micro2/plan.json",
+      "sha256": "68db5a19b463e36deea0d77aa3e53c190a7ae40bd43c0c1d609fa65d7d6f8a89",
+      "identity_sha256": "783097d866424723737943fed9864a0add93f4e869bdf0630df6a850f4da3512",
+      "jobs": 6,
+      "microbatch": 2,
+      "hardware": {
+        "host": "bumbershoot1",
+        "physical_index": 0,
+        "uuid": "GPU-9d7d0333-b823-a27a-69fc-70ce1a017cb4",
+        "model": "RTX 3090"
+      }
+    },
+    {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/1.7B-bounded325-stress512-r1/rtx4090-micro1/plan.json",
+      "sha256": "9e4f507fab62143fd3fda16c8fd43e6510675b24928cd1ea4c79e546c289a087",
+      "identity_sha256": "16c087453f393e601b57b324af1ef5854a671b7a6cbb51e1c7e33d40771de0bb",
+      "jobs": 6,
+      "microbatch": 1,
+      "hardware": {
+        "host": "bumbershoot2",
+        "physical_index": 1,
+        "uuid": "GPU-78f61f97-3526-216d-f682-95adf299afe8",
+        "model": "RTX 4090"
+      }
+    },
+    {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/1.7B-bounded325-stress512-r1/rtx4090-micro2/plan.json",
+      "sha256": "5de52b85dda77bb5c9d259b132e7f8f63096a22aebb2039c7c387298f032a8c6",
+      "identity_sha256": "2fbd2c8b782c11b5c827d314e29671ecb11ab105a885205e492848984f705c6e",
+      "jobs": 6,
+      "microbatch": 2,
+      "hardware": {
+        "host": "bumbershoot2",
+        "physical_index": 1,
+        "uuid": "GPU-78f61f97-3526-216d-f682-95adf299afe8",
+        "model": "RTX 4090"
+      }
+    }
+  ],
+  "GPU_retry_authorized_by_this_review": false,
+  "pilots_or_full_fits_authorized": false,
+  "root_failed_lease_archive": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/1.7B-bounded325-stress512-r1/failed-2048-lease-disposition.json",
+    "sha256": "cda5f85cd46d873fd5b0881034ea4cc34997f46fff3e0c1e58c7cbaef71aa2c0"
+  },
+  "root_failed_lease_archive_evidence_verified": true,
+  "root_recorded_live_disposition": "Root records failedPIDsdead/noCompute and released only these two leases; auditor changed no lease state.",
+  "reader_execution_mode": "Archive of the exact already-completed inline CPU audit-reader source; no full length scan or model scoring repeated."
+}

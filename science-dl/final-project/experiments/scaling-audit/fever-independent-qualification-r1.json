@@ -1,0 +1,112 @@
+{
+  "scope": "Two completed FEVER-independent micro1 qualification cases only",
+  "completed_cases_reviewed": 2,
+  "actual_optimizer_updates_including_replay": 8,
+  "records": [
+    {
+      "hardware": "rtx3090-micro1",
+      "job": "fever-independent-qualify-lr0.3",
+      "verdict": "pass for this single bounded FEVER-independent micro1 case",
+      "report": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/1.7B-bounded325-stress512-r1/rtx3090-micro1/qualify/fever-independent-qualify-lr0.3/report.json",
+        "sha256": "311a22a761cce5e56f082bdae91f76236073d9a236cc7030c1644928fd8c3219"
+      },
+      "plan_identity_sha256": "edc25527657d195076878ea090ef8fe54088547ef59e148618edad37812e85a4",
+      "all21_report_checks": {
+        "initial_device_coherence": true,
+        "actual_adapter_update": true,
+        "three_declared_updates": true,
+        "target_coverage": true,
+        "input_coverage": true,
+        "data_order": true,
+        "committed_exposure": true,
+        "optimizer_only_gates": true,
+        "frozen_training": true,
+        "finite_gates": true,
+        "restored_originals_on_cpu": true,
+        "selected_reload_device_coherence": true,
+        "selected_reload": true,
+        "finite_learning": true,
+        "finite_training_losses": true,
+        "frozen_selected": true,
+        "resume": true,
+        "resume_extended_state": true,
+        "frozen_resume": true,
+        "resumed_device_coherence": true,
+        "source_restored": true
+      },
+      "all_raw_gate_optimizer_and_extended_replay_state_exact": true,
+      "reference_sha256": "5e87fd1e45e40f77482c85e1113137a3b78645de7be9ef824f117f03504f3a1e",
+      "replay_sha256": "b11b283b608ba6014d1b3b9904d02d34ae23950bf07e8ea17401a1454193e471",
+      "actual_examples": 384,
+      "actual_input_tokens": 10622,
+      "actual_answer_tokens": 384,
+      "gate_parameters_changed": 172032,
+      "maximum_gate_logit_change": 0.6005032062530518,
+      "selection": {
+        "step": 3,
+        "primary_score": 1.0,
+        "selection_ce": 0.42848121374845505
+      },
+      "actual297_and_masked512_raw_invariance_verified": true,
+      "training_update_seconds": 45.02110293274745,
+      "recovery_update_seconds": 14.876001245807856,
+      "training_examples_per_update_second": 8.529333467765536,
+      "total_job_seconds": 950.2792424010113,
+      "maximum_recorded_phase_peak_allocated_bytes": 11703006720
+    },
+    {
+      "hardware": "rtx4090-micro1",
+      "job": "fever-independent-qualify-lr0.3",
+      "verdict": "pass for this single bounded FEVER-independent micro1 case",
+      "report": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/1.7B-bounded325-stress512-r1/rtx4090-micro1/qualify/fever-independent-qualify-lr0.3/report.json",
+        "sha256": "7984a543275558b9386d6c88671fb701f6d9326169f7c9830eeb0c8bb16b445a"
+      },
+      "plan_identity_sha256": "16c087453f393e601b57b324af1ef5854a671b7a6cbb51e1c7e33d40771de0bb",
+      "all21_report_checks": {
+        "initial_device_coherence": true,
+        "actual_adapter_update": true,
+        "three_declared_updates": true,
+        "target_coverage": true,
+        "input_coverage": true,
+        "data_order": true,
+        "committed_exposure": true,
+        "optimizer_only_gates": true,
+        "frozen_training": true,
+        "finite_gates": true,
+        "restored_originals_on_cpu": true,
+        "selected_reload_device_coherence": true,
+        "selected_reload": true,
+        "finite_learning": true,
+        "finite_training_losses": true,
+        "frozen_selected": true,
+        "resume": true,
+        "resume_extended_state": true,
+        "frozen_resume": true,
+        "resumed_device_coherence": true,
+        "source_restored": true
+      },
+      "all_raw_gate_optimizer_and_extended_replay_state_exact": true,
+      "reference_sha256": "5bc404c3920f5df891e655e93fe2dc356ff23e5e51200511fda2502c7ba71643",
+      "replay_sha256": "119da0b785f26cfc06969fef4e375b7257e6eeeeb23a789851f96ab485be9f02",
+      "actual_examples": 384,
+      "actual_input_tokens": 10622,
+      "actual_answer_tokens": 384,
+      "gate_parameters_changed": 172032,
+      "maximum_gate_logit_change": 0.6005032062530518,
+      "selection": {
+        "step": 3,
+        "primary_score": 1.0,
+        "selection_ce": 0.428487665951252
+      },
+      "actual297_and_masked512_raw_invariance_verified": true,
+      "training_update_seconds": 43.90496602933854,
+      "recovery_update_seconds": 14.051914046518505,
+      "training_examples_per_update_second": 8.746163241383682,
+      "total_job_seconds": 942.8412189902738,
+      "maximum_recorded_phase_peak_allocated_bytes": 11703006720
+    }
+  ],
+  "remaining": "FEVERcutoff/LoRA and micro2 candidates still require actual review. No pilot/fullfit launch or final comparative microbatch recommendation."
+}

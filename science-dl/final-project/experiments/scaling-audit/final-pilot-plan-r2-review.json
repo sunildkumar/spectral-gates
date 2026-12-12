@@ -1,0 +1,1371 @@
+{
+  "verdict": "PASS exact corrected r2 pilot plan metadata/membership/caps/source/runtime/launchers/device bindings; root alone decides launch",
+  "plan": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-r3-final-r2/plan.json",
+    "sha256": "6a3e99bf25903ea164f0d8342898dad74c882fa4deee8e736c55146c8e950dd7"
+  },
+  "canonical_identity_sha256": "4c51c9cc7f4589a7f3ea390c00eb8b1c12fb2f7389f25782b7aba7fe89dcbce3",
+  "dossier": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/handoffs/030-final-r3-pilot-launch-review-r2.json",
+    "sha256": "951678ee69f9679d58b0dd0a075f30948022346832c1eff43bcb3fc403577893"
+  },
+  "source_files_independently_rehashed": 203,
+  "all_nested_dossier_and_plan_refs_verified": {
+    "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-r3-final-r2/plan.json": "6a3e99bf25903ea164f0d8342898dad74c882fa4deee8e736c55146c8e950dd7",
+    "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-r3-final-r2/queue.json": "3dc7cceb4db9495a344626b5d018dd3cc40a86f46d4a4290d484ecf37238e231",
+    "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-r3-final-r2/execution-input.json": "9b1c0671f5b004ebbd2743bfbdfb1035e0e44e7434ecbcb6222ad47a5bb0fcd8",
+    "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-r3-final-r2/worker-commands.json": "8d0ac0c4206385ab35b9fce6ff4d5551a09a1aeafb8c3fd2dedd9f87b6e0f70f",
+    "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-r3-final-r2/allocation-balancing-proposal.json": "ad7134936d62a81471e033fc0b21bd4841bdfce47ffec956fe15c7607f4e0a7c",
+    "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-r3-final-r2/commands/freeze-pilot-plan.py": "5eb332dea836f4a0b6368a6b0d2a78ce733337ced2ed239318bf7a94e9a1a076",
+    "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/1.7B-bounded325-stress512-r1/sources/c075ee9f2342d4e88f69a0a851ac6cca97adab6c/source-manifest.json": "d8ed3edddd178533b50463927438f2f18b3ac7debb8c4a40e7f1fbf93cd3239a",
+    "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/1.7B-bounded325-stress512-r1/rtx4090-micro1/runtime.json": "a814035682ca31f3e41d014675cadc99523d17a51452e974db3bc4a6d21f58d1",
+    "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/audit/review-v37/qualification-all24-verdict-r1.json": "d12aa469d41fc8ac22be2875c733a3e3d49db72e3e61035214cc54624a4f3a39",
+    "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-bounded325-preparation-r3/pilot-inputs.json": "0851993a7e22fe2261f84d3685f2b9a59fe15b89c0bacbd840395502317d8ab3",
+    "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-bounded325-preparation-r3/freeze-input-bundle.json": "14e3547d7385ad5224b90d5c365f3792d4310911a302b7be90b4745627dff16b",
+    "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-bounded325-preparation-r3/proposed-devices-all7-r1.json": "39431263a81332810e61850f7d0bf342937e2938436efde172d30fe2d99a519b",
+    "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-r3-final-r2/validation-r1.json": "1e30019589314ecc96828f1850be87607a1bac660c3c43723a9569788ef73bfa",
+    "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-r3-final-r2/commands/run-bumbershoot1-gpu0.sh": "e74d09050f2107997b9482f6786c1fc36abd570518b38be98d4a79ff9fb94046",
+    "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-r3-final-r2/commands/run-bumbershoot1-gpu1.sh": "447bebae3a22ca90cee029588494157821ebe0cc381f8c93c8a821baa7ab16bd",
+    "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-r3-final-r2/commands/run-bumbershoot1-gpu2.sh": "f61e06c53668a27f971a4b05283f625febb4fb55c763635ac3a1897d3bc6a3dc",
+    "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-r3-final-r2/commands/run-bumbershoot1-gpu3.sh": "67a7329584c2accc6160e442c3831fe7dd1c1c2b8a8c1e04743da2b1a4487854",
+    "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-r3-final-r2/commands/run-bumbershoot1-gpu4.sh": "c95e439b022cd5e3daa0f25a4bee479f1ca0cb91718930a8fbcfa6d66758d6df",
+    "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-r3-final-r2/commands/run-bumbershoot2-gpu0.sh": "3e3b5bd3cbc365491e10e5a4521580cfc2e28c359ef5067ad0b1f09d39f76aab",
+    "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-r3-final-r2/commands/run-bumbershoot2-gpu1.sh": "eec13d3024cfd8147f5722da2dd4de8b0e7fd0e71e6b19ca7c8dca77137aab4c",
+    "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/1.7B-campaign-length-audit-r1/length-audit.json": "e1ba5212af70cc5025ec95073ae075e23eead43850d16bfdc6977c15aaf1eeb7",
+    "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-bounded325-preparation-r3/seven-device-allocation-proposal-r1.json": "a73eeadfecdca9be05735f9526920e3b5b7f96bb9ce7f6797211587b6bf87387",
+    "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/1.7B-fp64-svd-cast-r1/model-manifest.json": "4b14ce20ec3c7afbbc4eb1dbca9bb14751c0290173095e8f2f00e2b8887c7fef",
+    "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket022/campaign-v3/manifest.json": "5dd3276c58412f72c3fa10b77996075c0ca1838d5e020e35a9df0259fb0890f5",
+    "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-r3-final/plan.json": "5fc76901abce6780c1a559216c8da3f2ebb563c6c6dd525b49142747a836fbfd",
+    "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/1.7B-fp64-svd-cast-r1/independent-targets.json": "237edfc81201ac0289b2a4648acf1559e42db4e98e9e415597a4aec4ab4d1fb9",
+    "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/1.7B-fp64-svd-cast-r1/cutoff-targets.json": "dc93c898260b8f2a0901f43c4795273510e1ce6aa4d18a387bab81a020cd56b2",
+    "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/1.7B-fp64-svd-cast-r1/scientific-numerical-acceptance-v2.json": "dac56bc9477bf659d3be78439273b4cf58fb4b36763eb00aacac50d33c380f5c"
+  },
+  "packages_and_five_PEFT_source_hashes_match_existing_read_only_runtime": true,
+  "resolved_PEFT_site": "/tmp/ticket024-peft-test/lib/python3.13/site-packages",
+  "resolved_torch_site": "/millcreek/home/sunil/.codex/worktrees/91bb/nyu/science-dl/final-project/.venv/lib/python3.13/site-packages",
+  "all72_RunConfigs_independently_recomputed": [
+    {
+      "id": "counterfact-independent-pilot-lr0.1",
+      "task": "counterfact",
+      "method": "independent",
+      "rate": 0.1,
+      "run_config_digest": "55a089b299e22cf4ba79f48edef4ef4767dbf83c0fa9695ae48ff1d0c4fa6ddb",
+      "main_update_ceiling": 34,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "e92b05a59d0e50c506f5adbb271379a07735721e6a3323f685aae5271732316e",
+        "content_sha256": "df3e24113b3a41ba8f5a42be0e4e52d02427ef068f62ece4014c8113b5559ba9",
+        "full_fitting_role": false
+      },
+      "device_index": 3
+    },
+    {
+      "id": "counterfact-independent-pilot-lr0.3",
+      "task": "counterfact",
+      "method": "independent",
+      "rate": 0.3,
+      "run_config_digest": "e025696b6de5c95bf971a490ffedc12fb975368cba82dde485b9d11604c03a30",
+      "main_update_ceiling": 34,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "e92b05a59d0e50c506f5adbb271379a07735721e6a3323f685aae5271732316e",
+        "content_sha256": "df3e24113b3a41ba8f5a42be0e4e52d02427ef068f62ece4014c8113b5559ba9",
+        "full_fitting_role": false
+      },
+      "device_index": 3
+    },
+    {
+      "id": "counterfact-independent-pilot-lr1",
+      "task": "counterfact",
+      "method": "independent",
+      "rate": 1.0,
+      "run_config_digest": "e2353df493135918f56b12f7879ff3c21ab0bc9c4fc467e5bf0444cbdb96463e",
+      "main_update_ceiling": 34,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "e92b05a59d0e50c506f5adbb271379a07735721e6a3323f685aae5271732316e",
+        "content_sha256": "df3e24113b3a41ba8f5a42be0e4e52d02427ef068f62ece4014c8113b5559ba9",
+        "full_fitting_role": false
+      },
+      "device_index": 3
+    },
+    {
+      "id": "counterfact-cutoff-pilot-lr0.1",
+      "task": "counterfact",
+      "method": "cutoff",
+      "rate": 0.1,
+      "run_config_digest": "55a089b299e22cf4ba79f48edef4ef4767dbf83c0fa9695ae48ff1d0c4fa6ddb",
+      "main_update_ceiling": 34,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "e92b05a59d0e50c506f5adbb271379a07735721e6a3323f685aae5271732316e",
+        "content_sha256": "df3e24113b3a41ba8f5a42be0e4e52d02427ef068f62ece4014c8113b5559ba9",
+        "full_fitting_role": false
+      },
+      "device_index": 4
+    },
+    {
+      "id": "counterfact-cutoff-pilot-lr0.3",
+      "task": "counterfact",
+      "method": "cutoff",
+      "rate": 0.3,
+      "run_config_digest": "e025696b6de5c95bf971a490ffedc12fb975368cba82dde485b9d11604c03a30",
+      "main_update_ceiling": 34,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "e92b05a59d0e50c506f5adbb271379a07735721e6a3323f685aae5271732316e",
+        "content_sha256": "df3e24113b3a41ba8f5a42be0e4e52d02427ef068f62ece4014c8113b5559ba9",
+        "full_fitting_role": false
+      },
+      "device_index": 4
+    },
+    {
+      "id": "counterfact-cutoff-pilot-lr1",
+      "task": "counterfact",
+      "method": "cutoff",
+      "rate": 1.0,
+      "run_config_digest": "e2353df493135918f56b12f7879ff3c21ab0bc9c4fc467e5bf0444cbdb96463e",
+      "main_update_ceiling": 34,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "e92b05a59d0e50c506f5adbb271379a07735721e6a3323f685aae5271732316e",
+        "content_sha256": "df3e24113b3a41ba8f5a42be0e4e52d02427ef068f62ece4014c8113b5559ba9",
+        "full_fitting_role": false
+      },
+      "device_index": 4
+    },
+    {
+      "id": "counterfact-lora-pilot-lr0.0001",
+      "task": "counterfact",
+      "method": "lora",
+      "rate": 0.0001,
+      "run_config_digest": "24bd2d1b6ea42d317acf3d6a958c1889c71e5d24a101dd3739759d48bfe54e90",
+      "main_update_ceiling": 34,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "e92b05a59d0e50c506f5adbb271379a07735721e6a3323f685aae5271732316e",
+        "content_sha256": "df3e24113b3a41ba8f5a42be0e4e52d02427ef068f62ece4014c8113b5559ba9",
+        "full_fitting_role": false
+      },
+      "device_index": 2
+    },
+    {
+      "id": "counterfact-lora-pilot-lr0.0003",
+      "task": "counterfact",
+      "method": "lora",
+      "rate": 0.0003,
+      "run_config_digest": "c771921f9c40038bb3f0e794de54e41b0babc18a8835ab18092c0f611ac736e0",
+      "main_update_ceiling": 34,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "e92b05a59d0e50c506f5adbb271379a07735721e6a3323f685aae5271732316e",
+        "content_sha256": "df3e24113b3a41ba8f5a42be0e4e52d02427ef068f62ece4014c8113b5559ba9",
+        "full_fitting_role": false
+      },
+      "device_index": 2
+    },
+    {
+      "id": "counterfact-lora-pilot-lr0.001",
+      "task": "counterfact",
+      "method": "lora",
+      "rate": 0.001,
+      "run_config_digest": "6b20be625aeaeb74ad58ac95e1df1d4a3e9de574ef54cbb24dae0ba138b06c61",
+      "main_update_ceiling": 34,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "e92b05a59d0e50c506f5adbb271379a07735721e6a3323f685aae5271732316e",
+        "content_sha256": "df3e24113b3a41ba8f5a42be0e4e52d02427ef068f62ece4014c8113b5559ba9",
+        "full_fitting_role": false
+      },
+      "device_index": 2
+    },
+    {
+      "id": "hotpotqa-independent-pilot-lr0.1",
+      "task": "hotpotqa",
+      "method": "independent",
+      "rate": 0.1,
+      "run_config_digest": "1500416d4b7855a19d1710b06b739682bb044533601ad6de89dfc4fe1b54f74e",
+      "main_update_ceiling": 40,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "6f526c0964aab626eb56a97a0e7075c9c2f0267d938e8b83d9454f08bd9df2f0",
+        "content_sha256": "09871215166fa1a3a9a34ad5929470d859aaea43be2d16904829ce04201fb80e",
+        "full_fitting_role": false
+      },
+      "device_index": 4
+    },
+    {
+      "id": "hotpotqa-independent-pilot-lr0.3",
+      "task": "hotpotqa",
+      "method": "independent",
+      "rate": 0.3,
+      "run_config_digest": "ffccd7f748cedf031ec6061dbe7b39f884c9cdaee3c1c0693e227633cf132447",
+      "main_update_ceiling": 40,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "6f526c0964aab626eb56a97a0e7075c9c2f0267d938e8b83d9454f08bd9df2f0",
+        "content_sha256": "09871215166fa1a3a9a34ad5929470d859aaea43be2d16904829ce04201fb80e",
+        "full_fitting_role": false
+      },
+      "device_index": 4
+    },
+    {
+      "id": "hotpotqa-independent-pilot-lr1",
+      "task": "hotpotqa",
+      "method": "independent",
+      "rate": 1.0,
+      "run_config_digest": "cf16a302f5efd610770c93d7a9b4fc05ae46eb345cc61a4f1ef95f9492325f70",
+      "main_update_ceiling": 40,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "6f526c0964aab626eb56a97a0e7075c9c2f0267d938e8b83d9454f08bd9df2f0",
+        "content_sha256": "09871215166fa1a3a9a34ad5929470d859aaea43be2d16904829ce04201fb80e",
+        "full_fitting_role": false
+      },
+      "device_index": 4
+    },
+    {
+      "id": "hotpotqa-cutoff-pilot-lr0.1",
+      "task": "hotpotqa",
+      "method": "cutoff",
+      "rate": 0.1,
+      "run_config_digest": "1500416d4b7855a19d1710b06b739682bb044533601ad6de89dfc4fe1b54f74e",
+      "main_update_ceiling": 40,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "6f526c0964aab626eb56a97a0e7075c9c2f0267d938e8b83d9454f08bd9df2f0",
+        "content_sha256": "09871215166fa1a3a9a34ad5929470d859aaea43be2d16904829ce04201fb80e",
+        "full_fitting_role": false
+      },
+      "device_index": 4
+    },
+    {
+      "id": "hotpotqa-cutoff-pilot-lr0.3",
+      "task": "hotpotqa",
+      "method": "cutoff",
+      "rate": 0.3,
+      "run_config_digest": "ffccd7f748cedf031ec6061dbe7b39f884c9cdaee3c1c0693e227633cf132447",
+      "main_update_ceiling": 40,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "6f526c0964aab626eb56a97a0e7075c9c2f0267d938e8b83d9454f08bd9df2f0",
+        "content_sha256": "09871215166fa1a3a9a34ad5929470d859aaea43be2d16904829ce04201fb80e",
+        "full_fitting_role": false
+      },
+      "device_index": 4
+    },
+    {
+      "id": "hotpotqa-cutoff-pilot-lr1",
+      "task": "hotpotqa",
+      "method": "cutoff",
+      "rate": 1.0,
+      "run_config_digest": "cf16a302f5efd610770c93d7a9b4fc05ae46eb345cc61a4f1ef95f9492325f70",
+      "main_update_ceiling": 40,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "6f526c0964aab626eb56a97a0e7075c9c2f0267d938e8b83d9454f08bd9df2f0",
+        "content_sha256": "09871215166fa1a3a9a34ad5929470d859aaea43be2d16904829ce04201fb80e",
+        "full_fitting_role": false
+      },
+      "device_index": 4
+    },
+    {
+      "id": "hotpotqa-lora-pilot-lr0.0001",
+      "task": "hotpotqa",
+      "method": "lora",
+      "rate": 0.0001,
+      "run_config_digest": "7035bec3ea5270e95ea89419717050739836c474b3f376f82c5c3eb77aa040d6",
+      "main_update_ceiling": 40,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "6f526c0964aab626eb56a97a0e7075c9c2f0267d938e8b83d9454f08bd9df2f0",
+        "content_sha256": "09871215166fa1a3a9a34ad5929470d859aaea43be2d16904829ce04201fb80e",
+        "full_fitting_role": false
+      },
+      "device_index": 0
+    },
+    {
+      "id": "hotpotqa-lora-pilot-lr0.0003",
+      "task": "hotpotqa",
+      "method": "lora",
+      "rate": 0.0003,
+      "run_config_digest": "d93b39617d6e3c335a050bbec1bafed221176c81a4119872c3a727dde309a76b",
+      "main_update_ceiling": 40,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "6f526c0964aab626eb56a97a0e7075c9c2f0267d938e8b83d9454f08bd9df2f0",
+        "content_sha256": "09871215166fa1a3a9a34ad5929470d859aaea43be2d16904829ce04201fb80e",
+        "full_fitting_role": false
+      },
+      "device_index": 0
+    },
+    {
+      "id": "hotpotqa-lora-pilot-lr0.001",
+      "task": "hotpotqa",
+      "method": "lora",
+      "rate": 0.001,
+      "run_config_digest": "7968da5eb1ae348aaa8258313fc6fa7deda37f32a0fa56059dbca3f503ae8a2b",
+      "main_update_ceiling": 40,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "6f526c0964aab626eb56a97a0e7075c9c2f0267d938e8b83d9454f08bd9df2f0",
+        "content_sha256": "09871215166fa1a3a9a34ad5929470d859aaea43be2d16904829ce04201fb80e",
+        "full_fitting_role": false
+      },
+      "device_index": 0
+    },
+    {
+      "id": "fever-independent-pilot-lr0.1",
+      "task": "fever",
+      "method": "independent",
+      "rate": 0.1,
+      "run_config_digest": "83413b313bdb87b4f4574e0ae937999d618587d889242d109d1417f297424c7f",
+      "main_update_ceiling": 35,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "798b35be97043879d2fa036d653e2545edcc651db421e40f1ea84a42e358ba36",
+        "content_sha256": "63e90e72521b5defb04d284f432f5112c88439078d2dbb14e67b4ec497150ebb",
+        "full_fitting_role": false
+      },
+      "device_index": 1
+    },
+    {
+      "id": "fever-independent-pilot-lr0.3",
+      "task": "fever",
+      "method": "independent",
+      "rate": 0.3,
+      "run_config_digest": "eedd5d0cb2ba87f622c2f4a874f75b3c45bb5276cc3089362ff249869aa8b9a3",
+      "main_update_ceiling": 35,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "798b35be97043879d2fa036d653e2545edcc651db421e40f1ea84a42e358ba36",
+        "content_sha256": "63e90e72521b5defb04d284f432f5112c88439078d2dbb14e67b4ec497150ebb",
+        "full_fitting_role": false
+      },
+      "device_index": 1
+    },
+    {
+      "id": "fever-independent-pilot-lr1",
+      "task": "fever",
+      "method": "independent",
+      "rate": 1.0,
+      "run_config_digest": "80f64695c38fefc1a3fd55978118611894ff2e03493d7fecfc3392e5a7f134a5",
+      "main_update_ceiling": 35,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "798b35be97043879d2fa036d653e2545edcc651db421e40f1ea84a42e358ba36",
+        "content_sha256": "63e90e72521b5defb04d284f432f5112c88439078d2dbb14e67b4ec497150ebb",
+        "full_fitting_role": false
+      },
+      "device_index": 1
+    },
+    {
+      "id": "fever-cutoff-pilot-lr0.1",
+      "task": "fever",
+      "method": "cutoff",
+      "rate": 0.1,
+      "run_config_digest": "83413b313bdb87b4f4574e0ae937999d618587d889242d109d1417f297424c7f",
+      "main_update_ceiling": 35,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "798b35be97043879d2fa036d653e2545edcc651db421e40f1ea84a42e358ba36",
+        "content_sha256": "63e90e72521b5defb04d284f432f5112c88439078d2dbb14e67b4ec497150ebb",
+        "full_fitting_role": false
+      },
+      "device_index": 2
+    },
+    {
+      "id": "fever-cutoff-pilot-lr0.3",
+      "task": "fever",
+      "method": "cutoff",
+      "rate": 0.3,
+      "run_config_digest": "eedd5d0cb2ba87f622c2f4a874f75b3c45bb5276cc3089362ff249869aa8b9a3",
+      "main_update_ceiling": 35,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "798b35be97043879d2fa036d653e2545edcc651db421e40f1ea84a42e358ba36",
+        "content_sha256": "63e90e72521b5defb04d284f432f5112c88439078d2dbb14e67b4ec497150ebb",
+        "full_fitting_role": false
+      },
+      "device_index": 2
+    },
+    {
+      "id": "fever-cutoff-pilot-lr1",
+      "task": "fever",
+      "method": "cutoff",
+      "rate": 1.0,
+      "run_config_digest": "80f64695c38fefc1a3fd55978118611894ff2e03493d7fecfc3392e5a7f134a5",
+      "main_update_ceiling": 35,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "798b35be97043879d2fa036d653e2545edcc651db421e40f1ea84a42e358ba36",
+        "content_sha256": "63e90e72521b5defb04d284f432f5112c88439078d2dbb14e67b4ec497150ebb",
+        "full_fitting_role": false
+      },
+      "device_index": 2
+    },
+    {
+      "id": "fever-lora-pilot-lr0.0001",
+      "task": "fever",
+      "method": "lora",
+      "rate": 0.0001,
+      "run_config_digest": "94ce357df5f402c50bafaeccfc7c4b52d8582979c325799a2b6c78180daddeac",
+      "main_update_ceiling": 35,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "798b35be97043879d2fa036d653e2545edcc651db421e40f1ea84a42e358ba36",
+        "content_sha256": "63e90e72521b5defb04d284f432f5112c88439078d2dbb14e67b4ec497150ebb",
+        "full_fitting_role": false
+      },
+      "device_index": 6
+    },
+    {
+      "id": "fever-lora-pilot-lr0.0003",
+      "task": "fever",
+      "method": "lora",
+      "rate": 0.0003,
+      "run_config_digest": "155cddde42a41c57453b1af41fa0f1c8cd5e6a4e0bedb0db33c2c7fd8130574e",
+      "main_update_ceiling": 35,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "798b35be97043879d2fa036d653e2545edcc651db421e40f1ea84a42e358ba36",
+        "content_sha256": "63e90e72521b5defb04d284f432f5112c88439078d2dbb14e67b4ec497150ebb",
+        "full_fitting_role": false
+      },
+      "device_index": 6
+    },
+    {
+      "id": "fever-lora-pilot-lr0.001",
+      "task": "fever",
+      "method": "lora",
+      "rate": 0.001,
+      "run_config_digest": "4b8e105559628c44732cdb6ac2393689613252cbba884d9cbd3346f2a64b67ab",
+      "main_update_ceiling": 35,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "798b35be97043879d2fa036d653e2545edcc651db421e40f1ea84a42e358ba36",
+        "content_sha256": "63e90e72521b5defb04d284f432f5112c88439078d2dbb14e67b4ec497150ebb",
+        "full_fitting_role": false
+      },
+      "device_index": 6
+    },
+    {
+      "id": "bios_gender-independent-pilot-lr0.1",
+      "task": "bios_gender",
+      "method": "independent",
+      "rate": 0.1,
+      "run_config_digest": "7740ab1538eb95d11a0d90c9f4d8e32bb186ddc1cbaad3aa67c9644f4ee1b398",
+      "main_update_ceiling": 108,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "46d51166cd2f5e589731b3d9bc443a09b5bbc554b62876bedf127357f98cccc6",
+        "content_sha256": "b4bd4a5f6bc5f4c9bccd79db478c6ab4eb3ebb0045018744228885cfcdfb4649",
+        "full_fitting_role": false
+      },
+      "device_index": 0
+    },
+    {
+      "id": "bios_gender-independent-pilot-lr0.3",
+      "task": "bios_gender",
+      "method": "independent",
+      "rate": 0.3,
+      "run_config_digest": "ea86a58a3d75da57e09bbddd7fb424cd55b07b14aaae791fad212ee2d066eda6",
+      "main_update_ceiling": 108,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "46d51166cd2f5e589731b3d9bc443a09b5bbc554b62876bedf127357f98cccc6",
+        "content_sha256": "b4bd4a5f6bc5f4c9bccd79db478c6ab4eb3ebb0045018744228885cfcdfb4649",
+        "full_fitting_role": false
+      },
+      "device_index": 0
+    },
+    {
+      "id": "bios_gender-independent-pilot-lr1",
+      "task": "bios_gender",
+      "method": "independent",
+      "rate": 1.0,
+      "run_config_digest": "f0fcc43de90081a62cc8123c515c6720bef85916e1b2852a691b61b7e4e7c56d",
+      "main_update_ceiling": 108,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "46d51166cd2f5e589731b3d9bc443a09b5bbc554b62876bedf127357f98cccc6",
+        "content_sha256": "b4bd4a5f6bc5f4c9bccd79db478c6ab4eb3ebb0045018744228885cfcdfb4649",
+        "full_fitting_role": false
+      },
+      "device_index": 0
+    },
+    {
+      "id": "bios_gender-cutoff-pilot-lr0.1",
+      "task": "bios_gender",
+      "method": "cutoff",
+      "rate": 0.1,
+      "run_config_digest": "7740ab1538eb95d11a0d90c9f4d8e32bb186ddc1cbaad3aa67c9644f4ee1b398",
+      "main_update_ceiling": 108,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "46d51166cd2f5e589731b3d9bc443a09b5bbc554b62876bedf127357f98cccc6",
+        "content_sha256": "b4bd4a5f6bc5f4c9bccd79db478c6ab4eb3ebb0045018744228885cfcdfb4649",
+        "full_fitting_role": false
+      },
+      "device_index": 5
+    },
+    {
+      "id": "bios_gender-cutoff-pilot-lr0.3",
+      "task": "bios_gender",
+      "method": "cutoff",
+      "rate": 0.3,
+      "run_config_digest": "ea86a58a3d75da57e09bbddd7fb424cd55b07b14aaae791fad212ee2d066eda6",
+      "main_update_ceiling": 108,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "46d51166cd2f5e589731b3d9bc443a09b5bbc554b62876bedf127357f98cccc6",
+        "content_sha256": "b4bd4a5f6bc5f4c9bccd79db478c6ab4eb3ebb0045018744228885cfcdfb4649",
+        "full_fitting_role": false
+      },
+      "device_index": 5
+    },
+    {
+      "id": "bios_gender-cutoff-pilot-lr1",
+      "task": "bios_gender",
+      "method": "cutoff",
+      "rate": 1.0,
+      "run_config_digest": "f0fcc43de90081a62cc8123c515c6720bef85916e1b2852a691b61b7e4e7c56d",
+      "main_update_ceiling": 108,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "46d51166cd2f5e589731b3d9bc443a09b5bbc554b62876bedf127357f98cccc6",
+        "content_sha256": "b4bd4a5f6bc5f4c9bccd79db478c6ab4eb3ebb0045018744228885cfcdfb4649",
+        "full_fitting_role": false
+      },
+      "device_index": 5
+    },
+    {
+      "id": "bios_gender-lora-pilot-lr0.0001",
+      "task": "bios_gender",
+      "method": "lora",
+      "rate": 0.0001,
+      "run_config_digest": "c20b017c52942d6b0780b97257416b874fc168c0baded2cce30ee7873095275e",
+      "main_update_ceiling": 108,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "46d51166cd2f5e589731b3d9bc443a09b5bbc554b62876bedf127357f98cccc6",
+        "content_sha256": "b4bd4a5f6bc5f4c9bccd79db478c6ab4eb3ebb0045018744228885cfcdfb4649",
+        "full_fitting_role": false
+      },
+      "device_index": 6
+    },
+    {
+      "id": "bios_gender-lora-pilot-lr0.0003",
+      "task": "bios_gender",
+      "method": "lora",
+      "rate": 0.0003,
+      "run_config_digest": "4bb634808dedaa7462c060ed0c4971de44b8d6f9b7d0f44bb66a89eb0b467310",
+      "main_update_ceiling": 108,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "46d51166cd2f5e589731b3d9bc443a09b5bbc554b62876bedf127357f98cccc6",
+        "content_sha256": "b4bd4a5f6bc5f4c9bccd79db478c6ab4eb3ebb0045018744228885cfcdfb4649",
+        "full_fitting_role": false
+      },
+      "device_index": 6
+    },
+    {
+      "id": "bios_gender-lora-pilot-lr0.001",
+      "task": "bios_gender",
+      "method": "lora",
+      "rate": 0.001,
+      "run_config_digest": "9b41a9364bc9724dd2261586dbf08c3b1ed61a85867761c15e372057dc042f42",
+      "main_update_ceiling": 108,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "46d51166cd2f5e589731b3d9bc443a09b5bbc554b62876bedf127357f98cccc6",
+        "content_sha256": "b4bd4a5f6bc5f4c9bccd79db478c6ab4eb3ebb0045018744228885cfcdfb4649",
+        "full_fitting_role": false
+      },
+      "device_index": 6
+    },
+    {
+      "id": "bios_profession-independent-pilot-lr0.1",
+      "task": "bios_profession",
+      "method": "independent",
+      "rate": 0.1,
+      "run_config_digest": "7272699ef0382e853693cd13aa1bda8723465b1d9c199495090a09c3d7315e40",
+      "main_update_ceiling": 52,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "ae10939b307b6729f74600df4184837c645022bd07a2f366e5040d96d6953f7c",
+        "content_sha256": "e64d28c8bdb5eb0e2ad022b849a04b97193ea1f25aadc766466a3a921cadd1fc",
+        "full_fitting_role": false
+      },
+      "device_index": 2
+    },
+    {
+      "id": "bios_profession-independent-pilot-lr0.3",
+      "task": "bios_profession",
+      "method": "independent",
+      "rate": 0.3,
+      "run_config_digest": "4214218ee506ed64b54e4ca0e1de6f5bb13de779880246a20ea795cf699fcfa4",
+      "main_update_ceiling": 52,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "ae10939b307b6729f74600df4184837c645022bd07a2f366e5040d96d6953f7c",
+        "content_sha256": "e64d28c8bdb5eb0e2ad022b849a04b97193ea1f25aadc766466a3a921cadd1fc",
+        "full_fitting_role": false
+      },
+      "device_index": 2
+    },
+    {
+      "id": "bios_profession-independent-pilot-lr1",
+      "task": "bios_profession",
+      "method": "independent",
+      "rate": 1.0,
+      "run_config_digest": "d1483127d33811896cb74c38d65170b82b42f952537fa6b5bae3d5b8b5ec6dda",
+      "main_update_ceiling": 52,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "ae10939b307b6729f74600df4184837c645022bd07a2f366e5040d96d6953f7c",
+        "content_sha256": "e64d28c8bdb5eb0e2ad022b849a04b97193ea1f25aadc766466a3a921cadd1fc",
+        "full_fitting_role": false
+      },
+      "device_index": 2
+    },
+    {
+      "id": "bios_profession-cutoff-pilot-lr0.1",
+      "task": "bios_profession",
+      "method": "cutoff",
+      "rate": 0.1,
+      "run_config_digest": "7272699ef0382e853693cd13aa1bda8723465b1d9c199495090a09c3d7315e40",
+      "main_update_ceiling": 52,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "ae10939b307b6729f74600df4184837c645022bd07a2f366e5040d96d6953f7c",
+        "content_sha256": "e64d28c8bdb5eb0e2ad022b849a04b97193ea1f25aadc766466a3a921cadd1fc",
+        "full_fitting_role": false
+      },
+      "device_index": 1
+    },
+    {
+      "id": "bios_profession-cutoff-pilot-lr0.3",
+      "task": "bios_profession",
+      "method": "cutoff",
+      "rate": 0.3,
+      "run_config_digest": "4214218ee506ed64b54e4ca0e1de6f5bb13de779880246a20ea795cf699fcfa4",
+      "main_update_ceiling": 52,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "ae10939b307b6729f74600df4184837c645022bd07a2f366e5040d96d6953f7c",
+        "content_sha256": "e64d28c8bdb5eb0e2ad022b849a04b97193ea1f25aadc766466a3a921cadd1fc",
+        "full_fitting_role": false
+      },
+      "device_index": 1
+    },
+    {
+      "id": "bios_profession-cutoff-pilot-lr1",
+      "task": "bios_profession",
+      "method": "cutoff",
+      "rate": 1.0,
+      "run_config_digest": "d1483127d33811896cb74c38d65170b82b42f952537fa6b5bae3d5b8b5ec6dda",
+      "main_update_ceiling": 52,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "ae10939b307b6729f74600df4184837c645022bd07a2f366e5040d96d6953f7c",
+        "content_sha256": "e64d28c8bdb5eb0e2ad022b849a04b97193ea1f25aadc766466a3a921cadd1fc",
+        "full_fitting_role": false
+      },
+      "device_index": 1
+    },
+    {
+      "id": "bios_profession-lora-pilot-lr0.0001",
+      "task": "bios_profession",
+      "method": "lora",
+      "rate": 0.0001,
+      "run_config_digest": "8bf721f6090dc1a6586cb3d8421620b668f7871e0d0f9db4671187a92ac0966b",
+      "main_update_ceiling": 52,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "ae10939b307b6729f74600df4184837c645022bd07a2f366e5040d96d6953f7c",
+        "content_sha256": "e64d28c8bdb5eb0e2ad022b849a04b97193ea1f25aadc766466a3a921cadd1fc",
+        "full_fitting_role": false
+      },
+      "device_index": 3
+    },
+    {
+      "id": "bios_profession-lora-pilot-lr0.0003",
+      "task": "bios_profession",
+      "method": "lora",
+      "rate": 0.0003,
+      "run_config_digest": "a7f7ff94cf06eaeb387bca7af4063a0acdd84c46bedf82cf6ea8cc82802d3f38",
+      "main_update_ceiling": 52,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "ae10939b307b6729f74600df4184837c645022bd07a2f366e5040d96d6953f7c",
+        "content_sha256": "e64d28c8bdb5eb0e2ad022b849a04b97193ea1f25aadc766466a3a921cadd1fc",
+        "full_fitting_role": false
+      },
+      "device_index": 3
+    },
+    {
+      "id": "bios_profession-lora-pilot-lr0.001",
+      "task": "bios_profession",
+      "method": "lora",
+      "rate": 0.001,
+      "run_config_digest": "a4d42dddb5db54f5cfa33e9c750dafe666c33a3310366a2e0591697aa3538134",
+      "main_update_ceiling": 52,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "ae10939b307b6729f74600df4184837c645022bd07a2f366e5040d96d6953f7c",
+        "content_sha256": "e64d28c8bdb5eb0e2ad022b849a04b97193ea1f25aadc766466a3a921cadd1fc",
+        "full_fitting_role": false
+      },
+      "device_index": 3
+    },
+    {
+      "id": "epistemic-independent-pilot-lr0.1",
+      "task": "epistemic",
+      "method": "independent",
+      "rate": 0.1,
+      "run_config_digest": "9efe99c7d7a8840afa80d90b180cf18e862a4ae4125c599a4bc9a33c48d70d1e",
+      "main_update_ceiling": 5,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "43eb04edabb3d06b25908663854266652a21fccaf67f79a480401313ae433ee2",
+        "content_sha256": "181c7fedea92d2e2d645ba2a267080d08c6d00d011c4c657436a8304593c30d8",
+        "full_fitting_role": false
+      },
+      "device_index": 5
+    },
+    {
+      "id": "epistemic-independent-pilot-lr0.3",
+      "task": "epistemic",
+      "method": "independent",
+      "rate": 0.3,
+      "run_config_digest": "8f9cdfa93f822d05b4796bad4247f1b7c624d4950bc64a2c77f81ecc462611ea",
+      "main_update_ceiling": 5,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "43eb04edabb3d06b25908663854266652a21fccaf67f79a480401313ae433ee2",
+        "content_sha256": "181c7fedea92d2e2d645ba2a267080d08c6d00d011c4c657436a8304593c30d8",
+        "full_fitting_role": false
+      },
+      "device_index": 5
+    },
+    {
+      "id": "epistemic-independent-pilot-lr1",
+      "task": "epistemic",
+      "method": "independent",
+      "rate": 1.0,
+      "run_config_digest": "91ec69002fbbe436444b9f4e7b7e62890f457e9c3db3f58134ef1580070f8c27",
+      "main_update_ceiling": 5,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "43eb04edabb3d06b25908663854266652a21fccaf67f79a480401313ae433ee2",
+        "content_sha256": "181c7fedea92d2e2d645ba2a267080d08c6d00d011c4c657436a8304593c30d8",
+        "full_fitting_role": false
+      },
+      "device_index": 5
+    },
+    {
+      "id": "epistemic-cutoff-pilot-lr0.1",
+      "task": "epistemic",
+      "method": "cutoff",
+      "rate": 0.1,
+      "run_config_digest": "9efe99c7d7a8840afa80d90b180cf18e862a4ae4125c599a4bc9a33c48d70d1e",
+      "main_update_ceiling": 5,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "43eb04edabb3d06b25908663854266652a21fccaf67f79a480401313ae433ee2",
+        "content_sha256": "181c7fedea92d2e2d645ba2a267080d08c6d00d011c4c657436a8304593c30d8",
+        "full_fitting_role": false
+      },
+      "device_index": 1
+    },
+    {
+      "id": "epistemic-cutoff-pilot-lr0.3",
+      "task": "epistemic",
+      "method": "cutoff",
+      "rate": 0.3,
+      "run_config_digest": "8f9cdfa93f822d05b4796bad4247f1b7c624d4950bc64a2c77f81ecc462611ea",
+      "main_update_ceiling": 5,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "43eb04edabb3d06b25908663854266652a21fccaf67f79a480401313ae433ee2",
+        "content_sha256": "181c7fedea92d2e2d645ba2a267080d08c6d00d011c4c657436a8304593c30d8",
+        "full_fitting_role": false
+      },
+      "device_index": 1
+    },
+    {
+      "id": "epistemic-cutoff-pilot-lr1",
+      "task": "epistemic",
+      "method": "cutoff",
+      "rate": 1.0,
+      "run_config_digest": "91ec69002fbbe436444b9f4e7b7e62890f457e9c3db3f58134ef1580070f8c27",
+      "main_update_ceiling": 5,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "43eb04edabb3d06b25908663854266652a21fccaf67f79a480401313ae433ee2",
+        "content_sha256": "181c7fedea92d2e2d645ba2a267080d08c6d00d011c4c657436a8304593c30d8",
+        "full_fitting_role": false
+      },
+      "device_index": 1
+    },
+    {
+      "id": "epistemic-lora-pilot-lr0.0001",
+      "task": "epistemic",
+      "method": "lora",
+      "rate": 0.0001,
+      "run_config_digest": "44f544721a4b4ac8b5e4678cf7e9655f0afa78087ba78f4b3c5784d083b85203",
+      "main_update_ceiling": 5,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "43eb04edabb3d06b25908663854266652a21fccaf67f79a480401313ae433ee2",
+        "content_sha256": "181c7fedea92d2e2d645ba2a267080d08c6d00d011c4c657436a8304593c30d8",
+        "full_fitting_role": false
+      },
+      "device_index": 0
+    },
+    {
+      "id": "epistemic-lora-pilot-lr0.0003",
+      "task": "epistemic",
+      "method": "lora",
+      "rate": 0.0003,
+      "run_config_digest": "5889efe3d2200775b4eb2dd560cdd2c019a722a0db6ef3c6c4c72295a439f95f",
+      "main_update_ceiling": 5,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "43eb04edabb3d06b25908663854266652a21fccaf67f79a480401313ae433ee2",
+        "content_sha256": "181c7fedea92d2e2d645ba2a267080d08c6d00d011c4c657436a8304593c30d8",
+        "full_fitting_role": false
+      },
+      "device_index": 0
+    },
+    {
+      "id": "epistemic-lora-pilot-lr0.001",
+      "task": "epistemic",
+      "method": "lora",
+      "rate": 0.001,
+      "run_config_digest": "448b7c2ce39c26423790d6d655ff6840470c1f89476f761129d764250900a35f",
+      "main_update_ceiling": 5,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "43eb04edabb3d06b25908663854266652a21fccaf67f79a480401313ae433ee2",
+        "content_sha256": "181c7fedea92d2e2d645ba2a267080d08c6d00d011c4c657436a8304593c30d8",
+        "full_fitting_role": false
+      },
+      "device_index": 0
+    },
+    {
+      "id": "wikidataqa-independent-pilot-lr0.1",
+      "task": "wikidataqa",
+      "method": "independent",
+      "rate": 0.1,
+      "run_config_digest": "975e652f16949d4eaf795c99637757bc54c0199ac273458c9805dd8bec5b4c89",
+      "main_update_ceiling": 51,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "b333c099ec4de0d5fe710e93050bee94dde00119b315b12b60f3634a73de3ad9",
+        "content_sha256": "8afb9af50fd93bb75ae02d24ed2426d7df5f8f0f53eaa9e91e2b458a0f8d4a96",
+        "full_fitting_role": false
+      },
+      "device_index": 3
+    },
+    {
+      "id": "wikidataqa-independent-pilot-lr0.3",
+      "task": "wikidataqa",
+      "method": "independent",
+      "rate": 0.3,
+      "run_config_digest": "12601ddabe253799fb705bdcf15cc25f9fc5ba2539b8dd60e6209319a0b6a259",
+      "main_update_ceiling": 51,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "b333c099ec4de0d5fe710e93050bee94dde00119b315b12b60f3634a73de3ad9",
+        "content_sha256": "8afb9af50fd93bb75ae02d24ed2426d7df5f8f0f53eaa9e91e2b458a0f8d4a96",
+        "full_fitting_role": false
+      },
+      "device_index": 3
+    },
+    {
+      "id": "wikidataqa-independent-pilot-lr1",
+      "task": "wikidataqa",
+      "method": "independent",
+      "rate": 1.0,
+      "run_config_digest": "4096fa98141937b22180032f0e1a05f7cf87ec41cede286912ee068663a53e13",
+      "main_update_ceiling": 51,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "b333c099ec4de0d5fe710e93050bee94dde00119b315b12b60f3634a73de3ad9",
+        "content_sha256": "8afb9af50fd93bb75ae02d24ed2426d7df5f8f0f53eaa9e91e2b458a0f8d4a96",
+        "full_fitting_role": false
+      },
+      "device_index": 3
+    },
+    {
+      "id": "wikidataqa-cutoff-pilot-lr0.1",
+      "task": "wikidataqa",
+      "method": "cutoff",
+      "rate": 0.1,
+      "run_config_digest": "975e652f16949d4eaf795c99637757bc54c0199ac273458c9805dd8bec5b4c89",
+      "main_update_ceiling": 51,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "b333c099ec4de0d5fe710e93050bee94dde00119b315b12b60f3634a73de3ad9",
+        "content_sha256": "8afb9af50fd93bb75ae02d24ed2426d7df5f8f0f53eaa9e91e2b458a0f8d4a96",
+        "full_fitting_role": false
+      },
+      "device_index": 4
+    },
+    {
+      "id": "wikidataqa-cutoff-pilot-lr0.3",
+      "task": "wikidataqa",
+      "method": "cutoff",
+      "rate": 0.3,
+      "run_config_digest": "12601ddabe253799fb705bdcf15cc25f9fc5ba2539b8dd60e6209319a0b6a259",
+      "main_update_ceiling": 51,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "b333c099ec4de0d5fe710e93050bee94dde00119b315b12b60f3634a73de3ad9",
+        "content_sha256": "8afb9af50fd93bb75ae02d24ed2426d7df5f8f0f53eaa9e91e2b458a0f8d4a96",
+        "full_fitting_role": false
+      },
+      "device_index": 4
+    },
+    {
+      "id": "wikidataqa-cutoff-pilot-lr1",
+      "task": "wikidataqa",
+      "method": "cutoff",
+      "rate": 1.0,
+      "run_config_digest": "4096fa98141937b22180032f0e1a05f7cf87ec41cede286912ee068663a53e13",
+      "main_update_ceiling": 51,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "b333c099ec4de0d5fe710e93050bee94dde00119b315b12b60f3634a73de3ad9",
+        "content_sha256": "8afb9af50fd93bb75ae02d24ed2426d7df5f8f0f53eaa9e91e2b458a0f8d4a96",
+        "full_fitting_role": false
+      },
+      "device_index": 4
+    },
+    {
+      "id": "wikidataqa-lora-pilot-lr0.0001",
+      "task": "wikidataqa",
+      "method": "lora",
+      "rate": 0.0001,
+      "run_config_digest": "84f78785f162fe0da3ebc5c007054e12ee20d38b2a12548b71a769ef76706666",
+      "main_update_ceiling": 51,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "b333c099ec4de0d5fe710e93050bee94dde00119b315b12b60f3634a73de3ad9",
+        "content_sha256": "8afb9af50fd93bb75ae02d24ed2426d7df5f8f0f53eaa9e91e2b458a0f8d4a96",
+        "full_fitting_role": false
+      },
+      "device_index": 3
+    },
+    {
+      "id": "wikidataqa-lora-pilot-lr0.0003",
+      "task": "wikidataqa",
+      "method": "lora",
+      "rate": 0.0003,
+      "run_config_digest": "3c12fd8d1d9170214638354b01d88c96c30f7ecd5702686c685a3fb7e8f214b2",
+      "main_update_ceiling": 51,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "b333c099ec4de0d5fe710e93050bee94dde00119b315b12b60f3634a73de3ad9",
+        "content_sha256": "8afb9af50fd93bb75ae02d24ed2426d7df5f8f0f53eaa9e91e2b458a0f8d4a96",
+        "full_fitting_role": false
+      },
+      "device_index": 3
+    },
+    {
+      "id": "wikidataqa-lora-pilot-lr0.001",
+      "task": "wikidataqa",
+      "method": "lora",
+      "rate": 0.001,
+      "run_config_digest": "b39288f3b58d9f9d165f93e72733f0d5293a5ab782b6be7dd6287150e7df6281",
+      "main_update_ceiling": 51,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "b333c099ec4de0d5fe710e93050bee94dde00119b315b12b60f3634a73de3ad9",
+        "content_sha256": "8afb9af50fd93bb75ae02d24ed2426d7df5f8f0f53eaa9e91e2b458a0f8d4a96",
+        "full_fitting_role": false
+      },
+      "device_index": 3
+    },
+    {
+      "id": "truthfulqa-independent-pilot-lr0.1",
+      "task": "truthfulqa",
+      "method": "independent",
+      "rate": 0.1,
+      "run_config_digest": "71fa46f578bcbc43879ebee3760cb3d7a58d2a5ec0e01c2426f3a66d2c64c0a5",
+      "main_update_ceiling": 16,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "dcbd0ad846e3f097e953e7f0f8d2055317fe353dcc0d31e79d827e35a3f932dc",
+        "content_sha256": "54ee0a7218743e2fd31e94102b3681a76e2e2a38cb946120e78c3772fe4f7d74",
+        "full_fitting_role": false
+      },
+      "device_index": 6
+    },
+    {
+      "id": "truthfulqa-independent-pilot-lr0.3",
+      "task": "truthfulqa",
+      "method": "independent",
+      "rate": 0.3,
+      "run_config_digest": "3e7b0b60c62b061062fc5d975cc56a7ea0d38f32505c4865d0c6043127a8ae58",
+      "main_update_ceiling": 16,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "dcbd0ad846e3f097e953e7f0f8d2055317fe353dcc0d31e79d827e35a3f932dc",
+        "content_sha256": "54ee0a7218743e2fd31e94102b3681a76e2e2a38cb946120e78c3772fe4f7d74",
+        "full_fitting_role": false
+      },
+      "device_index": 6
+    },
+    {
+      "id": "truthfulqa-independent-pilot-lr1",
+      "task": "truthfulqa",
+      "method": "independent",
+      "rate": 1.0,
+      "run_config_digest": "1c87d843281e6566aed726c820d6168c2be13d12302c5389ca6cdeede08ac9da",
+      "main_update_ceiling": 16,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "dcbd0ad846e3f097e953e7f0f8d2055317fe353dcc0d31e79d827e35a3f932dc",
+        "content_sha256": "54ee0a7218743e2fd31e94102b3681a76e2e2a38cb946120e78c3772fe4f7d74",
+        "full_fitting_role": false
+      },
+      "device_index": 6
+    },
+    {
+      "id": "truthfulqa-cutoff-pilot-lr0.1",
+      "task": "truthfulqa",
+      "method": "cutoff",
+      "rate": 0.1,
+      "run_config_digest": "71fa46f578bcbc43879ebee3760cb3d7a58d2a5ec0e01c2426f3a66d2c64c0a5",
+      "main_update_ceiling": 16,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "dcbd0ad846e3f097e953e7f0f8d2055317fe353dcc0d31e79d827e35a3f932dc",
+        "content_sha256": "54ee0a7218743e2fd31e94102b3681a76e2e2a38cb946120e78c3772fe4f7d74",
+        "full_fitting_role": false
+      },
+      "device_index": 2
+    },
+    {
+      "id": "truthfulqa-cutoff-pilot-lr0.3",
+      "task": "truthfulqa",
+      "method": "cutoff",
+      "rate": 0.3,
+      "run_config_digest": "3e7b0b60c62b061062fc5d975cc56a7ea0d38f32505c4865d0c6043127a8ae58",
+      "main_update_ceiling": 16,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "dcbd0ad846e3f097e953e7f0f8d2055317fe353dcc0d31e79d827e35a3f932dc",
+        "content_sha256": "54ee0a7218743e2fd31e94102b3681a76e2e2a38cb946120e78c3772fe4f7d74",
+        "full_fitting_role": false
+      },
+      "device_index": 2
+    },
+    {
+      "id": "truthfulqa-cutoff-pilot-lr1",
+      "task": "truthfulqa",
+      "method": "cutoff",
+      "rate": 1.0,
+      "run_config_digest": "1c87d843281e6566aed726c820d6168c2be13d12302c5389ca6cdeede08ac9da",
+      "main_update_ceiling": 16,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "dcbd0ad846e3f097e953e7f0f8d2055317fe353dcc0d31e79d827e35a3f932dc",
+        "content_sha256": "54ee0a7218743e2fd31e94102b3681a76e2e2a38cb946120e78c3772fe4f7d74",
+        "full_fitting_role": false
+      },
+      "device_index": 2
+    },
+    {
+      "id": "truthfulqa-lora-pilot-lr0.0001",
+      "task": "truthfulqa",
+      "method": "lora",
+      "rate": 0.0001,
+      "run_config_digest": "8f8f7c6f1b23f8d0fac1c13c4a80fd2f5d068450a73b4970f27ed6ccf66543a0",
+      "main_update_ceiling": 16,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "dcbd0ad846e3f097e953e7f0f8d2055317fe353dcc0d31e79d827e35a3f932dc",
+        "content_sha256": "54ee0a7218743e2fd31e94102b3681a76e2e2a38cb946120e78c3772fe4f7d74",
+        "full_fitting_role": false
+      },
+      "device_index": 1
+    },
+    {
+      "id": "truthfulqa-lora-pilot-lr0.0003",
+      "task": "truthfulqa",
+      "method": "lora",
+      "rate": 0.0003,
+      "run_config_digest": "9b61692f7af43c1ded5ea5e1590449c6e3aad72581986b0c2bed5c268783c380",
+      "main_update_ceiling": 16,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "dcbd0ad846e3f097e953e7f0f8d2055317fe353dcc0d31e79d827e35a3f932dc",
+        "content_sha256": "54ee0a7218743e2fd31e94102b3681a76e2e2a38cb946120e78c3772fe4f7d74",
+        "full_fitting_role": false
+      },
+      "device_index": 1
+    },
+    {
+      "id": "truthfulqa-lora-pilot-lr0.001",
+      "task": "truthfulqa",
+      "method": "lora",
+      "rate": 0.001,
+      "run_config_digest": "57939ee5094bb4e0507394138dc4a6058175e2cfc8e93fcaa47987a91f39fee8",
+      "main_update_ceiling": 16,
+      "diagnostic_membership": {
+        "rows": 32,
+        "ordered_ids_sha256": "dcbd0ad846e3f097e953e7f0f8d2055317fe353dcc0d31e79d827e35a3f932dc",
+        "content_sha256": "54ee0a7218743e2fd31e94102b3681a76e2e2a38cb946120e78c3772fe4f7d74",
+        "full_fitting_role": false
+      },
+      "device_index": 1
+    }
+  ],
+  "full_selection_identity_and_counts": {
+    "counterfact": {
+      "identity": {
+        "manifest_identity_sha256": "9bf236ddf37d583cdd9cbcbe240e136e70334f8241f835e319a68b443e33999c",
+        "task": "counterfact",
+        "role": "selection_validation",
+        "evaluation_variant": "counterfact",
+        "protocol_sha256": "d9f91bb02ed6121098e73950572e2aeb9917d7416f73d7cc6a5aea3db95ab2e2",
+        "common_transfer_assessment": false,
+        "supervised_ids_sha256": "c75053e37b6f6f4d83a10f016a1011c82e8bc10244ebfb17ade2ad2485da38d7",
+        "evaluation_ids_sha256": "c75053e37b6f6f4d83a10f016a1011c82e8bc10244ebfb17ade2ad2485da38d7"
+      },
+      "evaluation_rows": 1575,
+      "supervised_rows": 1575
+    },
+    "hotpotqa": {
+      "identity": {
+        "manifest_identity_sha256": "9bf236ddf37d583cdd9cbcbe240e136e70334f8241f835e319a68b443e33999c",
+        "task": "hotpotqa",
+        "role": "selection_validation",
+        "evaluation_variant": "hotpotqa",
+        "protocol_sha256": "e6c52430874c099a8f67867b0e28fb4a08c605742ccd3ffee70c2b4ced6067ff",
+        "common_transfer_assessment": false,
+        "supervised_ids_sha256": "f0ae75a1274edcacf31d46201ab9cfb8a4a61efbabc7b74a55672e46bbea52d0",
+        "evaluation_ids_sha256": "f0ae75a1274edcacf31d46201ab9cfb8a4a61efbabc7b74a55672e46bbea52d0"
+      },
+      "evaluation_rows": 2202,
+      "supervised_rows": 2202
+    },
+    "fever": {
+      "identity": {
+        "manifest_identity_sha256": "9bf236ddf37d583cdd9cbcbe240e136e70334f8241f835e319a68b443e33999c",
+        "task": "fever",
+        "role": "selection_validation",
+        "evaluation_variant": "fever",
+        "protocol_sha256": "509dbc03eace0c1a9a0cd5319bd1f93486c81bee3ea7c57c7f3d8b992fa0b9b0",
+        "common_transfer_assessment": false,
+        "supervised_ids_sha256": "ff18efac25e1d866bddfe15d98dfd9fa47f063fce8513331c33bc6d59c8a6372",
+        "evaluation_ids_sha256": "ff18efac25e1d866bddfe15d98dfd9fa47f063fce8513331c33bc6d59c8a6372"
+      },
+      "evaluation_rows": 1962,
+      "supervised_rows": 1962
+    },
+    "bios_gender": {
+      "identity": {
+        "manifest_identity_sha256": "9bf236ddf37d583cdd9cbcbe240e136e70334f8241f835e319a68b443e33999c",
+        "task": "bios_gender",
+        "role": "selection_validation",
+        "evaluation_variant": "bios_gender",
+        "protocol_sha256": "421ed0e9d9087448a06a1995ee69c995eb11ce741540c2b212cbb9ebcb50ebef",
+        "common_transfer_assessment": false,
+        "supervised_ids_sha256": "c59e6dbe3f5d27eb5e59546bd25f57572dfdba91a4e0a3738f5e94088b46d73e",
+        "evaluation_ids_sha256": "c59e6dbe3f5d27eb5e59546bd25f57572dfdba91a4e0a3738f5e94088b46d73e"
+      },
+      "evaluation_rows": 5945,
+      "supervised_rows": 5945
+    },
+    "bios_profession": {
+      "identity": {
+        "manifest_identity_sha256": "9bf236ddf37d583cdd9cbcbe240e136e70334f8241f835e319a68b443e33999c",
+        "task": "bios_profession",
+        "role": "selection_validation",
+        "evaluation_variant": "bios_profession",
+        "protocol_sha256": "9e4c82244f76b8bd04297587bca2ea918064ffc852615d2f3d96864b5760ab93",
+        "common_transfer_assessment": false,
+        "supervised_ids_sha256": "e88c0cb7aa748a148ddbcd652a57ba0e88b19b806eebee5978c25b77fc5c721a",
+        "evaluation_ids_sha256": "e88c0cb7aa748a148ddbcd652a57ba0e88b19b806eebee5978c25b77fc5c721a"
+      },
+      "evaluation_rows": 2904,
+      "supervised_rows": 2904
+    },
+    "epistemic": {
+      "identity": {
+        "manifest_identity_sha256": "9bf236ddf37d583cdd9cbcbe240e136e70334f8241f835e319a68b443e33999c",
+        "task": "epistemic",
+        "role": "selection_validation",
+        "evaluation_variant": "epistemic",
+        "protocol_sha256": "09ba670da42c487e8eea93a76fc72876890ebfa306632d325630bdfc75e5ede1",
+        "common_transfer_assessment": false,
+        "supervised_ids_sha256": "5a8ab87fd584be9962d09209a3b37f0f0ac20273b59ed9b5237276e50e487e74",
+        "evaluation_ids_sha256": "5a8ab87fd584be9962d09209a3b37f0f0ac20273b59ed9b5237276e50e487e74"
+      },
+      "evaluation_rows": 300,
+      "supervised_rows": 300
+    },
+    "wikidataqa": {
+      "identity": {
+        "manifest_identity_sha256": "9bf236ddf37d583cdd9cbcbe240e136e70334f8241f835e319a68b443e33999c",
+        "task": "wikidataqa",
+        "role": "selection_validation",
+        "evaluation_variant": "wikidataqa",
+        "protocol_sha256": "b17885890a8b85f779fd48ce0271a04cc46fbc6185fca5d59e2ee9568beae474",
+        "common_transfer_assessment": false,
+        "supervised_ids_sha256": "1165a01f7a8334f9d9550cae0ca9a444dcb98a8ab5f78be47fc100bf1bf7f7fd",
+        "evaluation_ids_sha256": "1165a01f7a8334f9d9550cae0ca9a444dcb98a8ab5f78be47fc100bf1bf7f7fd"
+      },
+      "evaluation_rows": 2821,
+      "supervised_rows": 2821
+    },
+    "truthfulqa": {
+      "identity": {
+        "manifest_identity_sha256": "9bf236ddf37d583cdd9cbcbe240e136e70334f8241f835e319a68b443e33999c",
+        "task": "truthfulqa",
+        "role": "selection_validation",
+        "evaluation_variant": "truthfulqa_mc2",
+        "protocol_sha256": "fe348b2034a476eae1cb2ea41569af62c47cb17411a97da6a324782281e1454a",
+        "common_transfer_assessment": false,
+        "supervised_ids_sha256": "07e070852176e5e9d141884abc0d946b5512b60ea89aaccc68b4dc6d0a0462be",
+        "evaluation_ids_sha256": "21ddaaa90ac7075a3090dffdbe422433383eb5545cb9677993d800d933e82839"
+      },
+      "evaluation_rows": 122,
+      "supervised_rows": 877
+    }
+  },
+  "main_update_ceiling": 3069,
+  "replay_updates": 72,
+  "total_optimizer_operations_ceiling": 3141,
+  "fitting_diagnostic_forward_examples": 6912,
+  "all72_queue_entries_pristine_at_review": true,
+  "superseded_plan_unlaunched": true,
+  "worker_assignment_counts": [
+    9,
+    12,
+    12,
+    12,
+    12,
+    6,
+    9
+  ],
+  "execution_input_and_balancing_groups_match_all72_job_devices": true,
+  "seven_launchers": [
+    {
+      "device_index": 0,
+      "host": "bumbershoot1",
+      "physical_index": 0,
+      "uuid": "GPU-9d7d0333-b823-a27a-69fc-70ce1a017cb4",
+      "candidates": 9,
+      "script": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-r3-final-r2/commands/run-bumbershoot1-gpu0.sh",
+        "sha256": "e74d09050f2107997b9482f6786c1fc36abd570518b38be98d4a79ff9fb94046"
+      },
+      "syntax": true,
+      "exact_plan_host_runtime_binding": true,
+      "entry": "existing CLI worker"
+    },
+    {
+      "device_index": 1,
+      "host": "bumbershoot1",
+      "physical_index": 1,
+      "uuid": "GPU-d6f4515f-7164-b3ca-620a-ac9b718e9219",
+      "candidates": 12,
+      "script": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-r3-final-r2/commands/run-bumbershoot1-gpu1.sh",
+        "sha256": "447bebae3a22ca90cee029588494157821ebe0cc381f8c93c8a821baa7ab16bd"
+      },
+      "syntax": true,
+      "exact_plan_host_runtime_binding": true,
+      "entry": "existing CLI worker"
+    },
+    {
+      "device_index": 2,
+      "host": "bumbershoot1",
+      "physical_index": 2,
+      "uuid": "GPU-f5853a3d-11f2-4eb8-a689-e62bc471e8dc",
+      "candidates": 12,
+      "script": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-r3-final-r2/commands/run-bumbershoot1-gpu2.sh",
+        "sha256": "f61e06c53668a27f971a4b05283f625febb4fb55c763635ac3a1897d3bc6a3dc"
+      },
+      "syntax": true,
+      "exact_plan_host_runtime_binding": true,
+      "entry": "existing CLI worker"
+    },
+    {
+      "device_index": 3,
+      "host": "bumbershoot1",
+      "physical_index": 3,
+      "uuid": "GPU-f7e4ab6a-cbae-86d5-300c-d0acd872e784",
+      "candidates": 12,
+      "script": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-r3-final-r2/commands/run-bumbershoot1-gpu3.sh",
+        "sha256": "67a7329584c2accc6160e442c3831fe7dd1c1c2b8a8c1e04743da2b1a4487854"
+      },
+      "syntax": true,
+      "exact_plan_host_runtime_binding": true,
+      "entry": "existing CLI worker"
+    },
+    {
+      "device_index": 4,
+      "host": "bumbershoot1",
+      "physical_index": 4,
+      "uuid": "GPU-749650cd-55ef-f3a8-a825-05b9d14bc496",
+      "candidates": 12,
+      "script": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-r3-final-r2/commands/run-bumbershoot1-gpu4.sh",
+        "sha256": "c95e439b022cd5e3daa0f25a4bee479f1ca0cb91718930a8fbcfa6d66758d6df"
+      },
+      "syntax": true,
+      "exact_plan_host_runtime_binding": true,
+      "entry": "existing CLI worker"
+    },
+    {
+      "device_index": 5,
+      "host": "bumbershoot2",
+      "physical_index": 0,
+      "uuid": "GPU-e2e1e952-fb87-773e-ce18-ef4b1fe0acb6",
+      "candidates": 6,
+      "script": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-r3-final-r2/commands/run-bumbershoot2-gpu0.sh",
+        "sha256": "3e3b5bd3cbc365491e10e5a4521580cfc2e28c359ef5067ad0b1f09d39f76aab"
+      },
+      "syntax": true,
+      "exact_plan_host_runtime_binding": true,
+      "entry": "existing CLI worker"
+    },
+    {
+      "device_index": 6,
+      "host": "bumbershoot2",
+      "physical_index": 1,
+      "uuid": "GPU-78f61f97-3526-216d-f682-95adf299afe8",
+      "candidates": 9,
+      "script": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/pilots/1.7B-r3-final-r2/commands/run-bumbershoot2-gpu1.sh",
+        "sha256": "eec13d3024cfd8147f5722da2dd4de8b0e7fd0e71e6b19ca7c8dca77137aab4c"
+      },
+      "syntax": true,
+      "exact_plan_host_runtime_binding": true,
+      "entry": "existing worker() direct; same approval/snapshot/lock/queue/child guards"
+    }
+  ],
+  "worker_source_review": "Existing worker enforces exact canonical approval, sealed source snapshot, host/device mapping, UUID worker lock and matching queue; child gets only selectedCUDAUUID, existing run path obtains per-device lease/hardware checks, stops on failure without retry. Index6 uses same worker function directly, preserving all guards.",
+  "tracking_scope": "Existing scalar/config sink online approved entity/project; launcher loads existing env file without reading or printing credentials in this review. No W&B API call performed.",
+  "allocation_policy": "Whole task/method rate triplets share a device; static rough setup+training proxy excludes unmeasured selection cost and uses no assessment scores. This is not an execution lease or runtime guarantee.",
+  "live_requirements": [
+    "Root approval of this exact r2 canonical plan and file bytes before any worker",
+    "Physical HOST+UUID occupancy/free-memory/runtime admission on every selected card; representative class qualification does not replace per-card checks",
+    "Root explicit campaign allocation/shared leases; separate4B allocation release for e2eUUID before pilot lease",
+    "B1 only through root trusted Mac SSH route; no autonomous dispatch, retry or other revision"
+  ],
+  "GPU_execution_authorized_by_auditor": false,
+  "GPU_launched": false,
+  "credentials_read": false,
+  "model_or_factor_reload": false
+}

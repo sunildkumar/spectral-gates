@@ -1,0 +1,82 @@
+{
+  "source_head": "b854bd52f2a86426e14eb2ed2e1c50f88b001ef4",
+  "source_manifest_sha256": "2d9a7a8439bcfb9e38b9171b4618bf04cbcf4d91f540d67fcd182037aa53430c",
+  "probes": [
+    {
+      "name": "missing_weight_and_tokenizer_file_coverage",
+      "expected_accepted": false,
+      "observed_accepted": false,
+      "reason": "Incomplete or duplicate loaded model/tokenizer files"
+    },
+    {
+      "name": "valid-control",
+      "expected_accepted": true,
+      "observed_accepted": true,
+      "rejected_checks": []
+    },
+    {
+      "name": "selected_reload_ce999_vs_selected_ce2",
+      "expected_accepted": false,
+      "observed_accepted": false,
+      "rejected_checks": [
+        "old/selected-reload-ce",
+        "new/selected-reload-ce"
+      ]
+    },
+    {
+      "name": "missing_all_gradient_observations",
+      "expected_accepted": false,
+      "observed_accepted": false,
+      "rejected_checks": [
+        "old/finite-gradients",
+        "new/finite-gradients"
+      ]
+    }
+  ],
+  "launch_input_checks": [
+    {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/regression/review-r1/run.sh",
+      "expected": "7dbd3d593ca7adb87764d0523ac216989afe03f1e63e640533f4582d05f1a4cf",
+      "observed": "7dbd3d593ca7adb87764d0523ac216989afe03f1e63e640533f4582d05f1a4cf",
+      "passed": true
+    },
+    {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/regression/review-r1/launch.py",
+      "expected": "3928fb6160848e3713c4866319769c9142817105bd59684d4ff429d9308e631e",
+      "observed": "3928fb6160848e3713c4866319769c9142817105bd59684d4ff429d9308e631e",
+      "passed": true
+    },
+    {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/regression/qwen3-0.6b-model.json",
+      "expected": "42c03f09078296a3de1380d184c6eca98499f89f65bb9eab6605b115471052c3",
+      "observed": "42c03f09078296a3de1380d184c6eca98499f89f65bb9eab6605b115471052c3",
+      "passed": true
+    },
+    {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/regression/sources/b854bd52f2a86426e14eb2ed2e1c50f88b001ef4/source-manifest.json",
+      "expected": "2d9a7a8439bcfb9e38b9171b4618bf04cbcf4d91f540d67fcd182037aa53430c",
+      "observed": "2d9a7a8439bcfb9e38b9171b4618bf04cbcf4d91f540d67fcd182037aa53430c",
+      "passed": true
+    },
+    {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/regression/sources/305b2318f8255cb8fa0126e8771cf1e151cf4029/source-manifest.json",
+      "expected": "6ca7c19832c550580ec4abe5413600081c7218d94ae97be72eac645946fcb51f",
+      "observed": "6ca7c19832c550580ec4abe5413600081c7218d94ae97be72eac645946fcb51f",
+      "passed": true
+    },
+    {
+      "path": "/tmp/ticket024-peft-test/pyvenv.cfg",
+      "expected": "7d78ddcfa704b22c1535662ee809c8f1e1c5548791d8cbf4d9d6f944e5b36f85",
+      "observed": "7d78ddcfa704b22c1535662ee809c8f1e1c5548791d8cbf4d9d6f944e5b36f85",
+      "passed": true
+    },
+    {
+      "path": "/tmp/ticket024-peft-test/lib/python3.13/site-packages/shared-runtime.pth",
+      "expected": "094c755a8df63a84993a1b177e1d3704d18383bfec8950342701389d0cbcacca",
+      "observed": "094c755a8df63a84993a1b177e1d3704d18383bfec8950342701389d0cbcacca",
+      "passed": true
+    }
+  ],
+  "both_source_seals_valid": true,
+  "all_probes_behave_as_expected": true
+}
