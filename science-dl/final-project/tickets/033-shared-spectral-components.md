@@ -1,7 +1,7 @@
 # 033: Measure agreement on spectral components across tasks
 
-**Status:** Planned, specification only. **Execution:** On hold. This ticket
-requires only saved artifacts and CPU analysis when work resumes.
+**Status:** CPU analysis executed on Floodcity. See the
+[results, provenance, and donor-only outputs](../experiments/shared-spectral-components/results.md).
 **Dependencies:** Accepted Qwen3-0.6B independent-gate checkpoints from the
 eight supervised tasks. Reuse the checkpoint and factor checks from
 [025](025-cross-task-transfer.md) and [026](026-layerwise-intervention-geometry.md).
