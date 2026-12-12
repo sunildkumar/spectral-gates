@@ -21,6 +21,31 @@ selection are fixed before this evaluation.
 | Qwen3-1.7B Base | 172,032 | 688,128 |
 | Qwen3-4B Base | 276,480 | 1,327,104 |
 
+## Results at 1.7B
+
+Both methods raised FineWeb loss for all eight source tasks. Independent gates
+raised it more than rank-one LoRA on every task. All paired gate-minus-LoRA
+95% intervals were above zero. The dense baseline was **2.7961 nats/token**.
+The 17 full passes spent **2.20 GPU-hours** scoring, apart from setup and
+checkpoint checks.
+
+| Training task | Gate Δ from base | LoRA Δ from base | Gate minus LoRA (95% paired interval) |
+| --- | ---: | ---: | ---: |
+| CounterFact | +1.9977 | +1.3837 | +0.6140 [+0.5951, +0.6327] |
+| HotpotQA | +0.1251 | +0.0522 | +0.0729 [+0.0707, +0.0752] |
+| FEVER | +0.1316 | +0.0065 | +0.1251 [+0.1223, +0.1280] |
+| Bios Gender | +0.2363 | +0.0169 | +0.2193 [+0.2148, +0.2240] |
+| Bios Profession | +0.7090 | +0.0445 | +0.6645 [+0.6531, +0.6754] |
+| Epistemic Reasoning | +0.0472 | +0.0012 | +0.0460 [+0.0451, +0.0469] |
+| WikidataQA | +0.7143 | +0.3161 | +0.3983 [+0.3907, +0.4061] |
+| TruthfulQA T/F | +0.3527 | +0.0052 | +0.3475 [+0.3411, +0.3546] |
+
+Loss changes are in nats per token. The [full summary](scaling-1.7B.json)
+preserves the selected checkpoints, all intervals, and original artifact
+digests. The [independent audit](scaling-1.7B-verification.json) recomputed
+all 17 results from archived chunk losses and recovered every paired point
+estimate exactly. The 4B full comparison is in progress.
+
 ## Scoring and comparison
 
 The worker uses FP32 eager inference with TF32 disabled. Each checkpoint
