@@ -1,0 +1,14 @@
+{"view": "raw", "task": "bios_gender", "source_points": 84, "same_matrix_share": 0.03571428571428571, "candidate_baseline": 0.011904761904761904}
+{"view": "raw", "task": "bios_profession", "source_points": 84, "same_matrix_share": 0.03571428571428571, "candidate_baseline": 0.011904761904761904}
+{"view": "raw", "task": "counterfact", "source_points": 84, "same_matrix_share": 0.011904761904761904, "candidate_baseline": 0.011904761904761904}
+{"view": "raw", "task": "epistemic", "source_points": 84, "same_matrix_share": 0.023809523809523808, "candidate_baseline": 0.011904761904761904}
+{"view": "raw", "task": "fever", "source_points": 84, "same_matrix_share": 0.047619047619047616, "candidate_baseline": 0.011904761904761904}
+{"view": "raw", "task": "hotpotqa", "source_points": 84, "same_matrix_share": 0.011904761904761904, "candidate_baseline": 0.011904761904761904}
+{"view": "raw", "task": "wikidataqa", "source_points": 84, "same_matrix_share": 0.047619047619047616, "candidate_baseline": 0.011904761904761904}
+{"view": "pattern", "task": "bios_gender", "source_points": 84, "same_matrix_share": 0.05952380952380952, "candidate_baseline": 0.011904761904761904}
+{"view": "pattern", "task": "bios_profession", "source_points": 84, "same_matrix_share": 0.08333333333333333, "candidate_baseline": 0.011904761904761904}
+{"view": "pattern", "task": "counterfact", "source_points": 84, "same_matrix_share": 0.21428571428571427, "candidate_baseline": 0.011904761904761904}
+{"view": "pattern", "task": "epistemic", "source_points": 84, "same_matrix_share": 0.047619047619047616, "candidate_baseline": 0.011904761904761904}
+{"view": "pattern", "task": "fever", "source_points": 84, "same_matrix_share": 0.023809523809523808, "candidate_baseline": 0.011904761904761904}
+{"view": "pattern", "task": "hotpotqa", "source_points": 84, "same_matrix_share": 0.023809523809523808, "candidate_baseline": 0.011904761904761904}
+{"view": "pattern", "task": "wikidataqa", "source_points": 84, "same_matrix_share": 0.34523809523809523, "candidate_baseline": 0.011904761904761904}

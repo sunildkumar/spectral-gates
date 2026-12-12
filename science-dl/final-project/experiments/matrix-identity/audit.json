@@ -1,0 +1,15 @@
+{
+  "points_preserved_exactly": 672,
+  "raw_points": 672,
+  "pattern_points": 588,
+  "excluded_undefined_directions": 84,
+  "complete_distance_matrices_checked_with_torch": 2,
+  "figures_and_embedding_coordinate_sets_checked": 14,
+  "browser_ids_and_coordinates_match_archive": true,
+  "source_archive_unchanged": true,
+  "all_9408_neighbor_statistics_retained": true,
+  "source": {
+    "path": "/millcreek/home/sunil/.codex/worktrees/71f9/nyu/science-dl/final-project/audit_matrix_identity.py",
+    "sha256": "abd5d60ac34fe2a7a025464bf2149c54aeef002e0541fec73e04bc05dbe093fe"
+  }
+}

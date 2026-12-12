@@ -1,0 +1,336 @@
+{
+  "config": {
+    "input": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket026/geometry-v3/geometry.jsonl",
+      "sha256": "31fa1567534af603f627a11afbedd75f8f1c93f9474a0ae32416859e5586688f"
+    },
+    "family": "independent",
+    "raw_points": 672,
+    "pattern_points": 588,
+    "components_per_point": 1024,
+    "perplexities": [
+      5,
+      15,
+      30
+    ],
+    "initializations": [
+      0,
+      1
+    ],
+    "max_iter": 1000,
+    "tsne": "exact; precomputed ordinary 1024D RMSE; random init; learning_rate=auto; early_exaggeration=12; no preliminary PCA; no feature standardization",
+    "primary": "perplexity15-seed0",
+    "threads": 2,
+    "interpretation": "Across matrices these are spectral-rank profiles in distinct bases."
+  },
+  "representations": {
+    "raw": {
+      "exact_active_neighborhoods": [
+        {
+          "mode": "across_tasks",
+          "k": 1,
+          "label": "matrix",
+          "points": 588,
+          "observed_share": 0.030612244897959183,
+          "candidate_baseline": 0.011904761904761904,
+          "enrichment": 2.5714285714285716
+        },
+        {
+          "mode": "across_tasks",
+          "k": 5,
+          "label": "matrix",
+          "points": 588,
+          "observed_share": 0.02074829931972789,
+          "candidate_baseline": 0.011904761904761904,
+          "enrichment": 1.7428571428571429
+        },
+        {
+          "mode": "across_tasks_same_projection",
+          "k": 1,
+          "label": "matrix",
+          "points": 588,
+          "observed_share": 0.05612244897959184,
+          "candidate_baseline": 0.035714285714285705,
+          "enrichment": 1.5714285714285718
+        },
+        {
+          "mode": "across_tasks_same_projection",
+          "k": 5,
+          "label": "matrix",
+          "points": 588,
+          "observed_share": 0.04931972789115646,
+          "candidate_baseline": 0.035714285714285705,
+          "enrichment": 1.3809523809523814
+        },
+        {
+          "mode": "all",
+          "k": 1,
+          "label": "matrix",
+          "points": 588,
+          "observed_share": 0.027210884353741496,
+          "candidate_baseline": 0.010221465076660987,
+          "enrichment": 2.6621315192743764
+        },
+        {
+          "mode": "all",
+          "k": 1,
+          "label": "task",
+          "points": 588,
+          "observed_share": 0.14285714285714285,
+          "candidate_baseline": 0.14139693356047703,
+          "enrichment": 1.010327022375215
+        },
+        {
+          "mode": "all",
+          "k": 5,
+          "label": "matrix",
+          "points": 588,
+          "observed_share": 0.01802721088435374,
+          "candidate_baseline": 0.010221465076660987,
+          "enrichment": 1.7636621315192744
+        },
+        {
+          "mode": "all",
+          "k": 5,
+          "label": "task",
+          "points": 588,
+          "observed_share": 0.14285714285714285,
+          "candidate_baseline": 0.14139693356047703,
+          "enrichment": 1.010327022375215
+        }
+      ],
+      "matrices_with_smaller_within_mean": 54,
+      "matrices": 84,
+      "median_within_to_cross_ratio": 0.9848138522245036
+    },
+    "pattern": {
+      "exact_active_neighborhoods": [
+        {
+          "mode": "across_tasks",
+          "k": 1,
+          "label": "matrix",
+          "points": 588,
+          "observed_share": 0.11394557823129252,
+          "candidate_baseline": 0.011904761904761904,
+          "enrichment": 9.571428571428573
+        },
+        {
+          "mode": "across_tasks",
+          "k": 5,
+          "label": "matrix",
+          "points": 588,
+          "observed_share": 0.06394557823129252,
+          "candidate_baseline": 0.011904761904761904,
+          "enrichment": 5.371428571428572
+        },
+        {
+          "mode": "across_tasks_same_projection",
+          "k": 1,
+          "label": "matrix",
+          "points": 588,
+          "observed_share": 0.20068027210884354,
+          "candidate_baseline": 0.035714285714285705,
+          "enrichment": 5.61904761904762
+        },
+        {
+          "mode": "across_tasks_same_projection",
+          "k": 5,
+          "label": "matrix",
+          "points": 588,
+          "observed_share": 0.10918367346938773,
+          "candidate_baseline": 0.035714285714285705,
+          "enrichment": 3.0571428571428574
+        },
+        {
+          "mode": "all",
+          "k": 1,
+          "label": "matrix",
+          "points": 588,
+          "observed_share": 0.1054421768707483,
+          "candidate_baseline": 0.010221465076660987,
+          "enrichment": 10.31575963718821
+        },
+        {
+          "mode": "all",
+          "k": 1,
+          "label": "task",
+          "points": 588,
+          "observed_share": 0.15816326530612246,
+          "candidate_baseline": 0.14139693356047703,
+          "enrichment": 1.1185763462011309
+        },
+        {
+          "mode": "all",
+          "k": 5,
+          "label": "matrix",
+          "points": 588,
+          "observed_share": 0.05272108843537415,
+          "candidate_baseline": 0.010221465076660987,
+          "enrichment": 5.157879818594105
+        },
+        {
+          "mode": "all",
+          "k": 5,
+          "label": "task",
+          "points": 588,
+          "observed_share": 0.17108843537414964,
+          "candidate_baseline": 0.14139693356047703,
+          "enrichment": 1.209986886320793
+        }
+      ],
+      "matrices_with_smaller_within_mean": 70,
+      "matrices": 84,
+      "median_within_to_cross_ratio": 0.9927244513246567
+    }
+  },
+  "no_op_points": [
+    "layer00-gate_proj/truthfulqa",
+    "layer00-up_proj/truthfulqa",
+    "layer00-down_proj/truthfulqa",
+    "layer01-gate_proj/truthfulqa",
+    "layer01-up_proj/truthfulqa",
+    "layer01-down_proj/truthfulqa",
+    "layer02-gate_proj/truthfulqa",
+    "layer02-up_proj/truthfulqa",
+    "layer02-down_proj/truthfulqa",
+    "layer03-gate_proj/truthfulqa",
+    "layer03-up_proj/truthfulqa",
+    "layer03-down_proj/truthfulqa",
+    "layer04-gate_proj/truthfulqa",
+    "layer04-up_proj/truthfulqa",
+    "layer04-down_proj/truthfulqa",
+    "layer05-gate_proj/truthfulqa",
+    "layer05-up_proj/truthfulqa",
+    "layer05-down_proj/truthfulqa",
+    "layer06-gate_proj/truthfulqa",
+    "layer06-up_proj/truthfulqa",
+    "layer06-down_proj/truthfulqa",
+    "layer07-gate_proj/truthfulqa",
+    "layer07-up_proj/truthfulqa",
+    "layer07-down_proj/truthfulqa",
+    "layer08-gate_proj/truthfulqa",
+    "layer08-up_proj/truthfulqa",
+    "layer08-down_proj/truthfulqa",
+    "layer09-gate_proj/truthfulqa",
+    "layer09-up_proj/truthfulqa",
+    "layer09-down_proj/truthfulqa",
+    "layer10-gate_proj/truthfulqa",
+    "layer10-up_proj/truthfulqa",
+    "layer10-down_proj/truthfulqa",
+    "layer11-gate_proj/truthfulqa",
+    "layer11-up_proj/truthfulqa",
+    "layer11-down_proj/truthfulqa",
+    "layer12-gate_proj/truthfulqa",
+    "layer12-up_proj/truthfulqa",
+    "layer12-down_proj/truthfulqa",
+    "layer13-gate_proj/truthfulqa",
+    "layer13-up_proj/truthfulqa",
+    "layer13-down_proj/truthfulqa",
+    "layer14-gate_proj/truthfulqa",
+    "layer14-up_proj/truthfulqa",
+    "layer14-down_proj/truthfulqa",
+    "layer15-gate_proj/truthfulqa",
+    "layer15-up_proj/truthfulqa",
+    "layer15-down_proj/truthfulqa",
+    "layer16-gate_proj/truthfulqa",
+    "layer16-up_proj/truthfulqa",
+    "layer16-down_proj/truthfulqa",
+    "layer17-gate_proj/truthfulqa",
+    "layer17-up_proj/truthfulqa",
+    "layer17-down_proj/truthfulqa",
+    "layer18-gate_proj/truthfulqa",
+    "layer18-up_proj/truthfulqa",
+    "layer18-down_proj/truthfulqa",
+    "layer19-gate_proj/truthfulqa",
+    "layer19-up_proj/truthfulqa",
+    "layer19-down_proj/truthfulqa",
+    "layer20-gate_proj/truthfulqa",
+    "layer20-up_proj/truthfulqa",
+    "layer20-down_proj/truthfulqa",
+    "layer21-gate_proj/truthfulqa",
+    "layer21-up_proj/truthfulqa",
+    "layer21-down_proj/truthfulqa",
+    "layer22-gate_proj/truthfulqa",
+    "layer22-up_proj/truthfulqa",
+    "layer22-down_proj/truthfulqa",
+    "layer23-gate_proj/truthfulqa",
+    "layer23-up_proj/truthfulqa",
+    "layer23-down_proj/truthfulqa",
+    "layer24-gate_proj/truthfulqa",
+    "layer24-up_proj/truthfulqa",
+    "layer24-down_proj/truthfulqa",
+    "layer25-gate_proj/truthfulqa",
+    "layer25-up_proj/truthfulqa",
+    "layer25-down_proj/truthfulqa",
+    "layer26-gate_proj/truthfulqa",
+    "layer26-up_proj/truthfulqa",
+    "layer26-down_proj/truthfulqa",
+    "layer27-gate_proj/truthfulqa",
+    "layer27-up_proj/truthfulqa",
+    "layer27-down_proj/truthfulqa"
+  ],
+  "raw_points": 672,
+  "pattern_points": 588,
+  "point_vectors_preserved": true,
+  "source_archive_unchanged": true,
+  "embeddings": 14,
+  "software": {
+    "numpy": "2.5.4",
+    "sklearn": "1.9.1"
+  },
+  "thread_libraries": [
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 2,
+      "prefix": "libscipy_openblas",
+      "filepath": "/tmp/matrix-identity-uv/archive-v0/0XeGjYbeS09g7bc9l467i/lib/python3.13/site-packages/numpy.libs/libscipy_openblas64_-f48b354e.so",
+      "version": "0.3.34.106.0",
+      "threading_layer": "pthreads",
+      "architecture": "SkylakeX"
+    },
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "num_threads": 2,
+      "prefix": "libgomp",
+      "filepath": "/tmp/matrix-identity-uv/archive-v0/0XeGjYbeS09g7bc9l467i/lib/python3.13/site-packages/scikit_learn.libs/libgomp-e985bcbb.so.1.0.0",
+      "version": null
+    },
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "num_threads": 2,
+      "prefix": "libgomp",
+      "filepath": "/millcreek/home/sunil/.codex/worktrees/91bb/nyu/science-dl/final-project/.venv/lib/python3.13/site-packages/torch/lib/libgomp.so.1",
+      "version": null
+    },
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 2,
+      "prefix": "libscipy_openblas",
+      "filepath": "/tmp/matrix-identity-uv/archive-v0/0XeGjYbeS09g7bc9l467i/lib/python3.13/site-packages/scipy.libs/libscipy_openblas-5f890258.so",
+      "version": "0.3.31.dev",
+      "threading_layer": "pthreads",
+      "architecture": "SkylakeX"
+    }
+  ],
+  "wall_seconds": 135.1551372660324,
+  "process_cpu_seconds": 153.85468731,
+  "sources": {
+    "uv.lock": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket026/matrix-identity-v1/sources/uv.lock",
+      "sha256": "a1a8d15b78acb98d36b58efa6a517954f2ea1ad3f08cf7672763ca6882e657d8"
+    },
+    "matrix_identity_geometry.py": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket026/matrix-identity-v1/sources/matrix_identity_geometry.py",
+      "sha256": "8df94a1d4bb711864f8912b04bcf06a7b7a3abf0e782e4630d5c16638dd7a17b"
+    },
+    "pyproject.toml": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket026/matrix-identity-v1/sources/pyproject.toml",
+      "sha256": "00a6ebd2fbb01e06f392df803de83e1004f2c5569deb59bfeded05e9d89b7bb0"
+    }
+  },
+  "archive": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket026/matrix-identity-v1"
+}
