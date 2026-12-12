@@ -43,6 +43,7 @@ Keep the initial scope small; add later experiments after reviewing the first re
 | [036: Joint eight-task spectral gate](036-joint-eight-task-spectral-gate.md) | Planned | Train one shared [0, 1] gate per size on Qwen3-0.6B and Qwen3-1.7B. |
 | [037: Any-donor suppression mask](037-any-donor-suppression-mask.md) | Planned | Zero components below 0.1 in any eligible donor and compare all-task and held-out masks. |
 | [038: Sparse majority-consensus gate](038-sparse-majority-consensus-gate.md) | Planned | Test measurable decreases shared by a majority of donors against the full held-out median. |
+| [039: FEVER fitting and search compute](039-fever-fitting-search-compute.md) | Results verified | [Four-method FEVER results](../experiments/fever-compute/README.md) and the complete 588-candidate LASER audit. |
 
 ## Model scaling: 0.6B → 1.7B → 4B
 

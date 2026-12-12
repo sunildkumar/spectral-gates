@@ -88,12 +88,14 @@ class LoRAHandle:
         return self.model
 
 
-def install_lora(model, *, require_pinned_shapes=True):
+def install_lora(model, *, require_pinned_shapes=True, rank=1):
     """Freeze the backbone and adapt every gate/up/down MLP projection.
 
     Production requires the pinned 28-layer, 1024/3072-dimensional architecture.
     Tiny Qwen fixtures may explicitly waive only that shape/count check.
     """
+    if type(rank) is not int or rank < 1:
+        raise ValueError("LoRA rank must be a positive integer")
     if hasattr(model, "peft_config"):
         raise ValueError("Model already contains LoRA")
     qg._validate_model(model, qg.REVISION)
@@ -117,6 +119,7 @@ def install_lora(model, *, require_pinned_shapes=True):
         )
     ):
         raise ValueError("Expected all 84 pinned MLP shapes and 344064 rank-one parameters")
+    count *= rank
     identity = {
         "family": "lora",
         "implementation": "huggingface-peft",
@@ -124,8 +127,8 @@ def install_lora(model, *, require_pinned_shapes=True):
         "model": qg.MODEL,
         "revision": qg.REVISION,
         "base_sha256": backbone_digest(model),
-        "rank": 1,
-        "alpha": 1,
+        "rank": rank,
+        "alpha": rank,
         "scaling": 1,
         "dropout": 0,
         "initialization": "kaiming-uniform-A-zero-B",
@@ -137,14 +140,14 @@ def install_lora(model, *, require_pinned_shapes=True):
             {
                 "module_path": path,
                 "shape": shape,
-                "target": {"family": "lora", "rank": 1, "alpha": 1, "dropout": 0},
+                "target": {"family": "lora", "rank": rank, "alpha": rank, "dropout": 0},
             }
             for path, shape in shapes.items()
         ],
     }
     config = peft.LoraConfig(
-        r=1,
-        lora_alpha=1,
+        r=rank,
+        lora_alpha=rank,
         lora_dropout=0,
         target_modules=paths,
         bias="none",
@@ -167,7 +170,7 @@ def install_lora(model, *, require_pinned_shapes=True):
         if {id(p) for p in model.parameters() if p.requires_grad} != expected:
             raise ValueError("PEFT trainability differs from the declared A/B tensors")
         if any(
-            module.r[ADAPTER] != 1 or module.scaling[ADAPTER] != 1 for module in modules.values()
+            module.r[ADAPTER] != rank or module.scaling[ADAPTER] != 1 for module in modules.values()
         ):
             raise ValueError("PEFT rank/scaling mismatch")
     except BaseException:
@@ -184,8 +187,9 @@ def install_lora(model, *, require_pinned_shapes=True):
 class LoRACheckpoints:
     """Load adapter-only state after verifying the exact frozen model identity."""
 
-    def __init__(self, *, require_pinned_shapes=True):
+    def __init__(self, *, require_pinned_shapes=True, rank=1):
         self.require_pinned_shapes = require_pinned_shapes
+        self.rank = rank
 
     def snapshot(self, handle):
         handle.adapter_parameters()
@@ -205,7 +209,9 @@ class LoRACheckpoints:
         # Reload must not consume the training RNG during fresh A initialization.
         devices = sorted({p.device.index for p in model.parameters() if p.is_cuda})
         with torch.random.fork_rng(devices=devices):
-            handle = install_lora(model, require_pinned_shapes=self.require_pinned_shapes)
+            handle = install_lora(
+                model, require_pinned_shapes=self.require_pinned_shapes, rank=self.rank
+            )
         try:
             if handle.manifest != snapshot["manifest"]:
                 raise ValueError("LoRA frozen model, targets or adaptation identity mismatch")
