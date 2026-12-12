@@ -1,0 +1,368 @@
+[
+  {
+    "size": "0.6B",
+    "native_fitting": {
+      "completed_fit_driver_seconds": 91322.1333946581,
+      "lora_lr_pilots_driver_seconds": 32389.597290931735,
+      "other_tuning_driver_seconds": null,
+      "gate_tuning_scope": "Historical fixed LR0.3; task-specific LoRA pilot grids. Prior gate procedure-development cost separate.",
+      "complete_campaign_GPU_hours": null
+    },
+    "transfer_model_driver_seconds": 43853.826575517654,
+    "transfer_qualification_driver_seconds": 246.04713439941406,
+    "transfer_cost_note": "Summed measured model-job wall durations including loading/scoring/checks, not isolated GPU kernels or allocated-device hours. Running worker peaks not reset per job."
+  },
+  {
+    "size": "1.7B",
+    "native_fitting": {
+      "native_collector_cost": {
+        "completed_fit_driver_seconds": 214780.20234490326,
+        "failed_fit_driver_seconds": 13131.328602131922,
+        "superseded_failed_fit_driver_seconds": 13131.328602131922,
+        "qualification_driver_seconds": 0.0,
+        "cumulative_measured_gpu_driver_seconds": 227911.53094703518,
+        "qualification_reports": [],
+        "exclusions": "Ongoing fits, process import/launch, CPU preparation/tests and the pre-fit PATH failures; these are not complete allocated-device wall hours."
+      },
+      "lr_pilots_driver_seconds": 76245.70658935094,
+      "fit_qualification_driver_seconds": 19046.30317532271,
+      "complete_campaign_GPU_hours": null,
+      "cost_scope": "Original fit collector intervals retain their own exclusions. The separately reported pilot/qualification ledger includes known native driver intervals and incomplete attempts, counted once by report path. No-report or unreported attempts and complete campaign/GPU-kernel/allocated hours remain unknown.",
+      "pilot_qualification_partial_coverage": {
+        "pilot": {
+          "size": "1.7B",
+          "stage": "pilot",
+          "recorded_reports": 24,
+          "completed_reports": 24,
+          "failed_or_incomplete_reports": 0,
+          "completed_driver_seconds": 76245.70658935094,
+          "failed_or_incomplete_driver_seconds": 0.0,
+          "known_driver_seconds": 76245.70658935094,
+          "reports_without_driver_seconds": 0,
+          "by_method": {
+            "independent": {
+              "recorded_reports": 6,
+              "completed_reports": 6,
+              "failed_or_incomplete_reports": 0,
+              "known_driver_seconds": 15658.114974610973,
+              "reports_without_driver_seconds": 0
+            },
+            "cutoff": {
+              "recorded_reports": 7,
+              "completed_reports": 7,
+              "failed_or_incomplete_reports": 0,
+              "known_driver_seconds": 28951.853201931808,
+              "reports_without_driver_seconds": 0
+            },
+            "lora": {
+              "recorded_reports": 11,
+              "completed_reports": 11,
+              "failed_or_incomplete_reports": 0,
+              "known_driver_seconds": 31635.73841280816,
+              "reports_without_driver_seconds": 0
+            }
+          },
+          "is_complete_campaign_cost": false
+        },
+        "fit_qualification": {
+          "size": "1.7B",
+          "stage": "fit_qualification",
+          "recorded_reports": 26,
+          "completed_reports": 24,
+          "failed_or_incomplete_reports": 2,
+          "completed_driver_seconds": 18410.378161543515,
+          "failed_or_incomplete_driver_seconds": 635.9250137791969,
+          "known_driver_seconds": 19046.30317532271,
+          "reports_without_driver_seconds": 0,
+          "by_method": {
+            "independent": {
+              "recorded_reports": 10,
+              "completed_reports": 8,
+              "failed_or_incomplete_reports": 2,
+              "known_driver_seconds": 8225.40522433957,
+              "reports_without_driver_seconds": 0
+            },
+            "cutoff": {
+              "recorded_reports": 8,
+              "completed_reports": 8,
+              "failed_or_incomplete_reports": 0,
+              "known_driver_seconds": 7648.85129982559,
+              "reports_without_driver_seconds": 0
+            },
+            "lora": {
+              "recorded_reports": 8,
+              "completed_reports": 8,
+              "failed_or_incomplete_reports": 0,
+              "known_driver_seconds": 3172.0466511575505,
+              "reports_without_driver_seconds": 0
+            }
+          },
+          "is_complete_campaign_cost": false
+        }
+      },
+      "pilot_qualification_cost_source": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/reporting-preparation/032-known-pilot-qualification-cost-ledger-PROPOSED-r1/known-pilot-qualification-costs.json",
+        "sha256": "47e8accc4e4d99d752c38e42a9918e7159306bc655bd27c329b2e147821a997e"
+      }
+    },
+    "transfer_model_driver_seconds": 51827.37653827667,
+    "transfer_qualification_driver_seconds": 997.2263188362122,
+    "transfer_cost_note": "Summed measured model-job wall durations including loading/scoring/checks, not isolated GPU kernels or allocated-device hours. Running worker peaks not reset per job."
+  },
+  {
+    "size": "4B",
+    "native_fitting": {
+      "native_collector_cost": {
+        "completed_fit_driver_seconds": 382773.5602599522,
+        "failed_fit_driver_seconds": 0.0,
+        "superseded_failed_fit_driver_seconds": 0.0,
+        "included_smoke_driver_seconds": 0.0,
+        "included_measured_driver_seconds": 384398.3772987374,
+        "included_measured_attempt_seconds": 385551.0134187215,
+        "qualification_driver_seconds": 0.0,
+        "corrective_measured_driver_seconds": 1624.8170387852006,
+        "corrective_measured_execution_seconds": 1152.6361199840903,
+        "cumulative_measured_attempt_seconds": 385551.0134187215,
+        "corrective_attempts": [
+          {
+            "kind": "controlled_proof",
+            "evidence": {
+              "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-reporting-ownership-r3/gpu-comparison/comparison.json",
+              "sha256": "2e379ef7b567b563fbba976b09eb3e86d3cce1029b0a6cd9a9a13c87f2eedcba"
+            },
+            "optimizer_updates": 2,
+            "exposure": {
+              "examples": 256,
+              "input_tokens": 7132,
+              "answer_tokens": 256
+            },
+            "measured_driver_seconds": null
+          },
+          {
+            "kind": "zero_update_finalization",
+            "evidence": {
+              "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-independent-firstfit-finalization-r2/actual-finalization/finalization.json",
+              "sha256": "b14450d02a00ba75a0f9b672f71b0460c7f4e835c93844ceb334f427bdbee3b2"
+            },
+            "optimizer_updates": 0,
+            "measured_driver_seconds": 647.5779965301044
+          },
+          {
+            "kind": "controlled_proof",
+            "evidence": {
+              "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-cutoff-controlled-proposal-r1/actual-comparison/comparison.json",
+              "sha256": "fc39cec3680e98451c6b63330733706379f34b932fe7d4f868ea6d116bedaf6f"
+            },
+            "optimizer_updates": 2,
+            "exposure": {
+              "examples": 256,
+              "input_tokens": 7132,
+              "answer_tokens": 256
+            },
+            "measured_driver_seconds": null
+          },
+          {
+            "kind": "zero_update_finalization",
+            "evidence": {
+              "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-cutoff-firstfit-finalization-r1/actual-finalization/finalization.json",
+              "sha256": "8c6fa72d54f380fc3f0260714e8bedb29f00f5b1a1da5e0558dcb8e7ddc43eae"
+            },
+            "optimizer_updates": 0,
+            "measured_driver_seconds": 584.688084824942
+          },
+          {
+            "kind": "failed_controlled_proof",
+            "evidence": {
+              "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-LoRA-controlled-proof-r1/actual-comparison/comparison.json",
+              "sha256": "b2933a88bbaa0bfc8896ff7474b6bbe59c7d7d777706f0b19dd6d82f8e396d26"
+            },
+            "plan": {
+              "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-LoRA-CPU-investigation-r1/controlled-proof-PROPOSED-plan.json",
+              "sha256": "f1ef55671d1d3eb77891b311668cb6f543204b7bbadbc1d9b27fa3d5703a78f3"
+            },
+            "optimizer_update_budget": 2,
+            "scientific_budget": {
+              "optimizer_updates": 2,
+              "new_examples": 256,
+              "per_branch_new_updates": 1,
+              "start_global_step": 1,
+              "end_global_step": 2,
+              "unchanged_scheduler_horizon": 288,
+              "microbatch": 1,
+              "accumulation": 128,
+              "learning_rate": 0.001
+            },
+            "measured_driver_seconds": null,
+            "scientific_acceptance": false,
+            "verdict": {
+              "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/audit/4B-LoRA-actual-controlled-proof-FAIL-r1/verdict.json",
+              "sha256": "d7897e3d86892c67cb03fe9cbb99c67560cecd78a19d84d13e17af69789c7e8b"
+            }
+          },
+          {
+            "kind": "prefix_R2_controlled_proof",
+            "evidence": {
+              "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-LoRA-prefit-prefix-proof-PROPOSED-r1/actual-comparison/comparison.json",
+              "sha256": "874779f3120c0e683c94ec89c845aa446abff315dc19243b868cbb1ef664c546"
+            },
+            "optimizer_updates": 2,
+            "exposure": {
+              "examples": 256,
+              "input_tokens": 7132,
+              "answer_tokens": 256
+            },
+            "measured_driver_seconds": null,
+            "measured_execution_seconds": 1152.6361199840903,
+            "timing_evidence": {
+              "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/audit/4B-LoRA-prefit-prefix-r2-actual-proof-r1/verdict.json",
+              "sha256": "b1a9e5ceca57e9d56d04247c90286412f76a8f94890010c0f0c35271d1c4b20e"
+            },
+            "timing_scope": "Wall time includes loading/hashing/observations. Partial-phase counts are bounded, not inferred exact forwards."
+          },
+          {
+            "kind": "zero_update_finalization",
+            "evidence": {
+              "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-LoRA-firstfit-finalization-r2/actual-finalization/finalization.json",
+              "sha256": "c292e89bb1e35607ae5e2b91289c565ef53f31bb90554cf54d98c607335d16cd"
+            },
+            "optimizer_updates": 0,
+            "measured_driver_seconds": 392.5509574301541
+          }
+        ],
+        "cumulative_measured_gpu_driver_seconds": 384398.3772987374,
+        "coverage": {
+          "scope": "Only included finished full-fit/local-smoke/linked-corrective attempts; not complete campaign cost or allocated-device wall hours.",
+          "is_complete_campaign_cost": false,
+          "included_attempts": [
+            "Verified compared full-fit native driver time; linked original failed driver counted once in completed_fit_driver_seconds.",
+            "Recorded failed full-fit attempts and superseded failed retries, including their known native driver time.",
+            "Local smoke reports only at the listed execution-plan artifact roots and exact smoke/*/report.json glob, including failed reports.",
+            "Explicit bound corrective proof/finalizer records only; measured proof execution stays distinct from driver time, unknown proof time excluded and its budget/evidence retained."
+          ],
+          "local_smoke_search_roots": [
+            "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-CF-shared-LR-independent-bound-r1/first1/smoke",
+            "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-CF-shared-LR-independent-bound-r1/remaining7/smoke",
+            "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-LoRA-B1gpu1-after-BiosGender-data-continuation-r1/epistemic/smoke",
+            "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-LoRA-CF-selected-shared-LR-c5-B1gpu1-r5/first1/smoke",
+            "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-LoRA-CF-selected-shared-LR-c5-B1gpu1-r5/remaining7/smoke",
+            "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-LoRA-bios_gender-B2gpu1-4090-resource-alternative-r1/smoke",
+            "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-LoRA-bios_profession-B1gpu0-resource-alternative-r1/smoke",
+            "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-LoRA-hotpotqa-B1gpu2-resource-alternative-r1/smoke",
+            "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-LoRA-remaining7-B1gpu1-linked-acceptance-R2-r2/smoke",
+            "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-LoRA-truthfulqa-B2gpu1-4090-resource-alternative-r1/smoke",
+            "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-LoRA-wikidataqa-B1gpu4-resource-alternative-r1/smoke",
+            "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-cutoff-CF-selected-shared-LR-c5-r5/first1/smoke",
+            "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-cutoff-CF-selected-shared-LR-c5-r5/remaining7/smoke",
+            "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-cutoff-Epistemic-B1gpu1-resource-alternative-r2/smoke",
+            "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-cutoff-FC0-after-Hotpot-supersession-continuation-r2/wikidataqa/smoke",
+            "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-cutoff-bios_gender-B1gpu4-resource-alternative-r1/smoke",
+            "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-cutoff-bios_profession-B2gpu0-4090-resource-alternative-r1/smoke",
+            "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-cutoff-firstfit-FC0-c5-resource-alternative-r1/first1/smoke",
+            "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-cutoff-hotpotqa-B1gpu2-resource-alternative-r1/smoke",
+            "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-cutoff-remaining7-FC0-resource-alternative-r1/smoke",
+            "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-cutoff-truthfulqa-B2gpu0-4090-resource-alternative-r1/smoke",
+            "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-independent-remaining7-linked-acceptance-c5-r2/smoke"
+          ],
+          "local_smoke_report_glob": "*/report.json",
+          "local_smoke_report_count": 0,
+          "external_lr_pilot_attempts_included": false,
+          "external_hardware_qualification_attempts_included": false,
+          "external_lr_pilot_driver_seconds": null,
+          "external_hardware_qualification_driver_seconds": null,
+          "complete_campaign_seconds": null,
+          "excluded_external_attempts": "Measured LR-selection pilots and external fit-qualification/hardware-qualification attempts live outside the local smoke search and are not collected here. Their omitted costs are not zero.",
+          "legacy_numeric_aliases": {
+            "qualification_driver_seconds": "included_smoke_driver_seconds only; not all actual qualification cost",
+            "cumulative_measured_gpu_driver_seconds": "included_measured_driver_seconds only; not cumulative whole-campaign cost",
+            "cumulative_measured_attempt_seconds": "included_measured_attempt_seconds only; not cumulative whole-campaign cost"
+          }
+        },
+        "qualification_reports": [],
+        "exclusions": "External LR-pilot and fit-qualification/hardware-qualification costs are uncounted, not zero, even when measured reports exist elsewhere. Ongoing fits, CPU preparation/tests and pre-fit PATH failures are excluded. Native driver totals retain their own scope; separately measured proof execution includes its reported loading/hashing/observations. Unknown failed-proof time is excluded while its evidence/budget remain retained. These bounded included-attempt totals are not complete campaign cost or allocated-device wall hours."
+      },
+      "lr_pilots_driver_seconds": 47541.62788208434,
+      "fit_qualification_driver_seconds": 13751.639237814117,
+      "complete_campaign_GPU_hours": null,
+      "cost_scope": "Original fit collector intervals retain their own exclusions. The separately reported pilot/qualification ledger includes known native driver intervals and incomplete attempts, counted once by report path. No-report or unreported attempts and complete campaign/GPU-kernel/allocated hours remain unknown.",
+      "pilot_qualification_partial_coverage": {
+        "pilot": {
+          "size": "4B",
+          "stage": "pilot",
+          "recorded_reports": 9,
+          "completed_reports": 9,
+          "failed_or_incomplete_reports": 0,
+          "completed_driver_seconds": 47541.62788208434,
+          "failed_or_incomplete_driver_seconds": 0.0,
+          "known_driver_seconds": 47541.62788208434,
+          "reports_without_driver_seconds": 0,
+          "by_method": {
+            "independent": {
+              "recorded_reports": 3,
+              "completed_reports": 3,
+              "failed_or_incomplete_reports": 0,
+              "known_driver_seconds": 16616.948108632118,
+              "reports_without_driver_seconds": 0
+            },
+            "cutoff": {
+              "recorded_reports": 3,
+              "completed_reports": 3,
+              "failed_or_incomplete_reports": 0,
+              "known_driver_seconds": 18770.082086652517,
+              "reports_without_driver_seconds": 0
+            },
+            "lora": {
+              "recorded_reports": 3,
+              "completed_reports": 3,
+              "failed_or_incomplete_reports": 0,
+              "known_driver_seconds": 12154.597686799709,
+              "reports_without_driver_seconds": 0
+            }
+          },
+          "is_complete_campaign_cost": false
+        },
+        "fit_qualification": {
+          "size": "4B",
+          "stage": "fit_qualification",
+          "recorded_reports": 8,
+          "completed_reports": 8,
+          "failed_or_incomplete_reports": 0,
+          "completed_driver_seconds": 13751.639237814117,
+          "failed_or_incomplete_driver_seconds": 0.0,
+          "known_driver_seconds": 13751.639237814117,
+          "reports_without_driver_seconds": 0,
+          "by_method": {
+            "independent": {
+              "recorded_reports": 2,
+              "completed_reports": 2,
+              "failed_or_incomplete_reports": 0,
+              "known_driver_seconds": 4717.566875971854,
+              "reports_without_driver_seconds": 0
+            },
+            "cutoff": {
+              "recorded_reports": 3,
+              "completed_reports": 3,
+              "failed_or_incomplete_reports": 0,
+              "known_driver_seconds": 6989.389520870056,
+              "reports_without_driver_seconds": 0
+            },
+            "lora": {
+              "recorded_reports": 3,
+              "completed_reports": 3,
+              "failed_or_incomplete_reports": 0,
+              "known_driver_seconds": 2044.6828409722075,
+              "reports_without_driver_seconds": 0
+            }
+          },
+          "is_complete_campaign_cost": false
+        }
+      },
+      "pilot_qualification_cost_source": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/reporting-preparation/032-known-pilot-qualification-cost-ledger-PROPOSED-r1/known-pilot-qualification-costs.json",
+        "sha256": "47e8accc4e4d99d752c38e42a9918e7159306bc655bd27c329b2e147821a997e"
+      }
+    },
+    "transfer_model_driver_seconds": 90453.30717396736,
+    "transfer_qualification_driver_seconds": 2942.7221307754517,
+    "transfer_cost_note": "Summed measured model-job wall durations including loading/scoring/checks, not isolated GPU kernels or allocated-device hours. Running worker peaks not reset per job."
+  }
+]

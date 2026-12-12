@@ -1,0 +1,406 @@
+{
+  "status": "PROPOSED ticket032 descriptiveaggregate report; independent032arithmetic/identity/visualreview andROOTpublicationreview pending; privatePR108unmerged",
+  "scope": "Originalticket032only; geometry/observabilitypaused;newdirectionconsistencyidea deferred",
+  "sizes": [
+    "0.6B",
+    "1.7B",
+    "4B"
+  ],
+  "primary_cells": 576,
+  "own_task_comparisons": 72,
+  "per_source_summaries": 72,
+  "worst_cells": 45,
+  "semantic_identity_checks": 16,
+  "input_manifest": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/reporting-preparation/032-cross-scale-aggregate-PROPOSED-r3/input-manifest.json",
+    "sha256": "4d8aa023579e44bd71c0d381c2b4111f996fd7aef860fb2111eec56920ce1296"
+  },
+  "reproducible_input_manifest_in_clone": "inputs.json",
+  "builder": {
+    "path": "build_report.py",
+    "sha256": "9acc5d74310d78332c913bdc3e586e23405b71ff3ac85b71fe61b7f42f73bc0a"
+  },
+  "execution": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/reporting-preparation/032-cross-scale-aggregate-PROPOSED-r3/aggregate-execution-r1.json",
+    "sha256": "ef57a4b77b4b89ecac1f2e225ec1703cfb4beb9d2a6de76d550349b5b3d3909d"
+  },
+  "full_read_trace": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/reporting-preparation/032-cross-scale-aggregate-PROPOSED-r3/generated-r1/input-evidence.json",
+    "sha256": "6143d68476c81e7d9c1f23f82640d628a324bfce648522f74e058e71068218ef"
+  },
+  "generated_output_directory": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/reporting-preparation/032-cross-scale-aggregate-PROPOSED-r3/generated-r1",
+  "published_generated_artifacts": {
+    "scaling-overview.png": {
+      "sha256": "83abc3124416176d1b6b6b6db1bba26cf369ffdbd484bd85a71883caf5579b00",
+      "original": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/reporting-preparation/032-cross-scale-aggregate-PROPOSED-r3/generated-r1/scaling-overview.png",
+        "sha256": "83abc3124416176d1b6b6b6db1bba26cf369ffdbd484bd85a71883caf5579b00"
+      }
+    },
+    "own-task.md": {
+      "sha256": "9aed2143d4131d2889d5f60bc2d857bfc088362a2980eb3ed7e659ecd5761cf7",
+      "original": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/reporting-preparation/032-cross-scale-aggregate-PROPOSED-r3/generated-r1/own-task.md",
+        "sha256": "9aed2143d4131d2889d5f60bc2d857bfc088362a2980eb3ed7e659ecd5761cf7"
+      }
+    },
+    "bridge-preparation.csv": {
+      "sha256": "0a493a3a2db534c978f982293ecb2d701598d3f9c6294f0d7bea1be899f3f698",
+      "original": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/reporting-preparation/032-cross-scale-aggregate-PROPOSED-r3/generated-r1/bridge-preparation.csv",
+        "sha256": "0a493a3a2db534c978f982293ecb2d701598d3f9c6294f0d7bea1be899f3f698"
+      }
+    },
+    "overview.json": {
+      "sha256": "ac76dbf5756b1edcba266245e7a10997a2735dacbfe76c7bc84aefee87f6824d",
+      "original": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/reporting-preparation/032-cross-scale-aggregate-PROPOSED-r3/generated-r1/overview.json",
+        "sha256": "ac76dbf5756b1edcba266245e7a10997a2735dacbfe76c7bc84aefee87f6824d"
+      }
+    },
+    "cost-scope.json": {
+      "sha256": "6f4d8d3c2f674cd02efba8aedcabef9c22cd3b57b833e24c4dfe992208b64057",
+      "original": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/reporting-preparation/032-cross-scale-aggregate-PROPOSED-r3/generated-r1/cost-scope.json",
+        "sha256": "6f4d8d3c2f674cd02efba8aedcabef9c22cd3b57b833e24c4dfe992208b64057"
+      }
+    },
+    "cells.jsonl": {
+      "sha256": "24c3df39f360730a70cb36c3d5c77e7d63dbbf0d0d98760272f0418f9df5a60e",
+      "original": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/reporting-preparation/032-cross-scale-aggregate-PROPOSED-r3/generated-r1/cells.jsonl",
+        "sha256": "24c3df39f360730a70cb36c3d5c77e7d63dbbf0d0d98760272f0418f9df5a60e"
+      }
+    },
+    "tuning-costs.jsonl": {
+      "sha256": "fb7f2102a7124cb1b3543dd6d341d9cdd46b504431c3d1cca9eafe4eb37f5ff3",
+      "original": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/reporting-preparation/032-cross-scale-aggregate-PROPOSED-r3/generated-r1/tuning-costs.jsonl",
+        "sha256": "fb7f2102a7124cb1b3543dd6d341d9cdd46b504431c3d1cca9eafe4eb37f5ff3"
+      }
+    },
+    "transfer-delta-base.png": {
+      "sha256": "85764ae938bf856c82696054d7a0f2bdef5d565d2139482d39cf1eb0c1655f1f",
+      "original": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/reporting-preparation/032-cross-scale-aggregate-PROPOSED-r3/generated-r1/transfer-delta-base.png",
+        "sha256": "85764ae938bf856c82696054d7a0f2bdef5d565d2139482d39cf1eb0c1655f1f"
+      }
+    },
+    "identity-checks.json": {
+      "sha256": "fb5259d8bcf0822d73a668d98b5244d43d09af59b9dce190aa4628d374cb29b8",
+      "original": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/reporting-preparation/032-cross-scale-aggregate-PROPOSED-r3/generated-r1/identity-checks.json",
+        "sha256": "fb5259d8bcf0822d73a668d98b5244d43d09af59b9dce190aa4628d374cb29b8"
+      }
+    },
+    "compute.md": {
+      "sha256": "b123d4b220148ac8ad69b1e4627ec63cf26095bcf7ba6939dc97210a031a351f",
+      "original": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/reporting-preparation/032-cross-scale-aggregate-PROPOSED-r3/generated-r1/compute.md",
+        "sha256": "b123d4b220148ac8ad69b1e4627ec63cf26095bcf7ba6939dc97210a031a351f"
+      }
+    },
+    "transfer-delta-initial.png": {
+      "sha256": "d06c46ce8e5af361c8e8d60c2a6bc68bd2172916d28067fa13d6db4cad255d98",
+      "original": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/reporting-preparation/032-cross-scale-aggregate-PROPOSED-r3/generated-r1/transfer-delta-initial.png",
+        "sha256": "d06c46ce8e5af361c8e8d60c2a6bc68bd2172916d28067fa13d6db4cad255d98"
+      }
+    },
+    "worst-regressions.jsonl": {
+      "sha256": "486ba5dd13f7d7eae99882d4f2bd740b2a9488e2293ab066c9a2f70f7e6af724",
+      "original": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/reporting-preparation/032-cross-scale-aggregate-PROPOSED-r3/generated-r1/worst-regressions.jsonl",
+        "sha256": "486ba5dd13f7d7eae99882d4f2bd740b2a9488e2293ab066c9a2f70f7e6af724"
+      }
+    },
+    "per-source.jsonl": {
+      "sha256": "bfcabb40ddedc35d936250ab9e47d383275a74acedd76c72811cdeac87aa4ebb",
+      "original": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/reporting-preparation/032-cross-scale-aggregate-PROPOSED-r3/generated-r1/per-source.jsonl",
+        "sha256": "bfcabb40ddedc35d936250ab9e47d383275a74acedd76c72811cdeac87aa4ebb"
+      }
+    },
+    "worst-regressions.md": {
+      "sha256": "783bae9e5e691947b9a741f0578da40149e754669d3c497ff475c5626be36002",
+      "original": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/reporting-preparation/032-cross-scale-aggregate-PROPOSED-r3/generated-r1/worst-regressions.md",
+        "sha256": "783bae9e5e691947b9a741f0578da40149e754669d3c497ff475c5626be36002"
+      }
+    },
+    "parameter-exposure-cost.jsonl": {
+      "sha256": "6b15e5dd4c60ff369c7eea2ebceca757f665abea2aa5ff5d2d0e4856c65216d2",
+      "original": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/reporting-preparation/032-cross-scale-aggregate-PROPOSED-r3/generated-r1/parameter-exposure-cost.jsonl",
+        "sha256": "6b15e5dd4c60ff369c7eea2ebceca757f665abea2aa5ff5d2d0e4856c65216d2"
+      }
+    },
+    "per-source.md": {
+      "sha256": "add6c570ae1b123b7b8e961715a1711cfa6d1ca09acf1de879bae8e86763a8a8",
+      "original": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/reporting-preparation/032-cross-scale-aggregate-PROPOSED-r3/generated-r1/per-source.md",
+        "sha256": "add6c570ae1b123b7b8e961715a1711cfa6d1ca09acf1de879bae8e86763a8a8"
+      }
+    },
+    "own-task-scores.png": {
+      "sha256": "63ce58200e67901845c279e9604c40d9a11a92ceee46dcd8994dccb9574b03e4",
+      "original": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/reporting-preparation/032-cross-scale-aggregate-PROPOSED-r3/generated-r1/own-task-scores.png",
+        "sha256": "63ce58200e67901845c279e9604c40d9a11a92ceee46dcd8994dccb9574b03e4"
+      }
+    },
+    "precision-bridge.json": {
+      "sha256": "9dad63a4f821c1dcf28d76ca48322786a08a34bb0bc3187f6809ba78d537f7ec",
+      "original": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/reporting-preparation/032-cross-scale-aggregate-PROPOSED-r3/generated-r1/precision-bridge.json",
+        "sha256": "9dad63a4f821c1dcf28d76ca48322786a08a34bb0bc3187f6809ba78d537f7ec"
+      }
+    },
+    "tuning-costs.md": {
+      "sha256": "497da660b81f3e0e92a18b7b0159887bc2c0d98b05c0e63c2f5282abf0da7433",
+      "original": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/reporting-preparation/032-cross-scale-aggregate-PROPOSED-r3/generated-r1/tuning-costs.md",
+        "sha256": "497da660b81f3e0e92a18b7b0159887bc2c0d98b05c0e63c2f5282abf0da7433"
+      }
+    },
+    "README.md": {
+      "sha256": "9bba0df5478ae088e4cfb40f69ef91b4ee0902e18a6b9eb682617c3ac9e94af0",
+      "original": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/reporting-preparation/032-cross-scale-aggregate-PROPOSED-r3/generated-r1/README.md",
+        "sha256": "9bba0df5478ae088e4cfb40f69ef91b4ee0902e18a6b9eb682617c3ac9e94af0"
+      }
+    },
+    "tuning-costs.json": {
+      "sha256": "4e33aec9522b19055605c734ec345296b2208e9b7b5d5eb96a16652097ac5b81",
+      "original": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/reporting-preparation/032-cross-scale-aggregate-PROPOSED-r3/generated-r1/tuning-costs.json",
+        "sha256": "4e33aec9522b19055605c734ec345296b2208e9b7b5d5eb96a16652097ac5b81"
+      }
+    },
+    "bridge-preparation-source.json": {
+      "sha256": "085982ca754155a7971c379a0893c7658e97664027cb206ebcced142f8b5a716",
+      "original": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/reporting-preparation/032-cross-scale-aggregate-PROPOSED-r3/generated-r1/bridge-preparation-source.json",
+        "sha256": "085982ca754155a7971c379a0893c7658e97664027cb206ebcced142f8b5a716"
+      }
+    },
+    "own-task.jsonl": {
+      "sha256": "9c416f22c18479102c2964c6a754c33cfbf064218a865391d01c36e9c0c323a2",
+      "original": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/reporting-preparation/032-cross-scale-aggregate-PROPOSED-r3/generated-r1/own-task.jsonl",
+        "sha256": "9c416f22c18479102c2964c6a754c33cfbf064218a865391d01c36e9c0c323a2"
+      }
+    }
+  },
+  "actual4Bconsumeroutputacceptance": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/audit/4B-transfer192-actual-consumer-output-review-r1/verdict.json",
+    "sha256": "9a496872232da944e857a087f35ebde71fb6dd58b0395b71c6a6906387788ba5"
+  },
+  "independent032outputreview": null,
+  "visual_inspection": "All4figures inspected: overview3panels, ownscore9panels, base9panels, initial7panels+2unmeasuredLoRA; readable labels/annotations, common\u00b170ppdelta color scale; no clipped panels",
+  "validation": {
+    "all576cells_byte-equivalent_parsed_records_plus_size": true,
+    "all72nativecomparison_controls_CIs_exposure_selection_hardware_exact": true,
+    "all72selected_exposures_recovered_from_scalarhistory": true,
+    "all9offdiagonal_means_independently_recomputed": true,
+    "16semanticidentitychecks": true,
+    "no_new_bootstrap": true,
+    "no_models_factors_checkpoints_read": true,
+    "no_new_fits_evals_geometry": true
+  },
+  "limitations": [
+    "StrictsharedbaselineFAILnotwaived;ownscopecontrolsretained",
+    "Fixedselectedseed/groupconditionalintervals;nomacroCI",
+    "Unequaltuningaccess:historicalfixedgateLR+taskLoRApilots versuslargersharedCounterFactLR",
+    "Partiallyknown0.6factorprep82new/2reused; inherited/failedcostsnull;notwholecampaignhours",
+    "LoRAtransferinitialnull1.7/4B;nativeinitialnotusedtoreplaceit",
+    "Acceptedbasis-specificroundoffcontrolsarenotcross-scaleequivalence"
+  ],
+  "merge_approved": false,
+  "supplement_028": {
+    "exact_source": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/reporting-preparation/032-cross-scale-aggregate-PROPOSED-r2/generated-r1/bridge-preparation-source.json",
+      "sha256": "085982ca754155a7971c379a0893c7658e97664027cb206ebcced142f8b5a716"
+    },
+    "exact_csv": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/reporting-preparation/032-cross-scale-aggregate-PROPOSED-r2/generated-r1/bridge-preparation.csv",
+      "sha256": "0a493a3a2db534c978f982293ecb2d701598d3f9c6294f0d7bea1be899f3f698"
+    },
+    "scope": "Existing accepted-record extraction only; no new source/runtime/numerical/GPU tests. Historical0.6partial82new/2reused preparation nowknown; inheritedcostnull; bounded0.6sourceparitybridge notgeneralruntime/hardwareequivalence.",
+    "unchanged_behavioral_outputs_and_all_four_figures": [
+      "cells.jsonl",
+      "own-task.jsonl",
+      "overview.json",
+      "identity-checks.json",
+      "cost-scope.json",
+      "per-source.jsonl",
+      "worst-regressions.jsonl",
+      "precision-bridge.json",
+      "own-task.md",
+      "per-source.md",
+      "worst-regressions.md",
+      "scaling-overview.png",
+      "own-task-scores.png",
+      "transfer-delta-base.png",
+      "transfer-delta-initial.png"
+    ]
+  },
+  "tuning_qualification_cost_supplement": {
+    "source": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/reporting-preparation/032-known-pilot-qualification-cost-ledger-PROPOSED-r1/known-pilot-qualification-costs.json",
+      "sha256": "47e8accc4e4d99d752c38e42a9918e7159306bc655bd27c329b2e147821a997e"
+    },
+    "scope": "Known plan-declared pilot and fitting-qualification reports under listed roots only. Includes old/failed bases, shape failures, method/resource alternatives and native incomplete attempts with recorded elapsed. Excludes prelaunch/import/no-report failures, unknown durations, unstarted declarations, preparation, bridge/recovery proof intervals, transfer qualification and fullfits. It is a measured partial sum, not complete allocated-device/kernel/campaign time.",
+    "deduplication": "Count each exact resolved native report path once across cohort/method/resource declarations; distinct failed/resource-replacement reports count separately; overlapping optimizer-window time is never added to driver elapsed. No pilot/qualification is mixed with fullfit or transfer summaries.",
+    "summary": [
+      {
+        "size": "1.7B",
+        "stage": "pilot",
+        "recorded_reports": 24,
+        "completed_reports": 24,
+        "failed_or_incomplete_reports": 0,
+        "completed_driver_seconds": 76245.70658935094,
+        "failed_or_incomplete_driver_seconds": 0.0,
+        "known_driver_seconds": 76245.70658935094,
+        "reports_without_driver_seconds": 0,
+        "by_method": {
+          "independent": {
+            "recorded_reports": 6,
+            "completed_reports": 6,
+            "failed_or_incomplete_reports": 0,
+            "known_driver_seconds": 15658.114974610973,
+            "reports_without_driver_seconds": 0
+          },
+          "cutoff": {
+            "recorded_reports": 7,
+            "completed_reports": 7,
+            "failed_or_incomplete_reports": 0,
+            "known_driver_seconds": 28951.853201931808,
+            "reports_without_driver_seconds": 0
+          },
+          "lora": {
+            "recorded_reports": 11,
+            "completed_reports": 11,
+            "failed_or_incomplete_reports": 0,
+            "known_driver_seconds": 31635.73841280816,
+            "reports_without_driver_seconds": 0
+          }
+        },
+        "is_complete_campaign_cost": false
+      },
+      {
+        "size": "1.7B",
+        "stage": "fit_qualification",
+        "recorded_reports": 26,
+        "completed_reports": 24,
+        "failed_or_incomplete_reports": 2,
+        "completed_driver_seconds": 18410.378161543515,
+        "failed_or_incomplete_driver_seconds": 635.9250137791969,
+        "known_driver_seconds": 19046.30317532271,
+        "reports_without_driver_seconds": 0,
+        "by_method": {
+          "independent": {
+            "recorded_reports": 10,
+            "completed_reports": 8,
+            "failed_or_incomplete_reports": 2,
+            "known_driver_seconds": 8225.40522433957,
+            "reports_without_driver_seconds": 0
+          },
+          "cutoff": {
+            "recorded_reports": 8,
+            "completed_reports": 8,
+            "failed_or_incomplete_reports": 0,
+            "known_driver_seconds": 7648.85129982559,
+            "reports_without_driver_seconds": 0
+          },
+          "lora": {
+            "recorded_reports": 8,
+            "completed_reports": 8,
+            "failed_or_incomplete_reports": 0,
+            "known_driver_seconds": 3172.0466511575505,
+            "reports_without_driver_seconds": 0
+          }
+        },
+        "is_complete_campaign_cost": false
+      },
+      {
+        "size": "4B",
+        "stage": "pilot",
+        "recorded_reports": 9,
+        "completed_reports": 9,
+        "failed_or_incomplete_reports": 0,
+        "completed_driver_seconds": 47541.62788208434,
+        "failed_or_incomplete_driver_seconds": 0.0,
+        "known_driver_seconds": 47541.62788208434,
+        "reports_without_driver_seconds": 0,
+        "by_method": {
+          "independent": {
+            "recorded_reports": 3,
+            "completed_reports": 3,
+            "failed_or_incomplete_reports": 0,
+            "known_driver_seconds": 16616.948108632118,
+            "reports_without_driver_seconds": 0
+          },
+          "cutoff": {
+            "recorded_reports": 3,
+            "completed_reports": 3,
+            "failed_or_incomplete_reports": 0,
+            "known_driver_seconds": 18770.082086652517,
+            "reports_without_driver_seconds": 0
+          },
+          "lora": {
+            "recorded_reports": 3,
+            "completed_reports": 3,
+            "failed_or_incomplete_reports": 0,
+            "known_driver_seconds": 12154.597686799709,
+            "reports_without_driver_seconds": 0
+          }
+        },
+        "is_complete_campaign_cost": false
+      },
+      {
+        "size": "4B",
+        "stage": "fit_qualification",
+        "recorded_reports": 8,
+        "completed_reports": 8,
+        "failed_or_incomplete_reports": 0,
+        "completed_driver_seconds": 13751.639237814117,
+        "failed_or_incomplete_driver_seconds": 0.0,
+        "known_driver_seconds": 13751.639237814117,
+        "reports_without_driver_seconds": 0,
+        "by_method": {
+          "independent": {
+            "recorded_reports": 2,
+            "completed_reports": 2,
+            "failed_or_incomplete_reports": 0,
+            "known_driver_seconds": 4717.566875971854,
+            "reports_without_driver_seconds": 0
+          },
+          "cutoff": {
+            "recorded_reports": 3,
+            "completed_reports": 3,
+            "failed_or_incomplete_reports": 0,
+            "known_driver_seconds": 6989.389520870056,
+            "reports_without_driver_seconds": 0
+          },
+          "lora": {
+            "recorded_reports": 3,
+            "completed_reports": 3,
+            "failed_or_incomplete_reports": 0,
+            "known_driver_seconds": 2044.6828409722075,
+            "reports_without_driver_seconds": 0
+          }
+        },
+        "is_complete_campaign_cost": false
+      }
+    ],
+    "original_1_7B24pilot_disposition_exactly_reproduced": true,
+    "whole_campaign_cost_claim": false,
+    "unknown_costs": {
+      "no_report_attempt_driver_seconds": null,
+      "unreported_native_driver_seconds": null,
+      "complete_campaign_GPU_kernel_seconds": null,
+      "allocated_GPU_hours": null
+    }
+  }
+}

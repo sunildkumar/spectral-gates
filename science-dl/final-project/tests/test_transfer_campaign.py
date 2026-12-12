@@ -1,6 +1,9 @@
 """Check common-membership isolation, phase ordering and frozen-score guards."""
 
 import copy
+import json
+from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 import torch
@@ -8,6 +11,224 @@ from test_supervised_tasks import fixture_pools
 
 import supervised_tasks as st
 import transfer_campaign as transfer
+
+
+@pytest.fixture
+def independent_inputs(tmp_path, monkeypatch):
+    """Eight native tiny-Qwen codec archives, with real fitting-role identities."""
+    from test_gate_training import make_handle
+
+    from referenced_factors import ReferencedFactors
+
+    manifest, pools = contract()
+    handle = make_handle()
+    factor = tmp_path / "factor.pt"
+    handle.save(factor)
+    target = handle.module_paths[0]
+    codec = ReferencedFactors([(target, factor)])
+    initial = codec.snapshot(handle)
+    model = {"name": transfer.qg.MODEL, "revision": transfer.qg.REVISION}
+    spec_file = tmp_path / "model-spec.json"
+    spec_file.write_text("{}")
+    spec_ref = transfer.reference(spec_file)
+    spec = {
+        "model": model,
+        "targets": [{"module_path": target}],
+        "factors": {target: transfer.reference(factor)},
+    }
+    monkeypatch.setattr(transfer, "plan_model_spec", lambda plan: spec)
+    monkeypatch.setattr(transfer, "load_contract", lambda path: (manifest, pools))
+    source_plan = {
+        "model": model,
+        "model_spec": spec_ref,
+        "contract": transfer.reference(spec_file),
+        "factors_root": str(tmp_path),
+        "runtime": "fixture",
+        "runtime_manifest": transfer.reference(spec_file),
+        "model_cache": str(tmp_path),
+        "lease_root": str(tmp_path / "shared-leases"),
+    }
+    plan_path = tmp_path / "source-plan.json"
+    plan_path.write_text(json.dumps(source_plan))
+    entries = []
+    for index, task in enumerate(st.TASKS):
+        directory = tmp_path / task
+        directory.mkdir()
+        torch.save(initial, directory / "initial-gates.pt")
+        selected = copy.deepcopy(initial)
+        selected["targets"][target]["state_dict"]["gate_logits"].add_(0.01 * index)
+        torch.save(selected, directory / "selected.pt")
+        report = directory / "report.json"
+        report.write_text(json.dumps({"checks": {"finite": True, "frozen": True}}))
+        entries.append(
+            {
+                "task": task,
+                "formulation": "independent",
+                "model": model,
+                "model_spec": spec_ref,
+                "selected": transfer.reference(directory / "selected.pt"),
+                "report": transfer.reference(report),
+                "data": {"fitting": st.task_data(manifest, pools, task, "fitting").identity},
+            }
+        )
+    registry = tmp_path / "registry.jsonl"
+    artifacts = tmp_path / "gates.json"
+    empty_registry = tmp_path / "empty.jsonl"
+    empty_registry.write_text("")
+    lora_artifacts = tmp_path / "lora.json"
+    lora_artifacts.write_text(
+        json.dumps(
+            {
+                "plan": transfer.reference(plan_path),
+                "registry": transfer.reference(empty_registry),
+            }
+        )
+    )
+
+    def save(values):
+        registry.write_text("".join(json.dumps(entry) + "\n" for entry in values))
+        artifacts.write_text(
+            json.dumps(
+                {
+                    "plan": transfer.reference(plan_path),
+                    "checkpoint_registry": transfer.reference(registry),
+                }
+            )
+        )
+
+    save(entries)
+    yield SimpleNamespace(
+        entries=entries,
+        save=save,
+        artifacts=artifacts,
+        lora_artifacts=lora_artifacts,
+        directory=tmp_path,
+        spec=spec,
+    )
+    handle.restore()
+
+
+def scoped_plan(inputs, **kwargs):
+    return transfer.make_plan(
+        inputs.directory / "transfer",
+        "fixture",
+        gate_artifacts_path=inputs.artifacts,
+        families=("independent",),
+        lora_artifacts_path=inputs.directory / "missing-lora-index.json",
+        **kwargs,
+    )
+
+
+def test_explicit_independent_scope_binds_64_cells_without_lora_inputs(independent_inputs):
+    plan = scoped_plan(independent_inputs)
+    assert plan["source_families"] == ["independent"]
+    assert plan["lease_root"] == str(independent_inputs.directory / "shared-leases")
+    assert plan["selected_primary_cells"] == 64
+    assert len(plan["jobs"]) == 10
+    assert {j["id"] for j in plan["jobs"] if j["source"] is None} == {
+        "base",
+        "independent-initial",
+    }
+    assert transfer.qualification_families(plan) == ("base", "independent")
+    assert plan["batch_size"] == 4 and plan["paired_uncertainty"]["seed"] == 25
+    assert all(
+        c["identity"]["common_transfer_assessment"] for c in plan["audit"]["columns"].values()
+    )
+    selected = {j["source"]: j for j in plan["jobs"] if j["source"] is not None}
+    assert len(selected) == 8
+    for entry in independent_inputs.entries:
+        assert selected[entry["task"]]["checkpoint"] == entry["selected"]
+        assert selected[entry["task"]]["registry_entry"] == entry
+
+
+def test_default_scope_still_requires_all24(independent_inputs):
+    with pytest.raises(ValueError, match="exactly 24"):
+        transfer.make_plan(
+            independent_inputs.directory / "full",
+            "fixture",
+            gate_artifacts_path=independent_inputs.artifacts,
+            lora_artifacts_path=independent_inputs.lora_artifacts,
+        )
+
+
+@pytest.mark.parametrize(
+    "mismatch", ["missing", "duplicate", "model", "fitting", "failed", "archive", "factor"]
+)
+def test_scoped_plan_rejects_incomplete_or_altered_native_evidence(independent_inputs, mismatch):
+    entries = copy.deepcopy(independent_inputs.entries)
+    entry = entries[0]
+    if mismatch == "missing":
+        entries.pop()
+    elif mismatch == "duplicate":
+        entries[1] = entries[0]
+    elif mismatch == "model":
+        entry["model"] = {"name": "different"}
+    elif mismatch == "fitting":
+        entry["data"]["fitting"]["role"] = "assessment"
+    elif mismatch == "failed":
+        path = Path(entry["report"]["path"])
+        path.write_text(json.dumps({"checks": {"frozen": False}}))
+        entry["report"] = transfer.reference(path)
+    elif mismatch == "archive":
+        with Path(entry["selected"]["path"]).open("ab") as stream:
+            stream.write(b"altered")
+    else:
+        path = Path(entry["selected"]["path"])
+        checkpoint = torch.load(path, weights_only=True)
+        next(iter(checkpoint["targets"].values()))["factor_reference"]["sha256"] = "changed"
+        torch.save(checkpoint, path)
+        entry["selected"] = transfer.reference(path)
+    independent_inputs.save(entries)
+    with pytest.raises(ValueError):
+        scoped_plan(independent_inputs)
+
+
+def test_previous_bound_scope_prevents_duplicate_selected_cells(independent_inputs):
+    prior = scoped_plan(independent_inputs)
+    prior["identity_sha256"] = transfer.content_digest(prior)
+    path = independent_inputs.directory / "prior.json"
+    path.write_text(json.dumps(prior))
+    with pytest.raises(ValueError, match="overlap"):
+        scoped_plan(independent_inputs, previous_plans=[path])
+
+
+def test_declared_scope_cannot_silently_omit_qualification_families(independent_inputs):
+    plan = scoped_plan(independent_inputs)
+    plan["source_families"] = ["cutoff"]
+    plan["identity_sha256"] = transfer.content_digest(plan)
+    path = independent_inputs.directory / "changed-scope.json"
+    path.write_text(json.dumps(plan))
+    with pytest.raises(ValueError, match="declared family scope"):
+        transfer.load_plan(path)
+
+
+def test_scoped_qualification_requires_only_its_base_and_independent(independent_inputs):
+    plan = scoped_plan(independent_inputs)
+    plan["identity_sha256"] = transfer.content_digest(plan)
+    root = Path(plan["artifact_root"])
+    for family in transfer.qualification_families(plan):
+        job = next(
+            j
+            for j in plan["jobs"]
+            if j["family"] == family and (family == "base" or j["source"] == "counterfact")
+        )
+        transfer.write_json(
+            root / "qualification" / job["id"] / "report.json",
+            {
+                "plan": plan["identity_sha256"],
+                "job": job,
+                "qualification_only": True,
+                "checks": {"all_state_unchanged": True, "original_restored": True},
+                "repeat_fixtures": {key: {"exact": True} for key in plan["audit"]["columns"]},
+            },
+        )
+    transfer.require_qualification(plan)
+    bad = root / "qualification/counterfact-independent/report.json"
+    report = json.loads(bad.read_text())
+    report["repeat_fixtures"]["truthfulqa_mc2"]["exact"] = False
+    bad.write_text(json.dumps(report))
+    with pytest.raises(ValueError, match="qualification"):
+        transfer.require_qualification(plan)
 
 
 def contract():

@@ -1,9 +1,10 @@
 """Evaluate selected task interventions on frozen common assessment groups.
 
 The existing supervised scorer, factor/PEFT codecs and host-qualified GPU leases
-are reused without fitting. A hash-bound plan fixes all 24 selected checkpoints,
-three shared controls and eight destination columns before scoring. Independent
-queue jobs score one model across destinations; gate jobs finish before LoRA.
+are reused without fitting. A hash-bound plan fixes complete declared source
+families (all 24 checkpoints by default), their controls and eight destination
+columns. Each queue job scores one model across destinations; gate jobs finish
+before LoRA within the declared scope.
 """
 
 from __future__ import annotations
@@ -39,6 +40,33 @@ from supervised_tasks import TASKS, TRUTHFUL, checked, evaluate_task, load_contr
 
 PROJECT = Path(__file__).resolve().parent
 DEPENDENCY = "db5719d45d410e3ba0a13ca403ac3f50ba377933"
+FAMILIES = ("independent", "cutoff", "lora")
+
+
+def family_scope(families=None):
+    """Require an explicit, nonempty scope; omission retains all three families."""
+    values = tuple(FAMILIES if families is None else families)
+    if not values or len(set(values)) != len(values) or not set(values) <= set(FAMILIES):
+        raise ValueError("Unknown, empty or duplicate transfer family scope")
+    return tuple(family for family in FAMILIES if family in values)
+
+
+def qualification_families(plan):
+    families = family_scope(plan.get("source_families"))
+    if "source_families" in plan:
+        selected = [(j["source"], j["family"]) for j in plan["jobs"] if j["source"] is not None]
+        expected = {(task, family) for task in TASKS for family in families}
+        controls = [j["id"] for j in plan["jobs"] if j["source"] is None]
+        expected_controls = {"base"} | {f"{f}-initial" for f in families if f != "lora"}
+        if (
+            len(selected) != len(expected)
+            or set(selected) != expected
+            or len(controls) != len(expected_controls)
+            or set(controls) != expected_controls
+            or plan.get("selected_primary_cells") != len(expected) * len(TASKS)
+        ):
+            raise ValueError("Transfer jobs/controls disagree with the declared family scope")
+    return ("base", *families)
 
 
 def reference(path):
@@ -94,20 +122,36 @@ def audit_membership(manifest, pools):
     }
 
 
-def make_plan(output, head, *, gate_artifacts_path=None, lora_artifacts_path=None):
+def make_plan(
+    output,
+    head,
+    *,
+    gate_artifacts_path=None,
+    lora_artifacts_path=None,
+    families=None,
+    previous_plans=(),
+):
     """Bind published checkpoint registries and all destination identities."""
     gate_artifacts = json.loads(
         Path(
             gate_artifacts_path or PROJECT / "experiments/gates/supervised-campaign/artifacts.json"
         ).read_text()
     )
-    lora_artifacts = json.loads(
-        Path(
-            lora_artifacts_path or PROJECT / "experiments/lora/supervised-baseline/artifacts.json"
-        ).read_text()
+    families = family_scope(families)
+    lora_artifacts = (
+        json.loads(
+            Path(
+                lora_artifacts_path
+                or PROJECT / "experiments/lora/supervised-baseline/artifacts.json"
+            ).read_text()
+        )
+        if "lora" in families
+        else None
     )
     gate_plan = json.loads(checked(gate_artifacts["plan"]).read_text())
-    old_plan = json.loads(checked(lora_artifacts["plan"]).read_text())
+    old_plan = (
+        json.loads(checked(lora_artifacts["plan"]).read_text()) if lora_artifacts else gate_plan
+    )
     spec = plan_model_spec(gate_plan)
     if gate_plan["model"] != old_plan["model"] or gate_plan.get("model_spec") != old_plan.get(
         "model_spec"
@@ -122,10 +166,15 @@ def make_plan(output, head, *, gate_artifacts_path=None, lora_artifacts_path=Non
     jobs = []
     initial_hashes = {}
     initial_checkpoints = []
-    registries = [gate_artifacts["checkpoint_registry"], lora_artifacts["registry"]]
+    registries = (
+        [gate_artifacts["checkpoint_registry"]] if set(families) & {"independent", "cutoff"} else []
+    ) + ([lora_artifacts["registry"]] if lora_artifacts else [])
     for registry in registries:
         entries = [json.loads(line) for line in checked(registry).read_text().splitlines()]
         for entry in entries:
+            family = entry["formulation"]
+            if family not in families:
+                continue
             checked(entry["selected"])
             report = json.loads(checked(entry["report"]).read_text())
             if spec is not None and (
@@ -135,7 +184,6 @@ def make_plan(output, head, *, gate_artifacts_path=None, lora_artifacts_path=Non
                 raise ValueError("Registry model identity mismatch")
             if not report["checks"] or not all(report["checks"].values()):
                 raise ValueError("Upstream required checks failed")
-            family = entry["formulation"]
             if family != "lora":
                 initial_path = Path(entry["report"]["path"]).parent / "initial-gates.pt"
                 initial_ref = reference(initial_path)
@@ -177,9 +225,18 @@ def make_plan(output, head, *, gate_artifacts_path=None, lora_artifacts_path=Non
                     "phase": "lora" if entry["formulation"] == "lora" else "gates",
                 }
             )
-    expected = {(task, family) for task in TASKS for family in ("independent", "cutoff", "lora")}
-    if len(jobs) != 24 or {(j["source"], j["family"]) for j in jobs} != expected:
-        raise ValueError("Expected exactly 24 selected task models")
+    expected = {(task, family) for task in TASKS for family in families}
+    if len(jobs) != len(expected) or {(j["source"], j["family"]) for j in jobs} != expected:
+        raise ValueError(f"Expected exactly {len(expected)} selected task models")
+    prior_refs = [reference(path) for path in previous_plans]
+    for ref in prior_refs:
+        prior = load_plan(checked(ref))
+        if prior["model"] != gate_plan["model"] or prior["contract"] != old_plan["contract"]:
+            raise ValueError("Prior transfer scope has incompatible model or contract")
+        if expected & {
+            (j["source"], j["family"]) for j in prior["jobs"] if j["source"] is not None
+        }:
+            raise ValueError("Transfer source cells overlap a bound previous plan")
     jobs = (
         [{"id": "base", "source": None, "family": "base", "phase": "gates"}]
         + [
@@ -195,6 +252,7 @@ def make_plan(output, head, *, gate_artifacts_path=None, lora_artifacts_path=Non
                 ),
             }
             for family in ("independent", "cutoff")
+            if family in families
         ]
         + jobs
     )
@@ -222,7 +280,7 @@ def make_plan(output, head, *, gate_artifacts_path=None, lora_artifacts_path=Non
             if spec is not None and refs != spec["factors"]:
                 raise ValueError("Transfer factor/model manifest mismatch")
             factor_references = refs
-    for ref in factor_references.values():
+    for ref in (factor_references or {}).values():
         checked(ref)
     devices = list(DEVICES)
     devices.insert(
@@ -239,6 +297,7 @@ def make_plan(output, head, *, gate_artifacts_path=None, lora_artifacts_path=Non
         "source_head": head,
         "dependency_head": DEPENDENCY,
         "artifact_root": str(Path(output).resolve()),
+        **({"lease_root": gate_plan["lease_root"]} if "lease_root" in gate_plan else {}),
         "contract": old_plan["contract"],
         "registries": registries,
         "factors_root": gate_plan["factors_root"],
@@ -247,6 +306,9 @@ def make_plan(output, head, *, gate_artifacts_path=None, lora_artifacts_path=Non
         "model_cache": old_plan["model_cache"],
         "devices": devices,
         "jobs": jobs,
+        "source_families": list(families),
+        "previous_plans": prior_refs,
+        "selected_primary_cells": len(expected) * len(TASKS),
         "batch_size": 4,
         "model": gate_plan["model"],
         **({"model_spec": gate_plan["model_spec"]} if spec is not None else {}),
@@ -261,7 +323,7 @@ def make_plan(output, head, *, gate_artifacts_path=None, lora_artifacts_path=Non
             "seed": 25,
             "limits": "conditional on fixed single-seed checkpoints; no eight-task macro confidence interval",
         },
-        "reuse": "No historical scores reused; 27 models each scored once on common membership. "
+        "reuse": f"No historical scores reused; {len(jobs)} scoped models each scored once on common membership. "
         "Shared base and initial controls reused across all source rows; LoRA zero-update is base.",
         "macro_tasks": list(TASKS),
         "truthful_primary": "truthfulqa_mc2",
@@ -276,11 +338,35 @@ def make_plan(output, head, *, gate_artifacts_path=None, lora_artifacts_path=Non
     return plan
 
 
-def freeze(output, head):
+def freeze(
+    output,
+    head,
+    *,
+    gate_artifacts_path=None,
+    lora_artifacts_path=None,
+    families=None,
+    previous_plans=(),
+    device_indices=None,
+):
     output = Path(output).resolve()
     if output.exists():
         raise FileExistsError(output)
-    plan = make_plan(output, head)
+    plan = make_plan(
+        output,
+        head,
+        gate_artifacts_path=gate_artifacts_path,
+        lora_artifacts_path=lora_artifacts_path,
+        families=families,
+        previous_plans=previous_plans,
+    )
+    if device_indices is not None:
+        if (
+            not device_indices
+            or len(set(device_indices)) != len(device_indices)
+            or any(i < 0 or i >= len(plan["devices"]) for i in device_indices)
+        ):
+            raise ValueError("Invalid transfer device selection")
+        plan["devices"] = [plan["devices"][i] for i in device_indices]
     plan["source_snapshot"] = snapshot_sources(output / "sources" / head, head)
     plan["identity_sha256"] = content_digest(plan)
     write_json(output / "plan.json", plan)
@@ -321,6 +407,8 @@ def load_plan(path):
         spec["model"] if spec is not None else {"name": qg.MODEL, "revision": qg.REVISION}
     ):
         raise ValueError("Transfer model identity mismatch")
+    if "source_families" in plan:
+        qualification_families(plan)
     return plan
 
 
@@ -474,8 +562,8 @@ def execute(plan, job, device, *, qualification=False):
 
 
 def require_qualification(plan):
-    """Full scoring requires passing whole-group fixtures for all four families."""
-    for family in ("base", "independent", "cutoff", "lora"):
+    """Full scoring requires exact whole-group fixtures for every declared family."""
+    for family in qualification_families(plan):
         job = next(
             j
             for j in plan["jobs"]
@@ -505,7 +593,7 @@ def worker(path, index, approval):
     hardware(device)
     torch.backends.cuda.matmul.allow_tf32 = False
     torch.backends.cudnn.allow_tf32 = False
-    with lease(Path(plan["artifact_root"]), device, "transfer-worker"):
+    with lease(Path(plan.get("lease_root", plan["artifact_root"])), device, "transfer-worker"):
         while True:
             job = claim(plan)
             if job is None:
@@ -533,6 +621,11 @@ def main():
     prepare = commands.add_parser("freeze")
     prepare.add_argument("--output", required=True)
     prepare.add_argument("--source-head", required=True)
+    prepare.add_argument("--gate-artifacts", type=Path)
+    prepare.add_argument("--lora-artifacts", type=Path)
+    prepare.add_argument("--family", choices=FAMILIES, action="append")
+    prepare.add_argument("--previous-plan", type=Path, action="append", default=[])
+    prepare.add_argument("--device-index", type=int, action="append")
     run = commands.add_parser("worker")
     run.add_argument("--plan", required=True)
     run.add_argument("--device", required=True, type=int)
@@ -543,7 +636,15 @@ def main():
     qualify.add_argument("--approved-plan-sha256", required=True)
     args = parser.parse_args()
     if args.command == "freeze":
-        plan = freeze(args.output, args.source_head)
+        plan = freeze(
+            args.output,
+            args.source_head,
+            gate_artifacts_path=args.gate_artifacts,
+            lora_artifacts_path=args.lora_artifacts,
+            families=args.family,
+            previous_plans=args.previous_plan,
+            device_indices=args.device_index,
+        )
         print(
             json.dumps(
                 {
@@ -564,8 +665,10 @@ def main():
         hardware(device)
         torch.backends.cuda.matmul.allow_tf32 = False
         torch.backends.cudnn.allow_tf32 = False
-        with lease(Path(plan["artifact_root"]), device, "transfer-qualification"):
-            for family in ("base", "independent", "cutoff", "lora"):
+        with lease(
+            Path(plan.get("lease_root", plan["artifact_root"])), device, "transfer-qualification"
+        ):
+            for family in qualification_families(plan):
                 job = next(
                     j
                     for j in plan["jobs"]
