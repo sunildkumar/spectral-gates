@@ -1,7 +1,7 @@
 # 034: Test whether shared spectral components help held-out tasks
 
-**Status:** Planned, specification only. **Execution:** On hold until the
-owner resumes GPU work. **Dependencies:** Reviewed [033](033-shared-spectral-components.md)
+**Status:** Median fold run started on Floodcity GPU 0. See the
+[execution record](../experiments/held-out-spectral-transfer/README.md). **Dependencies:** Reviewed [033](033-shared-spectral-components.md)
 artifacts and the frozen common-transfer evaluation from [025](025-cross-task-transfer.md).
 
 ## Question and intervention
