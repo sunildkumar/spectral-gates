@@ -1,0 +1,136 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.6in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs,tabularx,array}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.08}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\newcommand{\method}[2]{\shortstack{#1\\{\footnotesize #2 trainable params}}}
+\newcommand{\pending}{\textit{Pending}}
+\newcommand{\running}{\textit{Running}}
+\newcommand{\retrying}{\textit{Retrying}}
+\begin{document}
+{\large\bfseries Spectral gates and LoRA: scaling progress}\hfill 01 November 2026, 8:55 PM EST
+
+\vspace{3pt}
+{\small Selected-checkpoint assessment scores (\%; higher is better). Parameter counts refer to the learned intervention; the backbone is frozen.}
+
+\vspace{3pt}
+{\footnotesize\textbf{Completed scoring snapshot (America/New\_York).} All 72 native results below are accepted. The TruthfulQA rows now use nine new T/F-selected fits, all independently audited; the other 63 results are unchanged. Revised transfer evaluation is in progress. PRs remain unmerged. Own-run baselines are retained and agree at displayed precision; historical MC2 shared-baseline failures remain preserved in the original evidence.}
+
+\vspace{9pt}
+\textbf{Qwen3-0.6B}\hfill\textit{24/24 full fits complete}
+\vspace{3pt}
+\begin{tabularx}{\linewidth}{@{}lCCCC@{}}
+\toprule
+Task & \method{Base}{0} & \method{Independent gates}{86,016} & \method{Cutoff gates}{84} & \method{Rank-1 LoRA}{344,064} \\
+\midrule
+CounterFact     & 18.24 & 53.06 & 26.42 & 56.33 \\
+FEVER           & 52.29 & 79.99 & 69.04 & 81.11 \\
+Bios Gender     & 76.26 & 99.68 & 98.57 & 99.73 \\
+Bios Profession & 79.32 & 91.28 & 82.73 & 91.70 \\
+HotpotQA        & 10.71 & 14.93 & 14.16 & 15.93 \\
+WikidataQA      & 31.70 & 82.18 & 55.61 & 86.86 \\
+Epistemic       & 52.67 & 99.33 & 60.33 & 92.00 \\
+TruthfulQA T/F & 46.31 & 74.83 & 50.68 & 72.11 \\
+\bottomrule
+\end{tabularx}
+
+\vspace{10pt}
+\textbf{Qwen3-1.7B}\hfill\textit{24/24 full fits complete}
+\vspace{3pt}
+\begin{tabularx}{\linewidth}{@{}lCCCC@{}}
+\toprule
+Task & \method{Base}{0} & \method{Independent gates}{172,032} & \method{Cutoff gates}{84} & \method{Rank-1 LoRA}{688,128} \\
+\midrule
+CounterFact     & 23.15 & 56.21 & 33.68     & 61.16 \\
+FEVER           & 55.40 & 82.13 & 74.85     & 83.81 \\
+Bios Gender     & 98.44 & 99.75 & 99.19     & 99.76 \\
+Bios Profession & 79.98 & 92.43 & 85.35     & 92.57 \\
+HotpotQA        & 16.42 & 20.05 & 17.56     & 21.73 \\
+WikidataQA      & 53.74 & 85.26 & 64.29     & 88.03 \\
+Epistemic       & 56.67 & 99.67 & 66.33     & 99.00 \\
+TruthfulQA T/F & 50.62 & 79.87 & 50.61\textsuperscript{*} & 79.38 \\
+\bottomrule
+\end{tabularx}
+
+\vspace{10pt}
+\textbf{Qwen3-4B}\hfill\textit{24/24 full fits accepted}
+\vspace{3pt}
+\begin{tabularx}{\linewidth}{@{}lCCCC@{}}
+\toprule
+Task & \method{Base}{0} & \method{Independent gates}{276,480} & \method{Cutoff gates}{108} & \method{Rank-1 LoRA}{1,327,104} \\
+\midrule
+CounterFact     & 28.58 & 63.47 & 41.96 & 66.86 \\
+FEVER           & 75.71 & 84.62\textsuperscript{2} & 79.12\textsuperscript{2} & 86.05\textsuperscript{2} \\
+Bios Gender     & 99.41 & 99.76 & 99.41\textsuperscript{*} & 99.71 \\
+Bios Profession & 79.53 & 92.71 & 85.35 & 93.20 \\
+HotpotQA        & 21.82 & 24.59 & 21.78\textsuperscript{*} & 25.91 \\
+WikidataQA      & 52.32 & 88.31 & 57.28 & 90.15 \\
+Epistemic       & 59.00 & 100.00 & 68.33 & 100.00 \\
+TruthfulQA T/F & 55.48 & 86.42 & 55.49\textsuperscript{*} & 88.85 \\
+\bottomrule
+\end{tabularx}
+
+\vspace{7pt}
+{\footnotesize\textsuperscript{*}Selected intervention initialization: training did not improve validation; initialized gates can differ from the frozen base. \textsuperscript{2}The 4B FEVER fits are accepted through their own controlled replay and zero-update finalization; original RNG-check failures remain preserved. LoRA's earlier cold proof also failed; its later prefix-reproduction proof exactly matched historical adapter/optimizer references and retained raw RNG. The FEVER fits were not retrained. No pilot or qualification score is presented as a full-fit result. TruthfulQA T/F is the mean normalized correct-label probability $P(y)/(P(T)+P(F))$, averaged within question then across 124 questions / 855 statements; it is distinct from MC2 and classification accuracy. Its nine reruns preserve the original training loss, settings and stopping policy. This post-hoc metric revision retains historical assessment monitoring. Other scores use their original assessment groups. Single-seed results and different tuning budgets across sizes limit comparisons.}
+
+% 4B BiosGender independent report20a6f859353a7cbcd94e81b0356b8308a11ebe91ed1d7aebb40116100a56d2b5;275/selected275;5948rows;allchecksTRUE; assessmentnotselection; omittedreplaynotPASS.
+% 4B TruthfulQA independent report05fc8ff4de0fc65b31cda4349f358641e94dfaf7cdfc668bd02e2db0f91ed9a6;54/selected27;MC2selected8c7b1442/basebd50b98b124groups;allchecksTRUE;assessmentnotselection.
+% 4B Epistemic cutoff report8ff016050dec50faa52fcf2a131228d0636aa39c76e8c6753bbfe98e2d6c2d7c;15/selected6;300rows;selected68.333/base59percent;allchecksTRUE;root029d36dcd4765606c70a4b977f505d5bc94b4191f0612338c41bbed33795e8a0812.
+% LoRA accepted9thfit: linked8fa4313d7bb64c2fb1bf398335370d42eb90cb2d189b9ee135a0cec6b01c2fe8;finalizerc292e89bb1e35607ae5e2b91289c565ef53f31bb90554cf54d98c607335d16cd;selectedoriginal8a4f282c86.0488798percent,base90356a0b75.712831percent,1964rows,0updates,all9checksTRUE;originalFAILunchanged.
+% LoRA controlled proof comparison b2933a88bbaa0bfc8896ff7474b6bbe59c7d7d777706f0b19dd6d82f8e396d26 FAILED; original full fit and both branches preserved. No score accepted from this failed proof; later prefix/finalizer linked acceptance is separate.
+% 4B CounterFact independent completed90/selected36; report35c8fd3d794f6900be918ef4a59fbab458d2156970add25e032040aed5e212fe;selected/base2631rows allchecksTRUE andhashesverified;assessmentnotselection.
+% 4B Hotpot independent completed105/selected42; report f71cd38808eb279b65e141c1a6333e3297d1625c101922d8650e38ceaf86c8a9, selected/base2204rows allchecksTRUE/hashverified.
+% Cutoff linked acceptance9f2a39de7937b8740afdfce3fd108e9179e3d8a6c0d3117c3d564188c7306860; own basea19d204488f7d4fee8cd0bba8ccd4db99b364792d030096881d1f13462f54323; originalFAILretained.
+% 4B cutoff report dee349ecdb532ed4785900b821452405288c2b6f5bf50755b9ec720593105568; original resume_extended_state false, selected54/final126. Original report alone not accepted; separate linked acceptance recorded above. No retraining.
+% 4B Epistemic report d9293989cc6e8670c4b06b2db1b8188e4ccb8a79a0ee675d01160ceaa8982320; selected e6415535dd916f2a6fd483c8cd4af118182d1261869bf59c9542dd2705b51a9b; 300rows, completed39/selected39, allchecks true; base59percent rawarchive verified.
+% Final 1.7B WikiDataQA LoRA archive SHA256 65d14c8268074d4811c1ea019c6ad13918c133f17d1f9dd70da9da993b291d9a; report a1820d7cb878ef6fd57b61d39f3104f811c7efc1cef461f78279d30a1b62a223, completed412/selected338, 2823rows/allchecks true.
+% New 1.7B cutoff archives: Bios Profession a668950f8bc4eb0779607e55acc4b146dd0329659c95624efe306c9288065136 (108/selected27;2867rows); WikidataQA e7e2b9fdb02216246144368962b3a784890e411424727416f91a1b010e45e96e (156/selected78;2823rows); all checks true.
+% 4B FEVER linked acceptance SHA256 5857d5213e825773732d6bf16fd716201501c624818ebcbcffede43fd3a6aea9; selected e0aac88da79d5f3ca2d713c5710d1ffdf0d1e8e75393a507e9ae6f4b47a751d5; base ec84dd2608aeb97dd4c0b94df6a07d0f238991cb8c5bfc5357a20dcaf1994d5a; original failed report remains unchanged.
+% Bios Profession LoRA: selected assessment archive SHA256 ffec5ec5942b5cbea2942ab2121c2956510b838509521dd9aa7f3cfd987d5d48; report completed270/selected243, 2867 rows, all required checks true.
+% HotpotQA cutoff: selected generation archive SHA256 9e415f7888b99001bb4eed34c548dd46042dc896d5f9e0bff43de182db71f9e2; report completed84/selected21, 2204 assessment rows, all required checks true.
+% New cutoff selected assessment archive hashes: CounterFact d9daa366fd83e6beda8815b4ea4e5a21fc68900525d3b1f9bec41f9b5de59cf3; Bios Gender 79d0bb52c407422f35a727182e7f0768d9c0163d4671b4a10030f08dd826aaec.
+% HotpotQA LoRA: selected generation archive SHA256 85eb01205a07a11e258bc97eedb8312a7cfd7200a79ee7e98576b3ccbc9ff7a9; report completed189/selected126.
+% New cutoff TruthfulQA: runtime-incident-retries/root-identical-r1/truthfulqa-cutoff/fit/truthfulqa-cutoff-fit-lr0.3/report.json; selected MC2 archive SHA256 8df04b51528b0e6f280069ab653bfed8ec95c76757740e1a8a1815a15fd32a45.
+% Snapshot transcribed from the owner's progress tables, 30 October 2026.
+% 0.6B: experiments/lora/supervised-baseline/results.md (published Ticket 024).
+% 1.7B: completed reports under nyu-artifacts/science-dl/scaling/full-fits/.
+% 1.7B/4B parameter counts: sum original target ranks / target count /
+% sum(target input + output dimensions) for rank-one LoRA, respectively.
+% 4B independentWiki reportada1df8072d21cce5679804ae1b67abf31df2a64e9ffcc98218ed1e9605812cb;364updates/selected286;2823assessmentrows;selected88.31030818/base52.32022671percent;15checksTRUE;assessmentnotselection;exactreloadvalidationreuse;replayomittednotPASS.
+% 4B TruthfulLoRA report2421613599e62dc25503a8ac88c5c0f2701bf031a48d50654707fefb2017b3c9;108updates/selected99;124MC2assessmentgroups;selected59.16999201/ownbase52.02647763percent;all15checksTRUE;13selectionevents;assessmentnotselection;exactreloadvalidationreuse;replayomittednotPASS.
+% 4B HotpotLoRA report557836cdb18de295b7678c161d91cdd64425886c400c7d503abf4fcf174c78d7;105updates/selected63;13350committedexamples;2204assessmentrows;selected25.90744102/ownbase21.82395644percent;all15checksTRUE;6selectionevents;assessmentnotselection;exactreloadvalidationreuse;replayomittednotPASS.
+% 4B cutoffWiki reporta3880c3114190feade36c89bee019d023029fa91d67cf65217e3d26dcdcd714f;104updates/selected104;13296examples;2823assessmentrows;selected57.27948990/ownbase52.32022671percent;all15checksTRUE;5selectionevents;assessmentnotselection;exactreloadvalidationreuse;replayomittednotPASS.
+% Accepted23 BiosProfession LoRA: report122ca2b4b3f94f2a88344191c2cbbce400eb6caee2c7f52cf575d9a03f8747a5;0292e4c7af282adcdd87f34fb755b3e709f66255ce3fa3fc60dc7ff5e3105cc3e45;243updates/selected162;30872examples;2867assessmentrows;selected93.19846529/ownbase79.52563655percent;15checksTRUE;10fullselectionevents;exactreloadvalidationreuse;replayomittednotPASS.
+% Accepted24 WikiLoRA: reporta1dd894602e1bf2f2c75069c1961627eb34c0e3b8ce74e281a2264d5a495dc81;02940aa7b16;338updates/selected260;43216examples;2823assessmentrows;selected90.15232023/ownbase52.32022671percent;15checksTRUE;14fullselectionevents;exactreloadvalidationreuse;replayomittednotPASS.
+% TruthfulQA T/F replacement provenance; historical MC2 evidence above is retained.
+% Native source: 1cedfd5eac9e42ccbf686baa1618ac9fd20dc56c.
+% Frozen metric contract SHA256: 30e85879145e596c15c9f87fd10ceaf76526440f43404f02648febe69c9ad858.
+% 0.6B independent report SHA256: 21bb0b4589bf0caa2b3d199492e3f09ac802fc5369a2d5eb0913003e8958f6ee.
+% Selected pointwise assessment SHA256: 5bc94f3e1099d781a21350b6693117e9eda74923e4daeace323485db7f3ca04d.
+% Independent own base 0.46307935113183374; own initial 0.4607631631546099; selected 0.7482552693596036;132updates,selected117.
+% 0.6B cutoff report SHA256: faddd737e5e7c59e1d316ac75aedb5b56c092a1edebedbef166dfc8d7f6f2e01.
+% Selected pointwise assessment SHA256: fc1345fbc8dbcfb22fa762d1dab333abffb643b778f1b43b5fb1a246d321dcd2.
+% Cutoff own base 0.46307935113183374; own initial 0.4629736124751237; selected 0.5067666721864065;45updates,selected18.
+% 1.7B independent reportc611393433b98d736d9cab0cd67bbb65745268a1fa6e820ecc0fb48829ad0267;108updates/selected81;score0.7986520648162817,ownbase0.5061667018442326.
+% 1.7B cutoff reportc16e00cc727dbfb4aad90c26d039aa1e1eaeb7334cbd4e1817179178ee003324;27updates/selected0;score0.5061214309872433,ownbase0.5061667018442326.
+% 1.7B LoRA report8972a4c1b82b741d730be5c6f39519a1be9b7374d7eb2eaf858e15e68d5731f2;132updates/selected126;score0.7938381728366891,ownbase0.5061668060134831.
+% 4B cutoff reportf439e4c475fd8584dfa98f02ef080c6b7601abfb3bad1f9b2442f18c752b4f50;27updates/selected0;score0.5548587773256497,ownbase0.5548354248463149.
+% 0.6B LoRA report984a64c71013174cb6d47d9e3e447183e4502b717e18fd8c9a3c454039136cd2;132updates/selected126;score0.721134091184908,ownbase/initial0.46307935113183374;rootchecks/hash/membershipPASS,029auditPASS.
+% 4B independent reportc996f5d11ff4aba79065c924879196f05e72fbbf40c70f1ace8e88c9f731b0cc;72updates/selected72;score0.8642451361089307,ownbase0.5548356768679379;rootchecks/hash/membershipPASS,029auditPASS.
+% 4B LoRA report628ec1aea7e11ed1c56e0140d4b87431112900a858c83b75ae66f982be81e327;132updates/selected132;score0.8885043870147254,ownbase0.554835764776117;rootchecks/hash/membershipPASS,029auditPASS.
+\end{document}
+
+% 4B BiosProfession independent: report6b94d9c5; root/029actualverdict663b4b7cccd6cf29d08f89271e9aed3145b40776bd6d3ed1badf0fb7366b2a1c;243updates/selected162;2658/2867selected,2280/2867ownbase;all15checksTRUE;exact-state-validationreuse verified;portable replay omitted/notPASS.
+
+% Actual cutoff completions: Hotpot report7647127c/0298141ecb1,63updates/selected0,2204rows; Gender report0f0b76b8/02921e03aad,165updates/selected0,5948rows; CF report3fdaeb79/02922bdee23,162updates/selected144,2631rows. Root score/hash checks and independent full selection/stopping/reload audits PASS. Omitted replay remains notPASS.
+
+% Actual accepted15: cutoffProfession report317ab21b/02934d56698,108updates/selected27,2867rows; LoRACF reportddac70a8/02909b46bcc,108updates/selected54,2631rows. Rootallrowaccuracy/archivehashchecks+independentnativePEFT/selection/stopping/reloadauditPASS. Replay omitted/notPASS.
+
+% Accepted16 LoRAGender: report9b424422d78765506aa8aafc7e4c82632b8bd3e299f6204736cc2eb495db0eb7;029d984721a9c7f01d92c1b3bdf4659ed8ec35538bcf0d13bfc323fa9660024a324;330updates/selected165;5948assessmentrows selected99.71418964/base99.41156691;rootrow/hashchecks+nativePEFT/selection/stopping/reload auditPASS. OmittedreplaynotPASS.
+
+% Accepted18: LoRAEpistemic report5c60ecac/029f20e56dc,44updates/selected44,300rows100pct; cutoffTruthful reporteae56243/02924887c87,27updates/selected0,124groupsMC252.0521543pct/ownbase52.0264607pct. Strict4BTruthfulsharedbaseFAIL vsindependent0.5202648618268809,meanabsdiff2.547015586e-7; preserved withouttolerancewaiver. OmittedreplaynotPASS.
