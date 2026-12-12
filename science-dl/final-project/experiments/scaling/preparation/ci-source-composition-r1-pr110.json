@@ -1,0 +1,28 @@
+{
+  "purpose": "Restore the exact reviewed runtime support composition imported by the existing finalizer/replay CPU fixtures. Standalone PR branches had omitted these dependencies.",
+  "accepted_composition_manifest": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-LoRA-prefit-prefix-preparation-r2/sources/d07706306b7e50b2322010ca2e35447731bff592/source-manifest.json",
+    "sha256": "11bf8215e3f7d94ded04d292d8aa9d680228b8d631fe3c42da79e05a85cdf013",
+    "head": "d07706306b7e50b2322010ca2e35447731bff592",
+    "composition": "Exact207 executed c5 files plus Git-bound native-LoRA driver/finalizer and CPU tests; original training source/runtime unchanged"
+  },
+  "modules": [
+    {
+      "path": "science-dl/final-project/model_spec.py",
+      "sha256": "b6ea058cdc6a777a87475fe9e5074bc289a5e20992ec68ff59ed9162fa1fe952",
+      "origin_commit": "e168ced7c49303df5b0fa89a0eefa317342159eb",
+      "origin_path": "science-dl/final-project/model_spec.py",
+      "accepted_composition_relative_path": "model_spec.py",
+      "static_imports": [
+        "gate_evaluation",
+        "json",
+        "math",
+        "pathlib",
+        "re",
+        "torch"
+      ]
+    }
+  ],
+  "dependency_closure": "All local imports resolve to existing tracked project files plus the restored files listed here. Ordinary dependencies remain from the existing lock. PR111 general CPU pytest additionally selects its existing lora group.",
+  "historical_evidence": "Executed sources, manifests, archives, failed flags, environments, acceptance thresholds and test assertions remain unchanged."
+}

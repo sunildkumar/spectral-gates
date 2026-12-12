@@ -53,16 +53,18 @@ Ticket 023's [eight-task campaign](experiments/gates/supervised-campaign/README.
 joins the reviewed supervised runner and task contracts. CPU integration and
 bounded 3090 qualification pass; the sixteen fits remain incomplete.
 
-As of October 24, 2026, tickets 002–005 are complete and merged: reusable gate
-modules, their independent numerical audit, the trained MNIST reference, and
-controlled gate-recovery checks. Ticket 001's LASER port and validation are
-merged; its [588-candidate calibration search and selection](experiments/laser/runs/2026-10-24-qwen3-0.6b-counterfact/README.md)
-are complete, with [three reproducible figures](experiments/laser/figures/README.md).
-Held-out evaluation remains unrun.
+Tickets 002–011 are merged. The LASER baseline's
+[588-candidate calibration search](experiments/laser/runs/2026-10-24-qwen3-0.6b-counterfact/README.md)
+is complete; its final-test evaluation remains unrun.
 
-The [ticket index](tickets/README.md) records status, evidence, and dependencies,
-including tickets 006–012 for Qwen integration and the first gate-training
-experiment. Preliminary calibration improvements are not held-out results.
+Ticket 011 extended the tiny-batch check to all 10,518 fitting prompts.
+Its selected **Run 3 (`run03-lr03`), step 1,000** learns 1,024 gates in layer 26
+`down_proj` and reaches **25.88% validation accuracy**, versus 18.24% for the base
+and 21.70% for the original LASER accuracy winner on the same 2,631 prompts.
+See the [matched comparison and scope](experiments/gates/task-learning/README.md#comparison-with-the-laser-search-winner)
+and [detailed independent-gate study](experiments/gates/task-learning/independent-full/README.md).
+Validation facts are held out from gate fitting but were included in historical
+matrix selection. The reserved final test remains unscored.
 
 Ticket 013's [layer-27 up_proj comparison](experiments/gates/task-learning/second-matrix/README.md)
 is complete and merged: independent gates achieve 27.71% validation
@@ -93,26 +95,18 @@ records the failed subsequent extension and its startup correction, and
 preserves verification, figures, full gate trajectories and factor provenance.
 This work awaits PR review; final test remains unscored.
 
-[CounterFact fitting/validation data and answer-only batches](experiments/gates/README.md)
-provide the ticket-007 shared manifest and interfaces for 008–012.
+## Interfaces and evidence
 
-[One-batch task-fitting verification](experiments/gates/task-learning/README.md)
-records ticket 011's preserved strict fidelity flags, accepted FP32 roundoff,
-and base/LASER scoring parity. Fitting and cutoff learning-rate comparisons
-use the same 24 examples; lr 0.3 improves CE substantially more, with lower
-generation accuracy than its initialization. A ten-point loss scan over all
-10,518 fitting examples finds the lowest sampled loss at cutoff 512. Validation
-scoring on 2,631 examples also favors 512 for CE but 922.5 for accuracy; the
-report records the historical matrix-selection access caveat.
-Full-data single-cutoff training subsequently reaches cutoff 513.72 and CE
-6.069935 after 200 Adam updates, matching the scanned minimum. Both scheduled
-full-fitting evaluations meet the declared loss criterion; frozen-state checks
-pass. Final validation accuracy is 501/2631 (19.04%).
-The subsequent [independent-gate study](experiments/gates/task-learning/independent-full/README.md)
-trains all 1,024 gates on the same fitting data. LR/initialization comparisons
-reach fitting CE 5.332181 and validation accuracy 681/2631 (25.88%), versus
-480/2631 (18.24%) for the base. All four training runs pass finite-gradient,
-frozen-state, partition and checkpoint checks.
+| Area | Maintained guide | Recorded results |
+| --- | --- | --- |
+| Standalone gates and numerical audit | [Module interface](SPECTRAL_GATING.md) | [Controlled MNIST/synthetic recovery](GATE_RECOVERY.md), [MNIST reference](MNIST_REFERENCE.md) |
+| Qwen integration and saved factors | [Qwen gates](QWEN_GATES.md) | [Reconstruction checks](experiments/qwen-gates/README.md) |
+| Data and answer-only batches | [CounterFact manifest and splits](experiments/gates/README.md) | [Persisted assignments](experiments/gates/data/counterfact-split-v1.json) |
+| Gate-only optimization and checkpoints | [Training runner](GATE_TRAINING.md) | [Runner verification](experiments/gates/verification-ticket008/README.md) |
+| Consistent base/LASER/gate scoring | [Evaluation](GATE_EVALUATION.md) | [Scoring parity](experiments/gate-evaluation/README.md) |
+| Known-target Qwen recovery | [Recovery protocol and commands](QWEN_RECOVERY.md) | [Learnability assessment and individual failures](experiments/gates/recovery-ticket010/README.md) |
+| Task learning | [Ticket 011 report](experiments/gates/task-learning/README.md) | [Independent-gate runs and controls](experiments/gates/task-learning/independent-full/README.md) |
+| LASER baseline | [Protocol and commands](experiments/laser/README.md), [parallel runner](experiments/laser/PARALLEL.md) | [Completed search](experiments/laser/runs/2026-10-24-qwen3-0.6b-counterfact/README.md), [figures](experiments/laser/figures/README.md) |
 
 [Gate training](GATE_TRAINING.md) documents ticket 008's Trainer objectives,
 token-weighted accumulation, gate-only checkpoint/resume and validation hook.
@@ -146,6 +140,15 @@ all eight tasks. [Preparation evidence](experiments/supervised-tasks/README.md)
 records exact counts, literal tokenized examples and the matched baseline
 reuse/missing plan for the supervised gates and LoRA campaigns.
 
+[Model-configured scaling](SCALING.md) documents the versioned model/factor
+manifest, shared supervised and transfer workers, configuration examples and
+bounded old/new 0.6B regression. Actual-model qualification and independent
+launch reviews remain separate evidence gates.
+
+[Qwen3-1.7B common-assessment transfer](experiments/scaling/1.7b-transfer/README.md)
+records the audited 192-cell matrices, scoped controls, paired intervals and
+immutable source/execution provenance.
+
 [Training-time multidataset evaluation](MULTIDATASET_EVALUATION.md) extends the
 shared validation callback with independent LM/downstream cadence, frozen
 baseline deltas, complete-suite macro scores, durable retry/resume and existing
@@ -155,6 +158,10 @@ gate training. Downstream results remain diagnostic; 020 selects using LM CE.
 
 [Qwen controlled recovery](QWEN_RECOVERY.md) documents the fixed FineWeb sample,
 saved-basis teachers, bounded target caches and layer/logit matching protocol.
+
+Original strict reconstruction flags remain in the reports. Use the current
+[numerical fidelity policy](AGENTS.md#numerical-fidelity-allows-documented-roundoff)
+to distinguish accepted FP32 roundoff from unresolved defects.
 
 ## Python environments
 
@@ -186,33 +193,13 @@ The no-argument search script selects this environment
 and group automatically; [LASER commands](experiments/laser/README.md#commands)
 show the equivalent invocation. Add `--group dev` for LASER pytest/Ruff.
 The `cpu`, `cuda`, and `laser` groups are mutually exclusive installation choices,
-not three environments. GPU access still requires authorization; ticket 008 uses
-physical GPU 1 only.
+not three environments. GPU access follows the current owner-approved allocation
+and [shared-server compute guidance](AGENTS.md#experiment-compute-budgets); historical
+run assignments are not standing reservations.
 
-The [LASER baseline protocol and commands](experiments/laser/README.md) record
-the agreed Qwen port, original ordered 20%/80% split, and smoke-test checkpoint.
-The owner has proceeded beyond the smoke-test checkpoint and is running the
-calibration sweep; older smoke reports describe the earlier execution stage.
-The [parallel search runner](experiments/laser/PARALLEL.md) distributes the
-588-candidate MLP grid across the GPUs visible at invocation and supports resuming
-completed candidates with a different device count.
+## Reading and analysis
 
-The [LASER paper archive](papers/laser/README.md) contains the original versioned
-PDF and a page-marked text extraction for agent reading and search.
-
-The [Qwen3 gate-scaling analysis](analysis/gate-scaling/README.md) plots the number
-of spectral gate parameters against model size, with exact counts and reproducible
-calculations from official configurations.
-
-[MNIST trained reference](MNIST_REFERENCE.md) documents ticket 004, its reproducible
-CPU runner, best validation checkpoint, and the loading interface for ticket 005.
-
-[Controlled gate recovery](GATE_RECOVERY.md) documents ticket 005: the
-frozen-backbone protocol that recovers known independent and cutoff gate targets
-on synthetic fixtures and inside the MNIST reference, with W&B recovery curves.
-
-[Qwen spectral gates](QWEN_GATES.md) explains how to select MLP projections, train
-their gate parameters, reuse SVD factors, save checkpoints, and restore the base
-model. The [reconstruction report](experiments/qwen-gates/README.md) records CPU
-and pretrained GPU checks. Valid-token outputs passed; the padding-only logit
-discrepancy is accepted for objectives that exclude those positions.
+- [LASER paper archive](papers/laser/README.md): original versioned PDF and
+  page-marked text for agent reading/search.
+- [Qwen3 gate-scaling analysis](analysis/gate-scaling/README.md): parameter counts
+  across model sizes, with plots and reproducible configuration-based arithmetic.

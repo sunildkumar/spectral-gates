@@ -1,0 +1,417 @@
+{
+  "schema_version": 1,
+  "status": "DO NOT MERGE \u2014 diagnostic collection complete; original required CE criteria still failed",
+  "execution": {
+    "launcher": "root orchestrator",
+    "host": "bumbershoot2",
+    "gpu_uuid": "GPU-78f61f97-3526-216d-f682-95adf299afe8",
+    "uv_pid": 3597421,
+    "python_pid": 3597424,
+    "lease_status_observed": "released",
+    "processes_observed": "ended",
+    "plan": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/control-recovery-r3/plan.json",
+      "sha256": "73ae5938233aeb5046a556d70ad1ea8b11f97adce41157842564f33d5c7d9daf"
+    },
+    "source_manifest": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/sources/phased-controls-r3/source-manifest.json",
+      "sha256": "c41180407dbb47eb111905d7d2eeec8dfc88293910462b2768855635cc808946"
+    },
+    "controls": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/1.7B/prediction-controls-4090-r2-diagnostic/controls.json",
+      "sha256": "2df6ea07db13aa563e48f1f79c1ee9ea96af1d96f8d58becd299cdfd3f895707"
+    },
+    "review": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/1.7B/prediction-controls-r2-diagnostic-review.json",
+      "sha256": "c2586a1a2ee76125e3b6cc63a91e9bedb5adb75f8758765f74b236d6e5d33c15"
+    }
+  },
+  "complete_form_coverage": true,
+  "all_original_factors_unchanged": true,
+  "optimizer_steps": 0,
+  "roundoff_candidate_checks_passed": false,
+  "accepted_roundoff": false,
+  "original_comparison_checks": {
+    "source_repeat_vs_source": {
+      "finite_loss_and_score_effects": true,
+      "strict_all_valid_outputs": true,
+      "strict_all_positions_outputs": true,
+      "exact_all_positions_outputs": true,
+      "valid_output_relative_floor": true,
+      "answer_CE_floor": true,
+      "all_task_predictions_equal": true,
+      "all_task_CE_floor": true,
+      "all_task_primary_floor": true,
+      "exact_all_task_scores": true,
+      "expected_exact_identity": true,
+      "candidate_passed": true
+    },
+    "dense_svd_vs_source": {
+      "finite_loss_and_score_effects": true,
+      "strict_all_valid_outputs": false,
+      "strict_all_positions_outputs": false,
+      "exact_all_positions_outputs": false,
+      "valid_output_relative_floor": true,
+      "answer_CE_floor": true,
+      "all_task_predictions_equal": true,
+      "all_task_CE_floor": false,
+      "all_task_primary_floor": true,
+      "exact_all_task_scores": false,
+      "expected_exact_identity": false,
+      "candidate_passed": false
+    },
+    "factorized_open_vs_source": {
+      "finite_loss_and_score_effects": true,
+      "strict_all_valid_outputs": false,
+      "strict_all_positions_outputs": false,
+      "exact_all_positions_outputs": false,
+      "valid_output_relative_floor": true,
+      "answer_CE_floor": true,
+      "all_task_predictions_equal": true,
+      "all_task_CE_floor": false,
+      "all_task_primary_floor": true,
+      "exact_all_task_scores": false,
+      "expected_exact_identity": false,
+      "candidate_passed": false
+    },
+    "factorized_vs_dense": {
+      "finite_loss_and_score_effects": true,
+      "strict_all_valid_outputs": false,
+      "strict_all_positions_outputs": false,
+      "exact_all_positions_outputs": false,
+      "valid_output_relative_floor": true,
+      "answer_CE_floor": true,
+      "all_task_predictions_equal": true,
+      "all_task_CE_floor": true,
+      "all_task_primary_floor": true,
+      "exact_all_task_scores": false,
+      "expected_exact_identity": false,
+      "candidate_passed": true
+    },
+    "lora_zero_vs_source": {
+      "finite_loss_and_score_effects": true,
+      "strict_all_valid_outputs": true,
+      "strict_all_positions_outputs": true,
+      "exact_all_positions_outputs": true,
+      "valid_output_relative_floor": true,
+      "answer_CE_floor": true,
+      "all_task_predictions_equal": true,
+      "all_task_CE_floor": true,
+      "all_task_primary_floor": true,
+      "exact_all_task_scores": true,
+      "expected_exact_identity": true,
+      "candidate_passed": true
+    }
+  },
+  "numerical_comparison_summary": {
+    "source": {
+      "max_valid_relative_error": 0.0,
+      "max_valid_logit_abs_difference": 0.0,
+      "strict_valid_failed_outputs": 0,
+      "strict_all_positions_failed_outputs": 0,
+      "max_numerical_token_mean_CE_difference": 0.0,
+      "max_task_selection_CE_difference": 0.0,
+      "max_task_primary_score_difference": 0.0
+    },
+    "source_repeat": {
+      "max_valid_relative_error": 0.0,
+      "max_valid_logit_abs_difference": 0.0,
+      "strict_valid_failed_outputs": 0,
+      "strict_all_positions_failed_outputs": 0,
+      "max_numerical_token_mean_CE_difference": 0.0,
+      "max_task_selection_CE_difference": 0.0,
+      "max_task_primary_score_difference": 0.0
+    },
+    "dense_svd": {
+      "max_valid_relative_error": 2.1891139112995006e-05,
+      "max_valid_logit_abs_difference": 0.002323150634765625,
+      "strict_valid_failed_outputs": 144,
+      "strict_all_positions_failed_outputs": 164,
+      "max_numerical_token_mean_CE_difference": 5.507469177246094e-05,
+      "max_task_selection_CE_difference": 6.54458999633789e-05,
+      "max_task_primary_score_difference": 1.0675914795532648e-06
+    },
+    "factorized_open": {
+      "max_valid_relative_error": 2.1397478121798486e-05,
+      "max_valid_logit_abs_difference": 0.0021600723266601562,
+      "strict_valid_failed_outputs": 143,
+      "strict_all_positions_failed_outputs": 164,
+      "max_numerical_token_mean_CE_difference": 5.8531761169433594e-05,
+      "max_task_selection_CE_difference": 6.771087646484375e-05,
+      "max_task_primary_score_difference": 4.6916389795370605e-07
+    },
+    "independent_near_open": {
+      "max_valid_relative_error": 0.06339606642723083,
+      "max_valid_logit_abs_difference": 2.7470951080322266,
+      "strict_valid_failed_outputs": 340,
+      "strict_all_positions_failed_outputs": 340,
+      "max_numerical_token_mean_CE_difference": 0.07501709461212158,
+      "max_task_selection_CE_difference": 0.06746888160705566,
+      "max_task_primary_score_difference": 0.25
+    },
+    "cutoff_near_open": {
+      "max_valid_relative_error": 0.03546105697751045,
+      "max_valid_logit_abs_difference": 4.9906158447265625,
+      "strict_valid_failed_outputs": 340,
+      "strict_all_positions_failed_outputs": 340,
+      "max_numerical_token_mean_CE_difference": 0.024863481521606445,
+      "max_task_selection_CE_difference": 0.02349376678466797,
+      "max_task_primary_score_difference": 0.002719023933281328
+    },
+    "lora_zero": {
+      "max_valid_relative_error": 0.0,
+      "max_valid_logit_abs_difference": 0.0,
+      "strict_valid_failed_outputs": 0,
+      "strict_all_positions_failed_outputs": 0,
+      "max_numerical_token_mean_CE_difference": 0.0,
+      "max_task_selection_CE_difference": 0.0,
+      "max_task_primary_score_difference": 0.0
+    },
+    "factorized_vs_dense": {
+      "max_valid_relative_error": 5.51740367882303e-06,
+      "max_valid_logit_abs_difference": 0.0005350112915039062,
+      "strict_valid_failed_outputs": 38,
+      "strict_all_positions_failed_outputs": 71,
+      "max_numerical_token_mean_CE_difference": 1.7642974853515625e-05,
+      "max_task_selection_CE_difference": 6.9141387939453125e-06,
+      "max_task_primary_score_difference": 1.5367553775069709e-06
+    }
+  },
+  "forms": {
+    "source": {
+      "role": "exact identity",
+      "changed_predictions_or_completions": 0,
+      "task_row_counts": {
+        "counterfact": 12,
+        "hotpotqa": 4,
+        "fever": 4,
+        "bios_gender": 4,
+        "bios_profession": 4,
+        "epistemic": 4,
+        "wikidataqa": 4,
+        "truthfulqa": 4
+      },
+      "max_abs_task_row_CE_difference": 0.0,
+      "max_abs_task_row_primary_difference": 0.0,
+      "elapsed_seconds": 80.93779619317502,
+      "peak_allocated_bytes": 7110183424,
+      "peak_reserved_bytes": 7790919680,
+      "all_state_checks_passed": true
+    },
+    "source_repeat": {
+      "role": "exact identity",
+      "changed_predictions_or_completions": 0,
+      "task_row_counts": {
+        "counterfact": 12,
+        "hotpotqa": 4,
+        "fever": 4,
+        "bios_gender": 4,
+        "bios_profession": 4,
+        "epistemic": 4,
+        "wikidataqa": 4,
+        "truthfulqa": 4
+      },
+      "max_abs_task_row_CE_difference": 0.0,
+      "max_abs_task_row_primary_difference": 0.0,
+      "elapsed_seconds": 80.6275371266529,
+      "peak_allocated_bytes": 7110183424,
+      "peak_reserved_bytes": 7790919680,
+      "all_state_checks_passed": true
+    },
+    "dense_svd": {
+      "role": "floating-point reconstruction",
+      "changed_predictions_or_completions": 0,
+      "task_row_counts": {
+        "counterfact": 12,
+        "hotpotqa": 4,
+        "fever": 4,
+        "bios_gender": 4,
+        "bios_profession": 4,
+        "epistemic": 4,
+        "wikidataqa": 4,
+        "truthfulqa": 4
+      },
+      "max_abs_task_row_CE_difference": 0.00010728836059570312,
+      "max_abs_task_row_primary_difference": 9.108989276473967e-06,
+      "elapsed_seconds": 89.23011325113475,
+      "peak_allocated_bytes": 7110183424,
+      "peak_reserved_bytes": 7786725376,
+      "all_state_checks_passed": true
+    },
+    "factorized_open": {
+      "role": "floating-point reconstruction",
+      "changed_predictions_or_completions": 0,
+      "task_row_counts": {
+        "counterfact": 12,
+        "hotpotqa": 4,
+        "fever": 4,
+        "bios_gender": 4,
+        "bios_profession": 4,
+        "epistemic": 4,
+        "wikidataqa": 4,
+        "truthfulqa": 4
+      },
+      "max_abs_task_row_CE_difference": 0.00010347366333007812,
+      "max_abs_task_row_primary_difference": 6.15076631101108e-06,
+      "elapsed_seconds": 152.73330572526902,
+      "peak_allocated_bytes": 8520845824,
+      "peak_reserved_bytes": 9200205824,
+      "all_state_checks_passed": true
+    },
+    "independent_near_open": {
+      "role": "intentional initialization effect",
+      "changed_predictions_or_completions": 10,
+      "task_row_counts": {
+        "counterfact": 12,
+        "hotpotqa": 4,
+        "fever": 4,
+        "bios_gender": 4,
+        "bios_profession": 4,
+        "epistemic": 4,
+        "wikidataqa": 4,
+        "truthfulqa": 4
+      },
+      "max_abs_task_row_CE_difference": 0.15671968460083008,
+      "max_abs_task_row_primary_difference": 1.0,
+      "elapsed_seconds": 152.67409440036863,
+      "peak_allocated_bytes": 8520845824,
+      "peak_reserved_bytes": 9200205824,
+      "all_state_checks_passed": true
+    },
+    "cutoff_near_open": {
+      "role": "intentional initialization effect",
+      "changed_predictions_or_completions": 1,
+      "task_row_counts": {
+        "counterfact": 12,
+        "hotpotqa": 4,
+        "fever": 4,
+        "bios_gender": 4,
+        "bios_profession": 4,
+        "epistemic": 4,
+        "wikidataqa": 4,
+        "truthfulqa": 4
+      },
+      "max_abs_task_row_CE_difference": 0.05528593063354492,
+      "max_abs_task_row_primary_difference": 0.011268435114870023,
+      "elapsed_seconds": 146.800646093674,
+      "peak_allocated_bytes": 8520286720,
+      "peak_reserved_bytes": 9200205824,
+      "all_state_checks_passed": true
+    },
+    "lora_zero": {
+      "role": "exact identity",
+      "changed_predictions_or_completions": 0,
+      "task_row_counts": {
+        "counterfact": 12,
+        "hotpotqa": 4,
+        "fever": 4,
+        "bios_gender": 4,
+        "bios_profession": 4,
+        "epistemic": 4,
+        "wikidataqa": 4,
+        "truthfulqa": 4
+      },
+      "max_abs_task_row_CE_difference": 0.0,
+      "max_abs_task_row_primary_difference": 0.0,
+      "elapsed_seconds": 100.86425674054772,
+      "peak_allocated_bytes": 7112935936,
+      "peak_reserved_bytes": 7795113984,
+      "all_state_checks_passed": true
+    }
+  },
+  "required_CE_failures": {
+    "dense_svd": [
+      {
+        "task": "bios_profession",
+        "example_id": "bios_profession:dev:46",
+        "token_mean_CE_difference": 0.00010728836059570312,
+        "primary_score_difference": 0.0,
+        "prediction_equal": true
+      }
+    ],
+    "factorized_open": [
+      {
+        "task": "bios_profession",
+        "example_id": "bios_profession:dev:46",
+        "token_mean_CE_difference": 0.00010347366333007812,
+        "primary_score_difference": 0.0,
+        "prediction_equal": true
+      }
+    ]
+  },
+  "cpu_probe": {
+    "reference": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/diagnostics/fp64-svd-cast-probe-r1.json",
+      "sha256": "2c8b2af087800de4ef8adc67b3b110f8685f1919bd6807a33e4bc553ec12ab03"
+    },
+    "values": {
+      "diagnostic_only": true,
+      "target": "model.layers.4.mlp.up_proj",
+      "shape": [
+        6144,
+        2048
+      ],
+      "rank": 2048,
+      "source_script_sha256": "9d96ba37b59aaf5f3cbc192eb9fc3b8877d1441add4939907e27c7ccc4e742ae",
+      "model_identity_sha256": "0ce20df5718d4eaaaf8f453b86e22db7b3b096411200d016a07499752d5b59ae",
+      "source_weight_sha256": "b190b6048ffeb4d20baf16fef330398a95cd6bf27a653b373816d41409819348",
+      "old_factor_reference": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/1.7B/original-factors-v1/model.layers.4.mlp.up_proj.pt",
+        "sha256": "8d680c24f38524dc7c745c2c6afd9d01236268d570d93cdd1f0542f6df1d9758"
+      },
+      "operation": "torch.linalg.svd(original_FP32_weight.float64(), full_matrices=False) on CPU; cast all full-rank factors back to FP32 before reconstruction",
+      "driver": "CPU default, matching maintained torch.linalg.svd driver selection",
+      "threads": 8,
+      "torch_version": "2.14.1+cu126",
+      "old_FP32_factor_FP32_matmul_relative_error_FP64_reduction": 2.796806584547386e-06,
+      "new_FP64_factor_FP64_matmul_relative_error": 4.76814208274053e-15,
+      "new_FP32_cast_factor_FP32_matmul_relative_error_FP64_reduction": 3.715602766563539e-07,
+      "new_FP32_cast_factor_FP64_matmul_relative_error": 4.3409614644657816e-08,
+      "old_maintained_FP32_guard_relative_error": 2.798565901684924e-06,
+      "new_maintained_FP32_guard_relative_error": 3.712359841756552e-07,
+      "reconstruction_error_improvement_ratio": 7.527194805956281,
+      "new_factor_shapes": {
+        "U": [
+          6144,
+          2048
+        ],
+        "s": [
+          2048
+        ],
+        "Vh": [
+          2048,
+          2048
+        ]
+      },
+      "new_factor_tensor_sha256": {
+        "U": "16d0e4943b73d3b19db84642766738e25f2802143263d9f412104ded7267cdc2",
+        "s": "f320587639fa35b2442d77c842c654e8e8ac37673e2298c9a70f552caa8a8e91",
+        "Vh": "98c58fce4778632a5c0a40822c777da7c9925734381ebdfa40fa45054a986b0f"
+      },
+      "new_factor_storage_dtype": "float32",
+      "svd_seconds": 2.25609499681741,
+      "elapsed_seconds": 4.223093247972429,
+      "process_peak_rss_kib": 1313560,
+      "original_factor_files_unchanged": true,
+      "new_factors_saved_or_installed": false,
+      "model_executed": false,
+      "gpu_used": false,
+      "accepted_roundoff": false,
+      "scope_limit": "One matrix only; no claim that fixed task CE checks pass for a rebuilt full model. No original basis, weights, running code, or execution precision changed."
+    }
+  },
+  "higher_accuracy_preparation_proposal": {
+    "reference": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/diagnostics/higher-accuracy-preparation-proposal-r1.json",
+      "sha256": "625e8e345fd7a6b6ced07810a548135756357780be580e6130217ce5f40b62b2"
+    },
+    "status": "Review-only plan; executable preparation source/command not yet implemented or sealed; no full preparation launched"
+  },
+  "limitations": [
+    "Collection success is not scientific qualification",
+    "Original strict flags and required CE failures retained",
+    "Near-open prediction and CE changes are intentional initialization effects, not reconstruction identity tests",
+    "No fitting, assessment, 4B GPU control or new scientific acceptance authorized",
+    "The single-matrix FP64 SVD probe does not prove full-model CE checks will pass"
+  ]
+}

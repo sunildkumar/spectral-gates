@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "status": "DO NOT MERGE \u2014 original required CE criterion failed; diagnostic recovery sealed, not launched",
+  "failed_criterion": {
+    "form": "dense_svd",
+    "check": "all_task_CE_floor",
+    "expected_per_row_CE_bound": 0.0001,
+    "affected_row": {
+      "task": "bios_profession",
+      "example_id": "bios_profession:dev:46",
+      "group_id": "bios:b1bf75653d450459baa3977e453b6adeb08e8bbd453f89a7a977e89e1b5b61b7",
+      "source_nll": 6.103207111358643,
+      "dense_nll": 6.103314399719238,
+      "answer_tokens": 1,
+      "token_mean_CE_difference": 0.00010728836059570312,
+      "source_prediction_index": 7,
+      "dense_prediction_index": 7,
+      "source_top_two_candidate_logprob_gap": 0.5681056976318359,
+      "candidate_metric_independently_recomputed": true,
+      "candidate_tokens_identical": true
+    },
+    "predictions_compared": 40,
+    "all_predictions_identical": true,
+    "maximum_primary_score_difference": 9.108989276473967e-06,
+    "maximum_task_selection_CE_difference": 6.54458999633789e-05
+  },
+  "failed_evidence": {
+    "comparison_path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/1.7B/prediction-controls-4090-r1/dense_svd/comparison-versus-source.json",
+    "comparison_sha256": "c77be7f206b242e39c7c63b49b4ced491365fb26c375b6af4c1c42f8f0695a43",
+    "failure_path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/1.7B/prediction-controls-4090-r1/failure.json",
+    "failure_sha256": "3733c7f7bcc19adbfb896ee18564760c636f0c884ae037c4cdea9de2d9305101"
+  },
+  "cpu_diagnostic": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/diagnostics/ce-roundoff-cpu-r1.json",
+    "sha256": "a2bc25dfaf50d21367cd9106f0611b0d7cae86de643b428029ad40ff50474dd6",
+    "representative_weight": {
+      "target": "model.layers.4.mlp.up_proj",
+      "selection_rule": "largest recorded passing CPU weight reconstruction residual; no task/assessment selection",
+      "shape": [
+        6144,
+        2048
+      ],
+      "source_weight_sha256": "b190b6048ffeb4d20baf16fef330398a95cd6bf27a653b373816d41409819348",
+      "factor_reference": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/1.7B/original-factors-v1/model.layers.4.mlp.up_proj.pt",
+        "sha256": "8d680c24f38524dc7c745c2c6afd9d01236268d570d93cdd1f0542f6df1d9758"
+      },
+      "FP32_reconstruction_relative_error": 2.796806584547386e-06,
+      "same_saved_factors_FP64_reconstruction_relative_error": 2.7724381855933926e-06,
+      "FP32_matmul_difference_from_FP64_relative": 3.6883842423880534e-07,
+      "final_FP32_cast_difference_relative": 2.531261007105541e-08,
+      "stored_basis_and_values_unchanged": true
+    },
+    "max_fixed_fixture_loss_reduction_difference": 4.647245019917534e-07,
+    "scope_limit": "Saved fixed QA/FEVER numerical fixtures contain logits; the failed Bios row has scorer NLLs only. This does not isolate that row causally or waive its failed bound.",
+    "elapsed_seconds": 3.2415414666756988,
+    "factors_changed": false,
+    "new_SVD_computed": false
+  },
+  "recovery": {
+    "plan": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/control-recovery-r3/plan.json",
+      "sha256": "73ae5938233aeb5046a556d70ad1ea8b11f97adce41157842564f33d5c7d9daf"
+    },
+    "source_manifest": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/sources/phased-controls-r3/source-manifest.json",
+      "sha256": "c41180407dbb47eb111905d7d2eeec8dfc88293910462b2768855635cc808946"
+    },
+    "lead_head": "58f68f09e71d5508c68787170e8dac5fa7d15995",
+    "preparation_code_head": "da5378e852c957b10c672de5b9a0990dd5145749",
+    "script": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/control-recovery-r3/run-1.7B-diagnostic.sh",
+      "sha256": "4ebdc8841043e6d7a9a499c33b9dd8d2a17777818bc5c4b01a5a171a47b71411"
+    },
+    "mode": "--collect-ce-violations",
+    "output": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/1.7B/prediction-controls-4090-r2-diagnostic",
+    "console": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/1.7B/prediction-controls-4090-r2-diagnostic-console.log",
+    "cpu_tests": {
+      "local": "31 passed in 38.91s",
+      "final_sealed_recovery_tests": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/control-recovery-r3-tests.log",
+        "sha256": "bf091aeae98dd9a20e5dde35b13a6559f7a617509bce8c3fa20823de56664709",
+        "result": "3 new recovery cases passed; 17 unchanged control cases deselected"
+      }
+    },
+    "original_thresholds_unchanged": true,
+    "failed_flags_preserved": true,
+    "candidate_policy": "Any original criterion false keeps its raw/candidate flag false and aggregate roundoff_candidate_checks_passed=false; accepted_roundoff always false",
+    "launch_status": "NOT LAUNCHED; exact root/029 review and resource allocation required"
+  },
+  "accepted_roundoff": false
+}

@@ -1,0 +1,466 @@
+{
+  "plan": "344a62143cde5a1b202660fc489d11e570f2f9685beca4ee3b1a4678ecfe3164",
+  "bootstrap": {
+    "draws": 2000,
+    "seed": 34025,
+    "unit": "destination assessment group"
+  },
+  "folds": [
+    {
+      "task": "counterfact",
+      "scores": {
+        "base": 0.18115942028985507,
+        "open": 0.18115942028985507,
+        "median": 0.21090770404271547,
+        "random-34001": 0.17124332570556827,
+        "random-34002": 0.17887109077040428,
+        "random-34003": 0.17887109077040428,
+        "random-34004": 0.15980167810831428,
+        "donor-hotpotqa": 0.2048054919908467,
+        "donor-fever": 0.17200610221205187,
+        "donor-bios_gender": 0.15331807780320367,
+        "donor-bios_profession": 0.14721586575133486,
+        "donor-epistemic": 0.16590389016018306,
+        "donor-wikidataqa": 0.37719298245614036,
+        "donor-truthfulqa": 0.18878718535469108
+      },
+      "groups": 874,
+      "weighted_perturbation_norms": {
+        "open": 0.0,
+        "median": 6.875199394347014,
+        "random-34001": 6.868920581447566,
+        "random-34002": 6.9037101197564334,
+        "random-34003": 6.876507928066141,
+        "random-34004": 6.880006268221911,
+        "donor-hotpotqa": 60.9451379931597,
+        "donor-fever": 68.26551681917802,
+        "donor-bios_gender": 52.4497021370808,
+        "donor-bios_profession": 108.37470862204931,
+        "donor-epistemic": 26.145646585444396,
+        "donor-wikidataqa": 100.53795786458014,
+        "donor-truthfulqa": 52.31986933776466
+      },
+      "random_norm_relative_mismatch": {
+        "random-34001": 0.0009132553893070832,
+        "random-34002": 0.004146894333400976,
+        "random-34003": 0.00019032665731896282,
+        "random-34004": 0.0006991613768830543
+      },
+      "any_random_norm_mismatch_over_tolerance": false,
+      "median_vs_base": {
+        "delta": 0.029748283752860413,
+        "ci95": [
+          0.020976353928299007,
+          0.038520213577421816
+        ]
+      },
+      "median_vs_mean_random": {
+        "delta": 0.038710907704042716,
+        "ci95": [
+          0.02917381769641495,
+          0.048438691838291366
+        ]
+      }
+    },
+    {
+      "task": "hotpotqa",
+      "scores": {
+        "base": 0.10707803992740472,
+        "open": 0.10707803992740472,
+        "median": 0.13294010889292196,
+        "random-34001": 0.10344827586206896,
+        "random-34002": 0.10390199637023594,
+        "random-34003": 0.10571687840290381,
+        "random-34004": 0.10344827586206896,
+        "donor-counterfact": 0.061252268602540835,
+        "donor-fever": 0.10390199637023594,
+        "donor-bios_gender": 0.09528130671506352,
+        "donor-bios_profession": 0.07667876588021778,
+        "donor-epistemic": 0.12749546279491833,
+        "donor-wikidataqa": 0.10526315789473684,
+        "donor-truthfulqa": 0.11070780399274047
+      },
+      "groups": 2204,
+      "weighted_perturbation_norms": {
+        "open": 0.0,
+        "median": 8.743185032477127,
+        "random-34001": 8.722750315746296,
+        "random-34002": 8.72123361559876,
+        "random-34003": 8.764336463485918,
+        "random-34004": 8.646479693313976,
+        "donor-counterfact": 123.22263636043931,
+        "donor-fever": 68.26551681917802,
+        "donor-bios_gender": 52.4497021370808,
+        "donor-bios_profession": 108.37470862204931,
+        "donor-epistemic": 26.145646585444396,
+        "donor-wikidataqa": 100.53795786458014,
+        "donor-truthfulqa": 52.31986933776466
+      },
+      "random_norm_relative_mismatch": {
+        "random-34001": 0.0023372165469362585,
+        "random-34002": 0.002510688816126837,
+        "random-34003": 0.0024191905959009973,
+        "random-34004": 0.01106065338934641
+      },
+      "any_random_norm_mismatch_over_tolerance": false,
+      "median_vs_base": {
+        "delta": 0.02586206896551724,
+        "ci95": [
+          0.016333938294010888,
+          0.036297640653357534
+        ]
+      },
+      "median_vs_mean_random": {
+        "delta": 0.028811252268602542,
+        "ci95": [
+          0.020187726860254086,
+          0.03799909255898366
+        ]
+      }
+    },
+    {
+      "task": "fever",
+      "scores": {
+        "base": 0.5229124236252546,
+        "open": 0.5229124236252546,
+        "median": 0.4964358452138493,
+        "random-34001": 0.5692464358452138,
+        "random-34002": 0.5137474541751528,
+        "random-34003": 0.5117107942973523,
+        "random-34004": 0.5427698574338086,
+        "donor-counterfact": 0.5804480651731161,
+        "donor-hotpotqa": 0.5498981670061099,
+        "donor-bios_gender": 0.5346232179226069,
+        "donor-bios_profession": 0.5142566191446029,
+        "donor-epistemic": 0.48727087576374745,
+        "donor-wikidataqa": 0.48523421588594706,
+        "donor-truthfulqa": 0.48268839103869654
+      },
+      "groups": 1964,
+      "weighted_perturbation_norms": {
+        "open": 0.0,
+        "median": 8.85381711561865,
+        "random-34001": 8.471353242203048,
+        "random-34002": 8.530383678696586,
+        "random-34003": 8.546565297944406,
+        "random-34004": 8.634953673062528,
+        "donor-counterfact": 123.22263636043931,
+        "donor-hotpotqa": 60.9451379931597,
+        "donor-bios_gender": 52.4497021370808,
+        "donor-bios_profession": 108.37470862204931,
+        "donor-epistemic": 26.145646585444396,
+        "donor-wikidataqa": 100.53795786458014,
+        "donor-truthfulqa": 52.31986933776466
+      },
+      "random_norm_relative_mismatch": {
+        "random-34001": 0.04319762520742764,
+        "random-34002": 0.03653039504865183,
+        "random-34003": 0.03470275178061152,
+        "random-34004": 0.024719670589313885
+      },
+      "any_random_norm_mismatch_over_tolerance": false,
+      "median_vs_base": {
+        "delta": -0.026476578411405296,
+        "ci95": [
+          -0.035654276985743374,
+          -0.01680244399185336
+        ]
+      },
+      "median_vs_mean_random": {
+        "delta": -0.037932790224032585,
+        "ci95": [
+          -0.04760692464358452,
+          -0.0280040733197556
+        ]
+      }
+    },
+    {
+      "task": "bios_gender",
+      "scores": {
+        "base": 0.7626092804303968,
+        "open": 0.7626092804303968,
+        "median": 0.8767652992602556,
+        "random-34001": 0.8270006724949562,
+        "random-34002": 0.7977471418964358,
+        "random-34003": 0.7642905178211163,
+        "random-34004": 0.8301950235373234,
+        "median-without-other-bios": 0.8937457969065232,
+        "donor-counterfact": 0.851714862138534,
+        "donor-hotpotqa": 0.9700739744451916,
+        "donor-fever": 0.9793207800941492,
+        "donor-bios_profession": 0.6234028244788165,
+        "donor-epistemic": 0.8244788164088769,
+        "donor-wikidataqa": 0.7938802958977808,
+        "donor-truthfulqa": 0.5084061869535978
+      },
+      "groups": 5945,
+      "weighted_perturbation_norms": {
+        "open": 0.0,
+        "median": 8.379874688338397,
+        "random-34001": 7.970641367133954,
+        "random-34002": 8.020549713326856,
+        "random-34003": 8.082575894747952,
+        "random-34004": 8.074431277215727,
+        "median-without-other-bios": 10.736415349845341,
+        "donor-counterfact": 123.22263636043931,
+        "donor-hotpotqa": 60.9451379931597,
+        "donor-fever": 68.26551681917802,
+        "donor-bios_profession": 108.37470862204931,
+        "donor-epistemic": 26.145646585444396,
+        "donor-wikidataqa": 100.53795786458014,
+        "donor-truthfulqa": 52.31986933776466
+      },
+      "random_norm_relative_mismatch": {
+        "random-34001": 0.048835255469146854,
+        "random-34002": 0.042879516505370266,
+        "random-34003": 0.035477713527646365,
+        "random-34004": 0.03644963946152222
+      },
+      "any_random_norm_mismatch_over_tolerance": false,
+      "median_vs_base": {
+        "delta": 0.11415601882985878,
+        "ci95": [
+          0.10591662073940092,
+          0.12256220578345663
+        ]
+      },
+      "median_vs_mean_random": {
+        "delta": 0.07195696032279758,
+        "ci95": [
+          0.06623129269904635,
+          0.0777545560965434
+        ]
+      }
+    },
+    {
+      "task": "bios_profession",
+      "scores": {
+        "base": 0.793163585629578,
+        "open": 0.793163585629578,
+        "median": 0.7893268224625044,
+        "random-34001": 0.7840948726892222,
+        "random-34002": 0.7858388559469829,
+        "random-34003": 0.7788629229159401,
+        "random-34004": 0.7865364492500871,
+        "median-without-other-bios": 0.7963027554935472,
+        "donor-counterfact": 0.1276595744680851,
+        "donor-hotpotqa": 0.7942099755842343,
+        "donor-fever": 0.7638646668991977,
+        "donor-bios_gender": 0.7282874084408789,
+        "donor-epistemic": 0.7767701430066272,
+        "donor-wikidataqa": 0.6376002790373212,
+        "donor-truthfulqa": 0.7795605162190443
+      },
+      "groups": 2864,
+      "weighted_perturbation_norms": {
+        "open": 0.0,
+        "median": 7.605960611613016,
+        "random-34001": 7.552915028279474,
+        "random-34002": 7.4646779678880915,
+        "random-34003": 7.6508018071488095,
+        "random-34004": 7.525948350393558,
+        "median-without-other-bios": 10.736415349845341,
+        "donor-counterfact": 123.22263636043931,
+        "donor-hotpotqa": 60.9451379931597,
+        "donor-fever": 68.26551681917802,
+        "donor-bios_gender": 52.4497021370808,
+        "donor-epistemic": 26.145646585444396,
+        "donor-wikidataqa": 100.53795786458014,
+        "donor-truthfulqa": 52.31986933776466
+      },
+      "random_norm_relative_mismatch": {
+        "random-34001": 0.006974212205694287,
+        "random-34002": 0.018575253138861866,
+        "random-34003": 0.005895533493472049,
+        "random-34004": 0.010519678618541936
+      },
+      "any_random_norm_mismatch_over_tolerance": false,
+      "median_vs_base": {
+        "delta": -0.0038367631670735963,
+        "ci95": [
+          -0.010125698324022346,
+          0.0027903732124171608
+        ]
+      },
+      "median_vs_mean_random": {
+        "delta": 0.0054935472619462855,
+        "ci95": [
+          0.0003487784407976262,
+          0.010638297872340425
+        ]
+      }
+    },
+    {
+      "task": "epistemic",
+      "scores": {
+        "base": 0.5266666666666666,
+        "open": 0.5266666666666666,
+        "median": 0.4766666666666667,
+        "random-34001": 0.5666666666666667,
+        "random-34002": 0.56,
+        "random-34003": 0.53,
+        "random-34004": 0.5566666666666666,
+        "donor-counterfact": 0.44666666666666666,
+        "donor-hotpotqa": 0.48,
+        "donor-fever": 0.59,
+        "donor-bios_gender": 0.5866666666666667,
+        "donor-bios_profession": 0.41,
+        "donor-wikidataqa": 0.5666666666666667,
+        "donor-truthfulqa": 0.5866666666666667
+      },
+      "groups": 300,
+      "weighted_perturbation_norms": {
+        "open": 0.0,
+        "median": 9.504733356108202,
+        "random-34001": 9.179278461550561,
+        "random-34002": 9.210536629371832,
+        "random-34003": 9.268884270148277,
+        "random-34004": 9.252748394360403,
+        "donor-counterfact": 123.22263636043931,
+        "donor-hotpotqa": 60.9451379931597,
+        "donor-fever": 68.26551681917802,
+        "donor-bios_gender": 52.4497021370808,
+        "donor-bios_profession": 108.37470862204931,
+        "donor-wikidataqa": 100.53795786458014,
+        "donor-truthfulqa": 52.31986933776466
+      },
+      "random_norm_relative_mismatch": {
+        "random-34001": 0.034241349269255185,
+        "random-34002": 0.030952654400063208,
+        "random-34003": 0.024813856120262157,
+        "random-34004": 0.026511523501694247
+      },
+      "any_random_norm_mismatch_over_tolerance": false,
+      "median_vs_base": {
+        "delta": -0.05,
+        "ci95": [
+          -0.10666666666666667,
+          0.006666666666666667
+        ]
+      },
+      "median_vs_mean_random": {
+        "delta": -0.07666666666666666,
+        "ci95": [
+          -0.1425,
+          -0.010833333333333334
+        ]
+      }
+    },
+    {
+      "task": "wikidataqa",
+      "scores": {
+        "base": 0.3170212765957447,
+        "open": 0.3170212765957447,
+        "median": 0.39893617021276595,
+        "random-34001": 0.28617021276595744,
+        "random-34002": 0.324822695035461,
+        "random-34003": 0.31453900709219856,
+        "random-34004": 0.2918439716312057,
+        "donor-counterfact": 0.5819148936170213,
+        "donor-hotpotqa": 0.5393617021276595,
+        "donor-fever": 0.38652482269503546,
+        "donor-bios_gender": 0.40638297872340423,
+        "donor-bios_profession": 0.2049645390070922,
+        "donor-epistemic": 0.325177304964539,
+        "donor-truthfulqa": 0.4347517730496454
+      },
+      "groups": 2820,
+      "weighted_perturbation_norms": {
+        "open": 0.0,
+        "median": 7.312700566995563,
+        "random-34001": 7.279884800456704,
+        "random-34002": 7.279568035770409,
+        "random-34003": 7.327629729322619,
+        "random-34004": 7.286670466354892,
+        "donor-counterfact": 123.22263636043931,
+        "donor-hotpotqa": 60.9451379931597,
+        "donor-fever": 68.26551681917802,
+        "donor-bios_gender": 52.4497021370808,
+        "donor-bios_profession": 108.37470862204931,
+        "donor-epistemic": 26.145646585444396,
+        "donor-truthfulqa": 52.31986933776466
+      },
+      "random_norm_relative_mismatch": {
+        "random-34001": 0.004487503110269115,
+        "random-34002": 0.004530820169868704,
+        "random-34003": 0.002041538852887817,
+        "random-34004": 0.00355957425060628
+      },
+      "any_random_norm_mismatch_over_tolerance": false,
+      "median_vs_base": {
+        "delta": 0.08191489361702127,
+        "ci95": [
+          0.06950354609929078,
+          0.09468085106382979
+        ]
+      },
+      "median_vs_mean_random": {
+        "delta": 0.09459219858156029,
+        "ci95": [
+          0.08297872340425531,
+          0.10647384751773048
+        ]
+      }
+    },
+    {
+      "task": "truthfulqa",
+      "scores": {
+        "base": 0.4630793124774443,
+        "open": 0.46307976185524424,
+        "median": 0.45081440627516817,
+        "random-34001": 0.45652916292362244,
+        "random-34002": 0.46920073790140554,
+        "random-34003": 0.4606333092145192,
+        "random-34004": 0.4586182837971925,
+        "donor-counterfact": 0.4766789726118756,
+        "donor-hotpotqa": 0.45119687418258936,
+        "donor-fever": 0.44435583963778374,
+        "donor-bios_gender": 0.43513447885678586,
+        "donor-bios_profession": 0.48054135682807847,
+        "donor-epistemic": 0.47709831814969156,
+        "donor-wikidataqa": 0.44655793685963646
+      },
+      "groups": 124,
+      "weighted_perturbation_norms": {
+        "open": 0.0,
+        "median": 8.908834326161239,
+        "random-34001": 8.558573476976793,
+        "random-34002": 8.703464703495635,
+        "random-34003": 8.673155489907737,
+        "random-34004": 8.673171499206083,
+        "donor-counterfact": 123.22263636043931,
+        "donor-hotpotqa": 60.9451379931597,
+        "donor-fever": 68.26551681917802,
+        "donor-bios_gender": 52.4497021370808,
+        "donor-bios_profession": 108.37470862204931,
+        "donor-epistemic": 26.145646585444396,
+        "donor-wikidataqa": 100.53795786458014
+      },
+      "random_norm_relative_mismatch": {
+        "random-34001": 0.03931612558512704,
+        "random-34002": 0.023052356250752744,
+        "random-34003": 0.026454508819567936,
+        "random-34004": 0.026452711805754505
+      },
+      "any_random_norm_mismatch_over_tolerance": false,
+      "median_vs_base": {
+        "delta": -0.012264906202276145,
+        "ci95": [
+          -0.015917010252982054,
+          -0.00870485908239322
+        ]
+      },
+      "median_vs_mean_random": {
+        "delta": -0.010430967184016721,
+        "ci95": [
+          -0.013952841883237177,
+          -0.0070297438799257934
+        ]
+      }
+    }
+  ],
+  "equal_task_mean_deltas": {
+    "median_vs_base": 0.019887877173062833,
+    "median_vs_mean_random": 0.014316805258029182
+  }
+}

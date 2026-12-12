@@ -1,0 +1,34 @@
+{
+  "methods": {
+    "independent": {
+      "result_sha256": "e4e72a16ce99255512dc8068b1cff23993ff566109c98322ae880039bd6d0969",
+      "optimizer_steps": 200
+    },
+    "lora-r1": {
+      "result_sha256": "be6b570f9f6cca2d92910d8d9de7b4cb2ea16d5f862d49b82bac8fd45b36ceb5",
+      "optimizer_steps": 200
+    },
+    "lora-r8": {
+      "result_sha256": "0f33e2aecc042d409fef9f348c14fbbc05622615abd547e7c6786e22b708b041",
+      "optimizer_steps": 200
+    },
+    "laser-compose": {
+      "result_sha256": "ce3756bdd7530db678793e9fa37e2ee5601d3924ee4bb69000c1a18e44c6e7a0",
+      "baseline_sha256": "d183513fe8eac20ea3d0bbc12e34f368b36c11d0166fb3000d2038c14942b4c1",
+      "base_test_sha256": "66beed6a911fbb06bf1c80edb34a0874da0778ad90f92049d20546c1fbba9b13",
+      "ordered_raw_trace_sha256": "d4a0daedc00cd8e8246d797ea8c959c8907d8ca4910da8e01bd52e1ccda3ee08",
+      "matrices": 84,
+      "candidates": 588,
+      "edits": 17,
+      "first_reached_final_validation_candidate": 581,
+      "search_flops": 102672613445799936,
+      "scoring_flops": 102671174899335168,
+      "construction_flops": 1438546464768
+    }
+  },
+  "fitting_exposure": {
+    "ordered_ids_sha256": "3221b4746a5def154b14698c7c9595a0957124d210e3d425b16d30576c01cdfa",
+    "input_tokens": 708343,
+    "examples": 25458
+  }
+}

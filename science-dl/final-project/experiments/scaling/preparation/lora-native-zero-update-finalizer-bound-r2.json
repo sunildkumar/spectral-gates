@@ -1,0 +1,115 @@
+{
+  "status": "Exact zero-update native-LoRA finalizer bound and CPU preflight PASS; root029 exact review/fresh resource admission pending; not launched",
+  "plan": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-LoRA-firstfit-finalization-r2/plan.json",
+    "sha256": "484f28dcb441cf9bdf9949c515800ca476ca32aff75e5b1a131286861d5f9fcb"
+  },
+  "plan_identity_sha256": "88b11b164eb4886a6f7f834308c019d73ca0ece381930668ef047279155b7fc8",
+  "source": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-LoRA-prefit-prefix-preparation-r2/sources/d07706306b7e50b2322010ca2e35447731bff592/source-manifest.json",
+    "sha256": "11bf8215e3f7d94ded04d292d8aa9d680228b8d631fe3c42da79e05a85cdf013"
+  },
+  "native_finalizer_code": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-LoRA-prefit-prefix-preparation-r2/sources/d07706306b7e50b2322010ca2e35447731bff592/finalize_lora_first4b.py",
+    "sha256": "c0727f037eea2427a1d44161226ace8ec0a48b96ad527e5d48f53af6e2e64b91"
+  },
+  "native_code_unchanged_from_previously_reviewed_source": true,
+  "launcher": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-LoRA-firstfit-finalization-r2/commands/run-finalizer-B1GPU1.sh",
+    "sha256": "866b163c626eb7c4cee633a69e8a4edd8643ebae5fcae9202730cbfb651af4ce"
+  },
+  "metadata_binder": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-LoRA-firstfit-finalization-r2/prepare-finalizer.py",
+    "sha256": "84d86c795970c6143dfa4d437a0ca320d064f1cb74312247ae00db610ba56188"
+  },
+  "proof_plan": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-LoRA-prefit-prefix-preparation-r2/prefit-prefix-proof-PREPARED-plan.json",
+    "sha256": "755524e589415b6a10ad19f48b3453963d7ff0a77e5b5f0f61a8e928cfebac4f"
+  },
+  "own_actual_proof_comparison": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-LoRA-prefit-prefix-proof-PROPOSED-r1/actual-comparison/comparison.json",
+    "sha256": "874779f3120c0e683c94ec89c845aa446abff315dc19243b868cbb1ef664c546"
+  },
+  "actual029_full_verdict": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/audit/4B-LoRA-prefit-prefix-r2-actual-proof-r1/verdict.json",
+    "sha256": "b1a9e5ceca57e9d56d04247c90286412f76a8f94890010c0f0c35271d1c4b20e"
+  },
+  "raw_CPU_inspection": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-LoRA-prefix-R2-actual-CPU-r1/CPU-raw-proof-inspection.json",
+    "sha256": "b673b2c18e26281c30be5f826a49c53acaa8d3366295c2cd9cac6b18fae39118"
+  },
+  "prior_cold_failure": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-LoRA-controlled-proof-r1/actual-comparison/comparison.json",
+    "sha256": "b2933a88bbaa0bfc8896ff7474b6bbe59c7d7d777706f0b19dd6d82f8e396d26"
+  },
+  "inputs_count": 22,
+  "input_reference_map_sha256": "7a62b34388af4d30097bfcf5d66aa4d653f7e359b0444346342825b12b260ad2",
+  "original_archive_files": 70,
+  "original_archive_hash_map_sha256": "f3dc4f7f78ee826b1133e756238d21969eb068a251de05d22ae2f875d6126685",
+  "source_files": 211,
+  "base_files_unchanged": 207,
+  "proof_cost": {
+    "started_unix": 1793447836.478734,
+    "finished_unix": 1793448989.1148543,
+    "elapsed_seconds": 1152.6361199840903,
+    "completed_prefix_forwards": 264,
+    "partial_prefix_forward_upper_bound": 0,
+    "completed_new_optimizer_updates": 2,
+    "reported_new_training_examples": 256,
+    "maximum_top_level_forwards": 520,
+    "maximum_new_updates": 2,
+    "scope": "Wall time includes loading/hashing/observations. Partial-phase counts are bounded, not inferred exact forwards."
+  },
+  "finalizer_budget": {
+    "optimizer_updates": 0,
+    "training_forwards": 0,
+    "assessment_role": "fever/assessment",
+    "dense_assessment_rows": 1964,
+    "candidate_forwards_batch1": 3928,
+    "selected_initial_final_rescoring_forwards": 0,
+    "cross_method_base_reuse": false,
+    "separate_actual_finalization_acceptance_required": true
+  },
+  "selected_step": 144,
+  "final_step": 198,
+  "original_failure_preserved": true,
+  "all5_native_snapshots_216adapter_tensors_validated": true,
+  "CPU_checks": {
+    "PREFLIGHT": {
+      "exit_code": 0,
+      "log": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-LoRA-firstfit-finalization-r2/exact-CPU-preflight.log",
+        "sha256": "3e393d5431c54f27728ead67c16dc0dc57448065f29ed645f9b912e0c1741b66"
+      }
+    },
+    "LEASE": {
+      "exit_code": 0,
+      "log": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-LoRA-firstfit-finalization-r2/exact-CPU-lease.log",
+        "sha256": "c8f44b53b0cddd24e508b17c8058325eee7737ff27bb413e12f9dd4505ac4842"
+      }
+    }
+  },
+  "fresh_lease_readonly_observation": "released; no GPU/process verification or reservation",
+  "root_must_fresh_verify": [
+    "prior R2 parent3676291 and child exit",
+    "released lease",
+    "B1 physical1 UUIDd6f4515f and no compute applications",
+    "exact bound source/plan/launcher root029 acceptance"
+  ],
+  "root_command_ONLY_AFTER_EXACT_REVIEW_AND_RESOURCE_ADMISSION": "ssh bumbershoot1 bash /millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-LoRA-firstfit-finalization-r2/commands/run-finalizer-B1GPU1.sh 88b11b164eb4886a6f7f834308c019d73ca0ece381930668ef047279155b7fc8",
+  "approval_argument_note": "Finalizer flag named approved-plan-sha256 takes canonical identity88b11b16..., not plan-file SHA484f28dc...",
+  "bash_n": "PASS",
+  "GPU_queries_or_actions_by028": 0,
+  "full_launcher_executed": false,
+  "finalizer_execution_admitted": false,
+  "actual_finalization_accepted": false,
+  "LoRA_remaining7": "CLOSED",
+  "bytehash_equivalent_to_reviewed_2a4d_source": {
+    "finalize_lora_first4b.py": true,
+    "tests/test_lora_firstfit_recovery.py": true
+  },
+  "no_repeated_qualification_or_tests": "Data-only binding to unchanged code/tests; no new qualification/test run for this binding",
+  "pull_request": "https://github.com/sunildkumar/nyu/pull/111",
+  "scientific_gates": "Own prefixR2 proof accepted; separate actual finalization and linked first-fit acceptance remain pending. Original report and cold-proof FAIL retained."
+}

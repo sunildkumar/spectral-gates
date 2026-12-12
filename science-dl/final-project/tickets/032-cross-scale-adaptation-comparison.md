@@ -1,7 +1,25 @@
 # 032: Compare adaptation and interference across model sizes
 
-**Status:** Planned; specification only. **Dependencies:** Verified 030/031 and
-029 final audit, plus reviewed historical 0.6B results from 023–025.
+**DO NOT MERGE — required verification failed.** Strict shared-baseline identity
+remains failed; this descriptive synthesis preserves own controls and failures.
+
+**Status:** Aggregate report and four figures prepared from accepted 0.6B, 1.7B
+and 4B archives: 576 common-transfer cells, 72 native own-task comparisons,
+72 per-source summaries and 45 worst-regression records. All 16 semantic identity
+checks pass separately for native and common-transfer roles; all selected
+example exposures are recovered from archived scalar histories. The
+[report](../experiments/scaling/cross-scale/README.md),
+[parameter/exposure/compute disclosures](../experiments/scaling/cross-scale/compute.md)
+and [artifact index](../experiments/scaling/cross-scale/artifacts.json) retain
+paired intervals, common heatmap scales, exact counts, unknown/excluded costs,
+unequal tuning access and missing LoRA transfer initialization. All four figures
+were visually inspected. Independent 032 arithmetic/identity/visual review and
+ROOT exact publication review are pending; PR108 remains unmerged.
+Geometry/observability and new direction-consistency exploration remain paused.
+**Dependencies:** Accepted native 030/031 and transfer family/input/output audits,
+plus reviewed historical 0.6B results from 023–025; source identities are linked
+from the artifact index.
+
 
 ## Questions and matched evidence
 

@@ -218,11 +218,12 @@ def cpu_executor(tmp_path, monkeypatch, *, failed=None):
     monkeypatch.setattr(campaign, "hardware", lambda device: {"device": "cpu-fixture"})
     monkeypatch.setattr(campaign, "verify_snapshot", lambda plan: None)
     monkeypatch.setattr(campaign, "load_contract", lambda path: (manifest, {}))
-    monkeypatch.setattr(
-        campaign,
-        "task_data",
-        lambda manifest, pools, task, role: fit if role == "fitting" else selection,
-    )
+
+    def frozen_task(manifest, pools, task, role, *, truthfulqa_primary_metric=None):
+        assert truthfulqa_primary_metric is None  # This fixture exercises legacy MC2 selection.
+        return fit if role == "fitting" else selection
+
+    monkeypatch.setattr(campaign, "task_data", frozen_task)
     monkeypatch.setattr(campaign.qg, "load_pretrained", lambda: (model, CharacterTokenizer()))
 
     def install(model, root, formulation):
@@ -319,10 +320,12 @@ def cpu_executor(tmp_path, monkeypatch, *, failed=None):
     return SimpleNamespace(plan=plan, job=job, finished=finished)
 
 
-@pytest.mark.parametrize("mode", ["qualify", "pilot"])
+@pytest.mark.parametrize("mode", ["qualify", "pilot", "pilot-no-replay"])
 def test_peft_uses_shared_executor_without_assessment(tmp_path, monkeypatch, mode):
     import lora_adapters as la
 
+    verify_replay = mode != "pilot-no-replay"
+    mode = "pilot" if not verify_replay else mode
     pytest.importorskip("peft")
     context = cpu_executor(tmp_path, monkeypatch)
     install, checkpoints = la.install_lora, la.LoRACheckpoints
@@ -339,7 +342,11 @@ def test_peft_uses_shared_executor_without_assessment(tmp_path, monkeypatch, mod
         torch.cuda, "get_device_properties", lambda index: SimpleNamespace(total_memory=1000)
     )
     context.job.update(
-        formulation="lora", mode=mode, qualification_selection_groups=1, fitting_diagnostic_limit=8
+        formulation="lora",
+        mode=mode,
+        qualification_selection_groups=1,
+        fitting_diagnostic_limit=8,
+        verify_portable_replay=verify_replay,
     )
     result = campaign.execute(
         context.plan, context.job, mode=mode, approval="fixture", wandb_mode="disabled"
@@ -349,7 +356,11 @@ def test_peft_uses_shared_executor_without_assessment(tmp_path, monkeypatch, mod
     assert result["initial_identity"]["exact_logits"]
     assert result["adaptation"]["identity"]["implementation"] == "huggingface-peft"
     assert result["fitting_diagnostic_membership"]["rows"] == 8
-    assert result["recovery"]["passed"]
+    if verify_replay:
+        assert result["recovery"]["passed"]
+    else:
+        assert result["portable_replay"]["performed"] is False
+        assert "recovery" not in result and "resume" not in result["checks"]
     assert not any("assessment" in key and key != "assessment_used_for_selection" for key in result)
     assert context.finished == [0]
     assert not (tmp_path / "fit-output/registry.json").exists()
@@ -367,6 +378,62 @@ def test_external_factor_reload_rejects_changed_file_without_mutating_model(tmp_
     with pytest.raises(ValueError, match="reference changed"):
         codec.load(model, compact)
     assert campaign.frozen_digest(model) == before
+
+
+@pytest.mark.parametrize("mode", ["pilot", "fit"])
+def test_explicit_replay_omission_preserves_selection_and_scientific_checks(
+    tmp_path, monkeypatch, mode
+):
+    context = cpu_executor(tmp_path, monkeypatch)
+    context.job.update(verify_portable_replay=False, fitting_diagnostic_limit=8)
+    measured = []
+
+    def assessment(*args, **kwargs):
+        measured.append(str(args[5]))
+        return {"cpu_fixture": True}
+
+    def forbidden(*args, **kwargs):
+        pytest.fail("An omitted replay must not invoke its comparator")
+
+    monkeypatch.setattr(campaign, "assessment", assessment)
+    monkeypatch.setattr(campaign, "baseline", lambda *args, **kwargs: measured.append("base") or {})
+    monkeypatch.setattr(campaign, "compare_recovery", forbidden)
+    result = campaign.execute(
+        context.plan, context.job, mode=mode, approval="fixture", wandb_mode="disabled"
+    )
+    assert result["status"] == "completed" and all(result["checks"].values())
+    assert result["steps"] == 3
+    assert result["portable_replay"]["performed"] is False
+    assert result["portable_replay"]["optimizer_updates"] == 0
+    assert "recovery" not in result and "resume" not in result["checks"]
+    assert result["checks"]["selected_reload"] and result["checks"]["frozen_selected"]
+    assert result["checks"]["target_coverage"] and result["checks"]["data_order"]
+    assert result["fitting_diagnostic_membership"]["rows"] == 8
+    assert len(result["update_seconds"]) == 3
+    assert len(measured) == (3 if mode == "fit" else 0)
+    output = tmp_path / "fit-output"
+    assert (output / "fit/best/gates.pt").is_file()
+    assert not any((output / name).exists() for name in ("next.pt", "replayed.pt", "resume-input"))
+
+
+def test_timing_only_probe_does_not_force_replay_checkpoints(tmp_path):
+    probe = campaign.RecoveryProbe(tmp_path, capture_replay=False)
+    state, control = SimpleNamespace(global_step=1), SimpleNamespace(should_save=False)
+    probe.on_step_begin(None, state, control)
+    probe.on_step_end(None, state, control)
+    assert control.should_save is False and len(probe.update_seconds) == 1
+    probe.on_save(SimpleNamespace(output_dir=str(tmp_path)), state, control)
+    assert not (tmp_path / "resume-input").exists()
+
+
+def test_qualification_cannot_omit_portable_replay(tmp_path, monkeypatch):
+    context = cpu_executor(tmp_path, monkeypatch)
+    context.job["verify_portable_replay"] = False
+    with pytest.raises(ValueError, match="enabled for qualification"):
+        campaign.execute(
+            context.plan, context.job, mode="qualify", approval="fixture", wandb_mode="disabled"
+        )
+    assert not (tmp_path / "fit-output").exists()
 
 
 def test_assessment_and_group_overlap_cannot_enter_selection(tmp_path):

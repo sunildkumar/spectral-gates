@@ -1,0 +1,96 @@
+{
+  "status": "r3GPU0-only remaining-case plan/initialqueue/launcher CPU-validated; no launch",
+  "plan": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-checkpoint325-A100-GPU0-remaining-micro1-r3/plan.json",
+    "sha256": "7c479c0fef8c991f813896cde4324c990b545710b9daffb5227e9945517a63c2"
+  },
+  "plan_identity_sha256": "556731289deb70c166bea1365d6899471ebdc426186cfab23631f4dfb44907fd",
+  "settings": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-checkpoint325-A100-GPU0-remaining-micro1-r3/settings.json",
+    "sha256": "813851b635beea0419d8e957ef0fd46a65db08110884426cf335e783cdbfe3ec"
+  },
+  "queue_initial": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-checkpoint325-A100-GPU0-remaining-micro1-r3/queue-initial.json",
+    "sha256": "b3d147fff2dfde3af3a931e08e90e93118a8865bfac37bd5bbee7ba7874f525e"
+  },
+  "queue": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-checkpoint325-A100-GPU0-remaining-micro1-r3/queue.json",
+  "source_snapshot": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-checkpoint325-micro1-r1/sources/5653643700886f251564e96275732dc45605f078/source-manifest.json",
+    "sha256": "0395689f4e0dee690d843f8044b21cfb89c8975817761b3629becd8cea132fb2"
+  },
+  "runtime_manifest": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-checkpoint325-A100-twoGPU-micro1-r2/runtime-expected.json",
+    "sha256": "e1ee12be0d8218a43068ebfba80a91f355ab42efa9e848d85e828dde86696d6c"
+  },
+  "source_head": "5653643700886f251564e96275732dc45605f078",
+  "devices": [
+    {
+      "host": "floodcity",
+      "physical_index": 0,
+      "uuid": "GPU-99a8056a-a202-2247-a469-58244896e077",
+      "model": "A100 80GB"
+    }
+  ],
+  "sequence": "Wait for r2independentGPU0 actualPASS, process exit and released lease; existing r3worker then drains cutoff followed by LoRA onGPU0, stopping on failure. No retries.",
+  "scope": "Only remaining2cases:6main+2replay=8optimizer operations; r2independent4operations retained; exactly3methods/12operations acrosscohort, not additional qualification.",
+  "cohort": [
+    {
+      "method": "independent",
+      "plan": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-checkpoint325-A100-twoGPU-micro1-r2/plan.json",
+        "sha256": "b9d52ec376cde87b654f5191beb6f4789393552b13547273e0dcb464e856c254"
+      },
+      "plan_identity_sha256": "62fa76bb4b93719a51f3a2965e5e0372263e2daed4967d7d797b749a3d4b2259",
+      "job": "counterfact-independent-qualify-lr0.3",
+      "output": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-checkpoint325-A100-twoGPU-micro1-r2/qualify/counterfact-independent-qualify-lr0.3",
+      "expected_report": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-checkpoint325-A100-twoGPU-micro1-r2/qualify/counterfact-independent-qualify-lr0.3/report.json",
+      "main_updates": 3,
+      "exact_replay_updates": 1
+    },
+    {
+      "method": "cutoff",
+      "plan": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-checkpoint325-A100-GPU0-remaining-micro1-r3/plan.json",
+        "sha256": "7c479c0fef8c991f813896cde4324c990b545710b9daffb5227e9945517a63c2"
+      },
+      "plan_identity_sha256": "556731289deb70c166bea1365d6899471ebdc426186cfab23631f4dfb44907fd",
+      "job": "counterfact-cutoff-qualify-lr0.3",
+      "output": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-checkpoint325-A100-GPU0-remaining-micro1-r3/qualify/counterfact-cutoff-qualify-lr0.3",
+      "expected_report": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-checkpoint325-A100-GPU0-remaining-micro1-r3/qualify/counterfact-cutoff-qualify-lr0.3/report.json",
+      "main_updates": 3,
+      "exact_replay_updates": 1
+    },
+    {
+      "method": "lora",
+      "plan": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-checkpoint325-A100-GPU0-remaining-micro1-r3/plan.json",
+        "sha256": "7c479c0fef8c991f813896cde4324c990b545710b9daffb5227e9945517a63c2"
+      },
+      "plan_identity_sha256": "556731289deb70c166bea1365d6899471ebdc426186cfab23631f4dfb44907fd",
+      "job": "counterfact-lora-qualify-lr0.0003",
+      "output": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-checkpoint325-A100-GPU0-remaining-micro1-r3/qualify/counterfact-lora-qualify-lr0.0003",
+      "expected_report": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-checkpoint325-A100-GPU0-remaining-micro1-r3/qualify/counterfact-lora-qualify-lr0.0003/report.json",
+      "main_updates": 3,
+      "exact_replay_updates": 1
+    }
+  ],
+  "schedule": "micro1/acc128/effective128; FP32/eager/checkpointTrue;3main+1replay/method; representative10/actual297/padded325; no assessment/batch/source/config change",
+  "launcher": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-checkpoint325-A100-GPU0-remaining-micro1-r3/commands/run-remaining-worker.sh",
+    "sha256": "3dfac9bfefd0fb4934def38b9e6b038c1280ad15a9a9265370480d11cde821f3"
+  },
+  "root_Mac_command_after_review": "ssh floodcity-p bash /millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-checkpoint325-A100-GPU0-remaining-micro1-r3/commands/run-remaining-worker.sh 556731289deb70c166bea1365d6899471ebdc426186cfab23631f4dfb44907fd",
+  "bash_n": "PASS; script not executed",
+  "parent_r2_plan_and_independent_launcher_byte_identical": true,
+  "r2_remaining_launchers_revocation": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-checkpoint325-A100-twoGPU-micro1-r2/REMAINING-CASES-SUPERSEDED-r3.json",
+    "sha256": "1c07902550d3e99086777eef32df76ab20c27fe2fa8771385f140d0f6ca4ce88"
+  },
+  "authorization": "Latest owner authorizes floodcityGPU0 ONLY; keepGPU1/2/3clear. Root owns review/launch/admission. No remote or GPU actions here.",
+  "GPU_actions_by_this_agent": 0,
+  "cohort_resource_receipt": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-checkpoint325-A100-GPU0-remaining-micro1-r3/cohort-resource-receipt.json",
+    "sha256": "d9ab287c95da688a2a4dcef3c6d81856bd3a76d6ebf05d5894fc2b4055e066d5"
+  },
+  "PR": "https://github.com/sunildkumar/nyu/pull/105"
+}

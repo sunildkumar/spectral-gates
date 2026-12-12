@@ -1,0 +1,302 @@
+{
+  "split_sha256": "b180948b8595c3296330b75e80f928ecb850b44c015c035bcfe4fdeb3f9f3bde",
+  "exposure_policy": {
+    "evaluation_epochs": 0.25,
+    "grace_epochs": 0.5,
+    "patience_epochs": 0.75,
+    "budget_epochs": 4,
+    "score_min_delta": 0.001
+  },
+  "shared_fit_identity": {
+    "data_content_sha256": "dec148c6d3463156fcd97a7a0bbc3e573ca6f68322634317d2ee4ce7f15d1813",
+    "metadata": {
+      "fitting": {
+        "manifest_identity_sha256": "620a31868903a69452d37d8b1222e875dd42374aba273a433ef28dc91384b635",
+        "protocol_sha256": "509dbc03eace0c1a9a0cd5319bd1f93486c81bee3ea7c57c7f3d8b992fa0b9b0",
+        "role": "fitting",
+        "evaluation_ids_sha256": "ff2d0a788d5eb98cbd7e63ae991dca997544b02530d9d73c1ac31fcbaa62908b",
+        "qualification_subset": false
+      },
+      "selection": {
+        "manifest_identity_sha256": "620a31868903a69452d37d8b1222e875dd42374aba273a433ef28dc91384b635",
+        "protocol_sha256": "509dbc03eace0c1a9a0cd5319bd1f93486c81bee3ea7c57c7f3d8b992fa0b9b0",
+        "role": "selection_validation",
+        "evaluation_ids_sha256": "1ea9c161bb57dad29c2e4fbcaace24a307904002917da554effe3a33b17a68db",
+        "qualification_subset": false
+      }
+    },
+    "objective": {
+      "name": "answer_cross_entropy"
+    },
+    "numerics": {
+      "dtype": "float32",
+      "use_cache": false,
+      "gradient_checkpointing": false,
+      "tf32": false,
+      "deterministic": true
+    },
+    "software": {
+      "torch": "2.14.1+cu126",
+      "transformers": "5.20.2",
+      "accelerate": "1.11.0",
+      "wandb": "0.31.0",
+      "python": "3.13.1"
+    },
+    "config": {
+      "initialization_seed": 11,
+      "training_seed": 13,
+      "shuffle_seed": 17,
+      "scheduler": "cosine",
+      "microbatch_size": 8,
+      "accumulation_steps": 16,
+      "max_steps": 268,
+      "optimizer": "adam",
+      "warmup_steps": 0,
+      "max_grad_norm": 0,
+      "adam_beta1": 0.9,
+      "adam_beta2": 0.999,
+      "adam_epsilon": 1e-08,
+      "save_steps": 67,
+      "validation_steps": 17,
+      "logging_steps": 1,
+      "save_total_limit": 2
+    }
+  },
+  "runs": {
+    "independent": {
+      "run": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket041/early-stop-v1/independent/result.json",
+        "sha256": "fa166842747f581db83e0331c40818a30773f9468b45cd1452c3507a21ef1036"
+      },
+      "placement": null,
+      "parameters": 86016,
+      "steps": 136,
+      "stop_reason": "validation_score_plateau",
+      "selected_step": 85,
+      "validation_accuracy": 0.7905999235766145,
+      "assessment_accuracy": 0.785132382892057,
+      "examples_seen": 17266,
+      "input_tokens": 480360,
+      "training_flops": 1649563105095680,
+      "seconds": 1358.0259075210197
+    },
+    "lora-r1": {
+      "run": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket041/early-stop-v1/lora-r1/result.json",
+        "sha256": "99a2a0ac59244546eb86ffab0353d901b94b25c5b3d3d38ab5fd7d616c3c5a58"
+      },
+      "placement": null,
+      "parameters": 344064,
+      "steps": 119,
+      "stop_reason": "validation_score_plateau",
+      "selected_step": 68,
+      "validation_accuracy": 0.7982422621322125,
+      "assessment_accuracy": 0.789714867617108,
+      "examples_seen": 15161,
+      "input_tokens": 421541,
+      "training_flops": 1257256625266688,
+      "seconds": 1514.2109055769397
+    },
+    "placement-4101": {
+      "run": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket041/early-stop-v1/placement-4101/result.json",
+        "sha256": "a78ab4c261159d0b973b3757046ce9bda8237d7f961a71c4153b769e326e0ab2"
+      },
+      "placement": {
+        "seed": 4101,
+        "sha256": "976bc9ff420a937974a959791956a7232b9f123ce7a929663e62459b8026c478",
+        "paths": [
+          "model.layers.4.mlp.gate_proj",
+          "model.layers.6.mlp.up_proj",
+          "model.layers.13.mlp.gate_proj",
+          "model.layers.17.mlp.down_proj",
+          "model.layers.21.mlp.gate_proj",
+          "model.layers.10.mlp.down_proj",
+          "model.layers.15.mlp.down_proj",
+          "model.layers.14.mlp.down_proj",
+          "model.layers.18.mlp.down_proj",
+          "model.layers.21.mlp.down_proj",
+          "model.layers.13.mlp.down_proj",
+          "model.layers.23.mlp.gate_proj",
+          "model.layers.0.mlp.down_proj",
+          "model.layers.27.mlp.up_proj",
+          "model.layers.10.mlp.gate_proj",
+          "model.layers.3.mlp.down_proj",
+          "model.layers.9.mlp.down_proj",
+          "model.layers.11.mlp.gate_proj",
+          "model.layers.16.mlp.up_proj",
+          "model.layers.24.mlp.down_proj",
+          "model.layers.6.mlp.down_proj"
+        ]
+      },
+      "parameters": 86016,
+      "steps": 268,
+      "stop_reason": "epoch_cap",
+      "selected_step": 255,
+      "validation_accuracy": 0.8047382499044707,
+      "assessment_accuracy": 0.7942973523421588,
+      "examples_seen": 34020,
+      "input_tokens": 946592,
+      "training_flops": 2815055218597888,
+      "seconds": 2351.7072983729886,
+      "paired": {
+        "independent": {
+          "difference": 0.009164969450101833,
+          "interval_95": [
+            -0.003576883910386965,
+            0.022925152749490765
+          ],
+          "groups": 1964,
+          "repetitions": 2000,
+          "seed": 41041
+        },
+        "lora-r1": {
+          "difference": 0.004582484725050916,
+          "interval_95": [
+            -0.0050916496945010185,
+            0.014256619144602852
+          ],
+          "groups": 1964,
+          "repetitions": 2000,
+          "seed": 41041
+        }
+      }
+    },
+    "placement-4102": {
+      "run": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket041/early-stop-v1/placement-4102/result.json",
+        "sha256": "30a69b3351720681b4df875bce54cc42c75d4cd3aff2bf38a97336dc6eab9595"
+      },
+      "placement": {
+        "seed": 4102,
+        "sha256": "976bc9ff420a937974a959791956a7232b9f123ce7a929663e62459b8026c478",
+        "paths": [
+          "model.layers.3.mlp.up_proj",
+          "model.layers.7.mlp.down_proj",
+          "model.layers.5.mlp.gate_proj",
+          "model.layers.14.mlp.down_proj",
+          "model.layers.18.mlp.up_proj",
+          "model.layers.2.mlp.gate_proj",
+          "model.layers.19.mlp.gate_proj",
+          "model.layers.12.mlp.gate_proj",
+          "model.layers.10.mlp.up_proj",
+          "model.layers.20.mlp.up_proj",
+          "model.layers.9.mlp.up_proj",
+          "model.layers.11.mlp.gate_proj",
+          "model.layers.16.mlp.up_proj",
+          "model.layers.18.mlp.down_proj",
+          "model.layers.15.mlp.up_proj",
+          "model.layers.17.mlp.down_proj",
+          "model.layers.5.mlp.down_proj",
+          "model.layers.8.mlp.up_proj",
+          "model.layers.26.mlp.down_proj",
+          "model.layers.13.mlp.up_proj",
+          "model.layers.17.mlp.up_proj"
+        ]
+      },
+      "parameters": 86016,
+      "steps": 221,
+      "stop_reason": "validation_score_plateau",
+      "selected_step": 187,
+      "validation_accuracy": 0.8028276652655713,
+      "assessment_accuracy": 0.7963340122199593,
+      "examples_seen": 28075,
+      "input_tokens": 781195,
+      "training_flops": 2265937154856960,
+      "seconds": 1790.7877406429034,
+      "paired": {
+        "independent": {
+          "difference": 0.01120162932790224,
+          "interval_95": [
+            -0.0025458248472505093,
+            0.025470977596741277
+          ],
+          "groups": 1964,
+          "repetitions": 2000,
+          "seed": 41041
+        },
+        "lora-r1": {
+          "difference": 0.006619144602851324,
+          "interval_95": [
+            -0.003564154786150713,
+            0.01680244399185336
+          ],
+          "groups": 1964,
+          "repetitions": 2000,
+          "seed": 41041
+        }
+      }
+    },
+    "placement-4103": {
+      "run": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket041/early-stop-v1/placement-4103/result.json",
+        "sha256": "e199360f21b07c80e19ab3870f903af8ab90a47e30902fe4c20950abfb1e8b0f"
+      },
+      "placement": {
+        "seed": 4103,
+        "sha256": "976bc9ff420a937974a959791956a7232b9f123ce7a929663e62459b8026c478",
+        "paths": [
+          "model.layers.26.mlp.up_proj",
+          "model.layers.14.mlp.up_proj",
+          "model.layers.13.mlp.up_proj",
+          "model.layers.26.mlp.gate_proj",
+          "model.layers.10.mlp.gate_proj",
+          "model.layers.23.mlp.up_proj",
+          "model.layers.2.mlp.gate_proj",
+          "model.layers.22.mlp.down_proj",
+          "model.layers.25.mlp.gate_proj",
+          "model.layers.3.mlp.up_proj",
+          "model.layers.21.mlp.down_proj",
+          "model.layers.7.mlp.down_proj",
+          "model.layers.13.mlp.down_proj",
+          "model.layers.3.mlp.gate_proj",
+          "model.layers.5.mlp.up_proj",
+          "model.layers.9.mlp.up_proj",
+          "model.layers.15.mlp.down_proj",
+          "model.layers.9.mlp.down_proj",
+          "model.layers.17.mlp.up_proj",
+          "model.layers.4.mlp.gate_proj",
+          "model.layers.2.mlp.down_proj"
+        ]
+      },
+      "parameters": 86016,
+      "steps": 136,
+      "stop_reason": "validation_score_plateau",
+      "selected_step": 102,
+      "validation_accuracy": 0.7894535727932748,
+      "assessment_accuracy": 0.785132382892057,
+      "examples_seen": 17266,
+      "input_tokens": 480360,
+      "training_flops": 1394308646074368,
+      "seconds": 1318.8377125939587,
+      "paired": {
+        "independent": {
+          "difference": 0,
+          "interval_95": [
+            -0.014256619144602852,
+            0.014765784114052953
+          ],
+          "groups": 1964,
+          "repetitions": 2000,
+          "seed": 41041
+        },
+        "lora-r1": {
+          "difference": -0.004582484725050916,
+          "interval_95": [
+            -0.012232688391038695,
+            0.003564154786150713
+          ],
+          "groups": 1964,
+          "repetitions": 2000,
+          "seed": 41041
+        }
+      }
+    }
+  },
+  "placement_accuracy_mean": 0.7919212491513917,
+  "placement_accuracy_range": [
+    0.785132382892057,
+    0.7963340122199593
+  ],
+  "paired_interval_scope": "FEVER assessment groups conditional on each fixed fit"
+}

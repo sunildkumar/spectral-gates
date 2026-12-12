@@ -1,6 +1,12 @@
 # 027: Generalize the supervised runner across Qwen3 Base sizes
 
-**Status:** Planned; specification only. **Dependencies:** Reviewed implementations
+**Status:** Implementation draft. The bounded actual 0.6B old/new regression
+passed for all three methods at executed source `b854bd5`; see
+[the source-bound evidence](../experiments/scaling/runner-regression/README.md).
+**DO NOT MERGE — required verification failed.** Later tokenizer-provenance,
+factor-lifetime and fit-qualification extensions still require independent
+review and applicable execution evidence. See [the API and guide](../SCALING.md).
+**Dependencies:** Reviewed implementations
 and artifacts from 021–025; verify their current PR states and exact heads.
 
 ## Question and scope

@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "status": "CPU preparation and actual-model/source-factor identity passed; 4B model-output/GPU qualification unverified",
+  "conditional_root_scope": "One8threadCPUbuildonly afteractual1.7Bstrictnumericalpass+independentacceptance and029exact4Bsource/command/resourcereview",
+  "prerequisite_1_7B_acceptance": {
+    "scope": "Bounded1.7Bzero-update numerical/prediction/initialization/statefixtures only; nottraining/4BGPU/campaignqualification",
+    "artifact": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/1.7B-fp64-svd-cast-r1/scientific-numerical-acceptance-v2.json",
+      "sha256": "dac56bc9477bf659d3be78439273b4cf58fb4b36763eb00aacac50d33c380f5c"
+    },
+    "independent_actual_review": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/audit/review-v13/actual-strict-controls-r1.json",
+      "sha256": "e9ed7e50b02ef4396f5c575c8374d4dd97a86f0115d8c5573b518dce623b7dfd"
+    },
+    "accepted_roundoff": true,
+    "raw_controls_accepted_roundoff": false
+  },
+  "plan": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/fp64-4B-preparation-review-r1/plan.json",
+    "sha256": "c77968789174cb892d72af914e42f1734aa6d7c91f30fe9caac60183bcc19390"
+  },
+  "script": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/fp64-4B-preparation-review-r1/run-cpu.sh",
+    "sha256": "810eddd91c254bd2fce9ad4d64e722894bfc5a5d5912b5687425a4a9e146e514"
+  },
+  "source_manifest": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/sources/fp64-preparation-r1/source-manifest.json",
+    "sha256": "ba172fbadc1d0abe5e1bf8681ac5e263d8221f22af07b0505850c2ad589c68e1"
+  },
+  "output": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/4B-fp64-svd-cast-r1",
+  "target_count": 108,
+  "rank_per_matrix": 2560,
+  "original_weights_and_factors_immutable": true,
+  "new_code_or_tests": false,
+  "svd_compute_dtype": "float64",
+  "factor_storage_dtype": "float32",
+  "model_execution_dtype": "float32",
+  "GPU_authorized": false,
+  "accepted_roundoff": false,
+  "actual_029_acceptance": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/audit/review-v17/fp64-4B-preparation-launch-r1.json",
+    "sha256": "e1e4ee98e85345e2ea1d7fb36ca586e322e08c059d829242d64465917dfdb715"
+  },
+  "preflight": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/fp64-4B-preparation-review-r1/preflight.json",
+    "sha256": "b6cbbcadaa35cbf8e5c3a3fceba155de66d6a30c42ed4a9ab6ae61d346deca15"
+  },
+  "launch": {
+    "status": "completed",
+    "uv_pid": 3645727,
+    "child_processes": [
+      "3645734 3645727 /tmp/ticket024-peft-test/bin/python3 /millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/sources/fp64-preparation-r1/prepare_scaling_models.py factors --model Qwen/Qwen3-4B-Base --root /millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/4B-fp64-svd-cast-r1 --threads 8 --device cpu --svd-compute-dtype float64"
+    ],
+    "launch_record_unix": 1793347084.9034772,
+    "command": "bash /millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/fp64-4B-preparation-review-r1/run-cpu.sh",
+    "output": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/4B-fp64-svd-cast-r1",
+    "console": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/4B-fp64-svd-cast-r1-console.log",
+    "source_manifest": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/sources/fp64-preparation-r1/source-manifest.json",
+      "sha256": "ba172fbadc1d0abe5e1bf8681ac5e263d8221f22af07b0505850c2ad589c68e1"
+    },
+    "script": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/fp64-4B-preparation-review-r1/run-cpu.sh",
+      "sha256": "810eddd91c254bd2fce9ad4d64e722894bfc5a5d5912b5687425a4a9e146e514"
+    },
+    "exact_029_preflight": "preflight.json",
+    "CPU_threads": 8,
+    "CUDA_VISIBLE_DEVICES": "",
+    "automatic_retry": false,
+    "GPU_or_fit_authorized": false
+  },
+  "separate_qualification_status": "Actual1.7B GPUshapequalificationfailed; thisCPU-onlypreparationdoesnotresolveorwaivethatfailure",
+  "completion": {
+    "schema_version": 1,
+    "status": "CPU preparation and actual-model/source-factor verification passed; 4B model-output/GPU/training qualification unverified",
+    "factor_build_exit_code": 0,
+    "actual_model_CPU_verifier_exit_code": 0,
+    "model_manifest": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/4B-fp64-svd-cast-r1/model-manifest.json",
+      "sha256": "d04528b1c10d3f6b40e2c2282129043cdfabdd99935d58f328bf256a1e63f720"
+    },
+    "model_identity_sha256": "529d3e42e24332d3f232eea50a31d1786a59b7c3991691fafb6ff1f09adadb98",
+    "actual_model_cpu": {
+      "reference": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/4B-fp64-svd-cast-r1/actual-model-cpu.json",
+        "sha256": "1fefe33c947b84e6fb3f289996c8f78c16f70c2a82a2fb728f3fb1b8bc373b39"
+      },
+      "values": {
+        "model_identity_sha256": "529d3e42e24332d3f232eea50a31d1786a59b7c3991691fafb6ff1f09adadb98",
+        "actual_targets_verified": 108,
+        "total_parameters": 4022468096,
+        "source_backbone_bytes_fp32": 16089872384,
+        "independent_parameters": 276480,
+        "cutoff_parameters": 108,
+        "rank_one_lora_parameters": 1327104,
+        "model_class": "Qwen3ForCausalLM",
+        "tokenizer_class": "Qwen2Tokenizer",
+        "torch_version": "2.14.1+cu126",
+        "device": "cpu",
+        "qualification_status": "architecture/source-factor identity passed; execution unqualified"
+      },
+      "log": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/4B-fp64-svd-cast-r1-verify-cpu.log",
+        "sha256": "0cc94363efc4201fd03d2e341a2e2e2a4fe4874f0c95d087b2ce336bde90b167"
+      }
+    },
+    "factor_count": 108,
+    "rank_per_matrix": 2560,
+    "svd_compute_dtype": "float64",
+    "factor_storage_dtype": "float32",
+    "model_execution_dtype": "float32",
+    "max_reconstruction_relative_error": 4.0085271280076995e-07,
+    "unchanged_reconstruction_guard": 1e-05,
+    "factor_bytes": 13592182928,
+    "sum_per_matrix_factor_preparation_seconds": 1770.4540781918913,
+    "cost_scope": "Per-matrix elapsed includes SVD, FP32 cast, reconstruction/provenance and checkpoint construction; not isolated SVD kernel time",
+    "elapsed_preparation_seconds": 2111.633366746828,
+    "max_preparation_process_peak_rss_kib": 1645968,
+    "source_manifest": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/sources/fp64-preparation-r1/source-manifest.json",
+      "sha256": "ba172fbadc1d0abe5e1bf8681ac5e263d8221f22af07b0505850c2ad589c68e1"
+    },
+    "reviewed_plan": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/fp64-4B-preparation-review-r1/plan.json",
+      "sha256": "c77968789174cb892d72af914e42f1734aa6d7c91f30fe9caac60183bcc19390"
+    },
+    "reviewed_script": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/fp64-4B-preparation-review-r1/run-cpu.sh",
+      "sha256": "810eddd91c254bd2fce9ad4d64e722894bfc5a5d5912b5687425a4a9e146e514"
+    },
+    "actual_029_launch_acceptance": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/audit/review-v17/fp64-4B-preparation-launch-r1.json",
+      "sha256": "e1e4ee98e85345e2ea1d7fb36ca586e322e08c059d829242d64465917dfdb715"
+    },
+    "preflight": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/fp64-4B-preparation-review-r1/preflight.json",
+      "sha256": "b6cbbcadaa35cbf8e5c3a3fceba155de66d6a30c42ed4a9ab6ae61d346deca15"
+    },
+    "launch": {
+      "status": "completed",
+      "uv_pid": 3645727,
+      "child_processes": [
+        "3645734 3645727 /tmp/ticket024-peft-test/bin/python3 /millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/sources/fp64-preparation-r1/prepare_scaling_models.py factors --model Qwen/Qwen3-4B-Base --root /millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/4B-fp64-svd-cast-r1 --threads 8 --device cpu --svd-compute-dtype float64"
+      ],
+      "launch_record_unix": 1793347084.9034772,
+      "command": "bash /millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/fp64-4B-preparation-review-r1/run-cpu.sh",
+      "output": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/4B-fp64-svd-cast-r1",
+      "console": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/4B-fp64-svd-cast-r1-console.log",
+      "source_manifest": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/sources/fp64-preparation-r1/source-manifest.json",
+        "sha256": "ba172fbadc1d0abe5e1bf8681ac5e263d8221f22af07b0505850c2ad589c68e1"
+      },
+      "script": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/fp64-4B-preparation-review-r1/run-cpu.sh",
+        "sha256": "810eddd91c254bd2fce9ad4d64e722894bfc5a5d5912b5687425a4a9e146e514"
+      },
+      "exact_029_preflight": "preflight.json",
+      "CPU_threads": 8,
+      "CUDA_VISIBLE_DEVICES": "",
+      "automatic_retry": false,
+      "GPU_or_fit_authorized": false
+    },
+    "original_factors_preserved": {
+      "reference": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/fp64-4B-preparation-review-r1/original-factors-preserved.json",
+        "sha256": "472cf638d3138903d36da1a5d3ec96155540c7deb36d4014d170bd70aa693095"
+      },
+      "values": {
+        "all108_original_factor_hashes_unchanged": true,
+        "original_manifest_sha256": "c3f854e42e68664780b00d6bf73874187093ec1ea3d63578a47edabb97a77170",
+        "new_manifest_changes_only_factor_references_and_derived_identity": true,
+        "original_identity": "84c1b36a18ffd46b200333c78d9f396641a6647600aaf0d2bce6ecffae75b544",
+        "new_identity": "529d3e42e24332d3f232eea50a31d1786a59b7c3991691fafb6ff1f09adadb98"
+      }
+    },
+    "optimizer_steps": 0,
+    "preparation_GPU_seconds": 0,
+    "accepted_roundoff": false,
+    "no_new_tests_or_code_changes": true,
+    "limitations": [
+      "CPU architecture/source-factor verification is not model-output numerical acceptance",
+      "No4B GPU control, fitting, shape qualification or campaign authorization",
+      "Original4B factors, basis, cachedweights and historical failure evidence retained unchanged",
+      "No automaticretry performed; one CPU preparation and one maintained actual-model CPU verification completed"
+    ]
+  }
+}

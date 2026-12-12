@@ -1,0 +1,3066 @@
+{
+  "schema_version": 1,
+  "status": "All required strict1.7B checks passed; independently accepted boundednumericalfixtures",
+  "launcher": "root orchestrator",
+  "uv_pid": 3621448,
+  "python_pid": 3621451,
+  "gpu_uuid": "GPU-78f61f97-3526-216d-f682-95adf299afe8",
+  "process_and_lease_status": "Processes ended; shared lease released",
+  "strict_plan": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/fp64-strict-controls-review-r1/plan.json",
+    "sha256": "cf4fa77a2b44a81f2c9e6c508571669f01ac007101e3f3276cebf880deb5d78f"
+  },
+  "launch_acceptance": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/audit/review-v12/fp64-strict-launch-r1.json",
+    "sha256": "f292d4b9dc458499f3f8a1b33255d83a83c362bd79fd7ef5d4e3d859e99ba2fb"
+  },
+  "model_manifest": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/1.7B-fp64-svd-cast-r1/model-manifest.json",
+    "sha256": "4b14ce20ec3c7afbbc4eb1dbca9bb14751c0290173095e8f2f00e2b8887c7fef"
+  },
+  "model_identity_sha256": "6ef72eeac4a9076632b5514259a5232d683325c292790950a2a4d2cee05bfd92",
+  "controls": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/1.7B-fp64-svd-cast-r1/prediction-controls-4090-r1-strict/controls.json",
+    "sha256": "5772b0b9cf2bc9cd6f4ceea7c21264b208b75ae723e68f76aebd87edacb41d18"
+  },
+  "saved_evidence_review": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/1.7B-fp64-svd-cast-r1/strict-control-review-r1.json",
+    "sha256": "ab2c03273aa874108225b24c215d75578c85762a5079eeaebfebdda850a123cb"
+  },
+  "review_script": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/diagnostics/review-saved-controls-r1.py",
+    "sha256": "b6615002eb025ab6ac01d2fce1a665957a4f1c22599a15fbde39415a9f149514"
+  },
+  "complete_form_coverage": true,
+  "all_original_cpu_factors_unchanged": true,
+  "collect_ce_violations": false,
+  "optimizer_steps": 0,
+  "roundoff_candidate_checks_passed": true,
+  "accepted_roundoff": false,
+  "original_comparison_checks": {
+    "source_repeat_vs_source": {
+      "finite_loss_and_score_effects": true,
+      "strict_all_valid_outputs": true,
+      "strict_all_positions_outputs": true,
+      "exact_all_positions_outputs": true,
+      "valid_output_relative_floor": true,
+      "answer_CE_floor": true,
+      "all_task_predictions_equal": true,
+      "all_task_CE_floor": true,
+      "all_task_primary_floor": true,
+      "exact_all_task_scores": true,
+      "expected_exact_identity": true,
+      "candidate_passed": true
+    },
+    "dense_svd_vs_source": {
+      "finite_loss_and_score_effects": true,
+      "strict_all_valid_outputs": false,
+      "strict_all_positions_outputs": false,
+      "exact_all_positions_outputs": false,
+      "valid_output_relative_floor": true,
+      "answer_CE_floor": true,
+      "all_task_predictions_equal": true,
+      "all_task_CE_floor": true,
+      "all_task_primary_floor": true,
+      "exact_all_task_scores": false,
+      "expected_exact_identity": false,
+      "candidate_passed": true
+    },
+    "factorized_open_vs_source": {
+      "finite_loss_and_score_effects": true,
+      "strict_all_valid_outputs": false,
+      "strict_all_positions_outputs": false,
+      "exact_all_positions_outputs": false,
+      "valid_output_relative_floor": true,
+      "answer_CE_floor": true,
+      "all_task_predictions_equal": true,
+      "all_task_CE_floor": true,
+      "all_task_primary_floor": true,
+      "exact_all_task_scores": false,
+      "expected_exact_identity": false,
+      "candidate_passed": true
+    },
+    "factorized_vs_dense": {
+      "finite_loss_and_score_effects": true,
+      "strict_all_valid_outputs": false,
+      "strict_all_positions_outputs": false,
+      "exact_all_positions_outputs": false,
+      "valid_output_relative_floor": true,
+      "answer_CE_floor": true,
+      "all_task_predictions_equal": true,
+      "all_task_CE_floor": true,
+      "all_task_primary_floor": true,
+      "exact_all_task_scores": false,
+      "expected_exact_identity": false,
+      "candidate_passed": true
+    },
+    "lora_zero_vs_source": {
+      "finite_loss_and_score_effects": true,
+      "strict_all_valid_outputs": true,
+      "strict_all_positions_outputs": true,
+      "exact_all_positions_outputs": true,
+      "valid_output_relative_floor": true,
+      "answer_CE_floor": true,
+      "all_task_predictions_equal": true,
+      "all_task_CE_floor": true,
+      "all_task_primary_floor": true,
+      "exact_all_task_scores": true,
+      "expected_exact_identity": true,
+      "candidate_passed": true
+    }
+  },
+  "comparisons": {
+    "source": {
+      "max_valid_relative_error": 0.0,
+      "max_valid_logit_abs_difference": 0.0,
+      "strict_valid_failed_outputs": 0,
+      "strict_all_positions_failed_outputs": 0,
+      "max_numerical_token_mean_CE_difference": 0.0,
+      "max_task_selection_CE_difference": 0.0,
+      "max_task_primary_score_difference": 0.0
+    },
+    "source_repeat": {
+      "max_valid_relative_error": 0.0,
+      "max_valid_logit_abs_difference": 0.0,
+      "strict_valid_failed_outputs": 0,
+      "strict_all_positions_failed_outputs": 0,
+      "max_numerical_token_mean_CE_difference": 0.0,
+      "max_task_selection_CE_difference": 0.0,
+      "max_task_primary_score_difference": 0.0
+    },
+    "dense_svd": {
+      "max_valid_relative_error": 7.022679255896946e-06,
+      "max_valid_logit_abs_difference": 0.0009307861328125,
+      "strict_valid_failed_outputs": 44,
+      "strict_all_positions_failed_outputs": 85,
+      "max_numerical_token_mean_CE_difference": 2.4557113647460938e-05,
+      "max_task_selection_CE_difference": 1.1563301086425781e-05,
+      "max_task_primary_score_difference": 1.285164542175199e-06
+    },
+    "factorized_open": {
+      "max_valid_relative_error": 3.9686674426775426e-06,
+      "max_valid_logit_abs_difference": 0.00031757354736328125,
+      "strict_valid_failed_outputs": 28,
+      "strict_all_positions_failed_outputs": 76,
+      "max_numerical_token_mean_CE_difference": 2.384185791015625e-05,
+      "max_task_selection_CE_difference": 4.67151403427124e-06,
+      "max_task_primary_score_difference": 3.140937578915981e-07
+    },
+    "independent_near_open": {
+      "max_valid_relative_error": 0.06339632719755173,
+      "max_valid_logit_abs_difference": 2.748788833618164,
+      "strict_valid_failed_outputs": 340,
+      "strict_all_positions_failed_outputs": 340,
+      "max_numerical_token_mean_CE_difference": 0.07503139972686768,
+      "max_task_selection_CE_difference": 0.06742775440216064,
+      "max_task_primary_score_difference": 0.25
+    },
+    "cutoff_near_open": {
+      "max_valid_relative_error": 0.03547181189060211,
+      "max_valid_logit_abs_difference": 4.992208480834961,
+      "strict_valid_failed_outputs": 340,
+      "strict_all_positions_failed_outputs": 340,
+      "max_numerical_token_mean_CE_difference": 0.024918317794799805,
+      "max_task_selection_CE_difference": 0.023550748825073242,
+      "max_task_primary_score_difference": 0.002720343482883303
+    },
+    "lora_zero": {
+      "max_valid_relative_error": 0.0,
+      "max_valid_logit_abs_difference": 0.0,
+      "strict_valid_failed_outputs": 0,
+      "strict_all_positions_failed_outputs": 0,
+      "max_numerical_token_mean_CE_difference": 0.0,
+      "max_task_selection_CE_difference": 0.0,
+      "max_task_primary_score_difference": 0.0
+    },
+    "factorized_vs_dense": {
+      "max_valid_relative_error": 7.318458756344626e-06,
+      "max_valid_logit_abs_difference": 0.0010204315185546875,
+      "strict_valid_failed_outputs": 46,
+      "strict_all_positions_failed_outputs": 86,
+      "max_numerical_token_mean_CE_difference": 1.704692840576172e-05,
+      "max_task_selection_CE_difference": 1.2159347534179688e-05,
+      "max_task_primary_score_difference": 9.710707842836008e-07
+    }
+  },
+  "formerly_failing_Bios_row": {
+    "dense_svd": {
+      "source_nll": 6.103207111358643,
+      "observed_nll": 6.103214740753174,
+      "token_mean_CE_difference": 7.62939453125e-06
+    },
+    "factorized_open": {
+      "source_nll": 6.103207111358643,
+      "observed_nll": 6.103204250335693,
+      "token_mean_CE_difference": -2.86102294921875e-06
+    }
+  },
+  "forms": {
+    "source": {
+      "role": "exact identity",
+      "row_counts": {
+        "counterfact": 12,
+        "hotpotqa": 4,
+        "fever": 4,
+        "bios_gender": 4,
+        "bios_profession": 4,
+        "epistemic": 4,
+        "wikidataqa": 4,
+        "truthfulqa": 4
+      },
+      "changed_predictions_or_completions": 0,
+      "max_abs_task_row_CE_difference": 0.0,
+      "max_abs_task_row_primary_difference": 0.0,
+      "state_and_cost": {
+        "adaptation": {
+          "trainable_parameters": 0,
+          "expected_trainable_parameters": 0,
+          "adapter_only_trainability": true,
+          "no_gradients_created": true,
+          "finite_adapters": true,
+          "target_paths": [],
+          "initialization_seed": 11,
+          "passed": true
+        },
+        "residency": {
+          "unused_originals_cpu": true,
+          "cached_original_factors_cpu": true,
+          "execution_model_tensor_bytes": 6882300416,
+          "unused_original_tensor_bytes": 0
+        },
+        "installed_frozen_unchanged": true,
+        "adapter_state_unchanged": true,
+        "no_gradients_created": true,
+        "optimizer_steps": 0,
+        "peak_allocated_bytes": 7110183424,
+        "peak_reserved_bytes": 7790919680,
+        "execution_tensors_restored_to_cpu": true,
+        "source_backbone_restored_unchanged": true,
+        "elapsed_seconds": 81.85527020785958,
+        "numerical_output_sha256": "c9235dbca86709bce8bb474452ec2415ac447d9ada58323464e7c1dd0b569c03"
+      }
+    },
+    "source_repeat": {
+      "role": "exact identity",
+      "row_counts": {
+        "counterfact": 12,
+        "hotpotqa": 4,
+        "fever": 4,
+        "bios_gender": 4,
+        "bios_profession": 4,
+        "epistemic": 4,
+        "wikidataqa": 4,
+        "truthfulqa": 4
+      },
+      "changed_predictions_or_completions": 0,
+      "max_abs_task_row_CE_difference": 0.0,
+      "max_abs_task_row_primary_difference": 0.0,
+      "state_and_cost": {
+        "adaptation": {
+          "trainable_parameters": 0,
+          "expected_trainable_parameters": 0,
+          "adapter_only_trainability": true,
+          "no_gradients_created": true,
+          "finite_adapters": true,
+          "target_paths": [],
+          "initialization_seed": 11,
+          "passed": true
+        },
+        "residency": {
+          "unused_originals_cpu": true,
+          "cached_original_factors_cpu": true,
+          "execution_model_tensor_bytes": 6882300416,
+          "unused_original_tensor_bytes": 0
+        },
+        "installed_frozen_unchanged": true,
+        "adapter_state_unchanged": true,
+        "no_gradients_created": true,
+        "optimizer_steps": 0,
+        "peak_allocated_bytes": 7110183424,
+        "peak_reserved_bytes": 7790919680,
+        "execution_tensors_restored_to_cpu": true,
+        "source_backbone_restored_unchanged": true,
+        "elapsed_seconds": 80.11511416547,
+        "numerical_output_sha256": "c9235dbca86709bce8bb474452ec2415ac447d9ada58323464e7c1dd0b569c03"
+      }
+    },
+    "dense_svd": {
+      "role": "floating-point reconstruction",
+      "row_counts": {
+        "counterfact": 12,
+        "hotpotqa": 4,
+        "fever": 4,
+        "bios_gender": 4,
+        "bios_profession": 4,
+        "epistemic": 4,
+        "wikidataqa": 4,
+        "truthfulqa": 4
+      },
+      "changed_predictions_or_completions": 0,
+      "max_abs_task_row_CE_difference": 3.528594970703125e-05,
+      "max_abs_task_row_primary_difference": 5.771698318779439e-06,
+      "state_and_cost": {
+        "adaptation": {
+          "trainable_parameters": 0,
+          "expected_trainable_parameters": 0,
+          "adapter_only_trainability": true,
+          "no_gradients_created": true,
+          "finite_adapters": true,
+          "target_paths": [],
+          "initialization_seed": 11,
+          "passed": true
+        },
+        "residency": {
+          "unused_originals_cpu": true,
+          "cached_original_factors_cpu": true,
+          "execution_model_tensor_bytes": 6882300416,
+          "unused_original_tensor_bytes": 4227858432
+        },
+        "installed_frozen_unchanged": true,
+        "adapter_state_unchanged": true,
+        "no_gradients_created": true,
+        "optimizer_steps": 0,
+        "peak_allocated_bytes": 7110183424,
+        "peak_reserved_bytes": 7786725376,
+        "execution_tensors_restored_to_cpu": true,
+        "source_backbone_restored_unchanged": true,
+        "elapsed_seconds": 94.86229487229139,
+        "numerical_output_sha256": "d184d814fff785dedafa1bd4f6ae3f2603aaa5a613bb570451910c8c4a367aaa"
+      }
+    },
+    "factorized_open": {
+      "role": "floating-point reconstruction",
+      "row_counts": {
+        "counterfact": 12,
+        "hotpotqa": 4,
+        "fever": 4,
+        "bios_gender": 4,
+        "bios_profession": 4,
+        "epistemic": 4,
+        "wikidataqa": 4,
+        "truthfulqa": 4
+      },
+      "changed_predictions_or_completions": 0,
+      "max_abs_task_row_CE_difference": 2.300739288330078e-05,
+      "max_abs_task_row_primary_difference": 2.120581702458324e-06,
+      "state_and_cost": {
+        "adaptation": {
+          "trainable_parameters": 172032,
+          "expected_trainable_parameters": 172032,
+          "adapter_only_trainability": true,
+          "no_gradients_created": true,
+          "finite_adapters": true,
+          "target_paths": [
+            "model.layers.0.mlp.gate_proj",
+            "model.layers.0.mlp.up_proj",
+            "model.layers.0.mlp.down_proj",
+            "model.layers.1.mlp.gate_proj",
+            "model.layers.1.mlp.up_proj",
+            "model.layers.1.mlp.down_proj",
+            "model.layers.2.mlp.gate_proj",
+            "model.layers.2.mlp.up_proj",
+            "model.layers.2.mlp.down_proj",
+            "model.layers.3.mlp.gate_proj",
+            "model.layers.3.mlp.up_proj",
+            "model.layers.3.mlp.down_proj",
+            "model.layers.4.mlp.gate_proj",
+            "model.layers.4.mlp.up_proj",
+            "model.layers.4.mlp.down_proj",
+            "model.layers.5.mlp.gate_proj",
+            "model.layers.5.mlp.up_proj",
+            "model.layers.5.mlp.down_proj",
+            "model.layers.6.mlp.gate_proj",
+            "model.layers.6.mlp.up_proj",
+            "model.layers.6.mlp.down_proj",
+            "model.layers.7.mlp.gate_proj",
+            "model.layers.7.mlp.up_proj",
+            "model.layers.7.mlp.down_proj",
+            "model.layers.8.mlp.gate_proj",
+            "model.layers.8.mlp.up_proj",
+            "model.layers.8.mlp.down_proj",
+            "model.layers.9.mlp.gate_proj",
+            "model.layers.9.mlp.up_proj",
+            "model.layers.9.mlp.down_proj",
+            "model.layers.10.mlp.gate_proj",
+            "model.layers.10.mlp.up_proj",
+            "model.layers.10.mlp.down_proj",
+            "model.layers.11.mlp.gate_proj",
+            "model.layers.11.mlp.up_proj",
+            "model.layers.11.mlp.down_proj",
+            "model.layers.12.mlp.gate_proj",
+            "model.layers.12.mlp.up_proj",
+            "model.layers.12.mlp.down_proj",
+            "model.layers.13.mlp.gate_proj",
+            "model.layers.13.mlp.up_proj",
+            "model.layers.13.mlp.down_proj",
+            "model.layers.14.mlp.gate_proj",
+            "model.layers.14.mlp.up_proj",
+            "model.layers.14.mlp.down_proj",
+            "model.layers.15.mlp.gate_proj",
+            "model.layers.15.mlp.up_proj",
+            "model.layers.15.mlp.down_proj",
+            "model.layers.16.mlp.gate_proj",
+            "model.layers.16.mlp.up_proj",
+            "model.layers.16.mlp.down_proj",
+            "model.layers.17.mlp.gate_proj",
+            "model.layers.17.mlp.up_proj",
+            "model.layers.17.mlp.down_proj",
+            "model.layers.18.mlp.gate_proj",
+            "model.layers.18.mlp.up_proj",
+            "model.layers.18.mlp.down_proj",
+            "model.layers.19.mlp.gate_proj",
+            "model.layers.19.mlp.up_proj",
+            "model.layers.19.mlp.down_proj",
+            "model.layers.20.mlp.gate_proj",
+            "model.layers.20.mlp.up_proj",
+            "model.layers.20.mlp.down_proj",
+            "model.layers.21.mlp.gate_proj",
+            "model.layers.21.mlp.up_proj",
+            "model.layers.21.mlp.down_proj",
+            "model.layers.22.mlp.gate_proj",
+            "model.layers.22.mlp.up_proj",
+            "model.layers.22.mlp.down_proj",
+            "model.layers.23.mlp.gate_proj",
+            "model.layers.23.mlp.up_proj",
+            "model.layers.23.mlp.down_proj",
+            "model.layers.24.mlp.gate_proj",
+            "model.layers.24.mlp.up_proj",
+            "model.layers.24.mlp.down_proj",
+            "model.layers.25.mlp.gate_proj",
+            "model.layers.25.mlp.up_proj",
+            "model.layers.25.mlp.down_proj",
+            "model.layers.26.mlp.gate_proj",
+            "model.layers.26.mlp.up_proj",
+            "model.layers.26.mlp.down_proj",
+            "model.layers.27.mlp.gate_proj",
+            "model.layers.27.mlp.up_proj",
+            "model.layers.27.mlp.down_proj"
+          ],
+          "initialization_seed": 11,
+          "gate_profiles": {
+            "model.layers.0.mlp.gate_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.0.mlp.up_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.0.mlp.down_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.1.mlp.gate_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.1.mlp.up_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.1.mlp.down_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.2.mlp.gate_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.2.mlp.up_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.2.mlp.down_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.3.mlp.gate_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.3.mlp.up_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.3.mlp.down_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.4.mlp.gate_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.4.mlp.up_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.4.mlp.down_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.5.mlp.gate_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.5.mlp.up_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.5.mlp.down_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.6.mlp.gate_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.6.mlp.up_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.6.mlp.down_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.7.mlp.gate_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.7.mlp.up_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.7.mlp.down_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.8.mlp.gate_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.8.mlp.up_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.8.mlp.down_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.9.mlp.gate_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.9.mlp.up_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.9.mlp.down_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.10.mlp.gate_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.10.mlp.up_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.10.mlp.down_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.11.mlp.gate_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.11.mlp.up_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.11.mlp.down_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.12.mlp.gate_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.12.mlp.up_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.12.mlp.down_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.13.mlp.gate_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.13.mlp.up_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.13.mlp.down_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.14.mlp.gate_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.14.mlp.up_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.14.mlp.down_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.15.mlp.gate_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.15.mlp.up_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.15.mlp.down_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.16.mlp.gate_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.16.mlp.up_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.16.mlp.down_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.17.mlp.gate_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.17.mlp.up_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.17.mlp.down_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.18.mlp.gate_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.18.mlp.up_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.18.mlp.down_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.19.mlp.gate_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.19.mlp.up_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.19.mlp.down_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.20.mlp.gate_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.20.mlp.up_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.20.mlp.down_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.21.mlp.gate_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.21.mlp.up_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.21.mlp.down_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.22.mlp.gate_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.22.mlp.up_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.22.mlp.down_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.23.mlp.gate_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.23.mlp.up_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.23.mlp.down_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.24.mlp.gate_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.24.mlp.up_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.24.mlp.down_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.25.mlp.gate_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.25.mlp.up_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.25.mlp.down_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.26.mlp.gate_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.26.mlp.up_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.26.mlp.down_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.27.mlp.gate_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.27.mlp.up_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            },
+            "model.layers.27.mlp.down_proj": {
+              "components": 2048,
+              "min": 1.0,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 1.0,
+              "sha256": "7554667d184421db94cba4b5fb740bca797c58c5d8f2801d30c56c9eafa73434"
+            }
+          },
+          "attenuation_only": true,
+          "initialization_profile_passed": true,
+          "passed": true
+        },
+        "residency": {
+          "unused_originals_cpu": true,
+          "cached_original_factors_cpu": true,
+          "execution_model_tensor_bytes": 8292962816,
+          "unused_original_tensor_bytes": 4227858432
+        },
+        "installed_frozen_unchanged": true,
+        "adapter_state_unchanged": true,
+        "no_gradients_created": true,
+        "optimizer_steps": 0,
+        "peak_allocated_bytes": 8520845824,
+        "peak_reserved_bytes": 9200205824,
+        "execution_tensors_restored_to_cpu": true,
+        "source_backbone_restored_unchanged": true,
+        "elapsed_seconds": 159.54826562479138,
+        "numerical_output_sha256": "f97db6ba4dfc8311d8db541a994999d520c06c5b1375d549669d90e206f3ee01"
+      }
+    },
+    "independent_near_open": {
+      "role": "intentional initialization effect",
+      "row_counts": {
+        "counterfact": 12,
+        "hotpotqa": 4,
+        "fever": 4,
+        "bios_gender": 4,
+        "bios_profession": 4,
+        "epistemic": 4,
+        "wikidataqa": 4,
+        "truthfulqa": 4
+      },
+      "changed_predictions_or_completions": 10,
+      "max_abs_task_row_CE_difference": 0.15678095817565918,
+      "max_abs_task_row_primary_difference": 1.0,
+      "state_and_cost": {
+        "adaptation": {
+          "trainable_parameters": 172032,
+          "expected_trainable_parameters": 172032,
+          "adapter_only_trainability": true,
+          "no_gradients_created": true,
+          "finite_adapters": true,
+          "target_paths": [
+            "model.layers.0.mlp.gate_proj",
+            "model.layers.0.mlp.up_proj",
+            "model.layers.0.mlp.down_proj",
+            "model.layers.1.mlp.gate_proj",
+            "model.layers.1.mlp.up_proj",
+            "model.layers.1.mlp.down_proj",
+            "model.layers.2.mlp.gate_proj",
+            "model.layers.2.mlp.up_proj",
+            "model.layers.2.mlp.down_proj",
+            "model.layers.3.mlp.gate_proj",
+            "model.layers.3.mlp.up_proj",
+            "model.layers.3.mlp.down_proj",
+            "model.layers.4.mlp.gate_proj",
+            "model.layers.4.mlp.up_proj",
+            "model.layers.4.mlp.down_proj",
+            "model.layers.5.mlp.gate_proj",
+            "model.layers.5.mlp.up_proj",
+            "model.layers.5.mlp.down_proj",
+            "model.layers.6.mlp.gate_proj",
+            "model.layers.6.mlp.up_proj",
+            "model.layers.6.mlp.down_proj",
+            "model.layers.7.mlp.gate_proj",
+            "model.layers.7.mlp.up_proj",
+            "model.layers.7.mlp.down_proj",
+            "model.layers.8.mlp.gate_proj",
+            "model.layers.8.mlp.up_proj",
+            "model.layers.8.mlp.down_proj",
+            "model.layers.9.mlp.gate_proj",
+            "model.layers.9.mlp.up_proj",
+            "model.layers.9.mlp.down_proj",
+            "model.layers.10.mlp.gate_proj",
+            "model.layers.10.mlp.up_proj",
+            "model.layers.10.mlp.down_proj",
+            "model.layers.11.mlp.gate_proj",
+            "model.layers.11.mlp.up_proj",
+            "model.layers.11.mlp.down_proj",
+            "model.layers.12.mlp.gate_proj",
+            "model.layers.12.mlp.up_proj",
+            "model.layers.12.mlp.down_proj",
+            "model.layers.13.mlp.gate_proj",
+            "model.layers.13.mlp.up_proj",
+            "model.layers.13.mlp.down_proj",
+            "model.layers.14.mlp.gate_proj",
+            "model.layers.14.mlp.up_proj",
+            "model.layers.14.mlp.down_proj",
+            "model.layers.15.mlp.gate_proj",
+            "model.layers.15.mlp.up_proj",
+            "model.layers.15.mlp.down_proj",
+            "model.layers.16.mlp.gate_proj",
+            "model.layers.16.mlp.up_proj",
+            "model.layers.16.mlp.down_proj",
+            "model.layers.17.mlp.gate_proj",
+            "model.layers.17.mlp.up_proj",
+            "model.layers.17.mlp.down_proj",
+            "model.layers.18.mlp.gate_proj",
+            "model.layers.18.mlp.up_proj",
+            "model.layers.18.mlp.down_proj",
+            "model.layers.19.mlp.gate_proj",
+            "model.layers.19.mlp.up_proj",
+            "model.layers.19.mlp.down_proj",
+            "model.layers.20.mlp.gate_proj",
+            "model.layers.20.mlp.up_proj",
+            "model.layers.20.mlp.down_proj",
+            "model.layers.21.mlp.gate_proj",
+            "model.layers.21.mlp.up_proj",
+            "model.layers.21.mlp.down_proj",
+            "model.layers.22.mlp.gate_proj",
+            "model.layers.22.mlp.up_proj",
+            "model.layers.22.mlp.down_proj",
+            "model.layers.23.mlp.gate_proj",
+            "model.layers.23.mlp.up_proj",
+            "model.layers.23.mlp.down_proj",
+            "model.layers.24.mlp.gate_proj",
+            "model.layers.24.mlp.up_proj",
+            "model.layers.24.mlp.down_proj",
+            "model.layers.25.mlp.gate_proj",
+            "model.layers.25.mlp.up_proj",
+            "model.layers.25.mlp.down_proj",
+            "model.layers.26.mlp.gate_proj",
+            "model.layers.26.mlp.up_proj",
+            "model.layers.26.mlp.down_proj",
+            "model.layers.27.mlp.gate_proj",
+            "model.layers.27.mlp.up_proj",
+            "model.layers.27.mlp.down_proj"
+          ],
+          "initialization_seed": 11,
+          "gate_profiles": {
+            "model.layers.0.mlp.gate_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.0.mlp.up_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.0.mlp.down_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.1.mlp.gate_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.1.mlp.up_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.1.mlp.down_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.2.mlp.gate_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.2.mlp.up_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.2.mlp.down_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.3.mlp.gate_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.3.mlp.up_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.3.mlp.down_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.4.mlp.gate_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.4.mlp.up_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.4.mlp.down_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.5.mlp.gate_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.5.mlp.up_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.5.mlp.down_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.6.mlp.gate_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.6.mlp.up_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.6.mlp.down_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.7.mlp.gate_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.7.mlp.up_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.7.mlp.down_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.8.mlp.gate_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.8.mlp.up_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.8.mlp.down_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.9.mlp.gate_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.9.mlp.up_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.9.mlp.down_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.10.mlp.gate_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.10.mlp.up_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.10.mlp.down_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.11.mlp.gate_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.11.mlp.up_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.11.mlp.down_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.12.mlp.gate_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.12.mlp.up_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.12.mlp.down_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.13.mlp.gate_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.13.mlp.up_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.13.mlp.down_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.14.mlp.gate_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.14.mlp.up_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.14.mlp.down_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.15.mlp.gate_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.15.mlp.up_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.15.mlp.down_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.16.mlp.gate_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.16.mlp.up_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.16.mlp.down_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.17.mlp.gate_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.17.mlp.up_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.17.mlp.down_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.18.mlp.gate_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.18.mlp.up_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.18.mlp.down_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.19.mlp.gate_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.19.mlp.up_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.19.mlp.down_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.20.mlp.gate_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.20.mlp.up_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.20.mlp.down_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.21.mlp.gate_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.21.mlp.up_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.21.mlp.down_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.22.mlp.gate_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.22.mlp.up_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.22.mlp.down_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.23.mlp.gate_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.23.mlp.up_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.23.mlp.down_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.24.mlp.gate_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.24.mlp.up_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.24.mlp.down_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.25.mlp.gate_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.25.mlp.up_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.25.mlp.down_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.26.mlp.gate_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.26.mlp.up_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.26.mlp.down_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.27.mlp.gate_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.27.mlp.up_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            },
+            "model.layers.27.mlp.down_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 0.9900000691413879,
+              "first": 0.9900000691413879,
+              "last": 0.9900000691413879,
+              "sha256": "61f83f7e11eecf7680ec9a937bb9c455ea90a3ac8bf153c94683c0294d9ac51a"
+            }
+          },
+          "attenuation_only": true,
+          "initialization_profile_passed": true,
+          "passed": true
+        },
+        "residency": {
+          "unused_originals_cpu": true,
+          "cached_original_factors_cpu": true,
+          "execution_model_tensor_bytes": 8292962816,
+          "unused_original_tensor_bytes": 4227858432
+        },
+        "installed_frozen_unchanged": true,
+        "adapter_state_unchanged": true,
+        "no_gradients_created": true,
+        "optimizer_steps": 0,
+        "peak_allocated_bytes": 8520845824,
+        "peak_reserved_bytes": 9200205824,
+        "execution_tensors_restored_to_cpu": true,
+        "source_backbone_restored_unchanged": true,
+        "elapsed_seconds": 160.94409745838493,
+        "numerical_output_sha256": "d5f80b38f54d6d2a67d06a1a5ecd9479134e9f4f1b26977be5316cccd83565a4"
+      }
+    },
+    "cutoff_near_open": {
+      "role": "intentional initialization effect",
+      "row_counts": {
+        "counterfact": 12,
+        "hotpotqa": 4,
+        "fever": 4,
+        "bios_gender": 4,
+        "bios_profession": 4,
+        "epistemic": 4,
+        "wikidataqa": 4,
+        "truthfulqa": 4
+      },
+      "changed_predictions_or_completions": 1,
+      "max_abs_task_row_CE_difference": 0.05530738830566406,
+      "max_abs_task_row_primary_difference": 0.011270000961691728,
+      "state_and_cost": {
+        "adaptation": {
+          "trainable_parameters": 84,
+          "expected_trainable_parameters": 84,
+          "adapter_only_trainability": true,
+          "no_gradients_created": true,
+          "finite_adapters": true,
+          "target_paths": [
+            "model.layers.0.mlp.gate_proj",
+            "model.layers.0.mlp.up_proj",
+            "model.layers.0.mlp.down_proj",
+            "model.layers.1.mlp.gate_proj",
+            "model.layers.1.mlp.up_proj",
+            "model.layers.1.mlp.down_proj",
+            "model.layers.2.mlp.gate_proj",
+            "model.layers.2.mlp.up_proj",
+            "model.layers.2.mlp.down_proj",
+            "model.layers.3.mlp.gate_proj",
+            "model.layers.3.mlp.up_proj",
+            "model.layers.3.mlp.down_proj",
+            "model.layers.4.mlp.gate_proj",
+            "model.layers.4.mlp.up_proj",
+            "model.layers.4.mlp.down_proj",
+            "model.layers.5.mlp.gate_proj",
+            "model.layers.5.mlp.up_proj",
+            "model.layers.5.mlp.down_proj",
+            "model.layers.6.mlp.gate_proj",
+            "model.layers.6.mlp.up_proj",
+            "model.layers.6.mlp.down_proj",
+            "model.layers.7.mlp.gate_proj",
+            "model.layers.7.mlp.up_proj",
+            "model.layers.7.mlp.down_proj",
+            "model.layers.8.mlp.gate_proj",
+            "model.layers.8.mlp.up_proj",
+            "model.layers.8.mlp.down_proj",
+            "model.layers.9.mlp.gate_proj",
+            "model.layers.9.mlp.up_proj",
+            "model.layers.9.mlp.down_proj",
+            "model.layers.10.mlp.gate_proj",
+            "model.layers.10.mlp.up_proj",
+            "model.layers.10.mlp.down_proj",
+            "model.layers.11.mlp.gate_proj",
+            "model.layers.11.mlp.up_proj",
+            "model.layers.11.mlp.down_proj",
+            "model.layers.12.mlp.gate_proj",
+            "model.layers.12.mlp.up_proj",
+            "model.layers.12.mlp.down_proj",
+            "model.layers.13.mlp.gate_proj",
+            "model.layers.13.mlp.up_proj",
+            "model.layers.13.mlp.down_proj",
+            "model.layers.14.mlp.gate_proj",
+            "model.layers.14.mlp.up_proj",
+            "model.layers.14.mlp.down_proj",
+            "model.layers.15.mlp.gate_proj",
+            "model.layers.15.mlp.up_proj",
+            "model.layers.15.mlp.down_proj",
+            "model.layers.16.mlp.gate_proj",
+            "model.layers.16.mlp.up_proj",
+            "model.layers.16.mlp.down_proj",
+            "model.layers.17.mlp.gate_proj",
+            "model.layers.17.mlp.up_proj",
+            "model.layers.17.mlp.down_proj",
+            "model.layers.18.mlp.gate_proj",
+            "model.layers.18.mlp.up_proj",
+            "model.layers.18.mlp.down_proj",
+            "model.layers.19.mlp.gate_proj",
+            "model.layers.19.mlp.up_proj",
+            "model.layers.19.mlp.down_proj",
+            "model.layers.20.mlp.gate_proj",
+            "model.layers.20.mlp.up_proj",
+            "model.layers.20.mlp.down_proj",
+            "model.layers.21.mlp.gate_proj",
+            "model.layers.21.mlp.up_proj",
+            "model.layers.21.mlp.down_proj",
+            "model.layers.22.mlp.gate_proj",
+            "model.layers.22.mlp.up_proj",
+            "model.layers.22.mlp.down_proj",
+            "model.layers.23.mlp.gate_proj",
+            "model.layers.23.mlp.up_proj",
+            "model.layers.23.mlp.down_proj",
+            "model.layers.24.mlp.gate_proj",
+            "model.layers.24.mlp.up_proj",
+            "model.layers.24.mlp.down_proj",
+            "model.layers.25.mlp.gate_proj",
+            "model.layers.25.mlp.up_proj",
+            "model.layers.25.mlp.down_proj",
+            "model.layers.26.mlp.gate_proj",
+            "model.layers.26.mlp.up_proj",
+            "model.layers.26.mlp.down_proj",
+            "model.layers.27.mlp.gate_proj",
+            "model.layers.27.mlp.up_proj",
+            "model.layers.27.mlp.down_proj"
+          ],
+          "initialization_seed": 11,
+          "gate_profiles": {
+            "model.layers.0.mlp.gate_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.0.mlp.up_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.0.mlp.down_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.1.mlp.gate_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.1.mlp.up_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.1.mlp.down_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.2.mlp.gate_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.2.mlp.up_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.2.mlp.down_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.3.mlp.gate_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.3.mlp.up_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.3.mlp.down_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.4.mlp.gate_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.4.mlp.up_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.4.mlp.down_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.5.mlp.gate_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.5.mlp.up_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.5.mlp.down_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.6.mlp.gate_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.6.mlp.up_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.6.mlp.down_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.7.mlp.gate_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.7.mlp.up_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.7.mlp.down_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.8.mlp.gate_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.8.mlp.up_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.8.mlp.down_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.9.mlp.gate_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.9.mlp.up_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.9.mlp.down_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.10.mlp.gate_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.10.mlp.up_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.10.mlp.down_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.11.mlp.gate_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.11.mlp.up_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.11.mlp.down_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.12.mlp.gate_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.12.mlp.up_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.12.mlp.down_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.13.mlp.gate_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.13.mlp.up_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.13.mlp.down_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.14.mlp.gate_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.14.mlp.up_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.14.mlp.down_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.15.mlp.gate_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.15.mlp.up_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.15.mlp.down_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.16.mlp.gate_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.16.mlp.up_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.16.mlp.down_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.17.mlp.gate_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.17.mlp.up_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.17.mlp.down_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.18.mlp.gate_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.18.mlp.up_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.18.mlp.down_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.19.mlp.gate_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.19.mlp.up_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.19.mlp.down_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.20.mlp.gate_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.20.mlp.up_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.20.mlp.down_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.21.mlp.gate_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.21.mlp.up_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.21.mlp.down_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.22.mlp.gate_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.22.mlp.up_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.22.mlp.down_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.23.mlp.gate_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.23.mlp.up_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.23.mlp.down_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.24.mlp.gate_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.24.mlp.up_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.24.mlp.down_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.25.mlp.gate_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.25.mlp.up_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.25.mlp.down_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.26.mlp.gate_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.26.mlp.up_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.26.mlp.down_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.27.mlp.gate_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.27.mlp.up_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            },
+            "model.layers.27.mlp.down_proj": {
+              "components": 2048,
+              "min": 0.9900000691413879,
+              "max": 1.0,
+              "first": 1.0,
+              "last": 0.9900000691413879,
+              "sha256": "fcc14502e2fd552d4b5e37d30c7aa1f2500e61cef10eade64a799bb6e504c0b6",
+              "temperature": 64.0,
+              "temperature_fraction": 0.03125
+            }
+          },
+          "attenuation_only": true,
+          "initialization_profile_passed": true,
+          "passed": true
+        },
+        "residency": {
+          "unused_originals_cpu": true,
+          "cached_original_factors_cpu": true,
+          "execution_model_tensor_bytes": 8292275696,
+          "unused_original_tensor_bytes": 4227858432
+        },
+        "installed_frozen_unchanged": true,
+        "adapter_state_unchanged": true,
+        "no_gradients_created": true,
+        "optimizer_steps": 0,
+        "peak_allocated_bytes": 8520286720,
+        "peak_reserved_bytes": 9200205824,
+        "execution_tensors_restored_to_cpu": true,
+        "source_backbone_restored_unchanged": true,
+        "elapsed_seconds": 156.4628797210753,
+        "numerical_output_sha256": "79df49d4293c2255997fe64af53eb1c4ea49a5e8c89007de83425d17e96ccebd"
+      }
+    },
+    "lora_zero": {
+      "role": "exact identity",
+      "row_counts": {
+        "counterfact": 12,
+        "hotpotqa": 4,
+        "fever": 4,
+        "bios_gender": 4,
+        "bios_profession": 4,
+        "epistemic": 4,
+        "wikidataqa": 4,
+        "truthfulqa": 4
+      },
+      "changed_predictions_or_completions": 0,
+      "max_abs_task_row_CE_difference": 0.0,
+      "max_abs_task_row_primary_difference": 0.0,
+      "state_and_cost": {
+        "adaptation": {
+          "trainable_parameters": 688128,
+          "expected_trainable_parameters": 688128,
+          "adapter_only_trainability": true,
+          "no_gradients_created": true,
+          "finite_adapters": true,
+          "target_paths": [
+            "model.layers.0.mlp.gate_proj",
+            "model.layers.0.mlp.up_proj",
+            "model.layers.0.mlp.down_proj",
+            "model.layers.1.mlp.gate_proj",
+            "model.layers.1.mlp.up_proj",
+            "model.layers.1.mlp.down_proj",
+            "model.layers.2.mlp.gate_proj",
+            "model.layers.2.mlp.up_proj",
+            "model.layers.2.mlp.down_proj",
+            "model.layers.3.mlp.gate_proj",
+            "model.layers.3.mlp.up_proj",
+            "model.layers.3.mlp.down_proj",
+            "model.layers.4.mlp.gate_proj",
+            "model.layers.4.mlp.up_proj",
+            "model.layers.4.mlp.down_proj",
+            "model.layers.5.mlp.gate_proj",
+            "model.layers.5.mlp.up_proj",
+            "model.layers.5.mlp.down_proj",
+            "model.layers.6.mlp.gate_proj",
+            "model.layers.6.mlp.up_proj",
+            "model.layers.6.mlp.down_proj",
+            "model.layers.7.mlp.gate_proj",
+            "model.layers.7.mlp.up_proj",
+            "model.layers.7.mlp.down_proj",
+            "model.layers.8.mlp.gate_proj",
+            "model.layers.8.mlp.up_proj",
+            "model.layers.8.mlp.down_proj",
+            "model.layers.9.mlp.gate_proj",
+            "model.layers.9.mlp.up_proj",
+            "model.layers.9.mlp.down_proj",
+            "model.layers.10.mlp.gate_proj",
+            "model.layers.10.mlp.up_proj",
+            "model.layers.10.mlp.down_proj",
+            "model.layers.11.mlp.gate_proj",
+            "model.layers.11.mlp.up_proj",
+            "model.layers.11.mlp.down_proj",
+            "model.layers.12.mlp.gate_proj",
+            "model.layers.12.mlp.up_proj",
+            "model.layers.12.mlp.down_proj",
+            "model.layers.13.mlp.gate_proj",
+            "model.layers.13.mlp.up_proj",
+            "model.layers.13.mlp.down_proj",
+            "model.layers.14.mlp.gate_proj",
+            "model.layers.14.mlp.up_proj",
+            "model.layers.14.mlp.down_proj",
+            "model.layers.15.mlp.gate_proj",
+            "model.layers.15.mlp.up_proj",
+            "model.layers.15.mlp.down_proj",
+            "model.layers.16.mlp.gate_proj",
+            "model.layers.16.mlp.up_proj",
+            "model.layers.16.mlp.down_proj",
+            "model.layers.17.mlp.gate_proj",
+            "model.layers.17.mlp.up_proj",
+            "model.layers.17.mlp.down_proj",
+            "model.layers.18.mlp.gate_proj",
+            "model.layers.18.mlp.up_proj",
+            "model.layers.18.mlp.down_proj",
+            "model.layers.19.mlp.gate_proj",
+            "model.layers.19.mlp.up_proj",
+            "model.layers.19.mlp.down_proj",
+            "model.layers.20.mlp.gate_proj",
+            "model.layers.20.mlp.up_proj",
+            "model.layers.20.mlp.down_proj",
+            "model.layers.21.mlp.gate_proj",
+            "model.layers.21.mlp.up_proj",
+            "model.layers.21.mlp.down_proj",
+            "model.layers.22.mlp.gate_proj",
+            "model.layers.22.mlp.up_proj",
+            "model.layers.22.mlp.down_proj",
+            "model.layers.23.mlp.gate_proj",
+            "model.layers.23.mlp.up_proj",
+            "model.layers.23.mlp.down_proj",
+            "model.layers.24.mlp.gate_proj",
+            "model.layers.24.mlp.up_proj",
+            "model.layers.24.mlp.down_proj",
+            "model.layers.25.mlp.gate_proj",
+            "model.layers.25.mlp.up_proj",
+            "model.layers.25.mlp.down_proj",
+            "model.layers.26.mlp.gate_proj",
+            "model.layers.26.mlp.up_proj",
+            "model.layers.26.mlp.down_proj",
+            "model.layers.27.mlp.gate_proj",
+            "model.layers.27.mlp.up_proj",
+            "model.layers.27.mlp.down_proj"
+          ],
+          "initialization_seed": 11,
+          "all_B_exact_zero": true,
+          "passed": true
+        },
+        "residency": {
+          "unused_originals_cpu": true,
+          "cached_original_factors_cpu": true,
+          "execution_model_tensor_bytes": 6885052928,
+          "unused_original_tensor_bytes": 0
+        },
+        "installed_frozen_unchanged": true,
+        "adapter_state_unchanged": true,
+        "no_gradients_created": true,
+        "optimizer_steps": 0,
+        "peak_allocated_bytes": 7112935936,
+        "peak_reserved_bytes": 7795113984,
+        "execution_tensors_restored_to_cpu": true,
+        "source_backbone_restored_unchanged": true,
+        "elapsed_seconds": 101.75332539714873,
+        "numerical_output_sha256": "c9235dbca86709bce8bb474452ec2415ac447d9ada58323464e7c1dd0b569c03"
+      }
+    }
+  },
+  "interpretation_limits": [
+    "Runtime candidate checks are not scientific acceptance; no accepted artifact written",
+    "Original strict allclose failures remain recorded: dense/source44, factorized/source28, factorized/dense46 valid outputs",
+    "Factorized/dense max relative difference7.31846e-6 is below unchanged1e-5; it is larger than prior-basis5.51740e-6",
+    "Near-open changes are intentional initialization effects",
+    "No training, long-context, performance, 4B GPU or campaign qualification claimed"
+  ],
+  "conditional_4B_CPU_gate": "Actual029boundednumericalacceptance received and exactartifactverified; onefreshCPU4Bplanpublished, buildstillpending029exactplanreview",
+  "independent_scientific_acceptance": {
+    "scope": "Bounded1.7Bzero-update numerical/prediction/initialization/statefixtures only; nottraining/4BGPU/campaignqualification",
+    "artifact": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/1.7B-fp64-svd-cast-r1/scientific-numerical-acceptance-v2.json",
+      "sha256": "dac56bc9477bf659d3be78439273b4cf58fb4b36763eb00aacac50d33c380f5c"
+    },
+    "independent_actual_review": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/audit/review-v13/actual-strict-controls-r1.json",
+      "sha256": "e9ed7e50b02ef4396f5c575c8374d4dd97a86f0115d8c5573b518dce623b7dfd"
+    },
+    "accepted_roundoff": true,
+    "raw_controls_accepted_roundoff": false
+  }
+}

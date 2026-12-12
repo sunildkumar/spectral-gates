@@ -1,0 +1,80 @@
+{
+  "status": "Actual zero-update finalizer completed; saved-result CPU inspection PASS; independent finalization/linked-firstfit acceptance pending",
+  "finalization": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-LoRA-firstfit-finalization-r2/actual-finalization/finalization.json",
+    "sha256": "c292e89bb1e35607ae5e2b91289c565ef53f31bb90554cf54d98c607335d16cd"
+  },
+  "base_assessment": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-LoRA-firstfit-finalization-r2/actual-finalization/assessment/base/fever.json",
+    "sha256": "90356a0ba101c611e2080fd30775a9c5e22ac27d1cdc0d288c28f36fe9e294b0"
+  },
+  "admission": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-LoRA-firstfit-finalization-r2/orchestrator-launch.json",
+    "sha256": "c0db066c2d8ed77206d0c7ed6efbd12c78544cf8fc9660f2dc4fee1c37b59052"
+  },
+  "plan": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-LoRA-firstfit-finalization-r2/plan.json",
+    "sha256": "484f28dcb441cf9bdf9949c515800ca476ca32aff75e5b1a131286861d5f9fcb"
+  },
+  "plan_identity": "88b11b164eb4886a6f7f834308c019d73ca0ece381930668ef047279155b7fc8",
+  "native_code_unchanged_sha256": "c0727f037eea2427a1d44161226ace8ec0a48b96ad527e5d48f53af6e2e64b91",
+  "own_accepted_proof_verdict": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/audit/4B-LoRA-prefit-prefix-r2-actual-proof-r1/verdict.json",
+    "sha256": "b1a9e5ceca57e9d56d04247c90286412f76a8f94890010c0f0c35271d1c4b20e"
+  },
+  "own_accepted_proof_comparison": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-LoRA-prefit-prefix-proof-PROPOSED-r1/actual-comparison/comparison.json",
+    "sha256": "874779f3120c0e683c94ec89c845aa446abff315dc19243b868cbb1ef664c546"
+  },
+  "hardware": {
+    "host": "bumbershoot1",
+    "uuid": "GPU-d6f4515f-7164-b3ca-620a-ac9b718e9219",
+    "name": "NVIDIA GeForce RTX 3090",
+    "torch": "2.14.1+cu126",
+    "cuda_runtime": "12.6",
+    "python": "3.13.1",
+    "driver": "580.178.04"
+  },
+  "elapsed_seconds": 392.5509574301541,
+  "optimizer_updates": 0,
+  "dense_rows": 1964,
+  "candidate_scores": 3928,
+  "selected_step_preserved": 144,
+  "final_step_preserved": 198,
+  "original_historical_rng_failure_retained": true,
+  "all_recorded_finalizer_checks": {
+    "selected144_loaded_and_source_graph_restored": true,
+    "original_checkpoint_mode": true,
+    "full_dense_assessment_row_count": true,
+    "base_profile_matches_original": true,
+    "base_rows_match_original": true,
+    "source_digest_after_base": true,
+    "dense_graph_after_base": true,
+    "all_parameters_frozen": true,
+    "original_artifacts_unchanged": true
+  },
+  "CPU_saved_result_checks": {
+    "exact_plan_and_accepted_own_proof_binding": true,
+    "rows_and_order_same_original_selected_initial": true,
+    "identity_tokenization_measurement_configuration_exact": true,
+    "all_gold_losses_and_candidate_scores_finite": true,
+    "no_new_selected_or_initial_assessment_directories": true,
+    "campaign_release_flag_false": true
+  },
+  "dense_metrics": {
+    "primary_metric": "accuracy",
+    "primary_score": 0.7571283095723014,
+    "answer_nll": 1871.5704907625914,
+    "answer_tokens": 1964,
+    "token_mean_answer_loss": 0.9529381317528469,
+    "supervised_answer_nll": 1871.5704907625914,
+    "supervised_answer_tokens": 1964,
+    "selection_ce": 0.9529381317528469
+  },
+  "prior_original_and_cold_proof_FAILs_preserved": "Reported by reviewed finalizer input/archive guards; neither failed report overwritten. Independent029 raw acceptance remains separate.",
+  "finalizer_actual_accepted": false,
+  "linked_firstfit_accepted": false,
+  "LoRA_remaining7": "CLOSED pending root029 linked acceptance",
+  "new_GPU_queries_or_runs_by028": 0,
+  "no_scientific_gate_waiver": true
+}

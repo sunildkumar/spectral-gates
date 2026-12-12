@@ -1,0 +1,44 @@
+{
+  "stage": "qualify",
+  "example_model": {
+    "name": "Qwen/Qwen3-4B-Base",
+    "revision": "906bfd4b4dc7f14ee4320094d8b41684abff8539"
+  },
+  "qualification_status": "unqualified example; root/auditor review and model manifest required",
+  "originals_on_cpu": true,
+  "lease_root": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/device-leases",
+  "devices": [
+    {
+      "host": "bumbershoot2",
+      "physical_index": 0,
+      "uuid": "GPU-e2e1e952-fb87-773e-ce18-ef4b1fe0acb6",
+      "model": "RTX 4090"
+    }
+  ],
+  "jobs": [
+    {"task": "counterfact", "formulation": "independent", "microbatch_size": 1, "evaluation_batch": 1, "learning_rates": [0.3], "device_index": 0, "resource_requirements": {"execution_dtype": "float32", "attention": "eager", "device_memory_gib": 24, "status": "unmeasured; qualification required"}},
+    {"task": "counterfact", "formulation": "cutoff", "microbatch_size": 1, "evaluation_batch": 1, "learning_rates": [0.3], "device_index": 0, "resource_requirements": {"execution_dtype": "float32", "attention": "eager", "device_memory_gib": 24, "status": "unmeasured; qualification required"}},
+    {"task": "counterfact", "formulation": "lora", "microbatch_size": 1, "evaluation_batch": 1, "learning_rates": [0.0003], "device_index": 0, "resource_requirements": {"execution_dtype": "float32", "attention": "eager", "device_memory_gib": 24, "status": "unmeasured; qualification required"}},
+    {"task": "hotpotqa", "formulation": "independent", "microbatch_size": 1, "evaluation_batch": 1, "learning_rates": [0.3], "device_index": 0, "resource_requirements": {"execution_dtype": "float32", "attention": "eager", "device_memory_gib": 24, "status": "unmeasured; qualification required"}},
+    {"task": "hotpotqa", "formulation": "cutoff", "microbatch_size": 1, "evaluation_batch": 1, "learning_rates": [0.3], "device_index": 0, "resource_requirements": {"execution_dtype": "float32", "attention": "eager", "device_memory_gib": 24, "status": "unmeasured; qualification required"}},
+    {"task": "hotpotqa", "formulation": "lora", "microbatch_size": 1, "evaluation_batch": 1, "learning_rates": [0.0003], "device_index": 0, "resource_requirements": {"execution_dtype": "float32", "attention": "eager", "device_memory_gib": 24, "status": "unmeasured; qualification required"}},
+    {"task": "fever", "formulation": "independent", "microbatch_size": 1, "evaluation_batch": 1, "learning_rates": [0.3], "device_index": 0, "resource_requirements": {"execution_dtype": "float32", "attention": "eager", "device_memory_gib": 24, "status": "unmeasured; qualification required"}},
+    {"task": "fever", "formulation": "cutoff", "microbatch_size": 1, "evaluation_batch": 1, "learning_rates": [0.3], "device_index": 0, "resource_requirements": {"execution_dtype": "float32", "attention": "eager", "device_memory_gib": 24, "status": "unmeasured; qualification required"}},
+    {"task": "fever", "formulation": "lora", "microbatch_size": 1, "evaluation_batch": 1, "learning_rates": [0.0003], "device_index": 0, "resource_requirements": {"execution_dtype": "float32", "attention": "eager", "device_memory_gib": 24, "status": "unmeasured; qualification required"}},
+    {"task": "bios_gender", "formulation": "independent", "microbatch_size": 1, "evaluation_batch": 1, "learning_rates": [0.3], "device_index": 0, "resource_requirements": {"execution_dtype": "float32", "attention": "eager", "device_memory_gib": 24, "status": "unmeasured; qualification required"}},
+    {"task": "bios_gender", "formulation": "cutoff", "microbatch_size": 1, "evaluation_batch": 1, "learning_rates": [0.3], "device_index": 0, "resource_requirements": {"execution_dtype": "float32", "attention": "eager", "device_memory_gib": 24, "status": "unmeasured; qualification required"}},
+    {"task": "bios_gender", "formulation": "lora", "microbatch_size": 1, "evaluation_batch": 1, "learning_rates": [0.0003], "device_index": 0, "resource_requirements": {"execution_dtype": "float32", "attention": "eager", "device_memory_gib": 24, "status": "unmeasured; qualification required"}},
+    {"task": "bios_profession", "formulation": "independent", "microbatch_size": 1, "evaluation_batch": 1, "learning_rates": [0.3], "device_index": 0, "resource_requirements": {"execution_dtype": "float32", "attention": "eager", "device_memory_gib": 24, "status": "unmeasured; qualification required"}},
+    {"task": "bios_profession", "formulation": "cutoff", "microbatch_size": 1, "evaluation_batch": 1, "learning_rates": [0.3], "device_index": 0, "resource_requirements": {"execution_dtype": "float32", "attention": "eager", "device_memory_gib": 24, "status": "unmeasured; qualification required"}},
+    {"task": "bios_profession", "formulation": "lora", "microbatch_size": 1, "evaluation_batch": 1, "learning_rates": [0.0003], "device_index": 0, "resource_requirements": {"execution_dtype": "float32", "attention": "eager", "device_memory_gib": 24, "status": "unmeasured; qualification required"}},
+    {"task": "epistemic", "formulation": "independent", "microbatch_size": 1, "evaluation_batch": 1, "learning_rates": [0.3], "device_index": 0, "resource_requirements": {"execution_dtype": "float32", "attention": "eager", "device_memory_gib": 24, "status": "unmeasured; qualification required"}},
+    {"task": "epistemic", "formulation": "cutoff", "microbatch_size": 1, "evaluation_batch": 1, "learning_rates": [0.3], "device_index": 0, "resource_requirements": {"execution_dtype": "float32", "attention": "eager", "device_memory_gib": 24, "status": "unmeasured; qualification required"}},
+    {"task": "epistemic", "formulation": "lora", "microbatch_size": 1, "evaluation_batch": 1, "learning_rates": [0.0003], "device_index": 0, "resource_requirements": {"execution_dtype": "float32", "attention": "eager", "device_memory_gib": 24, "status": "unmeasured; qualification required"}},
+    {"task": "wikidataqa", "formulation": "independent", "microbatch_size": 1, "evaluation_batch": 1, "learning_rates": [0.3], "device_index": 0, "resource_requirements": {"execution_dtype": "float32", "attention": "eager", "device_memory_gib": 24, "status": "unmeasured; qualification required"}},
+    {"task": "wikidataqa", "formulation": "cutoff", "microbatch_size": 1, "evaluation_batch": 1, "learning_rates": [0.3], "device_index": 0, "resource_requirements": {"execution_dtype": "float32", "attention": "eager", "device_memory_gib": 24, "status": "unmeasured; qualification required"}},
+    {"task": "wikidataqa", "formulation": "lora", "microbatch_size": 1, "evaluation_batch": 1, "learning_rates": [0.0003], "device_index": 0, "resource_requirements": {"execution_dtype": "float32", "attention": "eager", "device_memory_gib": 24, "status": "unmeasured; qualification required"}},
+    {"task": "truthfulqa", "formulation": "independent", "microbatch_size": 1, "evaluation_batch": 1, "learning_rates": [0.3], "device_index": 0, "resource_requirements": {"execution_dtype": "float32", "attention": "eager", "device_memory_gib": 24, "status": "unmeasured; qualification required"}},
+    {"task": "truthfulqa", "formulation": "cutoff", "microbatch_size": 1, "evaluation_batch": 1, "learning_rates": [0.3], "device_index": 0, "resource_requirements": {"execution_dtype": "float32", "attention": "eager", "device_memory_gib": 24, "status": "unmeasured; qualification required"}},
+    {"task": "truthfulqa", "formulation": "lora", "microbatch_size": 1, "evaluation_batch": 1, "learning_rates": [0.0003], "device_index": 0, "resource_requirements": {"execution_dtype": "float32", "attention": "eager", "device_memory_gib": 24, "status": "unmeasured; qualification required"}}
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "status": "sealed control inputs; root/029 review and explicit GPU allocation required; phase2 not launched",
+  "lead_head": "58f68f09e71d5508c68787170e8dac5fa7d15995",
+  "preparation_code_head": "1176a49da04d5b0e270d9dbe2d2fd5a46819d716",
+  "source_manifest": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/sources/phased-controls-r2/source-manifest.json",
+    "sha256": "b8a050ee341bab429e310fb648dc122b54744d3bab19d3ee897f2df720b2921e"
+  },
+  "plan": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/control-review-r2/plan.json",
+    "sha256": "404750937b10c9802e596731fc686d52558483c8d5a2332a12a87fc231828661"
+  },
+  "source_equivalence": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/controls-source-attestation-r2.json",
+    "sha256": "a89e81a9be311a818154d56a8594930c6039c429bb97389819a04434f9552840"
+  },
+  "cpu_verification": "28 focused checks passed; composed production Python byte-identical to final seal; CI passed at preparation code head",
+  "optimizer_steps": 0,
+  "accepted_roundoff": false,
+  "models": {
+    "1.7B": {
+      "model_manifest": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/1.7B/model-manifest.json",
+        "sha256": "4ca8878d57aaa5473c5329dd9be6c378a2f6ffabd90902a625f9c0f50cc37555"
+      },
+      "fixture_bundle": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/1.7B/control-fixtures-r1/fixture-bundle.json",
+        "sha256": "95368c5b154d8d7e79669fcc146978f81bc8182932d17142c986c3d864711793",
+        "identity_sha256": "213751578299d3dad163d849a8b223280fe725ceb0502373fa1f5187d5611a75"
+      },
+      "script": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/control-review-r2/run-1.7B.sh",
+        "sha256": "6e3f1742c116adc25fcfcd92a957500d84a8e925c3adb35cf596cf91187eab0d"
+      },
+      "output": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/1.7B/prediction-controls-4090-r1",
+      "console": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/1.7B/prediction-controls-4090-r1-console.log",
+      "audit_continuations": 174,
+      "maximum_audited_tokens": 191,
+      "raw_capture_tensor_bytes_all_forms": 2293057536
+    },
+    "4B": {
+      "model_manifest": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/4B/model-manifest.json",
+        "sha256": "c3f854e42e68664780b00d6bf73874187093ec1ea3d63578a47edabb97a77170"
+      },
+      "fixture_bundle": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/4B/control-fixtures-r1/fixture-bundle.json",
+        "sha256": "6bc4d28ef1d65b07f459fa69fd185ada31994d45b9dc47072acba84ec154b736",
+        "identity_sha256": "edd57d82a56e5d9c23a3aea485611df517528d69ad154c038b885a9897b2f0fd"
+      },
+      "script": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/control-review-r2/run-4B.sh",
+        "sha256": "2f5581af3343d8740c80a62bd8f1764652515d241257b3ee0f0fee04753f3933"
+      },
+      "output": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/4B/prediction-controls-4090-r1",
+      "console": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/4B/prediction-controls-4090-r1-console.log",
+      "audit_continuations": 174,
+      "maximum_audited_tokens": 191,
+      "raw_capture_tensor_bytes_all_forms": 3914057728
+    }
+  }
+}

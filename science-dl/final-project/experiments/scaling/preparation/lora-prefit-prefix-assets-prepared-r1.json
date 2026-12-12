@@ -1,0 +1,85 @@
+{
+  "status": "CPU-tested immutable prefix assets PREPARED ONLY; not admitted/executed",
+  "proposal": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-LoRA-prefit-lifecycle-next-proposal-r1/NEXT-EXPERIMENT-PROPOSAL-NOT-EXECUTABLE.json",
+    "sha256": "aeeb11fe497e6180c48762158f9a9e49d001f2ba76515d5ed718b3a45aa74d71"
+  },
+  "independent_CPU_preparation_acceptance": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/audit/4B-LoRA-prefit-prefix-proposal-CPU-preparation-r1/verdict.json",
+    "sha256": "8062fe6b83edf9ab38fdc79207f3b615fa27b2cec82594092ae092c106a45aff"
+  },
+  "source": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-LoRA-prefit-prefix-preparation-r1/sources/ff1464e3c5ca3585d7600bab6ce26ce51baa33c0/source-manifest.json",
+    "sha256": "2c8ddf1466d7cbfc9fb97b93db5f66738a80509ebf746b1e0783809c1d59757b"
+  },
+  "source_head": "ff1464e3c5ca3585d7600bab6ce26ce51baa33c0",
+  "base_source": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/evaluation-deduplication/within-fit-r2/source/source-manifest.json",
+    "sha256": "3cf4219a1388c24f5521ec73377f9e103420780863630cde5c98ef26b6637992"
+  },
+  "base207_files_unchanged": true,
+  "source_files": 211,
+  "driver": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-LoRA-prefit-prefix-preparation-r1/sources/ff1464e3c5ca3585d7600bab6ce26ce51baa33c0/diagnose_lora_saved_replay.py",
+    "sha256": "4503f690c32160afbed655fea24ef535f5ad7d05b1ce3540f6608d44541fbbea"
+  },
+  "tests": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-LoRA-prefit-prefix-preparation-r1/sources/ff1464e3c5ca3585d7600bab6ce26ce51baa33c0/tests/test_lora_prefit_prefix.py",
+    "sha256": "3bd866adfed823d5554f31607683f5b3fa799d89418604f43ad4c5fcb2e9379a"
+  },
+  "CPU_test_result": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/lora-prefit-prefix-cpu-tests-r2.xml",
+    "sha256": "8dc86d713b4158e3f6a6b184d9fc9e491f3f9f490214b1f3401a9cf3ef6c2d7c"
+  },
+  "CPU_tests_passed": 16,
+  "CPU_tests_skipped": 0,
+  "CPU_test_scope": "Small random native PEFT/Trainer fixtures only; tiny CPU identity forwards and no optimizer creation. No pretrained/full model or GPU forward.",
+  "CPU_runtime": "Existing /tmp/ticket024-peft-test overlay; no sync or environment changes",
+  "plan": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-LoRA-prefit-prefix-preparation-r1/prefit-prefix-proof-PREPARED-plan.json",
+    "sha256": "cbdf71ac27df6be804ad2954d6140cec7a8339e8a9fde83a7ac30a12364bab11"
+  },
+  "launcher": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-LoRA-prefit-prefix-preparation-r1/commands/run-prefit-prefix-proof-B1GPU1.sh",
+    "sha256": "31874dfca23d8c7c8d3eb048502888e8fd246352ddd7c6ddd2f069dbc21ee3aa"
+  },
+  "bash_n": "PASS; full launcher never executed",
+  "immutable_input_files": 346,
+  "checkpoint_files": 9,
+  "budget": {
+    "mode": "original_prefit_132",
+    "prefix_forwards_per_branch": 132,
+    "training_forwards_per_branch": 128,
+    "top_level_forward_budget": 520,
+    "optimizer_updates": 2,
+    "full_selection_forwards": 0,
+    "assessment_forwards": 0
+  },
+  "canonical_role_bindings": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-LoRA-prefit-prefix-preparation-r1/canonical-role-bindings.json",
+    "sha256": "1291bd4100f04ef4c583055052cf2025fab0e53fd15983c5edd851caf547061c"
+  },
+  "historical_checks": "Both original next/replayed adapter+optimizer/scientific fields strict; all four raw RNG against retained original recovery and between branches; original next aggregate RNG mismatch retained",
+  "state_and_input_capture": "Pre/post prefix/restored pre-update parameter+optimizer/scheduler/buffer/config/hooks/allowlisted numerical backend/rawRNG state and actual collated window captured read-only; original trainer identity and core training methods unchanged in CPU test",
+  "no_GPU_execution_by028": true,
+  "no_resource_reservation": true,
+  "B1GPU1": "Occupied/assigned cutoff Epistemic; freshly reviewed release and separate root029 exact assets acceptance required",
+  "root_command_ONLY_after_later_exact_review_and_admission": "ssh bumbershoot1 bash /millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-LoRA-prefit-prefix-preparation-r1/commands/run-prefit-prefix-proof-B1GPU1.sh cbdf71ac27df6be804ad2954d6140cec7a8339e8a9fde83a7ac30a12364bab11",
+  "finalizer_unbound": true,
+  "LoRA_remaining7": "CLOSED",
+  "prior_source_plan_failures_runtime_unchanged": true,
+  "exact_CPU_preflight": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-LoRA-prefit-prefix-preparation-r1/exact-CPU-preflight-receipt.json",
+    "sha256": "11a89d8e63223a601ce17954ef512798805fe8579b5ffba0eecefc23410b65e5"
+  },
+  "metadata_and_driver_input_preflight": "PASS; no model loaded/GPU execution",
+  "live_lease_guard": "BLOCKED as intended while B1GPU1 not released",
+  "patch": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-LoRA-prefit-prefix-preparation-r1/driver-and-tests.patch",
+    "sha256": "44ee948b94e5842cb8002a5a0a5c0424b600bb0fd2af4ff4ae4ac2df462c7b15"
+  },
+  "patch_base": "42d7e55c55e364ff39396451dd44e5c6a83af2ee",
+  "patch_commit": "ff1464e3c5ca3585d7600bab6ce26ce51baa33c0",
+  "pull_request": "https://github.com/sunildkumar/nyu/pull/111",
+  "checks_scope": "16focused CPU tests, original207files unchanged, exact CPU metadata/input validation PASS. Liveleaseguard rejects occupied B1GPU1. GPU proof not run; executable admission pending."
+}

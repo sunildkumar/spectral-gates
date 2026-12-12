@@ -1,0 +1,135 @@
+{
+  "status": "r2independentGPU0 only remains valid; executed/reviewed plan and independent launcher preserved. Remaining cutoff/LoRA launchers superseded by r3GPU0-only worker; GPU1/2/3 forbidden.",
+  "plan": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-checkpoint325-A100-twoGPU-micro1-r2/plan.json",
+    "sha256": "b9d52ec376cde87b654f5191beb6f4789393552b13547273e0dcb464e856c254"
+  },
+  "plan_identity_sha256": "62fa76bb4b93719a51f3a2965e5e0372263e2daed4967d7d797b749a3d4b2259",
+  "settings": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-checkpoint325-A100-twoGPU-micro1-r2/settings.json",
+    "sha256": "061aef64f2aaaa0fd9345a0b137e43f59c8380f5112e2f722374db33f2de62d5"
+  },
+  "runtime_expected": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-checkpoint325-A100-twoGPU-micro1-r2/runtime-expected.json",
+    "sha256": "e1ee12be0d8218a43068ebfba80a91f355ab42efa9e848d85e828dde86696d6c"
+  },
+  "runtime_path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/runtimes/floodcity-peft-0.21.0-r1",
+  "runtime_materialization": "Root reports installed and verified exact versions. Expected manifest preserves qualified Python/package versions and PEFT source hashes; paths only change. No runtime install/import/mutation here; each launcher revalidates source/runtime on floodcity with CUDA hidden before exposing an assigned GPU0/1 UUID.",
+  "source_snapshot": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-checkpoint325-micro1-r1/sources/5653643700886f251564e96275732dc45605f078/source-manifest.json",
+    "sha256": "0395689f4e0dee690d843f8044b21cfb89c8975817761b3629becd8cea132fb2"
+  },
+  "source_head": "5653643700886f251564e96275732dc45605f078",
+  "normalized_scientific_plan_and_settings_equal_original": true,
+  "schedule": "Exactly3CounterFact cases: independentGPU0/cutoffGPU1 in parallel, then LoRAGPU0 only after independent completion/process+lease release; micro1/acc128/effective128;3main+1exact replay each (12optimizer operations total); representative10/actual297/padded325; no assessment or batch change",
+  "devices": [
+    {
+      "host": "floodcity",
+      "physical_index": 0,
+      "uuid": "GPU-99a8056a-a202-2247-a469-58244896e077",
+      "model": "A100 80GB"
+    },
+    {
+      "host": "floodcity",
+      "physical_index": 1,
+      "uuid": "GPU-f38c793b-d973-d002-d3fa-bf991b31a8c2",
+      "model": "A100 80GB"
+    }
+  ],
+  "launchers": [
+    {
+      "method": "independent",
+      "job": "counterfact-independent-qualify-lr0.3",
+      "device": {
+        "host": "floodcity",
+        "physical_index": 0,
+        "uuid": "GPU-99a8056a-a202-2247-a469-58244896e077",
+        "model": "A100 80GB"
+      },
+      "script": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-checkpoint325-A100-twoGPU-micro1-r2/commands/run-independent.sh",
+        "sha256": "f6607d940c537bece364c5feba1a3c8aeb5d30809db40d0d0c8d3c4a6cb0ef14"
+      },
+      "root_Mac_command_after_review": "ssh floodcity-p bash /millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-checkpoint325-A100-twoGPU-micro1-r2/commands/run-independent.sh 62fa76bb4b93719a51f3a2965e5e0372263e2daed4967d7d797b749a3d4b2259",
+      "args": {
+        "mode": "qualify",
+        "microbatch": 1,
+        "accumulation": 128,
+        "main_updates": 3,
+        "exact_replay_updates": 1
+      },
+      "sequence": "Independent onGPU0 and cutoff onGPU1 may run in parallel after exact root review"
+    },
+    {
+      "method": "cutoff",
+      "job": "counterfact-cutoff-qualify-lr0.3",
+      "device": {
+        "host": "floodcity",
+        "physical_index": 1,
+        "uuid": "GPU-f38c793b-d973-d002-d3fa-bf991b31a8c2",
+        "model": "A100 80GB"
+      },
+      "script": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-checkpoint325-A100-twoGPU-micro1-r2/commands/run-cutoff.sh",
+        "sha256": "7c68e32e82ba2a23172b8398ad5eca3fd0a7c31982a2d1ecdf0186fc05b72ea6"
+      },
+      "root_Mac_command_after_review": "ssh floodcity-p bash /millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-checkpoint325-A100-twoGPU-micro1-r2/commands/run-cutoff.sh 62fa76bb4b93719a51f3a2965e5e0372263e2daed4967d7d797b749a3d4b2259",
+      "args": {
+        "mode": "qualify",
+        "microbatch": 1,
+        "accumulation": 128,
+        "main_updates": 3,
+        "exact_replay_updates": 1
+      },
+      "sequence": "Independent onGPU0 and cutoff onGPU1 may run in parallel after exact root review"
+    },
+    {
+      "method": "lora",
+      "job": "counterfact-lora-qualify-lr0.0003",
+      "device": {
+        "host": "floodcity",
+        "physical_index": 0,
+        "uuid": "GPU-99a8056a-a202-2247-a469-58244896e077",
+        "model": "A100 80GB"
+      },
+      "script": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-checkpoint325-A100-twoGPU-micro1-r2/commands/run-lora.sh",
+        "sha256": "b67f8a24ee271e573e937078edb00613cf00b2e359f5e31899e6bdf3d40ed89e"
+      },
+      "root_Mac_command_after_review": "ssh floodcity-p bash /millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-checkpoint325-A100-twoGPU-micro1-r2/commands/run-lora.sh 62fa76bb4b93719a51f3a2965e5e0372263e2daed4967d7d797b749a3d4b2259",
+      "args": {
+        "mode": "qualify",
+        "microbatch": 1,
+        "accumulation": 128,
+        "main_updates": 3,
+        "exact_replay_updates": 1
+      },
+      "sequence": "Only after independent completes and GPU0 process/lease releases; CPU guard requires its completed passing report"
+    }
+  ],
+  "bash_n": "PASS all3; no launchers executed",
+  "admission": "Owner's latest authorization is floodcityGPUs0/1 ONLY; keep2/3 clear. Root reports runtime installed/verified; those are root observations, not remote checks here. Exact root review, current UUID/process/lease admission, Mac SSH floodcity-p launch only.",
+  "supersedes": {
+    "plan_identity_sha256": "9984f5828e7436c335fb842432ece3bcac25996d914d59f28446007286deb37f",
+    "status": "SUPERSEDED NEVER LAUNCH: old three-parallel proposal unexecuted; all3 old launcher paths disabled with exit64; original text archived",
+    "revocation_receipt": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-checkpoint325-A100-micro1-r1/SUPERSEDED-NEVER-LAUNCH.json",
+      "sha256": "b29bd7f48d5f0fb68e95e6754b7e3952f9041f841f25d8c5bb203fde9086311a"
+    }
+  },
+  "GPU_actions_by_this_agent": 0,
+  "resource_binding_receipt": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-checkpoint325-A100-twoGPU-micro1-r2/resource-binding-receipt.json",
+    "sha256": "595e1f92a1b1c6c60791e1302b6c3feca3812ce459fcebf39067cb648a44c7cb"
+  },
+  "PR": "https://github.com/sunildkumar/nyu/pull/105",
+  "remaining_cases_plan": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-checkpoint325-A100-GPU0-remaining-micro1-r3/plan.json",
+    "sha256": "7c479c0fef8c991f813896cde4324c990b545710b9daffb5227e9945517a63c2"
+  },
+  "remaining_cases_identity": "556731289deb70c166bea1365d6899471ebdc426186cfab23631f4dfb44907fd",
+  "remaining_cases_revocation": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-checkpoint325-A100-twoGPU-micro1-r2/REMAINING-CASES-SUPERSEDED-r3.json",
+    "sha256": "1c07902550d3e99086777eef32df76ab20c27fe2fa8771385f140d0f6ca4ce88"
+  }
+}

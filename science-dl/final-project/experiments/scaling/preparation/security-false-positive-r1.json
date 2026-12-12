@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "classification": "Confirmed false positive: Codex conversation UUID, not a credential",
+  "incident_id": 39302852,
+  "check_run_id": 124022553968,
+  "detector": "Generic High Entropy Secret",
+  "flagged_commit": "df366ae7be2d4c45102a2a0f951f69deb5ea8e27",
+  "flagged_file": "science-dl/final-project/experiments/scaling/preparation/fp64-4B-strict-proposal-r1.json",
+  "flagged_line_at_that_commit": 361,
+  "old_field": "root_conditional_authorization_thread",
+  "new_field": "orchestrator_thread_id",
+  "identifier_kind": "UUIDv7 matching the root delegation source_thread_id",
+  "identifier": "01a1660c-aec5-70f0-a0ec-43f3ebf4253d",
+  "evidence": "Value matches the incoming root Codex delegation thread. It routes conversation metadata and has never provided authentication authority. No credential was generated, stored or exposed by this field.",
+  "change": "Rename the ambiguous metadata field; preserve identifier and all immutable original launch/control/model artifacts. No scanner configuration or history rewrite.",
+  "remaining_service_action": "Mark incident39302852 False positive in GitGuardian (or the GitHub check run Skip:false positive action). GitGuardian scans each PR commit; the historical field remains in df366ae. No authenticated incident-control interface is connected here.",
+  "service_status": "Securitycheckfailingpendingexactfalsepositiveclassification; no checksuccess forged",
+  "scope": "Research results/acceptance and CPUinputs unchanged; no GPU/model/scoring work",
+  "official_docs": [
+    "https://docs.gitguardian.com/secrets-detection/secrets-detection-engine/detectors/generics/generic_high_entropy_secret",
+    "https://docs.gitguardian.com/internal-monitoring/prevent/detect-secrets-in-real-time-in-github"
+  ]
+}

@@ -1,0 +1,271 @@
+{
+  "status": "NEXT-EXPERIMENT PROPOSAL ONLY; NO execution, retry, resource reservation or finalizer admission",
+  "execution_ready": false,
+  "executable_driver_prepared": false,
+  "launcher_prepared": false,
+  "approved_budget": false,
+  "hypothesis": "Reinstating the original run_job pre-fit observational prefix is sufficient for two fresh native-LoRA resumes from saved step1 to recover strict historical step2 adapter/optimizer equality, while preserving exact controlled raw RNG agreement.",
+  "why_testable": "The prior proof omitted a source-confirmed prefix. Its two branches agree with one another and their raw RNG equals original recovery, but their loss/adapters/optimizer differ from both original payloads. CPU source/environment/config checks identified no definite causal error. This is a new reviewed hypothesis test, not a retry of unchanged code or a claimed fix.",
+  "boundary": {
+    "start": "Original c5 run_job: set_seed(initialization_seed), deterministic FP32/eager setup and load_pretrained(spec)",
+    "end": "Immediately before original run_job calls trainer.train at supervised_campaign.py:1265; reuse the saved step1 instead of computing the original first update",
+    "included": "Dense identity forward; native LoRA injection and zero-update identity forward; original initial checkpoint snapshot/identity checks; maintained task/selection-observer/trainer construction; initial fitting_loss on fixed first128 rows; adapter_smoke first selection group",
+    "selection_observer": "Construct the same maintained SelectedValidationEvidence/build_task validation observer and GateTrainer selection_observer plumbing as original run_job, with branch-local archives and metric_sink=None. No new observer hooks, custom scorer or reporting SDK.",
+    "excluded_after_boundary": "Fresh step-zero full selection validation; original198-step training; selected144/final198 rescoring; post-fit initial/selected/base assessment lifecycle. Saved step1 restores its original step-zero selection and patience. The resumed start does not trigger validate because saved last_step is not None, and step2 is before validation cadence18.",
+    "scope_limit": "Failure would show this pre-fit-prefix bundle is insufficient under the proposed conditions. It would not rule out later training/assessment lifecycle effects. Success would show sufficiency of the bundled prefix, not identify a particular omitted call, API, kernel or historical RNG consumer.",
+    "larger_stepzero_extension_not_admitted": {
+      "full_selection_rows": 1962,
+      "candidate_forwards_per_branch": 3924,
+      "comment": "3924 extra forwards per branch would be a separate scope/budget decision, not part of this minimal proposal."
+    }
+  },
+  "reuse_and_minimal_glue": {
+    "base_driver": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-LoRA-CPU-investigation-r1/sources/2a4d5c86a3345fe709f04a1722b0b5a2ac684fe0/diagnose_lora_saved_replay.py",
+      "sha256": "44aaba5be1783f71fabecc0906a4e5df4665fc0a9a022c3c547317a2fb5be6e3"
+    },
+    "change_description": "Extend only the existing a/b one-update driver: construct each branch model freshly with maintained load_pretrained, perform the source-ordered prefix with maintained functions, then use its existing trainer resume/RecoveryProbe and strict comparison path. Dispose one branch model before creating the next; one model on GPU at a time. No new runner/framework/process pool or qualification sweep.",
+    "freshness_reason": "The hypothesis concerns omitted model lifecycle, so reusing branch A model state for branch B would confound per-model prefix initialization. A fresh native model per branch avoids an unreviewed reset of arbitrary config/nonpersistent state. The CUDA process/context is not reset; controlled branch agreement remains mandatory.",
+    "maintained_functions": [
+      "qwen_gates.load_pretrained",
+      "lora_adapters.install_lora",
+      "lora_adapters.LoRACheckpoints",
+      "lora_adapters.backbone_digest",
+      "supervised_campaign.build_task",
+      "exact_evaluation_reuse.SelectedValidationEvidence",
+      "gate_training.GateTrainer",
+      "supervised_campaign.fitting_loss",
+      "supervised_campaign.adapter_smoke",
+      "supervised_campaign.RecoveryProbe",
+      "reporting_rng.rng_components/compare_payloads/exact_equal"
+    ],
+    "code_approval": "A concrete minimal patch, CPU validation and new frozen source/plan/launcher would require root029 review before any execution. No such executable assets are created by this proposal."
+  },
+  "per_branch_sequence": [
+    {
+      "stage": 1,
+      "behavior": "Set seed11 and unchanged deterministic FP32/eager/TF32-off settings. Load the pinned native model/tokenizer from verified cache; move dense model to assigned cuda:0; eval/freeze; hash backbone and named buffers/config/hooks.",
+      "forwards": 0,
+      "optimizer_updates": 0
+    },
+    {
+      "stage": 2,
+      "behavior": "Under the original torch.inference_mode, run the dense identity input [[1,2,3,4]] with use_cache=False; install native rank1/alpha1/dropout0 PEFT LoRA using original seed state and spec; run the same zero-LoRA identity input. Require exact dense/LoRA identity and native initial snapshot exact equality to the original initial-gates.pt; stop if initialization differs rather than overwrite it.",
+      "forwards": 2,
+      "optimizer_updates": 0
+    },
+    {
+      "stage": 3,
+      "behavior": "Create source-identical task identity, optional SelectedValidationEvidence plumbing and GateTrainer with original RunConfig/policy/codec. No SDK; metric_sink=None. Native Trainer construction applies training seed13 and configure_model in the original order.",
+      "forwards": 0,
+      "optimizer_updates": 0
+    },
+    {
+      "stage": 4,
+      "behavior": "Invoke maintained fitting_loss(model, first128 frozen fitting rows, task.collator, micro1), then maintained adapter_smoke(model, tokenizer, complete frozen fitting role, selection role). adapter_smoke tokenizes shortest/longest fitting rows but only forwards the first selection group: one FEVER row with two candidates at batch1. Record the exact row/count and input-profile bindings.",
+      "fitting_forwards": 128,
+      "smoke_candidate_forwards": 2,
+      "forwards": 130,
+      "optimizer_updates": 0
+    },
+    {
+      "stage": 5,
+      "behavior": "Record read-only boundary state without installing hooks or overriding forward. Confirm initial adapter and backbone unchanged; retain all named buffers including nonpersistent ones, normalized config, module modes/classes/adapter switches/existing hooks, checkpointing functions/backend flags, and sanitized numerical environment allowlist. These are observations, not claimed historical matches where old state was never recorded.",
+      "forwards": 0,
+      "optimizer_updates": 0
+    },
+    {
+      "stage": 6,
+      "behavior": "Use original trainer.train(resume_from_checkpoint=branch-local copy of original resume-input). Preserve native checkpoint restore order and saved RNG. Hash the actual next128-example batch/window through existing collation before execution; compare branch agreement and frozen contract, without asserting an unavailable historical batch tensor trace. Existing RecoveryProbe stops after complete checkpoint2; exactly one update, no new validation or assessment.",
+      "training_forwards": 128,
+      "backward_microbatches": 128,
+      "forwards": 128,
+      "optimizer_updates": 1
+    },
+    {
+      "stage": 7,
+      "behavior": "Retain raw payload/RNG, checkpoint2, selected snapshot, complete runner and local metrics for comparison. Restore owned adapters to exact dense modules and verify frozen backbone. Persist source/runtime/input hashes before and after.",
+      "forwards": 0,
+      "optimizer_updates": 0
+    }
+  ],
+  "fixed_maximum_scientific_budget": {
+    "branches": 2,
+    "initialization_identity_forwards": 4,
+    "initial_fitting_forwards": 256,
+    "adapter_smoke_candidate_forwards": 4,
+    "observational_prefix_forwards": 264,
+    "new_training_forwards": 256,
+    "top_level_model_forward_calls": 520,
+    "backward_microbatches": 256,
+    "new_optimizer_updates": 2,
+    "new_training_examples": 256,
+    "global_step_start": 1,
+    "global_step_stop": 2,
+    "unchanged_scheduler_horizon": 288,
+    "full_pretrained_model_loads": 2,
+    "concurrent_GPU_models": 1,
+    "fresh_full_selection_validation_forwards": 0,
+    "assessment_role_forwards": 0,
+    "selected144_or_final198_rescoring_forwards": 0,
+    "conditional_retries": 0,
+    "wall_clock_cap": null,
+    "budget_semantics": "Maximum, not a new allocation. Checkpointing recomputation is intrinsic to unchanged training; counts are top-level model forwards and training microbatches, not internal decoder recomputation calls. Counters/row bounds must be checked without adding model forward hooks or overrides that alter the graph. No conditional budget reuse after a failed invariant."
+  },
+  "strict_outcomes": {
+    "prefix_invariants": [
+      "Fresh native initial snapshot exactly original initial-gates.pt including identity/216 A/B tensors",
+      "Dense vs zero-LoRA identity logits exact, backbone unchanged, rank1/alpha1/dropout0/PEFT0.21.0",
+      "Exact frozen first128 fitting row membership and first selection-group/candidate count; no extra forwards or roles",
+      "After native resume, original step1 model/optimizer/scheduler/selection/position/exposure and raw RNG restored as maintained"
+    ],
+    "controlled_checks": [
+      "All payload fields exact across branches",
+      "All four raw RNG streams exact across branches and original retained recovery/checkpoint-2 raw state",
+      "Runner scientific fields and selected snapshot exact across branches",
+      "Historical adapter vector, optimizer tensor state and all other non-RNG payload fields exact against BOTH original next.pt and original replayed.pt",
+      "Original failed report, original checkpoint tree, prior failed proof and all source/runtime/input hashes unchanged"
+    ],
+    "historical_RNG": "Original next.pt aggregate RNG mismatch remains visible and is not reclassified; raw-state comparator is the actually retained original recovery RNG, not invented historical step2 raw state.",
+    "success": "Publish a separate actual result for root029 audit. Only strict satisfaction could support this prefix bundle as sufficient; it does not erase either prior failure or approve finalization/cohort expansion.",
+    "failure": "Preserve every invariant and numerical failure, partial output and incurred cost. Do not widen tolerances, choose a favorable branch, swap the reference, add warmups adaptively or rerun unchanged."
+  },
+  "immutable_references": {
+    "original_plan": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-LoRA-CF-selected-shared-LR-c5-B1gpu1-r5/first1/plan.json",
+      "sha256": "d3d1d73f1e6f8f94b009fda4f50e5d3b726380ea8f7923218f7daeb9f473bf2c"
+    },
+    "original_report": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-LoRA-CF-selected-shared-LR-c5-B1gpu1-r5/first1/fit/fever-lora-fit-lr0.001/report.json",
+      "sha256": "db1dce7bf49a9d28281f15b67c8bf3f7f49bc86377a2b27ef9b0688d21b3a137"
+    },
+    "original_initial": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-LoRA-CF-selected-shared-LR-c5-B1gpu1-r5/first1/fit/fever-lora-fit-lr0.001/initial-gates.pt",
+      "sha256": "dc839f22e02a02c426ec1b76395e2774b8698f29c88c6cfd498530400530d959"
+    },
+    "original_next": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-LoRA-CF-selected-shared-LR-c5-B1gpu1-r5/first1/fit/fever-lora-fit-lr0.001/next.pt",
+      "sha256": "90a62db21ba2450883374325baff92dbd24342e7fbda1ee398b5557f46dddac9"
+    },
+    "original_replayed": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-LoRA-CF-selected-shared-LR-c5-B1gpu1-r5/first1/fit/fever-lora-fit-lr0.001/replayed.pt",
+      "sha256": "d3d76dd1d731a5f5bf10f20d35bfa6a74cb51737437aa8198469764fd72e51af"
+    },
+    "prior_proof_plan": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-LoRA-CPU-investigation-r1/controlled-proof-PROPOSED-plan.json",
+      "sha256": "f1ef55671d1d3eb77891b311668cb6f543204b7bbadbc1d9b27fa3d5703a78f3"
+    },
+    "prior_actual_failed_comparison": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-LoRA-controlled-proof-r1/actual-comparison/comparison.json",
+      "sha256": "b2933a88bbaa0bfc8896ff7474b6bbe59c7d7d777706f0b19dd6d82f8e396d26"
+    },
+    "CPU_failure_evidence": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-LoRA-proof-failure-CPU-r1/CPU-evidence-and-fix-proposal.json",
+      "sha256": "13d10d5bfd96291ebe09982f453eafd4718792abbcff483fd415ae724220a027"
+    },
+    "role_forward_counts": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-LoRA-prefit-lifecycle-next-proposal-r1/CPU-prefix-counts.json",
+      "sha256": "d71c8deda40e3ce8d40959c684544ca0fa9e20b534e9ff7c081dc5e75ef2869a"
+    },
+    "campaign_source": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/evaluation-deduplication/within-fit-r2/source/source-manifest.json",
+      "sha256": "3cf4219a1388c24f5521ec73377f9e103420780863630cde5c98ef26b6637992"
+    },
+    "runtime": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-checkpoint325-A100-twoGPU-micro1-r2/runtime-expected.json",
+      "sha256": "e1ee12be0d8218a43068ebfba80a91f355ab42efa9e848d85e828dde86696d6c"
+    },
+    "model_spec": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/4B-fp64-svd-cast-r1/model-manifest.json",
+      "sha256": "d04528b1c10d3f6b40e2c2282129043cdfabdd99935d58f328bf256a1e63f720"
+    },
+    "contract": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket022/campaign-v3/manifest.json",
+      "sha256": "5dd3276c58412f72c3fa10b77996075c0ca1838d5e020e35a9df0259fb0890f5"
+    }
+  },
+  "unchanged_run_configuration": {
+    "initialization_seed": 11,
+    "training_seed": 13,
+    "shuffle_seed": 17,
+    "learning_rate": 0.001,
+    "scheduler": "cosine",
+    "microbatch_size": 1,
+    "accumulation_steps": 128,
+    "max_steps": 288,
+    "optimizer": "adam",
+    "warmup_steps": 0,
+    "max_grad_norm": 0.0,
+    "adam_beta1": 0.9,
+    "adam_beta2": 0.999,
+    "adam_epsilon": 1e-08,
+    "save_steps": 72,
+    "validation_steps": 18,
+    "logging_steps": 1,
+    "save_total_limit": 2,
+    "gradient_checkpointing": true
+  },
+  "unchanged_policy": {
+    "evaluation_epochs": 0.25,
+    "grace_epochs": 0.5,
+    "patience_epochs": 0.75,
+    "budget_epochs": 4.0,
+    "score_min_delta": 0.001
+  },
+  "unchanged_hardware_preference": {
+    "host": "bumbershoot1",
+    "physical_index": 1,
+    "uuid": "GPU-d6f4515f-7164-b3ca-620a-ac9b718e9219",
+    "model": "RTX 3090"
+  },
+  "resources_and_outputs": {
+    "admission": "No GPU reserved. B1GPU1 is running a separately approved cutoff fit; root must coordinate completion/release, old processes, current occupancy, exact UUID and lease before any proposal admission. No GPU queries by028.",
+    "candidate_unique_output_not_created": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-LoRA-prefit-prefix-proof-PROPOSED-r1/actual-comparison",
+    "prefix_archives": "Under each new branch only, with new plan/source hashes; never inside original or failed-proof directories. Original/cold failed proof remain separate references.",
+    "existing_output_policy": "Any later launcher must reject an existing output; no retry into it."
+  },
+  "costs_and_gates": {
+    "preserved_historical_costs": {
+      "original_full_fit_elapsed_seconds": 10571.679457700811,
+      "original_main_final_step": 198,
+      "original_selected_step": 144,
+      "original_in_process_recovery_updates": 1,
+      "controlled_proof_new_optimizer_updates": 2,
+      "controlled_proof_new_examples": 256,
+      "controlled_proof_branch_end_global_steps": [
+        2,
+        2
+      ],
+      "launch_record": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-LoRA-CPU-investigation-r1/orchestrator-launch-r2.json",
+        "sha256": "5d531c44ba3e1c6abddc946efb60f5867333de3ab26a214daf962e4d173f9e60"
+      },
+      "launch_to_comparison_file_write_seconds": 839.2389743328094,
+      "wall_interval_scope": "Recorded launch timestamp to comparison-file mtime; includes startup/CPU work and is not GPU kernel time or verified process-exit duration.",
+      "original_proof_budget_remaining": 0,
+      "new_budget_authorized": false
+    },
+    "proposed_new_updates": 2,
+    "proposed_new_examples": 256,
+    "proposed_new_top_level_forwards": 520,
+    "approved_new_updates": 0,
+    "remaining_old_proof_update_budget": 0,
+    "aggregate_if_later_admitted_and_completed": "Prior failed controlled proof2updates/256examples plus proposal2updates/256examples =4 diagnostic updates/512newexamples. Original198-step fit and one historical recovery update remain separately recorded; all prefix forwards are additional cost.",
+    "original_failure_retained": true,
+    "prior_controlled_failure_retained": true,
+    "finalizer_plan_remains_unbound": true,
+    "LoRA_remaining7": "CLOSED",
+    "full_retrain": false,
+    "SDK_started": false,
+    "threshold_changes": false,
+    "assessment_retuning": false
+  },
+  "preparation_actions": {
+    "metadata_only_role_counts": true,
+    "tokenizer_or_full_model_loaded": false,
+    "new_forward_calls": 0,
+    "optimizer_updates": 0,
+    "GPU_actions": 0,
+    "new_runner_or_executable_patch": false
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "status": "Complete, audited 1.7B common-assessment transfer report; PR #108 awaits owner review, unmerged.",
+  "model": {
+    "name": "Qwen/Qwen3-1.7B-Base",
+    "revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1"
+  },
+  "model_spec": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/1.7B-fp64-svd-cast-r1/model-manifest.json",
+    "sha256": "4b14ce20ec3c7afbbc4eb1dbca9bb14751c0290173095e8f2f00e2b8887c7fef"
+  },
+  "selected_cells": 192,
+  "selected_models": 24,
+  "source_macros": 24,
+  "secondary_records": 56,
+  "shared_controls": 4,
+  "native_reports": 28,
+  "qualification_reports": 5,
+  "native_group_archives": 280,
+  "parameter_counts": {
+    "independent": 172032,
+    "cutoff": 84,
+    "lora": 688128
+  },
+  "execution_plans": [
+    {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/transfer-execution/1.7B-cutoff-LoRA128-B2two4090-r2/plan.json",
+      "sha256": "2bf46aeb93bd077a8c4675f8cea6f149ff0403f6714b96e9fe121bd3d3a24de8"
+    },
+    {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/transfer-execution/1.7B-independent64-B2two4090-r2/plan.json",
+      "sha256": "0a4b53e6ebb3d9f39480d79cbaba23801aa2a8d54c57d6f35be76cc6e741445a"
+    }
+  ],
+  "execution_source_snapshot": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/transfer-execution/1.7B-independent64-B2gpu0-r1/sources/7cc4b27a38e2be5582c2cafb69df83159c72ac7e/source-manifest.json",
+    "sha256": "6a92a60386f058e923152fcb5ff731df9811a8ca84adf2e037b2ff084a59a357"
+  },
+  "reporter_source_adoption": {
+    "repository_commit": "25185abe6f2a865e03c6e47f3b034afea1df996d",
+    "frozen_source": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/reporting-policy/PR108-reviewed-report-source-25185ab-r1/source/summarize_transfer.py",
+      "sha256": "4214c91eaf36f93deaef8b868d920a63fa325bde3e3f7e22c3bafbfb92be8cdf"
+    },
+    "reviewed_candidate": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/reporting-policy/transfer-scope-composition-and-counts-r2/source/summarize_transfer.py",
+      "sha256": "000b7652a5f29b8801eb9fe5568e45468e27ce13327b45718b3131b43f4360bf"
+    },
+    "source_review": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/handoffs/029-report-scope-composition-and-counts-r25-PASS.json",
+      "sha256": "3051d54a928995782b1a4176e060d63d813a5eceb6fe05bda26b082b33de2a0e"
+    },
+    "repository_and_accepted_candidate_AST_match": true,
+    "active_executed_snapshot_changed": false
+  },
+  "original_native_summary": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/reporting/1.7B-transfer192-scoped-controls-r1/summary.json",
+    "sha256": "7ed9e269b17e09159f2bd3f18c6f761f7c189df78651e7f511c101043f596ae8"
+  },
+  "original_native_artifact_index": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/reporting/1.7B-transfer192-scoped-controls-r1/artifacts.json",
+    "sha256": "afd74e36644e40c9cd4a780685b125fcc8f32d8b33a5a554a887f43112569d02"
+  },
+  "scientific_output_audit": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/audit/1.7B-transfer192-actual-report-publication-r1/verdict.json",
+    "sha256": "8df7161e8aeb121fbb8f0ba4c3be92cfa1e91202e80a4c7170e8bd7b3fa17f55"
+  },
+  "exact_input_manifest": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/reporting-preparation/1.7B-transfer192-exact-inputs-r1/actual-native-inputs.json",
+    "sha256": "97183d4ee6c838e8275f32b9c010329682a1225a81d156843bade63e9e61c0df"
+  },
+  "execution_receipt": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/reporting-preparation/1.7B-transfer192-exact-inputs-r1/execution-completion.json",
+    "sha256": "847c9b58bbb400cdcf0d510471fbb1ccd45a8a6cf836c90117a933678d9bed43"
+  },
+  "raw_output_directory": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/reporting/1.7B-transfer192-scoped-controls-r1",
+  "initialization_comparisons": {
+    "independent": "measured",
+    "cutoff": "measured",
+    "lora": "unmeasured"
+  },
+  "sharedbase_primary_score_diagnostic": {
+    "passed": true,
+    "relative_tolerance": 1e-12,
+    "absolute_tolerance": 1e-12,
+    "columns": 10,
+    "maximum_absolute_row_difference": 0.0,
+    "scope": "Recorded primary-score scalar/row diagnostic only; no model, logit or CE equivalence claim or waiver of the earlier full-fit shared-base failure."
+  },
+  "costs": {
+    "native_reports_counted_once": 28,
+    "qualification_reports_counted_once": 5,
+    "native_process_seconds": 51827.37653827667,
+    "qualification_process_seconds": 997.2263188362122,
+    "CPU_reporting_elapsed_wall_seconds": 127.80896401405334
+  },
+  "published_artifacts": {
+    "results.md": {
+      "sha256": "d3f23db07aefa324f72dfc770f6e911ef6c43777771629a65332a8838734557f",
+      "original": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/reporting/1.7B-transfer192-scoped-controls-r1/results.md",
+        "sha256": "d3f23db07aefa324f72dfc770f6e911ef6c43777771629a65332a8838734557f"
+      }
+    },
+    "source-macros.md": {
+      "sha256": "558c9abdafb067c5091251cb94d4397ae90411be512b3f58a7c9ccc20e710c0b",
+      "original": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/reporting/1.7B-transfer192-scoped-controls-r1/source-macros.md",
+        "sha256": "558c9abdafb067c5091251cb94d4397ae90411be512b3f58a7c9ccc20e710c0b"
+      }
+    },
+    "truthful-secondary.md": {
+      "sha256": "8fc35e87acd4d543a444bdfeeec1ce7b28910c9fa547e501969f1c16bf50f446",
+      "original": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/reporting/1.7B-transfer192-scoped-controls-r1/truthful-secondary.md",
+        "sha256": "8fc35e87acd4d543a444bdfeeec1ce7b28910c9fa547e501969f1c16bf50f446"
+      }
+    },
+    "cells.jsonl": {
+      "sha256": "5a19a51684365eb3f713223dd2afd7552baa212b75198b89e30a264d206398f5",
+      "original": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/reporting/1.7B-transfer192-scoped-controls-r1/cells.jsonl",
+        "sha256": "5a19a51684365eb3f713223dd2afd7552baa212b75198b89e30a264d206398f5"
+      }
+    },
+    "macros.jsonl": {
+      "sha256": "3d62452d517e2b88ba876893e12277cc996bd09ad7b010266760ce09877a908f",
+      "original": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/reporting/1.7B-transfer192-scoped-controls-r1/macros.jsonl",
+        "sha256": "3d62452d517e2b88ba876893e12277cc996bd09ad7b010266760ce09877a908f"
+      }
+    },
+    "truthful-secondary.jsonl": {
+      "sha256": "e2e5153722a6f1e747ac761dcf91d07ed911be14b542088000a0ecac8f9f4db1",
+      "original": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/reporting/1.7B-transfer192-scoped-controls-r1/truthful-secondary.jsonl",
+        "sha256": "e2e5153722a6f1e747ac761dcf91d07ed911be14b542088000a0ecac8f9f4db1"
+      }
+    },
+    "transfer.png": {
+      "sha256": "35605e6c1cb1adead8305ad4adb8575549cb81163bcbd077e56d6f51ab962e1a",
+      "original": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/reporting/1.7B-transfer192-scoped-controls-r1/transfer.png",
+        "sha256": "35605e6c1cb1adead8305ad4adb8575549cb81163bcbd077e56d6f51ab962e1a"
+      }
+    }
+  },
+  "raw_payload_policy": "The clone contains aggregate metrics, paired intervals and immutable references only. Per-example/group archives, prompts, completions, source checkpoints and factor/model tensors remain in the durable raw artifact directory.",
+  "fullfit_sharedbase_failure_preserved": true,
+  "merge_approved": false
+}

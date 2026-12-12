@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "model": {"name": "Qwen/Qwen3-0.6B-Base", "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"},
+  "old_head": "305b2318f8255cb8fa0126e8771cf1e151cf4029",
+  "executed_new_head": "b854bd52f2a86426e14eb2ed2e1c50f88b001ef4",
+  "old_source_manifest": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/regression/sources/305b2318f8255cb8fa0126e8771cf1e151cf4029/source-manifest.json",
+    "sha256": "6ca7c19832c550580ec4abe5413600081c7218d94ae97be72eac645946fcb51f"
+  },
+  "new_source_manifest": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/regression/sources/b854bd52f2a86426e14eb2ed2e1c50f88b001ef4/source-manifest.json",
+    "sha256": "2d9a7a8439bcfb9e38b9171b4618bf04cbcf4d91f540d67fcd182037aa53430c"
+  },
+  "model_manifest": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/regression/qwen3-0.6b-model.json",
+    "sha256": "42c03f09078296a3de1380d184c6eca98499f89f65bb9eab6605b115471052c3"
+  },
+  "execution_plan": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/regression/review-r1/plan.json",
+    "sha256": "ec6f499a818d7478a077ca6c15addefd2217f938764a4b804226c593a5924d3e"
+  },
+  "comparisons": {
+    "independent": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/regression/actual-r1/independent-comparison.json",
+      "sha256": "b1536a1191b30ed97c03a330e7c1120312182dd23c4cf54af44f7f59088efafe",
+      "checks": 6698, "failed": 0, "nonexact": 0, "max_absolute_tensor_difference": 0
+    },
+    "cutoff": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/regression/actual-r1/cutoff-comparison.json",
+      "sha256": "6e01629afc743eaf1bf639a7a7d5d62aab0705812a8abe710e6e6cb79b172187",
+      "checks": 6698, "failed": 0, "nonexact": 0, "max_absolute_tensor_difference": 0
+    },
+    "lora": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/regression/actual-r1/lora-comparison.json",
+      "sha256": "49521e8d9369826816bb82d4a38a2ff60b495c79b4223afcb118a74e32a71f4e",
+      "checks": 8042, "failed": 0, "nonexact": 0, "max_absolute_tensor_difference": 0
+    }
+  },
+  "optimizer_steps": 36,
+  "assessment_access": false,
+  "independent_review": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/audit/review-v3/actual-diagnostics-review.md"
+}

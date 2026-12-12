@@ -1,0 +1,415 @@
+{
+  "status": "Audited complete4B native-fit own-run comparisons; shared-baseline equivalence remains failed. This record is not a global publication or merge authorization.",
+  "model": {
+    "name": "Qwen/Qwen3-4B-Base",
+    "revision": "906bfd4b4dc7f14ee4320094d8b41684abff8539"
+  },
+  "status_scope": "native_fit_coverage_only",
+  "fit_coverage": {
+    "validated_cases": 24,
+    "declared_cases": 24,
+    "complete": true,
+    "full_24_complete": true
+  },
+  "own_run_comparison_verification": {
+    "status": "verified",
+    "verified_cases": 24,
+    "scope": "Archived own-run matched comparisons only; not shared-base equivalence or global publication PASS"
+  },
+  "reporting_policy": {
+    "mode": "qualified-own-run-baselines",
+    "reviewed_policy": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/audit/qualified-own-run-baseline-reporting-policy-review-r1/policy-and-review.json",
+      "sha256": "b01ea46ae363135e82ade5e4b60e14adcaf03f1145026800986dcfc329ff7e18"
+    },
+    "policy_id": "qualified-own-run-baselines-v1-PROPOSED",
+    "scope": "Own-run matched comparisons only; strict shared-baseline equivalence and publication authorization are separate."
+  },
+  "publication_authorization_recorded_by_collector": {
+    "status": "not_granted",
+    "required": "Separate exact source, input/command, output and publication review"
+  },
+  "ordinary_native_registries": 21,
+  "linked_firstfits": 3,
+  "input_archives": 90,
+  "logical_reporting_exclusions": 10,
+  "retained_queued_ancestor_representations": 12,
+  "original_native_summary": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/reporting/4B-own-run-24accepted-PROPOSED-r6/summary.json",
+    "sha256": "33a7f3cbe29637c25b60bbd22e2b698f332da4fa6a665759fb46e8e43ef9d98f"
+  },
+  "original30file_output_manifest": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/reporting-preparation/4B-actual24-sealed-logical-exclusion-24accepted0pending-r6/actual-output-file-hashes.json",
+    "sha256": "c9901caaca96569a48ffb433bef18bfcd41a6e98cf289ff976247a59b8079d56"
+  },
+  "exact_context_map": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/reporting-preparation/4B-actual24-sealed-logical-exclusion-24accepted0pending-r6/context-map-PROPOSED-NOT-EXECUTED.json",
+    "sha256": "957952e93a3e42b951e9ca3fce799b46040746117ad861770a7b85d7f56b79a3"
+  },
+  "exact_archive_inventory": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/reporting-preparation/4B-actual24-sealed-logical-exclusion-24accepted0pending-r6/actual-input-archive-inventory.json",
+    "sha256": "5a4b55e530457b2a6644321034b8b2d6f341c07845114fccd8e03b92748aebee"
+  },
+  "exact_collector_command": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/reporting-preparation/4B-actual24-sealed-logical-exclusion-24accepted0pending-r6/command-and-output-proposal-NOT-APPROVED.json",
+    "sha256": "a2570581a0cfcbec254624020a3f4727448a241027b42204ad293c3caff2b89e"
+  },
+  "collector_execution": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/reporting-preparation/4B-actual24-sealed-logical-exclusion-24accepted0pending-r6/actual-ownrun-collection-execution.json",
+    "sha256": "01928705187a27be3fc78a03634473a98ea9b81431789c3a296fc26906c95017"
+  },
+  "collector_CLI_calls": 1,
+  "standalone_resolver_calls": 0,
+  "scientific_output_audit": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/audit/4B-full24-qualified-ownrun-actual-output-r110-input-command-review-r1/verdict.json",
+    "sha256": "af66cc7c9b48e1a3f902e36717e9bd5befb588612b3dacce0b890709aa0fc492"
+  },
+  "independent_output_manifest": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/audit/4B-full24-qualified-ownrun-actual-output-r110-input-command-review-r1/output-manifest.json",
+    "sha256": "123e05c5dc7b4590b4b0379163bd56979dd027d6b7c263465ab097912c7dbec2"
+  },
+  "maintained_repository_reporter": {
+    "path": "science-dl/final-project/summarize_supervised_campaign.py",
+    "sha256": "cb6ff5e8d9b95023f852050f3a955095f8620083da15892111591ab2136fac94",
+    "code_commit": "d111551f4eab45c3fdf752c7c27dc1287d32c250"
+  },
+  "executed_reporter": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/reporting/4B-own-run-24accepted-PROPOSED-r6/summarize_supervised_campaign.py",
+    "sha256": "cb6ff5e8d9b95023f852050f3a955095f8620083da15892111591ab2136fac94"
+  },
+  "scientific_import_source": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/evaluation-deduplication/within-fit-r2/source/source-manifest.json",
+    "sha256": "3cf4219a1388c24f5521ec73377f9e103420780863630cde5c98ef26b6637992"
+  },
+  "reviewed_source_adoption": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-method-binding-preparation-r5/reviewed-source-adoption.json",
+    "sha256": "cf6a151d8d195b6ea7f0381d4e6962cf2b6ce7233f0ca00a3ab4af78263b00da"
+  },
+  "task_artifact_index": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket022/campaign-v3/preparation.json",
+    "sha256": "099fdb4c08088e2dbeafe8e398e0684f5b1f2945471737f88cb9a184139c0b78"
+  },
+  "model_spec": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/4B-fp64-svd-cast-r1/model-manifest.json",
+    "sha256": "d04528b1c10d3f6b40e2c2282129043cdfabdd99935d58f328bf256a1e63f720"
+  },
+  "strict_shared_baseline_diagnostic": {
+    "status": "FAIL",
+    "absolute_tolerance": 1e-12,
+    "relative_tolerance": 0,
+    "payload": "shared-baseline-diagnostic.json",
+    "scope": "Primary score agreement only; not state/logit/CE or hardware equivalence, not publication authorization."
+  },
+  "historical_linked_failures": [
+    {
+      "id": "fever-independent-fit-lr0.3",
+      "report": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-CF-shared-LR-independent-bound-r1/first1/fit/fever-independent-fit-lr0.3/report.json",
+        "sha256": "c5d03e471bf858c452821dcc6c0f8d851beda93b801823de9d0dbadd2d0f14f3"
+      },
+      "status": "incomplete",
+      "checks": {
+        "initial_device_coherence": true,
+        "target_coverage": true,
+        "input_coverage": true,
+        "data_order": true,
+        "committed_exposure": true,
+        "optimizer_only_gates": true,
+        "frozen_training": true,
+        "finite_gates": true,
+        "restored_originals_on_cpu": true,
+        "selected_reload_device_coherence": true,
+        "selected_reload": true,
+        "finite_learning": true,
+        "finite_training_losses": true,
+        "frozen_selected": true,
+        "resume": true,
+        "resume_extended_state": false,
+        "frozen_resume": true,
+        "resumed_device_coherence": true
+      },
+      "error": "RuntimeError: DO NOT MERGE \u2014 required scientific verification failed: resume_extended_state",
+      "elapsed_seconds": 8468.323386240285,
+      "cost_accounted_in": "completed_fit_driver_seconds"
+    },
+    {
+      "id": "fever-cutoff-fit-lr1",
+      "report": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-cutoff-firstfit-FC0-c5-resource-alternative-r1/first1/fit/fever-cutoff-fit-lr1/report.json",
+        "sha256": "dee349ecdb532ed4785900b821452405288c2b6f5bf50755b9ec720593105568"
+      },
+      "status": "incomplete",
+      "checks": {
+        "initial_device_coherence": true,
+        "target_coverage": true,
+        "input_coverage": true,
+        "data_order": true,
+        "committed_exposure": true,
+        "optimizer_only_gates": true,
+        "frozen_training": true,
+        "finite_gates": true,
+        "restored_originals_on_cpu": true,
+        "selected_reload_device_coherence": true,
+        "frozen_selected": true,
+        "selected_reload": true,
+        "finite_learning": true,
+        "finite_training_losses": true,
+        "resume": true,
+        "resume_extended_state": false,
+        "frozen_resume": true,
+        "resumed_device_coherence": true
+      },
+      "error": "RuntimeError: DO NOT MERGE \u2014 required scientific verification failed: resume_extended_state",
+      "elapsed_seconds": 9134.850622408092,
+      "cost_accounted_in": "completed_fit_driver_seconds"
+    },
+    {
+      "id": "fever-lora-fit-lr0.001",
+      "report": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-LoRA-CF-selected-shared-LR-c5-B1gpu1-r5/first1/fit/fever-lora-fit-lr0.001/report.json",
+        "sha256": "db1dce7bf49a9d28281f15b67c8bf3f7f49bc86377a2b27ef9b0688d21b3a137"
+      },
+      "status": "incomplete",
+      "checks": {
+        "zero_update_identity": true,
+        "initial_device_coherence": true,
+        "target_coverage": true,
+        "input_coverage": true,
+        "data_order": true,
+        "committed_exposure": true,
+        "optimizer_only_gates": true,
+        "frozen_training": true,
+        "finite_gates": true,
+        "selected_reload_device_coherence": true,
+        "frozen_selected": true,
+        "selected_reload": true,
+        "finite_learning": true,
+        "finite_training_losses": true,
+        "resume": true,
+        "resume_extended_state": false,
+        "frozen_resume": true,
+        "resumed_device_coherence": true
+      },
+      "error": "RuntimeError: DO NOT MERGE \u2014 required scientific verification failed: resume_extended_state",
+      "elapsed_seconds": 10571.679457700811,
+      "cost_accounted_in": "completed_fit_driver_seconds"
+    }
+  ],
+  "cost": {
+    "completed_fit_driver_seconds": 382773.5602599522,
+    "failed_fit_driver_seconds": 0.0,
+    "superseded_failed_fit_driver_seconds": 0.0,
+    "included_smoke_driver_seconds": 0.0,
+    "included_measured_driver_seconds": 384398.3772987374,
+    "included_measured_attempt_seconds": 385551.0134187215,
+    "qualification_driver_seconds": 0.0,
+    "corrective_measured_driver_seconds": 1624.8170387852006,
+    "corrective_measured_execution_seconds": 1152.6361199840903,
+    "cumulative_measured_attempt_seconds": 385551.0134187215,
+    "corrective_attempts": [
+      {
+        "kind": "controlled_proof",
+        "evidence": {
+          "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-reporting-ownership-r3/gpu-comparison/comparison.json",
+          "sha256": "2e379ef7b567b563fbba976b09eb3e86d3cce1029b0a6cd9a9a13c87f2eedcba"
+        },
+        "optimizer_updates": 2,
+        "exposure": {
+          "examples": 256,
+          "input_tokens": 7132,
+          "answer_tokens": 256
+        },
+        "measured_driver_seconds": null
+      },
+      {
+        "kind": "zero_update_finalization",
+        "evidence": {
+          "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-independent-firstfit-finalization-r2/actual-finalization/finalization.json",
+          "sha256": "b14450d02a00ba75a0f9b672f71b0460c7f4e835c93844ceb334f427bdbee3b2"
+        },
+        "optimizer_updates": 0,
+        "measured_driver_seconds": 647.5779965301044
+      },
+      {
+        "kind": "controlled_proof",
+        "evidence": {
+          "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-cutoff-controlled-proposal-r1/actual-comparison/comparison.json",
+          "sha256": "fc39cec3680e98451c6b63330733706379f34b932fe7d4f868ea6d116bedaf6f"
+        },
+        "optimizer_updates": 2,
+        "exposure": {
+          "examples": 256,
+          "input_tokens": 7132,
+          "answer_tokens": 256
+        },
+        "measured_driver_seconds": null
+      },
+      {
+        "kind": "zero_update_finalization",
+        "evidence": {
+          "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-cutoff-firstfit-finalization-r1/actual-finalization/finalization.json",
+          "sha256": "8c6fa72d54f380fc3f0260714e8bedb29f00f5b1a1da5e0558dcb8e7ddc43eae"
+        },
+        "optimizer_updates": 0,
+        "measured_driver_seconds": 584.688084824942
+      },
+      {
+        "kind": "failed_controlled_proof",
+        "evidence": {
+          "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-LoRA-controlled-proof-r1/actual-comparison/comparison.json",
+          "sha256": "b2933a88bbaa0bfc8896ff7474b6bbe59c7d7d777706f0b19dd6d82f8e396d26"
+        },
+        "plan": {
+          "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-LoRA-CPU-investigation-r1/controlled-proof-PROPOSED-plan.json",
+          "sha256": "f1ef55671d1d3eb77891b311668cb6f543204b7bbadbc1d9b27fa3d5703a78f3"
+        },
+        "optimizer_update_budget": 2,
+        "scientific_budget": {
+          "optimizer_updates": 2,
+          "new_examples": 256,
+          "per_branch_new_updates": 1,
+          "start_global_step": 1,
+          "end_global_step": 2,
+          "unchanged_scheduler_horizon": 288,
+          "microbatch": 1,
+          "accumulation": 128,
+          "learning_rate": 0.001
+        },
+        "measured_driver_seconds": null,
+        "scientific_acceptance": false,
+        "verdict": {
+          "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/audit/4B-LoRA-actual-controlled-proof-FAIL-r1/verdict.json",
+          "sha256": "d7897e3d86892c67cb03fe9cbb99c67560cecd78a19d84d13e17af69789c7e8b"
+        }
+      },
+      {
+        "kind": "prefix_R2_controlled_proof",
+        "evidence": {
+          "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/recovery-diagnostics/first4B-LoRA-prefit-prefix-proof-PROPOSED-r1/actual-comparison/comparison.json",
+          "sha256": "874779f3120c0e683c94ec89c845aa446abff315dc19243b868cbb1ef664c546"
+        },
+        "optimizer_updates": 2,
+        "exposure": {
+          "examples": 256,
+          "input_tokens": 7132,
+          "answer_tokens": 256
+        },
+        "measured_driver_seconds": null,
+        "measured_execution_seconds": 1152.6361199840903,
+        "timing_evidence": {
+          "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/audit/4B-LoRA-prefit-prefix-r2-actual-proof-r1/verdict.json",
+          "sha256": "b1a9e5ceca57e9d56d04247c90286412f76a8f94890010c0f0c35271d1c4b20e"
+        },
+        "timing_scope": "Wall time includes loading/hashing/observations. Partial-phase counts are bounded, not inferred exact forwards."
+      },
+      {
+        "kind": "zero_update_finalization",
+        "evidence": {
+          "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-LoRA-firstfit-finalization-r2/actual-finalization/finalization.json",
+          "sha256": "c292e89bb1e35607ae5e2b91289c565ef53f31bb90554cf54d98c607335d16cd"
+        },
+        "optimizer_updates": 0,
+        "measured_driver_seconds": 392.5509574301541
+      }
+    ],
+    "cumulative_measured_gpu_driver_seconds": 384398.3772987374,
+    "coverage": {
+      "scope": "Only included finished full-fit/local-smoke/linked-corrective attempts; not complete campaign cost or allocated-device wall hours.",
+      "is_complete_campaign_cost": false,
+      "included_attempts": [
+        "Verified compared full-fit native driver time; linked original failed driver counted once in completed_fit_driver_seconds.",
+        "Recorded failed full-fit attempts and superseded failed retries, including their known native driver time.",
+        "Local smoke reports only at the listed execution-plan artifact roots and exact smoke/*/report.json glob, including failed reports.",
+        "Explicit bound corrective proof/finalizer records only; measured proof execution stays distinct from driver time, unknown proof time excluded and its budget/evidence retained."
+      ],
+      "local_smoke_search_roots": [
+        "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-CF-shared-LR-independent-bound-r1/first1/smoke",
+        "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-CF-shared-LR-independent-bound-r1/remaining7/smoke",
+        "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-LoRA-B1gpu1-after-BiosGender-data-continuation-r1/epistemic/smoke",
+        "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-LoRA-CF-selected-shared-LR-c5-B1gpu1-r5/first1/smoke",
+        "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-LoRA-CF-selected-shared-LR-c5-B1gpu1-r5/remaining7/smoke",
+        "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-LoRA-bios_gender-B2gpu1-4090-resource-alternative-r1/smoke",
+        "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-LoRA-bios_profession-B1gpu0-resource-alternative-r1/smoke",
+        "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-LoRA-hotpotqa-B1gpu2-resource-alternative-r1/smoke",
+        "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-LoRA-remaining7-B1gpu1-linked-acceptance-R2-r2/smoke",
+        "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-LoRA-truthfulqa-B2gpu1-4090-resource-alternative-r1/smoke",
+        "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-LoRA-wikidataqa-B1gpu4-resource-alternative-r1/smoke",
+        "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-cutoff-CF-selected-shared-LR-c5-r5/first1/smoke",
+        "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-cutoff-CF-selected-shared-LR-c5-r5/remaining7/smoke",
+        "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-cutoff-Epistemic-B1gpu1-resource-alternative-r2/smoke",
+        "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-cutoff-FC0-after-Hotpot-supersession-continuation-r2/wikidataqa/smoke",
+        "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-cutoff-bios_gender-B1gpu4-resource-alternative-r1/smoke",
+        "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-cutoff-bios_profession-B2gpu0-4090-resource-alternative-r1/smoke",
+        "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-cutoff-firstfit-FC0-c5-resource-alternative-r1/first1/smoke",
+        "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-cutoff-hotpotqa-B1gpu2-resource-alternative-r1/smoke",
+        "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-cutoff-remaining7-FC0-resource-alternative-r1/smoke",
+        "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-cutoff-truthfulqa-B2gpu0-4090-resource-alternative-r1/smoke",
+        "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-independent-remaining7-linked-acceptance-c5-r2/smoke"
+      ],
+      "local_smoke_report_glob": "*/report.json",
+      "local_smoke_report_count": 0,
+      "external_lr_pilot_attempts_included": false,
+      "external_hardware_qualification_attempts_included": false,
+      "external_lr_pilot_driver_seconds": null,
+      "external_hardware_qualification_driver_seconds": null,
+      "complete_campaign_seconds": null,
+      "excluded_external_attempts": "Measured LR-selection pilots and external fit-qualification/hardware-qualification attempts live outside the local smoke search and are not collected here. Their omitted costs are not zero.",
+      "legacy_numeric_aliases": {
+        "qualification_driver_seconds": "included_smoke_driver_seconds only; not all actual qualification cost",
+        "cumulative_measured_gpu_driver_seconds": "included_measured_driver_seconds only; not cumulative whole-campaign cost",
+        "cumulative_measured_attempt_seconds": "included_measured_attempt_seconds only; not cumulative whole-campaign cost"
+      }
+    },
+    "qualification_reports": [],
+    "exclusions": "External LR-pilot and fit-qualification/hardware-qualification costs are uncounted, not zero, even when measured reports exist elsewhere. Ongoing fits, CPU preparation/tests and pre-fit PATH failures are excluded. Native driver totals retain their own scope; separately measured proof execution includes its reported loading/hashing/observations. Unknown failed-proof time is excluded while its evidence/budget remain retained. These bounded included-attempt totals are not complete campaign cost or allocated-device wall hours."
+  },
+  "payloads": {
+    "results.md": {
+      "sha256": "6afefcc9d0ef117281a01b0c5a65affc84743ee2739b0b89cff258912e0663b7",
+      "original": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/reporting/4B-own-run-24accepted-PROPOSED-r6/README.md",
+        "sha256": "6afefcc9d0ef117281a01b0c5a65affc84743ee2739b0b89cff258912e0663b7"
+      },
+      "transformation": "none; original bytes retained"
+    },
+    "comparisons.jsonl": {
+      "sha256": "eb541a2880137cc36859fcee7217750a3d116cf7542ebc7ed3f11c7e41c70e1a",
+      "original": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/reporting/4B-own-run-24accepted-PROPOSED-r6/comparisons.jsonl",
+        "sha256": "eb541a2880137cc36859fcee7217750a3d116cf7542ebc7ed3f11c7e41c70e1a"
+      },
+      "transformation": "none; original bytes retained"
+    },
+    "shared-baseline-diagnostic.json": {
+      "sha256": "f16af6801cc2e0e8b4a0886da38e393c583ea535e2d08c75dbbba0e911514992",
+      "original": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/reporting/4B-own-run-24accepted-PROPOSED-r6/shared-baseline-diagnostic.json",
+        "sha256": "f16af6801cc2e0e8b4a0886da38e393c583ea535e2d08c75dbbba0e911514992"
+      },
+      "transformation": "none; original bytes retained"
+    },
+    "macros.json": {
+      "sha256": "4ad1edc8a000fcffb6805f96dda99377ae5def94c795fd9858209d6749475c76",
+      "original_container": {
+        "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/reporting/4B-own-run-24accepted-PROPOSED-r6/summary.json",
+        "sha256": "33a7f3cbe29637c25b60bbd22e2b698f332da4fa6a665759fb46e8e43ef9d98f"
+      },
+      "original_field": "macro",
+      "transformation": "JSON field extraction; parsed values identical, no rounding or recomputation"
+    }
+  },
+  "raw_archive_policy": "Raw per-example/group records, prompts/completions, native checkpoints and model/factor tensors remain in the external immutable archive. Comparison records retain aggregate metrics, interval endpoints, hash-bound membership descriptors and original native provenance.",
+  "actual_transfer_completion_claimed": false,
+  "merge_approved": false,
+  "report_guide": {
+    "path": "README.md",
+    "sha256": "818ea3ea93118518af9ab89659b44c579ba0223d0e6b1235e47b3196570d77a0"
+  },
+  "cross_size_comparison_scope": {
+    "1.7B_and_4B_learning_rate": "Within each size, one shared learning rate per method selected on CounterFact validation for all eight tasks",
+    "historical_0.6B_learning_rate": "Task-specific learning rates",
+    "macro_interpretation": "Descriptive equal-task mean of heterogeneous task metrics",
+    "macro_confidence_interval": "not reported",
+    "controlled_size_only_comparison": false
+  }
+}
