@@ -1,0 +1,25 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{booktabs}
+\usepackage{caption}
+\pagestyle{empty}
+
+\begin{document}
+\begin{table}[h]
+\centering
+\caption{CounterFact validation accuracy on 2,631 prompts.}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Intervention & MLP matrices gated & Accuracy \\
+\midrule
+Base model & 0 & 18.24\% \\
+\addlinespace
+Jointly trained smooth cutoffs & 2 & 21.51\% \\
+Smooth cutoffs across all MLPs & 84 & 25.92\% \\
+\addlinespace
+Jointly trained independent gates & 2 & 32.04\% \\
+Independent gates across all MLPs & 84 & \textbf{48.19\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+\end{document}

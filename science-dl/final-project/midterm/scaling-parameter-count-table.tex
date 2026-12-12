@@ -1,0 +1,21 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{booktabs}
+\usepackage{caption}
+\pagestyle{empty}
+
+\begin{document}
+\begin{table}[h]
+\centering
+\caption{Trainable parameters by model size.}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Qwen3 size & Base & Independent gates & Smooth cutoffs & Rank-1 LoRA \\
+\midrule
+0.6B & 0 & 86,016 & 84 & 344,064 \\
+1.7B & 0 & 172,032 & 84 & 688,128 \\
+4B & 0 & 276,480 & 108 & 1,327,104 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\end{document}

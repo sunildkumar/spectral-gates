@@ -1,0 +1,38 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{caption}
+\pagestyle{empty}
+
+\begin{document}
+\begin{table}[h]
+\centering
+\caption{Controlled spectral-gate recovery in the MNIST reference model.}
+\label{tab:mnist-gate-recovery}
+\small
+\begin{tabular}{@{}lllrrr@{}}
+\toprule
+Gate & Starting value & Known target & Steps & Target error & Output error \\
+\midrule
+Independent & $g_i=0.2$ & $g_i=0.5$ & 368 & $2.8\times10^{-6}$ & $8.5\times10^{-7}$ \\
+Independent & $g_i=0.8$ & $g_i=0.5$ & 396 & $2.8\times10^{-6}$ & $8.5\times10^{-7}$ \\
+Smooth cutoff & $c=0.15(r+1)$ & $c=0.60(r+1)$ & 1,046 & $1.4\times10^{-5}$ & $4.4\times10^{-7}$ \\
+Smooth cutoff & $c=0.90(r+1)$ & $c=0.60(r+1)$ & 252 & $1.9\times10^{-4}$ & $7.5\times10^{-7}$ \\
+\bottomrule
+\end{tabular}
+
+\vspace{4pt}
+\begin{minipage}{0.96\linewidth}
+\footnotesize
+For independent gates, the known target $g_i=0.5$ exactly restores the
+unperturbed weight matrix. For smooth cutoff, the target is the behavior of
+a network modified at the shown target cutoff, not the unperturbed network;
+its target gate profile is $g_i=\sigma((c-i)/2)$.
+Target error is respectively the gate-vector maximum error or cutoff-position
+absolute error. Output error is relative error on a separate 5,000-image
+held-out partition. The official MNIST test set was not used.
+Source: \texttt{science-dl/final-project/GATE\_RECOVERY.md}, ticket 005.
+\end{minipage}
+\end{table}
+\end{document}

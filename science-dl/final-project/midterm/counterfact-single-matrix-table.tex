@@ -1,0 +1,22 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{booktabs}
+\usepackage{caption}
+\pagestyle{empty}
+
+\begin{document}
+\begin{table}[h]
+\centering
+\caption{CounterFact validation accuracy on 2,631 prompts.}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Intervention & Matrix changed & Accuracy \\
+\midrule
+Base model & None & 18.24\% \\
+Learned smooth cutoff & Layer 26 \texttt{down\_proj} & 19.04\% \\
+Learned independent gates & Layer 26 \texttt{down\_proj} & \textbf{25.88\%} \\
+LASER accuracy winner & Layer 27 \texttt{up\_proj} & 21.70\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+\end{document}
