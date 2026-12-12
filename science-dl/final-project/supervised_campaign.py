@@ -269,6 +269,8 @@ def configure_model_plan(base, spec_path, execution):
         verify_replay = setting.get("verify_portable_replay", True)
         if type(verify_replay) is not bool or (stage == "qualify" and not verify_replay):
             raise ValueError("Portable replay must be boolean and enabled for qualification")
+        if type(setting.get("gradient_checkpointing", False)) is not bool:
+            raise ValueError("gradient_checkpointing must be boolean")
         diagnostic_limit = setting.get("fitting_diagnostic_limit")
         if diagnostic_limit is not None and (
             type(diagnostic_limit) is not int or diagnostic_limit < 1
@@ -322,6 +324,8 @@ def configure_model_plan(base, spec_path, execution):
                 validation_steps=1 if stage == "qualify" else resolved["validation_steps"],
                 save_steps=1 if stage == "qualify" else min(resolved["updates_per_epoch"], ceiling),
             )
+            if "gradient_checkpointing" in setting:
+                job["run_config"]["gradient_checkpointing"] = setting["gradient_checkpointing"]
             job.update(
                 policy=asdict(policy),
                 resolved=resolved,
@@ -1677,6 +1681,20 @@ def adapter_smoke(model, tokenizer, fitting, selection):
     }
 
 
+@contextlib.contextmanager
+def training_shape_mode(model):
+    """Exercise enabled checkpointing in training mode and restore every module's mode."""
+    enabled = bool(getattr(model, "is_gradient_checkpointing", False))
+    modes = [(module, module.training) for module in model.modules()] if enabled else []
+    try:
+        if enabled:
+            model.train()
+        yield
+    finally:
+        for module, training in modes:
+            module.training = training
+
+
 def shape_probe(
     model, handle, rows, collator, microbatch, *, padded_length=None, batch_output=None
 ):
@@ -1711,22 +1729,32 @@ def shape_probe(
         if k != "labels"
     }
     start = time.perf_counter()
-    logits = model(**inputs, use_cache=False).logits
-    loss = answer_loss(logits, batch)["per_example_sum"].sum() / sum(batch["answer_lengths"])
-    loss.backward()
-    torch.cuda.synchronize()
-    longest_seconds = time.perf_counter() - start
-    longest_memory = torch.cuda.max_memory_allocated()
-    finite = math.isfinite(float(loss.detach())) and all(
-        p.grad is not None and bool(p.grad.isfinite().all()) for _, p in handle.gate_parameters()
-    )
-    answer_ce = float(loss.detach())
-    model.zero_grad(set_to_none=True)
+    try:
+        with training_shape_mode(model):
+            training_mode = model.training
+            checkpointing = bool(getattr(model, "is_gradient_checkpointing", False))
+            logits = model(**inputs, use_cache=False).logits
+            loss = answer_loss(logits, batch)["per_example_sum"].sum() / sum(
+                batch["answer_lengths"]
+            )
+            loss.backward()
+            torch.cuda.synchronize()
+            longest_seconds = time.perf_counter() - start
+            longest_memory = torch.cuda.max_memory_allocated()
+            finite = math.isfinite(float(loss.detach())) and all(
+                p.grad is not None and bool(p.grad.isfinite().all())
+                for _, p in handle.gate_parameters()
+            )
+            answer_ce = float(loss.detach())
+    finally:
+        model.zero_grad(set_to_none=True)
     del logits, loss, inputs, batch
     if not finite:
         raise RuntimeError("Nonfinite shape qualification")
     return {
         "finite": finite,
+        "training_mode": training_mode,
+        "gradient_checkpointing": checkpointing,
         "answer_ce": answer_ce,
         "forward_backward_seconds": longest_seconds,
         "peak_allocated_bytes": longest_memory,

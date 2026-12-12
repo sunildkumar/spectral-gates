@@ -1,0 +1,48 @@
+{
+  "status": "Supplemental B1 three-case qualification plan CPU-validated; no allocation or launch",
+  "plan": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-checkpoint325-B1gpu3-micro1-r1/plan.json",
+    "sha256": "a67d8be8f025020927dcf5198a9b946aef733568cbcbf60c139b7c01e24279bc"
+  },
+  "plan_identity_sha256": "0f5d8739a07c8ef89cd4c329d1bea423ac20104fc33f457c9323b71c929d8721",
+  "settings": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-checkpoint325-B1gpu3-micro1-r1/settings.json",
+    "sha256": "8747b85d21cc50c5f277358ff66947925dd5ce743cf0107a10dd79ecc45d6cdd"
+  },
+  "original_B2_plan": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-checkpoint325-micro1-r1/plan.json",
+    "sha256": "5bafcfe780fa67d2ada9af30b1f675ed82c1e10b062d0fceb9b34dcf788fe4df"
+  },
+  "original_B2_plan_identity_sha256": "f70cfb1fdc53d35ed9ccb4d70a580b7c49074455f0294f517c0dda1bd92af4d5",
+  "source_snapshot": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-checkpoint325-micro1-r1/sources/5653643700886f251564e96275732dc45605f078/source-manifest.json",
+    "sha256": "0395689f4e0dee690d843f8044b21cfb89c8975817761b3629becd8cea132fb2"
+  },
+  "implementation_commit": "5653643700886f251564e96275732dc45605f078",
+  "runtime_manifest": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-checkpoint325-micro1-r1/runtime.json",
+    "sha256": "a814035682ca31f3e41d014675cadc99523d17a51452e974db3bc4a6d21f58d1"
+  },
+  "runtime": "/tmp/ticket024-peft-test",
+  "B1_qualified_runtime_binding": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/1.7B-CF-shared-LR-first2-r1/plan.json",
+    "sha256": "cfb708c2224569cb9c1c281bdca17f472467f36a40d0ef55862b8c4f2bcf78ce"
+  },
+  "proposed_device_NOT_allocated": {
+    "host": "bumbershoot1",
+    "physical_index": 3,
+    "uuid": "GPU-f7e4ab6a-cbae-86d5-300c-d0acd872e784",
+    "model": "RTX 3090"
+  },
+  "normalized_entire_plan_and_settings_equal_original": true,
+  "schedule": "CounterFact only; independent/cutoff/LoRA; micro1/effective128;3updates+1exact replay each;12optimizer operations total; representative10/actual297/padded325; full valid tokens and existing loss/state/frozen/reload checks unchanged.",
+  "memory": "RTX3090 supplemental resource binding. Prior architecture/static and checkpoint memory forecasts are reused as forecasts only; 4B backward/reload/replay and memory feasibility on B1 are unverified. Root must admit against actual free capacity and observe all phase peaks; no bitwise cross-GPU equivalence claim.",
+  "launcher": "Use the existing root-owned Mac/B1 launch procedure after root+029 exact review, GPU3 child completion and reservation; no new launcher, queue, signals or process changes here.",
+  "GPU_launches": 0,
+  "GPU_allocation": false,
+  "supplement_receipt": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-checkpoint325-B1gpu3-micro1-r1/supplement-receipt.json",
+    "sha256": "70250bd073aed9bb36387a8f217fc179093caaa4e622fcd7252caa3dfbb7e55e"
+  },
+  "PR": "https://github.com/sunildkumar/nyu/pull/105"
+}
