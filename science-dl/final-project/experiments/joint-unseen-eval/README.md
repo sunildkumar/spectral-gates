@@ -27,12 +27,17 @@ Shards 0 and 1 cover 0.6B, and shards 2 and 3 cover 1.7B. The launcher checks th
 
 The CPU preflight read all 18 checkpoint digests and all three complete benchmark splits. A six-example CPU integration with the actual 0.6B dense and joint models verified the scoring, the selected gate reloads, and bitwise dense restoration. The full run uses immutable snapshot `a035451e87b5` and writes to the shared archive at `ticket036/unseen-eval-v1/run-01`. The two workers were admitted sequentially by size on BS1 GPUs 0 and 1.
 
-## Verified 0.6B results
+## Results
 
-| Benchmark | Dense (%) | Joint (%) | Joint − dense (pp) | Specialist mean (%) | Specialist range (%) | Joint − specialist mean (pp) |
-|---|---:|---:|---:|---:|---:|---:|
-| ARC-Easy | 57.95 | 62.29 | +4.34 | 60.19 | 52.02–69.19 | +2.10 |
-| HellaSwag | 53.75 | 43.28 | −10.48 | 46.28 | 38.43–52.25 | −3.00 |
-| WinoGrande | 58.72 | 54.62 | −4.10 | 56.90 | 54.54–59.27 | −2.28 |
+| Qwen3 size | Benchmark | Dense (%) | Joint (%) | Joint − dense (pp) | Specialist mean (%) | Specialist range (%) | Joint − specialist mean (pp) |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 0.6B | ARC−Easy | 57.95 | 62.29 | +4.34 | 60.19 | 52.02–69.19 | +2.10 |
+| 0.6B | HellaSwag | 53.75 | 43.28 | −10.48 | 46.28 | 38.43–52.25 | −3.00 |
+| 0.6B | WinoGrande | 58.72 | 54.62 | −4.10 | 56.90 | 54.54–59.27 | −2.28 |
+| 1.7B | ARC−Easy | 68.48 | 72.10 | +3.62 | 71.85 | 62.42–79.04 | +0.25 |
+| 1.7B | HellaSwag | 66.53 | 53.43 | −13.10 | 58.27 | 48.85–66.12 | −4.84 |
+| 1.7B | WinoGrande | 64.40 | 58.33 | −6.08 | 61.89 | 58.09–65.04 | −3.56 |
 
-The joint gate improved on ARC-Easy relative to dense and the specialist average, with lower accuracy on the other two benchmarks. The [paired audit](results-0.6b.json) includes the eight specialist scores, the direction of discordant dense/joint answers, and both shard report digests. Both shards verified bitwise dense restoration. The 1.7B comparison is in progress.
+At both sizes, the joint gate improved ARC-Easy relative to the dense base and the mean of the eight specialists. The joint gate scored lower on HellaSwag and WinoGrande relative to both comparisons. Averaged equally across the three benchmarks, its change from dense was −3.42 points at 0.6B and −5.19 points at 1.7B. The ARC-Easy gain was consistent across the two sizes. The three-benchmark panel showed no general gain.
+
+The [paired audit](results.json) covers all 20 arms and 273,700 scored examples across size, arm, and benchmark. It includes all eight specialist scores per size and benchmark, counts of dense/joint disagreements in each direction, and the four shard report digests. Every shard verified bitwise dense restoration, with identical restoration digests across the two shards of each size. The summed wall time inside the four GPU scoring loops was 257.62 minutes, or 4.29 GPU-hours. Model and factor loading took additional time.

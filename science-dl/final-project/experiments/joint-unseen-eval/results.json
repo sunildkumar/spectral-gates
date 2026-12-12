@@ -1,0 +1,152 @@
+{
+  "shard_sha256": {
+    "shard0": "9237770aed453f2d7718847eedf0a466166076b4f073f2050185bb2871f712aa",
+    "shard1": "b4489f75892bbcb4dca8a20eb69fa74326743c88583341c05e7244ac30a75e80",
+    "shard2": "b438e8ea13876925f004603dafadf867e822dcc520ae3c5903382332307111b2",
+    "shard3": "4e4eb888bb9199f8876abe9029777618e77f0233d15a71c356af2a820f103b12"
+  },
+  "metrics": {
+    "0.6B": {
+      "arc_easy": {
+        "questions": 2376,
+        "metric": "acc_norm",
+        "dense": 0.5795454545454546,
+        "joint": 0.622895622895623,
+        "specialist_mean": 0.6019044612794613,
+        "specialist_min": 0.5202020202020202,
+        "specialist_max": 0.6919191919191919,
+        "specialists": {
+          "counterfact": 0.5202020202020202,
+          "fever": 0.5614478114478114,
+          "bios_gender": 0.5597643097643098,
+          "bios_profession": 0.577020202020202,
+          "epistemic": 0.6717171717171717,
+          "hotpotqa": 0.6919191919191919,
+          "wikidataqa": 0.6426767676767676,
+          "truthfulqa": 0.5904882154882155
+        },
+        "joint_minus_dense": 0.04335016835016835,
+        "joint_minus_specialist_mean": 0.020991161616161616,
+        "joint_improved_only": 344,
+        "dense_improved_only": 241
+      },
+      "hellaswag": {
+        "questions": 10042,
+        "metric": "acc_norm",
+        "dense": 0.5375423222465644,
+        "joint": 0.4327823142800239,
+        "specialist_mean": 0.46279376618203544,
+        "specialist_min": 0.3842859988050189,
+        "specialist_max": 0.5225054769966142,
+        "specialists": {
+          "counterfact": 0.3842859988050189,
+          "fever": 0.48446524596693885,
+          "bios_gender": 0.41495717984465247,
+          "bios_profession": 0.44742083250348536,
+          "epistemic": 0.5225054769966142,
+          "hotpotqa": 0.5035849432383988,
+          "wikidataqa": 0.4506074487153953,
+          "truthfulqa": 0.4945230033857797
+        },
+        "joint_minus_dense": -0.10476000796654053,
+        "joint_minus_specialist_mean": -0.03001145190201155,
+        "joint_improved_only": 350,
+        "dense_improved_only": 1402
+      },
+      "winogrande": {
+        "questions": 1267,
+        "metric": "acc",
+        "dense": 0.5872138910812944,
+        "joint": 0.5461720599842147,
+        "specialist_mean": 0.5689621152328335,
+        "specialist_min": 0.5453827940015785,
+        "specialist_max": 0.5927387529597474,
+        "specialists": {
+          "counterfact": 0.5453827940015785,
+          "fever": 0.5927387529597474,
+          "bios_gender": 0.5548539857932123,
+          "bios_profession": 0.5643251775848461,
+          "epistemic": 0.5730071033938438,
+          "hotpotqa": 0.5714285714285714,
+          "wikidataqa": 0.5761641673243884,
+          "truthfulqa": 0.5737963693764798
+        },
+        "joint_minus_dense": -0.04104183109707971,
+        "joint_minus_specialist_mean": -0.022790055248618785,
+        "joint_improved_only": 172,
+        "dense_improved_only": 224
+      }
+    },
+    "1.7B": {
+      "arc_easy": {
+        "questions": 2376,
+        "metric": "acc_norm",
+        "dense": 0.6847643097643098,
+        "joint": 0.7209595959595959,
+        "specialist_mean": 0.7184869528619529,
+        "specialist_min": 0.6241582491582491,
+        "specialist_max": 0.7904040404040404,
+        "specialists": {
+          "counterfact": 0.6241582491582491,
+          "fever": 0.7643097643097643,
+          "bios_gender": 0.7121212121212122,
+          "bios_profession": 0.6611952861952862,
+          "epistemic": 0.7390572390572391,
+          "hotpotqa": 0.7904040404040404,
+          "wikidataqa": 0.7281144781144782,
+          "truthfulqa": 0.7285353535353535
+        },
+        "joint_minus_dense": 0.0361952861952862,
+        "joint_minus_specialist_mean": 0.0024726430976430977,
+        "joint_improved_only": 291,
+        "dense_improved_only": 205
+      },
+      "hellaswag": {
+        "questions": 10042,
+        "metric": "acc_norm",
+        "dense": 0.6653057159928301,
+        "joint": 0.5342561242780323,
+        "specialist_mean": 0.5826528579964151,
+        "specialist_min": 0.4885480979884485,
+        "specialist_max": 0.6612228639713205,
+        "specialists": {
+          "counterfact": 0.4885480979884485,
+          "fever": 0.6085441147181836,
+          "bios_gender": 0.581557458673571,
+          "bios_profession": 0.5486954789882493,
+          "epistemic": 0.6612228639713205,
+          "hotpotqa": 0.6314479187412866,
+          "wikidataqa": 0.5309699263095001,
+          "truthfulqa": 0.6102370045807608
+        },
+        "joint_minus_dense": -0.13104959171479785,
+        "joint_minus_specialist_mean": -0.048396733718382795,
+        "joint_improved_only": 277,
+        "dense_improved_only": 1593
+      },
+      "winogrande": {
+        "questions": 1267,
+        "metric": "acc",
+        "dense": 0.6440410418310971,
+        "joint": 0.5832675611681136,
+        "specialist_mean": 0.6188831886345698,
+        "specialist_min": 0.5808997632202052,
+        "specialist_max": 0.6503551696921863,
+        "specialists": {
+          "counterfact": 0.5808997632202052,
+          "fever": 0.6448303078137332,
+          "bios_gender": 0.6322020520915549,
+          "bios_profession": 0.5880031570639306,
+          "epistemic": 0.6503551696921863,
+          "hotpotqa": 0.6337805840568271,
+          "wikidataqa": 0.6029992107340174,
+          "truthfulqa": 0.6179952644041041
+        },
+        "joint_minus_dense": -0.06077348066298342,
+        "joint_minus_specialist_mean": -0.0356156274664562,
+        "joint_improved_only": 168,
+        "dense_improved_only": 245
+      }
+    }
+  }
+}
