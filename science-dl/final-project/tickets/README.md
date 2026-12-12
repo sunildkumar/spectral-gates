@@ -40,6 +40,9 @@ Keep the initial scope small; add later experiments after reviewing the first re
 | [033: Shared spectral components](033-shared-spectral-components.md) | CPU analysis executed | [Coordinate agreement and held-out fold candidates](../experiments/shared-spectral-components/results.md). |
 | [034: Held-out shared spectral transfer](034-held-out-shared-spectral-transfer.md) | Planned; on hold, after 033 | Test donor consensus on each held-out task against matched random placement. |
 | [035: CounterFact wider spectral gates](035-counterfact-wider-spectral-gates.md) | Planned; on hold | Isolate amplification and sign reversal against a matched attenuation control at 0.6B. |
+| [036: Joint eight-task spectral gate](036-joint-eight-task-spectral-gate.md) | Planned | Train one shared [0, 1] gate per size on Qwen3-0.6B and Qwen3-1.7B. |
+| [037: Any-donor suppression mask](037-any-donor-suppression-mask.md) | Planned | Zero components below 0.1 in any eligible donor and compare all-task and held-out masks. |
+| [038: Sparse majority-consensus gate](038-sparse-majority-consensus-gate.md) | Planned | Test measurable decreases shared by a majority of donors against the full held-out median. |
 
 ## Model scaling: 0.6B → 1.7B → 4B
 
