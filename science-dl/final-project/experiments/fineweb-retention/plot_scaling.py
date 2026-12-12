@@ -44,7 +44,7 @@ def plot(paths, output):
         ax.scatter(lora, rows, label="Rank-1 LoRA", color="tab:orange", s=35, zorder=3)
         ax.spines[["top", "right", "left"]].set_visible(False)
         ax.tick_params(axis="y", length=0)
-    axes[0].set_yticks(rows, list(LABELS))
+    axes[0].set_yticks(rows, list(LABELS.values()))
     axes[0].invert_yaxis()
     axes[-1].legend(loc="lower right", frameon=False)
     figure.supxlabel("Change in FineWeb loss from the base model (nats/token)")

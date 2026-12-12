@@ -21,6 +21,22 @@ selection are fixed before this evaluation.
 | Qwen3-1.7B Base | 172,032 | 688,128 |
 | Qwen3-4B Base | 276,480 | 1,327,104 |
 
+## Across all three sizes
+
+Both methods raised next-token loss on FineWeb for every source task at
+every Qwen3 Base size. Independent gates raised loss more than rank-one
+LoRA in **all 24 size–task comparisons**, with each paired 95% interval
+above zero. The gate-minus-LoRA differences ran from +0.066 to +0.724
+nats per token at 0.6B, +0.046 to +0.664 at 1.7B, and +0.038 to +0.544
+at 4B. CounterFact produced the largest loss increase over the dense
+base for both methods at each size.
+
+![Paired increases in FineWeb loss for independent gates and rank-one LoRA at 0.6B, 1.7B and 4B](fineweb-loss-scaling.png)
+
+The result describes web-text prediction while each task intervention is
+active. The comparison uses one selected checkpoint per training task,
+method and size.
+
 ## Results at 1.7B
 
 Both methods raised FineWeb loss for all eight source tasks. Independent gates
@@ -44,7 +60,37 @@ Loss changes are in nats per token. The [full summary](scaling-1.7B.json)
 preserves the selected checkpoints, all intervals, and original artifact
 digests. The [independent audit](scaling-1.7B-verification.json) recomputed
 all 17 results from archived chunk losses and recovered every paired point
-estimate exactly. The 4B full comparison is in progress.
+estimate exactly.
+
+## Results at 4B
+
+The dense baseline was **2.6449 nats/token**. The 17 full passes spent
+**5.02 GPU-hours** scoring, apart from setup and checkpoint checks.
+
+| Training task | Gate Δ from base | LoRA Δ from base | Gate minus LoRA (95% paired interval) |
+| --- | ---: | ---: | ---: |
+| CounterFact | +1.7267 | +1.2892 | +0.4375 [+0.4202, +0.4552] |
+| HotpotQA | +0.0788 | +0.0150 | +0.0638 [+0.0623, +0.0652] |
+| FEVER | +0.0805 | +0.0063 | +0.0742 [+0.0724, +0.0760] |
+| Bios Gender | +0.3385 | +0.0139 | +0.3247 [+0.3184, +0.3312] |
+| Bios Profession | +0.5251 | +0.0497 | +0.4754 [+0.4668, +0.4837] |
+| Epistemic Reasoning | +0.0380 | +0.0003 | +0.0377 [+0.0369, +0.0384] |
+| WikidataQA | +0.8601 | +0.3158 | +0.5443 [+0.5362, +0.5531] |
+| TruthfulQA T/F | +0.1461 | +0.0129 | +0.1332 [+0.1306, +0.1360] |
+
+Loss changes are in nats per token. The [full summary](scaling-4B.json)
+includes all loss estimates, intervals, selected checkpoint references
+and raw evidence digests. The [independent audit](scaling-4B-verification.json)
+recomputed every loss and paired point estimate from the original chunk
+archives without any discrepancies.
+
+The original worker completed Bios Gender and then hit a CUDA allocation
+error on the first HotpotQA scoring batch. It wrote zero HotpotQA chunks.
+The completed Bios Gender score retains its original artifacts. HotpotQA,
+Epistemic Reasoning and TruthfulQA used fresh processes with expandable
+allocator segments on another RTX 3090. All used the same batch of four,
+model state, native causal-loss prefix, source and corpus as the completed
+4B scores. [Archived failure and recovery evidence](scaling-4B-recovery.json)
 
 ## Scoring and comparison
 

@@ -1,5 +1,7 @@
 # Held-out FineWeb loss with task-trained gates
 
+The same comparison also covers Qwen3 Base at 1.7B and 4B. [Cross-scale FineWeb results](scaling.md)
+
 All eight Qwen3-0.6B task-trained gate checkpoints raise FineWeb
 next-token cross-entropy while the gates are active. The absolute
 increase ranges from **+0.069225** nats/token for Epistemic Reasoning to
