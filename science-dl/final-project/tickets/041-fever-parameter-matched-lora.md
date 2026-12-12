@@ -36,3 +36,9 @@ the same trainable parameter count? Use FEVER and Qwen3-0.6B Base only.
   failures. Publish code, checks, and results through a draft feature PR.
 
 [Completed results and evidence](../experiments/fever-matched-lora/results.md)
+
+The [four-epoch early-stopping follow-up](../experiments/fever-matched-lora/results.md#four-epoch-cap-and-validation-based-early-stopping)
+reran all five arms on the same FEVER split and retained the original
+fixed-200 comparison. Matched rank-one LoRA averaged 79.19% assessment
+accuracy versus 78.51% for the independent gates. All three paired intervals
+against the gates include zero.

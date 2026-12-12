@@ -80,3 +80,14 @@ from the immutable checkout. Arms are `independent`, `lora-r1`,
 `4101`, `4102`, and `4103`. Each arm writes to its own path under
 `ticket041/early-stop-v1`. The historical fixed-budget runs remain in
 `ticket041/full-v1`.
+
+Once all five reports are complete, pair their selected-checkpoint assessments
+on CPU:
+
+```bash
+uv run --no-sync --locked --with pyarrow==19.0.1 python fever_matched_lora.py \
+  summarize-early-stop --fits <artifact-root>/early-stop-v1 --output <new-summary.json>
+```
+
+See the [four-epoch comparison](results.md#four-epoch-cap-and-validation-based-early-stopping)
+and [full-precision result evidence](early-stop-results.json).
