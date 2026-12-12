@@ -1,0 +1,436 @@
+{
+  "canonical_subject_ids_available": false,
+  "cohorts": {
+    "historical_gate": {
+      "comparisons": {
+        "fitting->validation": {
+          "destination_fraction_with_cross_fact_subject_match": 0.03078677309007982,
+          "destination_fraction_with_shared_fact_id": 0.0,
+          "destination_prompts": 2631,
+          "destination_prompts_with_cross_fact_subject_match": 81,
+          "destination_prompts_with_shared_fact_id": 0,
+          "shared_fact_ids": 0,
+          "shared_normalized_subjects_across_distinct_facts": 25,
+          "shared_prompt_ids": 0
+        },
+        "validation->fitting": {
+          "destination_fraction_with_cross_fact_subject_match": 0.00912721049629207,
+          "destination_fraction_with_shared_fact_id": 0.0,
+          "destination_prompts": 10518,
+          "destination_prompts_with_cross_fact_subject_match": 96,
+          "destination_prompts_with_shared_fact_id": 0,
+          "shared_fact_ids": 0,
+          "shared_normalized_subjects_across_distinct_facts": 25,
+          "shared_prompt_ids": 0
+        }
+      },
+      "roles": {
+        "fitting": {
+          "distinct_normalized_subjects": 3454,
+          "facts": 3506,
+          "ordered_prompt_ids_sha256": "4d520736b8a0a08ed823a7b7f3923740a02719fd9743a0241ef0c3c1b7c19833",
+          "prompts": 10518,
+          "unresolved_subject_facts": 0,
+          "unresolved_subject_prompts": 0
+        },
+        "validation": {
+          "distinct_normalized_subjects": 873,
+          "facts": 877,
+          "ordered_prompt_ids_sha256": "6745677ee858d495c9d9ab7e1edc3dd17973b6c222a23512b54b6a90f3ac4567",
+          "prompts": 2631,
+          "unresolved_subject_facts": 0,
+          "unresolved_subject_prompts": 0
+        }
+      }
+    },
+    "laser": {
+      "comparisons": {
+        "calibration->reserved_test": {
+          "destination_fraction_with_cross_fact_subject_match": 0.03541421130669505,
+          "destination_fraction_with_shared_fact_id": 1.9009238489906094e-05,
+          "destination_prompts": 52606,
+          "destination_prompts_with_cross_fact_subject_match": 1863,
+          "destination_prompts_with_shared_fact_id": 1,
+          "shared_fact_ids": 1,
+          "shared_normalized_subjects_across_distinct_facts": 378,
+          "shared_prompt_ids": 0
+        },
+        "reserved_test->calibration": {
+          "destination_fraction_with_cross_fact_subject_match": 0.09717892175499962,
+          "destination_fraction_with_shared_fact_id": 0.0001520796897574329,
+          "destination_prompts": 13151,
+          "destination_prompts_with_cross_fact_subject_match": 1278,
+          "destination_prompts_with_shared_fact_id": 2,
+          "shared_fact_ids": 1,
+          "shared_normalized_subjects_across_distinct_facts": 378,
+          "shared_prompt_ids": 0
+        }
+      },
+      "roles": {
+        "calibration": {
+          "distinct_normalized_subjects": 4303,
+          "facts": 4384,
+          "ordered_prompt_ids_sha256": "c0de38504961e6afd5914e96f57a7b12139bcaf01bbfc92af6fd594b5f11309e",
+          "prompts": 13151,
+          "unresolved_subject_facts": 0,
+          "unresolved_subject_prompts": 0
+        },
+        "reserved_test": {
+          "distinct_normalized_subjects": 16467,
+          "facts": 17536,
+          "ordered_prompt_ids_sha256": "dfdb7063cd4e095d2996dfbd79c4ea58e39d3ef3c83d43cfdcc6be4acb296d16",
+          "prompts": 52606,
+          "unresolved_subject_facts": 0,
+          "unresolved_subject_prompts": 0
+        }
+      }
+    },
+    "supervised": {
+      "comparisons": {
+        "assessment->fitting": {
+          "destination_fraction_with_cross_fact_subject_match": 0.007044615900704461,
+          "destination_fraction_with_shared_fact_id": 0.0,
+          "destination_prompts": 8943,
+          "destination_prompts_with_cross_fact_subject_match": 63,
+          "destination_prompts_with_shared_fact_id": 0,
+          "shared_fact_ids": 0,
+          "shared_normalized_subjects_across_distinct_facts": 18,
+          "shared_prompt_ids": 0
+        },
+        "assessment->selection_validation": {
+          "destination_fraction_with_cross_fact_subject_match": 0.02095238095238095,
+          "destination_fraction_with_shared_fact_id": 0.0,
+          "destination_prompts": 1575,
+          "destination_prompts_with_cross_fact_subject_match": 33,
+          "destination_prompts_with_shared_fact_id": 0,
+          "shared_fact_ids": 0,
+          "shared_normalized_subjects_across_distinct_facts": 10,
+          "shared_prompt_ids": 0
+        },
+        "fitting->assessment": {
+          "destination_fraction_with_cross_fact_subject_match": 0.02280501710376283,
+          "destination_fraction_with_shared_fact_id": 0.0,
+          "destination_prompts": 2631,
+          "destination_prompts_with_cross_fact_subject_match": 60,
+          "destination_prompts_with_shared_fact_id": 0,
+          "shared_fact_ids": 0,
+          "shared_normalized_subjects_across_distinct_facts": 18,
+          "shared_prompt_ids": 0
+        },
+        "fitting->selection_validation": {
+          "destination_fraction_with_cross_fact_subject_match": 0.03238095238095238,
+          "destination_fraction_with_shared_fact_id": 0.0,
+          "destination_prompts": 1575,
+          "destination_prompts_with_cross_fact_subject_match": 51,
+          "destination_prompts_with_shared_fact_id": 0,
+          "shared_fact_ids": 0,
+          "shared_normalized_subjects_across_distinct_facts": 16,
+          "shared_prompt_ids": 0
+        },
+        "selection_validation->assessment": {
+          "destination_fraction_with_cross_fact_subject_match": 0.012542759407069556,
+          "destination_fraction_with_shared_fact_id": 0.0,
+          "destination_prompts": 2631,
+          "destination_prompts_with_cross_fact_subject_match": 33,
+          "destination_prompts_with_shared_fact_id": 0,
+          "shared_fact_ids": 0,
+          "shared_normalized_subjects_across_distinct_facts": 10,
+          "shared_prompt_ids": 0
+        },
+        "selection_validation->fitting": {
+          "destination_fraction_with_cross_fact_subject_match": 0.007044615900704461,
+          "destination_fraction_with_shared_fact_id": 0.0,
+          "destination_prompts": 8943,
+          "destination_prompts_with_cross_fact_subject_match": 63,
+          "destination_prompts_with_shared_fact_id": 0,
+          "shared_fact_ids": 0,
+          "shared_normalized_subjects_across_distinct_facts": 16,
+          "shared_prompt_ids": 0
+        }
+      },
+      "roles": {
+        "assessment": {
+          "distinct_normalized_subjects": 873,
+          "facts": 877,
+          "ordered_prompt_ids_sha256": "6745677ee858d495c9d9ab7e1edc3dd17973b6c222a23512b54b6a90f3ac4567",
+          "prompts": 2631,
+          "unresolved_subject_facts": 0,
+          "unresolved_subject_prompts": 0
+        },
+        "fitting": {
+          "distinct_normalized_subjects": 2946,
+          "facts": 2981,
+          "ordered_prompt_ids_sha256": "256b15aa87bd5365425aefcfe4460f2b67840ed62c026bc4aebe287c0efc145e",
+          "prompts": 8943,
+          "unresolved_subject_facts": 0,
+          "unresolved_subject_prompts": 0
+        },
+        "selection_validation": {
+          "distinct_normalized_subjects": 524,
+          "facts": 525,
+          "ordered_prompt_ids_sha256": "c75053e37b6f6f4d83a10f016a1011c82e8bc10244ebfb17ade2ad2485da38d7",
+          "prompts": 1575,
+          "unresolved_subject_facts": 0,
+          "unresolved_subject_prompts": 0
+        }
+      }
+    },
+    "supervised_common_transfer": {
+      "comparisons": {
+        "assessment->fitting": {
+          "destination_fraction_with_cross_fact_subject_match": 0.007044615900704461,
+          "destination_fraction_with_shared_fact_id": 0.0,
+          "destination_prompts": 8943,
+          "destination_prompts_with_cross_fact_subject_match": 63,
+          "destination_prompts_with_shared_fact_id": 0,
+          "shared_fact_ids": 0,
+          "shared_normalized_subjects_across_distinct_facts": 18,
+          "shared_prompt_ids": 0
+        },
+        "assessment->selection_validation": {
+          "destination_fraction_with_cross_fact_subject_match": 0.02095238095238095,
+          "destination_fraction_with_shared_fact_id": 0.0,
+          "destination_prompts": 1575,
+          "destination_prompts_with_cross_fact_subject_match": 33,
+          "destination_prompts_with_shared_fact_id": 0,
+          "shared_fact_ids": 0,
+          "shared_normalized_subjects_across_distinct_facts": 10,
+          "shared_prompt_ids": 0
+        },
+        "fitting->assessment": {
+          "destination_fraction_with_cross_fact_subject_match": 0.02288329519450801,
+          "destination_fraction_with_shared_fact_id": 0.0,
+          "destination_prompts": 2622,
+          "destination_prompts_with_cross_fact_subject_match": 60,
+          "destination_prompts_with_shared_fact_id": 0,
+          "shared_fact_ids": 0,
+          "shared_normalized_subjects_across_distinct_facts": 18,
+          "shared_prompt_ids": 0
+        },
+        "fitting->selection_validation": {
+          "destination_fraction_with_cross_fact_subject_match": 0.03238095238095238,
+          "destination_fraction_with_shared_fact_id": 0.0,
+          "destination_prompts": 1575,
+          "destination_prompts_with_cross_fact_subject_match": 51,
+          "destination_prompts_with_shared_fact_id": 0,
+          "shared_fact_ids": 0,
+          "shared_normalized_subjects_across_distinct_facts": 16,
+          "shared_prompt_ids": 0
+        },
+        "selection_validation->assessment": {
+          "destination_fraction_with_cross_fact_subject_match": 0.012585812356979404,
+          "destination_fraction_with_shared_fact_id": 0.0,
+          "destination_prompts": 2622,
+          "destination_prompts_with_cross_fact_subject_match": 33,
+          "destination_prompts_with_shared_fact_id": 0,
+          "shared_fact_ids": 0,
+          "shared_normalized_subjects_across_distinct_facts": 10,
+          "shared_prompt_ids": 0
+        },
+        "selection_validation->fitting": {
+          "destination_fraction_with_cross_fact_subject_match": 0.007044615900704461,
+          "destination_fraction_with_shared_fact_id": 0.0,
+          "destination_prompts": 8943,
+          "destination_prompts_with_cross_fact_subject_match": 63,
+          "destination_prompts_with_shared_fact_id": 0,
+          "shared_fact_ids": 0,
+          "shared_normalized_subjects_across_distinct_facts": 16,
+          "shared_prompt_ids": 0
+        }
+      },
+      "roles": {
+        "assessment": {
+          "distinct_normalized_subjects": 870,
+          "facts": 874,
+          "ordered_prompt_ids_sha256": "0bba1492d6dd35b063e9e8910bcdb8c6b214f3ff52f616a3bb0ca9e025b4e049",
+          "prompts": 2622,
+          "unresolved_subject_facts": 0,
+          "unresolved_subject_prompts": 0
+        },
+        "fitting": {
+          "distinct_normalized_subjects": 2946,
+          "facts": 2981,
+          "ordered_prompt_ids_sha256": "256b15aa87bd5365425aefcfe4460f2b67840ed62c026bc4aebe287c0efc145e",
+          "prompts": 8943,
+          "unresolved_subject_facts": 0,
+          "unresolved_subject_prompts": 0
+        },
+        "selection_validation": {
+          "distinct_normalized_subjects": 524,
+          "facts": 525,
+          "ordered_prompt_ids_sha256": "c75053e37b6f6f4d83a10f016a1011c82e8bc10244ebfb17ade2ad2485da38d7",
+          "prompts": 1575,
+          "unresolved_subject_facts": 0,
+          "unresolved_subject_prompts": 0
+        }
+      }
+    }
+  },
+  "execution_evidence": {
+    "fits": {
+      "0.6B LoRA": {
+        "catalog_sha256": "66fccb46771187f17d352bb1f57366eb19e5b743fbec7c4a63e34e51f7521f19",
+        "fits": {
+          "lora": {
+            "plan_identity": "cb6a79c52d43cfa42175c47204f53e00deaf67da8d12085543daa0e4066049af",
+            "report": {
+              "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket024/execution-v1/fits-seven-v1/runs/counterfact-lora-r1/report.json",
+              "sha256": "141dbc19d381427a78c11b61544d6d9a02c029724957151464b5e4634599598a"
+            }
+          }
+        }
+      },
+      "0.6B gates": {
+        "catalog_sha256": "3e3a5460ccd4037d4670994490d5ab9d4a24fe617141c4c097e64def9f99c251",
+        "fits": {
+          "cutoff": {
+            "plan_identity": "55e514c6650d12bbe3c4424e82563fae1d4626ae806f0d2e387a890a868e98c2",
+            "report": {
+              "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/runs/counterfact-cutoff/report.json",
+              "sha256": "8903f85ad51ea0a2613e470def02ea7a159159c5eee88da3694c37d9e777ed7a"
+            }
+          },
+          "independent": {
+            "plan_identity": "55e514c6650d12bbe3c4424e82563fae1d4626ae806f0d2e387a890a868e98c2",
+            "report": {
+              "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket023/runs/counterfact-independent/report.json",
+              "sha256": "20b19e54e6bdb7d3e8c41b2c5c8c20e5bf8265a8d4dc6806f81297b5779b729d"
+            }
+          }
+        }
+      },
+      "1.7B": {
+        "catalog_sha256": "e390e84bad04d0e47d379d9ac021e51e9b6834cd07736b7ab17140c5f97ad24a",
+        "fits": {
+          "cutoff": {
+            "plan_identity": "afb7d06a5096407eec0d4c7d13c1deb005519939941d181fc8f2f177a661c138",
+            "report": {
+              "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/1.7B-CF-shared-LR-cutoff-remaining7-r1/fit/counterfact-cutoff-fit-lr0.3/report.json",
+              "sha256": "ca81fef4e3ac23cbe80da6ba9c28fdce4351447800cf11fd1d1306ee84c8adcb"
+            }
+          },
+          "independent": {
+            "plan_identity": "a7d151f739021ff985d2a29a00608435f072d428d5534201bea87427c6035914",
+            "report": {
+              "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/1.7B-CF-shared-LR-independent-remaining7-r1/fit/counterfact-independent-fit-lr0.3/report.json",
+              "sha256": "e8c0731ceaf4f6cb8929791d37feeb503e7981d5bd7e5fea1fc0961f82a03e4d"
+            }
+          },
+          "lora": {
+            "plan_identity": "dce1daa00c297198e7e28ec3b113a70acb91a715429f9afc0015c5ebb16508c6",
+            "report": {
+              "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/1.7B-CF-shared-LR-lora-remaining7-r1/fit/counterfact-lora-fit-lr0.001/report.json",
+              "sha256": "f9614d866a64cbf0260abdac3d99af0eedfbe08132c49f1eeceea08fd4445000"
+            }
+          }
+        }
+      },
+      "4B": {
+        "catalog_sha256": "eb541a2880137cc36859fcee7217750a3d116cf7542ebc7ed3f11c7e41c70e1a",
+        "fits": {
+          "cutoff": {
+            "plan_identity": "8be7a27d717c26930fcb9bf44ce2b802e374c8738cb587840ffe75b0b89c47ba",
+            "report": {
+              "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-cutoff-remaining7-FC0-resource-alternative-r1/fit/counterfact-cutoff-fit-lr1/report.json",
+              "sha256": "3fdaeb7921ee8278214fff35ce8931aa4b6b1ba42b64aa0932fe9a2367fe4853"
+            }
+          },
+          "independent": {
+            "plan_identity": "63466059ebfe26315c9ebb4aaab92a5840321450f5597880991b8b8f0af6923e",
+            "report": {
+              "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-independent-remaining7-linked-acceptance-c5-r2/fit/counterfact-independent-fit-lr0.3/report.json",
+              "sha256": "35c8fd3d794f6900be918ef4a59fbab458d2156970add25e032040aed5e212fe"
+            }
+          },
+          "lora": {
+            "plan_identity": "5841c8e7d3a2fcadffd3fb381c217b9953f83861e5c3e33886fc21e34b5cdc59",
+            "report": {
+              "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-LoRA-remaining7-B1gpu1-linked-acceptance-R2-r2/fit/counterfact-lora-fit-lr0.001/report.json",
+              "sha256": "ddac70a89c3cdd536faa2a277f8cd9d8d00fd21adbbf19d7d4dedff23d77db49"
+            }
+          }
+        }
+      }
+    },
+    "joint": {
+      "0.6b-fc2-r1": {
+        "assessment_sha256": "3ef926e3d931bb501c2c296a33b9aa0c96b8624b9c6db63099d835a757e1ecb6",
+        "plan_identity": "69b06076578f077e8049dbf9202f17374b3391aabe89bf57901f54e0e301d13b",
+        "report_sha256": "a0bcbb801f20f47fcefe668fbf357d62baf4c6b4ee7f1326536de1626b7ee0d9"
+      },
+      "1.7b-fc0-r2": {
+        "assessment_sha256": "ec71bef65ba301b1105642c01056c92bdc887d59a7a075568a21c803bb0fbfd0",
+        "plan_identity": "89708c12d7a1c31f7642c934f565d0d6b8055f6ae824ae80735311972a65caa9",
+        "report_sha256": "032d3ebda261960d8afb6668080b8d303a2147a06b31b7ae0d539f5fb076f471"
+      }
+    },
+    "transfer": {
+      "0.6B": {
+        "catalog_sha256": "be2c78f7325293300464f313869dceee33c9e1ef4007c5198fbbe3fa07d3dea0",
+        "checked_cells": 24
+      },
+      "0.6B_plan_identity": "ead78d4e28a1d4788c5cef84824dfbe949f380bf68941ca6fa5ce3962b01cf4b",
+      "1.7B": {
+        "catalog_sha256": "5a19a51684365eb3f713223dd2afd7552baa212b75198b89e30a264d206398f5",
+        "checked_cells": 24
+      },
+      "4B": {
+        "catalog_sha256": "19bbdf16cb9024453f2be4c32bee6b82bd0563271d0d57d471c11bc22385728e",
+        "checked_cells": 24
+      }
+    },
+    "wider": {
+      "amplification": {
+        "plan_identity": "c5fe0271ec7368bf6af2e1c3256fff2160ba5772aa803426e2c8784c4f01ab74",
+        "report_sha256": "1dd57d7cd55abc9d7701c57f87a18740c6166d6acd18134201b8bcc468d8e2a2"
+      },
+      "attenuation": {
+        "plan_identity": "c5fe0271ec7368bf6af2e1c3256fff2160ba5772aa803426e2c8784c4f01ab74",
+        "report_sha256": "345ac73902de2dd503a0f1df365f3a569f16118e1e0201bb895eb735aa24ba30"
+      },
+      "reversal": {
+        "plan_identity": "c5fe0271ec7368bf6af2e1c3256fff2160ba5772aa803426e2c8784c4f01ab74",
+        "report_sha256": "44bc81f31aded8789074badfdc0d0e4f38971691172764c8343b12c9f5656a40"
+      }
+    }
+  },
+  "laser_boundary_fact_ids": [
+    4383
+  ],
+  "laser_calibration_to_supervised_assessment": {
+    "destination_fraction_with_cross_fact_subject_match": 0.03534777651083238,
+    "destination_fraction_with_shared_fact_id": 1.0,
+    "destination_prompts": 2631,
+    "destination_prompts_with_cross_fact_subject_match": 93,
+    "destination_prompts_with_shared_fact_id": 2631,
+    "shared_fact_ids": 877,
+    "shared_normalized_subjects_across_distinct_facts": 27,
+    "shared_prompt_ids": 2631
+  },
+  "laser_calibration_to_supervised_common_transfer": {
+    "destination_fraction_with_cross_fact_subject_match": 0.03546910755148741,
+    "destination_fraction_with_shared_fact_id": 1.0,
+    "destination_prompts": 2622,
+    "destination_prompts_with_cross_fact_subject_match": 93,
+    "destination_prompts_with_shared_fact_id": 2622,
+    "shared_fact_ids": 874,
+    "shared_normalized_subjects_across_distinct_facts": 27,
+    "shared_prompt_ids": 2622
+  },
+  "laser_manifest_id": "17a28194d038edaaff2a66a33a0eae9790ffddb8cac9f337df96fead25d9b38a",
+  "laser_reserved_test_evaluated": false,
+  "raw_facts": 21919,
+  "raw_sha256": "d017056125178a13728594e66a801357a8db9ed7973a7425554bb4271de9fc6f",
+  "subject_matching": "NFC after casefold, trim and collapse whitespace",
+  "supervised_fitting_and_selection_to_assessment": {
+    "destination_fraction_with_cross_fact_subject_match": 0.03078677309007982,
+    "destination_fraction_with_shared_fact_id": 0.0,
+    "destination_prompts": 2631,
+    "destination_prompts_with_cross_fact_subject_match": 81,
+    "destination_prompts_with_shared_fact_id": 0,
+    "shared_fact_ids": 0,
+    "shared_normalized_subjects_across_distinct_facts": 25,
+    "shared_prompt_ids": 0
+  },
+  "supervised_manifest_identity_sha256": "9bf236ddf37d583cdd9cbcbe240e136e70334f8241f835e319a68b443e33999c"
+}
