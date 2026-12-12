@@ -41,3 +41,16 @@ The CPU preflight read all 18 checkpoint digests and all three complete benchmar
 At both sizes, the joint gate improved ARC-Easy relative to the dense base and the mean of the eight specialists. The joint gate scored lower on HellaSwag and WinoGrande relative to both comparisons. Averaged equally across the three benchmarks, its change from dense was −3.42 points at 0.6B and −5.19 points at 1.7B. The ARC-Easy gain was consistent across the two sizes. The three-benchmark panel showed no general gain.
 
 The [paired audit](results.json) covers all 20 arms and 273,700 scored examples across size, arm, and benchmark. It includes all eight specialist scores per size and benchmark, counts of dense/joint disagreements in each direction, and the four shard report digests. Every shard verified bitwise dense restoration, with identical restoration digests across the two shards of each size. The summed wall time inside the four GPU scoring loops was 257.62 minutes, or 4.29 GPU-hours. Model and factor loading took additional time.
+
+## 4B extension plan
+
+The 4B evaluation retains the same three datasets, benchmark revisions, prompt construction, metrics, FP32/eager evaluation, and eight-specialist baseline. The 4B FEVER arm uses its independently accepted linked-first-fit checkpoint and retains the original failure and finalization provenance. The TruthfulQA arm uses the normalized T/F-selected checkpoint. The archived 4B plan, specialist transfer cohort, and normalized T/F registry are pinned in the evaluator.
+
+After independent acceptance of the distributed 4B joint fit, pin its final `fit/report.json` SHA-256 as the fourth launcher argument. The evaluator verifies that report, the original plan and selection, and the selected gate file digest. The four Floodcity A100 workers use shards 4 to 7. Shard 4 scores both dense and joint on the same device. Shards 5 to 7 score the specialists. With fewer devices, run the remaining unique shards serially as leases release. A shard can run on any separately admitted Floodcity A100. Use the existing worker lock and host/UUID lease checks for each launch.
+
+```bash
+bash /path/to/frozen/run-worker.sh SHARD PHYSICAL_GPU /path/to/run/shardSHARD ACCEPTED_REPORT_SHA256
+uv run --no-project --python 3.13 python summarize.py /path/to/run --size 4B
+```
+
+The eight specialist checkpoint digests, selection records, and 108 matched factor references per checkpoint passed CPU preflight. Scores remain pending the accepted joint checkpoint and GPU admission.

@@ -9,6 +9,8 @@ from statistics import mean
 
 from evaluate import BENCHMARKS, SPECIALISTS, SPECS, WORKERS, digest, read
 
+DEFAULT_SIZES = ("0.6B", "1.7B")
+
 
 def load_examples(path, metric, expected):
     rows = [json.loads(line) for line in path.read_text().splitlines()]
@@ -22,7 +24,7 @@ def load_examples(path, metric, expected):
     return [tuple(row[key] for key in keys) for row in rows], values
 
 
-def summarize(root, sizes=SPECS):
+def summarize(root, sizes=DEFAULT_SIZES):
     result = defaultdict(dict)
     arm_dirs = defaultdict(dict)
     trials = {}
@@ -94,7 +96,7 @@ def main():
     parser.add_argument("root", type=Path)
     parser.add_argument("--size", choices=SPECS, action="append")
     args = parser.parse_args()
-    print(json.dumps(summarize(args.root, args.size or SPECS), indent=2, allow_nan=False))
+    print(json.dumps(summarize(args.root, args.size or DEFAULT_SIZES), indent=2, allow_nan=False))
 
 
 if __name__ == "__main__":

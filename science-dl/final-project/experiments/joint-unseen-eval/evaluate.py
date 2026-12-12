@@ -30,6 +30,11 @@ SPECS = {
         "ab2f158f981f3c08873ce6c7ac6b646add1cbdc46e0fd25ddf4a787f9ebe6e5c",
         "032d3ebda261960d8afb6668080b8d303a2147a06b31b7ae0d539f5fb076f471",
     ),
+    "4B": (
+        "4.0b-four-a100-r2",
+        "0010f910ac1853417481670b5f07e9009741f75d371abad6dd69a72788d93d90",
+        None,
+    ),
 }
 BENCHMARKS = {
     "arc_easy": (
@@ -69,12 +74,22 @@ WORKERS = (
     ("0.6B", SPECIALISTS[3:]),
     ("1.7B", ("dense", "joint", *SPECIALISTS[:3])),
     ("1.7B", SPECIALISTS[3:]),
+    ("4B", ("dense", "joint")),
+    ("4B", SPECIALISTS[:3]),
+    ("4B", SPECIALISTS[3:6]),
+    ("4B", SPECIALISTS[6:]),
 )
 DEVICE_UUIDS = (
     "GPU-9d7d0333-b823-a27a-69fc-70ce1a017cb4",
     "GPU-d6f4515f-7164-b3ca-620a-ac9b718e9219",
     "GPU-f5853a3d-11f2-4eb8-a689-e62bc471e8dc",
     "GPU-f7e4ab6a-cbae-86d5-300c-d0acd872e784",
+)
+FLOODCITY_UUIDS = (
+    "GPU-99a8056a-a202-2247-a469-58244896e077",
+    "GPU-f38c793b-d973-d002-d3fa-bf991b31a8c2",
+    "GPU-8a91270a-7895-efc2-ee25-18d4439e055e",
+    "GPU-92398c78-80cc-ead6-a07d-fd5a72dc152f",
 )
 
 
@@ -92,10 +107,55 @@ def digest(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def inputs(size):
+def specialists_4b(plan):
+    transfer = read(
+        ROOT / "scaling/transfer-execution/4B-independent64-B2gpu0-batch4-r1/plan.json",
+        "e1950ab3304692fa247865195a1d5ab7649780ed435c55bbb589f894ebbf508c",
+    )
+    if transfer["model"] != plan["model"] or transfer["model_spec"] != plan["model_spec"]:
+        raise ValueError("4B specialist plan uses a different base model")
+    entries = {}
+    for job in transfer["jobs"]:
+        name = job["source"]
+        if job["phase"] != "gates" or name not in SPECIALISTS or name == "truthfulqa":
+            continue
+        if name == "fever":
+            linked = job["linked_firstfit"]
+            ref = linked["acceptance"]
+            acceptance = read(ref["path"], ref["sha256"])
+            if not (
+                acceptance["actual_finalization_accepted"]
+                and acceptance["linked_firstfit_scientific_gate_satisfied"]
+                and acceptance["original_report"] == linked["original_report"]
+            ):
+                raise ValueError("4B FEVER linked checkpoint is outside the accepted release")
+            entries[name] = {
+                "formulation": job["family"],
+                "report": linked["original_report"],
+                "selection": linked["original_selection"],
+                "selected": job["checkpoint"],
+            }
+        else:
+            entries[name] = job["registry_entry"]
+    registry = ROOT / (
+        "scaling/truthfulqa-tf-followup-2026-11-01/native-COREWEAVE-r1/"
+        "4B-independent-FC0-r1/fit/truthfulqa-tf-independent-fit-lr0.3/registry.json"
+    )
+    truth = read(registry, "0b775c5cd68e0a3c1915d6f7e3ccb98c04d2f0ce319ae64e486f35e10e0e3b97")
+    if truth["model"] != plan["model"] or truth["model_spec"] != plan["model_spec"]:
+        raise ValueError("4B T/F specialist uses a different base model")
+    entries["truthfulqa"] = truth
+    return entries
+
+
+def inputs(size, report_4b=None):
     directory, plan_hash, report_hash = SPECS[size]
     run = ARCHIVE / directory
     plan = read(run / "plan.json", plan_hash)
+    if size == "4B":
+        if report_4b is None or len(report_4b) != 64:
+            raise ValueError("An accepted, pinned 4B joint-fit report is required")
+        report_hash = report_4b
     report = read(run / "fit/report.json", report_hash)
     if (
         report["plan"] != plan["identity"]
@@ -110,7 +170,9 @@ def inputs(size):
     entries = {
         "joint": {
             "selected": {
-                "path": str(run / "fit/fit/best/gates.pt"),
+                "path": str(
+                    run / ("fit/best-gates.pt" if size == "4B" else "fit/fit/best/gates.pt")
+                ),
                 "sha256": report["selected_sha256"],
             },
             "selection": report["selection"],
@@ -122,6 +184,8 @@ def inputs(size):
             "27daadea2421f1adf5e4b6a0c44cadab3d24b94fc51dd3353671dfe0e58e36ca",
         )
         entries.update(original["entries"])
+    elif size == "4B":
+        entries.update(specialists_4b(plan))
     else:
         transfer = read(
             ROOT / "scaling/transfer-execution/1.7B-independent64-B2two4090-r2/plan.json",
@@ -157,10 +221,10 @@ def inputs(size):
     return plan, entries
 
 
-def checkpoints(size):
+def checkpoints(size, report_4b=None):
     import torch
 
-    plan, entries = inputs(size)
+    plan, entries = inputs(size, report_4b)
     snapshots = {}
     for name, entry in entries.items():
         selected = entry["selected"]
@@ -278,7 +342,7 @@ def score(model, tokenizer, tasks, output):
     return {"accuracy": counts, "seconds": time.perf_counter() - started}
 
 
-def worker(index, device, output):
+def worker(index, device, output, report_4b):
     import torch
 
     import qwen_gates as qg
@@ -287,8 +351,8 @@ def worker(index, device, output):
     from supervised_campaign import lease
 
     size, arms = WORKERS[index]
-    uuid = DEVICE_UUIDS[device]
-    host = "bumbershoot1"
+    host = "floodcity" if size == "4B" else "bumbershoot1"
+    uuid = (FLOODCITY_UUIDS if size == "4B" else DEVICE_UUIDS)[device]
     leases = ROOT / "scaling/device-leases"
     if socket.gethostname().split(".")[0] != host or os.environ.get("CUDA_VISIBLE_DEVICES") != uuid:
         raise ValueError("Worker host or visible device assignment differs")
@@ -310,7 +374,7 @@ def worker(index, device, output):
         or metadata.version("transformers") != "5.20.2"
     ):
         raise ValueError("Harness or archived model runtime changed")
-    plan, entries, snapshots = checkpoints(size)
+    plan, entries, snapshots = checkpoints(size, report_4b)
     tasks = benchmark_tasks()
     spec = plan["model_spec"]
     if spec:
@@ -356,6 +420,7 @@ def worker(index, device, output):
             output / "result.json",
             {
                 "size": size,
+                "host": host,
                 "gpu": uuid,
                 "model": plan["model"],
                 "dense_restoration_sha256": dense_digest,
@@ -371,13 +436,16 @@ def worker(index, device, output):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--worker", type=int, choices=range(4))
+    parser.add_argument("--worker", type=int, choices=range(len(WORKERS)))
     parser.add_argument("--device", type=int, choices=range(4))
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--report-4b", help="SHA-256 of the accepted final 4B joint-fit report")
     args = parser.parse_args()
     if args.worker is None:
         for size in SPECS:
-            _, _, snapshots = checkpoints(size)
+            if size == "4B" and args.report_4b is None:
+                continue
+            _, _, snapshots = checkpoints(size, args.report_4b)
             assert all(
                 snap["manifest"] == snapshots["joint"]["manifest"] for snap in snapshots.values()
             ), size
@@ -386,7 +454,7 @@ def main():
     else:
         if args.device is None or args.output is None:
             parser.error("--worker requires --device and --output")
-        worker(args.worker, args.device, args.output)
+        worker(args.worker, args.device, args.output, args.report_4b)
 
 
 if __name__ == "__main__":

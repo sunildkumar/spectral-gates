@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run this on bumbershoot1 from the frozen copy accompanying evaluate.py.
+# Run this from the frozen copy accompanying evaluate.py.
 set -euo pipefail
 
 root=/millcreek/home/sunil/nyu-artifacts/science-dl
@@ -7,10 +7,24 @@ source_dir=$(cd "$(dirname "$0")" && pwd)
 shard=$1
 device=$2
 output=$3
-[[ $(hostname -s) == bumbershoot1 && "$shard" =~ ^[0-3]$ && "$device" =~ ^[0-3]$ ]]
+host=$(hostname -s)
+[[ "$device" =~ ^[0-3]$ ]]
+case "$host" in
+    bumbershoot1)
+        [[ "$shard" =~ ^[0-3]$ && $# == 3 ]]
+        report=()
+        ;;
+    floodcity)
+        [[ "$shard" =~ ^[4-7]$ && $# == 4 && "$4" =~ ^[0-9a-f]{64}$ ]]
+        report=(--report-4b "$4")
+        ;;
+    *)
+        exit 2
+        ;;
+esac
 uuid=$(nvidia-smi -i "$device" --query-gpu=uuid --format=csv,noheader)
 [[ "$uuid" =~ ^GPU-[[:xdigit:]-]+$ ]]
-exec 9>>"$root/scaling/device-leases/worker-bumbershoot1-$uuid.lock"
+exec 9>>"$root/scaling/device-leases/worker-$host-$uuid.lock"
 flock --exclusive --nonblock 9
 
 cd "$root/ticket036/source-1.7b-3d30923-r2"
@@ -27,4 +41,4 @@ export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 TOKENIZERS_PAR
 
 mkdir "$output"
 uv run --no-sync --locked --with lm-eval==0.4.12 python -u "$source_dir/evaluate.py" \
-    --worker "$shard" --device "$device" --output "$output"
+    --worker "$shard" --device "$device" --output "$output" "${report[@]}"
