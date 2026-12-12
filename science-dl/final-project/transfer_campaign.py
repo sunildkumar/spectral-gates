@@ -122,6 +122,35 @@ def audit_membership(manifest, pools):
     }
 
 
+def checkpoint_state_digest(snapshot):
+    """Identify the complete small checkpoint independently of pickle bytes."""
+
+    def normalize(value):
+        if torch.is_tensor(value):
+            return {
+                "tensor_sha256": qg._digest(value),
+                "dtype": str(value.dtype),
+                "shape": list(value.shape),
+            }
+        if isinstance(value, dict):
+            return {key: normalize(child) for key, child in value.items()}
+        if isinstance(value, (tuple, list)):
+            return [normalize(child) for child in value]
+        return value
+
+    return content_digest(normalize(snapshot))
+
+
+def selected_zero_cutoff(job, model):
+    return (
+        model
+        == {"name": "Qwen/Qwen3-4B-Base", "revision": "906bfd4b4dc7f14ee4320094d8b41684abff8539"}
+        and job["family"] == "cutoff"
+        and job["source"] in ("hotpotqa", "bios_gender", "truthfulqa")
+        and job.get("registry_entry", {}).get("selection", {}).get("step") == 0
+    )
+
+
 def make_plan(
     output,
     head,
@@ -130,6 +159,7 @@ def make_plan(
     lora_artifacts_path=None,
     families=None,
     previous_plans=(),
+    linked_firstfit_supplements=None,
 ):
     """Bind published checkpoint registries and all destination identities."""
     gate_artifacts = json.loads(
@@ -166,65 +196,100 @@ def make_plan(
     jobs = []
     initial_hashes = {}
     initial_checkpoints = []
+    from transfer_linked_inputs import linked, native_file, ordinary, read
+
     registries = (
-        [gate_artifacts["checkpoint_registry"]] if set(families) & {"independent", "cutoff"} else []
-    ) + ([lora_artifacts["registry"]] if lora_artifacts else [])
+        [gate_artifacts["checkpoint_registry"]]
+        if set(families) & {"independent", "cutoff"} and "checkpoint_registry" in gate_artifacts
+        else []
+    ) + ([lora_artifacts["registry"]] if lora_artifacts and "registry" in lora_artifacts else [])
+    native_files = (
+        gate_artifacts.get("checkpoint_registry_files", [])
+        if set(families) & {"independent", "cutoff"}
+        else []
+    ) + (lora_artifacts.get("registry_files", []) if lora_artifacts else [])
+    sources = []
     for registry in registries:
-        entries = [json.loads(line) for line in checked(registry).read_text().splitlines()]
-        for entry in entries:
-            family = entry["formulation"]
-            if family not in families:
-                continue
-            checked(entry["selected"])
-            report = json.loads(checked(entry["report"]).read_text())
-            if spec is not None and (
-                entry.get("model") != spec["model"]
-                or entry.get("model_spec") != gate_plan["model_spec"]
-            ):
-                raise ValueError("Registry model identity mismatch")
-            if not report["checks"] or not all(report["checks"].values()):
-                raise ValueError("Upstream required checks failed")
-            if family != "lora":
-                initial_path = Path(entry["report"]["path"]).parent / "initial-gates.pt"
-                initial_ref = reference(initial_path)
-                snapshot = torch.load(initial_path, map_location="cpu", weights_only=True)
-                digest = content_digest(
-                    {
-                        path: {
-                            name: qg._digest(value)
-                            for name, value in envelope["state_dict"].items()
-                        }
-                        for path, envelope in snapshot["targets"].items()
-                    }
-                )
-                if family in initial_hashes and initial_hashes[family] != digest:
-                    raise ValueError("Source-dependent gate initializations cannot share a control")
-                initial_hashes[family] = digest
-                initial_checkpoints.append(
-                    {
-                        "source": entry["task"],
-                        "family": family,
-                        "checkpoint": initial_ref,
-                        "state_sha256": digest,
-                    }
-                )
-            elif not all(
-                report["initial_identity"][key] for key in ("exact_logits", "backbone_hash")
-            ):
-                raise ValueError("LoRA zero-update/base identity was not verified")
-            expected = task_data(manifest, pools, entry["task"], "fitting").identity
-            if entry["data"]["fitting"] != expected:
-                raise ValueError("Registry fitting membership mismatch")
-            jobs.append(
+        for line in checked(registry).read_text().splitlines():
+            entry = json.loads(line)
+            if entry["formulation"] in families:
+                sources.append(ordinary(entry))
+    for item in native_files:
+        if set(item) == {"path", "sha256"}:
+            ref, parent_ref = item, None
+        elif (
+            set(item) == {"kind", "registry", "plan"}
+            and item["kind"] == "native_registry_with_plan"
+        ):
+            ref, parent_ref = item["registry"], item["plan"]
+        else:
+            raise ValueError("Invalid native registry/actual-plan input")
+        entry = read(ref)
+        if entry["formulation"] not in families:
+            raise ValueError("Native registry file outside declared family scope")
+        parent = old_plan if entry["formulation"] == "lora" else gate_plan
+        sources.append(native_file(ref, parent, manifest, pools, parent_ref=parent_ref))
+    linked_index = None
+    if linked_firstfit_supplements is not None:
+        linked_index = reference(linked_firstfit_supplements)
+        index = read(linked_index)
+        if index.get("version") != 1 or not index.get("supplements"):
+            raise ValueError("Invalid linked first-fit supplements index")
+        for ref in index["supplements"]:
+            method = read(ref)["method"]
+            if method not in families:
+                raise ValueError("Linked supplement outside declared family scope")
+            parent = old_plan if method == "lora" else gate_plan
+            sources.append(linked(ref, parent, manifest, pools))
+    for source in sources:
+        family, task, report = source["family"], source["task"], source["report"]
+        if spec is not None and (
+            source["model"] != spec["model"] or source["model_spec"] != gate_plan["model_spec"]
+        ):
+            raise ValueError("Registry model identity mismatch")
+        if family != "lora":
+            initial_ref = source.get("initial_checkpoint") or reference(
+                Path(source["report_ref"]["path"]).parent / "initial-gates.pt"
+            )
+            snapshot = torch.load(checked(initial_ref), map_location="cpu", weights_only=True)
+            digest = content_digest(
                 {
-                    "id": entry["task"] + "-" + entry["formulation"],
-                    "source": entry["task"],
-                    "family": entry["formulation"],
-                    "checkpoint": entry["selected"],
-                    "registry_entry": entry,
-                    "phase": "lora" if entry["formulation"] == "lora" else "gates",
+                    path: {
+                        name: qg._digest(value) for name, value in envelope["state_dict"].items()
+                    }
+                    for path, envelope in snapshot["targets"].items()
                 }
             )
+            if family in initial_hashes and initial_hashes[family] != digest:
+                raise ValueError("Source-dependent gate initializations cannot share a control")
+            initial_hashes[family] = digest
+            initial_checkpoints.append(
+                {
+                    "source": task,
+                    "family": family,
+                    "checkpoint": initial_ref,
+                    "state_sha256": digest,
+                }
+            )
+        elif not all(report["initial_identity"][key] for key in ("exact_logits", "backbone_hash")):
+            raise ValueError("LoRA zero-update/base identity was not verified")
+        expected = task_data(manifest, pools, task, "fitting").identity
+        if source["role_identity"]["fitting"] != expected:
+            raise ValueError("Registry fitting membership mismatch")
+        job = {
+            "id": task + "-" + family,
+            "source": task,
+            "family": family,
+            "checkpoint": source["selected"],
+            "phase": "lora" if family == "lora" else "gates",
+        }
+        if "registry_entry" in source:
+            job["registry_entry"] = source["registry_entry"]
+            if "provenance" in source:
+                job["source_input"] = source["provenance"]
+        else:
+            job["linked_firstfit"] = source["provenance"]
+        jobs.append(job)
     expected = {(task, family) for task in TASKS for family in families}
     if len(jobs) != len(expected) or {(j["source"], j["family"]) for j in jobs} != expected:
         raise ValueError(f"Expected exactly {len(expected)} selected task models")
@@ -257,6 +322,8 @@ def make_plan(
         + jobs
     )
     factor_references = None
+    cutoff_control_digest = None
+    cutoff_control_checkpoint = None
     for job in jobs:
         if "checkpoint" not in job:
             continue
@@ -264,9 +331,10 @@ def make_plan(
         if job["family"] == "lora":
             if snapshot.get("format") != "qwen-mlp-peft-lora" or snapshot.get("version") != 2:
                 raise ValueError("Expected PEFT v2 checkpoint")
-            if (
-                snapshot["manifest"]["adaptation_identity"]
-                != job["registry_entry"]["adaptation"]["identity"]
+            if snapshot["manifest"]["adaptation_identity"] != (
+                job["registry_entry"]["adaptation"]["identity"]
+                if "registry_entry" in job
+                else job["linked_firstfit"]["native_adaptation_identity"]
             ):
                 raise ValueError("LoRA registry/checkpoint identity mismatch")
         else:
@@ -280,6 +348,19 @@ def make_plan(
             if spec is not None and refs != spec["factors"]:
                 raise ValueError("Transfer factor/model manifest mismatch")
             factor_references = refs
+            if job["id"] == "cutoff-initial":
+                cutoff_control_digest = checkpoint_state_digest(snapshot)
+                cutoff_control_checkpoint = job["checkpoint"]
+            elif (
+                selected_zero_cutoff(job, gate_plan["model"])
+                and cutoff_control_digest is not None
+                and checkpoint_state_digest(snapshot) == cutoff_control_digest
+            ):
+                job["exact_state_reuse_candidate"] = {
+                    "control_job": "cutoff-initial",
+                    "control_checkpoint": cutoff_control_checkpoint,
+                    "small_checkpoint_state_sha256": cutoff_control_digest,
+                }
     for ref in (factor_references or {}).values():
         checked(ref)
     devices = list(DEVICES)
@@ -300,6 +381,8 @@ def make_plan(
         **({"lease_root": gate_plan["lease_root"]} if "lease_root" in gate_plan else {}),
         "contract": old_plan["contract"],
         "registries": registries,
+        **({"native_registry_files": native_files} if native_files else {}),
+        **({"linked_firstfit_supplements": linked_index} if linked_index is not None else {}),
         "factors_root": gate_plan["factors_root"],
         "runtime": old_plan["runtime"],
         "runtime_manifest": old_plan["runtime_manifest"],
@@ -335,6 +418,13 @@ def make_plan(
             "Gate distances may associate with symmetric or asymmetric transfer; weak associations oppose this single-seed description.",
         ],
     }
+    if any("exact_state_reuse_candidate" in job for job in jobs):
+        plan["reuse"] = (
+            "All logical jobs retain own model loads, first-group repeats and frozen/restoration checks. "
+            "Only declared exact-state cutoff step0 jobs may reuse same-plan completed initial-control "
+            "full columns after full observed state/profile/provenance equality; otherwise full scoring. "
+            "Reports distinguish performed columns and costs from reused references."
+        )
     return plan
 
 
@@ -347,6 +437,8 @@ def freeze(
     families=None,
     previous_plans=(),
     device_indices=None,
+    capacity_config=None,
+    linked_firstfit_supplements=None,
 ):
     output = Path(output).resolve()
     if output.exists():
@@ -358,6 +450,7 @@ def freeze(
         lora_artifacts_path=lora_artifacts_path,
         families=families,
         previous_plans=previous_plans,
+        linked_firstfit_supplements=linked_firstfit_supplements,
     )
     if device_indices is not None:
         if (
@@ -367,6 +460,10 @@ def freeze(
         ):
             raise ValueError("Invalid transfer device selection")
         plan["devices"] = [plan["devices"][i] for i in device_indices]
+    if capacity_config is not None:
+        from transfer_capacity import bind_plan
+
+        bind_plan(plan, reference(capacity_config))
     plan["source_snapshot"] = snapshot_sources(output / "sources" / head, head)
     plan["identity_sha256"] = content_digest(plan)
     write_json(output / "plan.json", plan)
@@ -468,6 +565,107 @@ def repeat_fixture(model, tokenizer, data, batch_size):
     }
 
 
+def initial_control_reuse(plan, job, report, data, before):
+    """Read one completed same-plan initial control, or decline to reuse it."""
+    candidate = job.get("exact_state_reuse_candidate")
+    if candidate is None:
+        return None, None
+    try:
+
+        def require(condition, reason):
+            if not condition:
+                raise ValueError(reason)
+
+        require(selected_zero_cutoff(job, plan["model"]), "not an allowed cutoff step0 job")
+        require(
+            job == next(j for j in plan["jobs"] if j["id"] == job["id"]),
+            "reuse job is not the exact planned input",
+        )
+        require(
+            plan.get("capacity_measurement_configuration", report["measurement_configuration"])
+            == report["measurement_configuration"],
+            "current profile differs from qualified plan",
+        )
+        require(
+            plan["devices"] == [report["device"]]
+            and plan.get("capacity_device", report["device"]) == report["device"],
+            "reuse device is not the exact singleton",
+        )
+        require(candidate["control_job"] == "cutoff-initial", "wrong reuse control")
+        control_job = next(j for j in plan["jobs"] if j["id"] == "cutoff-initial")
+        require(
+            control_job["source"] is None
+            and control_job["family"] == "cutoff"
+            and control_job["checkpoint"] == candidate["control_checkpoint"],
+            "control checkpoint/job mismatch",
+        )
+        root = Path(plan["artifact_root"])
+        queue = json.loads((root / "queue.json").read_text())
+        require(queue.get("cutoff-initial", {}).get("status") == "complete", "control not complete")
+        path = root / "runs/cutoff-initial/report.json"
+        source_ref = reference(path)
+        source = json.loads(checked(source_ref).read_text())
+        require(
+            source["job"] == control_job
+            and source["plan"] == plan["identity_sha256"]
+            and source["qualification_only"] is False
+            and source["checks"]
+            and all(
+                source["checks"].get(key) is True
+                for key in ("all_state_unchanged", "original_restored", "complete_columns")
+            )
+            and all(value is True for value in source["checks"].values()),
+            "control is not a verified same-plan full worker report",
+        )
+        require(
+            source["device"] == report["device"]
+            and source["measurement_configuration"] == report["measurement_configuration"]
+            and source["evaluation_context"] == report["evaluation_context"],
+            "control profile/source/data/UUID mismatch",
+        )
+        require(
+            source["state_before_sha256"] == source["state_after_sha256"] == before
+            and source["original_backbone_sha256"] == report["original_backbone_sha256"],
+            "full observed state mismatch",
+        )
+        require(source["repeat_fixtures"] == report["repeat_fixtures"], "fresh fixture mismatch")
+        work = source["evaluation_work"]
+        require(
+            work["mode"] == "full_columns_performed"
+            and work["full_columns_performed"] == list(data)
+            and work["full_column_evaluate_calls"] == len(data)
+            and work["repeat_fixture_evaluate_calls"] == 2 * len(data)
+            and not work["full_columns_reused"]
+            and set(source["columns"]) == set(data),
+            "control incomplete or recursively reused",
+        )
+        results = {}
+        for key, dest in data.items():
+            ref = source["columns"][key]
+            require(
+                Path(ref["path"]).resolve() == (path.parent / f"{key}.json").resolve(),
+                "control result is outside same-plan full-control directory",
+            )
+            result = json.loads(checked(ref).read_text())
+            json.dumps(result, allow_nan=False)
+            require(
+                result["measurement_configuration"] == report["measurement_configuration"]
+                and result["identity"] == plan["audit"]["columns"][key]["identity"]
+                and [row["example_id"] for row in result["rows"]]
+                == [row["example_id"] for row in dest.evaluation],
+                "control result profile/identity/ordered coverage mismatch",
+            )
+            results[key] = result
+        checked(source_ref)
+        return {
+            "control_report": source_ref,
+            "columns": source["columns"],
+            "results": results,
+        }, None
+    except (OSError, ValueError, KeyError, TypeError, StopIteration) as error:
+        return None, str(error)
+
+
 def execute(plan, job, device, *, qualification=False):
     output = (
         Path(plan["artifact_root"]) / ("qualification" if qualification else "runs") / job["id"]
@@ -527,26 +725,89 @@ def execute(plan, job, device, *, qualification=False):
         "checks": {},
         "repeat_fixtures": {},
     }
-    for key, dest in data.items():
-        report["repeat_fixtures"][key] = repeat_fixture(model, tokenizer, dest, plan["batch_size"])
-    for key, dest in () if qualification else data.items():
-        result = evaluate_task(model, tokenizer, dest, batch_size=plan["batch_size"])
-        result["measurement_configuration"] = report["measurement_configuration"]
-        if result["identity"] != plan["audit"]["columns"][key]["identity"]:
-            raise ValueError("Scored identity mismatch")
-        if [r["example_id"] for r in result["rows"]] != [r["example_id"] for r in dest.evaluation]:
-            raise ValueError("Incomplete scorer coverage")
-        if not all(
-            math.isfinite(value)
-            for value in result["metrics"].values()
-            if isinstance(value, (float, int))
-        ):
-            raise ValueError("Nonfinite assessment metric")
-        path = output / f"{key}.json"
-        write_json(path, result)
-        report["columns"][key] = reference(path)
-        write_json(output / "progress.json", report)
-    report["checks"]["all_state_unchanged"] = state_digest(model) == before
+    if not qualification:
+        report.update(
+            state_before_sha256=before,
+            original_backbone_sha256=original,
+            evaluation_context={
+                "source_snapshot": plan["source_snapshot"],
+                "runtime_manifest": plan["runtime_manifest"],
+                "contract": plan["contract"],
+                "model_spec": plan.get("model_spec"),
+                "execution": plan.get("execution", {}),
+                "audit_sha256": content_digest(plan["audit"]),
+            },
+        )
+    if qualification and "capacity_qualification" in plan:
+        from transfer_capacity import qualify
+
+        capacity = json.loads(checked(plan["capacity_qualification"]).read_text())
+        if plan["batch_size"] != 4:
+            raise ValueError("Capacity qualification requires declared batch4")
+        report["repeat_fixtures"], report["capacity"] = qualify(model, tokenizer, data, capacity)
+    else:
+        for key, dest in data.items():
+            report["repeat_fixtures"][key] = repeat_fixture(
+                model, tokenizer, dest, plan["batch_size"]
+            )
+    reused, rejection = (
+        (None, None) if qualification else initial_control_reuse(plan, job, report, data, before)
+    )
+    # A failed reuse guard takes the ordinary scorer. A late source-file change
+    # can also fall back while the current job's own model is still attached.
+    for attempt in range(2):
+        for key, dest in () if qualification else data.items():
+            result = (
+                reused["results"][key]
+                if reused is not None
+                else evaluate_task(model, tokenizer, dest, batch_size=plan["batch_size"])
+            )
+            if reused is None:
+                result["measurement_configuration"] = report["measurement_configuration"]
+            if result["identity"] != plan["audit"]["columns"][key]["identity"]:
+                raise ValueError("Scored identity mismatch")
+            if [r["example_id"] for r in result["rows"]] != [
+                r["example_id"] for r in dest.evaluation
+            ]:
+                raise ValueError("Incomplete scorer coverage")
+            if not all(
+                math.isfinite(value)
+                for value in result["metrics"].values()
+                if isinstance(value, (float, int))
+            ):
+                raise ValueError("Nonfinite assessment metric")
+            if reused is None:
+                path = output / f"{key}.json"
+                write_json(path, result)
+                report["columns"][key] = reference(path)
+            else:
+                report["columns"][key] = reused["columns"][key]
+            write_json(output / "progress.json", report)
+        if reused is None:
+            break
+        refs = [reused["control_report"], *reused["columns"].values()]
+        try:
+            for ref in refs:
+                checked(ref)
+            break
+        except (OSError, ValueError) as error:
+            rejection = f"reuse source changed before seal: {error}"
+            reused = None
+            report["columns"] = {}
+    after = state_digest(model)
+    report["checks"]["all_state_unchanged"] = after == before
+    if not qualification:
+        report["state_after_sha256"] = after
+        report["reuse_rejected_reason"] = rejection
+        report["evaluation_work"] = {
+            "mode": "full_columns_reused" if reused is not None else "full_columns_performed",
+            "repeat_fixture_evaluate_calls": 2 * len(data),
+            "full_columns_performed": list(data) if reused is None else [],
+            "full_columns_reused": list(data) if reused is not None else [],
+            "full_column_evaluate_calls": len(data) if reused is None else 0,
+            "reused_control_report": reused["control_report"] if reused is not None else None,
+            "reused_column_refs": reused["columns"] if reused is not None else {},
+        }
     if handle:
         handle.restore()
     report["checks"]["original_restored"] = frozen_digest(model) == original
@@ -581,6 +842,12 @@ def require_qualification(plan):
             or not all(fixture["exact"] for fixture in report["repeat_fixtures"].values())
         ):
             raise ValueError("Required qualification is incomplete or incompatible")
+        if "capacity_qualification" in plan:
+            from transfer_capacity import require_report
+
+            require_report(
+                json.loads(checked(plan["capacity_qualification"]).read_text()), report, plan
+            )
 
 
 def worker(path, index, approval):
@@ -621,6 +888,8 @@ def main():
     prepare = commands.add_parser("freeze")
     prepare.add_argument("--output", required=True)
     prepare.add_argument("--source-head", required=True)
+    prepare.add_argument("--capacity-config", help="Hash-bound batch4 capacity configuration")
+    prepare.add_argument("--linked-firstfit-supplements", type=Path)
     prepare.add_argument("--gate-artifacts", type=Path)
     prepare.add_argument("--lora-artifacts", type=Path)
     prepare.add_argument("--family", choices=FAMILIES, action="append")
@@ -644,6 +913,8 @@ def main():
             families=args.family,
             previous_plans=args.previous_plan,
             device_indices=args.device_index,
+            capacity_config=args.capacity_config,
+            linked_firstfit_supplements=args.linked_firstfit_supplements,
         )
         print(
             json.dumps(
