@@ -1,4 +1,4 @@
-# One-batch task-fitting verification
+# CounterFact task learning: full-data results and diagnostics
 
 The follow-up [layer-27 up_proj study](second-matrix/README.md) compares both
 formulations at the original LASER accuracy winner. Its
@@ -17,18 +17,12 @@ independent-gate learning are demonstrated; independent gates outperform the
 original LASER search winner on the matched validation subset. Final-test
 comparison remains deferred.
 
-The original strict all-open layer-26 elementwise checks fail on all 24 fitting
-examples for both formulations. Their flags and measurements are preserved.
-Source-repeat, dense/factorized and precision controls explain the discrepancy
-as ordinary FP32 factor-construction error, with maximum answer CE effect
-`2.09808350e-5` nats/token. Under the owner's clarified
-[numerical fidelity policy](../../../AGENTS.md#numerical-fidelity-allows-documented-roundoff),
-this is an accepted limitation for the fitting diagnostic, rather than an
-execution block. [numerical-acceptance.json](numerical-acceptance.json) records
-the separate acceptance decision. Original FP32 factors and thresholds remain
-unchanged; the FP64 alternative remains diagnostic only. The two original 200-step runs completed with finite nonzero gradients/updates
-and unchanged frozen state. Their loss reductions are modest and neither
-improves generation accuracy from initialization.
+The [original 24-example fits](#original-fixed-budget-task-fitting-results) and
+[strict reconstruction flags](#historical-strict-fidelity-flags) remain below as
+historical diagnostics. Their FP32 discrepancy is accepted under the current
+[numerical fidelity policy](../../../AGENTS.md#numerical-fidelity-allows-documented-roundoff);
+[numerical-acceptance.json](numerical-acceptance.json) preserves the decision
+without changing factors, thresholds or raw verdicts.
 
 ## Independent gates on all fitting data
 
@@ -435,6 +429,9 @@ Both use training data; there is no validation curve.
 
 ## Question and method
 
+This section describes the original 24-example verification, not the later
+full-fitting experiments reported above.
+
 A full-rank spectral layer with every gate open should reproduce the original
 linear map. Establish that property before interpreting a change in task loss as
 learning. Compare the untouched source, an exact repeat of the source, dense
@@ -558,6 +555,10 @@ These checks establish infrastructure behavior, not pretrained task learning.
 
 ## Reproduction
 
+Commands retain the historical GPU indices, wall-time limits and exact run
+settings. They reproduce those stages rather than allocate GPUs or impose
+default budgets on new work; follow the current [compute guidance](../../../AGENTS.md#experiment-compute-budgets).
+
 Run from `science-dl/final-project`. Keep the default `.venv` in its locked CUDA
 and dev configuration; never synchronize environment groups while jobs use it.
 Set `HF_HOME` to a populated immutable model cache and `COUNTERFACT_PATH` to the
@@ -666,10 +667,8 @@ executes that fixed configuration using the documented numerical acceptance.
 | Generation evaluation / checkpoints | Step 0 and every 25 steps through 200 |
 | Proposed overall wall cap | 3600 seconds including preflight and comparisons |
 
-The cutoff starts away from the known LASER fraction; this is a proposed discovery
-check, not recovery of an imposed cutoff. Different gate shapes are not a matched
-perturbation comparison. Compare base, fixed LASER,
-initial gates and final gates separately. Measure fitting loss beyond the observed
-numerical floor, finite gradients/updates, gate trajectories and frozen-state
-integrity. The same single declared initialization and learning rate per family are used;
-no automatic retries or budget expansion are allowed.
+The original check started away from the known LASER fraction to test discovery,
+not recovery of an imposed cutoff. Gate families were not matched by perturbation
+magnitude. Its fixed initialization, learning rates and budget describe that
+stage only; later owner-authorized diagnostics and full-data fits are recorded
+above with their own settings.

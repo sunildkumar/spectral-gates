@@ -20,8 +20,8 @@ not a representative random sample or a separate evaluation partition.
 | Partition | Facts | Examples | Use |
 | --- | ---: | ---: | --- |
 | Baseline calibration | 4,384 represented | 13,151 | Ticket-001 LASER search |
-| Gate fitting | 3,506 | 10,518 | Gate optimization (008/011/012) |
-| Gate validation | 877 | 2,631 | Checkpoint selection and validation metrics (009) |
+| Gate fitting | 3,506 | 10,518 | Gate optimization; fitting-only checkpoint selection in 011/013–015 |
+| Gate validation | 877 | 2,631 | Held out from gate fitting; shared evaluator metrics |
 | Baseline test | 17,536 represented | 52,606 | Separate, explicitly requested final comparison |
 | Diagnostics | 8 fitting facts | 24 fitting examples | Fixed repeated batch (011) |
 
@@ -35,9 +35,11 @@ contiguous boundary, at most one fact can cross. No baseline example moves.
 
 Both approaches adapt using the calibration portion and can be compared on the
 same held-out test portion. Their use of calibration differs: LASER searches over
-the whole calibration portion; gates optimize on fitting and select checkpoints
-using validation. Thus validation scores for the already-selected LASER are not
-independent of its selection. This does not invalidate a comparison on untouched
+the whole calibration portion; gates optimize on fitting. The runner supports
+validation-based selection, but ticket 011 and the plans for 013–015 select by
+fitting loss and evaluate validation afterward. Validation scores for the
+already-selected LASER are not independent of its selection. This does not
+invalidate a comparison on untouched
 test data or establish an unfair advantage. Resubsetting saved predictions does
 not undo the original selection. Preserve this provenance when reporting results,
 including any full-calibration evidence used to choose the matrix for gates.

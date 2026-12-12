@@ -12,15 +12,10 @@ and full-model output matching. This is a machinery and optimization diagnostic;
 it does not measure task learning, generalization to a benchmark, or whether
 FineWeb matches Qwen's undisclosed pretraining mixture.
 
-The implementation is based on `main`, which now includes the ticket 008 runner
-and ticket 009 evaluator. The [integration verification](experiments/gates/recovery-ticket010/rebase-verification.md)
-records the checked base and scope. Earlier GPU evidence used ticket 008 commit
-`b8ad81f73f7539d2efefb28aef97ff9e3ddf7a3f`; its provenance remains historical.
-Model patching, factor validation,
-spectrum scaling and gate checkpoints belong to `qwen_gates.py`. Objectives,
-optimizer, normalization across accumulated microbatches, logging and resume
-checkpoints belong to `gate_training.py`. Recovery adds teacher construction,
-bounded cache IO, document manifests and numerical diagnostics.
+Recovery reuses `qwen_gates.py` for patching/factors and `gate_training.py` for
+objectives, optimization and checkpoints. It adds teacher construction, bounded
+cache IO and document manifests. The [historical integration check](experiments/gates/recovery-ticket010/rebase-verification.md)
+records dependency commits; each GPU report retains its actual source hashes.
 
 ## Fixed data and protocol
 
@@ -209,11 +204,9 @@ The initial extension permitted at most 600 additional updates and used the rema
 time to save and evaluate a final optimizer-boundary state if the budget becomes
 tight. A budget-limited run is reported as such.
 
-If longer training remains insufficient, fitting data will be expanded in
-stages from 32 to 320 and then 3,200 documents, preserving the original eight
-check documents and known targets. Each stage needs a persisted source manifest,
-explicit compute/storage limits and a separate result; it cannot relabel the
-original experiment. Teacher-target storage must remain bounded.
+Recorded follow-ups expanded fitting data from 32 to 320 and then 3,200
+documents, preserving the original eight check documents and known targets.
+Each stage has its own manifest and result; teacher-target storage stays bounded.
 
 `scaled_recovery.py` implements those stages, with an additional 32,000-document
 option. Each stage uses 400 new updates per unresolved case and fresh Adam state;
@@ -277,6 +270,11 @@ the shared runner. Cache files and factors stay outside Git.
 
 ## Commands
 
+The commands below reproduce recorded ticket-010 stages, including their original
+GPU indices and time limits. They are not new compute authorization or default
+budgets; follow the [current shared-server guidance](AGENTS.md#experiment-compute-budgets)
+for new work. The historical entry points still enforce their recorded settings.
+
 From `science-dl/final-project`, prepare the bounded sample with CUDA hidden:
 
 ```sh
@@ -303,8 +301,8 @@ uv run --locked --no-default-groups --group cpu --group dev \
   qwen_recovery.py tests/test_fineweb_recovery.py
 ```
 
-Use only the explicitly assigned physical GPU 1 after the handoff and review.
-Use the locked general CUDA environment and existing immutable model cache;
+These historical entry points require physical GPU 1; obtain a current handoff
+before rerunning them. Use the locked general CUDA environment and immutable cache;
 do not switch dependency groups while the environment is in use. Set
 `FACTOR_CHECKPOINT` to the validated layer-0 gate checkpoint and
 `RECOVERY_OUTPUT` to a new external output directory:

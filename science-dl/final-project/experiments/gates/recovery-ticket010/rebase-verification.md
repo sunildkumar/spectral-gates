@@ -6,10 +6,9 @@ runner changes correct applied-learning-rate logging, reject checkpoints that
 have exhausted their configured step budget, and retain validation history on
 resume. They do not change the recovery objective or Qwen patching.
 
-The checked `origin/main` is
+This historical check used `origin/main` at
 `821494e809660347c3c902007a625b7a1cef63be`. Ticket 010's four commits were
-rebased onto that commit. Conflicts affected only the project README and ticket
-index; both evaluation and recovery documentation were retained.
+rebased onto that commit. It is not a current branch-readiness assessment.
 
 With CUDA hidden, the complete project suite passed **233 tests and 11 subtests**
 in 43.86 seconds. This includes recovery cache/reduction fixtures, accumulated
@@ -20,9 +19,8 @@ The offline lock check passed. Commands use the existing locked general
 environment; LASER's environment was not changed.
 
 `qwen_recovery.py`, `fineweb_recovery.py`, `qwen_gates.py`, and
-`spectral_gating.py` are byte-identical to the branch before the rebase.
-The two untracked continuation and plotting scripts were preserved and excluded
-from this verification.
+`spectral_gating.py` were byte-identical before and after that rebase.
+Continuation and plotting implementations were not covered by this check.
 
 These are CPU integration checks, not a new pretrained recovery measurement.
 They establish compatibility with the merged code, not convergence after
