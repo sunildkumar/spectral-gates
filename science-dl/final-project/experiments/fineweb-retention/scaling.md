@@ -39,11 +39,8 @@ method and size.
 
 ## Results at 1.7B
 
-Both methods raised FineWeb loss for all eight source tasks. Independent gates
-raised it more than rank-one LoRA on every task. All paired gate-minus-LoRA
-95% intervals were above zero. The dense baseline was **2.7961 nats/token**.
-The 17 full passes spent **2.20 GPU-hours** scoring, apart from setup and
-checkpoint checks.
+The dense baseline was **2.7961 nats/token**. The 17 full passes spent
+**2.20 GPU-hours** scoring, apart from setup and checkpoint checks.
 
 | Training task | Gate Δ from base | LoRA Δ from base | Gate minus LoRA (95% paired interval) |
 | --- | ---: | ---: | ---: |
