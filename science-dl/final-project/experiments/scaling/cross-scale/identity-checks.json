@@ -1,0 +1,258 @@
+[
+  {
+    "kind": "transfer",
+    "task": "counterfact",
+    "records": 72,
+    "identity": {
+      "manifest_identity_sha256": "9bf236ddf37d583cdd9cbcbe240e136e70334f8241f835e319a68b443e33999c",
+      "task": "counterfact",
+      "role": "assessment",
+      "evaluation_variant": "counterfact",
+      "protocol_sha256": "d9f91bb02ed6121098e73950572e2aeb9917d7416f73d7cc6a5aea3db95ab2e2",
+      "common_transfer_assessment": true,
+      "supervised_ids_sha256": "0bba1492d6dd35b063e9e8910bcdb8c6b214f3ff52f616a3bb0ca9e025b4e049",
+      "evaluation_ids_sha256": "0bba1492d6dd35b063e9e8910bcdb8c6b214f3ff52f616a3bb0ca9e025b4e049"
+    },
+    "match": true
+  },
+  {
+    "kind": "transfer",
+    "task": "hotpotqa",
+    "records": 72,
+    "identity": {
+      "manifest_identity_sha256": "9bf236ddf37d583cdd9cbcbe240e136e70334f8241f835e319a68b443e33999c",
+      "task": "hotpotqa",
+      "role": "assessment",
+      "evaluation_variant": "hotpotqa",
+      "protocol_sha256": "e6c52430874c099a8f67867b0e28fb4a08c605742ccd3ffee70c2b4ced6067ff",
+      "common_transfer_assessment": true,
+      "supervised_ids_sha256": "d37268040484b639ac5f26f53450cab86689d4cd425b2a9e9f0d2b2f19890d59",
+      "evaluation_ids_sha256": "d37268040484b639ac5f26f53450cab86689d4cd425b2a9e9f0d2b2f19890d59"
+    },
+    "match": true
+  },
+  {
+    "kind": "transfer",
+    "task": "fever",
+    "records": 72,
+    "identity": {
+      "manifest_identity_sha256": "9bf236ddf37d583cdd9cbcbe240e136e70334f8241f835e319a68b443e33999c",
+      "task": "fever",
+      "role": "assessment",
+      "evaluation_variant": "fever",
+      "protocol_sha256": "509dbc03eace0c1a9a0cd5319bd1f93486c81bee3ea7c57c7f3d8b992fa0b9b0",
+      "common_transfer_assessment": true,
+      "supervised_ids_sha256": "58068c5119f9c47b1280b09d4a31e30574178fbf78ae0e8a54cafc5ad63b3788",
+      "evaluation_ids_sha256": "58068c5119f9c47b1280b09d4a31e30574178fbf78ae0e8a54cafc5ad63b3788"
+    },
+    "match": true
+  },
+  {
+    "kind": "transfer",
+    "task": "bios_gender",
+    "records": 72,
+    "identity": {
+      "manifest_identity_sha256": "9bf236ddf37d583cdd9cbcbe240e136e70334f8241f835e319a68b443e33999c",
+      "task": "bios_gender",
+      "role": "assessment",
+      "evaluation_variant": "bios_gender",
+      "protocol_sha256": "421ed0e9d9087448a06a1995ee69c995eb11ce741540c2b212cbb9ebcb50ebef",
+      "common_transfer_assessment": true,
+      "supervised_ids_sha256": "a1d701c0f0f52b9989d02154c13d26e64259dbb5bf82ea75efe340f2e86a718c",
+      "evaluation_ids_sha256": "a1d701c0f0f52b9989d02154c13d26e64259dbb5bf82ea75efe340f2e86a718c"
+    },
+    "match": true
+  },
+  {
+    "kind": "transfer",
+    "task": "bios_profession",
+    "records": 72,
+    "identity": {
+      "manifest_identity_sha256": "9bf236ddf37d583cdd9cbcbe240e136e70334f8241f835e319a68b443e33999c",
+      "task": "bios_profession",
+      "role": "assessment",
+      "evaluation_variant": "bios_profession",
+      "protocol_sha256": "9e4c82244f76b8bd04297587bca2ea918064ffc852615d2f3d96864b5760ab93",
+      "common_transfer_assessment": true,
+      "supervised_ids_sha256": "d67bd09f61a0480d3d0d0386dd06fc7b556ef42406bbabd7889bcfc7bcec02e8",
+      "evaluation_ids_sha256": "d67bd09f61a0480d3d0d0386dd06fc7b556ef42406bbabd7889bcfc7bcec02e8"
+    },
+    "match": true
+  },
+  {
+    "kind": "transfer",
+    "task": "epistemic",
+    "records": 72,
+    "identity": {
+      "manifest_identity_sha256": "9bf236ddf37d583cdd9cbcbe240e136e70334f8241f835e319a68b443e33999c",
+      "task": "epistemic",
+      "role": "assessment",
+      "evaluation_variant": "epistemic",
+      "protocol_sha256": "09ba670da42c487e8eea93a76fc72876890ebfa306632d325630bdfc75e5ede1",
+      "common_transfer_assessment": true,
+      "supervised_ids_sha256": "b2c1cad8273fe8976e2bb7a7cf86e12956de3ea761e2de1796149bf8012dec6e",
+      "evaluation_ids_sha256": "b2c1cad8273fe8976e2bb7a7cf86e12956de3ea761e2de1796149bf8012dec6e"
+    },
+    "match": true
+  },
+  {
+    "kind": "transfer",
+    "task": "wikidataqa",
+    "records": 72,
+    "identity": {
+      "manifest_identity_sha256": "9bf236ddf37d583cdd9cbcbe240e136e70334f8241f835e319a68b443e33999c",
+      "task": "wikidataqa",
+      "role": "assessment",
+      "evaluation_variant": "wikidataqa",
+      "protocol_sha256": "b17885890a8b85f779fd48ce0271a04cc46fbc6185fca5d59e2ee9568beae474",
+      "common_transfer_assessment": true,
+      "supervised_ids_sha256": "0228aecb36ac570d71cfe2c941725551501f481230de79b23fb54281fd563543",
+      "evaluation_ids_sha256": "0228aecb36ac570d71cfe2c941725551501f481230de79b23fb54281fd563543"
+    },
+    "match": true
+  },
+  {
+    "kind": "transfer",
+    "task": "truthfulqa",
+    "records": 72,
+    "identity": {
+      "manifest_identity_sha256": "9bf236ddf37d583cdd9cbcbe240e136e70334f8241f835e319a68b443e33999c",
+      "task": "truthfulqa",
+      "role": "assessment",
+      "evaluation_variant": "truthfulqa_mc2",
+      "protocol_sha256": "fe348b2034a476eae1cb2ea41569af62c47cb17411a97da6a324782281e1454a",
+      "common_transfer_assessment": true,
+      "supervised_ids_sha256": "10d8bacbb88d97a59f9585ce3d99853d6d7ac537d2bd7414d68b4e77b15a54b6",
+      "evaluation_ids_sha256": "6f73ee9d7aa554aca9dfa71fa372227dfcaa07bcbb43eb6fe6112e07fe1d85a1"
+    },
+    "match": true
+  },
+  {
+    "kind": "own_native",
+    "task": "counterfact",
+    "records": 9,
+    "identity": {
+      "manifest_identity_sha256": "9bf236ddf37d583cdd9cbcbe240e136e70334f8241f835e319a68b443e33999c",
+      "task": "counterfact",
+      "role": "assessment",
+      "evaluation_variant": "counterfact",
+      "protocol_sha256": "d9f91bb02ed6121098e73950572e2aeb9917d7416f73d7cc6a5aea3db95ab2e2",
+      "common_transfer_assessment": false,
+      "supervised_ids_sha256": "6745677ee858d495c9d9ab7e1edc3dd17973b6c222a23512b54b6a90f3ac4567",
+      "evaluation_ids_sha256": "6745677ee858d495c9d9ab7e1edc3dd17973b6c222a23512b54b6a90f3ac4567"
+    },
+    "match": true
+  },
+  {
+    "kind": "own_native",
+    "task": "hotpotqa",
+    "records": 9,
+    "identity": {
+      "manifest_identity_sha256": "9bf236ddf37d583cdd9cbcbe240e136e70334f8241f835e319a68b443e33999c",
+      "task": "hotpotqa",
+      "role": "assessment",
+      "evaluation_variant": "hotpotqa",
+      "protocol_sha256": "e6c52430874c099a8f67867b0e28fb4a08c605742ccd3ffee70c2b4ced6067ff",
+      "common_transfer_assessment": false,
+      "supervised_ids_sha256": "d37268040484b639ac5f26f53450cab86689d4cd425b2a9e9f0d2b2f19890d59",
+      "evaluation_ids_sha256": "d37268040484b639ac5f26f53450cab86689d4cd425b2a9e9f0d2b2f19890d59"
+    },
+    "match": true
+  },
+  {
+    "kind": "own_native",
+    "task": "fever",
+    "records": 9,
+    "identity": {
+      "manifest_identity_sha256": "9bf236ddf37d583cdd9cbcbe240e136e70334f8241f835e319a68b443e33999c",
+      "task": "fever",
+      "role": "assessment",
+      "evaluation_variant": "fever",
+      "protocol_sha256": "509dbc03eace0c1a9a0cd5319bd1f93486c81bee3ea7c57c7f3d8b992fa0b9b0",
+      "common_transfer_assessment": false,
+      "supervised_ids_sha256": "58068c5119f9c47b1280b09d4a31e30574178fbf78ae0e8a54cafc5ad63b3788",
+      "evaluation_ids_sha256": "58068c5119f9c47b1280b09d4a31e30574178fbf78ae0e8a54cafc5ad63b3788"
+    },
+    "match": true
+  },
+  {
+    "kind": "own_native",
+    "task": "bios_gender",
+    "records": 9,
+    "identity": {
+      "manifest_identity_sha256": "9bf236ddf37d583cdd9cbcbe240e136e70334f8241f835e319a68b443e33999c",
+      "task": "bios_gender",
+      "role": "assessment",
+      "evaluation_variant": "bios_gender",
+      "protocol_sha256": "421ed0e9d9087448a06a1995ee69c995eb11ce741540c2b212cbb9ebcb50ebef",
+      "common_transfer_assessment": false,
+      "supervised_ids_sha256": "a1d701c0f0f52b9989d02154c13d26e64259dbb5bf82ea75efe340f2e86a718c",
+      "evaluation_ids_sha256": "a1d701c0f0f52b9989d02154c13d26e64259dbb5bf82ea75efe340f2e86a718c"
+    },
+    "match": true
+  },
+  {
+    "kind": "own_native",
+    "task": "bios_profession",
+    "records": 9,
+    "identity": {
+      "manifest_identity_sha256": "9bf236ddf37d583cdd9cbcbe240e136e70334f8241f835e319a68b443e33999c",
+      "task": "bios_profession",
+      "role": "assessment",
+      "evaluation_variant": "bios_profession",
+      "protocol_sha256": "9e4c82244f76b8bd04297587bca2ea918064ffc852615d2f3d96864b5760ab93",
+      "common_transfer_assessment": false,
+      "supervised_ids_sha256": "d67bd09f61a0480d3d0d0386dd06fc7b556ef42406bbabd7889bcfc7bcec02e8",
+      "evaluation_ids_sha256": "d67bd09f61a0480d3d0d0386dd06fc7b556ef42406bbabd7889bcfc7bcec02e8"
+    },
+    "match": true
+  },
+  {
+    "kind": "own_native",
+    "task": "epistemic",
+    "records": 9,
+    "identity": {
+      "manifest_identity_sha256": "9bf236ddf37d583cdd9cbcbe240e136e70334f8241f835e319a68b443e33999c",
+      "task": "epistemic",
+      "role": "assessment",
+      "evaluation_variant": "epistemic",
+      "protocol_sha256": "09ba670da42c487e8eea93a76fc72876890ebfa306632d325630bdfc75e5ede1",
+      "common_transfer_assessment": false,
+      "supervised_ids_sha256": "b2c1cad8273fe8976e2bb7a7cf86e12956de3ea761e2de1796149bf8012dec6e",
+      "evaluation_ids_sha256": "b2c1cad8273fe8976e2bb7a7cf86e12956de3ea761e2de1796149bf8012dec6e"
+    },
+    "match": true
+  },
+  {
+    "kind": "own_native",
+    "task": "wikidataqa",
+    "records": 9,
+    "identity": {
+      "manifest_identity_sha256": "9bf236ddf37d583cdd9cbcbe240e136e70334f8241f835e319a68b443e33999c",
+      "task": "wikidataqa",
+      "role": "assessment",
+      "evaluation_variant": "wikidataqa",
+      "protocol_sha256": "b17885890a8b85f779fd48ce0271a04cc46fbc6185fca5d59e2ee9568beae474",
+      "common_transfer_assessment": false,
+      "supervised_ids_sha256": "9655446350cc334a8e9d539d07e0bc14dffd6110430df56cb7f9ca446453301f",
+      "evaluation_ids_sha256": "9655446350cc334a8e9d539d07e0bc14dffd6110430df56cb7f9ca446453301f"
+    },
+    "match": true
+  },
+  {
+    "kind": "own_native",
+    "task": "truthfulqa",
+    "records": 9,
+    "identity": {
+      "manifest_identity_sha256": "9bf236ddf37d583cdd9cbcbe240e136e70334f8241f835e319a68b443e33999c",
+      "task": "truthfulqa",
+      "role": "assessment",
+      "evaluation_variant": "truthfulqa_mc2",
+      "protocol_sha256": "fe348b2034a476eae1cb2ea41569af62c47cb17411a97da6a324782281e1454a",
+      "common_transfer_assessment": false,
+      "supervised_ids_sha256": "10d8bacbb88d97a59f9585ce3d99853d6d7ac537d2bd7414d68b4e77b15a54b6",
+      "evaluation_ids_sha256": "6f73ee9d7aa554aca9dfa71fa372227dfcaa07bcbb43eb6fe6112e07fe1d85a1"
+    },
+    "match": true
+  }
+]

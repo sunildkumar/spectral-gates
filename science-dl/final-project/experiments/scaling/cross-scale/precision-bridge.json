@@ -1,0 +1,314 @@
+[
+  {
+    "size": "0.6B",
+    "source": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket016/scientific-numerical-acceptance-v2.json",
+      "sha256": "6d7b4f0004f4f5e93dd451a58b79bd2c17db341d1612d4331d8c2138fe466e16"
+    },
+    "accepted_roundoff": true,
+    "checks": {
+      "source_repeat_exact": true,
+      "all_weights_reconstruct": true,
+      "all_10518_fitting_examples": true,
+      "full_fitting_correctness_unchanged": true,
+      "aggregate_answer_CE_effect_below_1e-4": true,
+      "all_changed_cases_diagnosed": true,
+      "changed_cases_are_incorrect_near_ties": true,
+      "all_source_integrity_checks": true
+    },
+    "raw_diagnostic_checks": {
+      "source_repeat_exact": true,
+      "weight_reconstruction": true,
+      "CE_effect_below_1e-4": false,
+      "source_relative_error_below_1e-4": true,
+      "factorized_dense_relative_error_below_1e-5": false,
+      "diagnostic_completions_unchanged": true
+    },
+    "raw_diagnostic_accepted": false,
+    "policy": "AGENTS.md: preserve strict flags; accept explained harmless ordinary FP32 roundoff"
+  },
+  {
+    "size": "1.7B",
+    "source": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/1.7B-fp64-svd-cast-r1/scientific-numerical-acceptance-v2.json",
+      "sha256": "dac56bc9477bf659d3be78439273b4cf58fb4b36763eb00aacac50d33c380f5c"
+    },
+    "accepted_roundoff": true,
+    "scope": "New 1.7B full-rank FP64-SVD/FP32-storage basis only: zero-update initialization/numerical/prediction controls on frozen short numerical cases and 40 scored selection rows across eight tasks; no training, long-shape or other-model qualification",
+    "checks": {
+      "all_84_source_factor_architecture_identities_verified": true,
+      "all_84_factor_file_hashes_reverified_after_controls": true,
+      "all_seven_forms_and_eight_tasks_complete": true,
+      "all_raw_membership_masks_counts_and_scorer_arithmetic_verified": true,
+      "all_source_repeat_and_zero_LoRA_outputs_and_scores_exact": true,
+      "all_required_valid_relative_output_floors_pass": true,
+      "all_required_numerical_and_task_row_and_selection_CE_floors_pass": true,
+      "all_reconstruction_predictions_equal_and_primary_floors_pass": true,
+      "all_outputs_losses_scores_and_adapters_finite": true,
+      "all_original_CPU_factors_and_frozen_adapter_source_states_unchanged": true,
+      "all_execution_tensors_restored_to_CPU": true,
+      "all_near_open_full_rank_attenuation_profiles_valid": true,
+      "strict_mode_no_CE_collection_bypass": true,
+      "zero_gradients_and_optimizer_steps": true
+    },
+    "original_comparison_checks": {
+      "source_repeat_vs_source": {
+        "finite_loss_and_score_effects": true,
+        "strict_all_valid_outputs": true,
+        "strict_all_positions_outputs": true,
+        "exact_all_positions_outputs": true,
+        "valid_output_relative_floor": true,
+        "answer_CE_floor": true,
+        "all_task_predictions_equal": true,
+        "all_task_CE_floor": true,
+        "all_task_primary_floor": true,
+        "exact_all_task_scores": true,
+        "expected_exact_identity": true,
+        "candidate_passed": true
+      },
+      "dense_svd_vs_source": {
+        "finite_loss_and_score_effects": true,
+        "strict_all_valid_outputs": false,
+        "strict_all_positions_outputs": false,
+        "exact_all_positions_outputs": false,
+        "valid_output_relative_floor": true,
+        "answer_CE_floor": true,
+        "all_task_predictions_equal": true,
+        "all_task_CE_floor": true,
+        "all_task_primary_floor": true,
+        "exact_all_task_scores": false,
+        "expected_exact_identity": false,
+        "candidate_passed": true
+      },
+      "factorized_open_vs_source": {
+        "finite_loss_and_score_effects": true,
+        "strict_all_valid_outputs": false,
+        "strict_all_positions_outputs": false,
+        "exact_all_positions_outputs": false,
+        "valid_output_relative_floor": true,
+        "answer_CE_floor": true,
+        "all_task_predictions_equal": true,
+        "all_task_CE_floor": true,
+        "all_task_primary_floor": true,
+        "exact_all_task_scores": false,
+        "expected_exact_identity": false,
+        "candidate_passed": true
+      },
+      "factorized_vs_dense": {
+        "finite_loss_and_score_effects": true,
+        "strict_all_valid_outputs": false,
+        "strict_all_positions_outputs": false,
+        "exact_all_positions_outputs": false,
+        "valid_output_relative_floor": true,
+        "answer_CE_floor": true,
+        "all_task_predictions_equal": true,
+        "all_task_CE_floor": true,
+        "all_task_primary_floor": true,
+        "exact_all_task_scores": false,
+        "expected_exact_identity": false,
+        "candidate_passed": true
+      },
+      "lora_zero_vs_source": {
+        "finite_loss_and_score_effects": true,
+        "strict_all_valid_outputs": true,
+        "strict_all_positions_outputs": true,
+        "exact_all_positions_outputs": true,
+        "valid_output_relative_floor": true,
+        "answer_CE_floor": true,
+        "all_task_predictions_equal": true,
+        "all_task_CE_floor": true,
+        "all_task_primary_floor": true,
+        "exact_all_task_scores": true,
+        "expected_exact_identity": true,
+        "candidate_passed": true
+      }
+    },
+    "direct_numerical_floors": {
+      "dense_svd_vs_source": {
+        "maximum_valid_relative_error": 7.022679255896946e-06,
+        "maximum_numeric_CE_difference": 2.4557113647460938e-05,
+        "strict_valid_comparison_failures_preserved": 44,
+        "required_relative_limit": 0.0001,
+        "all_required_numeric_checks_passed": true
+      },
+      "factorized_open_vs_source": {
+        "maximum_valid_relative_error": 3.9686674426775426e-06,
+        "maximum_numeric_CE_difference": 2.384185791015625e-05,
+        "strict_valid_comparison_failures_preserved": 28,
+        "required_relative_limit": 0.0001,
+        "all_required_numeric_checks_passed": true
+      },
+      "factorized_vs_dense": {
+        "maximum_valid_relative_error": 7.318458756344626e-06,
+        "maximum_numeric_CE_difference": 1.704692840576172e-05,
+        "strict_valid_comparison_failures_preserved": 46,
+        "required_relative_limit": 1e-05,
+        "all_required_numeric_checks_passed": true
+      }
+    },
+    "direct_task_CE_effects": {
+      "dense_svd_vs_source": {
+        "maximum_row_CE_difference": 3.528594970703125e-05,
+        "maximum_selection_CE_difference": 1.1563301086425781e-05,
+        "previously_failed_Bios46_CE_difference": 7.62939453125e-06
+      },
+      "factorized_open_vs_source": {
+        "maximum_row_CE_difference": 2.300739288330078e-05,
+        "maximum_selection_CE_difference": 4.67151403427124e-06,
+        "previously_failed_Bios46_CE_difference": -2.86102294921875e-06
+      },
+      "factorized_open_vs_dense_svd": {
+        "maximum_row_CE_difference": 2.849102020263672e-05,
+        "maximum_selection_CE_difference": 1.2159347534179688e-05,
+        "previously_failed_Bios46_CE_difference": -1.049041748046875e-05
+      }
+    },
+    "strict_diagnostic_policy": "Original strict-allclose/exact-reconstruction diagnostic flags remain false where measured. Acceptance applies the unchanged predeclared relative/CE/prediction/primary/identity/state criteria; no threshold or raw flag was modified. Valid strict-comparison failures remain 44 dense/source,28 factorized/source,46 factorized/dense. Source-repeat and zero LoRA are exact.",
+    "limits": [
+      "Allows lead CPU-only qualification-plan freezing; final exact plans and GPU fit qualification require root review/allocation",
+      "No fitting or broader campaign, 4B GPU work, precision bridge, benchmark-wide equivalence, training convergence or long-context memory qualification is granted",
+      "No acceptance is transferred to original factor paths, other factor identities or new models"
+    ]
+  },
+  {
+    "size": "4B",
+    "source": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/4B-fp64-svd-cast-r1/scientific-numerical-acceptance-v2.json",
+      "sha256": "8da50820110d8d0a586aa51049bd3b21ac92907a403b5a5a3213411241fb27e2"
+    },
+    "accepted_roundoff": true,
+    "scope": "Fresh4B full-rank FP64-SVD/FP32-storage basis529d3e42 only: zero-update numerical/initialization/prediction controls on4 frozen short numerical cases,108 projections and40 selection rows across8tasks. No training, campaign, long-shape, benchmark-wide or other-basis qualification.",
+    "checks": {
+      "all_108_source_factor_architecture_identities_verified": true,
+      "all_108_factor_file_hashes_reverified_after_controls": true,
+      "all_seven_forms_and_eight_tasks_complete": true,
+      "all_raw_membership_masks_counts_and_scorer_arithmetic_verified": true,
+      "all_source_repeat_and_zero_LoRA_outputs_and_scores_exact": true,
+      "all_required_valid_relative_output_floors_pass": true,
+      "all_required_numerical_and_task_row_and_selection_CE_floors_pass": true,
+      "all_reconstruction_predictions_equal_and_primary_floors_pass": true,
+      "all_outputs_losses_scores_and_adapters_finite": true,
+      "all_original_CPU_factors_and_frozen_adapter_source_states_unchanged": true,
+      "all_execution_tensors_restored_to_CPU": true,
+      "all_near_open_full_rank_attenuation_profiles_valid": true,
+      "strict_mode_no_CE_collection_bypass": true,
+      "zero_gradients_and_optimizer_steps": true
+    },
+    "original_comparison_checks": {
+      "source_repeat_vs_source": {
+        "finite_loss_and_score_effects": true,
+        "strict_all_valid_outputs": true,
+        "strict_all_positions_outputs": true,
+        "exact_all_positions_outputs": true,
+        "valid_output_relative_floor": true,
+        "answer_CE_floor": true,
+        "all_task_predictions_equal": true,
+        "all_task_CE_floor": true,
+        "all_task_primary_floor": true,
+        "exact_all_task_scores": true,
+        "expected_exact_identity": true,
+        "candidate_passed": true
+      },
+      "dense_svd_vs_source": {
+        "finite_loss_and_score_effects": true,
+        "strict_all_valid_outputs": false,
+        "strict_all_positions_outputs": false,
+        "exact_all_positions_outputs": false,
+        "valid_output_relative_floor": true,
+        "answer_CE_floor": true,
+        "all_task_predictions_equal": true,
+        "all_task_CE_floor": true,
+        "all_task_primary_floor": true,
+        "exact_all_task_scores": false,
+        "expected_exact_identity": false,
+        "candidate_passed": true
+      },
+      "factorized_open_vs_source": {
+        "finite_loss_and_score_effects": true,
+        "strict_all_valid_outputs": false,
+        "strict_all_positions_outputs": false,
+        "exact_all_positions_outputs": false,
+        "valid_output_relative_floor": true,
+        "answer_CE_floor": true,
+        "all_task_predictions_equal": true,
+        "all_task_CE_floor": true,
+        "all_task_primary_floor": true,
+        "exact_all_task_scores": false,
+        "expected_exact_identity": false,
+        "candidate_passed": true
+      },
+      "factorized_vs_dense": {
+        "finite_loss_and_score_effects": true,
+        "strict_all_valid_outputs": false,
+        "strict_all_positions_outputs": false,
+        "exact_all_positions_outputs": false,
+        "valid_output_relative_floor": true,
+        "answer_CE_floor": true,
+        "all_task_predictions_equal": true,
+        "all_task_CE_floor": true,
+        "all_task_primary_floor": true,
+        "exact_all_task_scores": false,
+        "expected_exact_identity": false,
+        "candidate_passed": true
+      },
+      "lora_zero_vs_source": {
+        "finite_loss_and_score_effects": true,
+        "strict_all_valid_outputs": true,
+        "strict_all_positions_outputs": true,
+        "exact_all_positions_outputs": true,
+        "valid_output_relative_floor": true,
+        "answer_CE_floor": true,
+        "all_task_predictions_equal": true,
+        "all_task_CE_floor": true,
+        "all_task_primary_floor": true,
+        "exact_all_task_scores": true,
+        "expected_exact_identity": true,
+        "candidate_passed": true
+      }
+    },
+    "direct_numerical_floors": {
+      "dense_svd_vs_source": {
+        "maximum_valid_relative_error": 7.905519851192366e-06,
+        "maximum_numeric_CE_difference": 1.5854835510253906e-05,
+        "strict_valid_comparison_failures_preserved": 10,
+        "required_relative_limit": 0.0001,
+        "all_required_numeric_checks_passed": true
+      },
+      "factorized_open_vs_source": {
+        "maximum_valid_relative_error": 7.67036726756487e-06,
+        "maximum_numeric_CE_difference": 2.5987625122070312e-05,
+        "strict_valid_comparison_failures_preserved": 11,
+        "required_relative_limit": 0.0001,
+        "all_required_numeric_checks_passed": true
+      },
+      "factorized_vs_dense": {
+        "maximum_valid_relative_error": 9.553889867675025e-06,
+        "maximum_numeric_CE_difference": 3.981590270996094e-05,
+        "strict_valid_comparison_failures_preserved": 12,
+        "required_relative_limit": 1e-05,
+        "all_required_numeric_checks_passed": true
+      }
+    },
+    "direct_task_CE_effects": {
+      "dense_svd_vs_source": {
+        "maximum_row_CE_difference": 3.24249267578125e-05,
+        "maximum_selection_CE_difference": 3.919005393981934e-06
+      },
+      "factorized_open_vs_source": {
+        "maximum_row_CE_difference": 3.147125244140625e-05,
+        "maximum_selection_CE_difference": 1.1298391554337428e-05
+      },
+      "factorized_open_vs_dense_svd": {
+        "maximum_row_CE_difference": 2.6702880859375e-05,
+        "maximum_selection_CE_difference": 1.4834933811158635e-05
+      }
+    },
+    "strict_diagnostic_policy": "Original strict flags remain unchanged;10 dense/source,11 factorized/source and12 factorized/dense valid comparisons fail strict allclose diagnostics. All predeclared required relative/CE/prediction/primary/exact-identity/state criteria pass. Raw controls accepted_roundoff remains false. The separate acceptance never rewrites raw flags or thresholds.",
+    "limits": [
+      "Basis-specific short zero-update controls only; near-open effects remain intentional attenuation diagnostics",
+      "No4B training/campaign, long-context feasibility, convergence, precision bridge or benchmark-wide equivalence",
+      "Root must review actual acceptance artifact before any dependent GPU action; first1.7B full-fit audit remains a4B campaign gate",
+      "No GPU work was launched or allocated by029"
+    ]
+  }
+]

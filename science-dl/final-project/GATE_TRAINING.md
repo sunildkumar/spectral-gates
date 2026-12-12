@@ -45,11 +45,28 @@ initialization and cutoff temperature belong to the target configuration.
 scheduling, and logging/checkpoint/validation intervals. `max_steps` is the total
 optimizer-update budget, including updates before a resume.
 
-The runner disables gradient checkpointing and the training KV cache. The Qwen
-CLI uses eager attention with TF32 disabled. The library accepts CPU (`cpu=True`)
+Gradient checkpointing defaults to off. An explicit
+`RunConfig(gradient_checkpointing=True, ...)` enables Transformers' maintained
+non-reentrant checkpointing with RNG preservation. Backbone weights and SVD
+factors stay frozen; frozen embedding outputs do not require gradients.
+FP32, the complete valid-token loss and its
+accumulation denominator stay the same. The training KV cache stays disabled.
+The mode and checkpoint arguments are recorded in the run identity; resume
+rejects a mode change, while older identities without the field mean off.
+
+The Qwen CLI uses eager attention with TF32 disabled. The library accepts CPU (`cpu=True`)
 or one explicitly selected CUDA device, mapped to local `cuda:0`. The ticket-008
 CLI and verification script require physical GPU 1. Device selection does not
 reserve a GPU or authorize its use.
+
+Model-configured campaign settings can declare `gradient_checkpointing` per job;
+it becomes the same `RunConfig` field. Qualification shape probes enter training
+mode when checkpointing is enabled, then restore every module's previous mode,
+including after failure. Thus the backward probe exercises recomputation rather
+than the evaluation path. Tiny-Qwen CPU tests compare logits, answer-window
+losses, adapter gradients and Adam updates across both modes for independent
+gates, cutoff gates and PEFT LoRA, and exercise portable checkpoint replay.
+These CPU checks do not establish GPU memory feasibility.
 
 ## Objectives and accumulation
 

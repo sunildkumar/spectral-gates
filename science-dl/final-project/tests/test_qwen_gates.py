@@ -62,6 +62,21 @@ def targets():
     ]
 
 
+def test_inactive_handles_release_replaced_factor_modules():
+    import gc
+    import weakref
+
+    model = TinyModel()
+    handle = qg.apply_gates(model, targets())
+    references = [weakref.ref(m) for m in handle.gated_modules().values()]
+    originals = dict(handle.originals)
+    handle.restore()
+    gc.collect()
+    assert all(ref() is None for ref in references)
+    assert all(model.get_submodule(path) is original for path, original in originals.items())
+    handle.restore()
+
+
 def snapshot(model):
     return {
         "modules": dict(model.named_modules()),

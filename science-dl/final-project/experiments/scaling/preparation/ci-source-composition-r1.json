@@ -21,6 +21,63 @@
         "re",
         "torch"
       ]
+    },
+    {
+      "path": "science-dl/final-project/reporting_rng.py",
+      "sha256": "1a5edd6de95cbe975c0012067e2f4d90e9e8f45b0d360c89e245c54e36c0bef7",
+      "origin_commit": "e168ced7c49303df5b0fa89a0eefa317342159eb",
+      "origin_path": "science-dl/final-project/reporting_rng.py",
+      "accepted_composition_relative_path": "reporting_rng.py",
+      "static_imports": [
+        "numpy",
+        "random",
+        "torch",
+        "validation_monitor"
+      ]
+    },
+    {
+      "path": "science-dl/final-project/lora_adapters.py",
+      "sha256": "80664c11d47131cbbb100cdda2736686c21f4b9983115c22231e8e48d210dcac",
+      "origin_commit": "e168ced7c49303df5b0fa89a0eefa317342159eb",
+      "origin_path": "science-dl/final-project/lora_adapters.py",
+      "accepted_composition_relative_path": "lora_adapters.py",
+      "static_imports": [
+        "copy",
+        "hashlib",
+        "model_spec",
+        "peft",
+        "qwen_gates",
+        "torch"
+      ]
+    },
+    {
+      "path": "science-dl/final-project/gate_training.py",
+      "sha256": "61c988b2bf28e2475899854ae1ea7967677736fa22f3d213de8b057f61e28f1a",
+      "origin_commit": "e168ced7c49303df5b0fa89a0eefa317342159eb",
+      "origin_path": "science-dl/final-project/gate_training.py",
+      "accepted_composition_relative_path": "gate_training.py",
+      "static_imports": [
+        "__future__",
+        "argparse",
+        "dataclasses",
+        "gate_data",
+        "hashlib",
+        "importlib.metadata",
+        "json",
+        "math",
+        "os",
+        "pathlib",
+        "platform",
+        "qwen_gates",
+        "random",
+        "supervised_training",
+        "time",
+        "torch",
+        "torch.utils.data",
+        "transformers",
+        "validation_monitor",
+        "wandb"
+      ]
     }
   ],
   "dependency_closure": "All local imports resolve to existing tracked project files plus the restored files listed here. Ordinary dependencies remain from the existing lock. PR111 general CPU pytest additionally selects its existing lora group.",

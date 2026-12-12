@@ -10,6 +10,10 @@ import pytest
 import summarize_supervised_campaign as report
 
 
+def lora_campaign_fixture(tmp_path):
+    return campaign_fixture(tmp_path)
+
+
 def campaign_fixture(tmp_path, *, projected=False):
     """Build eight independently bound reports through the collector's real IO path."""
 
@@ -46,6 +50,7 @@ def campaign_fixture(tmp_path, *, projected=False):
             "id": task + "-lora",
             "task": task,
             "formulation": "lora",
+            "output": str(tmp_path / "runs" / (task + "-lora")),
             "device": device,
             "run_config": {
                 "max_steps": 1,
@@ -54,6 +59,13 @@ def campaign_fixture(tmp_path, *, projected=False):
                 "accumulation_steps": 3,
             },
             "fitting_rows": 3,
+            "fitting_diagnostic_membership": {
+                "rows": 3,
+                "ordered_ids_sha256": "fixture-ids",
+                "full_fitting_role": True,
+                "content_sha256": "plan-only-content",
+                "sampling": "plan-only description",
+            },
             "resolved": {"updates_per_epoch": 1},
             "policy": {"grace_epochs": 0.5, "patience_epochs": 0.75, "score_min_delta": 0.001},
         }
@@ -75,6 +87,16 @@ def campaign_fixture(tmp_path, *, projected=False):
         "artifact_root": str(tmp_path),
         "jobs": jobs,
         "adapter_runtime": {"peft": "0.21.0"},
+        "devices": [device, {"host": "fixture", "uuid": "fixture-alternative"}],
+        "runtime": str(tmp_path / "old-runtime"),
+        "runtime_manifest": write(
+            tmp_path / "runtime.json",
+            {
+                "python": "fixture-python",
+                "packages": {"torch": "fixture-version"},
+                "peft_sources": {"fixture.py": "fixture-source"},
+            },
+        ),
     }
     plan["identity_sha256"] = report.digest(plan)
     plan_path = tmp_path / "plan.json"
@@ -117,6 +139,10 @@ def campaign_fixture(tmp_path, *, projected=False):
             "hardware": device,
             "checks": {key: True for key in report.CHECKS | {"zero_update_identity"}},
             "assessment_used_for_selection": False,
+            "fitting_diagnostic_membership": {
+                key: job["fitting_diagnostic_membership"][key]
+                for key in ("rows", "ordered_ids_sha256", "full_fitting_role")
+            },
             "adaptation": adaptation,
             "training_history": report.reference(history),
             "selection": {"step": 1, "primary_score": 0.7, "selection_ce": 0.6},
@@ -214,6 +240,393 @@ def test_collect_and_publish_eight_lora_fits(tmp_path):
     assert "| Dataset | Base model | LoRA |" in text and "Independent gates" not in text
 
 
+def split_fixture(plan_path):
+    """Rebind two execution plans and their actual reports to separate identities."""
+    original = report.read(plan_path)
+    original_queue = report.read(plan_path.parent / "queue.json")
+    paths = []
+    for number, jobs in enumerate((original["jobs"][:2], original["jobs"][2:])):
+        plan = copy.deepcopy(original)
+        root = plan_path.parent / f"split-{number}"
+        root.mkdir()
+        plan["artifact_root"] = str(root)
+        plan["jobs"] = jobs
+        plan.pop("identity_sha256")
+        plan["identity_sha256"] = report.digest(plan)
+        path = root / "plan.json"
+        path.write_text(json.dumps(plan))
+        queue = {"plan": plan["identity_sha256"], "jobs": {}}
+        for job in jobs:
+            queued = original_queue["jobs"][job["id"]]
+            queue["jobs"][job["id"]] = queued
+            output = report.Path(queued["output"])
+            raw = report.read(output / "report.json")
+            raw["plan"] = plan["identity_sha256"]
+            (output / "report.json").write_text(json.dumps(raw))
+            entry = report.read(output / "registry.json")
+            entry["plan"] = plan["identity_sha256"]
+            entry["report"] = report.reference(output / "report.json")
+            (output / "registry.json").write_text(json.dumps(entry))
+        (root / "queue.json").write_text(json.dumps(queue))
+        paths.append(path)
+    return paths
+
+
+def test_collect_split_plans_preserves_original_execution_identities(tmp_path):
+    plan, index = lora_campaign_fixture(tmp_path)
+    first, second = split_fixture(plan)
+    summary = report.collect(first, index, repetitions=10, additional_plans=[second])
+    assert summary["status"] == "complete"
+    assert len(summary["execution_plans"]) == 2
+    identities = [report.read(path)["identity_sha256"] for path in (first, second)]
+    assert [row["execution_plan_identity_sha256"] for row in summary["completed"]] == (
+        [identities[0]] * 2 + [identities[1]] * 6
+    )
+    assert [row["plan"] for row in summary["registry"]] == (
+        [identities[0]] * 2 + [identities[1]] * 6
+    )
+    with pytest.raises(ValueError, match="each primary task"):
+        report.collect(first, index, additional_plans=[second, first])
+    changed = report.read(second)
+    changed["model"] = {"name": "different-model"}
+    changed.pop("identity_sha256")
+    changed["identity_sha256"] = report.digest(changed)
+    second.write_text(json.dumps(changed))
+    with pytest.raises(ValueError, match="Split plans must share model"):
+        report.collect(first, index, additional_plans=[second])
+
+
+def retry_fixture(plan_path):
+    """Bind a fresh synthetic retry to one preserved failed original attempt."""
+    old = report.read(plan_path)
+    job = old["jobs"][0]
+    output = report.Path(job["output"])
+    original_raw = report.read(output / "report.json")
+    entry = report.read(output / "registry.json")
+    failed = copy.deepcopy(original_raw)
+    failed.update(status="incomplete", error="PackageNotFoundError: fixture", elapsed_seconds=2.5)
+    (output / "report.json").write_text(json.dumps(failed))
+    queue_path = plan_path.parent / "queue.json"
+    queue = report.read(queue_path)
+    queue["jobs"][job["id"]]["status"] = "failed"
+    queue_path.write_text(json.dumps(queue))
+    retry_root = plan_path.parent / "retry"
+    retry_root.mkdir()
+    new = copy.deepcopy(old)
+    new["artifact_root"] = str(retry_root)
+    new["runtime"] = str(retry_root / "durable-runtime")
+    runtime_path = retry_root / "runtime.json"
+    runtime_path.write_text(json.dumps(report.read(report.checked(old["runtime_manifest"]))))
+    new["runtime_manifest"] = report.reference(runtime_path)
+    new["jobs"] = [copy.deepcopy(job)]
+    new["jobs"][0]["output"] = str(retry_root / "run")
+    new.pop("identity_sha256")
+    new["identity_sha256"] = report.digest(new)
+    retry_plan = retry_root / "plan.json"
+    retry_plan.write_text(json.dumps(new))
+    retry_output = retry_root / "run"
+    retry_output.mkdir()
+    original_raw.update(plan=new["identity_sha256"], job=new["jobs"][0])
+    (retry_output / "report.json").write_text(json.dumps(original_raw))
+    entry.update(plan=new["identity_sha256"], report=report.reference(retry_output / "report.json"))
+    (retry_output / "registry.json").write_text(json.dumps(entry))
+    (retry_root / "queue.json").write_text(
+        json.dumps(
+            {
+                "plan": new["identity_sha256"],
+                "jobs": {job["id"]: {"status": "completed", "output": str(retry_output)}},
+            }
+        )
+    )
+    review_path = retry_root / "review.json"
+    review_path.write_text(
+        json.dumps(
+            {
+                "jobs": [
+                    {
+                        "task": job["task"],
+                        "method": job["formulation"],
+                        "plan": report.reference(retry_plan),
+                        "identity": new["identity_sha256"],
+                        "original_failed_report": report.reference(output / "report.json"),
+                    }
+                ]
+            }
+        )
+    )
+    return review_path, retry_plan
+
+
+def test_retry_replaces_one_fit_and_retains_failed_cost_and_identity(tmp_path):
+    plan, index = lora_campaign_fixture(tmp_path)
+    review, retry_plan = retry_fixture(plan)
+    summary = report.collect(plan, index, retry_reviews=[review], repetitions=10)
+    assert summary["status"] == "complete" and len(summary["completed"]) == 8
+    assert len(summary["registry"]) == 8 and not summary["failures"]
+    assert len(summary["superseded_failed_attempts"]) == 1
+    assert summary["cost"]["failed_fit_driver_seconds"] == 2.5
+    assert summary["cost"]["cumulative_measured_gpu_driver_seconds"] == 10.5
+    identity = report.read(retry_plan)["identity_sha256"]
+    assert summary["completed"][0]["execution_plan_identity_sha256"] == identity
+    assert summary["registry"][0]["plan"] == identity
+    assert summary["superseded_failed_attempts"][0]["error"] == "PackageNotFoundError: fixture"
+    queue_path = retry_plan.parent / "queue.json"
+    queue = report.read(queue_path)
+    queue["jobs"][report.TASKS[0] + "-lora"]["status"] = "running"
+    queue_path.write_text(json.dumps(queue))
+    partial = report.collect(plan, index, retry_reviews=[review], repetitions=10)
+    assert len(partial["completed"]) == 7 and len(partial["pending"]) == 1
+    assert not partial["failures"] and partial["macro"]["lora"]["score"] is None
+
+
+@pytest.mark.parametrize(
+    "defect", ["seed", "source", "runtime", "output", "duplicate", "not_failed"]
+)
+def test_retry_rejects_changed_protocol_or_unmatched_attempt(tmp_path, defect):
+    plan, index = lora_campaign_fixture(tmp_path)
+    review_path, retry_path = retry_fixture(plan)
+    new = report.read(retry_path)
+    review = report.read(review_path)
+    if defect == "duplicate":
+        review["jobs"].append(copy.deepcopy(review["jobs"][0]))
+    elif defect == "not_failed":
+        queue_path = plan.parent / "queue.json"
+        queue = report.read(queue_path)
+        queue["jobs"][new["jobs"][0]["id"]]["status"] = "completed"
+        queue_path.write_text(json.dumps(queue))
+    else:
+        if defect == "seed":
+            new["jobs"][0]["run_config"]["training_seed"] = 99
+        elif defect == "source":
+            new["source_head"] = "different-source"
+        elif defect == "output":
+            new["jobs"][0]["output"] = report.read(plan)["jobs"][0]["output"]
+        else:
+            runtime_path = report.Path(new["runtime_manifest"]["path"])
+            runtime = report.read(runtime_path)
+            runtime["packages"]["torch"] = "different-version"
+            runtime_path.write_text(json.dumps(runtime))
+            new["runtime_manifest"] = report.reference(runtime_path)
+        new.pop("identity_sha256")
+        new["identity_sha256"] = report.digest(new)
+        retry_path.write_text(json.dumps(new))
+        queue_path = retry_path.parent / "queue.json"
+        queue = report.read(queue_path)
+        queue["plan"] = new["identity_sha256"]
+        queue_path.write_text(json.dumps(queue))
+        review["jobs"][0].update(plan=report.reference(retry_path), identity=new["identity_sha256"])
+    review_path.write_text(json.dumps(review))
+    with pytest.raises(ValueError):
+        report.collect(plan, index, retry_reviews=[review_path], repetitions=10)
+
+
+def resource_fixture(plan_path):
+    """Convert one synthetic fixture job into a queued source and admitted move."""
+    review_path, alternative_path = retry_fixture(plan_path)
+    old = report.read(plan_path)
+    old_job = old["jobs"][0]
+    old_output = report.Path(old_job["output"])
+    archived = plan_path.parent / "fixture-original-artifacts"
+    old_output.rename(archived)
+    old_queue_path = plan_path.parent / "queue.json"
+    queue = report.read(old_queue_path)
+    queue["jobs"][old_job["id"]]["status"] = "queued"
+    old_queue_path.write_text(json.dumps(queue))
+    alternative = report.read(alternative_path)
+    new_job = alternative["jobs"][0]
+    new_job["device"] = old["devices"][1]
+    alternative.pop("identity_sha256")
+    alternative["identity_sha256"] = report.digest(alternative)
+    alternative_path.write_text(json.dumps(alternative))
+    output = report.Path(new_job["output"])
+    selected = output / "selected.json"
+    selected.write_bytes((archived / "selected.json").read_bytes())
+    history = output / "history.jsonl"
+    history.write_bytes((archived / "fit/training-history.jsonl").read_bytes())
+    raw = report.read(output / "report.json")
+    raw.update(
+        plan=alternative["identity_sha256"],
+        job=new_job,
+        hardware=new_job["device"],
+        training_history=report.reference(history),
+    )
+    (output / "report.json").write_text(json.dumps(raw))
+    entry = report.read(output / "registry.json")
+    entry.update(
+        plan=alternative["identity_sha256"],
+        report=report.reference(output / "report.json"),
+        selected=report.reference(selected),
+    )
+    (output / "registry.json").write_text(json.dumps(entry))
+    queue_path = alternative_path.parent / "queue.json"
+    queue = report.read(queue_path)
+    queue["plan"] = alternative["identity_sha256"]
+    queue_path.write_text(json.dumps(queue))
+    admission_path = alternative_path.parent / "admission.json"
+    admission_path.write_text(
+        json.dumps(
+            {
+                "identity": alternative["identity_sha256"],
+                "uuid": new_job["device"]["uuid"],
+                "pid": 123,
+            }
+        )
+    )
+    review_path.write_text(
+        json.dumps(
+            {
+                "jobs": [
+                    {
+                        "task": old_job["task"],
+                        "method": old_job["formulation"],
+                        "original_plan": report.reference(plan_path),
+                        "plan": report.reference(alternative_path),
+                        "identity": alternative["identity_sha256"],
+                        "admission": report.reference(admission_path),
+                    }
+                ]
+            }
+        )
+    )
+    return review_path, alternative_path, admission_path
+
+
+def test_queued_resource_move_preserves_status_cost_and_actual_identity(tmp_path):
+    plan, index = lora_campaign_fixture(tmp_path)
+    review, alternative, _ = resource_fixture(plan)
+    original_queue = report.reference(plan.parent / "queue.json")
+    summary = report.collect(plan, index, resource_reviews=[review], repetitions=10)
+    assert len(summary["completed"]) == len(summary["registry"]) == 8
+    assert summary["status"] == "complete" and not summary["failures"]
+    assert not summary["superseded_failed_attempts"]
+    assert summary["cost"]["failed_fit_driver_seconds"] == 0
+    original = summary["superseded_queued_resource_entries"][0]
+    assert original["status"] == "queued" and "error" not in original and "report" not in original
+    assert (
+        summary["completed"][0]["execution_plan_identity_sha256"]
+        == report.read(alternative)["identity_sha256"]
+    )
+    assert report.reference(plan.parent / "queue.json") == original_queue
+
+
+@pytest.mark.parametrize(
+    "defect",
+    [
+        "not_queued",
+        "old_output",
+        "admission_identity",
+        "admission_uuid",
+        "unapproved_device",
+        "seed",
+        "duplicate",
+    ],
+)
+def test_resource_move_rejects_unadmitted_or_changed_jobs(tmp_path, defect):
+    plan, index = lora_campaign_fixture(tmp_path)
+    review_path, alternative_path, admission_path = resource_fixture(plan)
+    review = report.read(review_path)
+    new = report.read(alternative_path)
+    admission = report.read(admission_path)
+    if defect == "not_queued":
+        path = plan.parent / "queue.json"
+        queue = report.read(path)
+        queue["jobs"][new["jobs"][0]["id"]]["status"] = "running"
+        path.write_text(json.dumps(queue))
+    elif defect == "old_output":
+        report.Path(report.read(plan)["jobs"][0]["output"]).mkdir()
+    elif defect == "admission_identity":
+        admission["identity"] = "wrong"
+    elif defect == "admission_uuid":
+        admission["uuid"] = "wrong"
+    elif defect == "duplicate":
+        review["jobs"].append(copy.deepcopy(review["jobs"][0]))
+    else:
+        if defect == "seed":
+            new["jobs"][0]["run_config"]["training_seed"] = 99
+        else:
+            new["jobs"][0]["device"]["uuid"] = "unapproved"
+            admission["uuid"] = "unapproved"
+        new.pop("identity_sha256")
+        new["identity_sha256"] = report.digest(new)
+        alternative_path.write_text(json.dumps(new))
+        path = alternative_path.parent / "queue.json"
+        queue = report.read(path)
+        queue["plan"] = new["identity_sha256"]
+        path.write_text(json.dumps(queue))
+        review["jobs"][0].update(
+            plan=report.reference(alternative_path), identity=new["identity_sha256"]
+        )
+        admission["identity"] = new["identity_sha256"]
+    admission_path.write_text(json.dumps(admission))
+    for binding in review["jobs"]:
+        binding["admission"] = report.reference(admission_path)
+    review_path.write_text(json.dumps(review))
+    with pytest.raises(ValueError):
+        report.collect(plan, index, resource_reviews=[review_path], repetitions=10)
+
+
+def test_explicit_replay_omission_requires_all_other_checks():
+    raw = {
+        "checks": {key: True for key in report.CHECKS - {"resume", "frozen_resume"}},
+        "portable_replay": {"performed": False, "optimizer_updates": 0},
+    }
+    job = {"verify_portable_replay": False}
+    assert report.required_checks(raw, job)
+    for defect in ("resume", "selected_reload", "performed", "updates", "recovery"):
+        invalid = copy.deepcopy(raw)
+        if defect == "resume":
+            invalid["checks"]["resume"] = True
+        elif defect == "selected_reload":
+            invalid["checks"].pop("selected_reload")
+        elif defect == "performed":
+            invalid["portable_replay"]["performed"] = True
+        elif defect == "updates":
+            invalid["portable_replay"]["optimizer_updates"] = 1
+        else:
+            invalid["recovery"] = {}
+        assert not report.required_checks(invalid, job)
+    assert not report.required_checks(raw, {})
+
+
+def test_geometry_uses_signed_model_manifest_without_tensor_reads(tmp_path):
+    targets = [
+        {"module_path": f"model.layers.0.mlp.{name}", "shape": shape, "rank": 2}
+        for name, shape in (("gate_proj", [3, 2]), ("up_proj", [3, 2]), ("down_proj", [2, 3]))
+    ]
+    model = {"name": "fixture-model", "revision": "fixture"}
+    spec = {
+        "model": model,
+        "config": {"num_hidden_layers": 1, "hidden_size": 2, "intermediate_size": 3},
+        "targets": targets,
+    }
+    spec["identity_sha256"] = report.digest(spec)
+    path = tmp_path / "spec.json"
+    path.write_text(json.dumps(spec))
+    counts, paths = report.expected_geometry({"model": model, "model_spec": report.reference(path)})
+    assert counts == {"independent": 6, "cutoff": 3, "lora": 15}
+    assert paths == [target["module_path"] for target in targets]
+
+
+def test_assessment_requires_measured_model_identity(tmp_path):
+    path = tmp_path / "assessment.json"
+    identity = {
+        "role": "assessment",
+        "common_transfer_assessment": False,
+        "evaluation_ids_sha256": report.digest([r["example_id"] for r in rows()]),
+    }
+    model = {"name": "current-model", "revision": "pinned"}
+    value = {
+        "identity": identity,
+        "rows": rows(),
+        "metrics": report.metrics(rows()),
+        "measurement_configuration": {"model": model},
+    }
+    path.write_text(json.dumps(value))
+    report.assessment(report.reference(path), identity, model=model)
+    with pytest.raises(ValueError, match="different model"):
+        report.assessment(report.reference(path), identity, model={"name": "old-model"})
+
+
 def test_lora_campaign_requires_all_declared_tasks_to_finish(tmp_path):
     plan, index = campaign_fixture(tmp_path)
     path = tmp_path / "queue.json"
@@ -224,6 +637,10 @@ def test_lora_campaign_requires_all_declared_tasks_to_finish(tmp_path):
     assert summary["status"] == "incomplete" and len(summary["pending"]) == 1
     assert summary["macro"]["lora"]["status"] == "incomplete"
     assert summary["macro"]["lora"]["score"] is None
+    output = tmp_path / "partial"
+    report.publish(copy.deepcopy(summary), output)
+    text = (output / "README.md").read_text()
+    assert "Incomplete" in text and "required verification failed" not in text
     value = json.loads(plan.read_text())
     value["jobs"].pop()
     value.pop("identity_sha256")

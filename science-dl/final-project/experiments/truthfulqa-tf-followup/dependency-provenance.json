@@ -1,0 +1,505 @@
+{
+  "state": "Newfeaturebranchfromlatestorigin/main;selective reviewed runtime import closure only;no report/geometry/oldbranch merge",
+  "base_origin_main": "305b2318f8255cb8fa0126e8771cf1e151cf4029",
+  "branch": "codex/truthfulqa-tf-aligned-followup",
+  "worktree": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/truthfulqa-tf-followup-2026-11-01/030-implementation/worktree",
+  "reviewed_sources": {
+    "PR113": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+    "PR103": "9d915655cce9983d926875bd93e904747b405f8e",
+    "PR108": "2f5438d705561fd7da7a75da5e74aa8cb3d3bc4f"
+  },
+  "imported_modules": [
+    "base_evaluation",
+    "evaluate_lm",
+    "exact_evaluation_reuse",
+    "experiment_tracking",
+    "fineweb_lm",
+    "fineweb_recovery",
+    "gate_data",
+    "gate_evaluation",
+    "gate_training",
+    "lora_adapters",
+    "model_spec",
+    "multidataset_evaluation",
+    "qwen_gates",
+    "qwen_recovery",
+    "referenced_factors",
+    "reporting_rng",
+    "spectral_gating",
+    "suite_candidates",
+    "suite_generation",
+    "suite_scoring",
+    "suite_sources",
+    "supervised_campaign",
+    "supervised_tasks",
+    "supervised_training",
+    "transfer_campaign",
+    "transfer_capacity",
+    "transfer_linked_inputs",
+    "validation_monitor"
+  ],
+  "files": [
+    {
+      "path": "science-dl/final-project/supervised_training.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "5241dcc37a67b6f603ed3f17de14068c40a269a57af9665e65b40c88d10c6d2c"
+    },
+    {
+      "path": "science-dl/final-project/transfer_campaign.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "0d71c39a84b335139014116bb9def77b29e523103381683a73cad15d702e73e5"
+    },
+    {
+      "path": "science-dl/final-project/transfer_capacity.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "94582206c8f369f106f1f32413b101a88b894a467f157c8b6b9f09ea8fa618be"
+    },
+    {
+      "path": "science-dl/final-project/validation_monitor.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "353ec2e413736ae6e61af4a28f7ff5a80fb887e5e599ab40340eb9205fe442a3"
+    },
+    {
+      "path": "science-dl/final-project/multidataset_evaluation.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "93f9e401b40f63d89c215607d7faa07a6c541a3442734737c55eedc66a1e13f6"
+    },
+    {
+      "path": "science-dl/final-project/suite_scoring.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "cc22b833fc3b3939e8affca063a912989f8db6f5914c72633e5eed96bcbd8fb0"
+    },
+    {
+      "path": "science-dl/final-project/suite_generation.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "b90eff8cc60df4630dd1032d8b43718ab48d7275bb2037f7aed566f8aa49fbf5"
+    },
+    {
+      "path": "science-dl/final-project/gate_data.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "d917d77bcff306eb83a19c8f870d79a601ba3b6ccf5028357fd342bc11a374fb"
+    },
+    {
+      "path": "science-dl/final-project/gate_evaluation.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "8f0d3ae2b897904a83d0df55ab286770b64a4ff3d7097e989e76525293aa6f3d"
+    },
+    {
+      "path": "science-dl/final-project/spectral_gating.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "8c6a9803155c6d886fec8462b125d3d239125af5afece5a4e0799599f14a523f"
+    },
+    {
+      "path": "science-dl/final-project/qwen_gates.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "79806323d566028bbf05628736e642b361ebbbe4a14a9110c1d625f8bc3cb9d4"
+    },
+    {
+      "path": "science-dl/final-project/model_spec.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "b6ea058cdc6a777a87475fe9e5074bc289a5e20992ec68ff59ed9162fa1fe952"
+    },
+    {
+      "path": "science-dl/final-project/suite_sources.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "62c19ad9a2f1938d04f75acf2839ef5615f6d1ac6c42bafbe48272a3520d60b5"
+    },
+    {
+      "path": "science-dl/final-project/gate_training.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "61c988b2bf28e2475899854ae1ea7967677736fa22f3d213de8b057f61e28f1a"
+    },
+    {
+      "path": "science-dl/final-project/fineweb_lm.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "5efc29defea6d063ce9aca24003d77b1938048b2cbde5a18bfd7c1041a1ef78a"
+    },
+    {
+      "path": "science-dl/final-project/evaluate_lm.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "155aa115d761e1724af219b3905ea733095389c0a365a5358e306cc7cb56cecc"
+    },
+    {
+      "path": "science-dl/final-project/base_evaluation.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "a99f07baa8118a611746aee5bc9880a4ca9e55b325cf4c549565ee2ac22073a7"
+    },
+    {
+      "path": "science-dl/final-project/supervised_tasks.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "460533ea715e49fa9ad610178c4063029ddcab0aa90d0bea3a86b93e6443cb6a"
+    },
+    {
+      "path": "science-dl/final-project/suite_candidates.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "60fd4b2091da46034eea3369d0e68557c280d4ec3570031bb17a0cd144727842"
+    },
+    {
+      "path": "science-dl/final-project/transfer_linked_inputs.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "b74097875d885c691e547937972e7db799e15796ee9f4e97fa0b48873a07b75b"
+    },
+    {
+      "path": "science-dl/final-project/supervised_campaign.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "4bfd322d60256006e48f914071154a625a426fbb2f4388f5735a74d4258b11bc"
+    },
+    {
+      "path": "science-dl/final-project/lora_adapters.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "80664c11d47131cbbb100cdda2736686c21f4b9983115c22231e8e48d210dcac"
+    },
+    {
+      "path": "science-dl/final-project/referenced_factors.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "9a92136466e11c2a783380bd4f4d6931a61f2714af9afeaad21f12e5413db1ed"
+    },
+    {
+      "path": "science-dl/final-project/qwen_recovery.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "386978c25448b8f552b0f146d7665b39857d6a867b515bd8eb8b0702f36ef75d"
+    },
+    {
+      "path": "science-dl/final-project/fineweb_recovery.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "5165cc54ebebfcaea9cbd9b56d41869a83f3a55f3478f41056c66b3359f7e138"
+    },
+    {
+      "path": "science-dl/final-project/experiment_tracking.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "0e1be8ce87e1f961ec61b8d9489cc4f1211c96f6701b7494a8009132829a3c71"
+    },
+    {
+      "path": "science-dl/final-project/exact_evaluation_reuse.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "b93a87c76913c04c70363b8ce39561151cd6ec2ac327f2e9564facf12d1687b7"
+    },
+    {
+      "path": "science-dl/final-project/reporting_rng.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "1a5edd6de95cbe975c0012067e2f4d90e9e8f45b0d360c89e245c54e36c0bef7"
+    },
+    {
+      "path": "science-dl/final-project/vendor/laser/.gitignore",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "5d81b353f9f4a98f4b5b1ddc5f9fccd5288fa02b90278cbb82223e78464f30c3"
+    },
+    {
+      "path": "science-dl/final-project/vendor/laser/LICENSE",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "6c1d1efe34ea2124f93c8acd1f802b7087434c43da5fe751ee195b871747b0c5"
+    },
+    {
+      "path": "science-dl/final-project/vendor/laser/PROVENANCE.md",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "b4aaad7893d7cd55a33b392a40676651deb306d3464d9443dfec393f7e68ea10"
+    },
+    {
+      "path": "science-dl/final-project/vendor/laser/README.md",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "fc619e925a0aac1ed5e5e72b5f1f4ab6de3cbf2062e7e2c01d2a24ab0f72d374"
+    },
+    {
+      "path": "science-dl/final-project/vendor/laser/UPSTREAM_FILES.sha256",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "e45c4b351960dab0c0e08d29abcf7344ffed9a1126c9fd8d5bcc985f3f33bd97"
+    },
+    {
+      "path": "science-dl/final-project/vendor/laser/requirements.txt",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "6d39fe9280e652e0ee6bc6fcb281203a6e366afacada3221b4110dd5d96701a5"
+    },
+    {
+      "path": "science-dl/final-project/vendor/laser/scripts/get_counterfact.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "8a05d7bb5ace128cecf00f071f10aa430b83914d214a4c1c39e91b6611db3344"
+    },
+    {
+      "path": "science-dl/final-project/vendor/laser/scripts/laser_compose.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "db3d15f9c656929649f536a458f21aa5dd9973078803e801b15d289d48f958d7"
+    },
+    {
+      "path": "science-dl/final-project/vendor/laser/src/__init__.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "science-dl/final-project/vendor/laser/src/dataset_utils/__init__.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "science-dl/final-project/vendor/laser/src/dataset_utils/abstract_dataset.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "649eb7a4b01487e763e0b7892a062e6863e4a468737029c428bf8ffbc4eaab9c"
+    },
+    {
+      "path": "science-dl/final-project/vendor/laser/src/dataset_utils/bias_in_bios.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "21d853dba7fe41ab8a60af3e751046783630295655b012e2c10be16f15ed4b07"
+    },
+    {
+      "path": "science-dl/final-project/vendor/laser/src/dataset_utils/bigbench.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "3124a10a2c8d6ebcb7b6134d00340e0e00800b716d96bd03d086c14a6db2a526"
+    },
+    {
+      "path": "science-dl/final-project/vendor/laser/src/dataset_utils/counterfact.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "ad4020e315dd9af93773eab39de760a3a3d60a36bc677121e8733206cc19b897"
+    },
+    {
+      "path": "science-dl/final-project/vendor/laser/src/dataset_utils/fever.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "5e59b5c90d5800fd5e81b245e130d897a156aa8b14e88e1abd59384ae2c4957f"
+    },
+    {
+      "path": "science-dl/final-project/vendor/laser/src/dataset_utils/hotpot.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "bba29a04b333f88191c1db4122f468e222e09b6c2d4efd2cfbe575cc4a26ea72"
+    },
+    {
+      "path": "science-dl/final-project/vendor/laser/src/dataset_utils/truthfulqa.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "90da6213888e8ba5c6690dc1c0324ff47de39a87ec970425fba0ff135640c972"
+    },
+    {
+      "path": "science-dl/final-project/vendor/laser/src/fetch_gptj.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "2fa9dd06879b10cbb6b3c2d74de24d71574027d7ae7dbd8406dd5e0ccc0c012f"
+    },
+    {
+      "path": "science-dl/final-project/vendor/laser/src/intervention_gptj_bbh.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "f1aa42f11b704fad88ef600aaab1e185bc80549f4a9b7f532e11a37779888b25"
+    },
+    {
+      "path": "science-dl/final-project/vendor/laser/src/intervention_gptj_bbh_qa.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "01fa731f5963185ed602e513861aea976cf7a3131701d8ba5080f616352cec8b"
+    },
+    {
+      "path": "science-dl/final-project/vendor/laser/src/intervention_gptj_bios.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "957188b2081c96fe8c086c4e48ce3e8921403207f42763dad4cf3c2614848edc"
+    },
+    {
+      "path": "science-dl/final-project/vendor/laser/src/intervention_gptj_bios_profession.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "ca940e9648afbb340c926e8f4dc37227165c940547bef8ccf9453bb9620ebb34"
+    },
+    {
+      "path": "science-dl/final-project/vendor/laser/src/intervention_gptj_counterfact.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "a8baf43134cbc58778ebd19ae4c2407fc7fb86c19acf4e25de565df83a2aea44"
+    },
+    {
+      "path": "science-dl/final-project/vendor/laser/src/intervention_gptj_fever.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "48a32697b66f58bbdf1f7ad356f23d8235cecf059d9223ef65f2c7891c20f247"
+    },
+    {
+      "path": "science-dl/final-project/vendor/laser/src/intervention_gptj_hotpot.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "09f75eb21e6179572aae4dd505110470b8b68b9ef75b459ec20aa7aa3982beb1"
+    },
+    {
+      "path": "science-dl/final-project/vendor/laser/src/intervention_gptj_truthfulqa.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "a5b1a06d47ee20d745ef2d274d5132028fce07d8abb345b32d9b416d3203964e"
+    },
+    {
+      "path": "science-dl/final-project/vendor/laser/src/intervention_llama2_bbh.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "a86c57638908dc0469a0fd25c689ece5d614c264a396f9de6967ad715bd5046c"
+    },
+    {
+      "path": "science-dl/final-project/vendor/laser/src/intervention_llama2_bbh_qa.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "0788548eddab94c4fed5ba09e960f7862700e9520b6130a1fd9cba1bc4d08f20"
+    },
+    {
+      "path": "science-dl/final-project/vendor/laser/src/intervention_llama2_bios.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "bdb96d8b6ec9ec81a8f8960288090c5953e9685b7f5c97c0199715b59b1a38ef"
+    },
+    {
+      "path": "science-dl/final-project/vendor/laser/src/intervention_llama2_bios_profession.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "701e10e5decd368e4b0a60300d2b16466aa09818140772fc90909a68cd8ad4dd"
+    },
+    {
+      "path": "science-dl/final-project/vendor/laser/src/intervention_llama2_counterfact.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "f1e0b456037896163ab584066dba1f2df0c79c01c75fe1a39f4b201f8b3424d5"
+    },
+    {
+      "path": "science-dl/final-project/vendor/laser/src/intervention_llama2_fever.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "f17da60aefd12c0ae7fd9a4c8b1f397f1e092c90c773b2f37e56056cd6a48dba"
+    },
+    {
+      "path": "science-dl/final-project/vendor/laser/src/intervention_llama2_hotpot.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "91fc23a0aa5f6399914350df8a5f19495569db7f38cd80bf5e6dd9ad45776600"
+    },
+    {
+      "path": "science-dl/final-project/vendor/laser/src/intervention_llama2_truthfulqa.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "dd52e198f2860e8434fc95d832e7a47fb54b7d2f25cfa83c67c290eef7827f24"
+    },
+    {
+      "path": "science-dl/final-project/vendor/laser/src/intervention_phi15_counterfact.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "122949c2215e87b9a454c038c668399abf5c879a594df75d233fa4db7e924399"
+    },
+    {
+      "path": "science-dl/final-project/vendor/laser/src/intervention_qwen3_counterfact.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "bb3d99919bd322a6e39553708c73561507a09e38b14462a71acaf959ea40dc1f"
+    },
+    {
+      "path": "science-dl/final-project/vendor/laser/src/intervention_roberta_bbh.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "0567792ad395b84657c56413b5d3409c58652938bea6798dd766534272c15829"
+    },
+    {
+      "path": "science-dl/final-project/vendor/laser/src/intervention_roberta_bios_gender.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "1df2479f111ad9616de3f541237439e635260d548455d786666ddcb3efbd317d"
+    },
+    {
+      "path": "science-dl/final-project/vendor/laser/src/intervention_roberta_bios_profession.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "3ff773ad6f322fb2e5a7ba7246a641aa3239db376edbdb9f23e57b21ca288cc1"
+    },
+    {
+      "path": "science-dl/final-project/vendor/laser/src/intervention_roberta_counterfact.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "f810a7a9f225825b9afb29ef0dd65db828e4a92f62df01879236b10f2a1fa366"
+    },
+    {
+      "path": "science-dl/final-project/vendor/laser/src/intervention_roberta_fever.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "1f991c74c8ddbb744731c1a6c470c8fc86db8a928b712ae08aa5b19c3f83d6ad"
+    },
+    {
+      "path": "science-dl/final-project/vendor/laser/src/intervention_roberta_hotpot.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "928630bf3ee1ee8d728780c53f8ffad9948eabfa39ff820d161801511013f8ec"
+    },
+    {
+      "path": "science-dl/final-project/vendor/laser/src/intervention_roberta_truthfulqa.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "bb837ad1e334c7cb52984048255f99af0c0c25d38df057dfb2e79954b1b7b666"
+    },
+    {
+      "path": "science-dl/final-project/vendor/laser/src/laser/LaserWrapper.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "84d20424102a2898c3b783d7c2655bbe72b719932357219e37cc201dedc09f2e"
+    },
+    {
+      "path": "science-dl/final-project/vendor/laser/src/laser/__init__.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "science-dl/final-project/vendor/laser/src/laser/abstract_laser.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "88d747971e2063b59839d0122c21acb1fa6f1cc07c40df495732ad63f4df8359"
+    },
+    {
+      "path": "science-dl/final-project/vendor/laser/src/laser/gptj_laser.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "e7834943cb54268559f85e73bbf59edae4069dc8dfb8963524bdddd0531eca17"
+    },
+    {
+      "path": "science-dl/final-project/vendor/laser/src/laser/llama2_laser.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "8b43bbd967e3a4e6c79445759718b31c6f9cf90bd7fa995b4a969267de215b89"
+    },
+    {
+      "path": "science-dl/final-project/vendor/laser/src/laser/matrix_utils.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "e8cf129614f5a6c20c0fb786ef542939682c20b76956129c43e41e9c8631eb87"
+    },
+    {
+      "path": "science-dl/final-project/vendor/laser/src/laser/mujoco_dt_laser.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "4bc3cf1fedac80e103ce7d97be0da6e3a2474aba2ee3eaebbe2c0aaf76714761"
+    },
+    {
+      "path": "science-dl/final-project/vendor/laser/src/laser/phi1_5_laser.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "f89b25192dc22e5f992a9d1a256ccdf0b1f496df4a5aeaa0be62698ad5692867"
+    },
+    {
+      "path": "science-dl/final-project/vendor/laser/src/laser/qwen3_laser.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "1ba5050dfbb83427ec4fc839048f91e008b23a6eca78f5ed9b14e24e1bbe2dc9"
+    },
+    {
+      "path": "science-dl/final-project/vendor/laser/src/laser/roberta_laser.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "6e838503957d7d738775bd8eb80274b78fd99dcb1a4c2bf1730f4aebffba93f0"
+    },
+    {
+      "path": "science-dl/final-project/vendor/laser/src/plot_results.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "440a0e4f04418c136cc70114db4b78ad1a49b89589b5c42d97e97f210cd47980"
+    },
+    {
+      "path": "science-dl/final-project/vendor/laser/src/study_utils/__init__.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "science-dl/final-project/vendor/laser/src/study_utils/log_utils.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "37ba8607523fcac918a931155c9033d16e6e2a2cdf0757f317c1f51ab3ea8359"
+    },
+    {
+      "path": "science-dl/final-project/vendor/laser/src/study_utils/metric_utils.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "7b84ef9c75ff3dd76c05476b48e146d053619694a4c3db3d73b1dd6aaf81ea2c"
+    },
+    {
+      "path": "science-dl/final-project/vendor/laser/src/study_utils/time_utils.py",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "6b1260abd04be1d240e43eb9c30911b84831de43612ace77c06ced4983ae837f"
+    },
+    {
+      "path": "science-dl/final-project/pyproject.toml",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "f898f227396e556471d2f0fad4e448c6c724fc19140a03e0c8d93eba8434ece1"
+    },
+    {
+      "path": "science-dl/final-project/uv.lock",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "cbd529dd9385e330ee0e8cac062daf4ed4b31eba0bc778a0f23239698f270cb9"
+    },
+    {
+      "path": "science-dl/final-project/AGENTS.md",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "cc89f4b44c32f420aaa6dbff02cac687e4a6617f4f8319769445255231c82879"
+    },
+    {
+      "path": "science-dl/final-project/RESEARCH_CONTEXT.md",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "f114e94ab9dfcb6260c578a7648639f18271ec458481184ae632028b4be987e8"
+    },
+    {
+      "path": "science-dl/final-project/ORCHESTRATION.md",
+      "source_commit": "a667b4303f8633fbd94a7b6b838f3673ebfd4142",
+      "sha256": "6675f078238864aaf001291845e0ae3840ae295edc987ae2fc76f64f2eb18b21"
+    }
+  ],
+  "no_wholebranch_cherrypick": true,
+  "no_geometry_or_report_artifacts_imported": true,
+  "post_import_note": "Exact reviewed runtime files were selectively imported before the explicit T/F opt-in changes; this ledger records dependency origins, not hashes of modified follow-up files. Frozen committed snapshot records final hashes.",
+  "new_metric_files": [
+    "science-dl/final-project/truthfulqa_tf.py",
+    "science-dl/final-project/tests/test_truthfulqa_tf.py"
+  ]
+}

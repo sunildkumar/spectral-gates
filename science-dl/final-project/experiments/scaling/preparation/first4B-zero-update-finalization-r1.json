@@ -1,0 +1,96 @@
+{
+  "status": "CPU finalizer preparation/evidence validation PASS; actual finalization UNEXECUTED and acceptance pending",
+  "plan": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-independent-firstfit-finalization-r1/plan.json",
+    "sha256": "292c7ef9078566c3de88dc1435b5d100b5c00714e5bdec1d63e5af44a8b7a568"
+  },
+  "plan_identity_sha256": "4ce7178d28d692e9ce9e0e1f45b958963d512b281cda1740ec05fc12fc9d4547",
+  "source": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-independent-firstfit-finalization-r1/sources/56c7a528b9ec871e14dc8a505f110fea288e382c/source-manifest.json",
+    "sha256": "86747c6d37496d017c93d34e81b478e7977ae41f78256ea048e2c803c0f0a6c9"
+  },
+  "source_head": "56c7a528b9ec871e14dc8a505f110fea288e382c",
+  "base_source": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-checkpoint325-micro1-r1/sources/5653643700886f251564e96275732dc45605f078/source-manifest.json",
+    "sha256": "0395689f4e0dee690d843f8044b21cfb89c8975817761b3629becd8cea132fb2"
+  },
+  "all_base_source_files_byte_identical": 204,
+  "runtime": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/fit-qualification/4B-checkpoint325-micro1-r1/runtime.json",
+    "sha256": "a814035682ca31f3e41d014675cadc99523d17a51452e974db3bc4a6d21f58d1"
+  },
+  "device": {
+    "host": "bumbershoot1",
+    "physical_index": 0,
+    "uuid": "GPU-9d7d0333-b823-a27a-69fc-70ce1a017cb4",
+    "model": "RTX 3090"
+  },
+  "original_report": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-CF-shared-LR-independent-bound-r1/first1/fit/fever-independent-fit-lr0.3/report.json",
+    "sha256": "c5d03e471bf858c452821dcc6c0f8d851beda93b801823de9d0dbadd2d0f14f3"
+  },
+  "original_failure_preserved": true,
+  "controlled_proof": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/audit/4B-two-branch-actual-proof-r3/verdict.json",
+    "sha256": "0d15f4fed53e1d32b0da093667a82c49cc16ed5bcf9249f33fbb090ae53fdd6e"
+  },
+  "selection_step": 54,
+  "final_step": 126,
+  "reused": {
+    "selected_checkpoint": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-CF-shared-LR-independent-bound-r1/first1/fit/fever-independent-fit-lr0.3/fit/best/gates.pt",
+      "sha256": "6ccbeaf5bd2a6ffa3cf3933c979a580e89988291621daa7a458c443b6db21f8a"
+    },
+    "final_checkpoint": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-CF-shared-LR-independent-bound-r1/first1/fit/fever-independent-fit-lr0.3/final-gates.pt",
+      "sha256": "912531f7002b2182b27c456daf9c06a27dad8b80f014170913cb70de9bab8ed4"
+    },
+    "initial_checkpoint": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-CF-shared-LR-independent-bound-r1/first1/fit/fever-independent-fit-lr0.3/initial-gates.pt",
+      "sha256": "ca330299140d0ce3c23826c4d9d9056327fbd83cec6223070188a2047457718d"
+    },
+    "selected_assessment": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-CF-shared-LR-independent-bound-r1/first1/fit/fever-independent-fit-lr0.3/assessment/selected/fever.json",
+      "sha256": "e0aac88da79d5f3ca2d713c5710d1ffdf0d1e8e75393a507e9ae6f4b47a751d5"
+    },
+    "initial_assessment": {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-CF-shared-LR-independent-bound-r1/first1/fit/fever-independent-fit-lr0.3/assessment/initial/fever.json",
+      "sha256": "00708d6600a9be25f709cf20a0024e73f543dda1283d9d2cf549f8abac3ee184"
+    }
+  },
+  "original_files_hash_bound": 68,
+  "original_files_total_bytes": 72986239,
+  "dense_base_candidate_search": [
+    {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/1.7B-CF-shared-LR-cutoff-first1-r1/fit/fever-cutoff-fit-lr0.3/assessment/base/fever.json",
+      "sha256": "8baddae88d9f21a065c40046f8ada25da4f423c965061971beddea330e562c22",
+      "profile_compatible": false
+    },
+    {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/1.7B-CF-shared-LR-first2-r1/fit/fever-independent-fit-lr0.3/assessment/base/fever.json",
+      "sha256": "8baddae88d9f21a065c40046f8ada25da4f423c965061971beddea330e562c22",
+      "profile_compatible": false
+    },
+    {
+      "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/1.7B-CF-shared-LR-first2-r1/fit/fever-lora-fit-lr0.001/assessment/base/fever.json",
+      "sha256": "02d6aa0d679eb8a65ec6ba4805306d406698b3385bb32c9bf42753692f35f711",
+      "profile_compatible": false
+    }
+  ],
+  "forward_work": "Only missing full FEVER dense-base assessment,1964rows,batch1; no selected/initial/final rescoring",
+  "restoration": "CPU maintained selected54 codec load (no forward), exact original module identity+FP32 frozen source digest; dense-only GPU forward; digest checked again afterward",
+  "optimizer_updates": 0,
+  "launcher": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-independent-firstfit-finalization-r1/commands/run-finalizer.sh",
+    "sha256": "c80c1ee87746966ae8ce3fe26e41d36003e18aafc13b52d310b400dcc3f6358f"
+  },
+  "root_command_after_exact_review_and_live_admission": "ssh bumbershoot1 bash /millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-independent-firstfit-finalization-r1/commands/run-finalizer.sh 4ce7178d28d692e9ce9e0e1f45b958963d512b281cda1740ec05fc12fc9d4547",
+  "bash_n": "PASS, not executed",
+  "CPU_tests": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/preparation/finalizer-cpu-tests-r1.xml",
+    "sha256": "e4880152b0dccb986ea954e8753391328895eeb9485c6418a2adda4b23d34b8a"
+  },
+  "output": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-independent-firstfit-finalization-r1/actual-finalization",
+  "release": "No firstfit/campaign release; new actual finalization must be independently accepted and linked to original FAIL plus controlledproofPASS",
+  "GPU_actions_by028": 0
+}
