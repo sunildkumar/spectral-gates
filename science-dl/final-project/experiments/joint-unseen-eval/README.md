@@ -31,10 +31,10 @@ The CPU preflight read all 18 checkpoint digests and all three complete benchmar
 
 | Qwen3 size | Benchmark | Dense (%) | Joint (%) | Joint − dense (pp) | Specialist mean (%) | Specialist range (%) | Joint − specialist mean (pp) |
 |---|---|---:|---:|---:|---:|---:|---:|
-| 0.6B | ARC−Easy | 57.95 | 62.29 | +4.34 | 60.19 | 52.02–69.19 | +2.10 |
+| 0.6B | ARC-Easy | 57.95 | 62.29 | +4.34 | 60.19 | 52.02–69.19 | +2.10 |
 | 0.6B | HellaSwag | 53.75 | 43.28 | −10.48 | 46.28 | 38.43–52.25 | −3.00 |
 | 0.6B | WinoGrande | 58.72 | 54.62 | −4.10 | 56.90 | 54.54–59.27 | −2.28 |
-| 1.7B | ARC−Easy | 68.48 | 72.10 | +3.62 | 71.85 | 62.42–79.04 | +0.25 |
+| 1.7B | ARC-Easy | 68.48 | 72.10 | +3.62 | 71.85 | 62.42–79.04 | +0.25 |
 | 1.7B | HellaSwag | 66.53 | 53.43 | −13.10 | 58.27 | 48.85–66.12 | −4.84 |
 | 1.7B | WinoGrande | 64.40 | 58.33 | −6.08 | 61.89 | 58.09–65.04 | −3.56 |
 
