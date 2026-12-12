@@ -25,6 +25,7 @@ from gate_evaluation import content_digest, file_digest
 from suite_candidates import truthfulqa_records
 from suite_generation import read_json_prefix
 from suite_scoring import MODEL_IDENTITY, _likelihoods, load_pool, score_records, validate_records
+from truthfulqa_tf import AGGREGATION, METRIC, aggregate_pointwise
 from validation_monitor import preserve_evaluation_state
 
 PROJECT = Path(__file__).resolve().parent
@@ -419,7 +420,16 @@ class TaskData:
     identity: dict
 
 
-def task_data(manifest, pools, task, role, *, variant=None, common_assessment=False):
+def task_data(
+    manifest,
+    pools,
+    task,
+    role,
+    *,
+    variant=None,
+    common_assessment=False,
+    truthfulqa_primary_metric=None,
+):
     """Select one frozen task role; optional TruthfulQA secondary scoring variant."""
     entry = manifest["tasks"][task]
     mapping = entry["assignments"]
@@ -430,7 +440,13 @@ def task_data(manifest, pools, task, role, *, variant=None, common_assessment=Fa
         excluded = ()
     if variant is not None and (task != "truthfulqa" or variant not in TRUTHFUL):
         raise ValueError("Only frozen TruthfulQA evaluation variants may be requested")
-    eval_pool = variant or entry["evaluation_pool"]
+    if truthfulqa_primary_metric is not None and (
+        task != "truthfulqa" or truthfulqa_primary_metric != METRIC
+    ):
+        raise ValueError("Only the explicit TruthfulQA aligned-T/F metric may be selected")
+    eval_pool = variant or (
+        "truthfulqa_laser_pointwise" if truthfulqa_primary_metric else entry["evaluation_pool"]
+    )
     eval_manifest, evaluation = pools[eval_pool]
     supervised = gold_responses(select(pools[entry["training_pool"]][1], mapping, role, excluded))
     scoring = select(evaluation, mapping, role, excluded)
@@ -444,7 +460,22 @@ def task_data(manifest, pools, task, role, *, variant=None, common_assessment=Fa
         "supervised_ids_sha256": content_digest([r["example_id"] for r in supervised]),
         "evaluation_ids_sha256": content_digest([r["example_id"] for r in scoring]),
     }
-    return TaskData(task, role, supervised, scoring, eval_manifest["protocol"], identity)
+    protocol = eval_manifest["protocol"]
+    if truthfulqa_primary_metric and eval_pool == "truthfulqa_laser_pointwise":
+        protocol = {
+            **protocol,
+            "primary_metric": METRIC,
+            "aggregation": AGGREGATION,
+            "secondary_accuracy": "original_statement_mean_accuracy",
+        }
+        identity = {
+            **identity,
+            "source_protocol_sha256": identity["protocol_sha256"],
+            "protocol_sha256": content_digest(protocol),
+            "primary_metric": METRIC,
+            "aggregation": AGGREGATION,
+        }
+    return TaskData(task, role, supervised, scoring, protocol, identity)
 
 
 def load_task(path, task, role, *, variant=None, common_assessment=False):
@@ -487,7 +518,7 @@ def evaluate_task(model, tokenizer, data, *, batch_size=1):
                 sums.extend(part_sums)
                 counts.extend(part_counts)
         supervised_nll, supervised_tokens = math.fsum(sums), sum(counts)
-    return {
+    result = {
         "identity": data.identity,
         "tokenization": AnswerOnlyCollator(tokenizer).tokenization_metadata(),
         "rows": rows,
@@ -502,6 +533,12 @@ def evaluate_task(model, tokenizer, data, *, batch_size=1):
             "selection_ce": supervised_nll / supervised_tokens,
         },
     }
+
+    if data.protocol["primary_metric"] == METRIC:
+        aligned = aggregate_pointwise(rows, data.evaluation)
+        result.update(rows=aligned["rows"], tf_question_groups=aligned["tf_question_groups"])
+        result["metrics"].update(aligned["metrics"])
+    return result
 
 
 def token_audit(manifest, pools, tokenizer):

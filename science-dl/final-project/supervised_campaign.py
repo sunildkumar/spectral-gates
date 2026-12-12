@@ -835,17 +835,39 @@ def evaluation_profile(tokenizer, data, batch_size, *, plan, hardware, scope, sp
                 "reporting_rng.py",
                 "vendor/laser/src/intervention_qwen3_counterfact.py",
             )
+            + (
+                ("truthfulqa_tf.py",)
+                if data.protocol.get("primary_metric") == "truthfulqa_tf_correct_label_probability"
+                else ()
+            )
         },
     }
 
 
 def assessment(
-    model, tokenizer, manifest, pools, task, output, batch_size, spec=None, *, reuse=None
+    model,
+    tokenizer,
+    manifest,
+    pools,
+    task,
+    output,
+    batch_size,
+    spec=None,
+    *,
+    reuse=None,
+    truthfulqa_primary_metric=None,
 ):
     """Score fixed reference rows, keeping TruthfulQA's secondary variants separate."""
     results = {}
     for variant in TRUTHFUL if task == "truthfulqa" else (None,):
-        data = task_data(manifest, pools, task, "assessment", variant=variant)
+        data = task_data(
+            manifest,
+            pools,
+            task,
+            "assessment",
+            variant=variant,
+            truthfulqa_primary_metric=truthfulqa_primary_metric,
+        )
         measurement = measurement_configuration(batch_size, spec=spec)
         result = None
         evidence = {"verification_mode": "full_score", "full_rescore_performed": False}
@@ -1033,7 +1055,14 @@ def execute(
             if manifest["identity_sha256"] != plan["manifest_identity_sha256"]:
                 raise ValueError("Data contract identity changed")
             fit = task_data(manifest, pools, job["task"], "fitting")
-            selection = task_data(manifest, pools, job["task"], "selection_validation")
+            metric = job.get("truthfulqa_primary_metric")
+            selection = task_data(
+                manifest,
+                pools,
+                job["task"],
+                "selection_validation",
+                truthfulqa_primary_metric=metric,
+            )
             diagnostic_rows = fit.supervised[: job.get("fitting_diagnostic_limit")]
             report["fitting_diagnostic_membership"] = {
                 "rows": len(diagnostic_rows),
@@ -1441,7 +1470,12 @@ def execute(
                         lambda: {
                             variant or job["task"]: score_profile(
                                 task_data(
-                                    manifest, pools, job["task"], "assessment", variant=variant
+                                    manifest,
+                                    pools,
+                                    job["task"],
+                                    "assessment",
+                                    variant=variant,
+                                    truthfulqa_primary_metric=metric,
                                 )
                             )
                             for variant in variants
@@ -1464,6 +1498,7 @@ def execute(
                         output / "assessment/selected",
                         job["evaluation_batch"],
                         **({} if spec is None else {"spec": spec}),
+                        truthfulqa_primary_metric=metric,
                     )
                 if verify_replay or mode == "fit":
                     handle.restore()
@@ -1496,6 +1531,7 @@ def execute(
                         job["evaluation_batch"],
                         **({} if spec is None else {"spec": spec}),
                         reuse=assessment_reuse,
+                        truthfulqa_primary_metric=metric,
                     )
                 if verify_replay:
                     replay = RecoveryProbe(output, boundary=max(1, resume_step), replay=True)
@@ -1566,6 +1602,7 @@ def execute(
                         job["evaluation_batch"],
                         Path(plan["contract"]["path"]).parent / "baseline-plan.json",
                         **({} if spec is None else {"spec": spec}),
+                        truthfulqa_primary_metric=metric,
                     )
             if handle is not None:
                 handle.restore()
@@ -1616,17 +1653,38 @@ def execute(
     return report
 
 
-def baseline(model, tokenizer, manifest, pools, task, output, batch_size, plan_path, spec=None):
+def baseline(
+    model,
+    tokenizer,
+    manifest,
+    pools,
+    task,
+    output,
+    batch_size,
+    plan_path,
+    spec=None,
+    *,
+    truthfulqa_primary_metric=None,
+):
     """Reuse complete identity-bound predictions; otherwise measure the whole role."""
     plan = json.loads(Path(plan_path).read_text()) if spec is None else None
     results = {}
     for variant in TRUTHFUL if task == "truthfulqa" else (task,):
         data = task_data(
-            manifest, pools, task, "assessment", variant=variant if task == "truthfulqa" else None
+            manifest,
+            pools,
+            task,
+            "assessment",
+            variant=variant if task == "truthfulqa" else None,
+            truthfulqa_primary_metric=truthfulqa_primary_metric,
         )
         entry = plan["tasks"][variant] if plan is not None else None
         reuse = entry["assessment"] if entry is not None else {"status": "new-model-control"}
-        if spec is None and reuse["status"] == "reused-complete":
+        if (
+            spec is None
+            and reuse["status"] == "reused-complete"
+            and not (truthfulqa_primary_metric and variant == "truthfulqa_laser_pointwise")
+        ):
             if reuse["identity"] != data.identity:
                 raise ValueError("Reused baseline membership mismatch")
             with checked(entry["predictions"]).open() as stream:

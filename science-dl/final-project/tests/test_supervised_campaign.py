@@ -201,11 +201,12 @@ def cpu_executor(tmp_path, monkeypatch, *, failed=None):
     monkeypatch.setattr(campaign, "hardware", lambda device: {"device": "cpu-fixture"})
     monkeypatch.setattr(campaign, "verify_snapshot", lambda plan: None)
     monkeypatch.setattr(campaign, "load_contract", lambda path: (manifest, {}))
-    monkeypatch.setattr(
-        campaign,
-        "task_data",
-        lambda manifest, pools, task, role: fit if role == "fitting" else selection,
-    )
+
+    def frozen_task(manifest, pools, task, role, *, truthfulqa_primary_metric=None):
+        assert truthfulqa_primary_metric is None  # This fixture exercises legacy MC2 selection.
+        return fit if role == "fitting" else selection
+
+    monkeypatch.setattr(campaign, "task_data", frozen_task)
     monkeypatch.setattr(campaign.qg, "load_pretrained", lambda: (model, CharacterTokenizer()))
 
     def install(model, root, formulation):
