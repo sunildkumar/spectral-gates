@@ -7,7 +7,7 @@ from collections import defaultdict
 from pathlib import Path
 from statistics import mean
 
-from evaluate import BENCHMARKS, SPECIALISTS, WORKERS, digest, read
+from evaluate import BENCHMARKS, SPECIALISTS, SPECS, WORKERS, digest, read
 
 
 def load_examples(path, metric, expected):
@@ -22,12 +22,14 @@ def load_examples(path, metric, expected):
     return [tuple(row[key] for key in keys) for row in rows], values
 
 
-def summarize(root):
+def summarize(root, sizes=SPECS):
     result = defaultdict(dict)
     arm_dirs = defaultdict(dict)
     trials = {}
     shard_digests = {}
     for index, (size, names) in enumerate(WORKERS):
+        if size not in sizes:
+            continue
         directory = root / f"shard{index}"
         path = directory / "result.json"
         shard = read(path)
@@ -90,8 +92,9 @@ def summarize(root):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
+    parser.add_argument("--size", choices=SPECS, action="append")
     args = parser.parse_args()
-    print(json.dumps(summarize(args.root), indent=2, allow_nan=False))
+    print(json.dumps(summarize(args.root, args.size or SPECS), indent=2, allow_nan=False))
 
 
 if __name__ == "__main__":

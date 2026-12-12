@@ -1,6 +1,6 @@
 # Zero-shot evaluation of the joint independent gates
 
-Do independent gates jointly trained on eight tasks improve performance on benchmarks outside those eight tasks? We use the previously selected Ticket 036 gates at Qwen3-0.6B and 1.7B. At each size, we compare the joint gate with the dense checkpoint and the eight independently task-trained gates. All checkpoints were selected before this evaluation. The normalized T/F-selected TruthfulQA specialists match the Task 036 and FineWeb comparison. This evaluation does not establish whether the benchmark examples appeared in Qwen pretraining.
+Do independent gates jointly trained on eight tasks improve performance on benchmarks outside those eight tasks? We use the previously selected Ticket 036 gates at Qwen3-0.6B and 1.7B. At each size, we compare the joint gate with the dense checkpoint and the eight independently task-trained gates. All checkpoints were selected before this evaluation. The normalized T/F-selected TruthfulQA specialists match the Ticket 036 and FineWeb comparison. This evaluation does not establish whether the benchmark examples appeared in Qwen pretraining.
 
 ## Evaluation protocol
 
@@ -20,9 +20,19 @@ The archived model specifications, selected checkpoints, and original reports ar
 
 ```bash
 bash /path/to/frozen/run-worker.sh SHARD PHYSICAL_GPU /path/to/run/shardSHARD
-python summarize.py /path/to/run
+uv run --no-project --python 3.13 python summarize.py /path/to/run
 ```
 
 Shards 0 and 1 cover 0.6B, and shards 2 and 3 cover 1.7B. The launcher checks that it is on BS1 and that the requested physical GPU is one of 0–3 before acquiring the existing worker lock. The evaluator checks the device UUID, GPU process table, and previous lease before CUDA use. Use a fresh output directory for each run.
 
-The CPU preflight read all 18 checkpoint digests and all three complete benchmark splits. A six-example CPU integration with the actual 0.6B dense and joint models verified the scoring, the selected gate reloads, and bitwise dense restoration. The full benchmark results are pending GPU evaluation.
+The CPU preflight read all 18 checkpoint digests and all three complete benchmark splits. A six-example CPU integration with the actual 0.6B dense and joint models verified the scoring, the selected gate reloads, and bitwise dense restoration. The full run uses immutable snapshot `a035451e87b5` and writes to the shared archive at `ticket036/unseen-eval-v1/run-01`. The two workers were admitted sequentially by size on BS1 GPUs 0 and 1.
+
+## Verified 0.6B results
+
+| Benchmark | Dense (%) | Joint (%) | Joint − dense (pp) | Specialist mean (%) | Specialist range (%) | Joint − specialist mean (pp) |
+|---|---:|---:|---:|---:|---:|---:|
+| ARC-Easy | 57.95 | 62.29 | +4.34 | 60.19 | 52.02–69.19 | +2.10 |
+| HellaSwag | 53.75 | 43.28 | −10.48 | 46.28 | 38.43–52.25 | −3.00 |
+| WinoGrande | 58.72 | 54.62 | −4.10 | 56.90 | 54.54–59.27 | −2.28 |
+
+The joint gate improved on ARC-Easy relative to dense and the specialist average, with lower accuracy on the other two benchmarks. The [paired audit](results-0.6b.json) includes the eight specialist scores, the direction of discordant dense/joint answers, and both shard report digests. Both shards verified bitwise dense restoration. The 1.7B comparison is in progress.
