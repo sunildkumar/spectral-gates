@@ -25,8 +25,10 @@ uv is already installed. Use `uv run`, not bare system `python` or standalone
 `pip`, for project scripts and checks. A missing import may mean the command used
 the wrong environment, not that the project lacks the dependency.
 
-Maintain two environment roles: `.venv` for general work and `.venv-laser` for
-the original LASER implementation. Do not create ticket-specific environments.
+Maintain two durable environment roles: `.venv` for general work and `.venv-laser`
+for the original LASER implementation. Avoid permanent ticket-specific
+environments; temporary isolated environments for dependency compatibility tests
+are allowed as described below.
 The owner approved current PyTorch/Transformers for general work while preserving
 LASER's validated versions.
 
@@ -59,6 +61,31 @@ code, declare required dependencies with `uv add` (or `uv add --group dev` for
 development tools) and commit both dependency files. Do not use `--with` to
 silently override the project's validated PyTorch/Transformers versions.
 
+### Missing dependencies while jobs are running
+
+Protect running jobs from environment changes; do not restrict new work to the
+packages already installed. Never synchronize, switch dependency groups, or
+install into an environment used by an active job. On shared storage, this
+includes jobs on every host using that same environment path.
+
+First verify the intended interpreter and dependency declarations. If a needed
+package is absent, check its compatibility using a pinned
+`uv run --no-sync --with "package==version"` invocation or a temporary isolated
+uv environment.
+For the latter, use a unique scratch path with `uv venv` and `uv sync --locked`
+against the intended project configuration; set `UV_PROJECT_ENVIRONMENT` to that
+path explicitly. Resolve and test additions there rather than modifying the
+active environment. Record commands and actual package versions, including the
+core ML stack; do not silently upgrade or downgrade it to satisfy an addition.
+
+Temporary compatibility environments are permitted even when another ticket is
+running. Clean them up when no longer used, retaining reproducible dependency
+declarations and evidence. For maintained code, use `uv add --no-sync` to prepare
+dependency and lockfile changes on the feature branch without touching the
+active environment. Test them in isolation and defer synchronization of the
+active environment until its users release it. Environment isolation does not authorize
+GPU execution or a change to the experimental protocol.
+
 LASER's CUDA runtime uses the separate `.venv-laser` and mutually exclusive
 `laser` group. From the project directory:
 
@@ -75,6 +102,28 @@ multiple PyTorch groups together. LASER retains PyTorch 2.8.0+cu126 and Transfor
 See [the environment overview](README.md#python-environments) and
 [LASER commands](experiments/laser/README.md#commands) for full setup.
 These examples explain environment selection; they do not authorize GPU runs.
+
+## Use established implementations for standard methods
+
+Prefer maintained libraries for established algorithms and infrastructure.
+For example, implement the LoRA baseline using Hugging Face PEFT and integrate
+it with the shared trainer; do not write replacement LoRA adapters merely
+because PEFT is missing from the current environment. A missing package is a
+dependency setup problem, not evidence that a custom implementation is needed.
+
+Before substantial implementation, identify the library/API, compatibility
+requirements, and how missing dependencies will be tested without disrupting
+running work. Custom code is appropriate for the novel research contribution,
+necessary integration, or an explicitly requested reference implementation. A
+replacement for an established library requires a concrete limitation supported
+by inspection or a compatibility test, not convenience or an assumption.
+
+If instructions appear to prevent using the appropriate library, report the
+specific conflict to the orchestrator (or owner when working directly) and
+resolve it before substituting a custom implementation. Continue independent
+work where possible. Authors, reviewers, and orchestrators must check this
+implementation choice as well as correctness: passing tests alone do not
+justify an unnecessary replacement library.
 
 ## Experiment compute budgets
 
