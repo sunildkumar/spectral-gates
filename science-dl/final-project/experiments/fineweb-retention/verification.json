@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "arms": 8,
+  "documents_per_arm": 2048,
+  "chunks_per_arm": 3904,
+  "target_tokens_per_arm": 1430285,
+  "base_and_gate_chunk_target_pairing": "exact",
+  "chunk_document_and_summary_reconciliation": "passed",
+  "checked_runtime_settings_and_input_hashes": true,
+  "exact_reload_and_dense_restoration": true,
+  "summary": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket043/run-v4/full/summary.json",
+    "sha256": "9fcbeda6259cc6a6d4b4fcd592b449b030ebf356182f9bfd4007c15b9e5974bd"
+  },
+  "qualification": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket043/run-v4/qualification/qualification.json",
+    "sha256": "5b682cc66a227f778d5288c24a61a88040a028ae6f94576f8267b1bd9cfe74e7"
+  }
+}

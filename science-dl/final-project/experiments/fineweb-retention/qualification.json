@@ -1,0 +1,34 @@
+{
+  "status": "passed",
+  "task": "truthfulqa",
+  "checkpoint": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/truthfulqa-tf-followup-2026-11-01/native-COREWEAVE-r1/0.6B-independent-B1gpu4-r1/fit/truthfulqa-tf-independent/fit/best/gates.pt",
+    "sha256": "94e17c04d5a4c122dde0bbb2e303700eabc0af9fcadc871d83635ed2065a0f79"
+  },
+  "prefix": {
+    "example_ids": [
+      "<urn:uuid:5c2cac9e-2fda-4194-959b-6ede0668ad2a>:0",
+      "<urn:uuid:5c2cac9e-2fda-4194-959b-6ede0668ad2a>:511",
+      "<urn:uuid:095340b9-8a67-45ac-afb3-250bec8e3efd>:0"
+    ],
+    "valid_targets": [
+      511,
+      183,
+      326
+    ],
+    "nll_sums": [
+      1444.1725264808629,
+      683.6835002984299,
+      1053.2452986467397
+    ],
+    "native_token_mean_ce": 3.1187267303466797,
+    "explicit_token_mean_ce": 3.118726789633365,
+    "absolute_error": 5.928668533883297e-08,
+    "tolerance": 1e-05,
+    "exact_repeat": true
+  },
+  "gated_state_sha256": "e20c97daf4878d9acb7f1fa09570c770c46b59419857be6d1c57021684b889d5",
+  "exact_reload_prefix": true,
+  "dense_restored": true,
+  "full_scoring_performed": false
+}
