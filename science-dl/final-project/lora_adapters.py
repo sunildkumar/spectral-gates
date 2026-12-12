@@ -88,8 +88,10 @@ class LoRAHandle:
         return self.model
 
 
-def install_lora(model, *, require_pinned_shapes=True, rank=1):
-    """Freeze the backbone and adapt every gate/up/down MLP projection.
+def install_lora(model, *, require_pinned_shapes=True, rank=1, target_paths=None):
+    """Freeze the backbone and adapt the declared gate/up/down MLP projections.
+
+    Omit the target list to adapt every MLP projection in layer order.
 
     Production requires the pinned 28-layer, 1024/3072-dimensional architecture.
     Tiny Qwen fixtures may explicitly waive only that shape/count check.
@@ -100,25 +102,30 @@ def install_lora(model, *, require_pinned_shapes=True, rank=1):
         raise ValueError("Model already contains LoRA")
     qg._validate_model(model, qg.REVISION)
     peft = peft_library()
-    paths = [
+    eligible = [
         f"model.layers.{layer}.mlp.{projection}"
         for layer in range(model.config.num_hidden_layers)
         for projection in qg.PROJECTIONS
     ]
+    paths = eligible if target_paths is None else list(target_paths)
+    if not paths or len(paths) != len(set(paths)) or not set(paths) <= set(eligible):
+        raise ValueError("LoRA targets must be a nonempty list of distinct full MLP paths")
     originals = {path: model.get_submodule(path) for path in paths}
     if any(not isinstance(module, nn.Linear) for module in originals.values()):
         raise ValueError("All LoRA targets must be dense linear modules")
     shapes = {path: list(module.weight.shape) for path, module in originals.items()}
     count = sum(sum(shape) for shape in shapes.values())
     if require_pinned_shapes and (
-        len(paths) != 84
-        or count != 344064
+        len(eligible) != 84
+        or count != 4096 * len(paths)
         or any(
             shape != ([1024, 3072] if path.endswith("down_proj") else [3072, 1024])
             for path, shape in shapes.items()
         )
     ):
-        raise ValueError("Expected all 84 pinned MLP shapes and 344064 rank-one parameters")
+        raise ValueError(
+            "Expected the 84 pinned MLP locations and 4096 rank-one parameters per target"
+        )
     count *= rank
     identity = {
         "family": "lora",
@@ -187,9 +194,10 @@ def install_lora(model, *, require_pinned_shapes=True, rank=1):
 class LoRACheckpoints:
     """Load adapter-only state after verifying the exact frozen model identity."""
 
-    def __init__(self, *, require_pinned_shapes=True, rank=1):
+    def __init__(self, *, require_pinned_shapes=True, rank=1, target_paths=None):
         self.require_pinned_shapes = require_pinned_shapes
         self.rank = rank
+        self.target_paths = None if target_paths is None else tuple(target_paths)
 
     def snapshot(self, handle):
         handle.adapter_parameters()
@@ -210,7 +218,10 @@ class LoRACheckpoints:
         devices = sorted({p.device.index for p in model.parameters() if p.is_cuda})
         with torch.random.fork_rng(devices=devices):
             handle = install_lora(
-                model, require_pinned_shapes=self.require_pinned_shapes, rank=self.rank
+                model,
+                require_pinned_shapes=self.require_pinned_shapes,
+                rank=self.rank,
+                target_paths=self.target_paths,
             )
         try:
             if handle.manifest != snapshot["manifest"]:

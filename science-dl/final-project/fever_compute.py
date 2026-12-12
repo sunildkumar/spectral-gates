@@ -10,6 +10,7 @@ import contextlib
 import json
 import math
 import os
+import random
 import time
 from collections import Counter
 from pathlib import Path
@@ -27,6 +28,7 @@ from referenced_factors import ReferencedFactors
 from spectral_gating import SpectralLinear
 from supervised_campaign import build_task, expected_exposure, hardware, install_factors, lease
 from supervised_tasks import ROLES, TaskData, evaluate_task, gold_responses, load_contract, select
+from supervised_training import ExposurePolicy, ScoreProgress
 
 RANK_FRACTIONS = (0.01, 0.05, 0.1, 0.2, 0.6, 0.8, 0.9)
 METHODS = ("independent", "lora-r1", "lora-r8")
@@ -34,6 +36,20 @@ MODEL_PATHS = tuple(
     f"model.layers.{layer}.mlp.{name}" for layer in reversed(range(28)) for name in qg.PROJECTIONS
 )
 LEARNING_RATES = {"independent": 0.3, "lora-r1": 0.001, "lora-r8": 0.001}
+PLACEMENT_FILE = Path(__file__).parent / "experiments/fever-matched-lora/placements.json"
+PLACEMENT_SHA256 = "976bc9ff420a937974a959791956a7232b9f123ce7a929663e62459b8026c478"
+FULL_FEVER_SPLIT_SHA256 = "b180948b8595c3296330b75e80f928ecb850b44c015c035bcfe4fdeb3f9f3bde"
+
+
+def placement(seed):
+    """Read a frozen random placement and verify its ordered draw on the 039 universe."""
+    if file_digest(PLACEMENT_FILE) != PLACEMENT_SHA256:
+        raise ValueError("Frozen FEVER placement file changed")
+    draws = read(PLACEMENT_FILE)
+    paths = draws["draws"][str(seed)]
+    if paths != random.Random(seed).sample(sorted(MODEL_PATHS), 21):
+        raise ValueError("FEVER placement does not replay on the canonical universe")
+    return {"seed": seed, "sha256": PLACEMENT_SHA256, "paths": paths}
 
 
 def publish(path, value):
@@ -233,7 +249,8 @@ class Measurements(TrainerCallback):
         self.total = 0
 
     def on_train_begin(self, args, state, control, **kwargs):
-        self.trainer.validate()
+        if self.trainer.score_progress is None:
+            self.trainer.validate()
 
     def on_step_end(self, args, state, control, **kwargs):
         cost = self.trainer.costs.drain() | {"adam_estimate": 16 * self.parameter_count}
@@ -256,7 +273,17 @@ def score(model, tokenizer, data, batch):
     return evaluate_task(model, tokenizer, data, batch_size=batch)["metrics"]
 
 
-def learn(method, model, tokenizer, fit, validation, test, args, output):
+def paired_assessment(model, tokenizer, data, batch):
+    """Keep only the assessment identities and per-example scores used for pairing."""
+    result = evaluate_task(model, tokenizer, data, batch_size=batch)
+    result["rows"] = [
+        {key: row[key] for key in ("example_id", "group_id", "primary_score")}
+        for row in result["rows"]
+    ]
+    return result
+
+
+def learn(method, model, tokenizer, fit, validation, test, args, output, draw=None):
     if method == "independent":
         handle, factors = install_factors(model, args.factors, method)
         codec = ReferencedFactors(
@@ -266,18 +293,32 @@ def learn(method, model, tokenizer, fit, validation, test, args, output):
         digest = frozen_digest
     else:
         rank = int(method.rsplit("r", 1)[1])
-        handle = install_lora(model, rank=rank)
-        codec = LoRACheckpoints(rank=rank)
+        targets = None if draw is None else draw["paths"]
+        handle = install_lora(model, rank=rank, target_paths=targets)
+        codec = LoRACheckpoints(rank=rank, target_paths=targets)
         from lora_adapters import backbone_digest
 
         digest = backbone_digest
     before_training = digest(model)
     count = sum(value.numel() for _, value in handle.gate_parameters())
-    if count != {"independent": 86016, "lora-r1": 344064, "lora-r8": 2752512}[method]:
+    expected_count = (
+        {"independent": 86016, "lora-r1": 344064, "lora-r8": 2752512}[method]
+        if draw is None
+        else 86016
+    )
+    if count != expected_count:
         raise RuntimeError("Trainable parameter count differs from the protocol")
+    verify_full = draw is not None or args.early_stop
+
+    def intervention():
+        return dict(handle.gate_parameters())
+
+    initial_state = content_digest(intervention()) if verify_full else None
     task = build_task(
         fit, validation, tokenizer, output / "validation.jsonl", batch_size=args.batch
     )
+    policy = ExposurePolicy() if args.early_stop else None
+    resolved = policy.resolve(len(task.fitting), 8, 16) if policy else None
     config = RunConfig(
         initialization_seed=11,
         training_seed=13,
@@ -286,10 +327,10 @@ def learn(method, model, tokenizer, fit, validation, test, args, output):
         scheduler="cosine",
         microbatch_size=8,
         accumulation_steps=16,
-        max_steps=args.steps,
-        save_steps=50,
+        max_steps=resolved["max_steps"] if resolved else args.steps,
+        save_steps=resolved["updates_per_epoch"] if resolved else 50,
         save_total_limit=2,
-        validation_steps=0,
+        validation_steps=resolved["validation_steps"] if resolved else 0,
     )
     trainer = CountedTrainer(
         handle=handle,
@@ -302,18 +343,78 @@ def learn(method, model, tokenizer, fit, validation, test, args, output):
         selection_loss_metric="selection_ce",
         checkpoint_io=codec,
         metadata=task.identity,
+        selection_policy=policy,
     )
     trainer.costs = ForwardCosts(model)
-    measurements = Measurements(trainer, output, validation_steps(args.steps), count)
+    measurements = Measurements(
+        trainer, output, [] if policy else validation_steps(args.steps), count
+    )
     trainer.add_callback(measurements)
     start = time.perf_counter()
     trainer.train()
     trainer.costs.close()
-    if trainer.state.global_step != args.steps or digest(model) != before_training:
-        raise RuntimeError("Fitting failed the budget or frozen-state verification")
-    if [0, *(row["step"] for row in measurements.observed)] != validation_steps(args.steps):
-        raise RuntimeError("Observed validation schedule differs from the frozen cadence")
-    replay = expected_exposure(task.fitting, task.collator, config, args.steps)
+    steps = trainer.state.global_step
+    if digest(model) != before_training:
+        raise RuntimeError("Fitting changed frozen model state")
+    if policy:
+        with (output / "validation.jsonl").open() as stream:
+            observations = [json.loads(line) for line in stream]
+        cadence = [0, *range(config.validation_steps, steps, config.validation_steps), steps]
+        if [row["step"] for row in observations] != cadence:
+            raise RuntimeError("Validation measurements differ from the exposure cadence")
+        progress = ScoreProgress(policy, len(task.fitting))
+        for row in observations:
+            step = row["step"]
+            epoch, within = divmod(step, resolved["updates_per_epoch"])
+            examples = epoch * len(task.fitting) + (
+                within * config.microbatch_size * config.accumulation_steps
+            )
+            metrics = row["result"]["metrics"]
+            stopped = progress.observe(metrics["primary_score"], examples, step)
+            if stopped and step != steps:
+                raise RuntimeError("Training continued after the replayed early stop")
+            if step:
+                cost = read(output / "step-costs" / f"{step:03d}.json")
+                measurements.observed.append(
+                    dict(cost, accuracy=metrics["primary_score"], ce=metrics["selection_ce"])
+                )
+        if progress.state != trainer.score_progress.state or (
+            not stopped and steps != config.max_steps
+        ):
+            raise RuntimeError("Training stopped outside the exposure policy")
+        candidates = [(row["result"]["metrics"], row["step"]) for row in observations]
+        best, best_step = min(
+            candidates,
+            key=lambda item: (-item[0]["primary_score"], item[0]["selection_ce"], item[1]),
+        )
+        if trainer.selection != {
+            "step": best_step,
+            "primary_score": best["primary_score"],
+            "selection_ce": best["selection_ce"],
+        }:
+            raise RuntimeError("Selected checkpoint differs from validation replay")
+    elif steps != args.steps or [
+        0,
+        *(row["step"] for row in measurements.observed),
+    ] != validation_steps(args.steps):
+        raise RuntimeError("Fitting failed the fixed budget or frozen validation cadence")
+    verification = None
+    if verify_full:
+        installed = intervention()
+        optimized = {id(p) for group in trainer.optimizer.param_groups for p in group["params"]}
+        verification = {
+            "exact_target_paths": (
+                list(handle.module_paths) == draw["paths"]
+                if draw is not None
+                else set(handle.module_paths) == set(MODEL_PATHS)
+            ),
+            "adapter_only_optimizer": optimized == {id(p) for p in installed.values()},
+            "finite_adapters": all(bool(value.isfinite().all()) for value in installed.values()),
+            "at_least_one_adapter_changed": content_digest(installed) != initial_state,
+        }
+        if not all(verification.values()):
+            raise RuntimeError(f"FEVER intervention verification failed: {verification}")
+    replay = expected_exposure(task.fitting, task.collator, config, steps)
     if replay["ids"] != trainer.data_trace or replay["input_tokens"] != trainer.input_tokens:
         raise RuntimeError("Committed train order or input token coverage differs from replay")
     handle.restore()
@@ -324,7 +425,25 @@ def learn(method, model, tokenizer, fit, validation, test, args, output):
     for key in ("primary_score", "selection_ce"):
         if not math.isclose(metrics[key], trainer.selection[key], rel_tol=1e-6, abs_tol=1e-6):
             raise RuntimeError("Reload changed the selected validation result")
-    test_metrics = score(model, tokenizer, test, args.batch) if test else None
+    assessment_ref = None
+    if verify_full:
+        selected_path = output / "fit/best/gates.pt"
+        saved = torch.load(selected_path, map_location="cpu", weights_only=True)
+        verification["exact_selected_reload"] = (
+            content_digest(saved)
+            == content_digest(trainer.selection_gates)
+            == content_digest(codec.snapshot(reloaded))
+        )
+        if not verification["exact_selected_reload"]:
+            raise RuntimeError("Selected FEVER intervention did not reload exactly")
+        if test is not None:
+            assessment = paired_assessment(model, tokenizer, test, args.batch)
+            path = output / "assessment.json"
+            publish(path, assessment)
+            assessment_ref = {"path": str(path.resolve()), "sha256": file_digest(path)}
+        test_metrics = None if test is None else assessment["metrics"]
+    else:
+        test_metrics = score(model, tokenizer, test, args.batch) if test else None
     reloaded.restore()
     publish(
         output / "result.json",
@@ -337,12 +456,34 @@ def learn(method, model, tokenizer, fit, validation, test, args, output):
             "selection": trainer.selection,
             "test": test_metrics,
             "training_flops": measurements.total,
-            "mean_flops_per_step": measurements.total / args.steps,
+            "mean_flops_per_step": measurements.total / steps,
             "examples_seen": len(trainer.data_trace),
             "ordered_ids_sha256": content_digest(trainer.data_trace),
             "ordered_input_tokens": trainer.input_tokens,
             "seconds": time.perf_counter() - start,
-        },
+        }
+        | (
+            {}
+            if not verify_full
+            else {
+                "placement": draw,
+                "checks": verification,
+                "assessment": assessment_ref,
+                "split_sha256": FULL_FEVER_SPLIT_SHA256,
+                "selection_step": trainer.selection["step"],
+                "selected_checkpoint_sha256": file_digest(output / "fit/best/gates.pt"),
+                **(
+                    {
+                        "exposure_policy": vars(policy),
+                        "resolved_policy": resolved,
+                        "score_progress": progress.state,
+                        "stop_reason": progress.state["stop_reason"] or "epoch_cap",
+                    }
+                    if policy
+                    else {}
+                ),
+            }
+        ),
     )
 
 
@@ -510,7 +651,20 @@ def main():
     parser.add_argument("--workers", type=positive, default=1)
     parser.add_argument("--worker", type=int, default=0)
     parser.add_argument("--smoke", action="store_true")
+    parser.add_argument("--early-stop", action="store_true")
+    parser.add_argument("--placement-seed", type=int, choices=(4101, 4102, 4103))
     args = parser.parse_args()
+    draw = None
+    if args.early_stop and (
+        args.smoke
+        or args.method not in ("independent", "lora-r1")
+        or file_digest(args.manifest) != FULL_FEVER_SPLIT_SHA256
+    ):
+        parser.error("early stopping requires full FEVER and independent or rank-1 LoRA")
+    if args.placement_seed is not None:
+        if args.method != "lora-r1" or file_digest(args.manifest) != FULL_FEVER_SPLIT_SHA256:
+            parser.error("random placements require rank-1 LoRA and the byte-exact 039 FEVER split")
+        draw = placement(args.placement_seed)
     manifest, pool, rows = split_manifest(args.source)
     if args.method == "prepare":
         publish(args.manifest, manifest)
@@ -529,7 +683,14 @@ def main():
     output = args.output
     output.mkdir(parents=True, exist_ok=True)
     device = {"host": args.host, "uuid": args.uuid}
-    with lease(args.lease_root, device, f"039/{output.parent.name}/{args.method}/{args.worker}"):
+    job = (
+        f"041/{output.parent.name}/{args.method}"
+        if args.early_stop and draw is None
+        else f"039/{output.parent.name}/{args.method}/{args.worker}"
+        if draw is None
+        else f"041/{output.parent.name}/placement-{args.placement_seed}"
+    )
+    with lease(args.lease_root, device, job):
         try:
             details = hardware(device)
             publish(output / f"hardware-{args.worker}.json", details)
@@ -544,7 +705,7 @@ def main():
                 laser(model, tokenizer, validation, test, args, output)
             else:
                 fit = data_for(manifest, pool, rows, "fitting", smoke=args.smoke)
-                learn(args.method, model, tokenizer, fit, validation, test, args, output)
+                learn(args.method, model, tokenizer, fit, validation, test, args, output, draw)
         except BaseException as error:
             publish(
                 output / f"failure-{args.worker}.json",

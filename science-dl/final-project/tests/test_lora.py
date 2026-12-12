@@ -299,3 +299,34 @@ def test_plan_keeps_eight_task_contracts_but_no_gate_lr_or_device(tmp_path, monk
     campaign.write_json(path, gate_plan)
     with pytest.raises(ValueError, match="Gate plan identity"):
         lc.make_plan(path, tmp_path / "bad", "fixture")
+
+
+def test_explicit_lora_targets_and_selected_reload():
+    base = model()
+    paths = ["model.layers.1.mlp.up_proj", "model.layers.0.mlp.down_proj"]
+    frozen = backbone_digest(base)
+    with pytest.raises(ValueError, match="distinct full MLP paths"):
+        install_lora(base, require_pinned_shapes=False, target_paths=[paths[0], paths[0]])
+    with pytest.raises(ValueError, match="distinct full MLP paths"):
+        install_lora(base, require_pinned_shapes=False, target_paths=["up_proj"])
+    handle = install_lora(base, require_pinned_shapes=False, target_paths=paths)
+    assert handle.module_paths == paths
+    assert sum(p.numel() for _, p in handle.adapter_parameters()) == 2 * (8 + 12)
+    assert backbone_digest(base) == frozen
+    codec = LoRACheckpoints(require_pinned_shapes=False, target_paths=paths)
+    with torch.no_grad():
+        current = dict(handle.adapter_parameters())
+        next(p for name, p in current.items() if ".lora_B." in name).fill_(0.25)
+    snapshot = codec.snapshot(handle)
+    handle.restore()
+    with pytest.raises(ValueError, match="targets or adaptation identity mismatch"):
+        LoRACheckpoints(require_pinned_shapes=False).load(base, snapshot)
+    assert not hasattr(base, "peft_config")
+    reloaded = codec.load(base, snapshot)
+    assert reloaded.module_paths == paths
+    assert all(
+        torch.equal(value, codec.snapshot(reloaded)["adapters"][name])
+        for name, value in snapshot["adapters"].items()
+    )
+    reloaded.restore()
+    assert backbone_digest(base) == frozen
