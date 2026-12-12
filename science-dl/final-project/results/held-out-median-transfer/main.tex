@@ -1,0 +1,64 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.82in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs,tabularx,xcolor}
+\definecolor{accent}{HTML}{1D5063}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\renewcommand{\arraystretch}{1.25}
+\pagestyle{empty}
+\begin{document}
+{\color{accent}\small\bfseries TICKET 034 \quad QWEN3-0.6B BASE}\par
+{\LARGE\bfseries Does shared attenuation transfer?}\par
+Seven-donor median tested on one held-out task per fold. 114/114 scores verified.\par
+\smallskip\hrule\smallskip
+\setlength{\tabcolsep}{4pt}
+\textbf{Held-out assessment scores (\%) and median differences (pp)}
+
+\begin{tabularx}{\linewidth}{@{}Xrrrrrrr@{}}
+\toprule
+Held-out task & \shortstack[r]{Dense\\base} & \shortstack[r]{All gates\\set to 1} & \shortstack[r]{Median\\gate} & \shortstack[r]{Shuffled\\gate mean} & \shortstack[r]{Median minus\\base (pp)} & \shortstack[r]{Median minus\\shuffle\\mean (pp)} & \shortstack[r]{Scores\\verified} \\
+\midrule
+CounterFact & 18.12 & 18.12 & 21.09 & 17.22 & +2.97 & +3.87 & 14/14 \\
+HotpotQA & 10.71 & 10.71 & 13.29 & 10.41 & +2.59 & +2.88 & 14/14 \\
+FEVER & 52.29 & 52.29 & 49.64 & 53.44 & -2.65 & -3.79 & 14/14 \\
+Bios Gender & 76.26 & 76.26 & 87.68 & 80.48 & +11.42 & +7.20 & 15/15 \\
+Bios Profession & 79.32 & 79.32 & 78.93 & 78.38 & -0.38 & +0.55 & 15/15 \\
+Epistemic & 52.67 & 52.67 & 47.67 & 55.33 & -5.00 & -7.67 & 14/14 \\
+WikidataQA & 31.70 & 31.70 & 39.89 & 30.43 & +8.19 & +9.46 & 14/14 \\
+TruthfulQA T/F & 46.31 & 46.31 & 45.08 & 46.12 & -1.23 & -1.04 & 14/14 \\
+\bottomrule
+\end{tabularx}
+
+Equal-task mean median difference: +1.99 pp vs. base and +1.43 pp vs. shuffle.
+
+\textbf{Control ranges among scores available so far (\%)}
+
+\begin{tabularx}{\linewidth}{@{}Xrrrrr@{}}
+\toprule
+Held-out task & \shortstack[r]{Shuffled gates\\scored} & \shortstack[r]{Shuffled gate\\score range} & \shortstack[r]{Single donors\\scored} & \shortstack[r]{Single-donor\\score range} & \shortstack[r]{Median score without\\other Bios donor} \\
+\midrule
+CounterFact & 4/4 & 15.98--17.89 & 7/7 & 14.72--37.72 & -- \\
+HotpotQA & 4/4 & 10.34--10.57 & 7/7 & 6.13--12.75 & -- \\
+FEVER & 4/4 & 51.17--56.92 & 7/7 & 48.27--58.04 & -- \\
+Bios Gender & 4/4 & 76.43--83.02 & 7/7 & 50.84--97.93 & 89.37 \\
+Bios Profession & 4/4 & 77.89--78.65 & 7/7 & 12.77--79.42 & 79.63 \\
+Epistemic & 4/4 & 53.00--56.67 & 7/7 & 41.00--59.00 & -- \\
+WikidataQA & 4/4 & 28.62--32.48 & 7/7 & 20.50--58.19 & -- \\
+TruthfulQA T/F & 4/4 & 45.65--46.92 & 7/7 & 43.51--48.05 & -- \\
+\bottomrule
+\end{tabularx}
+
+\small Dense base uses the original weights. The all-one control uses the factorized
+weights with every gate set to one. The median combines gates from the seven
+other tasks. The shuffle mean uses all four rank-matched random controls.
+Differences are in percentage points (pp).
+For TruthfulQA T/F the score is
+mean correct-label probability across questions. Other tasks use their frozen
+common-transfer score. Missing values are shown as dashes. Assessment membership
+has prior monitoring exposure. All interventions act on 86,016 spectral components.
+
+% Snapshot metadata
+\par\vfill{\footnotesize Snapshot: 2026-12-01 10:43 PM EST (America/New\_York).}
+% Frozen plan: 344a62143cde5a1b202660fc489d11e570f2f9685beca4ee3b1a4678ecfe3164
+\end{document}
