@@ -1,0 +1,42 @@
+{
+  "kind": "verified_subset_from_failed_worker",
+  "plan": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket043/scaling/r1/4B.json",
+    "sha256": "f1e78f57cef75d1c735593841f4d2beaef7578dca93f85e1235d00a8cf41bd7a"
+  },
+  "failed_worker_lease": {
+    "job": "043/scaling/r1/4B-shard-b-gates",
+    "pid": 2457298,
+    "status": "failed_requires_review",
+    "updated_unix": 1797056543.4279747
+  },
+  "failure_log": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket043/scaling/r1/4B-shard-b-gates.log",
+    "sha256": "463fdec4eee3c1bbd7cb40e8f37227fb1cfa80fd1415be6d4b66820b881986b5"
+  },
+  "failure_arm": "hotpotqa-independent",
+  "failure_observed_before_first_chunk": true,
+  "accepted_arm": "bios_gender-independent",
+  "accepted_result": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket043/scaling/r1/4B-shard-b-gates/bios_gender-independent/result.json",
+    "sha256": "384b9040850d968f3d431e9289f4009c0dbd72cd32e170d73e7bea1b60d318d8"
+  },
+  "accepted_verified": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket043/scaling/r1/4B-shard-b-gates/bios_gender-independent/verified.json",
+    "sha256": "6a5793605c72f3ac4bef00346d424408a3035f9c365c7649a7ccf5a02c8cd312"
+  },
+  "accepted_chunk_losses": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket043/scaling/r1/4B-shard-b-gates/bios_gender-independent/chunks.jsonl",
+    "sha256": "ee0d83df0e9b9b368fc6b4e936526924109dfb4915229d6b162d760f0bc0a0c5"
+  },
+  "accepted_document_losses": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket043/scaling/r1/4B-shard-b-gates/bios_gender-independent/documents.jsonl",
+    "sha256": "109794b293771c1bde9ae7d7d58a7e5addf9076b4c40268c76722c7bdce14eb3"
+  },
+  "retry_script": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/ticket043/scaling/r1/4B-retry-expandable-r1/continue.sh",
+    "sha256": "63417436216680c8a99678c4a3432cc8cbbddcc3abc2b9446a4e483a9206533d"
+  },
+  "retry_allocator": "expandable_segments:True",
+  "retry_batch_size": 4
+}

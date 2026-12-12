@@ -1,0 +1,7 @@
+{
+  "size": "4B",
+  "summary_sha256": "c341a397deace8b251a5328e72ea648e6a42a70ab54dd2b67b4481da468b581e",
+  "verified_full_arms": 17,
+  "mask_sha256": "2537a48ffb8bbe8ba2d9ac60d10ddf2fcd46cad6d6ee9a87d749716a787abcac",
+  "maximum_paired_delta_absolute_error": 0.0
+}
