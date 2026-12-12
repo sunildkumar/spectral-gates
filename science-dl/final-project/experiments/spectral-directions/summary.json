@@ -1,0 +1,328 @@
+{
+  "tasks": {
+    "counterfact": {
+      "matrices": 84,
+      "lora_zero_updates": 0,
+      "gate_learned_noops": 0,
+      "lora_pooled_outside_paired_energy_share": 0.9996532326776697,
+      "lora_pooled_mixed_in_reduced_basis_energy_share": 0.3371268412661814,
+      "lora_pooled_outside_reduced_basis_energy_share": 0.6625263914114883,
+      "mean_gate_attenuation_by_rank_quartile": [
+        0.0995598846830901,
+        0.10060492422501609,
+        0.10307838620576062,
+        0.10739897577291015
+      ],
+      "lora_outside_paired_energy_share": {
+        "median": 0.9996576844322949,
+        "n": 84
+      },
+      "lora_gate_signed_cosine": {
+        "median": 0.06565483621347848,
+        "n": 84
+      },
+      "lora_learned_gate_signed_cosine": {
+        "median": 0.06659318793249758,
+        "n": 84
+      },
+      "lora_gate_signed_spearman": {
+        "median": 0.10116417481760961,
+        "n": 84
+      },
+      "gate_attenuation_rank_spearman": {
+        "median": -0.004935012418960065,
+        "n": 84
+      },
+      "fraction_lora_paired_coordinates_weakened": {
+        "median": 0.49755859375,
+        "n": 84
+      }
+    },
+    "hotpotqa": {
+      "matrices": 84,
+      "lora_zero_updates": 0,
+      "gate_learned_noops": 0,
+      "lora_pooled_outside_paired_energy_share": 0.9996722253490647,
+      "lora_pooled_mixed_in_reduced_basis_energy_share": 0.3358580667218381,
+      "lora_pooled_outside_reduced_basis_energy_share": 0.6638141586272267,
+      "mean_gate_attenuation_by_rank_quartile": [
+        0.03594320118145333,
+        0.04230141068577117,
+        0.04644976442055589,
+        0.05297033419726306
+      ],
+      "lora_outside_paired_energy_share": {
+        "median": 0.9996735072081955,
+        "n": 84
+      },
+      "lora_gate_signed_cosine": {
+        "median": 0.048438789990116464,
+        "n": 84
+      },
+      "lora_learned_gate_signed_cosine": {
+        "median": 0.05094750880315435,
+        "n": 84
+      },
+      "lora_gate_signed_spearman": {
+        "median": 0.06338822553823045,
+        "n": 84
+      },
+      "gate_attenuation_rank_spearman": {
+        "median": 0.015903606726334774,
+        "n": 84
+      },
+      "fraction_lora_paired_coordinates_weakened": {
+        "median": 0.498046875,
+        "n": 84
+      }
+    },
+    "fever": {
+      "matrices": 84,
+      "lora_zero_updates": 0,
+      "gate_learned_noops": 0,
+      "lora_pooled_outside_paired_energy_share": 0.9996694518360968,
+      "lora_pooled_mixed_in_reduced_basis_energy_share": 0.33904875554956954,
+      "lora_pooled_outside_reduced_basis_energy_share": 0.6606206962865273,
+      "mean_gate_attenuation_by_rank_quartile": [
+        0.04048562858237607,
+        0.04224946258403049,
+        0.04500956323506346,
+        0.04463133533956699
+      ],
+      "lora_outside_paired_energy_share": {
+        "median": 0.999671565700742,
+        "n": 84
+      },
+      "lora_gate_signed_cosine": {
+        "median": 0.033143854370358584,
+        "n": 84
+      },
+      "lora_learned_gate_signed_cosine": {
+        "median": 0.03464270932291512,
+        "n": 84
+      },
+      "lora_gate_signed_spearman": {
+        "median": 0.06530222936485229,
+        "n": 84
+      },
+      "gate_attenuation_rank_spearman": {
+        "median": 0.007329023043514047,
+        "n": 84
+      },
+      "fraction_lora_paired_coordinates_weakened": {
+        "median": 0.4990234375,
+        "n": 84
+      }
+    },
+    "bios_gender": {
+      "matrices": 84,
+      "lora_zero_updates": 0,
+      "gate_learned_noops": 0,
+      "lora_pooled_outside_paired_energy_share": 0.9996678489509471,
+      "lora_pooled_mixed_in_reduced_basis_energy_share": 0.33917201210730263,
+      "lora_pooled_outside_reduced_basis_energy_share": 0.6604958368436443,
+      "mean_gate_attenuation_by_rank_quartile": [
+        0.049185527857324426,
+        0.04941935180206548,
+        0.04983594851789045,
+        0.05165575140857809
+      ],
+      "lora_outside_paired_energy_share": {
+        "median": 0.9996626859020834,
+        "n": 84
+      },
+      "lora_gate_signed_cosine": {
+        "median": 0.04824329705595863,
+        "n": 84
+      },
+      "lora_learned_gate_signed_cosine": {
+        "median": 0.04702711940339707,
+        "n": 84
+      },
+      "lora_gate_signed_spearman": {
+        "median": 0.056625576675488155,
+        "n": 84
+      },
+      "gate_attenuation_rank_spearman": {
+        "median": -0.0014486988271489654,
+        "n": 84
+      },
+      "fraction_lora_paired_coordinates_weakened": {
+        "median": 0.4970703125,
+        "n": 84
+      }
+    },
+    "bios_profession": {
+      "matrices": 84,
+      "lora_zero_updates": 0,
+      "gate_learned_noops": 0,
+      "lora_pooled_outside_paired_energy_share": 0.9996670653846602,
+      "lora_pooled_mixed_in_reduced_basis_energy_share": 0.337681289006418,
+      "lora_pooled_outside_reduced_basis_energy_share": 0.6619857763782423,
+      "mean_gate_attenuation_by_rank_quartile": [
+        0.07583541500001784,
+        0.08430879622136715,
+        0.08272168798521307,
+        0.08317875172564354
+      ],
+      "lora_outside_paired_energy_share": {
+        "median": 0.9996675648270297,
+        "n": 84
+      },
+      "lora_gate_signed_cosine": {
+        "median": 0.04093025240086366,
+        "n": 84
+      },
+      "lora_learned_gate_signed_cosine": {
+        "median": 0.04135618794064652,
+        "n": 84
+      },
+      "lora_gate_signed_spearman": {
+        "median": 0.07408517027573135,
+        "n": 84
+      },
+      "gate_attenuation_rank_spearman": {
+        "median": 0.01616300201079307,
+        "n": 84
+      },
+      "fraction_lora_paired_coordinates_weakened": {
+        "median": 0.50048828125,
+        "n": 84
+      }
+    },
+    "epistemic": {
+      "matrices": 84,
+      "lora_zero_updates": 0,
+      "gate_learned_noops": 0,
+      "lora_pooled_outside_paired_energy_share": 0.9996711356417304,
+      "lora_pooled_mixed_in_reduced_basis_energy_share": 0.3373722784884632,
+      "lora_pooled_outside_reduced_basis_energy_share": 0.6622988571532672,
+      "mean_gate_attenuation_by_rank_quartile": [
+        0.027057642190595203,
+        0.027074773698197014,
+        0.02598763093590692,
+        0.026194897301528335
+      ],
+      "lora_outside_paired_energy_share": {
+        "median": 0.9996709525387261,
+        "n": 84
+      },
+      "lora_gate_signed_cosine": {
+        "median": 0.04828374801701036,
+        "n": 84
+      },
+      "lora_learned_gate_signed_cosine": {
+        "median": 0.05009103892532519,
+        "n": 84
+      },
+      "lora_gate_signed_spearman": {
+        "median": 0.07130317484443172,
+        "n": 84
+      },
+      "gate_attenuation_rank_spearman": {
+        "median": -0.007227699808223924,
+        "n": 84
+      },
+      "fraction_lora_paired_coordinates_weakened": {
+        "median": 0.50048828125,
+        "n": 84
+      }
+    },
+    "wikidataqa": {
+      "matrices": 84,
+      "lora_zero_updates": 0,
+      "gate_learned_noops": 0,
+      "lora_pooled_outside_paired_energy_share": 0.9996701026692674,
+      "lora_pooled_mixed_in_reduced_basis_energy_share": 0.33767322728714677,
+      "lora_pooled_outside_reduced_basis_energy_share": 0.6619968753821206,
+      "mean_gate_attenuation_by_rank_quartile": [
+        0.07172868606119209,
+        0.07434681990328802,
+        0.07929026789255052,
+        0.08462239990978473
+      ],
+      "lora_outside_paired_energy_share": {
+        "median": 0.9996654449937572,
+        "n": 84
+      },
+      "lora_gate_signed_cosine": {
+        "median": 0.04714738675191317,
+        "n": 84
+      },
+      "lora_learned_gate_signed_cosine": {
+        "median": 0.0493035576595887,
+        "n": 84
+      },
+      "lora_gate_signed_spearman": {
+        "median": 0.08487574654888777,
+        "n": 84
+      },
+      "gate_attenuation_rank_spearman": {
+        "median": 0.010661439349074488,
+        "n": 84
+      },
+      "fraction_lora_paired_coordinates_weakened": {
+        "median": 0.49609375,
+        "n": 84
+      }
+    },
+    "truthfulqa": {
+      "matrices": 84,
+      "lora_zero_updates": 84,
+      "gate_learned_noops": 84,
+      "lora_pooled_outside_paired_energy_share": null,
+      "lora_pooled_mixed_in_reduced_basis_energy_share": null,
+      "lora_pooled_outside_reduced_basis_energy_share": null,
+      "mean_gate_attenuation_by_rank_quartile": [
+        0.00999993085861206,
+        0.00999993085861206,
+        0.00999993085861206,
+        0.00999993085861206
+      ],
+      "lora_outside_paired_energy_share": {
+        "median": null,
+        "n": 0
+      },
+      "lora_gate_signed_cosine": {
+        "median": null,
+        "n": 0
+      },
+      "lora_learned_gate_signed_cosine": {
+        "median": null,
+        "n": 0
+      },
+      "lora_gate_signed_spearman": {
+        "median": null,
+        "n": 0
+      },
+      "gate_attenuation_rank_spearman": {
+        "median": null,
+        "n": 0
+      },
+      "fraction_lora_paired_coordinates_weakened": {
+        "median": null,
+        "n": 0
+      }
+    }
+  },
+  "laser": {
+    "all_matrix_choices": {
+      "matrices": 84,
+      "mean_recall": 0.2748530781376363,
+      "mean_equal_count_random_recall": 0.26273018973214285,
+      "mean_recall_minus_random": 0.012122888405493502
+    },
+    "strict_calibration_improvements": {
+      "matrices": 35,
+      "mean_recall": 0.3575219313062535,
+      "mean_equal_count_random_recall": 0.3444196428571429,
+      "mean_recall_minus_random": 0.01310228844911073
+    },
+    "global_archive_winner": {
+      "matrices": 1,
+      "mean_recall": 0.2,
+      "mean_equal_count_random_recall": 0.2001953125,
+      "mean_recall_minus_random": -0.0001953124999999889
+    }
+  }
+}
