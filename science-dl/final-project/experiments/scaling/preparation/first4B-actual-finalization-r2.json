@@ -1,0 +1,96 @@
+{
+  "status": "Actual zero-update finalization observed complete; CPU file/profile/cost checks PASS; root+029 scientific acceptance PENDING",
+  "actual_finalization": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-independent-firstfit-finalization-r2/actual-finalization/finalization.json",
+    "sha256": "b14450d02a00ba75a0f9b672f71b0460c7f4e835c93844ceb334f427bdbee3b2"
+  },
+  "base_assessment": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-independent-firstfit-finalization-r2/actual-finalization/assessment/base/fever.json",
+    "sha256": "ec84dd2608aeb97dd4c0b94df6a07d0f238991cb8c5bfc5357a20dcaf1994d5a"
+  },
+  "plan": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-independent-firstfit-finalization-r2/plan.json",
+    "sha256": "a142d689ef124434e64dc303c45f3412f25a147abff31aef82a43c59e6c7a5c5"
+  },
+  "plan_identity_sha256": "f3aacdaca2d267bf4940c1468f8709244035bc09d91b0edd32f2c7daf042a79d",
+  "source": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-independent-firstfit-finalization-r2/sources/e2cad5d71ab6523f042ec9bca4fdaf1aa0347179/source-manifest.json",
+    "sha256": "880bdc58e77549770e4792c86a1986981ba45277496ce96e37b5dfb3458343ac"
+  },
+  "source_head": "e2cad5d71ab6523f042ec9bca4fdaf1aa0347179",
+  "runtime": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-independent-firstfit-finalization-r2/runtime.json",
+    "sha256": "e1ee12be0d8218a43068ebfba80a91f355ab42efa9e848d85e828dde86696d6c"
+  },
+  "original_failed_report": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-CF-shared-LR-independent-bound-r1/first1/fit/fever-independent-fit-lr0.3/report.json",
+    "sha256": "c5d03e471bf858c452821dcc6c0f8d851beda93b801823de9d0dbadd2d0f14f3"
+  },
+  "original_status": "incomplete",
+  "original_resume_extended_state": false,
+  "controlled_proof": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/audit/4B-two-branch-actual-proof-r3/verdict.json",
+    "sha256": "0d15f4fed53e1d32b0da093667a82c49cc16ed5bcf9249f33fbb090ae53fdd6e"
+  },
+  "observed_finalization_checks": {
+    "selected54_loaded_and_source_graph_restored": true,
+    "original_checkpoint_mode": true,
+    "full_dense_assessment_row_count": true,
+    "base_profile_matches_original": true,
+    "base_rows_match_original": true,
+    "source_digest_after_base": true,
+    "dense_graph_after_base": true,
+    "all_parameters_frozen": true,
+    "original_artifacts_unchanged": true
+  },
+  "original_files_rehashed_unchanged": 68,
+  "input_refs_rehashed": 19,
+  "dense_assessment_row_count": 1964,
+  "optimizer_updates": 0,
+  "new_selected_scoring": false,
+  "selection_step_reused": 54,
+  "final_step_reused": 126,
+  "source_digest": "d5b6c852f8dfa7bd49a6a63c02f8b2208a28ebe05dd17e43f59929b3f0e25bb1",
+  "dense_base_metrics": {
+    "primary_metric": "accuracy",
+    "primary_score": 0.7571283095723014,
+    "answer_nll": 1871.5704907625914,
+    "answer_tokens": 1964,
+    "token_mean_answer_loss": 0.9529381317528469,
+    "supervised_answer_nll": 1871.5704907625914,
+    "supervised_answer_tokens": 1964,
+    "selection_ce": 0.9529381317528469
+  },
+  "cost": {
+    "started_unix": 1793415185.7323976,
+    "finished_unix": 1793415833.3103979,
+    "elapsed_seconds": 647.5779965301044,
+    "root_launch_to_finish_seconds": 665.4138345718384,
+    "scope": "Inclusive wall time: CPU validation/factor reconstruction/source hashing + dense forward + final checks; CUDA kernel/active time was not measured"
+  },
+  "lease_observation": {
+    "observed_unix": 1793415996.392921,
+    "key": "bumbershoot1/GPU-9d7d0333-b823-a27a-69fc-70ce1a017cb4",
+    "job": "finalize/first4B-fever-dense",
+    "pid": 3477800,
+    "status": "released",
+    "updated_unix": 1793415833.2855148
+  },
+  "hardware": {
+    "host": "bumbershoot1",
+    "uuid": "GPU-9d7d0333-b823-a27a-69fc-70ce1a017cb4",
+    "name": "NVIDIA GeForce RTX 3090",
+    "torch": "2.14.1+cu126",
+    "cuda_runtime": "12.6",
+    "python": "3.13.1",
+    "driver": "580.178.04"
+  },
+  "launch": {
+    "path": "/millcreek/home/sunil/nyu-artifacts/science-dl/scaling/full-fits/4B-independent-firstfit-finalization-r2/orchestrator-launch.json",
+    "sha256": "e741362c2567c9383b99bef284a498b47c424e9091952cdfd49eebde1f401e49"
+  },
+  "release": false,
+  "acceptance": "No original failure overwrite and no automatic remaining7 release; await root+029 actual acceptance",
+  "GPU_launches_by028": 0,
+  "PR": "https://github.com/sunildkumar/nyu/pull/107"
+}

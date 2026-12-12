@@ -1,0 +1,305 @@
+"""Finish the missing dense FEVER control without updating or rescoring learned gates.
+
+This bounded finalizer links an unchanged failed first-fit report to its accepted
+controlled replay proof. It validates the original step-54 selection, step-126
+final checkpoint and saved assessments, restores the selected adapter through
+the maintained codec, and measures only the missing dense-base assessment.
+Scientific acceptance remains a separate auditor decision.
+"""
+
+import argparse
+import json
+import os
+import time
+from pathlib import Path
+
+import torch
+from transformers import set_seed
+
+import qwen_gates as qg
+import supervised_campaign as campaign
+from gate_evaluation import content_digest, file_digest
+from model_spec import discover_targets
+from qwen_recovery import frozen_digest
+from referenced_factors import ReferencedFactors
+from supervised_tasks import checked, load_contract, task_data
+
+
+def read(path):
+    return json.loads(Path(path).read_text())
+
+
+def check_inputs(plan):
+    for reference in plan["inputs"].values():
+        checked(reference)
+    for path, expected in plan["original_artifacts"].items():
+        if file_digest(path) != expected:
+            raise ValueError(f"Original artifact changed: {path}")
+
+
+def validate_failure(report, proof):
+    if (
+        report["status"] != "incomplete"
+        or report["steps"] != 126
+        or report["selection"]["step"] != 54
+        or report["patience"]["last_step"] != 126
+        or report["patience"]["stop_reason"] != "validation_score_plateau"
+        or [key for key, value in report["checks"].items() if not value]
+        != ["resume_extended_state"]
+        or [key for key, value in report["recovery"]["state_checks"].items() if not value]
+        != ["rng_sha256"]
+        or not report["recovery"]["passed"]
+        or report["recovery"]["extended_state_passed"]
+    ):
+        raise ValueError("Original failure is outside the approved Python-RNG finalization")
+    if (
+        not proof["actual_proof_passed"]
+        or not proof["checks"]["no_reclassification_or_finalization"]
+    ):
+        raise ValueError("Independent actual controlled-proof acceptance is required")
+    if not all(proof["checks"]["raw_rng_components"].values()):
+        raise ValueError("Controlled proof did not match all RNG streams")
+
+
+def check_saved_assessments(selected, initial, report):
+    for field in ("identity", "tokenization", "measurement_configuration"):
+        if selected[field] != initial[field]:
+            raise ValueError(f"Saved assessment profile mismatch: {field}")
+    if (
+        selected["identity"]["task"] != "fever"
+        or selected["identity"]["role"] != "assessment"
+        or selected["measurement_configuration"]["model"]["name"] != "Qwen/Qwen3-4B-Base"
+        or len(selected["rows"]) != 1964
+        or [row["example_id"] for row in selected["rows"]]
+        != [row["example_id"] for row in initial["rows"]]
+        or selected["metrics"] != report["selected_assessment"]["fever"]["metrics"]
+        or initial["metrics"] != report["initial_assessment"]["fever"]["metrics"]
+    ):
+        raise ValueError("Saved original FEVER assessment binding changed")
+
+
+def same_snapshot(a, b):
+    if a["manifest"] != b["manifest"] or a["targets"].keys() != b["targets"].keys():
+        return False
+    return all(
+        a["targets"][path]["factor_reference"] == b["targets"][path]["factor_reference"]
+        and a["targets"][path]["state_dict"].keys() == b["targets"][path]["state_dict"].keys()
+        and all(
+            torch.equal(value, b["targets"][path]["state_dict"][key])
+            for key, value in a["targets"][path]["state_dict"].items()
+        )
+        for path in a["targets"]
+    )
+
+
+def validate_evidence(plan):
+    check_inputs(plan)
+    inputs = plan["inputs"]
+    report = read(inputs["original_report"]["path"])
+    proof = read(inputs["proof_verdict"]["path"])
+    validate_failure(report, proof)
+    selected_result = read(inputs["selected_assessment"]["path"])
+    initial_result = read(inputs["initial_assessment"]["path"])
+    check_saved_assessments(selected_result, initial_result, report)
+    if (
+        read(inputs["selected_metadata"]["path"]) != report["selection"]
+        or read(inputs["final_runner"]["path"])["global_step"] != 126
+        or read(inputs["final_runner"]["path"])["selection"] != report["selection"]
+        or read(inputs["final_runner"]["path"])["supervised_control"] != report["patience"]
+    ):
+        raise ValueError("Selection or early-stop evidence changed")
+    snapshots = {
+        name: torch.load(inputs[name]["path"], map_location="cpu", weights_only=True)
+        for name in (
+            "selected_checkpoint",
+            "selected_at_final",
+            "final_checkpoint",
+            "final_at_checkpoint",
+            "initial_checkpoint",
+        )
+    }
+    spec = read(inputs["model_spec"]["path"])
+    paths = [target["module_path"] for target in spec["targets"]]
+    for snapshot in snapshots.values():
+        if (
+            snapshot["format"] != "referenced-original-factors"
+            or snapshot["manifest"]["model"] != spec["model"]["name"]
+            or snapshot["manifest"]["model_revision"] != spec["model"]["revision"]
+            or list(snapshot["targets"]) != paths
+        ):
+            raise ValueError("Original model/checkpoint target binding changed")
+        for path, envelope in snapshot["targets"].items():
+            values = envelope["state_dict"]["gate_logits"]
+            if (
+                envelope["formulation"] != "independent"
+                or envelope["factor_reference"] != spec["factors"][path]
+                or values.dtype != torch.float32
+                or not bool(values.isfinite().all())
+            ):
+                raise ValueError("Original factor/gate state changed")
+    if not same_snapshot(snapshots["selected_checkpoint"], snapshots["selected_at_final"]):
+        raise ValueError("Selected step-54 state differs from retained checkpoint selection")
+    if not same_snapshot(snapshots["final_checkpoint"], snapshots["final_at_checkpoint"]):
+        raise ValueError("Final step-126 state differs from retained checkpoint")
+    initial_vector = torch.cat(
+        [
+            snapshots["initial_checkpoint"]["targets"][path]["state_dict"]["gate_logits"].flatten()
+            for path in paths
+        ]
+    )
+    if qg._digest(initial_vector) != report["initial_parameters_sha256"]:
+        raise ValueError("Original initial adapter state changed")
+    return report, selected_result, initial_result, snapshots["selected_checkpoint"], spec
+
+
+def restore_selected_graph(model, selected, spec):
+    """Load selected state without a forward, then restore the exact original modules."""
+    model.eval().requires_grad_(False)
+    before = frozen_digest(model)
+    originals = {
+        target["module_path"]: model.get_submodule(target["module_path"])
+        for target in spec["targets"]
+    }
+    codec = ReferencedFactors([(path, item["path"]) for path, item in spec["factors"].items()])
+    handle = codec.load(model, selected)
+    try:
+        model.requires_grad_(False)
+        for path, module in handle.gated_modules().items():
+            if not torch.equal(
+                module.gate_logits.detach().cpu(),
+                selected["targets"][path]["state_dict"]["gate_logits"],
+            ):
+                raise ValueError("Selected state did not load exactly")
+    finally:
+        handle.restore()
+    if (
+        any(model.get_submodule(path) is not module for path, module in originals.items())
+        or discover_targets(model) != spec["targets"]
+        or any(parameter.requires_grad for parameter in model.parameters())
+        or frozen_digest(model) != before
+    ):
+        raise RuntimeError("Selected adapter did not restore the exact frozen dense graph")
+    return before
+
+
+def execute(plan, approval):
+    started_unix, started = time.time(), time.perf_counter()
+    identity = plan["identity_sha256"]
+    if content_digest({k: v for k, v in plan.items() if k != "identity_sha256"}) != identity:
+        raise ValueError("Finalization plan changed")
+    if approval != identity or os.environ.get("CUBLAS_WORKSPACE_CONFIG") != ":4096:8":
+        raise ValueError("Exact root plan approval and deterministic CUDA configuration required")
+    campaign.verify_snapshot(plan)
+    original, selected_result, initial_result, selected, spec = validate_evidence(plan)
+    original_plan = read(plan["inputs"]["original_plan"]["path"])
+    if (
+        original_plan["source_head"] != plan["base_source_head"]
+        or original_plan["model_spec"] != plan["inputs"]["model_spec"]
+        or original_plan["model"]["name"] != "Qwen/Qwen3-4B-Base"
+        or original["job"]["id"] != "fever-independent-fit-lr0.3"
+        or plan["optimizer_updates"] != 0
+    ):
+        raise ValueError("Finalizer scope/model/source binding changed")
+    output = Path(plan["output"])
+    output.mkdir(parents=True, exist_ok=False)
+    result = {
+        "status": "incomplete",
+        "plan": identity,
+        "optimizer_updates": 0,
+        "started_unix": started_unix,
+        "dense_assessment_row_count": 0,
+        "original_report": plan["inputs"]["original_report"],
+        "original_historical_resume_extended_state": False,
+        "original_selection": original["selection"],
+        "original_patience": original["patience"],
+        "reused_fitting": {
+            "initial": original["initial_fitting"],
+            "selected54": original["selected_fitting"],
+            "final126": original["final_fitting"],
+            "scope": "Original fixed128 fitting diagnostics; no new fitting forwards",
+        },
+        "controlled_proof": plan["inputs"]["proof_verdict"],
+        "reused_selected": original["selected_assessment"],
+        "reused_initial": original["initial_assessment"],
+        "selected_checkpoint": plan["inputs"]["selected_checkpoint"],
+        "final_checkpoint": plan["inputs"]["final_checkpoint"],
+        "initial_checkpoint": plan["inputs"]["initial_checkpoint"],
+        "new_selected_scoring": False,
+        "campaign_release": False,
+        "checks": {},
+    }
+    try:
+        with campaign.lease(plan["lease_root"], plan["device"], "finalize/first4B-fever-dense"):
+            result["hardware"] = campaign.hardware(plan["device"])
+            set_seed(original["job"]["run_config"]["initialization_seed"])
+            torch.use_deterministic_algorithms(True)
+            torch.backends.cuda.matmul.allow_tf32 = False
+            torch.backends.cudnn.allow_tf32 = False
+            model, tokenizer = qg.load_pretrained(spec=spec)
+            source_digest = restore_selected_graph(model, selected, spec)
+            campaign.RunConfig(**original["job"]["run_config"]).configure_model(model)
+            result["checks"]["selected54_loaded_and_source_graph_restored"] = True
+            result["checks"]["original_checkpoint_mode"] = (
+                model.is_gradient_checkpointing
+                == original["job"]["run_config"]["gradient_checkpointing"]
+            )
+            result["source_digest"] = source_digest
+            model.to("cuda:0").eval().requires_grad_(False)
+            if (
+                campaign.measurement_configuration(1, spec=spec)
+                != selected_result["measurement_configuration"]
+            ):
+                raise ValueError("Finalization runtime/numerics/scorer differs from original")
+            manifest, pools = load_contract(checked(original_plan["contract"]))
+            role = task_data(manifest, pools, "fever", "assessment")
+            if role.identity != selected_result["identity"]:
+                raise ValueError("Dense-base assessment role differs from original")
+            base_dir = output / "assessment/base"
+            base_dir.mkdir(parents=True)
+            with torch.inference_mode():
+                result["base_assessment"] = campaign.assessment(
+                    model, tokenizer, manifest, pools, "fever", base_dir, 1, spec=spec
+                )
+            dense = read(result["base_assessment"]["fever"]["path"])
+            result["dense_assessment_row_count"] = len(dense["rows"])
+            result["checks"]["full_dense_assessment_row_count"] = (
+                result["dense_assessment_row_count"] == 1964
+            )
+            result["checks"]["base_profile_matches_original"] = all(
+                dense[key] == selected_result[key]
+                for key in ("identity", "tokenization", "measurement_configuration")
+            )
+            result["checks"]["base_rows_match_original"] = [
+                row["example_id"] for row in dense["rows"]
+            ] == [row["example_id"] for row in initial_result["rows"]]
+            result["checks"]["source_digest_after_base"] = frozen_digest(model) == source_digest
+            result["checks"]["dense_graph_after_base"] = discover_targets(model) == spec["targets"]
+            result["checks"]["all_parameters_frozen"] = not any(
+                p.requires_grad for p in model.parameters()
+            )
+            campaign.verify_snapshot(plan)
+            check_inputs(plan)
+            result["checks"]["original_artifacts_unchanged"] = True
+            campaign.require_checks(result)
+            result["status"] = "finalization_completed_pending_independent_acceptance"
+    except BaseException as error:
+        result["error"] = f"{type(error).__name__}: {error}"
+        raise
+    finally:
+        result["elapsed_seconds"] = time.perf_counter() - started
+        result["finished_unix"] = time.time()
+        campaign.write_json(output / "finalization.json", result)
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--plan", type=Path, required=True)
+    parser.add_argument("--approved-plan-sha256", required=True)
+    args = parser.parse_args()
+    result = execute(read(args.plan), args.approved_plan_sha256)
+    print(json.dumps({"status": result["status"], "checks": result["checks"]}))
+
+
+if __name__ == "__main__":
+    main()
