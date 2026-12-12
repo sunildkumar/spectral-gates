@@ -192,6 +192,24 @@ in the report, and a short problem/change/validation summary in the PR. Link
 between them instead of repeating the same narrative. Omit agent handoffs,
 permission history, obsolete blockers and intermediate test-count diaries.
 
+### Explaining figures in the final blog post
+
+The owner writes the post. When asked to suggest or review prose, read the
+figure and the surrounding section first. Write for a reader seeing the figure
+for the first time. Explain what is being counted or compared, point to the
+pattern that answers the section's question, and say what it means. Explain an
+axis or reference line when it changes how the reader interprets that pattern.
+Use the level of detail and vocabulary in the owner's surrounding paragraphs.
+
+For the learned-gate figures, each histogram panel is one task, with a pooled
+panel at the end. The independent gates form an uneven U shape. Most components
+retain nearly all their strength, while a much smaller group is almost fully
+suppressed. The log scale makes that smaller bump visible. The cutoff figure
+counts matrices by cutoff position. Its initialization line and the 100% mark
+help translate a position into how strongly the components are attenuated.
+Check that a reader can follow those two interpretations from the prose and
+figures alone.
+
 ### Keep research PRs readable without losing evidence
 
 Before requesting review, inspect `git diff --stat` and `git diff --numstat`
