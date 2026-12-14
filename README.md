@@ -2,6 +2,7 @@
 
 This project studies how much a language model can learn by weakening selected singular components of its MLP weight matrices. The experiments compare two ways to learn these gates on Qwen3 Base models ranging from 0.6B to 4B parameters.
 
+- [Final report](https://sunildkumar.github.io/spectral-gates/) ([source](report/))
 - [Project guide and setup](science-dl/final-project/README.md)
 - [Training and evaluation](science-dl/final-project/SUPERVISED_TRAINING.md)
 - [Experiment records](science-dl/final-project/experiments/)
